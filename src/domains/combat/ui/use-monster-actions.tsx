@@ -8,6 +8,7 @@
  * move with its undo. A group line and a homebrew creature show none yet; Regeneration's
  * one-tap heal stays in the classic hub for now.
  */
+import { formatModifier } from "@/lib/utils";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -38,7 +39,7 @@ type T = ReturnType<typeof useTranslation>["t"];
 /** The roll: «+4» or «TS DES · CD 21»; `short`, the chip's «+4» or «CD 21». */
 function checkOf(action: MonsterAction, t: T, short = false): string {
   if (action.toHit !== undefined)
-    return `${action.toHit >= 0 ? "+" : ""}${String(action.toHit)}`;
+    return formatModifier(action.toHit);
   if (!action.save) return "";
   if (short) return t("play.dc", { dc: action.save.dc });
   return t("combat.cunningStrikeSave", {
