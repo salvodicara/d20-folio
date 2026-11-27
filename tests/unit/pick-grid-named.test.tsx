@@ -67,6 +67,24 @@ describe("PickGrid reads without a hover", () => {
     expect(cardName()).toBe("Stealth");
   });
 
+  it("chips (no row to mark) open the card only when one is focused", () => {
+    asWide(true);
+    render(
+      <PickGrid
+        label="Skills"
+        options={options}
+        picked={[]}
+        chips
+        info="skill"
+        locale="en"
+        onToggle={() => {}}
+      />
+    );
+    expect(screen.queryByRole("heading", { level: 3 })).toBeNull();
+    fireEvent.focus(screen.getByRole("button", { name: "History" }));
+    expect(cardName()).toBe("History");
+  });
+
   it("marks the one row the card reads, apart from the picked frame", () => {
     asWide(true);
     const { container } = mount();

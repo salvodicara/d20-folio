@@ -119,10 +119,11 @@ export function PickGrid({
       : options;
   const levelName = (n: number) =>
     n === 0 ? t("spells.cantrip") : t("spells.level", { level: n });
-  // A wide screen's side card is never empty: before a pick or a hover it reads the
-  // first option (BG3's inspect panel opens on the highlighted entry), no hover needed.
+  // A wide screen's list of named rows opens its side card on the first option, its row
+  // marked (BG3's inspect panel on the highlighted entry): no hover needed. Chips have no
+  // row to mark, so their card opens on a tap, a focus or a hover.
   const inspectedId =
-    focus ?? picked[0] ?? (wide && kind ? (shown[0]?.id ?? null) : null);
+    focus ?? picked[0] ?? (wide && kind && !chips ? (shown[0]?.id ?? null) : null);
   const card = kind && inspectedId ? optionInfo(kind, inspectedId, locale) : null;
   // Hover reads an option on a wide screen (BG3's tooltip); a tap reads it on a phone.
   const reads = (id: string) => ({
@@ -244,9 +245,13 @@ export function PickGrid({
         </div>
       )}
       {/* BG3 shows the inspect card beside the list: a side column on a wide screen. */}
-      {/* The side column is always there on a wide screen: a card appearing on hover
-          would shift the grid under the pointer. */}
-      <div className="f-pick" data-inspect={card || (wide && kind) ? "" : undefined}>
+      {/* The side column is always there for named rows on a wide screen: a card appearing
+          on hover would shift the grid under the pointer. Chips read their card under
+          them instead, so no empty column waits beside them. */}
+      <div
+        className="f-pick"
+        data-inspect={!chips && (card || (wide && kind)) ? "" : undefined}
+      >
         {chips ? (
           <div className="f-chips" role="group" aria-label={label}>
             {shown.map((o) => (
