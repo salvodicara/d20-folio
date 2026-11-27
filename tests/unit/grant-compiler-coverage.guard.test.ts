@@ -21,7 +21,7 @@ import { compileGrant } from "@/lib/rules";
 type GrantKind = Grant["type"];
 
 /**
- * Kinds without a compiler case today (2026-11-27: 79 of 161). Each one is still read by
+ * Kinds without a compiler case today (2026-11-27: 78 of 161). Each one is still read by
  * bespoke code (`AggregatedGrants` fields, choice collectors, actions, resources,
  * statuses). This list may only shrink: never add a kind here, give it a case in
  * `compileGrant` instead.
@@ -94,7 +94,6 @@ const NOT_COMPILED_YET = [
   "temp-hp",
   "tracker-alt-recovery",
   "trigger",
-  "unarmed-strike-damage-type-option",
   "unarmed-strike-die",
   "upkeep-waiver",
   "weapon-attack-ability",
