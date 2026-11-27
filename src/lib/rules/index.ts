@@ -493,6 +493,8 @@ export function compileGrant(grant: Grant): Rule[] | null {
     case "heal-bonus":
     case "maximize-spell-healing":
       return compileRollGrant(grant);
+    case "ability-check-bonus":
+    case "skill-ability-option":
     case "unarmed-strike-damage-type-option":
       return compileSheetNumberGrant(grant);
     default:
