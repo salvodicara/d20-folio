@@ -86,7 +86,11 @@ function ProfSection({
           ? item.label
           : `${t(item.on ? "common.remove" : "common.add")}: ${item.label}`
       }
-      onClick={() => toggle(item, !item.on)}
+      onClick={() => {
+        toggle(item, !item.on);
+        // a found one joins the list above: the search is done
+        if (!item.on) setQuery("");
+      }}
     >
       {item.label}
     </Chip>
@@ -115,11 +119,7 @@ function ProfSection({
   return (
     <section className="f-prof-set" aria-label={title}>
       <h3 className="f-lbl">{title}</h3>
-      {had.length > 0 ? (
-        <div className="f-chips">{had.map(chip)}</div>
-      ) : (
-        <p className="f-quiet">{t("abilities.none")}</p>
-      )}
+      {had.length > 0 && <div className="f-chips">{had.map(chip)}</div>}
       <Field
         label={t("play.prof.find", { list: title })}
         type="search"
