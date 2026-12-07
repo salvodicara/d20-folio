@@ -142,23 +142,26 @@ export function SettingsPage() {
               }
             />
             {/* #1233: the per-player opt-in (GitHub's feature preview, Gmail's «Try the
-                new Gmail»): a choice that reloads the page into it, and back. */}
-            <SettingRow
-              icon={LayoutTemplate}
-              name={t("settings.newUi")}
-              help={t("settings.newUiHelp")}
-              control={
-                <Segmented<"classic" | "new">
-                  aria-label={t("settings.newUi")}
-                  value={newUi.optedIn ? "new" : "classic"}
-                  onChange={(value) => newUi.choose(value === "new")}
-                  options={[
-                    { value: "classic", label: t("settings.uiClassic") },
-                    { value: "new", label: t("settings.uiNew") },
-                  ]}
-                />
-              }
-            />
+                new Gmail»): a choice that reloads the page into it, and back. An admin's
+                until the go/no-go (coordinator, 2026-12-07). */}
+            {isAdmin && (
+              <SettingRow
+                icon={LayoutTemplate}
+                name={t("settings.newUi")}
+                help={t("settings.newUiHelp")}
+                control={
+                  <Segmented<"classic" | "new">
+                    aria-label={t("settings.newUi")}
+                    value={newUi.optedIn ? "new" : "classic"}
+                    onChange={(value) => newUi.choose(value === "new")}
+                    options={[
+                      { value: "classic", label: t("settings.uiClassic") },
+                      { value: "new", label: t("settings.uiNew") },
+                    ]}
+                  />
+                }
+              />
+            )}
           </InfoCard>
         </Section>
 

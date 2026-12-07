@@ -136,7 +136,13 @@ describe("SettingsPage", () => {
   });
 
   // #1233: the per-player opt-in, saved to the account (then the page reloads into it).
+  it("«Try the new interface» is shown only to an admin until the go/no-go", () => {
+    renderPage();
+    expect(screen.queryByRole("button", { name: "New" })).not.toBeInTheDocument();
+  });
+
   it("«Try the new interface» saves the choice; the classic one is the default", () => {
+    isAdminState.value = true;
     renderPage();
     expect(screen.getByRole("button", { name: "Classic" })).toHaveAttribute(
       "aria-pressed",
@@ -147,6 +153,7 @@ describe("SettingsPage", () => {
   });
 
   it("choosing the interface already in use writes nothing", () => {
+    isAdminState.value = true;
     renderPage();
     fireEvent.click(screen.getByRole("button", { name: "Classic" }));
     expect(saveNewUiMock).not.toHaveBeenCalled();
