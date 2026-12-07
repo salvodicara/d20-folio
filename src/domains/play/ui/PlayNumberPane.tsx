@@ -16,7 +16,7 @@
  *   below what a class, feat or species grants, which the pane says. Speed is typed in the player's units (metres
  *   in Italian) and stored in feet. A read-only sheet shows the number alone.
  */
-import { useState } from "react";
+import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import {
@@ -74,6 +74,11 @@ export function PlayNumberPane({
         ? numberKey
         : null;
   const prof = profKey ? playProficiencyView(doc, profKey) : null;
+  const profId = useId();
+  const profLevels =
+    profKey?.kind === "skill"
+      ? (["none", "proficient", "expertise"] as const)
+      : (["none", "proficient"] as const);
   const profLabel =
     numberKey.kind === "ability"
       ? `${t("play.proficiency")} · ${t("abilities.savingThrowHead")}`
@@ -174,13 +179,12 @@ export function PlayNumberPane({
               <Icon name="u-expand" />
             </summary>
             {prof && profKey && (
-              <div className="f-stack f-num-prof">
-                <div className="f-chips" role="group" aria-label={profLabel}>
-                  <span className="f-lbl">{profLabel}</span>
-                  {(profKey.kind === "skill"
-                    ? (["none", "proficient", "expertise"] as const)
-                    : (["none", "proficient"] as const)
-                  ).map((level) => (
+              <div className="f-num-field">
+                <span className="f-lbl" id={profId}>
+                  {profLabel}
+                </span>
+                <div className="f-chips" role="group" aria-labelledby={profId}>
+                  {profLevels.map((level) => (
                     <Chip
                       key={level}
                       pressed={prof.level === level}
@@ -199,49 +203,57 @@ export function PlayNumberPane({
                   ))}
                 </div>
                 {prof.floor !== "none" && (
-                  <p className="f-help">{t("play.number.grantedFloor")}</p>
+                  <p className="f-help">
+                    {t(
+                      prof.floor === profLevels.at(-1)
+                        ? "play.number.grantedLocked"
+                        : "play.number.grantedFloor"
+                    )}
+                  </p>
                 )}
               </div>
             )}
-            <Field
-              label={
-                speed
-                  ? `${t("play.number.override")} (${usesMetric(locale) ? "m" : "ft"})`
-                  : maxHp
-                    ? t("play.number.maxHpField")
-                    : t("play.number.override")
-              }
-              help={
-                !maxHp
-                  ? view.computed !== null
-                    ? t("play.number.fixedHelp", {
-                        value: shown,
-                        computed: format(view.computed),
-                      })
-                    : t("play.number.overrideHelp")
-                  : correction !== null && correction !== 0
-                    ? t("play.number.maxHpHelp", { bonus: signed(correction) })
-                    : t("play.number.maxHpHelpPlain")
-              }
-              type="text"
-              inputMode={speed && usesMetric(locale) ? "decimal" : "numeric"}
-              autoComplete="off"
-              value={draft}
-              onChange={(e) => setDraft(e.target.value)}
-            />
-            <div className="f-num-acts">
-              <Button
-                kind="primary"
-                disabled={parsed === null || parsed === view.stored}
-                onClick={() => parsed !== null && apply(parsed)}
-              >
-                {t("common.save")}
-              </Button>
-              {view.stored !== null && (
-                <Button kind="ghost" onClick={() => apply(null)}>
-                  {t("play.number.useComputed")}
+            <div className="f-num-field">
+              <Field
+                label={
+                  speed
+                    ? `${t("play.number.override")} (${usesMetric(locale) ? "m" : "ft"})`
+                    : maxHp
+                      ? t("play.number.maxHpField")
+                      : t("play.number.override")
+                }
+                help={
+                  !maxHp
+                    ? view.computed !== null
+                      ? t("play.number.fixedHelp", {
+                          value: shown,
+                          computed: format(view.computed),
+                        })
+                      : t("play.number.overrideHelp")
+                    : correction !== null && correction !== 0
+                      ? t("play.number.maxHpHelp", { bonus: signed(correction) })
+                      : t("play.number.maxHpHelpPlain")
+                }
+                type="text"
+                inputMode={speed && usesMetric(locale) ? "decimal" : "numeric"}
+                autoComplete="off"
+                value={draft}
+                onChange={(e) => setDraft(e.target.value)}
+              />
+              <div className="f-num-acts">
+                <Button
+                  kind="primary"
+                  disabled={parsed === null || parsed === view.stored}
+                  onClick={() => parsed !== null && apply(parsed)}
+                >
+                  {t("common.save")}
                 </Button>
-              )}
+                {view.stored !== null && (
+                  <Button kind="ghost" onClick={() => apply(null)}>
+                    {t("play.number.useComputed")}
+                  </Button>
+                )}
+              </div>
             </div>
           </details>
         )}

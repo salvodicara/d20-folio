@@ -9,6 +9,7 @@ import type { SheetNumberKey } from "@/features/character/number-overrides";
 import { storedOverride } from "@/features/character/number-overrides";
 import type { Locale } from "@/lib/locale";
 import { OVERRIDE_TERM, type BreakdownLine } from "@/lib/value-breakdown";
+import { classTables } from "@/data/classes";
 import { deriveSavesAndChecks } from "@/lib/views/saves-checks-view";
 import { sheetNumbersView, type Explained } from "@/lib/views/sheet-numbers-view";
 import type { CharacterDoc } from "@/types/character";
@@ -105,9 +106,14 @@ export function playProficiencyView(
   if (key.kind === "save") {
     const row = rows.saves.find((r) => r.id === key.ability);
     if (!row) return null;
+    // the first class's saves are stored on the sheet, but its class gives them
+    const first = doc.character.classes[0]?.classId;
+    const classSave =
+      classTables.find((c) => c.id === first)?.savingThrows.includes(key.ability) ??
+      false;
     return {
       level: row.proficient ? "proficient" : "none",
-      floor: row.granted ? "proficient" : "none",
+      floor: row.granted || classSave ? "proficient" : "none",
     };
   }
   const row = rows.skills.find((r) => r.id === key.id);

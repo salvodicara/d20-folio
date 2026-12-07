@@ -1954,7 +1954,10 @@ export function buildSkillBreakdown(args: {
   if (profPart !== 0)
     parts.push(
       termPart(
-        "character.proficiencyBonus",
+        // Expertise doubles the bonus: the line says so, not «Proficiency Bonus +4»
+        args.proficiency === "expertise"
+          ? "abilities.legendExpertise"
+          : "character.proficiencyBonus",
         profPart,
         args.untilLongRest ? { term: "breakdown.untilLongRest" } : undefined
       )

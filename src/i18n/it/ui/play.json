@@ -551,7 +551,8 @@
       "maxHpHelpPlain": "Salviamo la differenza come correzione: il massimo continua a crescere con livello e COS. «Usa il calcolo» la toglie.",
       "maxHpSetToast": "{{name}}: correzione salvata",
       "grantedFloor": "Data dalla classe, dalla specie o da un talento: qui puoi solo aumentarla.",
-      "proficiencyToast": "Competenza aggiornata: {{name}}"
+      "proficiencyToast": "Competenza aggiornata: {{name}}",
+      "grantedLocked": "Data dalla classe, dalla specie o da un talento: non si può togliere."
     },
     "features": {
       "species": "Tratti della specie",

@@ -4725,6 +4725,12 @@
   flex-wrap: wrap;
   gap: 8px;
 }
+/* one control of «Personalizza» with its label above and its own button under it:
+   the proficiency chips, then the fixed value with «Salva» */
+.fui .f-num-field {
+  display: grid;
+  gap: 8px;
+}
 /* the coin pane: one coin a row, what it is worth beside it */
 .fui .f-coin-list {
   display: grid;

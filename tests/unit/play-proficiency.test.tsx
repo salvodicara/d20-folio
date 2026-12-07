@@ -98,10 +98,20 @@ describe("a save's proficiency", () => {
     press("None");
     expect(live().character.savingThrows).toEqual(["DEX", "INT"]);
     expect(
-      screen.getByText(
-        "Given by your class, species or a feat: here you can only raise it."
-      )
+      screen.getByText("Given by your class, species or a feat: it cannot be removed.")
     ).toBeTruthy();
+  });
+});
+
+describe("a class's own saves", () => {
+  it("are stored on the sheet but locked: a Rogue keeps Dexterity", () => {
+    render(<Live numberKey={{ kind: "save", ability: "DEX" }} />);
+    expect(within(group()).getByRole("button", { name: "None" })).toHaveAttribute(
+      "aria-disabled",
+      "true"
+    );
+    press("None");
+    expect(live().character.savingThrows).toEqual(["DEX", "INT"]);
   });
 });
 
