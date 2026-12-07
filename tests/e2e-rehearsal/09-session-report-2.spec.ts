@@ -34,6 +34,7 @@ import {
   reseedHero,
   SANDBOX_CAMPAIGN,
   SANDBOX_USERS,
+  sessionLogDump,
   signInAs,
   spaced,
   startNewSitting,
@@ -308,14 +309,20 @@ test("a second evening: saves, a level-up, a started fight and a forgotten one, 
   ];
 
   await test.step("the DM's Journal: every block of the evening, in play order", async () => {
-    await expect(async () => {
-      await dm.goto(`/campaigns/${SANDBOX_CAMPAIGN}`);
-      await dm.getByRole("tab", { name: "Journal" }).click();
-      await expect(dm.locator("section.f-tl-block").first()).toBeVisible({
-        timeout: 30_000,
-      });
-      expectReport(await journalBlocks(dm), journal);
-    }).toPass({ timeout: 120_000, intervals: [2_000, 5_000, 10_000] });
+    try {
+      await expect(async () => {
+        await dm.goto(`/campaigns/${SANDBOX_CAMPAIGN}`);
+        await dm.getByRole("tab", { name: "Journal" }).click();
+        await expect(dm.locator("section.f-tl-block").first()).toBeVisible({
+          timeout: 30_000,
+        });
+        expectReport(await journalBlocks(dm), journal);
+      }).toPass({ timeout: 120_000, intervals: [2_000, 5_000, 10_000] });
+    } catch (error) {
+      // #1458: what the log holds, beside what the page drew.
+      console.log(`[1458] session log as stored:\n${await sessionLogDump()}`);
+      throw error;
+    }
     expectNothingDangling(await journalBlocks(dm));
   });
 
