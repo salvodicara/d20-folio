@@ -8155,13 +8155,14 @@
     margin: 0;
   }
 }
-/* the stat block's numbers at the reading size, its ability table across the block */
+/* the stat block's numbers at the reading size; its ability table no wider than a printed
+   stat block's, so a score stays next to its modifier and save */
 .fui .beast-ref-grid dd,
 .fui .mon-ref dd {
   font-size: var(--fs-nav);
 }
 .fui .mon-abilities {
-  max-width: none;
+  max-width: 320px;
 }
 /* a long label is a phrase: own case («Esito», «Il resoconto», «Resoconto automatico e note») */
 .fui dialog.f-dlg .f-bd .f-lbl,
