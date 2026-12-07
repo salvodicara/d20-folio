@@ -2178,7 +2178,7 @@
 /* every row carries the same inset, so the current one never shifts its columns */
 .fui .f-fight {
   display: grid;
-  grid-template-columns: 32px var(--slot-size) minmax(0, 1fr) auto 72px;
+  grid-template-columns: 32px var(--slot-size) minmax(0, 1fr) 72px;
   align-items: center;
   gap: 4px 12px;
   padding-left: 12px;
@@ -2194,10 +2194,6 @@
 }
 .fui .f-fight .f-row-main > .f-chips {
   margin-top: 4px;
-}
-.fui .f-fight-state {
-  display: flex;
-  justify-content: flex-end;
 }
 /* the HP column: one width on every line, right-aligned, bare like the Play rows */
 .fui .f-fight-hpcol {
@@ -2228,12 +2224,6 @@
     padding-left: 8px;
     padding-right: 8px;
   }
-  /* on a phone the state sits in the HP's column, under the HP, on every line */
-  .fui .f-fight-state {
-    grid-row: 2;
-    grid-column: 3 / 5;
-    justify-content: flex-end;
-  }
   .fui .f-fight-hpcol {
     grid-row: 1;
     grid-column: 4;
@@ -2241,9 +2231,6 @@
   .fui .f-fight > .f-init,
   .fui .f-fight > .f-act-slot {
     grid-row: 1 / span 2;
-  }
-  .fui .f-fight-state:empty {
-    display: none;
   }
 }
 .fui .f-fight[data-current] {
@@ -8233,7 +8220,7 @@
 
 /* a fight row on a phone: the HP sits top-right beside the name, and the row's chips and
    actions use the full width under it (no 4-line chips in a narrow column); the current
-   row is marked by its gold bar and band, its «Ora» kept for screen readers */
+   row is marked by its band and its «Ora» tag under the name */
 @media (max-width: 640px) {
   .fui .f-fight {
     grid-template-columns: 32px var(--slot-size) minmax(0, 1fr) auto;
@@ -8263,21 +8250,11 @@
     grid-column: 4;
     align-self: start;
   }
-  .fui .f-fight > .f-fight-state {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-  }
 }
 /* the HP column on a laptop fits three-digit hit points on every row («256/256 PF») */
 @media (min-width: 641px) {
   .fui .f-fight {
-    grid-template-columns: 32px var(--slot-size) minmax(0, 1fr) auto minmax(
-        112px,
-        max-content
-      );
+    grid-template-columns: 32px var(--slot-size) minmax(0, 1fr) minmax(112px, max-content);
   }
 }
 /* a tall fight row keeps its initiative and portrait level with the name (every width) */
@@ -8344,19 +8321,13 @@
   }
 }
 
-/* #1499: whose turn it is and who must roll, as a tag under the name on a phone (the
-   laptop's state column says it beside the HP; on a phone that column is for readers) */
+/* #1499: whose turn it is and who must roll, as one tag under the name on every screen */
 .fui .f-fight-tag {
   display: flex;
 }
 @media (max-width: 640px) {
   .fui .f-fight > .f-row-main > .f-fight-tag {
     grid-column: 3;
-  }
-}
-@media (min-width: 641px) {
-  .fui .f-fight-tag {
-    display: none;
   }
 }
 

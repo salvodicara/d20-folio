@@ -1,8 +1,8 @@
 /**
- * #1499 — on a phone the fight row shows whose turn it is and who still has to roll, as
- * a tag under the name (D&D Beyond's and Foundry's trackers mark the active combatant on
- * every viewport). The laptop keeps its state column; the phone's tag is the same words,
- * hidden from screen readers (the state column already says them).
+ * #1499 — the fight row shows whose turn it is and who still has to roll as one tag under
+ * the name, in the same place on a phone and a laptop (D&D Beyond's and Foundry's trackers
+ * mark the active combatant the same way on every viewport). The tag is the row's only
+ * copy of those words, so a screen reader reads it.
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -29,21 +29,23 @@ const row = (over: Partial<FightRow>): FightRow => ({
   ...over,
 });
 
-/** The phone tag under the name: its words, and whether a screen reader skips it. */
+/** The tag under the name: its words, and whether a screen reader skips it. */
 const tag = (container: HTMLElement) => {
   const el = container.querySelector(".f-row-main .f-fight-tag");
   return el ? { text: el.textContent, hidden: el.getAttribute("aria-hidden") } : null;
 };
 
-describe("a fight row's state on a phone", () => {
+describe("a fight row's state, on every screen", () => {
   it("the current row carries «Now» under its name", () => {
     const { container } = render(<FightLine row={row({ current: true })} />);
-    expect(tag(container)).toEqual({ text: "Now", hidden: "true" });
+    expect(tag(container)).toEqual({ text: "Now", hidden: null });
+    // one copy of the words: no second state column beside the HP
+    expect(container.querySelector(".f-fight-state")).toBeNull();
   });
 
   it("a hero who must roll carries «Must roll»", () => {
     const { container } = render(<FightLine row={row({ mustRoll: true })} />);
-    expect(tag(container)).toEqual({ text: "Must roll", hidden: "true" });
+    expect(tag(container)).toEqual({ text: "Must roll", hidden: null });
   });
 
   it("any other row carries no tag", () => {
@@ -51,10 +53,9 @@ describe("a fight row's state on a phone", () => {
     expect(tag(container)).toBeNull();
   });
 
-  it("the stylesheet shows the tag on a phone only", () => {
+  it("the stylesheet never hides the tag on a laptop", () => {
     const css = readFileSync(join(process.cwd(), "src/ui/ui.css"), "utf8");
-    expect(css).toMatch(
-      /@media \(min-width: 641px\) \{\s*\.fui \.f-fight-tag \{\s*display: none;/
-    );
+    expect(css).not.toMatch(/\.f-fight-tag \{\s*display: none;/);
+    expect(css).not.toMatch(/\.f-fight-state/);
   });
 });

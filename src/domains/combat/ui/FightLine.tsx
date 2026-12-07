@@ -85,10 +85,10 @@ export function FightLine({
             <span className="f-count">{"\u00a0×\u2060" + String(row.count)}</span>
           )}
         </div>
-        {/* the phone's tag under the name (D&D Beyond's and Foundry's trackers mark the
-            active line on every screen); the state column below says it to a reader */}
+        {/* whose turn it is, or who must roll: one tag under the name on every screen
+            (D&D Beyond's and Foundry's trackers mark the active line the same way) */}
         {(row.current || row.mustRoll) && (
-          <div className="f-fight-tag" aria-hidden="true">
+          <div className="f-fight-tag">
             <span className={row.current ? "f-now" : "f-must"}>
               {row.current ? t("fight.now") : t("fight.mustRoll")}
             </span>
@@ -119,10 +119,6 @@ export function FightLine({
         )}
         {action && <div className="f-fight-act">{action}</div>}
       </div>
-      <span className="f-fight-state">
-        {row.current && <span className="f-now">{t("fight.now")}</span>}
-        {row.mustRoll && <span className="f-must">{t("fight.mustRoll")}</span>}
-      </span>
       <span className="f-fight-hpcol">
         {ac !== null && (
           <span className="f-fight-ac">{`${t("stats.ac")} ${String(ac)}`}</span>
