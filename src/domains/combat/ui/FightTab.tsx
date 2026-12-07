@@ -20,7 +20,9 @@ import { MonsterZoneCast, MonsterZoneHits } from "@/domains/combat/ui/MonsterZon
 import { getMonster } from "@/data/monsters";
 import { RepeatSavePrompts } from "@/domains/combat/ui/RepeatSavePrompt";
 import { NextAttackNotes } from "@/domains/combat/ui/NextAttackNote";
+import { FightFoot } from "@/domains/combat/ui/FightFoot";
 import { FightLine, type FightLineDm } from "@/domains/combat/ui/FightLine";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { DmHitDialog } from "@/domains/combat/ui/DmHitDialog";
 import { useMonsterUses } from "@/domains/combat/ui/use-monster-uses";
 import { useMonsterActions } from "@/domains/combat/ui/use-monster-actions";
@@ -207,6 +209,8 @@ function LiveFight({
     locale
   );
   const suggest = controls.suggestEnd;
+  // a phone keeps the turn's actions in one sticky bar at the thumb (#1501)
+  const phone = useMediaQuery("(max-width: 640px)");
   // The DM's arrow keys pass the turn (→) and step it back (←), as on the classic screen.
   useTurnAdvanceShortcut({
     enabled: isDm && controls.pass,
@@ -270,32 +274,19 @@ function LiveFight({
               t("fight.fighters", { count: view.rows.length })
             )
           }
+          className="f-fight-pn"
           foot={
-            <>
-              {controls.pass && (
-                <Button kind="primary" wide icon="u-next" onClick={actions.pass}>
-                  {t("campaignHub.encounterNextTurn")}
-                </Button>
-              )}
-              {controls.back && (
-                <Button icon="u-back" onClick={actions.back}>
-                  {t("fight.back")}
-                </Button>
-              )}
-              {controls.roll && (
-                <Button onClick={actions.roll}>
-                  {t("campaignHub.encounterRollInitiative")}
-                </Button>
-              )}
-              {controls.rollMissing && (
-                <Button onClick={actions.rollMissing}>{t("fight.rollMissing")}</Button>
-              )}
-              {controls.end && (
-                <Button kind="quiet" onClick={() => endFight()}>
-                  {t("fight.end")}
-                </Button>
-              )}
-            </>
+            <FightFoot
+              phone={phone}
+              controls={controls}
+              actions={{
+                pass: actions.pass,
+                back: actions.back,
+                roll: actions.roll,
+                rollMissing: actions.rollMissing,
+                end: () => endFight(),
+              }}
+            />
           }
         >
           {rows.map((row) => (
@@ -453,8 +444,12 @@ function useDmTools(
       { current: 0, max: 0 }
     );
     const label = t("fight.dm.hpFor", { name: row.name });
+    // one AC for the line, or none when its creatures differ
+    const acs = new Set(members.map((f) => f.ac));
+    const [onlyAc] = [...acs];
     return {
       hp,
+      ac: acs.size === 1 && onlyAc !== undefined && onlyAc > 0 ? onlyAc : null,
       label,
       onHp: () => setHitting(row.ids),
       // a monster's number, or a hero's d20 for a player without the app

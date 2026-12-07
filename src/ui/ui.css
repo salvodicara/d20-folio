@@ -8343,3 +8343,81 @@
     order: -1;
   }
 }
+
+/* #1499: whose turn it is and who must roll, as a tag under the name on a phone (the
+   laptop's state column says it beside the HP; on a phone that column is for readers) */
+.fui .f-fight-tag {
+  display: flex;
+}
+@media (max-width: 640px) {
+  .fui .f-fight > .f-row-main > .f-fight-tag {
+    grid-column: 3;
+  }
+}
+@media (min-width: 641px) {
+  .fui .f-fight-tag {
+    display: none;
+  }
+}
+
+/* #1501: on a phone the fight's foot is one sticky bar at the thumb (Foundry's tracker
+   pins previous and next at its foot): «‹», the lit action, «⋮» for the rarer ones */
+@media (max-width: 640px) {
+  .fui .f-fight-pn > .f-pn-foot {
+    position: sticky;
+    bottom: 0;
+    z-index: 3;
+    display: block;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--line-strong);
+    background: var(--panel-bottom);
+    box-shadow: 0 -8px 24px var(--shade-80);
+  }
+  .fui .f-fight-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .fui .f-fight-bar > .f-btn.f-wide {
+    flex: 1;
+    min-width: 0;
+  }
+  .fui .f-fight-bar-icon {
+    flex: none;
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+}
+
+/* #1502: the header's fight flag keeps «Tira!» on a phone while a roll is owed */
+.fui .f-pip-short {
+  display: none;
+}
+@media (max-width: 640px) {
+  .fui .f-pip-short {
+    display: inline;
+    padding-right: 6px;
+    color: var(--gold-hi);
+    font-weight: 600;
+  }
+}
+
+/* #1500: Armor Class beside the HP on every fight line (D&D Beyond's and Foundry's
+   trackers), a quiet second line under the HP so the column keeps its width */
+.fui .f-fight-hpcol {
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+.fui .f-fight-ac {
+  order: 2;
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  white-space: nowrap;
+}
+/* a target chip's AC after its name: a quiet suffix */
+.fui .f-chip-ac {
+  margin-left: 6px;
+  color: var(--muted);
+}
