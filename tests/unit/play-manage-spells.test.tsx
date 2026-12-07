@@ -215,7 +215,7 @@ describe("removing a spell from «Your spells»", () => {
     const dialog = yours();
     expect(within(dialog).queryByRole("button", { name: "Remove: Shield" })).toBeNull();
     const row = within(dialog).getByText("Shield").closest(".f-add-row") as HTMLElement;
-    expect(within(row).getByText("always prepared")).toBeTruthy();
+    expect(row).toHaveTextContent("always prepared");
   });
 
   it("a spell a feature's choice picked stays: the new screen cannot re-pick it yet", () => {
@@ -223,7 +223,7 @@ describe("removing a spell from «Your spells»", () => {
     const dialog = yours();
     expect(within(dialog).queryByRole("button", { name: "Remove: Sleep" })).toBeNull();
     const row = within(dialog).getByText("Sleep").closest(".f-add-row") as HTMLElement;
-    expect(within(row).getByText("from a feature")).toBeTruthy();
+    expect(row).toHaveTextContent("from a feature");
   });
 
   it("an add's undo takes back that spell only, with a later remove still in place", () => {

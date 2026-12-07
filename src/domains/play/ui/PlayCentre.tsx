@@ -629,6 +629,8 @@ function SpellsPane({
             ? t("spells.cantrips")
             : t("spells.level", { level: f });
   const keep = (level: number, spell: PlaySpell) =>
+    filters.length <= 2 ||
+    !filters.includes(filter) ||
     filter === "all" ||
     filter === level ||
     (filter === "ritual" && spell.row.ritual) ||
@@ -685,13 +687,16 @@ function SpellsPane({
           {manage}
         </div>
       )}
-      <Filters label={t("play.filterLabel")}>
-        {filters.map((f) => (
-          <Chip key={String(f)} pressed={filter === f} onClick={() => setFilter(f)}>
-            {filterLabel(f)}
-          </Chip>
-        ))}
-      </Filters>
+      {/* «Tutto» and one other chip would filter nothing: no chips then */}
+      {filters.length > 2 && (
+        <Filters label={t("play.filterLabel")}>
+          {filters.map((f) => (
+            <Chip key={String(f)} pressed={filter === f} onClick={() => setFilter(f)}>
+              {filterLabel(f)}
+            </Chip>
+          ))}
+        </Filters>
+      )}
       <div className="f-act-table">
         <TableHead />
         {view.groups.map(({ level, slots, spells }) => {

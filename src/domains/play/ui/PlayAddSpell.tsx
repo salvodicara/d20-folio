@@ -142,7 +142,7 @@ export function PlayAddSpell({
                   </Button>
                 ) : (
                   <Button
-                    kind="ghost"
+                    kind="quiet"
                     aria-label={`${t("common.add")}: ${name}`}
                     onClick={() => add(s)}
                   >

@@ -103,7 +103,7 @@ export function PlayPrepare({
   const mineRef = useRef<HTMLDivElement>(null);
   // the classic sheet's delete: the spell leaves the list; undo puts it back in place
   const remove = (idx: number, name: string) => {
-    mineRef.current?.focus();
+    mineRef.current?.focus({ preventScroll: true });
     registerUndoableToast(
       { message: t("play.spells.removedToast", { name }) },
       () => {
@@ -203,20 +203,24 @@ export function PlayPrepare({
                 </span>
                 <span className="f-row-main">
                   <span className="f-row-t">{s.name}</span>
+                  {/* why it stays reads as a fact of the spell, as on «Preparati» */}
                   <span className="f-row-s">
-                    {pick.get(s.spellId ?? "")?.levelLine ??
-                      (level === 0 ? t("spells.cantrip") : t("spells.level", { level }))}
+                    {[
+                      pick.get(s.spellId ?? "")?.levelLine ??
+                        (level === 0
+                          ? t("spells.cantrip")
+                          : t("spells.level", { level })),
+                      s.kept === "always"
+                        ? t("play.spells.always")
+                        : s.kept === "feature"
+                          ? t("play.spells.fromFeature")
+                          : null,
+                    ]
+                      .filter(Boolean)
+                      .join(" · ")}
                   </span>
                 </span>
-                {s.kept ? (
-                  <span className="f-quiet">
-                    {t(
-                      s.kept === "always"
-                        ? "play.spells.always"
-                        : "play.spells.fromFeature"
-                    )}
-                  </span>
-                ) : (
+                {!s.kept && (
                   <Button
                     kind="quiet"
                     aria-label={`${t("common.remove")}: ${s.name}`}
@@ -264,7 +268,7 @@ export function PlayPrepare({
             <span className="f-lbl">{t("spells.level", { level })}</span>
             <div className="f-choices">
               {spells.map((s) => (
-                <div key={s.idx} className="f-prep">
+                <div key={s.idx} className="f-prep" data-always={s.always || undefined}>
                   <Choice
                     on={s.prepared}
                     disabled={s.always || !canFlip(s.idx)}
