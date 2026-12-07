@@ -18,7 +18,10 @@ import { PlayCheck } from "@/domains/play/ui/PlayCheck";
 import { AfterHitNote } from "@/domains/play/ui/PlayAfterHit";
 import { useAfterHitStore } from "@/domains/play/after-hit-store";
 import { ensureSrdKind } from "@/i18n";
-import { aggregateCharacterGrants } from "@/lib/aggregate-character";
+import { aggregateCharacterGrants, effectiveConditions } from "@/lib/aggregate-character";
+import { resolveConditionEffects } from "@/lib/condition-effects";
+import { conditionFactsFor } from "@/lib/condition-sources";
+import { conditionLabel } from "@/lib/views/tracker-view";
 import { FIND_FAMILIAR_SPELL_ID } from "@/lib/familiar-ids";
 
 import { OtherReactionRow, ReadiedNote } from "@/domains/play/ui/PlayReactionExtras";
@@ -759,12 +762,22 @@ function TurnStrip({
     dashesThisTurn,
     extraMovementFt,
   });
+  // what the active conditions forbid (Unconscious at 0 HP): struck in the strip, and
+  // the first such condition named in its title (#1478)
+  const conditions = effectiveConditions(doc);
+  const conditionFacts = conditionFactsFor(doc);
+  const effects = resolveConditionEffects(conditions, conditionFacts);
+  const forbidding = conditions.find((id) => {
+    const one = resolveConditionEffects([id], conditionFacts);
+    return one.blockedSlots.size > 0 || one.speedZero;
+  });
   const slots = turnBarView({
     mode: fight || (solo.active && !campaign) ? "combat" : "exploration",
     selected,
     budget,
     reaction: { used: reactionUsed },
     movement: { usedFt: movementUsedFt, speedFt },
+    forbids: { slots: effects.blockedSlots, speedZero: effects.speedZero },
   });
   const title = !fight
     ? solo.active && !campaign
@@ -778,6 +791,9 @@ function TurnStrip({
       ]
         .filter(Boolean)
         .join(" · ");
+  const shownTitle = forbidding
+    ? [title, conditionLabel(forbidding, locale)].join(" · ")
+    : title;
   const slotLabel = (s: TurnBarSlot) =>
     s.kind === "move"
       ? localeDistance(Math.max(0, s.budget - s.used), locale)
@@ -785,13 +801,14 @@ function TurnStrip({
   return (
     <>
       <div className="f-turn" data-fight={fight ? "" : undefined}>
-        <b className="f-turn-t">{title}</b>
+        <b className="f-turn-t">{shownTitle}</b>
         <ul className="f-turn-slots">
           {slots.map((s) => (
             <li
               key={s.kind}
               data-kind={s.kind}
               data-spent={s.state === "spent" || undefined}
+              data-blocked={s.state === "blocked" || undefined}
             >
               <i aria-hidden="true" />
               {slotLabel(s)}
