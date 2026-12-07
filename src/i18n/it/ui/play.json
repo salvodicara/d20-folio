@@ -174,8 +174,9 @@
       "mine": "I tuoi",
       "removedToast": "Incantesimo rimosso: {{name}}",
       "emptyTitle": "Nessun incantesimo per ora",
-      "empty": "Se un talento, un oggetto magico o la tua specie te ne danno uno, aggiungilo qui.",
-      "tabPrepared": "Preparati"
+      "empty": "Gli incantesimi della tua classe, di un talento o di un oggetto magico si aggiungono qui.",
+      "tabPrepared": "Preparati",
+      "fromFeature": "da un privilegio"
     },
     "inv": {
       "pack": "Zaino",

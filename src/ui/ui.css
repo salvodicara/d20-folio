@@ -4318,6 +4318,10 @@
   justify-content: space-between;
   gap: 8px 16px;
 }
+/* no casting numbers (a Fighter with a feat's spell): the button keeps its place */
+.fui .f-spell-head[data-only] {
+  justify-content: flex-end;
+}
 /* The item's name and the coin row open their panes (D&D Beyond: tap the row): the
    text stays as it was; the pointer and the hover say it opens. */
 .fui button.f-row-open,

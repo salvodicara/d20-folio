@@ -5,7 +5,7 @@
  * are prepared against the most; every spell on the sheet, each removable with undo
  * (a spell a subclass always prepares stays); and the spells to add.
  */
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import {
@@ -99,8 +99,11 @@ export function PlayPrepare({
       if (start.has(idx) !== preparedNow.has(idx)) flip(idx);
     onClose();
   };
+  // the list keeps the focus when the row it was on goes
+  const mineRef = useRef<HTMLDivElement>(null);
   // the classic sheet's delete: the spell leaves the list; undo puts it back in place
-  const remove = (idx: number, name: string) =>
+  const remove = (idx: number, name: string) => {
+    mineRef.current?.focus();
     registerUndoableToast(
       { message: t("play.spells.removedToast", { name }) },
       () => {
@@ -123,6 +126,7 @@ export function PlayPrepare({
       },
       { turnScoped: false }
     );
+  };
   const via = (idx: number, classId: string) => {
     const store = useCharacterStore.getState();
     const live = store.character;
@@ -182,7 +186,7 @@ export function PlayPrepare({
     if (known.length === 0)
       return <p className="f-quiet">{t("play.spells.emptyTitle")}</p>;
     return (
-      <div className="f-add-list">
+      <div ref={mineRef} className="f-add-list" tabIndex={-1}>
         {known.map(({ level, spells }) => (
           <div key={level} className="f-ask">
             <span className="f-lbl">
@@ -199,10 +203,19 @@ export function PlayPrepare({
                 </span>
                 <span className="f-row-main">
                   <span className="f-row-t">{s.name}</span>
-                  <span className="f-row-s">{pick.get(s.spellId ?? "")?.levelLine}</span>
+                  <span className="f-row-s">
+                    {pick.get(s.spellId ?? "")?.levelLine ??
+                      (level === 0 ? t("spells.cantrip") : t("spells.level", { level }))}
+                  </span>
                 </span>
-                {s.always ? (
-                  <span className="f-quiet">{t("play.spells.always")}</span>
+                {s.kept ? (
+                  <span className="f-quiet">
+                    {t(
+                      s.kept === "always"
+                        ? "play.spells.always"
+                        : "play.spells.fromFeature"
+                    )}
+                  </span>
                 ) : (
                   <Button
                     kind="quiet"

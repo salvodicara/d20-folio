@@ -162,8 +162,9 @@ export interface KnownSpell {
   name: string;
   spellId: string | null;
   school: SpellSchool | null;
-  /** A subclass or a grant always prepares it: it comes back, so it stays. */
-  always: boolean;
+  /** Why it has no remove: a subclass or a grant always prepares it (the sheet
+   *  puts it back), or a feature's spell choice picked it (no repair here yet). */
+  kept: "always" | "feature" | null;
 }
 
 /** «I tuoi incantesimi»: every spell on the sheet, cantrips first, by level, each by
@@ -183,11 +184,20 @@ export function knownSpells(
           name: card.name,
           spellId: card.data?.id ?? null,
           school: card.data?.school ?? null,
-          always: card.isAlwaysPrepared,
+          kept: card.isAlwaysPrepared
+            ? ("always" as const)
+            : refGrantedBy(doc, card.idx)
+              ? ("feature" as const)
+              : null,
         }))
         .sort((x, y) => collator.compare(x.name, y.name)),
     }))
     .filter((g) => g.spells.length > 0);
+}
+
+function refGrantedBy(doc: CharacterDoc, idx: number): string | undefined {
+  const ref = doc.character.spells[idx];
+  return ref && !("custom" in ref) ? ref.grantedBy : undefined;
 }
 
 /** The classes a shared spell may come through, when two or more of the character's

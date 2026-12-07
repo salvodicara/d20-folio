@@ -680,7 +680,11 @@ function SpellsPane({
           {manage}
         </div>
       )}
-      {!summary && manage && <div className="f-spell-head">{manage}</div>}
+      {!summary && manage && (
+        <div className="f-spell-head" data-only="">
+          {manage}
+        </div>
+      )}
       <Filters label={t("play.filterLabel")}>
         {filters.map((f) => (
           <Chip key={String(f)} pressed={filter === f} onClick={() => setFilter(f)}>

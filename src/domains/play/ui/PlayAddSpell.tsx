@@ -72,13 +72,19 @@ export function PlayAddSpell({
         const before = useCharacterStore.getState().character;
         if (!before) return null;
         picker.add(s);
-        // Undo puts the spell list back as it was before the add.
+        // Undo takes that spell back out, and nothing else: a remove made since
+        // keeps its own undo.
         return () => {
           const now = useCharacterStore.getState().character;
           if (!now) return;
           useCharacterStore.getState().setCharacter({
             ...now,
-            character: { ...now.character, spells: before.character.spells },
+            character: {
+              ...now.character,
+              spells: now.character.spells.filter(
+                (x) => !("srdId" in x) || x.srdId !== s.id
+              ),
+            },
           });
         };
       },

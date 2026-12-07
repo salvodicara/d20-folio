@@ -174,8 +174,9 @@
       "mine": "Your spells",
       "removedToast": "Spell removed: {{name}}",
       "emptyTitle": "No spells yet",
-      "empty": "If a feat, a magic item or your species gives you one, add it here.",
-      "tabPrepared": "Prepared"
+      "empty": "Spells from your class, a feat or a magic item are added here.",
+      "tabPrepared": "Prepared",
+      "fromFeature": "from a feature"
     },
     "inv": {
       "pack": "Pack",

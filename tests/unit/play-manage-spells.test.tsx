@@ -95,7 +95,7 @@ describe("a character with no spellcasting class (a Fighter)", () => {
     );
   });
 
-  it("adds a level 1 spell with no slots, and it casts (nothing to prepare)", () => {
+  it("adds a level 1 spell with no slots; it is never held back as unprepared", () => {
     mount();
     const dialog = openManage();
     fireEvent.click(within(dialog).getByRole("tab", { name: "Add" }));
@@ -110,10 +110,37 @@ describe("a character with no spellcasting class (a Fighter)", () => {
       "true"
     );
     fireEvent.click(within(dialog).getByRole("button", { name: "Done" }));
+    // nothing to prepare: its row carries no «not prepared»; with no slot to spend,
+    // its button waits for one (a feat's free cast or a slot)
     expect(screen.queryByText("not prepared")).toBeNull();
-    expect(
-      screen.getByRole("button", { name: /^(Cast|React|Used): Shield/ })
-    ).toBeTruthy();
+    expect(screen.getByRole("button", { name: "React: Shield" })).toHaveAttribute(
+      "aria-disabled",
+      "true"
+    );
+  });
+
+  it("adds a custom spell, lists it in «Your spells», removes it and undo keeps its id", () => {
+    mount();
+    const dialog = openManage();
+    fireEvent.click(within(dialog).getByRole("button", { name: "Custom spell" }));
+    fireEvent.change(within(dialog).getByRole("textbox", { name: "Name" }), {
+      target: { value: "Ember Ward" },
+    });
+    fireEvent.change(within(dialog).getByRole("textbox", { name: "Description" }), {
+      target: { value: "A ward of embers." },
+    });
+    fireEvent.click(within(dialog).getByRole("button", { name: "Add the spell" }));
+    const added = live().character.spells[0];
+    expect(added).toEqual(expect.objectContaining({ custom: true, name: "Ember Ward" }));
+    fireEvent.click(within(dialog).getByRole("tab", { name: "Your spells" }));
+    const row = within(dialog)
+      .getByText("Ember Ward")
+      .closest(".f-add-row") as HTMLElement;
+    expect(within(row).getByText("Level 1")).toBeTruthy();
+    fireEvent.click(within(row).getByRole("button", { name: "Remove: Ember Ward" }));
+    expect(live().character.spells).toEqual([]);
+    expect(useUndoStore.getState().undo()).toBe(true);
+    expect(live().character.spells).toEqual([added]);
   });
 
   it("a read-only sheet with no spells shows no Spells tab", () => {
@@ -126,6 +153,8 @@ describe("a character with no spellcasting class (a Fighter)", () => {
 describe("removing a spell from «Your spells»", () => {
   const always = { srdId: "shield", prepared: true, alwaysPrepared: true } as const;
   const missile = { srdId: "magic-missile", prepared: true, notes: "my favourite" };
+  // a spell a feature's spell choice picked (a School Savant addition)
+  const picked = { srdId: "sleep", prepared: false, grantedBy: "school-savant" };
   beforeEach(() => {
     const doc = makeCharacterDoc({ classId: "wizard", level: 3 });
     doc.id = "wiz";
@@ -136,7 +165,7 @@ describe("removing a spell from «Your spells»", () => {
       saveDCOverride: null,
       attackBonusOverride: null,
     };
-    doc.character.spells = [{ srdId: "fire-bolt" }, missile, always];
+    doc.character.spells = [{ srdId: "fire-bolt" }, missile, always, picked];
     doc.character.spellSlots = [
       { level: 1, total: 4 },
       { level: 2, total: 2 },
@@ -169,12 +198,13 @@ describe("removing a spell from «Your spells»", () => {
     expect(live().character.spells.map((s) => ("srdId" in s ? s.srdId : ""))).toEqual([
       "fire-bolt",
       "shield",
+      "sleep",
     ]);
     expect(within(dialog).queryByText("Magic Missile")).toBeNull();
     expect(useUndoStore.getState().undo()).toBe(true);
     // the same spell, its notes and flags, at the same place
     expect(live().character.spells[1]).toEqual(missile);
-    expect(live().character.spells).toHaveLength(3);
+    expect(live().character.spells).toHaveLength(4);
   });
 
   it("a spell the subclass always prepares cannot be removed and says why", () => {
@@ -183,5 +213,35 @@ describe("removing a spell from «Your spells»", () => {
     expect(within(dialog).queryByRole("button", { name: "Remove: Shield" })).toBeNull();
     const row = within(dialog).getByText("Shield").closest(".f-add-row") as HTMLElement;
     expect(within(row).getByText("always prepared")).toBeTruthy();
+  });
+
+  it("a spell a feature's choice picked stays: the new screen cannot re-pick it yet", () => {
+    mount();
+    const dialog = yours();
+    expect(within(dialog).queryByRole("button", { name: "Remove: Sleep" })).toBeNull();
+    const row = within(dialog).getByText("Sleep").closest(".f-add-row") as HTMLElement;
+    expect(within(row).getByText("from a feature")).toBeTruthy();
+  });
+
+  it("an add's undo takes back that spell only, with a later remove still in place", () => {
+    mount();
+    const dialog = yours();
+    fireEvent.click(within(dialog).getByRole("tab", { name: "Add" }));
+    fireEvent.change(within(dialog).getByRole("searchbox", { name: "Search spells" }), {
+      target: { value: "misty step" },
+    });
+    fireEvent.click(within(dialog).getByRole("button", { name: "Add: Misty Step" }));
+    const addId = useUndoStore.getState().past.at(-1)?.id;
+    fireEvent.click(within(dialog).getByRole("tab", { name: "Your spells" }));
+    fireEvent.click(
+      within(dialog).getByRole("button", { name: "Remove: Magic Missile" })
+    );
+    // the add's own toast «Annulla», pressed after the remove
+    expect(useUndoStore.getState().undo(addId)).toBe(true);
+    expect(live().character.spells.map((s) => ("srdId" in s ? s.srdId : ""))).toEqual([
+      "fire-bolt",
+      "shield",
+      "sleep",
+    ]);
   });
 });
