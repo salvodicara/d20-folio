@@ -58,7 +58,12 @@ import type { CharacterDoc, LogEntry } from "@/types/character";
 import type { CombatState, CombatPersistence } from "@/types/combat-state";
 import { effectiveAC, effectiveMaxHp } from "@/lib/aggregate-character";
 import { DEV_BYPASS_AUTH as IMPORTED_DEV_BYPASS_AUTH } from "@/lib/dev-bypass";
-import { MOCK_CHARACTER, MOCK_COMBAT_ROUND } from "@/lib/mock";
+import {
+  MOCK_CHARACTER,
+  MOCK_COMBAT_ROUND,
+  MOCK_SHOWCASE_CHARACTER,
+  MOCK_SHOWCASE_ID,
+} from "@/lib/mock";
 import { isDevFixtureId, loadDevFixture } from "@/lib/dev-fixtures";
 import { isDevScenarioRouteId } from "@/lib/dev-scenario-id";
 import { closeShapeGate, settleShapeGateRescue } from "@/lib/shape-gate";
@@ -438,7 +443,12 @@ export function useCharacterSubscription(characterId: string | undefined): void 
         });
         return cleanup;
       }
-      activate({ ...MOCK_CHARACTER, id }, MOCK_COMBAT_ROUND);
+      // the coherent showcase Lyra the frames use (`mock-lyra`); every other id keeps
+      // the tests' mock
+      activate(
+        id === MOCK_SHOWCASE_ID ? MOCK_SHOWCASE_CHARACTER : { ...MOCK_CHARACTER, id },
+        MOCK_COMBAT_ROUND
+      );
       return cleanup;
     }
 

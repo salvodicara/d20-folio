@@ -419,7 +419,7 @@ function devEncounterInitSeed(): Record<string, number> {
     // player's own roll) slots them in with their real bonuses.
     return {};
   if (mode !== "begun") return {};
-  return { "member-bren": 8, "member-mara": 6 };
+  return { "member-bren": 4, "member-mara": 6 };
 }
 
 export function makeDevCampaign(id: string = DEV_CAMPAIGN_ID): CampaignDoc {
@@ -497,7 +497,7 @@ export function makeDevCampaign(id: string = DEV_CAMPAIGN_ID): CampaignDoc {
       // Attached means the id AND the party snapshot (`isAttached`), as
       // `attachCharacter` writes them: with the id alone, a roll into the fight is refused.
       "mock-uid": {
-        displayName: "Ottavio",
+        displayName: "Teodoro",
         role: "dm",
         ...(typeof window !== "undefined" &&
         window.localStorage.getItem("d20-dev-attached") === "1"
@@ -720,7 +720,7 @@ export function devPipMode(): DevPipMode | null {
 function devPcEntry(state: PipState, round: number, actorName: string | null): PipEntry {
   return {
     campaignId: "mock-1",
-    campaignName: "The Starless Keep",
+    campaignName: L("The Starless Keep", "La Rocca Senza Stelle"),
     role: "pc",
     state,
     round,
@@ -753,7 +753,7 @@ export function makeDevPip(mode: DevPipMode | null): PipModel | null {
         entries: [
           {
             campaignId: "mock-1",
-            campaignName: "The Starless Keep",
+            campaignName: L("The Starless Keep", "La Rocca Senza Stelle"),
             role: "dm",
             state: "actor-turn",
             round: 3,
@@ -1040,7 +1040,7 @@ function pipScenarioCampaign(id: keyof typeof DEV_PIP_EPOCHS, name: string): Cam
     dmUid: "pip-dm", // mock-uid is a pure PLAYER here (its own roll to make)
     members: ["pip-dm", "mock-uid"],
     memberDetails: {
-      "pip-dm": { displayName: "GM", characterId: null, role: "dm" },
+      "pip-dm": { displayName: "Elia", characterId: null, role: "dm" },
       // B32 — a realistic display name, never the raw English "You" (which leaked
       // untranslated Italian-locale text via `campaignHub.narratedBy`).
       "mock-uid": {
@@ -1098,13 +1098,26 @@ export function makeDevPipCampaigns(
     case null:
       return null;
     case "fresh":
-      return [pipScenarioCampaign("pip-fresh", "The Starless Keep")];
+      return [
+        pipScenarioCampaign("pip-fresh", L("The Starless Keep", "La Rocca Senza Stelle")),
+      ];
     case "rolled":
-      return [pipScenarioCampaign("pip-rolled", "The Starless Keep")];
+      return [
+        pipScenarioCampaign(
+          "pip-rolled",
+          L("The Starless Keep", "La Rocca Senza Stelle")
+        ),
+      ];
     case "multi":
       return [
-        pipScenarioCampaign("pip-multi-a", "The Starless Keep"),
-        pipScenarioCampaign("pip-multi-b", "Shadows over Thornhollow"),
+        pipScenarioCampaign(
+          "pip-multi-a",
+          L("The Starless Keep", "La Rocca Senza Stelle")
+        ),
+        pipScenarioCampaign(
+          "pip-multi-b",
+          L("Shadows over Thornhollow", "Ombre su Valrovo")
+        ),
       ];
   }
 }
@@ -1279,7 +1292,8 @@ function makeDevEncounter(mode: EncounterDemoMode): CampaignDoc["encounter"] {
     currentCombatantId: gathering ? null : "pc-member-mara",
     // The FROZEN turn order is set ONLY once turns begin; gathering leaves it unset (Begin
     // sorts the live order fresh). Begun: Shadow(16) · Goblin(14) · Boss(12) · then the
-    // rolled PCs by initiative, current on Coralino (last) so Next wraps the round.
+    // rolled PCs by their totals (the bard 9, the paladin 7), current on the bard, so the
+    // list reads in real initiative order and Next passes to the paladin.
     ...(gathering
       ? {}
       : {
@@ -1287,8 +1301,8 @@ function makeDevEncounter(mode: EncounterDemoMode): CampaignDoc["encounter"] {
             "monster-3",
             "monster-1",
             "monster-2",
-            "pc-member-bren",
             "pc-member-mara",
+            "pc-member-bren",
           ],
         }),
     nextMonsterOrdinal: 4,
