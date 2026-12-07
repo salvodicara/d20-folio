@@ -117,6 +117,9 @@ describe("a character with no spellcasting class (a Fighter)", () => {
       "aria-disabled",
       "true"
     );
+    // and its row says why, as every other blocked action does
+    const row = screen.getByRole("button", { name: "React: Shield" }).closest(".f-act");
+    expect(row).toHaveTextContent("No slot: needs a spell slot or a free cast");
   });
 
   it("adds a custom spell, lists it in «Your spells», removes it and undo keeps its id", () => {

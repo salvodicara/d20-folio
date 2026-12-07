@@ -398,6 +398,7 @@
     "riderInfoAria": "About {{rider}}",
     "blockedReasonStunned": "Stunned",
     "blockedReasonNoUses": "No uses left",
+    "blockedReasonNoSlot": "No slot: needs a spell slot or a free cast",
     "blockedReasonNoConcentration": "Can't concentrate",
     "blockedReasonSpellcasting": "An active state prevents spellcasting",
     "blockedReasonHeavyArmor": "Heavy armor prevents this state",

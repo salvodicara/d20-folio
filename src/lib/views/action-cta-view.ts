@@ -38,6 +38,9 @@ export type ActionBlockReason =
   | {
       kind:
         | "no-uses"
+        /** A spell with no way to cast it now: no slot left (or none at all) and no
+         *  free cast. */
+        | "no-slot"
         | "prerequisite-action"
         | "prerequisite-category"
         | "per-turn-limit"
@@ -167,7 +170,7 @@ export function actionBlockReason(
     const blocker = spellcastingBlocker(doc, action.spellId);
     if (blocker === "form") return { kind: "in-form" };
     if (blocker === "state") return { kind: "spellcasting-blocked" };
-    if (depleted) return { kind: "no-uses" };
+    if (depleted) return { kind: "no-slot" };
     // a slot a condition forbids (Unconscious): the reason line, as on a weapon row
     return action.type === "free" ? null : conditionReason(action.type, conditions);
   }
@@ -304,7 +307,8 @@ export function actionCtaView(
       const spell = action.source === "spell";
       const committed = !spell && turn.reactionUsedId === action.id;
       const slotFull = !spell && turn.reactionUsed;
-      const reason = actionBlockReason(doc, action, turn, conditions, false);
+      // a spell reaction with no slot says so (Shield on a sheet with none left)
+      const reason = actionBlockReason(doc, action, turn, conditions, spell && depleted);
       out.set(action.id, {
         hidden: false,
         verb: "react",
@@ -427,6 +431,8 @@ export function blockReasonLine(
   switch (reason.kind) {
     case "no-uses":
       return t("combat.blockedReasonNoUses");
+    case "no-slot":
+      return t("combat.blockedReasonNoSlot");
     case "prerequisite-action":
       return t("combat.blockedReasonPrerequisiteAction");
     case "prerequisite-category":
