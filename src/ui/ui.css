@@ -3129,6 +3129,14 @@
   margin: 2px 0 0;
   color: var(--text);
 }
+/* «Gestisci competenze»: one list, its label, what is had, then the search to add */
+.fui .f-prof-set {
+  display: grid;
+  gap: 8px;
+}
+.fui .f-prof-set > h3 {
+  margin: 0;
+}
 @media (max-width: 640px) {
   .fui .f-act {
     grid-template-columns: minmax(0, 1fr) 96px;
