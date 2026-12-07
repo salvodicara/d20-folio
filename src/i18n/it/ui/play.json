@@ -170,7 +170,12 @@
       "copyPay": "Copia e paga {{gp}} mo",
       "copyShort": "Oro e platino non bastano.",
       "copyUnpaid": "Copia senza pagare (deciso dal master)",
-      "copiedToast": "Copiato nel libro: {{name}}"
+      "copiedToast": "Copiato nel libro: {{name}}",
+      "mine": "I tuoi",
+      "removedToast": "Incantesimo rimosso: {{name}}",
+      "emptyTitle": "Nessun incantesimo per ora",
+      "empty": "Se un talento, un oggetto magico o la tua specie te ne danno uno, aggiungilo qui.",
+      "tabPrepared": "Preparati"
     },
     "inv": {
       "pack": "Zaino",

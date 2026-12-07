@@ -170,7 +170,12 @@
       "copyPay": "Copy and pay {{gp}} gp",
       "copyShort": "Your gold and platinum don't cover it.",
       "copyUnpaid": "Copy without paying (DM's call)",
-      "copiedToast": "Copied into your spellbook: {{name}}"
+      "copiedToast": "Copied into your spellbook: {{name}}",
+      "mine": "Your spells",
+      "removedToast": "Spell removed: {{name}}",
+      "emptyTitle": "No spells yet",
+      "empty": "If a feat, a magic item or your species gives you one, add it here.",
+      "tabPrepared": "Prepared"
     },
     "inv": {
       "pack": "Pack",

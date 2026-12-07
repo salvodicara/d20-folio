@@ -60,7 +60,10 @@ export function PlayAddSpell({
       .filter((slot) => slot.total > 0)
       .map((slot) => slot.level)
   );
-  const castable = picker.filtered.filter((s) => s.level <= maxLevel);
+  // No slot at all (a Fighter with a feat's or an item's spell): every level, as the
+  // classic sheet offers.
+  const castable =
+    maxLevel > 0 ? picker.filtered.filter((s) => s.level <= maxLevel) : picker.filtered;
   const nameOf = (s: Spell) => spellSpec.nameText(s, picker.ctx).find(Boolean) ?? s.id;
   const add = (s: Spell) =>
     registerUndoableToast(

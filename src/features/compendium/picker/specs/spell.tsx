@@ -8,6 +8,7 @@
 
 import { AlertTriangle } from "lucide-react";
 import { FolioSpellIcon } from "@/components/shared/folio-icons";
+import { classTables } from "@/data/classes";
 import { spells } from "@/data/spells";
 import { primaryClassId, primarySubclassId } from "@/lib/classes";
 import { getSubclassSpellcasting } from "@/lib/subclass-spellcasting";
@@ -49,7 +50,10 @@ function subSpellFor(ctx: PickerCtx) {
 function spellListClass(ctx: PickerCtx): string {
   if (!ctx.character) return "";
   const charClass = primaryClassId(ctx.character.character);
-  return subSpellFor(ctx)?.spellList ?? charClass;
+  const sub = subSpellFor(ctx)?.spellList;
+  if (sub) return sub;
+  // A class that casts nothing (a Fighter with a feat's spell) has no list: all spells.
+  return classTables.find((c) => c.id === charClass)?.spellcasting ? charClass : "";
 }
 
 /** Resolve the active class filter: explicit value, else the casting list. */

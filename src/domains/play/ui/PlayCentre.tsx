@@ -221,10 +221,12 @@ export function PlayCentre({
   const setTab = onTab ?? setOwnTab;
   const turn = usePlayTurn(doc);
   const spells = playSpellsView(doc, locale, turn);
-  // A tab lands with its content: Spells only for a character with spells.
+  const readonly = useSheetReadonly();
+  // A tab lands with its content: Spells for a character with spells, and for its
+  // owner always (a feat or an item can give a Fighter a spell: added there).
   const items = [
     { id: "actions" as const, label: t("combat.actions") },
-    ...(spells.groups.length > 0
+    ...(spells.groups.length > 0 || !readonly
       ? [{ id: "spells" as const, label: t("character.tabs.spells") }]
       : []),
     { id: "inventory" as const, label: t("character.tabs.inventory") },
@@ -632,8 +634,31 @@ function SpellsPane({
     (filter === "ritual" && spell.row.ritual) ||
     (filter === "concentration" && spell.row.concentration);
   const summary = view.summary;
+  // D&D Beyond's «Manage Spells», for every character: add, remove, and prepare
+  const manage = readonly ? null : (
+    <Button aria-haspopup="dialog" onClick={() => setManaging(true)}>
+      {t("play.spells.manage")}
+    </Button>
+  );
+  const dialog = managing && (
+    <PlayPrepare doc={doc} locale={locale} onClose={() => setManaging(false)} />
+  );
+  // no spell yet: what the tab is for, and the way to add one (the window stays first
+  // in both, so adding the first spell keeps it open where it was)
+  if (view.groups.length === 0)
+    return (
+      <>
+        {dialog}
+        <div className="f-empty">
+          <b>{t("play.spells.emptyTitle")}</b>
+          <p>{t("play.spells.empty")}</p>
+          {manage}
+        </div>
+      </>
+    );
   return (
     <>
+      {dialog}
       {summary && (
         <div className="f-spell-head">
           <p className="f-spell-sum">
@@ -652,16 +677,10 @@ function SpellsPane({
               .filter(Boolean)
               .join("\u00a0· ")}
           </p>
-          {summary.prepared && !readonly && (
-            <Button aria-haspopup="dialog" onClick={() => setManaging(true)}>
-              {t("play.spells.manage")}
-            </Button>
-          )}
+          {manage}
         </div>
       )}
-      {managing && (
-        <PlayPrepare doc={doc} locale={locale} onClose={() => setManaging(false)} />
-      )}
+      {!summary && manage && <div className="f-spell-head">{manage}</div>}
       <Filters label={t("play.filterLabel")}>
         {filters.map((f) => (
           <Chip key={String(f)} pressed={filter === f} onClick={() => setFilter(f)}>
