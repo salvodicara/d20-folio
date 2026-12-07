@@ -541,6 +541,13 @@
       "species": "Tratti della specie",
       "none": "Ancora nessun privilegio.",
       "uses": "{{left}} usi rimasti su {{max}}"
+    },
+    "prof": {
+      "manage": "Gestisci competenze",
+      "find": "Aggiungi a {{list}}",
+      "addCustom": "Aggiungi «{{name}}»",
+      "lockedHint": "Quelle bloccate vengono dalla classe, dalla specie, dal background o da un talento.",
+      "toast": "Competenze aggiornate: {{name}}"
     }
   }
 }
