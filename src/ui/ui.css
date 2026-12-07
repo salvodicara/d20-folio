@@ -850,6 +850,15 @@
     inset: -7px 0;
   }
 }
+/* a monster's limited uses on a phone fight row: compact pills in a wrapping row */
+@media (max-width: 640px) {
+  .fui .f-fight .f-uses .f-chip {
+    min-height: 32px;
+    padding-block: 4px;
+    font-size: var(--fs-xs);
+    white-space: nowrap;
+  }
+}
 /* ---------- end of the chip family ---------- */
 
 /* ---------- fields ---------- */
@@ -8280,12 +8289,6 @@
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
-  }
-  .fui .f-fight .f-uses .f-chip {
-    min-height: 32px;
-    padding-block: 4px;
-    font-size: var(--fs-xs);
-    white-space: nowrap;
   }
 }
 /* a monster's chips, its Multiattack line and its uses keep one 8 px rhythm */
