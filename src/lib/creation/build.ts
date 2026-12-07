@@ -261,9 +261,10 @@ export function buildNewCharacter(
     applyChoicePicks(character, facts.choiceSlots, facts.choicePicks),
     draft.languagePicks
   );
-  // The class's own creation picks (style, Expertise, masteries, invocations)
+  // The class's own creation picks (style, Expertise, masteries, invocations, Metamagic)
   // land through the one writer level-up uses too.
-  const { weaponMasteries, invocations, fightingStyles, expertise } = draft.classPicks;
+  const { weaponMasteries, invocations, fightingStyles, expertise, metamagic } =
+    draft.classPicks;
   // A Champion created at 7+ holds two styles: each lands as its own feature.
   const picked = fightingStyles.reduce(
     (character, fightingStyle) =>
@@ -272,6 +273,7 @@ export function buildNewCharacter(
       expertise,
       weaponMasteries: weaponMasteries.length > 0 ? weaponMasteries : null,
       invocations,
+      metamagic,
     })
   );
   // The AC the sheet will show (the starting armor worn, shield, grants): the same
