@@ -14,19 +14,14 @@ import {
 import { getEquipment } from "@/data/equipment";
 import { asRaceId, backgroundNameById } from "@/data/srd-names";
 import type { BackgroundEquipmentOption } from "@/data/types";
-import {
-  getAlwaysPreparedFromGrants,
-  getExpandedSpellsThroughLevel,
-  injectExpandedSpells,
-} from "@/lib/expanded-spells";
+import { injectExpandedSpells } from "@/lib/expanded-spells";
 import { effectiveAC } from "@/lib/aggregate-character";
 import { applyClassPicks } from "@/lib/level-up-commit";
 import { applyChoicePicks } from "@/lib/feature-choices";
 import { applyLanguagePicks } from "@/lib/feat-language-choices";
 import { asAlignmentId } from "@/lib/lore-utils";
-import { deriveSpellSlots, highestSpellSlotLevel } from "@/lib/multiclass-slots";
+import { deriveSpellSlots } from "@/lib/multiclass-slots";
 import { nonEmptyString } from "@/lib/non-empty-string";
-import { resolveGrantSourcesForFeatures } from "@/lib/resolve-grant-sources";
 import { subclassSpellcastingState } from "@/lib/subclass-spellcasting";
 import type {
   CharacterData,
@@ -39,7 +34,8 @@ import type {
   SrdSpellRef,
   SrdWeaponRef,
 } from "@/types/character";
-import { creationFacts, draftGrantedFeatures, type CreationDraft } from "./draft";
+import { creationFacts, type CreationDraft } from "./draft";
+import { draftGrantedFeatures, draftGrantedSpells } from "./granted-spells";
 
 /** What a new character is created with (the fields `createCharacter` stores). */
 export type NewCharacterPayload = Pick<
@@ -146,17 +142,9 @@ export function buildNewCharacter(
     // A Wizard's book holds more than it prepares: the first picks are prepared.
     ...draft.spells.map((id, i) => ({ srdId: id, prepared: i < facts.preparedNeeded })),
   ];
-  spells = injectExpandedSpells(
-    spells,
-    getExpandedSpellsThroughLevel(draft.classId, subclassId, level)
-  );
-  spells = injectExpandedSpells(
-    spells,
-    getAlwaysPreparedFromGrants(
-      resolveGrantSourcesForFeatures(draftGrantedFeatures(draft, raceId)),
-      { level, maxSlotLevel: highestSpellSlotLevel([classEntry]) }
-    )
-  );
+  const grantedSpells = draftGrantedSpells(draft, raceId);
+  spells = injectExpandedSpells(spells, grantedSpells.expanded);
+  spells = injectExpandedSpells(spells, grantedSpells.granted);
 
   const character: CharacterData = {
     name,
