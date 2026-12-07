@@ -8427,9 +8427,15 @@
   align-items: center;
   gap: 4px 12px;
   min-height: 44px;
+  margin-top: 16px;
   padding: 8px 0;
+  border-bottom: 2px solid color-mix(in srgb, var(--line-strong) 40%, transparent);
   cursor: pointer;
   list-style: none;
+}
+.fui .f-act-common-t {
+  color: var(--white);
+  font: 600 var(--fs-md) / 1.45 var(--font-label);
 }
 .fui .f-act-common > summary::-webkit-details-marker {
   display: none;

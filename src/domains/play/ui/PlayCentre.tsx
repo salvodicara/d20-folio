@@ -348,7 +348,7 @@ function ActionsPane({
           <section className="f-act-group" data-group="common">
             <details className="f-act-common">
               <summary>
-                <span className="f-act-gh">{t("play.group.common")}</span>
+                <span className="f-act-common-t">{t("play.group.common")}</span>
                 <span className="f-act-common-names">
                   {common.map((r) => r.name).join(", ")}
                 </span>
