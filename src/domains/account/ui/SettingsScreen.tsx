@@ -51,8 +51,8 @@ export function SettingsScreen() {
           </div>
         </Panel>
         {/* #1233: the way back to the classic interface (and the player's saved choice);
-            an admin's until the go/no-go (coordinator, 2026-12-07). */}
-        {isAdmin && (
+            an admin's until the go/no-go (coordinator, 2026-12-07), and the way back for whoever is opted in: never a trap. */}
+        {(isAdmin || newUi.optedIn) && (
           <Panel color="abi" title={t("settings.newUi")}>
             <p className="f-help">{t("settings.newUiHelp")}</p>
             <div className="f-chips" role="group" aria-label={t("settings.newUi")}>

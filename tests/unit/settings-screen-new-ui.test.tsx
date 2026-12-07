@@ -28,6 +28,7 @@ import { SettingsScreen } from "@/domains/account/ui/SettingsScreen";
 beforeEach(() => {
   h.saveNewUi.mockClear();
   h.admin = true;
+  h.profile = { displayName: "Tester", newUi: true };
 });
 
 describe("new Settings screen: «Try the new interface»", () => {
@@ -45,9 +46,18 @@ describe("new Settings screen: «Try the new interface»", () => {
     expect(h.saveNewUi).toHaveBeenCalledWith("u1", false);
   });
 
-  it("a player who is not an admin does not see it, even when already opted in", () => {
+  it("a non-admin who opted in sees it, to switch back; once off, it is gone", () => {
     h.admin = false;
-    render(
+    const view = render(
+      <MemoryRouter>
+        <SettingsScreen />
+      </MemoryRouter>
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Classic" }));
+    expect(h.saveNewUi).toHaveBeenCalledWith("u1", false);
+    // the choice saved: no longer opted in, and not an admin
+    h.profile = { displayName: "Tester", newUi: false };
+    view.rerender(
       <MemoryRouter>
         <SettingsScreen />
       </MemoryRouter>

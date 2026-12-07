@@ -143,8 +143,8 @@ export function SettingsPage() {
             />
             {/* #1233: the per-player opt-in (GitHub's feature preview, Gmail's «Try the
                 new Gmail»): a choice that reloads the page into it, and back. An admin's
-                until the go/no-go (coordinator, 2026-12-07). */}
-            {isAdmin && (
+                until the go/no-go (coordinator, 2026-12-07), and the way back for whoever is opted in: never a trap. */}
+            {(isAdmin || newUi.optedIn) && (
               <SettingRow
                 icon={LayoutTemplate}
                 name={t("settings.newUi")}
