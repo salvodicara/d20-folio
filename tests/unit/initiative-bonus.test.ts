@@ -41,6 +41,23 @@ describe("computedInitiativeBonus", () => {
     expect(bonus(doc({ bgFeat: "alert", proficiencyBonusOverride: 4 }))).toBe(6);
   });
 
+  it("Alert a Criminal background implies counts with no stored feat (#1477)", () => {
+    // The feats list derives it from the background; Initiative must agree.
+    expect(bonus(doc({ background: "criminal", bgFeat: "" }))).toBe(5);
+    const d = doc({ background: "criminal", bgFeat: "" });
+    const parts = computedInitiativeBreakdown(
+      d.character,
+      aggregateCharacterGrants(d.character, d.session),
+      d.session.exhaustion
+    );
+    expect(breakdownTotal(parts)).toBe(5);
+  });
+
+  it("a stored Alert is never lost to a background that implies another feat", () => {
+    expect(bonus(doc({ background: "soldier", bgFeat: "alert" }))).toBe(5);
+    expect(bonus(doc({ background: "soldier", bgFeat: "" }))).toBe(2);
+  });
+
   it("exhaustion takes 2 per level", () => {
     expect(bonus(doc({}, 2))).toBe(-2);
   });

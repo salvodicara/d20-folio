@@ -113,6 +113,28 @@ export function deriveOriginFeats(input: {
 }
 
 /**
+ * Whether the character holds `featId`: stored as an Origin feat choice, in
+ * `features[]`, or implied by its background (a Criminal's Alert with no stored
+ * `bgFeat`, #1477). The background's feat is ADDED to what is stored, never in
+ * place of it, so the feats list and the numbers that read a feat (Alert's
+ * Initiative) always agree.
+ */
+export function characterHoldsFeat(
+  featId: string,
+  character: {
+    background?: string;
+    bgFeat?: string;
+    humanOriginFeat?: string;
+    features?: ReadonlyArray<SrdFeatureRef | { custom: unknown }>;
+  }
+): boolean {
+  if (character.humanOriginFeat === featId || character.bgFeat === featId) return true;
+  if ((character.features ?? []).some((f) => "srdId" in f && f.srdId === featId))
+    return true;
+  return deriveOriginFeats(character).some((ref) => ref.srdId === featId);
+}
+
+/**
  * Re-project the character's Origin feats into `features[]` from the current
  * build CHOICES (background · `bgFeat` · species · `humanOriginFeat`). The CHOICE
  * is the single source of truth; `features[]` is the materialized view every
