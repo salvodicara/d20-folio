@@ -470,8 +470,12 @@ export function PlaySheet({
             onClick={() => {
               openSection(id);
               setSectionsOpen(false);
-              // the section opens in view, under the phone bar, not behind the hero (#1472)
-              playRef.current?.scrollIntoView({ block: "start" });
+              // the section opens in view, under the phone bar, not behind the hero
+              // (#1472); a centre tab opens on its own content, past the turn strip
+              const pane = isCentre(id)
+                ? playRef.current?.querySelector(".f-centre-pane")
+                : null;
+              (pane ?? playRef.current)?.scrollIntoView({ block: "start" });
             }}
           >
             <Icon name={sectionIcon(id, primaryClassId(doc.character))} />

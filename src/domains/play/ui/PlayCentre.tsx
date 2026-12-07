@@ -241,15 +241,23 @@ export function PlayCentre({
       <Tabs label={t("combat.actions")} items={items} value={shown} onChange={setTab} />
       <div className="f-pnb f-stack">
         <TurnStrip doc={doc} locale={locale} campaign={campaign} />
-        {shown === "actions" ? (
-          <ActionsPane doc={doc} locale={locale} turn={turn} onShortRest={onShortRest} />
-        ) : shown === "spells" ? (
-          <SpellsPane doc={doc} view={spells} locale={locale} />
-        ) : shown === "features" ? (
-          <PlayFeatures doc={doc} locale={locale} />
-        ) : (
-          <InventoryPane doc={doc} locale={locale} turn={turn} />
-        )}
+        {/* the tab's own content: a pick from «Sezioni» scrolls here, past the turn strip */}
+        <div className="f-stack f-centre-pane">
+          {shown === "actions" ? (
+            <ActionsPane
+              doc={doc}
+              locale={locale}
+              turn={turn}
+              onShortRest={onShortRest}
+            />
+          ) : shown === "spells" ? (
+            <SpellsPane doc={doc} view={spells} locale={locale} />
+          ) : shown === "features" ? (
+            <PlayFeatures doc={doc} locale={locale} />
+          ) : (
+            <InventoryPane doc={doc} locale={locale} turn={turn} />
+          )}
+        </div>
       </div>
     </section>
   );

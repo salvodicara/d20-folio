@@ -123,5 +123,11 @@ describe("the phone's «Sezioni»", () => {
     );
     expect(into).toHaveBeenCalled();
     expect(top).not.toHaveBeenCalledWith({ top: 0 });
+    // it lands on the tab's own content, not on the turn strip above it
+    // («Esplorazione» and «Inizia il combattimento» stay above, out of view)
+    const target = into.mock.contexts.at(-1) as Element;
+    expect(target.closest(".f-centre")).not.toBeNull();
+    expect(target.querySelector(".f-turn")).toBeNull();
+    expect(target.textContent).toMatch(/Weight|Peso/);
   });
 });

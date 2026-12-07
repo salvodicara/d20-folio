@@ -8398,7 +8398,8 @@
 /* #1472: a section picked from «Sezioni» opens in view, clear of the phone bar and the
    sticky Hit Points strip */
 @media (max-width: 960px) {
-  .fui .f-sheet .f-play {
+  .fui .f-sheet .f-play,
+  .fui .f-sheet .f-centre-pane {
     scroll-margin-top: 128px;
   }
 }
