@@ -60,12 +60,16 @@ describe("the common actions", () => {
   it("sit in one closed «Common actions» row naming them, that opens on a tap", () => {
     const common = group("common");
     expect(common).not.toBeNull();
-    const details = (common as HTMLElement).querySelector("details");
-    expect(details?.open).toBe(false);
-    const summary = (common as HTMLElement).querySelector("summary");
-    expect(summary?.textContent).toMatch(/Common actions/);
-    expect(summary?.textContent).toMatch(/Dash/);
-    fireEvent.click(summary as HTMLElement);
+    const toggle = within(common as HTMLElement).getByRole("button", {
+      name: /Common actions/,
+    });
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(toggle.textContent).toMatch(/Dash/);
+    expect(
+      within(common as HTMLElement).queryByRole("button", { name: "Use" })
+    ).toBeNull();
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
     expect(within(common as HTMLElement).getAllByText("Dash").length).toBeGreaterThan(0);
   });
 

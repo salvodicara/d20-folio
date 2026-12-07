@@ -290,6 +290,7 @@ function ActionsPane({
 }) {
   const { t } = useTranslation();
   const [filter, setFilter] = useState<Filter>("all");
+  const [commonOpen, setCommonOpen] = useState(false);
   const actions = playActionsView(doc, locale, turn);
   const keep = (group: ActionGroup, row: PlayActionRow) =>
     filter === "all" ||
@@ -346,17 +347,21 @@ function ActionsPane({
         })}
         {common.length > 0 && (
           <section className="f-act-group" data-group="common">
-            <details className="f-act-common">
-              <summary>
-                <span className="f-act-common-t">{t("play.group.common")}</span>
-                <span className="f-act-common-names">
-                  {common.map((r) => r.name).join(", ")}
-                </span>
-              </summary>
-              {common.map((row) => (
-                <ActionLine key={row.id} row={row} locale={locale} />
-              ))}
-            </details>
+            {/* a disclosure button, not <details>: the open rows stay the table's
+                subgrid rows, under its columns */}
+            <button
+              type="button"
+              className="f-act-common"
+              aria-expanded={commonOpen}
+              onClick={() => setCommonOpen(!commonOpen)}
+            >
+              <span className="f-act-common-t">{t("play.group.common")}</span>
+              <span className="f-act-common-names">
+                {common.map((r) => r.name).join(", ")}
+              </span>
+            </button>
+            {commonOpen &&
+              common.map((row) => <ActionLine key={row.id} row={row} locale={locale} />)}
           </section>
         )}
       </div>

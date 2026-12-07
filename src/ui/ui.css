@@ -8421,8 +8421,15 @@
 
 /* #1474: the actions every creature has, in one row that opens on a tap (D&D Beyond's
    «Actions in Combat» line): their names on the closed row, the full rows when open */
-.fui .f-act-common > summary {
+.fui .f-act-common {
   display: flex;
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  font: inherit;
   flex-wrap: wrap;
   align-items: center;
   gap: 4px 12px;
@@ -8437,10 +8444,7 @@
   color: var(--white);
   font: 600 var(--fs-md) / 1.45 var(--font-label);
 }
-.fui .f-act-common > summary::-webkit-details-marker {
-  display: none;
-}
-.fui .f-act-common > summary::after {
+.fui .f-act-common::after {
   content: "";
   width: 8px;
   height: 8px;
@@ -8449,7 +8453,7 @@
   border-bottom: 2px solid var(--gold);
   transform: rotate(-45deg);
 }
-.fui .f-act-common[open] > summary::after {
+.fui .f-act-common[aria-expanded="true"]::after {
   transform: rotate(45deg);
 }
 .fui .f-act-common-names {
