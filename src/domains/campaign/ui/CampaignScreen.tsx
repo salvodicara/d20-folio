@@ -27,6 +27,7 @@ import { useLiveDocs } from "./use-party";
 import { PartyTable } from "./PartyTable";
 import { partySummaryView } from "../party-summary-view";
 import { NextSessionDialog } from "./NextSessionDialog";
+import { dmpcFootShown } from "@/domains/campaign/dmpc-foot";
 import { DmpcControl } from "./DmpcControl";
 import { attachCharacter } from "../attach-character";
 import { useCharacters } from "@/hooks/useCharacters";
@@ -274,9 +275,15 @@ function PartyTab({
             color="grp"
             title={t("campaignHub.party")}
             aside={rows.length > 0 && t("campaignScreen.partyHint")}
-            // the DM's own character, or a player's once attached; a player with none
-            // attaches from their own row
-            foot={(isDm || me?.character) && mine}
+            // the DM's own character, or a player's once attached (a player with none
+            // attaches from their own row); between fights only, so no empty box mid-fight
+            foot={
+              dmpcFootShown({
+                isDm,
+                hasCharacter: Boolean(me?.character),
+                inFight: Boolean(campaign.encounter),
+              }) && mine
+            }
           >
             {rows.length === 0 && (
               <p className="f-note">{t("campaignScreen.noCharacters")}</p>

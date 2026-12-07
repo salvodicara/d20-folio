@@ -325,6 +325,10 @@
   padding: 16px 24px;
   border-top: 1px solid var(--line-soft);
 }
+/* a footer whose content renders nothing draws no box (no stray rule and padding) */
+.fui .f-pn-foot:empty {
+  display: none;
+}
 @media (max-width: 640px) {
   .fui .f-pnh {
     padding: 4px 16px 8px;

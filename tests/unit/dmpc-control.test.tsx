@@ -8,6 +8,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 
 vi.mock("@/lib/firebase", () => ({ db: {} }));
 
+import { dmpcFootShown } from "@/domains/campaign/dmpc-foot";
 import { DmpcControl } from "@/domains/campaign/ui/DmpcControl";
 
 const roster = [
@@ -55,6 +56,22 @@ describe("the DM's own character", () => {
     );
     fireEvent.click(screen.getByRole("button", { name: "Detach Vesper" }));
     expect(onAttach).toHaveBeenCalledWith("");
+  });
+
+  it("Gruppo draws the control's footer only when it holds the control", () => {
+    // a player with no character attaches from their own row: no footer box at all
+    expect(dmpcFootShown({ isDm: false, hasCharacter: false, inFight: false })).toBe(
+      false
+    );
+    expect(dmpcFootShown({ isDm: false, hasCharacter: false, inFight: true })).toBe(
+      false
+    );
+    // a player once attached swaps or detaches from the footer, between fights
+    expect(dmpcFootShown({ isDm: false, hasCharacter: true, inFight: false })).toBe(true);
+    expect(dmpcFootShown({ isDm: false, hasCharacter: true, inFight: true })).toBe(false);
+    // the DM sees it between fights; mid-fight it has nothing to say
+    expect(dmpcFootShown({ isDm: true, hasCharacter: false, inFight: false })).toBe(true);
+    expect(dmpcFootShown({ isDm: true, hasCharacter: true, inFight: true })).toBe(false);
   });
 
   it("nothing changes mid-fight", () => {
