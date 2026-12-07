@@ -255,6 +255,11 @@ export function PlayCentre({
   );
 }
 
+/** The actions every creature has (the SRD's Dash, Disengage, Help…), but the
+ *  opportunity attack, which is the one reaction everyone keeps at hand. */
+const isCommonAction = (id: string) =>
+  id.startsWith("base-") && id !== "base-opportunity-attack";
+
 const SPELL_SCHOOL = new Map(allSpells.map((s) => [s.id, s.school]));
 
 /** A row's painted icon: a spell through its school's art, anything else its own art. */
@@ -291,6 +296,11 @@ function ActionsPane({
     (filter === "attacks" && row.attack) ||
     (filter === "limited" && row.limited) ||
     filter === group;
+  // #1474: the whole list leads with the character's own actions; the ones every
+  // creature has (Dash, Disengage…) close it in one «Azioni comuni» row (D&D Beyond's
+  // «Actions in Combat» line). The opportunity attack stays a reaction.
+  const isCommon = (row: PlayActionRow) => filter === "all" && isCommonAction(row.id);
+  const common = actions.groups.flatMap(({ rows }) => rows.filter(isCommon));
   return (
     <>
       <Playbook doc={doc} locale={locale} onShortRest={onShortRest} />
@@ -308,7 +318,7 @@ function ActionsPane({
       <div className="f-act-table">
         <TableHead />
         {actions.groups.map(({ group, rows, note }) => {
-          const kept = rows.filter((r) => keep(group, r));
+          const kept = rows.filter((r) => keep(group, r) && !isCommon(r));
           if (kept.length === 0) return null;
           return (
             <section key={group} className="f-act-group" data-group={group}>
@@ -334,6 +344,21 @@ function ActionsPane({
             </section>
           );
         })}
+        {common.length > 0 && (
+          <section className="f-act-group" data-group="common">
+            <details className="f-act-common">
+              <summary>
+                <span className="f-act-gh">{t("play.group.common")}</span>
+                <span className="f-act-common-names">
+                  {common.map((r) => r.name).join(", ")}
+                </span>
+              </summary>
+              {common.map((row) => (
+                <ActionLine key={row.id} row={row} locale={locale} />
+              ))}
+            </details>
+          </section>
+        )}
       </div>
       {(filter === "all" || filter === "attacks") && (
         <PlayCompanions doc={doc} locale={locale} />

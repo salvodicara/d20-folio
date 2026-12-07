@@ -3684,6 +3684,8 @@
   }
   .fui .f-play[data-section="actions"] > :not(:nth-child(2)),
   .fui .f-play[data-section="features"] > :not(:nth-child(2)),
+  .fui .f-play[data-section="spells"] > :not(:nth-child(2)),
+  .fui .f-play[data-section="inventory"] > :not(:nth-child(2)),
   .fui .f-play[data-section="resources"] > :not(:nth-child(1)),
   .fui .f-play[data-section="proficiencies"] > :not(:nth-child(1)),
   .fui .f-play[data-section="fight"] > :not(:nth-child(3)) {
@@ -8391,4 +8393,61 @@
 .fui .f-chip-ac {
   margin-left: 6px;
   color: var(--muted);
+}
+
+/* #1472: a section picked from «Sezioni» opens in view, clear of the phone bar and the
+   sticky Hit Points strip */
+@media (max-width: 960px) {
+  .fui .f-sheet .f-play {
+    scroll-margin-top: 128px;
+  }
+}
+
+/* #1473: a compact phone hero (D&D Beyond's phone model): the owed choices read in two
+   lines (the dialog has the whole list), and each ability shows its score under the
+   modifier, as on the laptop */
+@media (max-width: 800px) {
+  .fui .f-sheet .f-species-due > p {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .fui .f-sheet .f-ability > dd > .f-ab-open > span {
+    display: block;
+    font-size: var(--fs-xs);
+  }
+}
+
+/* #1474: the actions every creature has, in one row that opens on a tap (D&D Beyond's
+   «Actions in Combat» line): their names on the closed row, the full rows when open */
+.fui .f-act-common > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  min-height: 44px;
+  padding: 8px 0;
+  cursor: pointer;
+  list-style: none;
+}
+.fui .f-act-common > summary::-webkit-details-marker {
+  display: none;
+}
+.fui .f-act-common > summary::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin-left: auto;
+  border-right: 2px solid var(--gold);
+  border-bottom: 2px solid var(--gold);
+  transform: rotate(-45deg);
+}
+.fui .f-act-common[open] > summary::after {
+  transform: rotate(45deg);
+}
+.fui .f-act-common-names {
+  flex: 1 1 200px;
+  color: var(--muted);
+  font-size: var(--fs-sm);
 }

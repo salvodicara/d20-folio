@@ -32,6 +32,7 @@ import { PlayPrompts } from "@/domains/play/ui/PlayPrompts";
 import { HelpedCheck } from "@/domains/combat/ui/HelpedCheck";
 import { NextAttackNotes } from "@/domains/combat/ui/NextAttackNote";
 import { PlaySpeciesChoices } from "@/domains/play/ui/PlaySpeciesChoices";
+import { playSpellsView } from "@/domains/play/play-spells-view";
 import { PlayRest } from "@/domains/play/ui/PlayRest";
 import { PlaySnapshots } from "@/domains/play/ui/PlaySnapshots";
 import { PlayTime } from "@/domains/play/ui/PlayTime";
@@ -86,9 +87,23 @@ const LevelUpScreen = lazy(() =>
   }))
 );
 
-type Section = "actions" | "resources" | "features" | "proficiencies" | "fight";
+type Section =
+  | "actions"
+  | "spells"
+  | "inventory"
+  | "resources"
+  | "features"
+  | "proficiencies"
+  | "fight";
+/** The sections the centre panel shows, each on its own tab. */
+const CENTRE_SECTIONS = ["actions", "spells", "inventory", "features"] as const;
+type CentreSection = (typeof CENTRE_SECTIONS)[number];
+const isCentre = (id: Section): id is CentreSection =>
+  (CENTRE_SECTIONS as readonly string[]).includes(id);
 const SECTION_KEY: Record<Section, string> = {
   actions: "combat.actions",
+  spells: "character.tabs.spells",
+  inventory: "character.tabs.inventory",
   resources: "play.sections.resources",
   features: "play.sections.features",
   proficiencies: "play.sections.proficiencies",
@@ -96,6 +111,8 @@ const SECTION_KEY: Record<Section, string> = {
 };
 const SECTION_ICON: Record<Section, IconName> = {
   actions: "g-mace",
+  spells: "g-effect",
+  inventory: "g-item",
   resources: "g-gem",
   // the character's own class crest when there is one (sectionIcon)
   features: "g-create",
@@ -170,6 +187,8 @@ export function PlaySheet({
   const inFight = !!fight || soloFight;
   // The phone shows one section at a time (D&D Beyond's model), picked from «Sezioni».
   const [section, setSection] = useState<Section>("actions");
+  // the sections' container, scrolled into view when the phone picks one (#1472)
+  const playRef = useRef<HTMLDivElement>(null);
   const [sectionsOpen, setSectionsOpen] = useState(false);
   // The centre's tab: its own on a laptop; the phone's «Privilegi e tratti» opens it.
   const [centreTab, setCentreTab] = useState<CentreTab>("actions");
@@ -219,6 +238,9 @@ export function PlaySheet({
           : []),
       ]
     : [];
+  // The phone keeps its hero compact (#1473, D&D Beyond's phone header): the two rests
+  // stay in the header, passing time joins «Sali di livello» in the ⋮ menu.
+  const phone = useMediaQuery("(max-width: 800px)");
   const sheetActions: PageMenuAction[] = [
     ...undoActions,
     ...(levelUp
@@ -227,6 +249,15 @@ export function PlaySheet({
             label: t("levelUp.screen.levelUp"),
             icon: "g-create" as const,
             onSelect: levelUp,
+          },
+        ]
+      : []),
+    ...(phone && !inFight && !readonly
+      ? [
+          {
+            label: t("play.time.title"),
+            icon: "u-time" as const,
+            onSelect: () => setPassing(true),
           },
         ]
       : []),
@@ -280,7 +311,7 @@ export function PlaySheet({
   // a dead button never holds the header's prime spot. The ⋯ menu keeps «Sali di livello».
   const rests = !inFight && (
     <>
-      {levelUp && view.levelUpCue === "milestone" && (
+      {!phone && levelUp && view.levelUpCue === "milestone" && (
         <Button icon="g-create" onClick={levelUp}>
           {t("levelUp.screen.levelUp")}
         </Button>
@@ -301,16 +332,22 @@ export function PlaySheet({
       >
         {t("play.rest.long")}
       </Button>
-      <Button icon="u-time" aria-haspopup="dialog" onClick={() => setPassing(true)}>
-        {t("play.time.title")}
-      </Button>
+      {!phone && (
+        <Button icon="u-time" aria-haspopup="dialog" onClick={() => setPassing(true)}>
+          {t("play.time.title")}
+        </Button>
+      )}
     </>
   );
-  // D&D Beyond's phone sections, in its order: actions, resources and skills, features
-  // and traits, proficiencies and training, then the fight and the session report
-  // (always there: a solo hero's report, too).
+  // A caster gets the spells section, as its centre gets the tab.
+  const hasSpells = playSpellsView(doc, locale).groups.length > 0;
+  // D&D Beyond's phone sections, in its order (#1472): actions, spells (a caster's),
+  // inventory, resources and skills, features and traits, proficiencies and training,
+  // then the fight and the session report (always there: a solo hero's report, too).
   const sections: Section[] = [
     "actions",
+    ...(hasSpells ? (["spells"] as const) : []),
+    "inventory",
     "resources",
     "features",
     "proficiencies",
@@ -318,17 +355,11 @@ export function PlaySheet({
   ];
   const openSection = (id: Section) => {
     setSection(id);
-    // the features tile opens the centre on its tab; «Azioni» brings the actions back
-    if (id === "features") setCentreTab("features");
-    else if (id === "actions" && centreTab === "features") setCentreTab("actions");
+    // a centre section opens the centre on its own tab
+    if (isCentre(id)) setCentreTab(id);
   };
-  // Both tiles show the centre: the one marked current follows its open tab.
-  const current: Section =
-    section === "actions" || section === "features"
-      ? centreTab === "features"
-        ? "features"
-        : "actions"
-      : section;
+  // The centre's sections: the one marked current follows its open tab.
+  const current: Section = isCentre(section) ? centreTab : section;
   return (
     <main id="main" className="f-page f-sheet">
       <PhoneBar>
@@ -380,7 +411,7 @@ export function PlaySheet({
           committed one way only; its questions are drawn here (PlayPrompts). */}
       <ItemResourceCommandProvider renderPrompts={false}>
         <TurnEconomyProvider renderPrompts={false}>
-          <div className="f-play" data-section={section}>
+          <div className="f-play" data-section={current} ref={playRef}>
             <PlayLeft doc={doc} locale={locale} />
             <PlayCentre
               doc={doc}
@@ -439,7 +470,8 @@ export function PlaySheet({
             onClick={() => {
               openSection(id);
               setSectionsOpen(false);
-              window.scrollTo({ top: 0 });
+              // the section opens in view, under the phone bar, not behind the hero (#1472)
+              playRef.current?.scrollIntoView({ block: "start" });
             }}
           >
             <Icon name={sectionIcon(id, primaryClassId(doc.character))} />

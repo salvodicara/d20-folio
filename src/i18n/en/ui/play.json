@@ -20,7 +20,8 @@
       "attacks_one": "{{count}} attack per action",
       "attacks_other": "{{count}} attacks per action",
       "perRound": "One per round",
-      "spent": "used this turn"
+      "spent": "used this turn",
+      "common": "Common actions"
     },
     "playbookTitle": "What you should do",
     "spellLevel": "Level {{level}}",
