@@ -169,3 +169,49 @@ export function setNumberOverride(
     { turnScoped: false }
   );
 }
+
+/** A skill's or a save's own proficiency, as the pane sets it by hand. */
+export type OwnProficiency = "none" | "proficient" | "expertise";
+
+/**
+ * The stored dots after a hand edit: a skill's own tier (`skills`, absent = none),
+ * a save's own proficiency (`savingThrows`). Grants stay on top at read
+ * (`mergeSkillProficiencies` / `mergeSaveProficiencies`), so this never removes one.
+ */
+export function proficiencyPatch(
+  c: CharacterData,
+  key: { kind: "skill"; id: string } | { kind: "save"; ability: AbilityCode },
+  tier: OwnProficiency
+): Partial<CharacterData> {
+  if (key.kind === "save") {
+    const rest = c.savingThrows.filter((a) => a !== key.ability);
+    return { savingThrows: tier === "none" ? rest : [...rest, key.ability] };
+  }
+  const skills = Object.fromEntries(
+    Object.entries(c.skills).filter(([id]) => id !== key.id)
+  ) as CharacterData["skills"];
+  if (tier !== "none") skills[key.id] = tier;
+  return { skills };
+}
+
+export function setProficiency(
+  key: { kind: "skill"; id: string } | { kind: "save"; ability: AbilityCode },
+  tier: OwnProficiency,
+  message: string
+): void {
+  const state = useCharacterStore.getState();
+  const doc = state.character;
+  if (!doc || state.readonly) return;
+  const patch = proficiencyPatch(doc.character, key, tier);
+  const before = Object.fromEntries(
+    Object.keys(patch).map((k) => [k, doc.character[k as keyof CharacterData]])
+  ) as Partial<CharacterData>;
+  registerUndoableToast(
+    { message },
+    () => {
+      patchCharacter(patch);
+      return () => patchCharacter(before);
+    },
+    { turnScoped: false }
+  );
+}

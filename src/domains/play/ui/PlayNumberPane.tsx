@@ -11,7 +11,9 @@
  *   A fixed value lists the computed lines and «Valore calcolato», what «Usa il
  *   calcolo» brings back; max HP lists its «Correzione manuale», which it stores.
  * - «Personalizza»: a fixed value replaces the computed one, «Usa il calcolo» puts
- *   the computed one back. Both undoable. Speed is typed in the player's units (metres
+ *   the computed one back. Both undoable. A skill or a save also sets its proficiency
+ *   there (DDB's «Customize» → Proficiency): Nessuna · Competente (· Maestria), never
+ *   below what a class, feat or species grants, which the pane says. Speed is typed in the player's units (metres
  *   in Italian) and stored in feet. A read-only sheet shows the number alone.
  */
 import { useState } from "react";
@@ -20,18 +22,31 @@ import { useTranslation } from "react-i18next";
 import {
   PASSIVE_LABEL,
   playNumberView,
+  playProficiencyView,
+  type ProficiencyLevel,
   type SheetNumberKey,
 } from "@/domains/play/play-number-view";
 import { renderBreakdownLineLabel } from "@/components/shared/breakdown-line";
 import type { GlossaryTermId } from "@/components/shared/GlossaryTip";
 import { highlightRulesText } from "@/components/shared/highlightRulesText";
-import { setNumberOverride } from "@/features/character/number-overrides";
+import { setNumberOverride, setProficiency } from "@/features/character/number-overrides";
 import { maxHpWithoutBonus } from "@/lib/aggregate-character";
 import type { Locale } from "@/lib/locale";
 import { localeDistance, speedFromLocaleValue, speedToLocaleValue } from "@/lib/utils";
 import { usesMetric } from "@/lib/locale";
 import type { CharacterDoc } from "@/types/character";
-import { Button, Dialog, Field, Icon } from "@/ui";
+import { Button, Chip, Dialog, Field, Icon } from "@/ui";
+
+const PROF_RANK: Record<ProficiencyLevel, number> = {
+  none: 0,
+  proficient: 1,
+  expertise: 2,
+};
+const PROF_LABEL: Record<ProficiencyLevel, string> = {
+  none: "abilities.none",
+  proficient: "abilities.legendProficient",
+  expertise: "abilities.legendExpertise",
+};
 
 const signed = (n: number) => (n >= 0 ? `+${String(n)}` : `−${String(Math.abs(n))}`);
 
@@ -50,6 +65,19 @@ export function PlayNumberPane({
 }) {
   const { t } = useTranslation();
   const view = playNumberView(doc, locale, numberKey);
+  // a skill's or a save's proficiency; an ability's pane sets its save's (the header
+  // shows a save only when it counts, so the ability is where a new one is added)
+  const profKey =
+    numberKey.kind === "ability"
+      ? ({ kind: "save", ability: numberKey.ability } as const)
+      : numberKey.kind === "skill" || numberKey.kind === "save"
+        ? numberKey
+        : null;
+  const prof = profKey ? playProficiencyView(doc, profKey) : null;
+  const profLabel =
+    numberKey.kind === "ability"
+      ? `${t("play.proficiency")} · ${t("abilities.savingThrowHead")}`
+      : t("play.proficiency");
   const speed = numberKey.kind === "speed";
   const toInput = (v: number) => (speed ? speedToLocaleValue(v, locale) : String(v));
   const [draft, setDraft] = useState(view.stored === null ? "" : toInput(view.stored));
@@ -145,6 +173,36 @@ export function PlayNumberPane({
               {t("common.customize")}
               <Icon name="u-expand" />
             </summary>
+            {prof && profKey && (
+              <div className="f-stack f-num-prof">
+                <div className="f-chips" role="group" aria-label={profLabel}>
+                  <span className="f-lbl">{profLabel}</span>
+                  {(profKey.kind === "skill"
+                    ? (["none", "proficient", "expertise"] as const)
+                    : (["none", "proficient"] as const)
+                  ).map((level) => (
+                    <Chip
+                      key={level}
+                      pressed={prof.level === level}
+                      disabled={PROF_RANK[level] < PROF_RANK[prof.floor]}
+                      onClick={() =>
+                        prof.level !== level &&
+                        setProficiency(
+                          profKey,
+                          level,
+                          t("play.number.proficiencyToast", { name })
+                        )
+                      }
+                    >
+                      {t(PROF_LABEL[level])}
+                    </Chip>
+                  ))}
+                </div>
+                {prof.floor !== "none" && (
+                  <p className="f-help">{t("play.number.grantedFloor")}</p>
+                )}
+              </div>
+            )}
             <Field
               label={
                 speed

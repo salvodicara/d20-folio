@@ -549,7 +549,9 @@
       "maxHpField": "Current maximum",
       "maxHpHelp": "We save the difference as a correction ({{bonus}}): the maximum still grows with level and CON. «Use the computed value» removes it.",
       "maxHpHelpPlain": "We save the difference as a correction: the maximum still grows with level and CON. «Use the computed value» removes it.",
-      "maxHpSetToast": "{{name}}: correction saved"
+      "maxHpSetToast": "{{name}}: correction saved",
+      "grantedFloor": "Given by your class, species or a feat: here you can only raise it.",
+      "proficiencyToast": "Proficiency updated: {{name}}"
     },
     "features": {
       "species": "Species traits",

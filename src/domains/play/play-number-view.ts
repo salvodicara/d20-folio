@@ -9,6 +9,7 @@ import type { SheetNumberKey } from "@/features/character/number-overrides";
 import { storedOverride } from "@/features/character/number-overrides";
 import type { Locale } from "@/lib/locale";
 import { OVERRIDE_TERM, type BreakdownLine } from "@/lib/value-breakdown";
+import { deriveSavesAndChecks } from "@/lib/views/saves-checks-view";
 import { sheetNumbersView, type Explained } from "@/lib/views/sheet-numbers-view";
 import type { CharacterDoc } from "@/types/character";
 
@@ -84,3 +85,32 @@ export const PASSIVE_LABEL = {
   insight: "abilities.passiveInsightLabel",
   investigation: "abilities.passiveInvestigationLabel",
 } as const;
+
+export type ProficiencyLevel = "none" | "proficient" | "expertise";
+
+/**
+ * A skill's or a save's proficiency as its pane sets it (D&D Beyond's «Customize» →
+ * Proficiency): the level shown, and the floor the grants give (a class's save, a
+ * feat's skill), which a hand edit cannot go below. A Bard's Jack of All Trades half
+ * reads as none: it is not a proficiency to set. Null for every other number.
+ */
+export function playProficiencyView(
+  doc: CharacterDoc,
+  key: SheetNumberKey
+): { level: ProficiencyLevel; floor: ProficiencyLevel } | null {
+  if (key.kind !== "skill" && key.kind !== "save") return null;
+  const rows = deriveSavesAndChecks(doc.character, doc.session);
+  const level = (tier: string | null): ProficiencyLevel =>
+    tier === "proficient" || tier === "expertise" ? tier : "none";
+  if (key.kind === "save") {
+    const row = rows.saves.find((r) => r.id === key.ability);
+    if (!row) return null;
+    return {
+      level: row.proficient ? "proficient" : "none",
+      floor: row.granted ? "proficient" : "none",
+    };
+  }
+  const row = rows.skills.find((r) => r.id === key.id);
+  if (!row) return null;
+  return { level: level(row.proficiency), floor: level(row.granted) };
+}
