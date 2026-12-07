@@ -79,6 +79,20 @@ describe("the turn strip at 0 Hit Points", () => {
     expect(screen.getByRole("group", { name: /Unconscious/ })).toBeInTheDocument();
   });
 
+  it("«Other reaction» is blocked with the condition's reason, like the other reactions", () => {
+    renderSheet(down);
+    const other = screen.getByText("Other reaction").closest(".f-act");
+    expect(other).toHaveAttribute("data-blocked");
+    expect(other?.querySelector(".f-act-why")?.textContent).toBe("Unconscious");
+  });
+
+  it("a standing hero's «Other reaction» is open", () => {
+    renderSheet(standing);
+    const other = screen.getByText("Other reaction").closest(".f-act");
+    expect(other).not.toHaveAttribute("data-blocked");
+    expect(other?.querySelector(".f-act-why")).toBeNull();
+  });
+
   it("a standing hero's strip forbids nothing", () => {
     renderSheet(standing);
     expect(document.querySelector(".f-turn-t")?.textContent).not.toMatch(/Unconscious/);

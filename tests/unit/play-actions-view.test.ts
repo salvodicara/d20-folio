@@ -188,3 +188,30 @@ describe("playActionsView group notes (prototype x-play .agroup__note)", () => {
     if (reactions) expect(reactions.note).toEqual({ kind: "spent" });
   });
 });
+
+describe("playActionsView at 0 Hit Points, Unconscious (#1478)", () => {
+  const row = (doc: ReturnType<typeof wizard>, id: string) => {
+    const found = playActionsView(doc, "en")
+      .groups.flatMap((g) => g.rows)
+      .find((r) => r.id === id || r.spellId === id);
+    if (!found) throw new Error(`no row ${id}`);
+    return found;
+  };
+  const down = wizard({ hp: { current: 0, temp: 0 }, conditions: ["unconscious"] });
+
+  it("a spell row carries the condition's reason, as a weapon row does", () => {
+    const spell = row(down, "magic-missile");
+    expect(spell.blocked).toBe(true);
+    expect(spell.cta.reason).toEqual({ kind: "condition", condition: "unconscious" });
+    expect(row(wizard(), "magic-missile").cta.reason).toBeNull();
+  });
+
+  it("the object interaction is blocked when there is no action and no move to ride on", () => {
+    const interact = row(down, "base-object-interaction");
+    expect(interact.blocked).toBe(true);
+    expect(interact.cta.reason).toEqual({ kind: "condition", condition: "unconscious" });
+    // Incapacitated alone leaves the move: the free interaction rides on it
+    const incapacitated = wizard({ conditions: ["incapacitated"] });
+    expect(row(incapacitated, "base-object-interaction").blocked).toBe(false);
+  });
+});

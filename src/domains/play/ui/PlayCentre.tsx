@@ -328,7 +328,7 @@ function ActionsPane({
               {kept.map((row) => (
                 <ActionLine key={row.id} row={row} locale={locale} />
               ))}
-              {group === "reactions" && <OtherReactionRow />}
+              {group === "reactions" && <OtherReactionRow locale={locale} />}
             </section>
           );
         })}
