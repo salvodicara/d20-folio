@@ -275,7 +275,10 @@ function prose(row: {
 
 function weaponAttack(w: WeaponRowVM): PlayWeaponAttack {
   const chips = (kind: "category" | "property" | "mastery") =>
-    w.facts.chips.filter((c) => c.kind === kind).map((c) => c.label);
+    w.facts.chips
+      .filter((c) => c.kind === kind)
+      // «Versatile (1d8)»: the two-handed damage is a row of its own
+      .map((c) => (c.id === "versatile" ? c.label.replace(/\s*\(.*\)$/, "") : c.label));
   return {
     toHit: w.facts.attackBonus,
     proficient: w.isProficient,

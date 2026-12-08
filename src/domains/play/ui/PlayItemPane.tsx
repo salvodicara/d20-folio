@@ -14,7 +14,7 @@
  *
  * Both write through the shared inventory moves, the same ones the classic sheet uses.
  */
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
 import { highlightRulesText } from "@/components/shared/highlightRulesText";
@@ -40,52 +40,44 @@ const IN_GP: Record<Coin, number> = { pp: 10, gp: 1, ep: 0.5, sp: 0.1, cp: 0.01 
 
 export function PlayItemPane({
   item,
-  line,
   locale,
   readonly,
   onClose,
 }: {
   item: PlayItem;
-  /** The item's one line at the table (damage, Armor Class, healing, charges). */
-  line: string | null;
   locale: Locale;
   readonly: boolean;
   onClose: () => void;
 }) {
   const { t } = useTranslation();
   const { list, idx } = item.source;
-  const { attack } = item;
-  // A weapon's attack has its own rows; anything else keeps its one line (Armor Class,
-  // healing, charges) as the pane's headline.
-  const headline = [
-    attack ? null : line,
-    item.stealthDisadvantage ? t("play.inv.stealth") : null,
-  ].filter(Boolean);
-  // «l'uno» only when there are several
-  const several = item.quantity > 1;
-  const damageOf = (dice: string) =>
-    attack ? `${dice} ${t(`srd.damage_${attack.damageType}`)}` : dice;
-  const facts: [label: string, value: string][] = [];
-  if (item.magic) {
-    // D&D Beyond's «Wondrous item, uncommon (requires attunement)»
-    facts.push([
-      t("magicItems.type"),
-      [
+  const { attack, line } = item;
+  // D&D Beyond's subtitle under the name: «Wondrous item, uncommon (requires
+  // attunement)»
+  const subtitle = item.magic
+    ? [
         t(`magicItems.type_${item.magic.type}`),
         item.magic.rarity ? t(`magicItems.rarity_${item.magic.rarity}`) : null,
         item.attune ? t("magicItems.attunementRequired") : null,
       ]
         .filter(Boolean)
-        .join(" · "),
-    ]);
-  }
+        .join(" · ")
+    : null;
+  // «l'uno» only when there are several
+  const several = item.quantity > 1;
+  const damageOf = (dice: string) =>
+    attack ? `${dice} ${t(`srd.damage_${attack.damageType}`)}` : dice;
+  // a fact whose words are rules terms (a property, a mastery) opens their gloss
+  const terms = highlightRulesText(locale, { tappable: true });
+  const facts: [label: string, value: ReactNode][] = [];
   if (attack) {
     facts.push([
       t("play.inv.toHit"),
-      [signed(attack.toHit), attack.proficient ? null : t("equipment.unproficient")]
+      [signed(attack.toHit), attack.proficient ? null : t("play.inv.untrained")]
         .filter(Boolean)
         .join(" · "),
     ]);
+    if (attack.range) facts.push([t("spells.range"), attack.range]);
     if (attack.twoHanded) {
       facts.push(
         [t("equipment.damageOneHanded"), damageOf(attack.damage)],
@@ -94,14 +86,25 @@ export function PlayItemPane({
     } else {
       facts.push([t("equipment.damage"), damageOf(attack.damage)]);
     }
-    if (attack.range) facts.push([t("spells.range"), attack.range]);
     const properties = [attack.category, ...attack.properties].filter(Boolean);
     if (properties.length > 0) {
-      facts.push([t("equipment.properties"), properties.join(", ")]);
+      facts.push([t("equipment.properties"), terms(properties.join(", "))]);
     }
     if (attack.mastery.length > 0) {
-      facts.push([t("play.hit.mastery"), attack.mastery.join(", ")]);
+      facts.push([t("play.hit.mastery"), terms(attack.mastery.join(", "))]);
     }
+  }
+  // anything else names its one number at the table
+  if (line?.kind === "ac") facts.push([t("character.armorClass"), String(line.base)]);
+  if (line?.kind === "ac-bonus") {
+    facts.push([t("character.armorClass"), signed(line.bonus)]);
+  }
+  if (line?.kind === "heal") facts.push([t("combat.heal"), line.dice]);
+  if (line?.kind === "charges") {
+    facts.push([t("equipment.charges"), `${String(line.current)}/${String(line.max)}`]);
+  }
+  if (item.stealthDisadvantage) {
+    facts.push([t("equipment.stealth"), t("common.disadvantage")]);
   }
   if (item.weight > 0) {
     const weight = formatWeight(item.weight, locale);
@@ -116,6 +119,14 @@ export function PlayItemPane({
     });
     facts.push([t("equipment.cost"), several ? t("play.inv.costEach", { cost }) : cost]);
   }
+  const equipChip = item.equip ? (
+    <Chip
+      pressed={item.equip.equipped}
+      onClick={() => toggleEquipped(idx, t, { name: item.name })}
+    >
+      {t(item.equip.equipped ? "equipment.equipped" : "equipment.equip")}
+    </Chip>
+  ) : null;
   return (
     <Dialog
       open
@@ -139,7 +150,7 @@ export function PlayItemPane({
       }
     >
       <div className="f-stack">
-        {headline.length > 0 && <p className="f-help">{headline.join(" · ")}</p>}
+        {subtitle && <p className="f-help">{subtitle}</p>}
         {facts.length > 0 && (
           <dl className="f-facts">
             {facts.map(([label, value]) => (
@@ -166,19 +177,15 @@ export function PlayItemPane({
             />
           )}
         </div>
-        {item.equip && !readonly && (
-          <div className="f-chips">
-            <Chip
-              pressed={item.equip.equipped}
-              onClick={() => toggleEquipped(idx, t, { name: item.name })}
-            >
-              {t(item.equip.equipped ? "equipment.equipped" : "equipment.equip")}
-            </Chip>
-          </div>
-        )}
-        {item.attune && !readonly && (
-          <PlayAttuneRow attune={item.attune} name={item.name} locale={locale} />
-        )}
+        {!readonly &&
+          (item.attune ? (
+            // wearing it and attuning to it are one row of choices
+            <PlayAttuneRow attune={item.attune} name={item.name} locale={locale}>
+              {equipChip}
+            </PlayAttuneRow>
+          ) : (
+            equipChip && <div className="f-chips">{equipChip}</div>
+          ))}
         {/* the rules text last, under the controls: a long magic item never pushes
             them off a phone */}
         {item.description && (

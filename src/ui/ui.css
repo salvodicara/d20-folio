@@ -7132,6 +7132,10 @@
   margin: 0;
   color: var(--white);
 }
+/* in a stack the stack's gap spaces it */
+.fui .f-stack > .f-facts {
+  margin: 0;
+}
 .fui .f-cmp-prose {
   color: var(--text);
   line-height: 1.6;
