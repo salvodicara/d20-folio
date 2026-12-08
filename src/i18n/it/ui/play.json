@@ -537,7 +537,7 @@
       }
     },
     "number": {
-      "abilityMod": "Modificatore {{mod}} = ({{score}} − 10) ÷ 2, arrotondato per difetto",
+      "abilityMod": "Modificatore {{mod}} = ({{score}} − 10) ÷ 2, arrotondato per difetto",
       "override": "Valore fisso",
       "overrideHelp": "Sostituisce il valore calcolato. «Usa il calcolo» lo riporta.",
       "computed": "Valore calcolato",

@@ -270,6 +270,13 @@ describe("an ability's pane", () => {
     expect(screen.getByText("Modifier −1 = (8 − 10) ÷ 2, rounded down")).toBeTruthy();
   });
 
+  it("keeps the worked-out formula on one line", () => {
+    // a phone broke «(8 − 10) ÷» from «2» (browser check)
+    open({ kind: "ability", ability: "STR" });
+    const line = screen.getByText(/^Modifier /);
+    expect(line.textContent).toContain("−1\u00a0=\u00a0(8\u00a0−\u00a010)\u00a0÷\u00a02");
+  });
+
   it("lists the base score as a score, not as a bonus", () => {
     open({ kind: "ability", ability: "STR" });
     const first = screen.getByRole("list", { name: "Breakdown" }).querySelector("li b");
