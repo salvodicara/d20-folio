@@ -1154,9 +1154,14 @@ function ActionLine({
             .join(" ")
         : "";
   // a dice expression never breaks at its minus («1d6‑1» keeps a non-breaking hyphen)
-  const effect = row.damage
+  // a Versatile weapon reads both grips, one hand first («1d8+3 / 1d10+3», the
+  // inventory's weapon card), the pair kept on one line
+  const dice = row.damageTwoHanded
+    ? `${row.damage}\u00a0/\u00a0${row.damageTwoHanded}`
+    : row.damage;
+  const effect = dice
     ? [
-        row.damage.replace(/-/g, "\u2011"),
+        dice.replace(/-/g, "\u2011"),
         row.damageType ? t(`srd.damage_${row.damageType}`) : null,
       ]
         .filter(Boolean)
