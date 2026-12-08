@@ -511,8 +511,9 @@ function InventoryPane({
                     aria-haspopup="dialog"
                     onClick={() => setOpened(i.key)}
                   >
-                    {/* the last two words together: a long name never ends on one alone */}
-                    {i.name.replace(/ (\S+)$/, "\u00a0$1")}
+                    {/* ordinary spaces: `text-wrap: pretty` keeps a last word from standing
+                        alone, and a glued pair could not fit a phone's column (#1469) */}
+                    {i.name}
                     {i.quantity > 1 && `\u00a0×\u2060${String(i.quantity)}`}
                   </button>
                   {sub.length > 0 && <div className="f-row-s">{sub.join(" · ")}</div>}
@@ -1169,8 +1170,9 @@ function ActionLine({
     <div className="f-act" data-blocked={row.blocked || undefined}>
       <ActionIcon icon={actionIcon(row)} art={rowArt(row)} />
       <div className="f-row-main">
-        {/* the last two words together: a long name never ends on one alone */}
-        <div className="f-row-t">{row.name.replace(/ (\S+)$/, "\u00a0$1")}</div>
+        {/* ordinary spaces: `text-wrap: pretty` keeps a last word from standing alone,
+            and a glued pair could not fit a phone's column (#1469) */}
+        <div className="f-row-t">{row.name}</div>
         {sub.length > 0 && <div className="f-row-s">{sub.join(" · ")}</div>}
         {/* the phone reads the numbers under the name (D&D Beyond's phone row) */}
         {(hit || effect) && (
