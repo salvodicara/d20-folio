@@ -2657,7 +2657,6 @@ export function evaluateGrants(
   const weaponDamageBonuses: AggregatedGrants["weaponDamageBonuses"][number][] = [];
   const spellDamageOutcomes: SpellDamageOutcomeEntry[] = [];
   const selfHealOnOther: SelfHealOnOtherEntry[] = [];
-  const componentWaivers: ComponentWaiverEntry[] = [];
   const cantripEffectRiders: CantripEffectRiderEntry[] = [];
   const weaponAttackCantrips: WeaponAttackCantripEntry[] = [];
 
@@ -3160,6 +3159,7 @@ export function evaluateGrants(
       case "heal-bonus":
       case "maximize-spell-healing":
       case "spell-damage-type-override":
+      case "component-waiver":
       case "spell-die-augment":
         pushClauses(g, gref, activeKey);
         break;
@@ -3191,13 +3191,6 @@ export function evaluateGrants(
       // Migrated to the generic rules grammar (`rules/sheet-number-kinds`).
       case "unarmed-strike-damage-type-option":
         rules.push(...(compileGrant(g) ?? []));
-        break;
-      case "component-waiver":
-        componentWaivers.push({
-          schools: g.schools ?? [],
-          waive: g.waive,
-          scope: g.scope ?? "all",
-        });
         break;
       case "cantrip-effect-rider": {
         // Resolve the targeted cantrip exactly like `cantrip-damage-bonus`: an
@@ -4150,7 +4143,7 @@ export function evaluateGrants(
     selfHealOnOther,
     maximizeSpellHealing: clauses.maximizeSpellHealing,
     spellDamageTypeOverrides: clauses.spellDamageTypeOverrides,
-    componentWaivers,
+    componentWaivers: clauses.componentWaivers,
     cantripDamageBonuses: clauses.cantripDamageBonuses,
     cantripEffectRiders,
     cantripRangeBonuses: clauses.cantripRangeBonuses,
