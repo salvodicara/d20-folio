@@ -19,7 +19,7 @@ import { registerUndoableToast } from "@/stores/undoStore";
 import type { Locale } from "@/lib/locale";
 import type { CharacterDoc } from "@/types/character";
 import { SpellArt } from "@/domains/spells/ui/SpellArt";
-import { Button, Chip, Icon, Panel } from "@/ui";
+import { Button, Chip, Icon, Panel, PanelClose } from "@/ui";
 import { effectRowAction, runEffectRowAction } from "@/domains/play/concentration-model";
 import { useSheetReadonly } from "@/hooks/useSheetReadonly";
 import { ActionGlyph } from "./ActionIcon";
@@ -89,7 +89,13 @@ export function PlayEffects({ doc, locale }: { doc: CharacterDoc; locale: Locale
       </Chip>
       {open && (
         <div className="f-condpop" role="dialog" aria-label={t("play.effects")}>
-          <Panel color="res" title={t("play.effects")}>
+          <Panel
+            color="res"
+            title={t("play.effects")}
+            aside={
+              <PanelClose label={t("common.close")} onClose={() => setOpen(false)} />
+            }
+          >
             {view.rows.map((row) => (
               <div key={row.id} className="f-cond-row f-fx-row">
                 <span className="f-act-slot" data-painted="" aria-hidden="true">

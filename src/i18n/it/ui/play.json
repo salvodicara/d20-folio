@@ -8,6 +8,7 @@
     "concentrating": "Concentrazione: {{spell}}",
     "slot": "Slot di {{level}}°",
     "pactSlot": "Slot del patto di {{level}}°",
+    "saveCopyFile": "Salva una copia (file)",
     "filterLabel": "Filtra le azioni",
     "filter": {
       "all": "Tutto",
@@ -430,8 +431,8 @@
       "bardicGist": "Se fallisci un Test del d20, tira il dado e aggiungilo.",
       "held": "Ce l'hai",
       "fromDm": "La concede il DM",
-      "received": "Ricevuta",
-      "receivedDie": "Dado ricevuto da un alleato"
+      "markReceived": "Segna ricevuta",
+      "whichDie": "Che dado ti hanno dato?"
     },
     "turnStart": "Inizio del turno",
     "solo": {

@@ -19,7 +19,7 @@ import { localeDistance } from "@/lib/utils";
 import { useCharacterStore } from "@/stores/characterStore";
 import { registerUndoableResult } from "@/stores/undoStore";
 import type { CharacterDoc, SessionState } from "@/types/character";
-import { Button, Chip, Icon, Panel, Stepper } from "@/ui";
+import { Button, Chip, Icon, Panel, PanelClose, Stepper } from "@/ui";
 
 export function PlayConditions({ doc, locale }: { doc: CharacterDoc; locale: Locale }) {
   const { t } = useTranslation();
@@ -146,7 +146,13 @@ export function PlayConditions({ doc, locale }: { doc: CharacterDoc; locale: Loc
           role="dialog"
           aria-label={t("combat.effectReview.conditions")}
         >
-          <Panel color="cond" title={t("combat.effectReview.conditions")}>
+          <Panel
+            color="cond"
+            title={t("combat.effectReview.conditions")}
+            aside={
+              <PanelClose label={t("common.close")} onClose={() => setOpen(false)} />
+            }
+          >
             {view.count === 0 && <p className="f-quiet">{t("character.noConditions")}</p>}
             {view.exhaustion.level > 0 && (
               <div className="f-cond-row">

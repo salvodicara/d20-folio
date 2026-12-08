@@ -1,4 +1,6 @@
-import type { ReactNode } from "react";
+import type { ReactNode, Ref } from "react";
+
+import { Icon } from "./Icon";
 
 /** A panel's meaning sets its colour cap: resources, abilities, initiative, log, actions, group, treasure, compendium. */
 export type PanelColor =
@@ -29,6 +31,30 @@ export function PanelHeader({
       <span className="f-ttl">{title}</span>
       {aside && <span className="f-x">{aside}</span>}
     </h2>
+  );
+}
+
+/** The panel header's close control (✕), the same in a dialog and in a popover. */
+export function PanelClose({
+  label,
+  onClose,
+  ref,
+}: {
+  label: string;
+  onClose: () => void;
+  /** A dialog's first focus lands here when nothing asks for it (#1488). */
+  ref?: Ref<HTMLButtonElement>;
+}) {
+  return (
+    <button
+      ref={ref}
+      type="button"
+      className="f-close"
+      aria-label={label}
+      onClick={onClose}
+    >
+      <Icon name="u-close" />
+    </button>
   );
 }
 

@@ -14,7 +14,7 @@ import {
 import { useSheetReadonly } from "@/hooks/useSheetReadonly";
 import type { Locale } from "@/lib/locale";
 import type { CharacterDoc } from "@/types/character";
-import { Button, Chip, Icon, Panel } from "@/ui";
+import { Button, Chip, Icon, Panel, PanelClose } from "@/ui";
 
 export function PlayConcentration({
   doc,
@@ -55,7 +55,13 @@ export function PlayConcentration({
       </Chip>
       {open && (
         <div className="f-condpop" role="dialog" aria-label={model.spell.name}>
-          <Panel color="res" title={t("play.concentration")}>
+          <Panel
+            color="res"
+            title={t("combat.concentration")}
+            aside={
+              <PanelClose label={t("common.close")} onClose={() => setOpen(false)} />
+            }
+          >
             <div className="f-cond-row">
               <div className="f-cond-main">
                 <span className="f-row-t">{model.spell.name}</span>

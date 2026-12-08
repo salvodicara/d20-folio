@@ -1,6 +1,5 @@
 import { useEffect, useRef, type ReactNode } from "react";
-import { PanelHeader, type PanelColor } from "./Panel";
-import { Icon } from "./Icon";
+import { PanelClose, PanelHeader, type PanelColor } from "./Panel";
 import { popDialog, pushDialog } from "./dialog-stack";
 
 /** A modal: centred on laptop, a bottom sheet on phone. Uses the native <dialog> (focus trap, Esc, backdrop). */
@@ -91,17 +90,7 @@ export function Dialog({
     >
       <PanelHeader
         title={title}
-        aside={
-          <button
-            type="button"
-            ref={close}
-            className="f-close"
-            aria-label={closeLabel}
-            onClick={onClose}
-          >
-            <Icon name="u-close" />
-          </button>
-        }
+        aside={<PanelClose ref={close} label={closeLabel} onClose={onClose} />}
       />
       <div ref={bd} className="f-bd">
         {children}

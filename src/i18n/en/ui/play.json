@@ -8,6 +8,7 @@
     "concentrating": "Concentration: {{spell}}",
     "slot": "Level {{level}} slots",
     "pactSlot": "Level {{level}} pact slots",
+    "saveCopyFile": "Save a copy (file)",
     "filterLabel": "Filter the actions",
     "filter": {
       "all": "All",
@@ -430,8 +431,8 @@
       "bardicGist": "When you fail a D20 Test, roll it and add it.",
       "held": "You have it",
       "fromDm": "The DM grants it",
-      "received": "Received",
-      "receivedDie": "Die received from an ally"
+      "markReceived": "Mark received",
+      "whichDie": "Which die did they give you?"
     },
     "turnStart": "Start of the turn",
     "solo": {

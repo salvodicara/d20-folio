@@ -112,7 +112,7 @@ export function playHeaderView(doc: CharacterDoc, locale: Locale): PlayHeaderVie
   };
 }
 
-function levelUpCue(doc: CharacterDoc): PlayHeaderView["levelUpCue"] {
+export function levelUpCue(doc: CharacterDoc): PlayHeaderView["levelUpCue"] {
   const level = totalLevel(doc.character);
   if (level >= 20) return null;
   const xp = doc.character.experience;
