@@ -111,6 +111,7 @@
         }
       }
     },
-    "dmpcDetach": "Scollega {{name}}"
+    "dmpcDetach": "Scollega {{name}}",
+    "swapCharacter": "Cambia personaggio"
   }
 }

@@ -333,6 +333,9 @@ test.describe("Combat Chronicle — the DM hub feed, end entry, and saved chapte
       await expect(shadowLine.getByRole("button", { name: "No one" })).toHaveCount(0);
 
       // ── Advance to round 3 ───────────────────────────────────────────────────
+      // The fixture's turn sits on the bard (9): «Next turn» passes to the paladin (3),
+      // the last line, and the press after that opens round 3.
+      await page.getByRole("button", { name: "Next turn" }).click();
       await page.getByRole("button", { name: "Next turn" }).click();
       await expect(page.getByText("Round 3").first()).toBeVisible();
       await addCondition(page, "monster-3", "Frightened");

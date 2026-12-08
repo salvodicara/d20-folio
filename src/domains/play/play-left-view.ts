@@ -88,3 +88,16 @@ export function resourceSpend(
     return { kind: "spend-tracker", trackerId: r.row.id, amount: 1 };
   return null;
 }
+
+/** Give back one spent use by hand (a slot or a class use spent by mistake, D&D
+ *  Beyond's unticked box); null when the pool is full or not one of those. */
+export function resourceRestore(
+  r: PlayResource
+): Extract<SheetEvent, { kind: "restore-slot" | "restore-tracker" }> | null {
+  if (r.left >= r.max) return null;
+  if (r.row.kind === "spell-slot")
+    return { kind: "restore-slot", level: r.row.level, pactMagic: r.row.pact };
+  if (r.row.kind === "class-resource")
+    return { kind: "restore-tracker", trackerId: r.row.id, amount: 1 };
+  return null;
+}

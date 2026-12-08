@@ -148,7 +148,9 @@
     },
     "res": {
       "spendLabel": "{{name}}: {{left}} of {{max}}. Tap to spend one",
-      "spent": "{{name}}: {{left}} of {{max}}"
+      "spent": "{{name}}: {{left}} of {{max}}",
+      "restoreLabel": "Restore: {{name}}",
+      "restored": "{{name}}: {{left}} of {{max}} (+1)"
     },
     "unprepared": "not prepared",
     "spells": {
@@ -288,7 +290,7 @@
       "reviveUnknown": "Time of the fall unknown: the limit is {{limit}} min."
     },
     "down": {
-      "title": "At 0 Hit Points: death saving throws",
+      "title": "Unconscious at 0 Hit Points: death saving throws",
       "roll": "Roll the die",
       "rollTitle": "Death saving throw",
       "face": "What did the d20 show?",
