@@ -6324,6 +6324,21 @@
   /* a long Italian name breaks at a syllable with a hyphen, never mid-word bare */
   hyphens: auto;
 }
+/* the number a pick changes («8 → 10»), under its name (D&D Beyond's ASI) */
+.fui .f-slot-note {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font: 400 var(--fs-sm) / 1.3 var(--font-text);
+  font-variant-numeric: tabular-nums;
+}
+/* the same number beside a chip's name («DES · +7 → +11») */
+.fui .f-chip-note {
+  margin-left: 8px;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+}
 .fui .f-slotrow-picked > .f-slotrow-l {
   height: 56px;
 }

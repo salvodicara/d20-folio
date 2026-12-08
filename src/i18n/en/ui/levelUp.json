@@ -28,6 +28,7 @@
     "toSheet": "To the sheet",
     "chooseFightingStyle": "Choose a Fighting Style",
     "chooseExpertise": "Choose {{n}} skills for Expertise",
+    "expertiseDoubles": "Expertise doubles your Proficiency Bonus on that skill's checks.",
     "chooseWeaponMastery": "Choose {{n}} Weapon Masteries",
     "chooseMetamagic": "Choose {{n}} Metamagic options",
     "chooseInvocations": "Choose {{n}} Eldritch Invocations",
@@ -49,7 +50,8 @@
       "feat": "Choose a Feat",
       "searchFeat": "Search feats…",
       "prerequisite": "Requires:",
-      "featAbilityHint": "Choose which ability to increase by +{{amount}}:"
+      "featAbilityHint": "Choose which ability to increase by +{{amount}}:",
+      "maxed": "Already at 20: {{abilities}}."
     },
     "spells": {
       "selectCount_one": "Pick {{count}} more",

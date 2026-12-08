@@ -7,6 +7,7 @@ export function Chip({
   disabled,
   title,
   ariaLabel,
+  description,
   onClick,
   children,
 }: {
@@ -17,6 +18,8 @@ export function Chip({
   title?: string;
   /** The full name when the visible label is short (a bare level numeral). */
   ariaLabel?: string;
+  /** What else it says, read after its name (a pick's numbers). */
+  description?: string;
   onClick?: () => void;
   children: ReactNode;
 }) {
@@ -35,6 +38,7 @@ export function Chip({
       data-kind={kind}
       aria-pressed={pressed}
       aria-label={ariaLabel}
+      {...(description ? { "aria-description": description } : {})}
       aria-disabled={disabled || undefined}
       title={title}
       onClick={disabled ? undefined : onClick}

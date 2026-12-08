@@ -21,6 +21,7 @@ import type { AbilityCode } from "@/data/types";
 import { localizeSrd } from "@/i18n/resolver";
 import i18n from "@/i18n";
 import { featAsi } from "@/lib/feat-asi";
+import { abilityStep, expertiseNote } from "@/lib/views/pick-numbers";
 import { featGateCtx } from "@/lib/feat-prereq";
 import {
   EMPTY_CHOICE_PICKS,
@@ -169,7 +170,8 @@ export interface AskRow {
   /** How many to take (0 for an optional row: the swap). */
   count: number;
   picked: readonly string[];
-  options: ReadonlyArray<{ id: string; label: string }>;
+  /** `note`: the number the option changes («8 → 10», «DES · +7 → +11»). */
+  options: ReadonlyArray<{ id: string; label: string; note?: string }>;
   /** The options are spells: drawn as rows that say what each one is. */
   spell?: boolean;
   /** One plain line under the title (a Wizard's book picks are not prepared). */
@@ -258,6 +260,25 @@ export function levelUpAsks(
   const featBoost = chosenFeat ? featAsi(chosenFeat) : null;
   if (plan.needsAsi) {
     const open = ABILITIES.filter((code) => c.abilityScores[code] < 20);
+    // D&D Beyond's ASI: each score before and after; one already at 20 is named
+    const stepped = (step: number) =>
+      open.map((code) => {
+        const { before, after } = abilityStep(c.abilityScores[code], step);
+        return { ...ability(code), note: `${String(before)} → ${String(after)}` };
+      });
+    const maxed = ABILITIES.filter((code) => c.abilityScores[code] >= 20).map((code) =>
+      t(`abilities.${code}`)
+    );
+    const maxedHelp =
+      maxed.length > 0
+        ? {
+            help: t("levelUp.asi.maxed", {
+              abilities: new Intl.ListFormat(locale, { type: "conjunction" }).format(
+                maxed
+              ),
+            }),
+          }
+        : {};
     // Level 19 too: «an Epic Boon feat … or another feat» (SRD 5.2.1), and Ability
     // Score Improvement is a General feat, so the +2 / +1+1 / feat choice stays.
     rows.push({
@@ -277,7 +298,8 @@ export function levelUpAsks(
         title: t("levelUp.asi.plus2"),
         count: 1,
         picked: one(a.asi.plusTwo),
-        options: open.map(ability),
+        options: stepped(2),
+        ...maxedHelp,
       });
     } else if (a.asi.mode === "plus1_1") {
       rows.push({
@@ -285,7 +307,8 @@ export function levelUpAsks(
         title: t("levelUp.asi.plus1_1"),
         count: 2,
         picked: [...one(a.asi.plusOneA), ...one(a.asi.plusOneB)],
-        options: open.map(ability),
+        options: stepped(1),
+        ...maxedHelp,
       });
     } else {
       rows.push({
@@ -345,7 +368,12 @@ export function levelUpAsks(
       title: t("levelUp.chooseExpertise", { n: expertiseCount }),
       count: expertiseCount,
       picked: a.expertise,
-      options: plan.expertiseEligible.map((id) => ({ id, label: t(`skills.${id}`) })),
+      help: t("levelUp.expertiseDoubles"),
+      options: plan.expertiseEligible.map((id) => ({
+        id,
+        label: t(`skills.${id}`),
+        note: expertiseNote(doc, id, t),
+      })),
     });
   }
   const masteredAlready = plan.advancingEntry?.weaponMasteries ?? [];

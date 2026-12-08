@@ -64,7 +64,7 @@ import type { InfoKind } from "@/domains/spells/option-info";
 import { PickGrid } from "@/domains/spells/ui/PickGrid";
 import { tieLast } from "@/lib/text-ties";
 
-import { ClassCrest } from "./ClassCrest";
+import { ClassArt, ClassCrest } from "./ClassCrest";
 import { SubclassReveal } from "./SubclassReveal";
 
 /** The questions whose options are catalogue entries with painted art. */
@@ -87,7 +87,16 @@ const ROW_INFO: Partial<Record<string, InfoKind>> = {
   wildShapeForms: "beast",
 };
 /** Questions whose options are skills: chips, like the sheet's skill list. */
-const SKILL_ROWS = new Set(["expertise", "mcSkills"]);
+// Picks with no painting of their own read as chips (D&D Beyond's skill and ability
+// picks), each with the number it changes.
+const CHIP_ROWS = new Set([
+  "expertise",
+  "mcSkills",
+  "asiMode",
+  "asiPlusTwo",
+  "asiPlusOne",
+  "featAbility",
+]);
 const ROW_ART: Partial<Record<string, ArtKind>> = {
   subclass: "subclass",
   feat: "feat",
@@ -403,6 +412,7 @@ export function LevelUpScreen({
               key={row.key}
               row={row}
               step={steps.find((s) => s.key === row.key)}
+              classId={classId}
               locale={locale}
               onToggle={(id) => toggle(row, id)}
             />
@@ -568,10 +578,12 @@ function Gains({
 function Question({
   row,
   step,
+  classId,
   locale,
   onToggle,
 }: {
   row: AskRow;
+  classId: string;
   step: LevelUpStep | undefined;
   locale: Locale;
   onToggle: (id: string) => void;
@@ -607,7 +619,12 @@ function Question({
         spells={row.spell}
         art={ROW_ART[row.key]}
         info={ROW_INFO[row.key]}
-        chips={SKILL_ROWS.has(row.key)}
+        chips={CHIP_ROWS.has(row.key)}
+        // a subclass or a class feature's option without its own painting wears the
+        // class's, never the feat ribbon
+        {...(row.key === "subclass" || row.key.startsWith("bundle:")
+          ? { fallback: <ClassArt classId={classId} /> }
+          : {})}
         count={row.count}
         locale={locale}
         startAll={row.key.endsWith("Remove")}

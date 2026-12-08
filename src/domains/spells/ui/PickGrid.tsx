@@ -48,6 +48,13 @@ const CARD_ART: Partial<Record<InfoKind, ArtKind>> = {
   weapon: "equipment",
 };
 
+/** One option to pick: its id, its name, and the number it changes, if any. */
+export interface PickOption {
+  id: string;
+  label: string;
+  note?: string;
+}
+
 export function PickGrid({
   label,
   options,
@@ -60,10 +67,13 @@ export function PickGrid({
   locale,
   searchLabel,
   startAll,
+  fallback,
   onToggle,
 }: {
   label: string;
-  options: ReadonlyArray<{ id: string; label: string }>;
+  /** Each option; `note` is the number it changes («DES · +7 → +11», «8 → 10»),
+   *  shown under its name and read as its description. */
+  options: ReadonlyArray<PickOption>;
   picked: readonly string[];
   /** The options are spells: school art, level badge, filters. */
   spells?: boolean;
@@ -80,8 +90,12 @@ export function PickGrid({
   searchLabel?: string;
   /** Open on «Tutti»: the list is the hero's own (the spells a swap may replace). */
   startAll?: boolean;
+  /** The art an option without its own painting wears (a subclass: its class's
+   *  crest); the feat ribbon only when none is given. */
+  fallback?: ReactNode;
   onToggle: (id: string) => void;
 }) {
+  const noArt = fallback ?? createElement(FolioFeatIcon, { "aria-hidden": true });
   const { t } = useTranslation();
   const wide = useMediaQuery("(min-width: 1101px)");
   const kind: InfoKind | undefined = spells ? "spell" : info;
@@ -113,7 +127,7 @@ export function PickGrid({
     ? (searchLabel ?? t("common.search"))
     : t("spells.pick.search");
   // A long list narrows by name and level; the picks stay on top whatever the filter.
-  const shown = byName
+  const shown: readonly PickOption[] = byName
     ? [
         ...options.filter((o) => picked.includes(o.id)),
         ...options.filter(
@@ -165,21 +179,30 @@ export function PickGrid({
     <div className="f-chips" role="group" aria-label={label}>
       {shown.map((o) => (
         <span key={o.id} {...reads(o.id)}>
-          <Chip pressed={picked.includes(o.id)} onClick={() => toggle(o.id)}>
+          <Chip
+            pressed={picked.includes(o.id)}
+            description={o.note}
+            onClick={() => toggle(o.id)}
+          >
             {o.label}
+            {o.note && (
+              <span className="f-chip-note" aria-hidden="true">
+                {o.note}
+              </span>
+            )}
           </Chip>
         </span>
       ))}
     </div>
   );
   // BG3's spellbook: one row per spell level (T, I, II…); other kinds one row.
-  const groups: [number | null, { id: string; label: string }[]][] = spells
+  const groups: [number | null, PickOption[]][] = spells
     ? [...new Set(shown.map((o) => byId.get(o.id)?.level ?? 0))]
         .sort((a, b) => a - b)
         .map((lv) => [lv, shown.filter((o) => (byId.get(o.id)?.level ?? 0) === lv)])
     : [[null, [...shown]]];
   /** One named tile: the art, its name beside it, BG3's selected frame when picked. */
-  const slot = (o: { id: string; label: string }, inPicked = false) => {
+  const slot = (o: PickOption, inPicked = false) => {
     const on = picked.includes(o.id);
     const spell = byId.get(o.id);
     const school = SCHOOL.get(o.id);
@@ -190,6 +213,7 @@ export function PickGrid({
           className="f-slot"
           aria-pressed={on}
           aria-label={o.label}
+          {...(o.note ? { "aria-description": o.note } : {})}
           // the row the card reads (BG3's highlighted entry), told apart from a pick
           data-inspected={(kind && !inPicked && o.id === inspectedId) || undefined}
           onClick={() => toggle(o.id)}
@@ -199,11 +223,7 @@ export function PickGrid({
             {spell && school ? (
               <SpellArt id={o.id} school={school} size="fill" />
             ) : (
-              <Art
-                kind={art ?? "feat"}
-                id={o.id}
-                fallback={createElement(FolioFeatIcon, { "aria-hidden": true })}
-              />
+              <Art kind={art ?? "feat"} id={o.id} fallback={noArt} />
             )}
           </span>
           {on && (
@@ -214,6 +234,7 @@ export function PickGrid({
           {/* the name at every width (critique D7): never an icon alone */}
           <span className="f-slot-n" aria-hidden="true">
             {o.label.replace(/\//g, "/\u200b")}
+            {o.note && <span className="f-slot-note">{o.note}</span>}
           </span>
         </button>
         {!wide && !inPicked && o.id === inspectedId && inspectCard}
@@ -235,11 +256,7 @@ export function PickGrid({
             />
           ) : CARD_ART[kind] ? (
             <span className="f-spellart" data-size="lg">
-              <Art
-                kind={CARD_ART[kind] ?? "feat"}
-                id={inspectedId}
-                fallback={createElement(FolioFeatIcon, { "aria-hidden": true })}
-              />
+              <Art kind={CARD_ART[kind] ?? "feat"} id={inspectedId} fallback={noArt} />
             </span>
           ) : null
         }

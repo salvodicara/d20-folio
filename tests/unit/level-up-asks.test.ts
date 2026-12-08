@@ -275,3 +275,47 @@ describe("the subclass row previews what the pick brings (BG3's subclass detail)
     expect(reveal?.spells).toEqual(["Aid", "Bless", "Cure Wounds", "Lesser Restoration"]);
   });
 });
+
+describe("the picks show their numbers (#1483, D&D Beyond's ASI)", () => {
+  const fighter = () => {
+    const doc = makeCharacterDoc({
+      classId: "fighter",
+      subclassId: "champion",
+      level: 3,
+    });
+    doc.character.abilityScores = { STR: 19, DEX: 14, CON: 20, INT: 8, WIS: 10, CHA: 10 };
+    return doc;
+  };
+  const plusTwo = () =>
+    levelUpAsks(fighter(), "fighter", NO_ANSWERS, "en").rows.find(
+      (r) => r.key === "asiPlusTwo"
+    );
+
+  it("each ability says its score before and after the +2, capped at 20", () => {
+    expect(plusTwo()?.options.map((o) => [o.id, o.note])).toEqual([
+      ["STR", "19 → 20"],
+      ["DEX", "14 → 16"],
+      ["INT", "8 → 10"],
+      ["WIS", "10 → 12"],
+      ["CHA", "10 → 12"],
+    ]);
+  });
+
+  it("a score already at 20 is named, not dropped in silence", () => {
+    expect(plusTwo()?.help).toBe("Already at 20: Constitution.");
+  });
+
+  it("the +1/+1 row steps each score by one", () => {
+    const mode = levelUpAsks(fighter(), "fighter", NO_ANSWERS, "en").rows.find(
+      (r) => r.key === "asiMode"
+    );
+    if (!mode) throw new Error("no mode row");
+    const row = levelUpAsks(
+      fighter(),
+      "fighter",
+      toggleAnswer(NO_ANSWERS, mode, "plus1_1"),
+      "en"
+    ).rows.find((r) => r.key === "asiPlusOne");
+    expect(row?.options.find((o) => o.id === "DEX")?.note).toBe("14 → 15");
+  });
+});

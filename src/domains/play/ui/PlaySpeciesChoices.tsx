@@ -26,6 +26,7 @@ import { useTranslation } from "react-i18next";
 import { choiceSlotRows, toggleChoicePick } from "@/domains/creation/creation-view";
 import { ChoiceRowChips } from "@/domains/creation/ui/ChoiceRowChips";
 import { PickGrid } from "@/domains/spells/ui/PickGrid";
+import { expertiseNote } from "@/lib/views/pick-numbers";
 import { togglePick } from "@/lib/creation/picks";
 import { EMPTY_CHOICE_PICKS, type ChoicePicks } from "@/lib/feature-choices";
 import type { Locale } from "@/lib/locale";
@@ -38,6 +39,7 @@ import {
   type OwedClassPickRow,
 } from "@/lib/views/owed-class-picks-view";
 import { owedSubclassAsks } from "@/domains/play/owed-subclass-view";
+import { ClassArt } from "@/domains/leveling/ui/ClassCrest";
 import { SubclassReveal } from "@/domains/leveling/ui/SubclassReveal";
 import {
   discoverySentence,
@@ -340,11 +342,28 @@ function SpeciesChoicesDialog({
           <div key={row.key} className="f-ask">
             <span className="f-lbl">{row.source}</span>
             <p className="f-help">{row.title}</p>
+            {row.pick === "expertise" && (
+              <p className="f-help">{t("levelUp.expertiseDoubles")}</p>
+            )}
             {/* The level-up's pick grid: art, the card, and a name filter on a long
-                list (about 38 weapons to master, a whole spellbook). */}
+                list (about 38 weapons to master, a whole spellbook). Expertise reads
+                as D&D Beyond's skill picks: chips, each with its bonus before and
+                after. */}
             <PickGrid
               label={row.title}
-              options={row.options.map((o) => ({ id: o.id, label: o.name }))}
+              options={row.options.map((o) => ({
+                id: o.id,
+                label: o.name,
+                ...(row.pick === "expertise"
+                  ? { note: expertiseNote(doc, o.id, t) }
+                  : {}),
+              }))}
+              {...(row.pick === "expertise"
+                ? { chips: true, info: "skill" as const }
+                : {})}
+              {...(row.pick === "subclass"
+                ? { fallback: <ClassArt classId={row.classId} /> }
+                : {})}
               picked={classPicks[row.key] ?? []}
               spells={
                 row.pick === "cantrips" ||
@@ -443,6 +462,7 @@ function OwedSubclass({
         options={row.options.map((o) => ({ id: o.id, label: o.name }))}
         picked={picked ? [picked] : []}
         art="subclass"
+        fallback={<ClassArt classId={row.classId} />}
         count={1}
         locale={locale}
         onToggle={onPick}
