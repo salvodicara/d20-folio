@@ -76,13 +76,14 @@ function ProfSection({
   const headingId = useId();
   const ref = useRef<HTMLElement>(null);
   const [query, setQuery] = useState("");
-  // the chip just tapped goes away: focus stays in the list, on its search (as
-  // «Gestisci difese» keeps it on its «+ Aggiungi»)
+  // the chip just tapped goes away: focus stays in the list. A found one added goes
+  // back to the search (the keyboard is already open); a removal goes to the
+  // heading, as in «Gestisci difese», so a phone's keyboard does not pop up.
   const toggle = (item: ProfItem, on: boolean) => {
     setProf(list, item, on, t("play.prof.toast", { name: item.label }));
     if (list !== "armor")
       requestAnimationFrame(() => {
-        ref.current?.querySelector<HTMLElement>("input")?.focus();
+        ref.current?.querySelector<HTMLElement>(on ? "input" : "h3")?.focus();
       });
   };
   // armour: a switch (on or off); the long lists: what is had carries a «×» and
@@ -143,7 +144,7 @@ function ProfSection({
       : null;
   return (
     <section ref={ref} className="f-prof-set" aria-labelledby={headingId}>
-      <h3 id={headingId} className="f-lbl">
+      <h3 id={headingId} className="f-lbl" tabIndex={-1}>
         {title}
       </h3>
       {had.length > 0 && <div className="f-chips">{had.map(chip)}</div>}
@@ -154,8 +155,12 @@ function ProfSection({
         value={query}
         onChange={(e) => setQuery(e.target.value)}
       />
+      {/* always there, so a screen reader hears each new count, not every chip */}
+      <span className="f-sr" aria-live="polite">
+        {q ? t("play.prof.found", { count: found.length }) : ""}
+      </span>
       {(found.length > 0 || custom) && (
-        <div className="f-chips" aria-live="polite">
+        <div className="f-chips">
           {found.map((item) => chip(item))}
           {custom && (
             <Chip

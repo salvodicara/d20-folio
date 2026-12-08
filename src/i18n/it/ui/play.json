@@ -569,7 +569,8 @@
     "prof": {
       "manage": "Gestisci competenze",
       "addCustom": "Aggiungi «{{name}}»",
-      "lockedHint": "Quelle senza × vengono da una regola e non si tolgono qui.",
+      "lockedHint": "Armi, strumenti e lingue senza × vengono da una regola e non si tolgono qui.",
+      "found": "Risultati: {{count}}",
       "add": {
         "weapons": "Aggiungi un'arma",
         "tools": "Aggiungi uno strumento",

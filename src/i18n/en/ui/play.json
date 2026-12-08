@@ -569,7 +569,8 @@
     "prof": {
       "manage": "Manage proficiencies",
       "addCustom": "Add “{{name}}”",
-      "lockedHint": "Those without × come from a rule and can’t be removed here.",
+      "lockedHint": "Weapons, tools and languages without × come from a rule and can’t be removed here.",
+      "found": "Results: {{count}}",
       "add": {
         "weapons": "Add a weapon",
         "tools": "Add a tool",
