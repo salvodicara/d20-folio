@@ -46,7 +46,9 @@ export function PlayShare({ onClose }: { onClose: () => void }) {
       color="abi"
       title={t("play.share.title", { name })}
       closeLabel={t("common.close")}
-      actions={<Button onClick={onClose}>{t("common.done")}</Button>}
+      // before a link exists «Crea il link» leads alone and the ✕ closes; «Fatto»
+      // comes with the link
+      actions={shared ? <Button onClick={onClose}>{t("common.done")}</Button> : undefined}
     >
       {shared ? (
         <>

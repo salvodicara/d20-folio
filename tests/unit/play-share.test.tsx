@@ -113,6 +113,22 @@ describe("a sheet not shared yet", () => {
   });
 });
 
+describe("the window's one way out before a link exists", () => {
+  // «Create the link» leads alone; the ✕ closes. «Done» comes once there is a link
+  // (browser check: a full-width «Done» outweighed «Create the link» on a phone).
+  it("is the ✕: no «Done» beside «Create the link»", () => {
+    const dialog = open();
+    expect(within(dialog).queryByRole("button", { name: "Done" })).toBeNull();
+    expect(within(dialog).getByRole("button", { name: "Close" })).toBeTruthy();
+  });
+
+  it("a shared sheet has «Done»", () => {
+    useCharacterStore.setState({ character: { ...live(), shared: true } });
+    const dialog = open();
+    expect(within(dialog).getByRole("button", { name: "Done" })).toBeTruthy();
+  });
+});
+
 describe("a shared sheet", () => {
   beforeEach(() => {
     useCharacterStore.setState({ character: { ...live(), shared: true } });
