@@ -2685,7 +2685,6 @@ export function evaluateGrants(
   // Roll-time clauses compile to rules (`lib/rules/roll-rules`); the evaluator keeps
   // what only it knows about each one, by rule index.
   const clauseContexts: Array<{ description: LocText; whileActiveKey?: string }> = [];
-  let hitDieFloor: { floorBelow: number; floorTo: number } | undefined;
   const concentrationSaveSchoolBonuses: Array<
     AggregatedGrants["concentrationSaveSchoolBonuses"][number]
   > = [];
@@ -3375,8 +3374,7 @@ export function evaluateGrants(
         pushClauses(g, gref, activeKey);
         break;
       case "hit-die-floor":
-        if (!hitDieFloor || g.floorTo > hitDieFloor.floorTo)
-          hitDieFloor = { floorBelow: g.floorBelow, floorTo: g.floorTo };
+        pushClauses(g, gref, activeKey);
         break;
       case "defense-note":
         // SELF-side defensive reminder line (Warding Bond's shared-damage /
@@ -4120,7 +4118,7 @@ export function evaluateGrants(
     rollFloors: clauses.rollFloors,
     d20Rerolls: clauses.d20Rerolls,
     concentrationDamageProof: clauses.concentrationDamageProof,
-    ...(hitDieFloor ? { hitDieFloor } : {}),
+    ...(clauses.hitDieFloor ? { hitDieFloor: clauses.hitDieFloor } : {}),
     rollDieAdjustments: clauses.rollDieAdjustments,
     incomingAttackAdvantages: clauses.incomingAttackAdvantages,
     incomingAttackDisadvantages: clauses.incomingAttackDisadvantages,

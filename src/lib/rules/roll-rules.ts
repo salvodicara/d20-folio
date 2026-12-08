@@ -133,6 +133,14 @@ export interface SaveDamageClauseRule {
   onFailure: "half";
 }
 
+/** A Hit Die rolled below `floorBelow` counts as `floorTo` (the highest floor wins). */
+export interface HitDieFloorClauseRule {
+  op: "clause";
+  target: "roll:hit-die:floor";
+  floorBelow: number;
+  floorTo: number;
+}
+
 type SpellScope = NonNullable<GrantOf<"spell-damage-bonus">["scope"]>;
 
 /** Extra damage on the character's spells of these damage types. */
@@ -330,7 +338,8 @@ export type RollClauseRule =
   | DieModifierClauseRule
   | DieReductionClauseRule
   | Round1DoubleClauseRule
-  | SaveDamageClauseRule;
+  | SaveDamageClauseRule
+  | HitDieFloorClauseRule;
 
 /** Damage of this type ignores Resistance: from spells only, or from any roll. */
 export type IgnoreResistanceTarget =
@@ -351,6 +360,7 @@ type RollGrant = GrantOf<
   | "damage-penetration"
   | "round1-damage-double"
   | "save-damage-rule"
+  | "hit-die-floor"
   | "spell-damage-bonus"
   | "spell-damage-type-override"
   | "spell-damage-outcome"
@@ -695,6 +705,15 @@ export function compileRollGrant(
           onFailure: grant.onFailure,
         },
       ];
+    case "hit-die-floor":
+      return [
+        {
+          op: "clause",
+          target: "roll:hit-die:floor",
+          floorBelow: grant.floorBelow,
+          floorTo: grant.floorTo,
+        },
+      ];
   }
 }
 
@@ -806,6 +825,8 @@ export interface RollRows<Text> {
   damageDieReductions: DieReductionRow[];
   round1DamageDoubles: Round1DoubleRow[];
   saveDamageRules: SaveDamageRow[];
+  /** The highest Hit Die floor (the first one on a tie); absent without one. */
+  hitDieFloor?: Fields<HitDieFloorClauseRule>;
   spellDamageBonuses: Fields<SpellDamageBonusClauseRule>[];
   spellDamageTypeOverrides: Fields<SpellDamageTypeClauseRule>[];
   spellDamageOutcomes: Fields<SpellDamageOutcomeClauseRule>[];
@@ -908,6 +929,12 @@ export function rollRows<Text>(
     const { sourceId, description, whileActiveKey } = contextOf(index);
     const active = whileActiveKey ? { whileActiveKey } : {};
     const key = `${roll}:${what}`;
+    if (key === "hit-die:floor") {
+      const floor = fieldsOf(clause as HitDieFloorClauseRule);
+      if (!rows.hitDieFloor || floor.floorTo > rows.hitDieFloor.floorTo)
+        rows.hitDieFloor = floor;
+      return;
+    }
     if (key in SPELL_ROWS) {
       const spellRow = SPELL_ROWS[key as keyof typeof SPELL_ROWS];
       (rows[spellRow] as unknown[]).push(fieldsOf(clause));
