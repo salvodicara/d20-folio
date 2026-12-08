@@ -557,7 +557,7 @@
       "placeholder": "Allies, enemies, organisations, debts, plans… anything worth remembering.",
       "none": "No notes yet.",
       "feature": "Your note",
-      "featureFor": "Note on {{name}}"
+      "featureFor": "Your note on {{name}}"
     }
   }
 }

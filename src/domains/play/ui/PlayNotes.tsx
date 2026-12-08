@@ -15,25 +15,24 @@ export function PlayNotes() {
   const notes = useCharacterStore((s) => s.character?.session.notes ?? "");
   const updateSession = useCharacterStore((s) => s.updateSession);
   const readonly = useSheetReadonly();
-  if (readonly)
-    return notes.trim() ? (
-      <section className="f-notes" aria-label={t("play.notes.label")}>
-        <h3 className="f-lbl">{t("play.notes.label")}</h3>
-        <p className="f-notes-read">{notes}</p>
-      </section>
-    ) : (
-      <p className="f-note">{t("play.notes.none")}</p>
-    );
+  if (readonly && !notes.trim()) return <p className="f-note">{t("play.notes.none")}</p>;
   return (
-    <div className="f-notes">
-      <TextArea
-        label={t("play.notes.label")}
-        value={notes}
-        onChange={(e) => updateSession({ notes: e.target.value })}
-        placeholder={t("play.notes.placeholder")}
-        rows={12}
-        spellCheck
-      />
-    </div>
+    // headed like the other tabs' groups («Privilegi di Classe»)
+    <section className="f-act-group f-notes">
+      <h3 className="f-act-gh">{t("play.notes.label")}</h3>
+      {readonly ? (
+        <p className="f-cmp-prose f-notes-read">{notes}</p>
+      ) : (
+        <TextArea
+          label={t("play.notes.label")}
+          hideLabel
+          value={notes}
+          onChange={(e) => updateSession({ notes: e.target.value })}
+          placeholder={t("play.notes.placeholder")}
+          rows={8}
+          spellCheck
+        />
+      )}
+    </section>
   );
 }

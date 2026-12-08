@@ -2942,7 +2942,7 @@
 }
 .fui .f-feat-d {
   display: grid;
-  gap: 12px;
+  gap: 16px;
   padding: 0 0 16px;
 }
 /* a row that does not open (no rules text, no note to write) keeps a plain head */
@@ -2954,27 +2954,40 @@
     background-color: transparent;
   }
 }
-/* the player's own note on a feature, under its head (the classic sheet's note) */
+/* the player's own note on a feature, under its head (the classic sheet's note): in
+   italic, so it reads as their hand, not the rules */
+.fui .f-feat:has(> .f-feat-n) > .f-feat-h {
+  padding-bottom: 4px;
+}
 .fui .f-feat-n {
-  margin: -4px 0 12px;
+  margin: 0 0 12px;
   padding-left: 12px;
   border-left: 2px solid var(--rim-brass);
   color: var(--text);
   font-size: var(--fs-sm);
+  font-style: italic;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+/* a tap on an editable note opens its row */
+.fui .f-feat-n[data-edit] {
+  cursor: pointer;
 }
 .fui .f-feat-d textarea.f-area {
   min-height: 96px;
 }
-/* «Note» (D&D Beyond's Notes tab): the player's own notes, one tall box */
+/* «Note» (D&D Beyond's Notes tab): the player's own notes, a box that grows with them */
 .fui .f-notes textarea.f-area {
-  min-height: 320px;
+  min-height: max(320px, 50vh);
+  field-sizing: content;
+}
+@media (max-width: 640px) {
+  .fui .f-notes textarea.f-area {
+    min-height: 200px;
+  }
 }
 .fui .f-notes-read {
-  margin: 4px 0 0;
-  color: var(--text);
-  line-height: 1.6;
+  margin: 0;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }

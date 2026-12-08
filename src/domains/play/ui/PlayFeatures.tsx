@@ -121,7 +121,17 @@ function FeatureRow({
     </>
   );
   // The saved note, always in view; in the opened row its box shows it instead.
-  const note = row.notes && !(open && onNote) && <p className="f-feat-n">{row.notes}</p>;
+  // A tap on it opens the row to edit it, as the classic post-it does (the row's
+  // button stays the keyboard's way in).
+  const note = row.notes && !(open && onNote) && (
+    <p
+      className="f-feat-n"
+      data-edit={onNote ? "" : undefined}
+      onClick={onNote ? onToggle : undefined}
+    >
+      {row.notes}
+    </p>
+  );
   // A feature with no rules text and no note to write has nothing to open.
   if (!row.description && !onNote)
     return note ? (
@@ -148,19 +158,42 @@ function FeatureRow({
               highlight={highlight}
             />
           )}
-          {onNote && (
-            <TextArea
-              label={t("play.notes.feature")}
-              aria-label={t("play.notes.featureFor", { name: row.name })}
-              defaultValue={row.notes}
-              placeholder={t("common.notesPlaceholder")}
-              rows={3}
-              onBlur={(e) => onNote(e.target.value)}
-            />
-          )}
+          {onNote && <FeatureNoteBox row={row} onNote={onNote} />}
         </div>
       )}
     </div>
+  );
+}
+
+/** The opened row's note box: saves as the player types, like «Note». */
+function FeatureNoteBox({
+  row,
+  onNote,
+}: {
+  row: PlayFeatureRow;
+  onNote: (value: string) => void;
+}) {
+  const { t } = useTranslation();
+  const [draft, setDraft] = useState(row.notes);
+  // A note changed elsewhere (another device, the classic sheet) replaces the draft;
+  // the draft's own save (a blank draft stores no note) does not.
+  const [seen, setSeen] = useState(row.notes);
+  if (row.notes !== seen) {
+    setSeen(row.notes);
+    if (row.notes !== (draft.trim() ? draft : "")) setDraft(row.notes);
+  }
+  return (
+    <TextArea
+      label={t("play.notes.feature")}
+      aria-label={t("play.notes.featureFor", { name: row.name })}
+      value={draft}
+      placeholder={t("common.notesPlaceholder")}
+      rows={3}
+      onChange={(e) => {
+        setDraft(e.target.value);
+        onNote(e.target.value);
+      }}
+    />
   );
 }
 

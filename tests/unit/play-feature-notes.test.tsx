@@ -1,8 +1,8 @@
 /**
  * A feature's own note on the Play screen's «Privilegi» (the classic sheet writes it on
  * the feature's stored row, `SrdFeatureRef.notes`): the saved note shows under the row
- * with no tap, the player edits it in the opened row and it saves on leaving the box,
- * and a read-only viewer, a homebrew feature or a derived one gets no box.
+ * with no tap, the player edits it in the opened row and it saves as they type, and a
+ * read-only viewer, a homebrew feature or a derived one gets no box.
  */
 import { afterEach, describe, expect, it } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
@@ -38,16 +38,24 @@ describe("a feature's note on «Privilegi»", () => {
     expect(screen.getByText("Use it on the first turn")).toBeTruthy();
   });
 
-  it("saves the note typed in the opened row when the box is left", () => {
+  it("saves the note as the player types in the opened row", () => {
     const doc = withNote(undefined);
     seed(doc);
     render(<PlayFeatures doc={doc} locale="en" />);
     fireEvent.click(screen.getByRole("button", { name: /^Bardic Inspiration/ }));
-    const box = screen.getByRole("textbox", { name: "Note on Bardic Inspiration" });
+    const box = screen.getByRole("textbox", { name: "Your note on Bardic Inspiration" });
     fireEvent.change(box, { target: { value: "Save it for the boss" } });
-    expect(stored()).toBeUndefined();
-    fireEvent.blur(box);
     expect(stored()).toBe("Save it for the boss");
+  });
+
+  it("opens the row to edit the note when the note is tapped", () => {
+    const doc = withNote("Old note");
+    seed(doc);
+    render(<PlayFeatures doc={doc} locale="en" />);
+    fireEvent.click(screen.getByText("Old note"));
+    expect(
+      screen.getByRole("textbox", { name: "Your note on Bardic Inspiration" })
+    ).toHaveProperty("value", "Old note");
   });
 
   it("clears the stored note when the box is emptied", () => {
@@ -55,7 +63,7 @@ describe("a feature's note on «Privilegi»", () => {
     seed(doc);
     render(<PlayFeatures doc={doc} locale="en" />);
     fireEvent.click(screen.getByRole("button", { name: /^Bardic Inspiration/ }));
-    const box = screen.getByRole("textbox", { name: "Note on Bardic Inspiration" });
+    const box = screen.getByRole("textbox", { name: "Your note on Bardic Inspiration" });
     fireEvent.change(box, { target: { value: "" } });
     fireEvent.blur(box);
     expect(stored()).toBeUndefined();
@@ -75,7 +83,7 @@ describe("a feature's note on «Privilegi»", () => {
     render(<PlayFeatures doc={MOCK_CHARACTER} locale="en" />);
     // the Criminal background's Alert feat is derived, not stored
     fireEvent.click(screen.getByRole("button", { name: /^Alert/ }));
-    expect(screen.queryByRole("textbox", { name: "Note on Alert" })).toBeNull();
+    expect(screen.queryByRole("textbox", { name: "Your note on Alert" })).toBeNull();
   });
 
   it("does not write onto another sheet that took the store's place", () => {
@@ -83,7 +91,7 @@ describe("a feature's note on «Privilegi»", () => {
     seed(doc);
     render(<PlayFeatures doc={doc} locale="en" />);
     fireEvent.click(screen.getByRole("button", { name: /^Bardic Inspiration/ }));
-    const box = screen.getByRole("textbox", { name: "Note on Bardic Inspiration" });
+    const box = screen.getByRole("textbox", { name: "Your note on Bardic Inspiration" });
     useCharacterStore.setState({ character: { ...doc, id: "someone-else" } });
     fireEvent.change(box, { target: { value: "Wrong sheet" } });
     fireEvent.blur(box);
