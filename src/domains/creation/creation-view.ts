@@ -10,7 +10,8 @@ import { SRD_BACKGROUNDS } from "@/data/backgrounds";
 import { DEFAULT_QUICKBUILD_PRESET, QUICKBUILD_PRESETS } from "@/data/quickbuild";
 import { SRD_RACES } from "@/data/races";
 import { classTables } from "@/data/classes";
-import { localizeSrd } from "@/i18n/resolver";
+import { hasSrd, localizeSrd } from "@/i18n/resolver";
+import { srdEn } from "@/i18n/srd-en";
 import {
   creationFacts,
   type CreationDraft,
@@ -18,7 +19,11 @@ import {
 } from "@/lib/creation/draft";
 import type { Locale } from "@/lib/locale";
 import { appliedQuickbuildState } from "@/lib/quickbuild";
-import { raceTraitNameOfSlot, raceTraitNames } from "@/lib/views/creation-view";
+import {
+  localizeSize,
+  raceTraitNameOfSlot,
+  raceTraitNames,
+} from "@/lib/views/creation-view";
 import type { AbilityCode } from "@/types/ability";
 import type { IconName } from "@/ui/icon-names";
 import { ALL_SKILLS, skillNameToId } from "@/lib/skills";
@@ -151,6 +156,85 @@ export function speciesRows(locale: Locale): SpeciesRow[] {
     name: localizeSrd("race", race.id, "name", locale),
     traits: raceTraitNames(race.id, 3, locale),
   })).sort((a, b) => a.name.localeCompare(b.name, locale));
+}
+
+/** What the step says about the option picked (#1491): its text, then what it gives. */
+export interface OptionDetail {
+  /** The option's own text ("" when the catalogue has none). */
+  description: string;
+  /** What it gives: a label, a value, and a few words about it when they help
+   *  (the origin feat's gist). */
+  facts: OptionFact[];
+}
+
+export interface OptionFact {
+  label: string;
+  value: string;
+  note?: string;
+}
+
+/** A background as D&D Beyond opens it: its text, skills, tool, origin feat, abilities. */
+export function backgroundDetail(id: string, locale: Locale): OptionDetail {
+  const t = i18n.getFixedT(locale);
+  const bg = SRD_BACKGROUNDS.find((b) => b.id === id);
+  if (!bg) return { description: "", facts: [] };
+  const and = new Intl.ListFormat(locale, { type: "conjunction" });
+  const tool = bg.toolProficiency?.trim() ?? "";
+  // The data names the tool in English: its catalogue id gives the reader's name.
+  const toolId = SRD_TOOLS_2024.find(
+    (x) => srdEn("equipment", x.id, "name")?.toLowerCase() === tool.toLowerCase()
+  )?.id;
+  const facts: OptionFact[] = [
+    {
+      label: t("character.skills"),
+      value: and.format(
+        bg.skillProficiencies.map((s) => t(`skills.${skillNameToId(s) ?? s}`))
+      ),
+    },
+  ];
+  if (tool)
+    facts.push({
+      label: t("items.kind_tool"),
+      value: toolId ? localizeSrd("equipment", toolId, "name", locale) : tool,
+    });
+  facts.push(
+    {
+      label: t("feats.category_origin"),
+      value: localizeSrd("feat", bg.feat, "name", locale),
+      ...(hasSrd("feat", bg.feat, "gist", locale)
+        ? { note: localizeSrd("feat", bg.feat, "gist", locale) }
+        : {}),
+    },
+    {
+      label: t("create.stepAbilities"),
+      value: and.format(bg.abilityOptions.map((code) => t(`abilities.${code}`))),
+    }
+  );
+  return {
+    description: hasSrd("background", id, "description", locale)
+      ? localizeSrd("background", id, "description", locale)
+      : "",
+    facts,
+  };
+}
+
+/** A species as D&D Beyond opens it: its size, speed and every trait by name. */
+export function speciesDetail(id: string, locale: Locale): OptionDetail {
+  const t = i18n.getFixedT(locale);
+  const race = SRD_RACES.find((r) => r.id === id);
+  if (!race) return { description: "", facts: [] };
+  const and = new Intl.ListFormat(locale, { type: "conjunction" });
+  return {
+    description: "",
+    facts: [
+      { label: t("monster.size"), value: localizeSize(race.size, t) },
+      { label: t("character.speed"), value: formatSpeed(String(race.speed), locale) },
+      {
+        label: t("pdf.sheet.speciesTraits"),
+        value: and.format(raceTraitNames(race.id, Infinity, locale)),
+      },
+    ],
+  };
 }
 
 const ABILITY_ORDER: readonly AbilityCode[] = ["STR", "DEX", "CON", "INT", "WIS", "CHA"];

@@ -12,6 +12,7 @@ import { useTranslation } from "react-i18next";
 import { useNavigate, useSearchParams } from "react-router";
 
 import {
+  backgroundDetail,
   backgroundRows,
   classCards,
   creationSummary,
@@ -25,6 +26,7 @@ import {
 } from "@/domains/creation/creation-view";
 import {
   AbilitiesStep,
+  OptionPitch,
   EquipmentStep,
   ReviewStep,
   SpeciesStep,
@@ -317,10 +319,11 @@ export function CreationScreen() {
                       ))}
                     </div>
                     {background && (
-                      <blockquote className="f-create-pitch">
-                        <b>{background}</b>
-                        <p>{t("create.screen.backgroundHint")}</p>
-                      </blockquote>
+                      <OptionPitch
+                        name={background}
+                        detail={backgroundDetail(draft.backgroundId, locale)}
+                        hint={t("create.screen.backgroundHint")}
+                      />
                     )}
                   </div>
                 ) : step === 2 ? (

@@ -5443,6 +5443,15 @@
 .fui .f-create-pitch > p {
   margin: 0;
 }
+/* what the picked option gives, side by side where there is room */
+.fui .f-create-pitch-facts {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  column-gap: 24px;
+}
+.fui .f-create-pitch-facts dd {
+  display: grid;
+  gap: 2px;
+}
 .fui .f-create-who {
   display: grid;
   justify-items: center;

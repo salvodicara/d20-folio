@@ -16,9 +16,11 @@ import {
   creationReview,
   previewArmorClass,
   signed,
+  speciesDetail,
   speciesRows,
   toggleChoicePick,
   type ChoiceSlotRow,
+  type OptionDetail,
 } from "@/domains/creation/creation-view";
 import {
   missingCreationRequirements,
@@ -66,6 +68,40 @@ function SlotChips({
         })
       }
     />
+  );
+}
+
+/**
+ * The option picked, explained as D&D Beyond opens it (#1491): its name, its own
+ * text, what it gives (skills, tool, feat with its gist, abilities; or size, speed,
+ * traits), then the step's general rule in one line.
+ */
+export function OptionPitch({
+  name,
+  detail,
+  hint,
+}: {
+  name: string;
+  detail: OptionDetail;
+  hint: string;
+}) {
+  return (
+    <blockquote className="f-create-pitch">
+      <b>{name}</b>
+      {detail.description && <p>{detail.description}</p>}
+      <dl className="f-create-facts f-create-pitch-facts">
+        {detail.facts.map((f) => (
+          <div key={f.label}>
+            <dt className="f-lbl">{f.label}</dt>
+            <dd>
+              {f.value}
+              {f.note && <span className="f-row-s">{f.note}</span>}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <p className="f-help">{hint}</p>
+    </blockquote>
   );
 }
 
@@ -144,10 +180,11 @@ export function SpeciesStep({
         ))}
       </div>
       {current && (
-        <blockquote className="f-create-pitch">
-          <b>{current.name}</b>
-          <p>{t("create.screen.speciesNote")}</p>
-        </blockquote>
+        <OptionPitch
+          name={current.name}
+          detail={speciesDetail(current.id, locale)}
+          hint={t("create.screen.speciesNote")}
+        />
       )}
       {bundles.map((b) => (
         <div key={b.bundleKey} className="f-ask">

@@ -55,6 +55,9 @@ describe("CreationScreen", () => {
     expect(next.getAttribute("aria-disabled")).toBe("true");
     fireEvent.click(screen.getByRole("button", { name: /^Acolyte/ }));
     expect(within(summary()).getByText("Acolyte")).toBeTruthy();
+    // The pick explained by its own text and what it gives (#1491).
+    expect(screen.getByText(/^You devoted yourself to service in a temple/)).toBeTruthy();
+    expect(screen.getByText("Calligrapher's Supplies")).toBeTruthy();
     expect(
       screen.getByRole("button", { name: "Next" }).getAttribute("aria-disabled")
     ).toBeNull();
