@@ -5,7 +5,9 @@
  * the damage will do (`hpEntryNote`, the same path Danni commits), and the temporary
  * Hit Points, which don't add up. Every change goes through `useHpControls`, with its
  * undo toast. The max HP row opens its number pane (where it comes from, «Personalizza»),
- * as D&D Beyond's HP manager holds the max HP modifier and override.
+ * as D&D Beyond's HP manager holds the max HP modifier and override. «Caduta» is the fall
+ * preset (SRD «Falling», the classic HP popover's): the distance names the d6 to roll,
+ * the rolled total goes in «how many» and lands as Bludgeoning, Prone when it hurts.
  */
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -14,7 +16,8 @@ import { hpEntryNote } from "@/domains/play/hp-entry-view";
 import { playNumberView } from "@/domains/play/play-number-view";
 import { PlayDefenses } from "@/domains/play/ui/PlayDefenses";
 import { useHpControls } from "@/features/character/molecules/use-hp-controls";
-import type { Locale } from "@/lib/locale";
+import { usesMetric, type Locale } from "@/lib/locale";
+import { FALL_DAMAGE_TYPE, fallDamageDice } from "@/lib/play/fall";
 import { concentrationLabel } from "@/lib/views/concentration-label";
 import type { CharacterDoc } from "@/types/character";
 import { DAMAGE_TYPES, type DamageType } from "@/types/damage";
@@ -47,11 +50,22 @@ export function PlayHp({
   const [crit, setCrit] = useState(false);
   const [allTypes, setAllTypes] = useState(false);
   const [tempText, setTempText] = useState(String(hp.temp));
+  const [fall, setFall] = useState(false);
+  const [fallDistance, setFallDistance] = useState("");
+  const [fallProne, setFallProne] = useState(true);
+  const fallUnit = usesMetric(locale) ? "m" : "ft";
+  const fallDice = fall
+    ? fallDamageDice(Number(fallDistance.replace(",", ".")), fallUnit)
+    : 0;
   const amount = /^\d+$/.test(text.trim()) ? Number(text.trim()) : null;
+  // A fall's total is what its d6 can roll: from one per die to six per die.
+  const fallTotalOk =
+    amount !== null && fallDice > 0 && amount >= fallDice && amount <= fallDice * 6;
+  const damageType = fall ? FALL_DAMAGE_TYPE : type;
   const shown = allTypes
     ? DAMAGE_TYPES
     : [...COMMON, ...hp.defendedTypes.filter((d) => !COMMON.includes(d))];
-  const note = amount ? hpEntryNote(doc, amount, type, hp.defenses) : null;
+  const note = amount ? hpEntryNote(doc, amount, damageType, hp.defenses) : null;
   const tempValue = /^\d+$/.test(tempText.trim()) ? Number(tempText.trim()) : null;
   const lines = note
     ? [
@@ -97,6 +111,37 @@ export function PlayHp({
       </div>
       <div className="f-ask">
         <div className="f-chips">
+          {!hp.dead && (
+            <Chip pressed={fall} onClick={() => setFall((on) => !on)}>
+              {t("combat.fallSource")}
+            </Chip>
+          )}
+          {fall && (
+            <Chip pressed={fallProne} onClick={() => setFallProne((on) => !on)}>
+              {t("combat.fallProne")}
+            </Chip>
+          )}
+        </div>
+        {fall && (
+          <div className="f-ask-row">
+            <input
+              className="f-in f-in-short"
+              inputMode="decimal"
+              aria-label={t("combat.fallDistanceAria", { unit: fallUnit })}
+              value={fallDistance}
+              onChange={(e) => setFallDistance(e.target.value)}
+            />
+            <span className="f-help">{fallUnit}</span>
+            <b aria-live="polite">
+              {fallDice > 0
+                ? t("combat.fallDice", { n: fallDice })
+                : t("combat.fallNoDamage")}
+            </b>
+          </div>
+        )}
+      </div>
+      <div className="f-ask" hidden={fall}>
+        <div className="f-chips">
           {shown.map((d) => (
             <Chip
               key={d}
@@ -113,7 +158,7 @@ export function PlayHp({
           )}
         </div>
       </div>
-      {hp.atZero && !hp.dead && (
+      {hp.atZero && !hp.dead && !fall && (
         <div className="f-ask">
           <div className="f-chips">
             <Chip pressed={crit} onClick={() => setCrit((on) => !on)}>
@@ -128,12 +173,14 @@ export function PlayHp({
           kind="danger"
           icon="g-hp-damage"
           wide
-          disabled={!amount || hp.dead}
+          disabled={!amount || hp.dead || (fall && !fallTotalOk)}
           onClick={() => {
             if (!amount) return;
-            hp.handleApplyDamage([{ amount, ...(type ? { type } : {}) }], {
-              crit: hp.atZero && crit,
-            });
+            if (fall) hp.applyFall(amount, { prone: fallProne });
+            else
+              hp.handleApplyDamage([{ amount, ...(type ? { type } : {}) }], {
+                crit: hp.atZero && crit,
+              });
             onClose();
           }}
         >
