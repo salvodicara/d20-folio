@@ -6055,15 +6055,11 @@
   gap: 12px;
 }
 /* «Da completare · Chierico 1»: a pick an earlier level owes, named by its class
-   (D&D Beyond lists an unfinished choice under its class); the «Nuovo» tag's shape */
+   (D&D Beyond lists an unfinished choice under its class); a quiet note, the red
+   stays with the 0/1 count beside it */
 .fui .f-lvl-owedfrom {
-  padding: 4px 12px;
-  border-radius: var(--r-pill);
-  background: var(--danger-bg);
-  color: var(--danger-text);
-  font: 600 var(--fs-sm) var(--font-label);
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
+  color: var(--muted);
+  font: 400 var(--fs-sm) var(--font-text);
 }
 .fui .f-lvl-count {
   margin-left: auto;
@@ -6418,8 +6414,10 @@
 .fui .f-lvl-sum {
   position: sticky;
   top: 24px;
-  /* «Conferma» never leaves the screen: a long summary scrolls inside (BG3 pins it) */
-  max-height: calc(100dvh - 48px);
+  /* «Conferma» never leaves the screen: a long summary scrolls inside, its foot
+     pinned (BG3's level-up). The cap counts the page band above the summary, so the
+     foot is in sight on load too, not only once the summary sticks. */
+  max-height: calc(100dvh - 176px);
   overflow-y: auto;
   overscroll-behavior: contain;
   display: grid;
@@ -6511,17 +6509,35 @@
   color: var(--danger);
   font: 600 var(--fs-md) var(--font-title);
 }
+.fui .f-lvl-sum-foot {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  gap: 8px;
+  margin: 0 -20px -20px;
+  padding: 12px 20px 20px;
+  background: var(--sunk);
+}
 .fui .f-lvl-owed {
   /* what is missing reads in its colour above the Confirm it holds back, and leads to
      the first missing choice (D&D Beyond's builder jumps to an unfinished step) */
   margin: 0;
   text-align: center;
 }
+/* the summary's text actions share one link look; the missing one in the danger red */
 .fui .f-lvl-owed > .f-btn,
-.fui .f-lvl-bar > span > .f-btn {
-  color: var(--danger-text);
+.fui .f-lvl-bar > span > .f-btn,
+.fui .f-lvl-known > .f-btn {
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+.fui .f-lvl-owed > .f-btn,
+.fui .f-lvl-bar > span > .f-btn {
+  color: var(--danger);
+}
+.fui .f-lvl-known > .f-btn {
+  justify-self: start;
+  padding-inline: 0;
 }
 .fui .f-lvl-bar {
   display: none;
@@ -6640,7 +6656,7 @@
     color: var(--hp-r);
   }
   .fui .f-lvl-bar > span > .f-btn {
-    min-height: 32px;
+    min-height: 44px;
     padding: 0;
     font-size: var(--fs-sm);
   }

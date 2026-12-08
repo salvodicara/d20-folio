@@ -131,9 +131,9 @@ describe("the level-up of a multiclass hero", () => {
   it("names every class with its level after the level-up", () => {
     mount(scenarioDoc("wizard-cleric-multiclass"));
     const hero = document.querySelector(".f-lvl-hero");
-    expect(hero?.textContent).toContain("Wizard 6 · Cleric 3");
+    expect(hero?.textContent).toContain("Wizard\u00a06\u00a0· Cleric\u00a03");
     const sum = screen.getByRole("complementary");
-    expect(sum.textContent).toContain("Wizard 6 · Cleric 3");
+    expect(sum.textContent).toContain("Wizard\u00a06\u00a0· Cleric\u00a03");
   });
 
   it("tags a pick another class still owes with that class and level", () => {
@@ -148,7 +148,7 @@ describe("the summary of a hero with many spells", () => {
     mount(scenarioDoc("wizard-18"));
     const sum = screen.getByRole("complementary");
     expect(sum.querySelectorAll(".f-known").length).toBeLessThanOrEqual(8);
-    const all = within(sum).getByRole("button", { name: /Show all \d+/ });
+    const all = within(sum).getByRole("button", { name: /Show the \d+ already known/ });
     fireEvent.click(all);
     expect(sum.querySelectorAll(".f-known").length).toBeGreaterThan(20);
   });
@@ -160,5 +160,7 @@ describe("the summary of a hero with many spells", () => {
     const target = scrolled.at(-1) as HTMLElement | undefined;
     expect(target?.id).toMatch(/^lvl-/);
     expect(target?.id).not.toBe("lvl-hp");
+    // the focus lands there too, for a keyboard or a screen reader
+    expect(document.activeElement).toBe(target);
   });
 });

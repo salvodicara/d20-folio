@@ -163,6 +163,7 @@ export function LevelUpScreen({
   const plusCon = conMod >= 0 ? `+ ${String(conMod)}` : `− ${String(-conMod)}`;
   // Every class with its level after this one (\u00abMago 6 \u00b7 Chierico 3\u00bb), as D&D Beyond's
   // builder lists them: a multiclass hero is never shown as one class (audit #1486).
+  // The \u00ab\u00b7\u00bb stays with the class before it when the line wraps.
   const classLine = [
     ...owned.map((e) => ({
       id: e.classId,
@@ -171,17 +172,21 @@ export function LevelUpScreen({
     ...(starting ? [{ id: classId, level: plan.newClassLevel }] : []),
   ]
     .map((e) => `${className(e.id, locale)}\u00a0${String(e.level)}`)
-    .join(" \u00b7 ");
+    .join("\u00a0\u00b7 ");
   // The spells known today: the summary shows this level's new ones by name.
   const knownBefore = new Set(c.spells.flatMap((r) => ("srdId" in r ? [r.srdId] : [])));
   // \u00abMancano 2 scelte\u00bb leads to the first of them (D&D Beyond's builder jumps to an
   // unfinished step); the step rail hides below 1,100 px, so this is the way there.
+  // The focus goes with the eyes, so a keyboard or a screen reader lands there too.
   const firstOwed = steps.find((s) => s.state === "owed");
-  const goToOwed = () =>
-    firstOwed &&
-    document
-      .getElementById(`lvl-${firstOwed.key}`)
-      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+  const goToOwed = () => {
+    const sec = firstOwed && document.getElementById(`lvl-${firstOwed.key}`);
+    if (!sec) return;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    sec.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+    sec.setAttribute("tabindex", "-1");
+    sec.focus({ preventScroll: true });
+  };
 
   async function confirm() {
     if (!after || !uid || !asks.complete) return;
@@ -444,21 +449,25 @@ export function LevelUpScreen({
             before={knownBefore}
             owed={steps.some((s) => s.key === "newSpells" && s.state === "owed")}
           />
-          {error && (
-            <p className="f-err" role="alert">
-              {error}
-            </p>
-          )}
-          {owed > 0 && (
-            <p className="f-lvl-owed">
-              <Button kind="quiet" onClick={goToOwed}>
-                {owedLabel}
-              </Button>
-            </p>
-          )}
-          <Button kind="primary" disabled={!canConfirm} onClick={() => void confirm()}>
-            {confirmLabel}
-          </Button>
+          {/* pinned at the summary's foot: what is missing and «Conferma» never scroll
+              away, however long the summary grows (BG3's level-up footer) */}
+          <div className="f-lvl-sum-foot">
+            {error && (
+              <p className="f-err" role="alert">
+                {error}
+              </p>
+            )}
+            {owed > 0 && (
+              <p className="f-lvl-owed">
+                <Button kind="quiet" onClick={goToOwed}>
+                  {owedLabel}
+                </Button>
+              </p>
+            )}
+            <Button kind="primary" disabled={!canConfirm} onClick={() => void confirm()}>
+              {confirmLabel}
+            </Button>
+          </div>
         </aside>
 
         <div className="f-lvl-bar">
@@ -632,6 +641,7 @@ function KnownRow({
   // (audit #1485): the count, this level's picks, the rest one tap away.
   const long = known.length > KNOWN_OPEN_UP_TO;
   const shown = long && !all ? known.filter((s) => !before.has(s.id)) : known;
+  const hidden = known.length - shown.length;
   return (
     <div className="f-lvl-known">
       <span className="f-lbl">{label}</span>
@@ -649,11 +659,10 @@ function KnownRow({
           </span>
         )}
       </div>
-      {long && (
+      {/* the rest is named, never an empty row: «Mostra i 49 già noti» */}
+      {long && (all || hidden > 0) && (
         <Button kind="quiet" aria-expanded={all} onClick={() => setAll(!all)}>
-          {all
-            ? t("common.showLess")
-            : t("levelUp.screen.showAllKnown", { count: known.length })}
+          {all ? t("common.showLess") : t("levelUp.screen.showKnown", { count: hidden })}
         </Button>
       )}
     </div>
