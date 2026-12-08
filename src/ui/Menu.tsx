@@ -29,22 +29,28 @@ export function Menu({
       const wide = window.matchMedia("(min-width: 641px)").matches;
       if (a && wide) {
         const r = a.getBoundingClientRect();
-        d.style.inset = `${String(r.bottom + 8)}px ${String(window.innerWidth - r.right)}px auto auto`;
-      } else d.style.removeProperty("inset");
+        const right = document.documentElement.clientWidth - r.right;
+        d.style.inset = `${String(r.bottom + 8)}px ${String(right)}px auto auto`;
+        d.dataset.anchored = "";
+      } else {
+        d.style.removeProperty("inset");
+        delete d.dataset.anchored;
+      }
       d.showModal();
     }
     if (!open && d.open) d.close();
   }, [open, anchor]);
   // dropped under its button, it closes when the page moves under it, never floating away
+  // (a phone's bottom sheet has nothing to follow, and stays)
   useEffect(() => {
-    if (!open || !anchor) return;
+    if (!open || !ref.current?.hasAttribute("data-anchored")) return;
     window.addEventListener("resize", onClose);
     window.addEventListener("scroll", onClose, { passive: true });
     return () => {
       window.removeEventListener("resize", onClose);
       window.removeEventListener("scroll", onClose);
     };
-  }, [open, anchor, onClose]);
+  }, [open, onClose]);
   return (
     <dialog
       ref={ref}
