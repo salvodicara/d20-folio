@@ -1,9 +1,7 @@
 /**
  * The Play screen's left column: «Risorse», every pool the character spends from in
- * the engine's order (`resourcesView`) with what is left of it, and «Abilità», the six
- * skills worth seeing at a glance — the proficient ones (or with Expertise) first, the
- * best bonus first, then the best of the rest — with all 18 behind one tap.
- * Jack of All Trades' half proficiency covers every skill, so it ranks none higher.
+ * the engine's order (`resourcesView`) with what is left of it, and «Abilità», all 18
+ * skills in the book's order with the proficient ones marked (D&D Beyond's skills box).
  */
 import type { Locale } from "@/lib/locale";
 import { resourcesView, type ResourceRow } from "@/lib/views/resources-view";
@@ -34,11 +32,8 @@ export interface PlaySkill {
 
 export interface PlayLeftView {
   resources: PlayResource[];
-  topSkills: PlaySkill[];
-  allSkills: PlaySkill[];
+  skills: PlaySkill[];
 }
-
-const TOP = 6;
 
 function pool(row: ResourceRow): PlayResource {
   if (row.kind === "item-charges") {
@@ -58,9 +53,6 @@ export function playLeftView(doc: CharacterDoc, locale: Locale): PlayLeftView {
       expertise: s.proficiency === "expertise",
     })
   );
-  const ranked = [...skills].sort(
-    (a, b) => Number(b.proficient) - Number(a.proficient) || b.bonus - a.bonus
-  );
   const refillable = getSpellSlotTrackerRecovery(doc);
   return {
     resources: resourcesView(doc, locale)
@@ -70,8 +62,7 @@ export function playLeftView(doc: CharacterDoc, locale: Locale): PlayLeftView {
           ? { ...r, slotRecover: true }
           : r
       ),
-    topSkills: ranked.slice(0, TOP),
-    allSkills: skills,
+    skills,
   };
 }
 

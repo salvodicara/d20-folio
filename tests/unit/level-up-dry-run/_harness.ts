@@ -406,8 +406,6 @@ export function checkAsks(step: Step): string[] {
         `${label}: the screen asks "${row.key}" (${row.count}), the SRD owes none`
       );
   }
-  if (!asks.supported)
-    out.push(`${label}: the new screen sends this level to the classic wizard`);
   if (!asks.complete) {
     const open = asks.rows
       .filter((r) => r.picked.length < r.count)

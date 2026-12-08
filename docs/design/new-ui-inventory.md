@@ -121,13 +121,13 @@ Which build: rows assume a player who turned the new UI on in Settings. Two thin
 
 ## Level-up
 
-| Capability                                                                 | Status  | Gap                                                                               |
-| -------------------------------------------------------------------------- | ------- | --------------------------------------------------------------------------------- |
-| HP, subclass, ASI and feats (Epic Boon), every class choice and swap       | present |                                                                                   |
-| List search, phone layout, subclass-spell preview, exit confirmation, undo | present |                                                                                   |
-| Wizard 18 and 20                                                           | present |                                                                                   |
-| Multiclass into a new class                                                | partial | Works; does not say why a class is not offered                                    |
-| Hand-off to `/level-up/classic`                                            | n/a     | Dead: nothing triggers it any more (`supported` is always true); the route can go |
+| Capability                                                                 | Status  | Gap                                               |
+| -------------------------------------------------------------------------- | ------- | ------------------------------------------------- |
+| HP, subclass, ASI and feats (Epic Boon), every class choice and swap       | present |                                                   |
+| List search, phone layout, subclass-spell preview, exit confirmation, undo | present |                                                   |
+| Wizard 18 and 20                                                           | present |                                                   |
+| Multiclass into a new class                                                | partial | Works; does not say why a class is not offered    |
+| Hand-off to `/level-up/classic`                                            | n/a     | Removed: the route and its dead hand-off are gone |
 
 ## Campaign: player
 

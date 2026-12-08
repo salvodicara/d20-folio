@@ -235,6 +235,16 @@ export interface HealBonusClauseRule {
   scope: SpellScope;
 }
 
+/** Healing another creature with a spell also heals the character. */
+export interface SelfHealOnOtherClauseRule {
+  op: "clause";
+  target: "roll:spell-heal:self-on-other";
+  amount: number;
+  perSpellLevel: boolean;
+  minSpellLevel: number;
+  scope: SpellScope;
+}
+
 /** The character's healing spells heal their maximum. */
 export interface MaximizeHealingClauseRule {
   op: "clause";
@@ -255,6 +265,7 @@ export type RollClauseRule =
   | CantripDamageClauseRule
   | CantripRangeClauseRule
   | HealBonusClauseRule
+  | SelfHealOnOtherClauseRule
   | MaximizeHealingClauseRule
   | VerdictClauseRule
   | RerollClauseRule
@@ -296,6 +307,7 @@ type RollGrant = GrantOf<
   | "cantrip-damage-bonus"
   | "cantrip-range-bonus"
   | "heal-bonus"
+  | "self-heal-on-other"
   | "maximize-spell-healing"
 >;
 
@@ -522,6 +534,17 @@ export function compileRollGrant(
         },
       ];
     }
+    case "self-heal-on-other":
+      return [
+        {
+          op: "clause",
+          target: "roll:spell-heal:self-on-other",
+          amount: grant.amount,
+          perSpellLevel: grant.perSpellLevel ?? false,
+          minSpellLevel: grant.minSpellLevel ?? 0,
+          scope: grant.scope ?? "all",
+        },
+      ];
     case "heal-bonus":
       return [
         {
@@ -676,6 +699,7 @@ export interface RollRows<Text> {
   cantripDamageBonuses: Fields<CantripDamageClauseRule>[];
   cantripRangeBonuses: Fields<CantripRangeClauseRule>[];
   healBonuses: Fields<HealBonusClauseRule>[];
+  selfHealOnOther: Fields<SelfHealOnOtherClauseRule>[];
   maximizeSpellHealing: Fields<MaximizeHealingClauseRule>[];
 }
 
@@ -687,6 +711,7 @@ const SPELL_ROWS = {
   "cantrip-damage:bonus": "cantripDamageBonuses",
   "cantrip:range-bonus": "cantripRangeBonuses",
   "spell-heal:bonus": "healBonuses",
+  "spell-heal:self-on-other": "selfHealOnOther",
   "spell-heal:maximize": "maximizeSpellHealing",
 } as const satisfies Record<string, keyof RollRows<unknown>>;
 
@@ -734,6 +759,7 @@ export function rollRows<Text>(
     cantripDamageBonuses: [],
     cantripRangeBonuses: [],
     healBonuses: [],
+    selfHealOnOther: [],
     maximizeSpellHealing: [],
   };
   rules.forEach((rule, index) => {

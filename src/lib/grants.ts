@@ -2660,7 +2660,6 @@ export function evaluateGrants(
   const damageRiders: AggregatedGrants["damageRiders"][number][] = [];
   const weaponDamageBonuses: AggregatedGrants["weaponDamageBonuses"][number][] = [];
   const spellDamageOutcomes: SpellDamageOutcomeEntry[] = [];
-  const selfHealOnOther: SelfHealOnOtherEntry[] = [];
   const cantripEffectRiders: CantripEffectRiderEntry[] = [];
   const weaponAttackCantrips: WeaponAttackCantripEntry[] = [];
 
@@ -3164,6 +3163,7 @@ export function evaluateGrants(
       // Spell and cantrip modifiers compile to roll clauses (`lib/rules/roll-rules`).
       case "spell-damage-bonus":
       case "heal-bonus":
+      case "self-heal-on-other":
       case "maximize-spell-healing":
       case "spell-damage-type-override":
       case "component-waiver":
@@ -3185,14 +3185,6 @@ export function evaluateGrants(
           cantripOnly: g.cantripOnly ?? false,
           ...(g.damageOnMiss ? { damageOnMiss: g.damageOnMiss } : {}),
           ...(g.damageOnSave ? { damageOnSave: g.damageOnSave } : {}),
-        });
-        break;
-      case "self-heal-on-other":
-        selfHealOnOther.push({
-          amount: g.amount,
-          perSpellLevel: g.perSpellLevel ?? false,
-          minSpellLevel: g.minSpellLevel ?? 0,
-          scope: g.scope ?? "all",
         });
         break;
       // Migrated to the generic rules grammar (`rules/sheet-number-kinds`).
@@ -4132,7 +4124,7 @@ export function evaluateGrants(
     spellDamageBonuses: clauses.spellDamageBonuses,
     spellDamageOutcomes,
     healBonuses: clauses.healBonuses,
-    selfHealOnOther,
+    selfHealOnOther: clauses.selfHealOnOther,
     maximizeSpellHealing: clauses.maximizeSpellHealing,
     spellDamageTypeOverrides: clauses.spellDamageTypeOverrides,
     componentWaivers: clauses.componentWaivers,
