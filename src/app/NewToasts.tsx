@@ -4,11 +4,12 @@
  * toast region stays empty, so one toast never shows twice.
  */
 import { useLayoutEffect } from "react";
+import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 
 import { useToasts } from "@/hooks/useToasts";
 import { useToastStore } from "@/stores/toastStore";
-import { Toast } from "@/ui";
+import { Toast, useTopDialog } from "@/ui";
 
 export function NewToasts() {
   const { t } = useTranslation();
@@ -17,6 +18,8 @@ export function NewToasts() {
   const undoToast = useToastStore((s) => s.undoToast);
   const dismissToast = useToastStore((s) => s.dismissToast);
   const setHost = useToastStore((s) => s.setNewUiHost);
+  // an open modal makes the page inert: the toast (and its «Annulla») goes inside it
+  const dialog = useTopDialog();
   useLayoutEffect(() => {
     setHost(true);
     return () => setHost(false);
@@ -25,7 +28,7 @@ export function NewToasts() {
   const toast = toasts.filter((x) => !x.leaving).at(-1);
   if (!toast) return null;
   const { onUndo, action } = toast;
-  return (
+  const node = (
     <Toast
       {...(onUndo
         ? { action: t("common.undo"), onAction: () => undoToast(toast.id) }
@@ -42,4 +45,5 @@ export function NewToasts() {
       {toastMessage(toast)}
     </Toast>
   );
+  return dialog ? createPortal(node, dialog) : node;
 }

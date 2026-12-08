@@ -60,7 +60,10 @@ export function PlayAddSpell({
       .filter((slot) => slot.total > 0)
       .map((slot) => slot.level)
   );
-  const castable = picker.filtered.filter((s) => s.level <= maxLevel);
+  // No slot at all (a Fighter with a feat's or an item's spell): every level, as the
+  // classic sheet offers.
+  const castable =
+    maxLevel > 0 ? picker.filtered.filter((s) => s.level <= maxLevel) : picker.filtered;
   const nameOf = (s: Spell) => spellSpec.nameText(s, picker.ctx).find(Boolean) ?? s.id;
   const add = (s: Spell) =>
     registerUndoableToast(
@@ -69,13 +72,19 @@ export function PlayAddSpell({
         const before = useCharacterStore.getState().character;
         if (!before) return null;
         picker.add(s);
-        // Undo puts the spell list back as it was before the add.
+        // Undo takes that spell back out, and nothing else: a remove made since
+        // keeps its own undo.
         return () => {
           const now = useCharacterStore.getState().character;
           if (!now) return;
           useCharacterStore.getState().setCharacter({
             ...now,
-            character: { ...now.character, spells: before.character.spells },
+            character: {
+              ...now.character,
+              spells: now.character.spells.filter(
+                (x) => !("srdId" in x) || x.srdId !== s.id
+              ),
+            },
           });
         };
       },
@@ -133,7 +142,7 @@ export function PlayAddSpell({
                   </Button>
                 ) : (
                   <Button
-                    kind="ghost"
+                    kind="quiet"
                     aria-label={`${t("common.add")}: ${name}`}
                     onClick={() => add(s)}
                   >

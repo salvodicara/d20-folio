@@ -80,7 +80,14 @@ export function playSpellsView(
             const card = cards.get(cardKey(row) ?? "");
             return {
               row,
-              prepared: level === 0 || !card || card.isPrepared || card.isAlwaysPrepared,
+              // a character who prepares nothing (a Fighter with a feat's spell)
+              // casts every spell it has (`isSpellCombatCastable`)
+              prepared:
+                level === 0 ||
+                !card ||
+                cs?.isPreparedCaster !== true ||
+                card.isPrepared ||
+                card.isAlwaysPrepared,
               ritual: card?.canRitual ?? false,
             };
           }),
@@ -90,6 +97,8 @@ export function playSpellsView(
 }
 
 export interface PrepareList {
+  /** The class prepares its spells (every 2024 caster); a Fighter does not. */
+  prepares: boolean;
   count: number;
   max: number;
   overLimit: boolean;
@@ -119,6 +128,7 @@ export function prepareList(doc: CharacterDoc, locale: Locale): PrepareList {
   const casters = casterClassAbilities(doc.character);
   const collator = new Intl.Collator(locale, { sensitivity: "base" });
   return {
+    prepares: cs?.isPreparedCaster === true,
     count: cs?.preparedCount ?? 0,
     max: cs?.preparedMax ?? 0,
     overLimit: cs?.overLimit ?? false,
@@ -144,6 +154,50 @@ export function prepareList(doc: CharacterDoc, locale: Locale): PrepareList {
       }))
       .filter((g) => g.spells.length > 0),
   };
+}
+
+export interface KnownSpell {
+  /** Its place in the spell list (what a remove splices). */
+  idx: number;
+  name: string;
+  spellId: string | null;
+  school: SpellSchool | null;
+  /** Why it has no remove: a subclass or a grant always prepares it (the sheet
+   *  puts it back), or a feature's spell choice picked it (no repair here yet). */
+  kept: "always" | "feature" | null;
+}
+
+/** «I tuoi incantesimi»: every spell on the sheet, cantrips first, by level, each by
+ *  the name the reader sees (D&D Beyond's «Manage Spells», known spells). */
+export function knownSpells(
+  doc: CharacterDoc,
+  locale: Locale
+): { level: number; spells: KnownSpell[] }[] {
+  const model = buildSpellsViewModel(doc, primaryClassId(doc.character), locale, false);
+  const collator = new Intl.Collator(locale, { sensitivity: "base" });
+  return model.levels
+    .map((g) => ({
+      level: g.level,
+      spells: g.spells
+        .map((card) => ({
+          idx: card.idx,
+          name: card.name,
+          spellId: card.data?.id ?? null,
+          school: card.data?.school ?? null,
+          kept: card.isAlwaysPrepared
+            ? ("always" as const)
+            : refGrantedBy(doc, card.idx)
+              ? ("feature" as const)
+              : null,
+        }))
+        .sort((x, y) => collator.compare(x.name, y.name)),
+    }))
+    .filter((g) => g.spells.length > 0);
+}
+
+function refGrantedBy(doc: CharacterDoc, idx: number): string | undefined {
+  const ref = doc.character.spells[idx];
+  return ref && !("custom" in ref) ? ref.grantedBy : undefined;
 }
 
 /** The classes a shared spell may come through, when two or more of the character's

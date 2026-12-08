@@ -2828,7 +2828,9 @@
   color: var(--strong);
   font-weight: 600;
 }
-.fui .f-act[data-blocked] {
+/* a blocked row dims its name and button; the line saying why stays readable */
+.fui .f-act[data-blocked] :is(.f-row-t, .f-act-c, .f-row-s:not(.f-act-why)),
+.fui .f-act[data-blocked] > .f-btn {
   opacity: 0.55;
 }
 /* the row's button: Attacca · Lancia · Usa · Reagisci (spent reads «Usata») */
@@ -3885,6 +3887,8 @@
     scroll-padding-top: 64px;
     flex: 1 1 0;
     min-height: 0;
+    /* a short tab (no spells yet) keeps its rows their own height, not stretched */
+    align-content: start;
     overflow-y: auto;
     scrollbar-width: thin;
     scrollbar-color: var(--frame) transparent;
@@ -4316,6 +4320,10 @@
   justify-content: space-between;
   gap: 8px 16px;
 }
+/* no casting numbers (a Fighter with a feat's spell): the button keeps its place */
+.fui .f-spell-head[data-only] {
+  justify-content: flex-end;
+}
 /* The item's name and the coin row open their panes (D&D Beyond: tap the row): the
    text stays as it was; the pointer and the hover say it opens. */
 .fui button.f-row-open,
@@ -4365,8 +4373,45 @@
   overflow-y: auto;
   overscroll-behavior: contain;
 }
+/* in a dialog the body is the one scroll: no list scrolling inside it */
+.fui dialog.f-dlg .f-add-list {
+  max-height: none;
+  overflow: visible;
+}
 .fui .f-act.f-add-row {
   grid-template-columns: var(--slot-size) minmax(0, 1fr) max-content;
+  /* the icon sits from its name as on «Preparati»'s cards */
+  column-gap: 12px;
+}
+/* each added-spell row is wrapped (its copy ask under it): the rows still divide */
+.fui .f-add-item:not(:last-child) > .f-add-row {
+  border-bottom: 1px solid var(--divider);
+}
+/* a tabbed window keeps its size while its tabs change (the tabs never jump), and
+   each tab's content starts the same distance under the tab line */
+.fui dialog.f-dlg:has(.f-bd > .f-tabs) {
+  height: min(760px, calc(100dvh - 32px));
+}
+.fui dialog.f-dlg .f-bd > .f-tabs {
+  margin-bottom: 16px;
+  /* the tabs stay in reach while the list under them scrolls */
+  position: sticky;
+  top: -24px;
+  z-index: 1;
+  background: var(--panel);
+}
+@media (max-width: 640px) {
+  .fui dialog.f-dlg:has(.f-bd > .f-tabs) {
+    height: min(88dvh, calc(100dvh - var(--kb, 0px) - 16px));
+  }
+  .fui dialog.f-dlg .f-bd > .f-tabs {
+    top: -16px;
+  }
+}
+/* a spell the subclass always prepares is on, not out of reach: full strength */
+.fui .f-prep[data-always] > .f-choice {
+  opacity: 1;
+  cursor: default;
 }
 /* a Wizard's «Copia nel libro»: the cost, then pay or cancel, under its row */
 .fui .f-copy-ask {

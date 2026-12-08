@@ -37,6 +37,14 @@ const wizard = (spells: CustomSpell[]) => {
     abilityScores: { STR: 8, DEX: 14, CON: 14, INT: 16, WIS: 12, CHA: 10 },
   });
   doc.character.spells = [...doc.character.spells, ...spells];
+  // a Wizard prepares its spells (a sheet with no casting class casts every spell)
+  doc.character.spellcasting = {
+    ability: "INT",
+    preparedCaster: true,
+    preparedMax: 9,
+    saveDCOverride: null,
+    attackBonusOverride: null,
+  };
   return doc;
 };
 
