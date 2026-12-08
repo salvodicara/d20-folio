@@ -570,6 +570,10 @@
       "proficiencyToast": "Proficiency updated: {{name}}",
       "grantedLocked": "Given by your class, species or a feat: it cannot be removed."
     },
+    "bio": {
+      "empty": "Nothing written yet.",
+      "saved": "Bio updated: {{part}}"
+    },
     "features": {
       "species": "Species traits",
       "none": "No features yet.",

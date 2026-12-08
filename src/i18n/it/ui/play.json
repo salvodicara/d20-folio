@@ -570,6 +570,10 @@
       "proficiencyToast": "Competenza aggiornata: {{name}}",
       "grantedLocked": "Data dalla classe, dalla specie o da un talento: non si può togliere."
     },
+    "bio": {
+      "empty": "Ancora niente di scritto.",
+      "saved": "Bio aggiornata: {{part}}"
+    },
     "features": {
       "species": "Tratti della specie",
       "none": "Ancora nessun privilegio.",

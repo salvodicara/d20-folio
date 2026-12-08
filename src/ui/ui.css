@@ -3891,6 +3891,7 @@
   .fui .f-play[data-section="spells"] > :not(:nth-child(2)),
   .fui .f-play[data-section="inventory"] > :not(:nth-child(2)),
   .fui .f-play[data-section="notes"] > :not(:nth-child(2)),
+  .fui .f-play[data-section="bio"] > :not(:nth-child(2)),
   .fui .f-play[data-section="resources"] > :not(:nth-child(1)),
   .fui .f-play[data-section="proficiencies"] > :not(:nth-child(1)),
   .fui .f-play[data-section="fight"] > :not(:nth-child(3)) {
@@ -4641,6 +4642,14 @@
   margin: 0;
   white-space: pre-line;
   overflow-wrap: anywhere;
+}
+/* «Bio»: what the player wrote, as written (line breaks kept), at a reading width */
+.fui .f-bio-text {
+  margin: 0;
+  max-width: 68ch;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  color: var(--text);
 }
 /* two short fields side by side (a custom item's weight and cost) */
 .fui .f-form-pair {

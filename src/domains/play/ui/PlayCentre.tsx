@@ -98,6 +98,7 @@ import { registerUndoableToast } from "@/stores/undoStore";
 import { useCombatStore } from "@/stores/combatStore";
 import type { CharacterDoc } from "@/types/character";
 import { Art, Button, Chip, Filters, Icon, Tabs } from "@/ui";
+import { PlayBio } from "./PlayBio";
 import { PlayFeatures } from "./PlayFeatures";
 import { PlayNotes } from "./PlayNotes";
 import { END_TURN_WAITING, usePartyRosterStore } from "@/features/campaigns/party-roster";
@@ -196,7 +197,7 @@ function usePlayTurn(doc: CharacterDoc): ActionTurnState {
   );
 }
 
-export type CentreTab = "actions" | "spells" | "inventory" | "features" | "notes";
+export type CentreTab = "actions" | "spells" | "inventory" | "features" | "bio" | "notes";
 
 export function PlayCentre({
   doc,
@@ -233,6 +234,8 @@ export function PlayCentre({
     { id: "inventory" as const, label: t("character.tabs.inventory") },
     // D&D Beyond's next tab: Features & Traits
     { id: "features" as const, label: t("character.tabs.features") },
+    // then its Background tab: the character's details, personality and story
+    { id: "bio" as const, label: t("character.tabs.bio") },
     // and its Notes tab: the player's own notes
     { id: "notes" as const, label: t("notes.combatRubric") },
   ];
@@ -257,6 +260,8 @@ export function PlayCentre({
             <SpellsPane doc={doc} view={spells} locale={locale} />
           ) : shown === "features" ? (
             <PlayFeatures doc={doc} locale={locale} />
+          ) : shown === "bio" ? (
+            <PlayBio doc={doc} locale={locale} />
           ) : shown === "notes" ? (
             <PlayNotes />
           ) : (
