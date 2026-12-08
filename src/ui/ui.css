@@ -325,6 +325,10 @@
   padding: 16px 24px;
   border-top: 1px solid var(--line-soft);
 }
+/* a footer whose content renders nothing draws no box (no stray rule and padding) */
+.fui .f-pn-foot:empty {
+  display: none;
+}
 @media (max-width: 640px) {
   .fui .f-pnh {
     padding: 4px 16px 8px;
@@ -848,6 +852,15 @@
   .fui .f-monster-acts .f-chip::after,
   .fui .f-uses .f-chip::after {
     inset: -7px 0;
+  }
+}
+/* a monster's limited uses on a phone fight row: compact pills in a wrapping row */
+@media (max-width: 640px) {
+  .fui .f-fight .f-uses .f-chip {
+    min-height: 32px;
+    padding-block: 4px;
+    font-size: var(--fs-xs);
+    white-space: nowrap;
   }
 }
 /* ---------- end of the chip family ---------- */
@@ -7672,7 +7685,8 @@
   }
   /* the initiative column holds two tabular digits clear of the portrait */
   .fui .f-fight {
-    grid-template-columns: 32px var(--slot-size) minmax(0, 1fr) 76px;
+    /* the HP column fits its widest value («256/256 PF»), never past the row edge */
+    grid-template-columns: 32px var(--slot-size) minmax(0, 1fr) minmax(76px, max-content);
   }
 }
 /* small capitals keep an 8 px cap height in the serif: the capital labels and tags at 13 px
@@ -7908,4 +7922,424 @@
   min-width: 0;
   color: var(--strong);
   overflow-wrap: anywhere;
+}
+
+/* ---------- fight and campaign (design reset «BG3 craft», slice 5b) ---------- */
+/* one lit action per screen: a panel header's own action is the framed secondary */
+.fui .f-pnh .f-btn[data-kind="primary"]:not([aria-disabled="true"]) {
+  --top: var(--sec-top);
+  --peak: var(--sec-peak);
+  --after: var(--sec-after);
+  --bot: var(--sec-bot);
+  border: 1px solid var(--rim-brass);
+  box-shadow: none;
+  font-weight: 400;
+}
+/* a header action keeps its words on a phone; the header wraps instead */
+@media (max-width: 400px) {
+  .fui .f-pn > .f-pnh .f-btn[aria-label]:has(.f-ic) {
+    padding: 0 12px;
+  }
+  .fui .f-pn > .f-pnh .f-btn[aria-label]:has(.f-ic) .f-btn-lab {
+    display: inline;
+  }
+}
+/* a header's aside sits on the title's line, clear of the top edge */
+.fui .f-pnh {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+@media (max-width: 640px) {
+  /* a 44 px phone action fits the 56 px header on the 4 px grid */
+  .fui .f-pnh {
+    padding-top: 4px;
+    padding-bottom: 8px;
+  }
+}
+@media (max-width: 640px) {
+  /* a header's hint takes its own line under the title, flush left */
+  .fui .f-pn > .f-pnh > .f-x:not(:has(.f-btn)) {
+    flex-basis: 100%;
+    margin-left: 0;
+    font-size: var(--fs-nav);
+    color: var(--muted);
+  }
+}
+
+/* Gruppo: the stat columns share one width; their labels read in their own case */
+.fui .f-row-end > .f-stat {
+  min-width: 72px;
+}
+.fui .f-row-end > .f-stat > .f-lbl {
+  text-transform: none;
+  letter-spacing: 0;
+}
+/* the treasury's coins stay on one line */
+.fui .f-coins {
+  flex-wrap: nowrap;
+  column-gap: 12px;
+}
+
+/* Diario: a fight's heading in the log reads as a sentence, not tracked capitals */
+.fui .f-tl-block > h4.f-lbl {
+  font-size: var(--fs-nav);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+/* Note: on a phone the action goes under its note, never squeezing the text */
+@media (max-width: 640px) {
+  .fui .f-note-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .fui .f-note-row > .f-btn {
+    align-self: flex-start;
+  }
+}
+/* Regole: explanations at the reading size, the intro at a readable measure, the footer
+   counter centred on its button */
+.fui .f-rule .f-row-s,
+.fui .f-rules > .f-pnb > .f-help {
+  font-size: var(--fs-nav);
+}
+.fui .f-rules > .f-pnb > .f-help {
+  max-width: 70ch;
+}
+.fui .f-rules > .f-pn-foot {
+  align-items: center;
+}
+
+/* a field's label is a phrase («Quanti punti ferita?», «Il tuo racconto dello scontro»):
+   its own case at the label weight; capitals stay on the short section labels */
+.fui .f-field > .f-lbl {
+  font-size: var(--fs-nav);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* the fight's footer on a phone: the lit action across, the two secondaries side by side,
+   the quiet action centred under them */
+@media (max-width: 640px) {
+  .fui .f-pn > .f-pn-foot:has(> .f-btn.f-wide[data-kind="primary"]) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .fui
+    .f-pn
+    > .f-pn-foot:has(> .f-btn.f-wide[data-kind="primary"])
+    > :is(.f-btn.f-wide, .f-btn[data-kind="quiet"]) {
+    grid-column: 1 / -1;
+  }
+  .fui .f-pn > .f-pn-foot:has(> .f-btn.f-wide[data-kind="primary"]) > .f-btn {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 6px 10px;
+    white-space: normal;
+    line-height: 1.2;
+    text-align: center;
+  }
+}
+/* a dialog's footer on a laptop: one row ending on the lit action */
+@media (min-width: 641px) {
+  .fui dialog.f-dlg .f-pn-foot {
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+    align-items: center;
+  }
+  .fui dialog.f-dlg .f-pn-foot > .f-btn.f-wide {
+    width: auto;
+    flex: none;
+  }
+}
+
+/* the action tray: target groups read as section labels */
+.fui .f-target-group > .f-quiet {
+  font: 600 var(--fs-xs) / 1.3 var(--font-label);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+/* «Aggiungi mostri»: the count steppers are the family's framed buttons */
+.fui .f-dm-step {
+  border: 1px solid var(--rim-brass);
+  border-radius: var(--btn-r);
+  background: linear-gradient(
+    180deg,
+    var(--sec-top) 0%,
+    var(--sec-peak) 44%,
+    var(--sec-after) 50%,
+    var(--sec-after) 70%,
+    var(--sec-bot) 100%
+  );
+  color: var(--cream);
+}
+@media (hover: hover) {
+  .fui .f-dm-step:hover {
+    border-color: var(--rim);
+    color: var(--white);
+  }
+}
+/* the end-of-fight write-up: the log lines at the reading size */
+.fui .f-endlines li {
+  font-size: var(--fs-nav);
+}
+
+/* the monster card's stat block (the codex's, inside the new UI): our face, the name in
+   the title weight, the creature type in its own case, the ability table across the card */
+.fui .mon-ref,
+.fui .beast-ref {
+  font-family: var(--font-text);
+}
+.fui .mon-head strong,
+.fui .beast-ref-head strong {
+  font: 600 var(--fs-lg) / 1.2 var(--font-title);
+}
+.fui .beast-ref-meta {
+  font: 400 var(--fs-nav) var(--font-text);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--muted);
+}
+.fui .mon-abilities {
+  font-family: var(--font-num);
+}
+/* the header rule runs under the whole row, the label column included */
+.fui .mon-abilities thead tr {
+  border-bottom: 1px solid var(--frame);
+}
+.fui .mon-abilities thead th {
+  border-bottom: 0;
+}
+.fui .mon-abilities :is(td, th) {
+  font-size: var(--fs-nav);
+}
+.fui .mon-abilities th {
+  font: 600 var(--fs-xs) var(--font-label);
+  letter-spacing: 0.03em;
+}
+
+/* slice 5b, review round 2 */
+@media (max-width: 640px) {
+  /* a panel header on a phone: one line, the title centred in the band and free to take
+     two lines, the action beside it with its words */
+  .fui .f-pn > .f-pnh {
+    flex-wrap: nowrap;
+    align-items: center;
+    padding: 0 16px;
+  }
+  .fui .f-pn > .f-pnh > .f-ttl {
+    flex: 1;
+    min-width: 0;
+    text-wrap: balance;
+  }
+  .fui .f-pn > .f-pnh > .f-x {
+    flex: none;
+  }
+  /* a header's hint («tocca un personaggio…») is redundant on a touch list: hidden */
+  .fui .f-pn > .f-pnh > .f-x:not(:has(.f-btn)) {
+    display: none;
+  }
+  /* the fight's footer: one column, every action full width, the lit one first */
+  .fui .f-pn > .f-pn-foot:has(> .f-btn.f-wide[data-kind="primary"]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fui .f-pn > .f-pn-foot:has(> .f-btn.f-wide[data-kind="primary"]) > .f-btn {
+    white-space: nowrap;
+  }
+  /* a note: its text, then its action at the start, no gap above */
+  .fui .f-note-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .fui .f-note-row > .f-btn {
+    margin: 0;
+  }
+}
+/* the stat block's numbers at the reading size; its ability table no wider than a printed
+   stat block's, so a score stays next to its modifier and save */
+.fui .beast-ref-grid dd,
+.fui .mon-ref dd {
+  font-size: var(--fs-nav);
+}
+.fui .mon-abilities {
+  max-width: 320px;
+}
+/* a long label is a phrase: own case («Esito», «Il resoconto», «Resoconto automatico e note») */
+.fui dialog.f-dlg .f-bd .f-lbl,
+.fui .f-pnb > .f-lbl.f-lbl-gap,
+.fui .f-pnb .f-lbl.f-lbl-rule,
+.fui .f-pnb > div > .f-lbl.f-lbl-gap {
+  font-size: var(--fs-nav);
+  letter-spacing: 0;
+  text-transform: none;
+}
+/* the write-up's delete buttons read in the danger colour */
+.fui .f-endline-x {
+  color: var(--danger);
+}
+@media (max-width: 640px) {
+  /* the note's text keeps its own height in the column (no 160 px basis) */
+  .fui .f-note-row > .f-row-main {
+    flex: none;
+  }
+  .fui .f-note-row > .f-btn[data-kind="quiet"] {
+    padding-left: 0;
+  }
+  /* the header's title stays on one line beside a compact quiet action */
+  .fui .f-pn > .f-pnh {
+    column-gap: 8px;
+  }
+  .fui .f-pn > .f-pnh:has(> .f-x .f-btn[data-kind="quiet"]) > .f-ttl {
+    white-space: nowrap;
+  }
+  .fui .f-pn > .f-pnh .f-btn[data-kind="quiet"] {
+    padding: 0 4px;
+  }
+}
+/* a phone's toast is a slim bar in the thumb zone (Material's snackbar): one 48 px line with
+   its «Annulla», so it hides as little of the fight list as it can; the page keeps room
+   for it, so every row can still be scrolled clear of it */
+@media (max-width: 640px) {
+  .fui .f-toast {
+    min-height: 48px;
+    padding: 4px 4px 4px 16px;
+    gap: 8px;
+  }
+  .fui.f-app:has(.f-toast) .f-page {
+    padding-bottom: 96px;
+  }
+}
+/* on a laptop the toast sits in the bottom-right corner (Linear, Vercel), clear of the
+   main column where the fight list and the sheet's rows live */
+@media (min-width: 641px) {
+  .fui .f-toast {
+    left: auto;
+    right: 24px;
+    transform: none;
+    max-width: min(480px, calc(100vw - 48px));
+  }
+}
+/* on a phone the name column is too narrow for the Multiattack note: a cut sentence says
+   nothing, so the row drops it; the monster card keeps it whole */
+@media (max-width: 640px) {
+  .fui .f-monster-multi {
+    display: none;
+  }
+}
+
+/* a fight row on a phone: the HP sits top-right beside the name, and the row's chips and
+   actions use the full width under it (no 4-line chips in a narrow column); the current
+   row is marked by its gold bar and band, its «Ora» kept for screen readers */
+@media (max-width: 640px) {
+  .fui .f-fight {
+    grid-template-columns: 32px var(--slot-size) minmax(0, 1fr) auto;
+    align-items: start;
+  }
+  .fui .f-fight > .f-init,
+  .fui .f-fight > .f-act-slot {
+    align-self: start;
+  }
+  /* the name block's lines join the row grid: the name and its state beside the HP, the
+     chips and actions under both, across the full width */
+  .fui .f-fight > .f-row-main {
+    display: contents;
+  }
+  .fui .f-fight > .f-row-main > * {
+    grid-column: 3 / -1;
+  }
+  .fui .f-fight > .f-row-main > :is(.f-row-t, .f-row-s) {
+    grid-column: 3;
+  }
+  .fui .f-fight > .f-init,
+  .fui .f-fight > .f-act-slot,
+  .fui .f-fight > .f-fight-hpcol {
+    grid-row: 1 / span 2;
+  }
+  .fui .f-fight > .f-fight-hpcol {
+    grid-column: 4;
+    align-self: start;
+  }
+  .fui .f-fight > .f-fight-state {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+}
+/* the HP column on a laptop fits three-digit hit points on every row («256/256 PF») */
+@media (min-width: 641px) {
+  .fui .f-fight {
+    grid-template-columns: 32px var(--slot-size) minmax(0, 1fr) auto minmax(
+        112px,
+        max-content
+      );
+  }
+}
+/* a tall fight row keeps its initiative and portrait level with the name (every width) */
+.fui .f-fight {
+  align-items: start;
+}
+.fui .f-fight > :is(.f-init, .f-act-slot) {
+  align-self: start;
+}
+/* a monster's limited uses are counters, not actions: on a phone they sit side by side as
+   compact pills, one line where they fit, after the full-width attack chips */
+@media (max-width: 640px) {
+  .fui .f-fight .f-uses {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+}
+/* a monster's chips, its Multiattack line and its uses keep one 8 px rhythm */
+.fui .f-fight .f-monster-acts {
+  gap: 8px;
+}
+.fui .f-fight .f-monster-acts > .f-chips,
+.fui .f-fight .f-uses {
+  row-gap: 8px;
+}
+.fui .f-fight .f-uses {
+  margin-top: 4px;
+}
+
+/* a search field: the magnifier inside the box, the hint as its placeholder (#1436) */
+.fui .f-in-search {
+  position: relative;
+  display: block;
+}
+.fui .f-in-search > .f-ic {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  width: 16px;
+  height: 16px;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+.fui .f-in-search > .f-in {
+  padding-left: 40px;
+}
+/* Gruppo's running fight: its line and the action that opens it; on a phone the card
+   leads the page (#1434) */
+.fui .f-camp-live {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+}
+.fui .f-camp-live > p {
+  margin: 0;
+}
+@media (max-width: 640px) {
+  .fui .f-split > .f-pn:has(.f-camp-live) {
+    order: -1;
+  }
 }
