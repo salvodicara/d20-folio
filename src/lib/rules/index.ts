@@ -502,6 +502,7 @@ export function compileGrant(grant: Grant): Rule[] | null {
     case "concentration-damage-proof":
     case "damage-die-modifier":
     case "damage-die-reduction":
+    case "flat-damage-reduction":
     case "damage-penetration":
     case "round1-damage-double":
     case "save-damage-rule":

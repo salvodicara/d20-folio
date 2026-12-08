@@ -522,6 +522,56 @@ describe("roll rules: damage riders on the character's own rolls and on incoming
     ]);
   });
 
+  it("a flat reduction of attack damage is a clause on incoming damage, with its source", () => {
+    expect(
+      compileGrant({
+        type: "flat-damage-reduction",
+        damageTypes: ["slashing"],
+        amount: "PB",
+        trigger: "attack",
+        condition: "wearing-heavy-armor",
+      })
+    ).toEqual([
+      {
+        op: "clause",
+        target: "roll:incoming-damage:flat-reduction",
+        damageTypes: ["slashing"],
+        amount: "PB",
+        trigger: "attack",
+        condition: "wearing-heavy-armor",
+      },
+    ]);
+    const out = evaluateGrants([
+      source("heavy-training", [
+        {
+          type: "flat-damage-reduction",
+          damageTypes: ["bludgeoning", "piercing"],
+          amount: "PB",
+          trigger: "attack",
+          condition: "wearing-heavy-armor",
+        },
+      ]),
+      source("hardy", [
+        {
+          type: "flat-damage-reduction",
+          damageTypes: ["fire"],
+          amount: 2,
+          trigger: "attack",
+        },
+      ]),
+    ]);
+    expect(out.flatDamageReductions).toEqual([
+      {
+        damageTypes: ["bludgeoning", "piercing"],
+        amount: "PB",
+        trigger: "attack",
+        condition: "wearing-heavy-armor",
+        sourceId: "heavy-training",
+      },
+      { damageTypes: ["fire"], amount: 2, trigger: "attack", sourceId: "hardy" },
+    ]);
+  });
+
   it("the evaluator's damage rows come from the compiled rules", () => {
     const out = evaluateGrants(
       [
