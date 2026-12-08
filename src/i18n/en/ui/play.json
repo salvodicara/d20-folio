@@ -584,7 +584,7 @@
       "create": "Create the link",
       "link": "Link",
       "revoke": "Revoke the link",
-      "revokeHelp": "Revoked, the link stops working for everyone who has it. Turn it back on and the same link works again."
+      "revokeHelp": "Revoke it and the link stops working for everyone who has it. Turn it back on and the same link works again."
     },
     "features": {
       "species": "Species traits",
