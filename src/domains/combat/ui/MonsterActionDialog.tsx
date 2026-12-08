@@ -127,6 +127,13 @@ export function MonsterActionDialog({
                     onClick={() => toggle(c.id)}
                   >
                     {c.name}
+                    {/* the target's AC beside its name: a «+4» reads against it (#1500);
+                        the chip keeps its name for a screen reader and the rehearsal */}
+                    {c.ac > 0 && (
+                      <span className="f-chip-ac" aria-hidden="true">
+                        {`${t("stats.ac")} ${String(c.ac)}`}
+                      </span>
+                    )}
                   </Chip>
                 ))}
               </div>

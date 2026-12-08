@@ -96,6 +96,12 @@ export function DmHitDialog({
               }}
             >
               {x.name + "\u00a0· " + `${x.hp.current}/${x.hp.max}`}
+              {/* its AC, so the DM reads a hit against it (#1500); the name stays the same */}
+              {x.ac !== undefined && (
+                <span className="f-chip-ac" aria-hidden="true">
+                  {`${t("stats.ac")} ${String(x.ac)}`}
+                </span>
+              )}
             </Chip>
           ))}
         </div>

@@ -26,6 +26,9 @@ export interface FightRow {
   /** A character who hasn't rolled initiative yet. */
   mustRoll: boolean;
   hp: { current: number; max: number; temp: number } | null;
+  /** Armor Class (D&D Beyond's tracker): a hero's; a monster's only when its numbers are
+   *  shown, and a group's only when every creature shares it. */
+  ac: number | null;
   /** How hurt the creatures look, by state, from the healthiest (none for a character). */
   bands: { band: HpBandValue; count: number }[];
   chips: PartyChip[];
@@ -99,6 +102,7 @@ export function fightRows(
         current,
         mustRoll,
         hp: { current: c.currentHp, max: c.maxHp, temp: c.tempHp },
+        ac: c.ac > 0 ? c.ac : null,
         bands: [],
         chips,
         art: artOf(c),
@@ -119,6 +123,7 @@ export function fightRows(
       last.current ||= current;
       // A group shows numbers only while every creature in it does.
       last.hp = last.hp && numbersShown(c) ? addHp(last.hp, monsterHp(c)) : null;
+      last.ac = last.ac !== null && numbersShown(c) && c.ac === last.ac ? last.ac : null;
       for (const mark of marksOf(c)) {
         const had = last.marks.find((m) => m.mark === mark);
         if (had) had.count += 1;
@@ -143,6 +148,7 @@ export function fightRows(
       current,
       mustRoll: false,
       hp: numbersShown(c) ? monsterHp(c) : null,
+      ac: numbersShown(c) && c.ac > 0 ? c.ac : null,
       bands: [{ band, count: 1 }],
       chips,
       art: artOf(c),
