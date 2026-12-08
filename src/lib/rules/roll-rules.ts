@@ -182,6 +182,13 @@ export interface ZeroHpFloorClauseRule {
   hitPoints: number;
 }
 
+/** A line on the character's defenses: prose only, the engine computes nothing. */
+export interface DefenseNoteClauseRule {
+  op: "clause";
+  target: "defense:note";
+  description?: LocaleText;
+}
+
 /** One spell's damage die grows (the largest `toDie` wins per spell). */
 export interface SpellDieAugmentClauseRule {
   op: "clause";
@@ -234,6 +241,7 @@ export type RollClauseRule =
   | ComponentWaiverClauseRule
   | FormCastingClauseRule
   | ZeroHpFloorClauseRule
+  | DefenseNoteClauseRule
   | SpellDieAugmentClauseRule
   | CantripDamageClauseRule
   | CantripRangeClauseRule
@@ -273,6 +281,7 @@ type RollGrant = GrantOf<
   | "component-waiver"
   | "form-casting"
   | "zero-hp-floor"
+  | "defense-note"
   | "spell-die-augment"
   | "cantrip-damage-bonus"
   | "cantrip-range-bonus"
@@ -446,6 +455,8 @@ export function compileRollGrant(
           ...(grant.spells ? { spells: grant.spells } : {}),
         },
       ];
+    case "defense-note":
+      return [{ op: "clause", target: "defense:note", ...textOf(grant.description) }];
     case "zero-hp-floor":
       return [
         {
@@ -631,6 +642,8 @@ export interface RollRows<Text> {
   formCasting: FormCastingRow[];
   /** One row per lit toggle: a floor outside a toggle gives no row. */
   zeroHpFloors: ZeroHpFloorRow[];
+  /** The defense notes, with their source and state. */
+  defenseNotes: IncomingAttackRow<Text>[];
   /** One row per spell: the largest die wins, in the place the spell first appeared. */
   spellDieAugments: Fields<SpellDieAugmentClauseRule>[];
   cantripDamageBonuses: Fields<CantripDamageClauseRule>[];
@@ -688,6 +701,7 @@ export function rollRows<Text>(
     componentWaivers: [],
     formCasting: [],
     zeroHpFloors: [],
+    defenseNotes: [],
     spellDieAugments: [],
     cantripDamageBonuses: [],
     cantripRangeBonuses: [],
@@ -714,7 +728,9 @@ export function rollRows<Text>(
       else if (augment.toDie > existing.toDie) Object.assign(existing, augment);
       return;
     }
-    if (what === "zero-hp-floor") {
+    if (key === "defense:note") {
+      rows.defenseNotes.push({ sourceId, description, ...active });
+    } else if (what === "zero-hp-floor") {
       if (whileActiveKey)
         rows.zeroHpFloors.push({
           sourceId,

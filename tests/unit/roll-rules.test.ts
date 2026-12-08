@@ -259,6 +259,31 @@ describe("roll rules: rerolls, floors and dice on a roll compile to roll clauses
     ]);
   });
 
+  it("a defense note is a clause on the character's defenses, with its source and state", () => {
+    expect(compileGrant({ type: "defense-note", description: NOTE })).toEqual([
+      { op: "clause", target: "defense:note", description: NOTE },
+    ]);
+    const out = evaluateGrants(
+      [
+        source("warding-bond", [{ type: "defense-note", description: NOTE }]),
+        source("stance", [
+          {
+            type: "while-active",
+            activeKey: "stance",
+            grants: [{ type: "defense-note", description: NOTE }],
+          },
+        ]),
+      ],
+      new Set(["stance"])
+    );
+    expect(
+      out.defenseNotes.map(({ sourceId, whileActiveKey }) => [sourceId, whileActiveKey])
+    ).toEqual([
+      ["warding-bond", undefined],
+      ["stance", "stance"],
+    ]);
+  });
+
   it("a floor at 0 HP is a clause on damage taken, kept only inside a toggle", () => {
     expect(compileGrant({ type: "zero-hp-floor", hitPoints: 1 })).toEqual([
       { op: "clause", target: "damage-taken:zero-hp-floor", hitPoints: 1 },
