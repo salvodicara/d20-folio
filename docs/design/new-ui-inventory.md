@@ -57,7 +57,7 @@ Which build: rows assume a player who turned the new UI on in Settings. Two thin
 | Max-HP reduction and restore; falling preset                                        | present |                                                                          |
 | Activatable features (Rage, Bladesong…)                                             | present | An action row lights its own state; a hand-armed one is a situation chip |
 | Cover; initiative advantage override                                                | missing |                                                                          |
-| Wish follow-up                                                                      | partial | The note only; no duplicate-a-spell or Wish Stress buttons               |
+| Wish follow-up                                                                      | present |                                                                          |
 | Number panes: AC, initiative, speed, HP max, saves, skills, passives                | present |                                                                          |
 | Proficiency bonus pane                                                              | partial | Not shown on a phone (≤800 px)                                           |
 | Abilities                                                                           | partial | A fixed override only; the base score cannot be edited                   |
