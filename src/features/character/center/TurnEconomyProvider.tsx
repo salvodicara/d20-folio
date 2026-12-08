@@ -104,7 +104,12 @@ import {
   syncCombatFromSession,
   syncCombatTurnContext,
   turnEconomyKey,
+  turnIsBaseline,
 } from "@/features/character/center/combat-hydration";
+import {
+  carrySoloRoll,
+  soloRollToCarry,
+} from "@/features/character/center/solo-roll-carry";
 import { useToastStore } from "@/stores/toastStore";
 import {
   useUndoStore,
@@ -804,6 +809,22 @@ export function TurnEconomyProvider({
     ): void => {
       const openId = useCharacterStore.getState().character?.id ?? null;
       const scoped = sheetEncounter(status, openId);
+      // A sheet roll made seconds before this fight arrived started a solo fight: it
+      // moves into the fight while the solo turn is still untouched (#1525). Read
+      // before the context sync, whose reset would hide a spent solo turn.
+      const combat = useCombatStore.getState();
+      const carry = soloRollToCarry({
+        status: scoped,
+        soloInitiative: combat.initiative,
+        soloRound: combat.round,
+        turnUntouched: turnIsBaseline(),
+        log: useCharacterStore.getState().character?.session.logEntries ?? [],
+        now: Date.now(),
+      });
+      if (carry)
+        void carrySoloRoll(carry).catch((e: unknown) =>
+          console.error("Carrying the initiative roll into the fight failed", e)
+        );
       // Read before the context sync: its reset is written back as the stored turn.
       const stored = useCharacterStore.getState().combatTurnEconomy;
       const result = syncCombatTurnContext(scoped);

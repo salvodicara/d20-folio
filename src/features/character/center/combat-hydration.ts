@@ -183,7 +183,8 @@ function restoreTurnEconomy(
   });
 }
 
-function turnIsBaseline(): boolean {
+/** No action, movement, reaction or outcome is spent in the live turn. */
+export function turnIsBaseline(): boolean {
   const state = useCombatStore.getState();
   return (
     state.selected.action.length === 0 &&
