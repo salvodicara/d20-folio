@@ -20,21 +20,16 @@
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ArrowLeftRight } from "lucide-react";
-import { useCharacterStore } from "@/stores/characterStore";
-import { registerUndoableToast } from "@/stores/undoStore";
-import { useToastStore } from "@/stores/toastStore";
 import { useDismissOnOutside } from "@/hooks/useDismissOnOutside";
-import {
-  buildConversionCtx,
-  conversionOptionVMs,
-  planMechanicsRevert,
-  prepareMechanicsCommand,
-  type ConversionOptionVM,
-  type ResourceConversionSelection,
-} from "@/lib/mechanics-command";
+import { buildConversionCtx, conversionOptionVMs } from "@/lib/mechanics-command";
 import type { ResourceConversionEntry } from "@/lib/grants";
 import { Icon } from "@/components/ui/icon";
 import type { CharacterDoc } from "@/types/character";
+import {
+  commitConversion,
+  conversionLabel,
+  conversionOptionLabel,
+} from "./resource-conversion-commit";
 
 /** One conversion entry → its button + inline option picker. */
 function ConversionControl({
@@ -47,7 +42,6 @@ function ConversionControl({
   unitLabel: string;
 }) {
   const { t } = useTranslation();
-  const showToast = useToastStore((state) => state.showToast);
   const [open, setOpen] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
   useDismissOnOutside(open, wrapRef, () => setOpen(false));
@@ -57,87 +51,7 @@ function ConversionControl({
     [entry, doc]
   );
 
-  const label =
-    entry.produces === "sorcery-points"
-      ? t("character.convertSlotToPoints")
-      : entry.produces === "pact-slot"
-        ? t("character.restorePactSlots")
-        : t("character.convertCreateSlot");
-
-  function reportConflict(): void {
-    showToast({ message: t("character.conversionConflict"), duration: 4000 });
-  }
-
-  function execute(selection: ResourceConversionSelection) {
-    const store = useCharacterStore.getState();
-    const live = store.character;
-    if (!live) {
-      reportConflict();
-      return null;
-    }
-    const prepared = prepareMechanicsCommand(live, {
-      kind: "resource-conversion",
-      occurrenceId: crypto.randomUUID(),
-      characterId: doc.id,
-      sourceId: entry.sourceId,
-      conversionId: entry.conversionId,
-      selection,
-    });
-    if (prepared.status !== "planned") {
-      reportConflict();
-      return null;
-    }
-    const committed = store.applyMechanicsPlan(prepared.plan);
-    if (committed.status !== "applied") {
-      reportConflict();
-      return null;
-    }
-    return () => {
-      const reverted = useCharacterStore
-        .getState()
-        .applyMechanicsPlan(planMechanicsRevert(committed.receipt));
-      if (reverted.status !== "applied") {
-        reportConflict();
-        return false;
-      }
-      return true;
-    };
-  }
-
-  function commit(opt: ConversionOptionVM): void {
-    const message =
-      opt.kind === "create-slot"
-        ? t("character.convertedSlotToast", { level: opt.producedSlotLevel })
-        : opt.kind === "restore-pact"
-          ? t("character.restoredPactSlotsToast", { count: opt.pactRestored })
-          : t("character.convertedPointsToast", {
-              points: opt.pointsGained,
-              unit: unitLabel,
-            });
-    registerUndoableToast({ message }, () => execute(opt.selection), {
-      turnScoped: false,
-    });
-    setOpen(false);
-  }
-
-  /** Localized option row text — the full trade, stated up front. */
-  function optionLabel(opt: ConversionOptionVM): string {
-    if (opt.kind === "create-slot") {
-      return t("character.convertOptionSlot", {
-        level: opt.producedSlotLevel,
-        cost: opt.costUnits,
-        unit: unitLabel,
-      });
-    }
-    if (opt.kind === "restore-pact") {
-      return t("character.restorePactOption", { count: opt.pactRestored });
-    }
-    return t("character.convertOptionPoints", {
-      level: opt.slotLevelSpent,
-      points: opt.pointsGained,
-      unit: unitLabel,
-    });
-  }
+  const label = conversionLabel(entry, t);
 
   return (
     <div className="co-add-wrap" style={{ position: "relative" }} ref={wrapRef}>
@@ -162,9 +76,12 @@ function ConversionControl({
               role="option"
               aria-selected={false}
               className="co-pick-item"
-              onClick={() => commit(opt)}
+              onClick={() => {
+                commitConversion(doc.id, entry, opt, t, unitLabel);
+                setOpen(false);
+              }}
             >
-              {optionLabel(opt)}
+              {conversionOptionLabel(opt, t, unitLabel)}
             </button>
           ))}
         </div>
