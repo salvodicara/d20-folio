@@ -311,7 +311,64 @@ describe("what the item pane tells about an item (D&D Beyond's item details)", (
     ]);
   });
 
-  it("a homebrew item's notes; a catalogue item's long text stays in the Compendium", () => {
+  it("a homebrew item's notes; a catalogue item's own rules text (#1479)", () => {
     expect(items().map((i) => i.notes)).toEqual([undefined, "Warm to the touch."]);
+    expect(items()[0]?.description).toMatch(/^Burns for 1 hour/);
+    expect(items()[1]?.description).toBeUndefined();
+  });
+
+  it("a magic item's rules text", () => {
+    const brooch = view.groups
+      .flatMap((g) => g.items)
+      .find((i) => i.name === "Fermaglio dello Scudo");
+    expect(brooch?.description).toMatch(/^Mentre indossi questa spilla/);
+  });
+
+  it("a magic item's type and rarity; ordinary gear has none", () => {
+    const named = (name: string) =>
+      view.groups.flatMap((g) => g.items).find((i) => i.name === name);
+    expect(named("Fermaglio dello Scudo")?.magic).toEqual({
+      type: "wondrous",
+      rarity: "uncommon",
+    });
+    expect(named("Pozione di Guarigione")?.magic).toEqual({
+      type: "potion",
+      rarity: "common",
+    });
+    expect(named("Piede di Porco")?.magic).toBeUndefined();
+  });
+});
+
+describe("a weapon's attack in the item pane (#1479, D&D Beyond's weapon details)", () => {
+  const weapon = (name: string) =>
+    view.groups.flatMap((g) => g.items).find((i) => i.name === name);
+
+  it("to hit, damage, range, category and properties; a weapon the class lacks is untrained", () => {
+    expect(weapon("Stocco")?.attack).toEqual({
+      toHit: 3,
+      proficient: false,
+      damage: "1d8+3",
+      twoHanded: null,
+      damageType: "piercing",
+      range: "1,5 m",
+      category: "Marziale",
+      properties: ["Accurata"],
+      mastery: [],
+    });
+    expect(weapon("Stocco")?.description).toMatch(/^Una sottile spada/);
+  });
+
+  it("a versatile weapon's two-handed damage", () => {
+    expect(weapon("Bastone Ferrato")?.attack).toMatchObject({
+      toHit: 3,
+      proficient: true,
+      damage: "1d6−1",
+      twoHanded: "1d8−1",
+      damageType: "bludgeoning",
+    });
+  });
+
+  it("only weapons carry an attack", () => {
+    expect(weapon("Pozione di Guarigione")?.attack).toBeUndefined();
   });
 });
