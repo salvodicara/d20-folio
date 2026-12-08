@@ -29,7 +29,7 @@ const live = () => useCharacterStore.getState().character as CharacterDoc;
 
 const open = () => {
   render(<PlayShare onClose={() => {}} />);
-  return screen.getByRole("dialog", { name: "Share" });
+  return screen.getByRole("dialog", { name: /^Share · / });
 };
 
 beforeEach(async () => {
@@ -84,7 +84,7 @@ describe("where it lives", () => {
     const share = actions().find((a) => a.label === "Share");
     expect(share).toBeTruthy();
     act(() => share?.onSelect());
-    expect(screen.getByRole("dialog", { name: "Share" })).toBeTruthy();
+    expect(screen.getByRole("dialog", { name: /^Share · / })).toBeTruthy();
     vi.unstubAllGlobals();
   });
 
@@ -132,13 +132,59 @@ describe("a shared sheet", () => {
     );
   });
 
-  it("revokes it: whoever has the link no longer sees the sheet", async () => {
+  it("revokes it in two steps: whoever has the link no longer sees the sheet", async () => {
     const dialog = open();
+    fireEvent.click(within(dialog).getByRole("button", { name: "Revoke the link" }));
+    // one step away: it says the same link comes back if turned on again
+    expect(
+      within(dialog).getByText(/Turn it back on and the same link works again/)
+    ).toBeTruthy();
+    expect(setCharacterSharing).not.toHaveBeenCalled();
     await act(async () => {
       fireEvent.click(within(dialog).getByRole("button", { name: "Revoke the link" }));
       await Promise.resolve();
     });
     expect(setCharacterSharing).toHaveBeenCalledWith("owner-1", expect.anything(), false);
     expect(live().shared).toBe(false);
+  });
+
+  it("the copy button says it copied", () => {
+    Object.assign(navigator, {
+      clipboard: { writeText: vi.fn(() => Promise.resolve()) },
+    });
+    const dialog = open();
+    fireEvent.click(within(dialog).getByRole("button", { name: "Copy link" }));
+    expect(within(dialog).getByRole("button", { name: "Copied" })).toBeTruthy();
+  });
+
+  it("where the phone has a share sheet, «Share» leads; without one, copying does", () => {
+    const nav = navigator as Navigator & { share?: unknown };
+    nav.share = vi.fn(() => Promise.resolve());
+    const dialog = open();
+    expect(within(dialog).getByRole("button", { name: "Share" })).toBeTruthy();
+    Reflect.deleteProperty(nav, "share");
+  });
+
+  it("no share sheet: no «Share» button", () => {
+    const dialog = open();
+    expect(within(dialog).queryByRole("button", { name: "Share" })).toBeNull();
+  });
+});
+
+describe("a failed write", () => {
+  it("toasts and leaves the sheet private", async () => {
+    setCharacterSharing.mockImplementationOnce(() =>
+      Promise.reject(new Error("offline"))
+    );
+    const dialog = open();
+    await act(async () => {
+      fireEvent.click(within(dialog).getByRole("button", { name: "Create the link" }));
+      await Promise.resolve();
+    });
+    expect(live().shared).toBe(false);
+    expect(within(dialog).getByRole("button", { name: "Create the link" })).toBeTruthy();
+    expect(JSON.stringify(useToastStore.getState().toasts)).toContain(
+      "change sharing for"
+    );
   });
 });
