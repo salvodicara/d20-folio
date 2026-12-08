@@ -48,7 +48,12 @@ import {
   type MonsterInput,
   type RosterCombatantInput,
 } from "@/lib/play/encounter";
-import { endCombat, reopenCombat, rollInitiative } from "@/lib/play/encounter-lifecycle";
+import {
+  endCombat,
+  encounterEndReason,
+  reopenCombat,
+  rollInitiative,
+} from "@/lib/play/encounter-lifecycle";
 import { recordCondition, recordPcHp, undoHpEvent } from "./combat-chronicle";
 import {
   applyAdversaryDamageParts,
@@ -194,6 +199,22 @@ export function planCancel(
   if (fight.nextMonsterOrdinal !== 1 || (fight.events?.length ?? 0) > 0) return null;
   if (fight.clock?.turnsBegun || rolled.some((other) => other !== input.uid)) return null;
   return { encounter: null, encounterInit: {} };
+}
+
+/**
+ * The DM's «Run encounter»: a fresh fight with nobody rolled. A fight already running
+ * stays as it is (`null`, nothing written): a player's roll may have started it seconds
+ * before the DM's screen showed it, and a reset would wipe that roll (#1525). A fight
+ * past its auto-end (idle, its enemies down) is not running any more: it is replaced.
+ */
+export function planStart(
+  campaign: CombatFields,
+  input: { fresh: EncounterState; now: number }
+): CombatPatch | null {
+  const live = campaign.encounter;
+  if (live && !live.ended && encounterEndReason(live, { now: input.now }) === null)
+    return null;
+  return { encounter: input.fresh, encounterInit: {}, encounterSkipped: {} };
 }
 
 /** End the running fight, keeping it so it can reopen. */

@@ -5,12 +5,14 @@ import {
   planEnd,
   planReopen,
   planRoll,
+  planStart,
   planRollForMissing,
   planUnrollMissing,
   missingRollers,
   type CombatPatch,
 } from "@/features/campaigns/combat-lifecycle";
-import { addMonster, setInitiative } from "@/lib/play/encounter";
+import { IDLE_END_MS } from "@/lib/play/encounter-lifecycle";
+import { addMonster, setInitiative, startEncounter } from "@/lib/play/encounter";
 import type { CampaignDoc, EncounterState } from "@/types/campaign";
 
 const member = (characterId: string | null) => ({
@@ -98,6 +100,37 @@ describe("a roll", () => {
 
   it("taken back with no fight running does nothing", () => {
     expect(roll(table(), "ana", null)).toBeNull();
+  });
+});
+
+describe("the DM's «Run encounter» (#1525)", () => {
+  const fresh = () =>
+    startEncounter(
+      { ana: { characterId: "char-ana" }, ben: { characterId: "char-ben" } },
+      ["ana", "ben"],
+      9000
+    );
+
+  it("with no fight running, starts a fresh one with nobody rolled", () => {
+    expect(
+      planStart(table({ encounterInit: { ana: 4 } }), { fresh: fresh(), now: 9000 })
+    ).toEqual({
+      encounter: fresh(),
+      encounterInit: {},
+      encounterSkipped: {},
+    });
+  });
+
+  it("a fight a player's roll started seconds before stays, with its roll", () => {
+    const running = apply(table(), roll(table(), "ana", 13, 8000)?.patch);
+    expect(planStart(running, { fresh: fresh(), now: 9000 })).toBeNull();
+  });
+
+  it("a fight idle past the auto-end is replaced, its rolls cleared", () => {
+    const running = apply(table(), roll(table(), "ana", 13, 1000)?.patch);
+    expect(
+      planStart(running, { fresh: fresh(), now: 1000 + IDLE_END_MS })?.encounterInit
+    ).toEqual({});
   });
 });
 

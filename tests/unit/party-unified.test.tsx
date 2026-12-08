@@ -118,7 +118,20 @@ vi.mock("@/features/campaigns/campaign-io", async (orig) => {
     advanceEncounterTurn: advanceEncounterTurnMock,
     setEncounterInitiative: setEncounterInitiativeMock,
     writeCampaignCombatEffect: writeCombatEffectMock,
-    persistStartEncounter: vi.fn(() => Promise.resolve()),
+    // The start's transaction writes the fight; the live snapshot then shows it.
+    persistStartEncounter: vi.fn(async (_id: string, fresh: EncounterState) => {
+      const { useCampaignStore: store } =
+        await import("@/features/campaigns/campaignStore");
+      const campaign = store.getState().campaign;
+      if (campaign)
+        store.getState().setCampaign({
+          ...campaign,
+          encounter: fresh,
+          encounterInit: {},
+          encounterSkipped: {},
+        });
+      return true;
+    }),
     persistEndEncounter: vi.fn(() => Promise.resolve()),
   };
 });
@@ -170,7 +183,7 @@ import { handOverEncounterEdits } from "@/features/campaigns/encounter-edit-sync
 import { useLibraryStore } from "@/stores/libraryStore";
 import { useToastStore } from "@/stores/toastStore";
 import { makeDevCampaign } from "@/features/campaigns/dev-fixture";
-import type { CampaignDoc } from "@/types/campaign";
+import type { CampaignDoc, EncounterState } from "@/types/campaign";
 
 /** Seed a campaign whose Party rests on the live dashboard (the fixture default). */
 function overviewCampaign(): CampaignDoc {
