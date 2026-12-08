@@ -253,3 +253,58 @@ describe("Expertise is offered only in a skill the character will hold", () => {
     for (const id of options) expect(skills[id], id).toBeDefined();
   });
 });
+
+describe("a spell the build already grants is never a class pick (#1407)", () => {
+  const SPELL_KINDS = new Set(["cantrips", "spells", "spellbook"]);
+  /** The new screen's path for `classId` at `level`, as `raceId`, then the fill. */
+  const filled = (classId: string, level: number, raceId: string) =>
+    apply(
+      initialCreationDraft(),
+      { type: "setName", name: "Lia" },
+      { type: "selectClass", classId },
+      { type: "setLevel", level },
+      {
+        type: "setSubclass",
+        subclassId:
+          level >= 3
+            ? (classTables.find((t) => t.id === classId)?.subclasses[0]?.id ?? "")
+            : "",
+      },
+      { type: "selectBackground", backgroundId: "sage" },
+      { type: "selectRace", raceId },
+      { type: "fillReadyMade" }
+    );
+
+  it("a Tiefling Cleric 1 keeps Thaumaturgy as its species' and picks three others", () => {
+    const draft = filled("cleric", 1, "tiefling");
+    expect(draft.cantrips).not.toContain("thaumaturgy");
+    expect(draft.cantrips).toHaveLength(3);
+    const spells = built(draft).spells;
+    expect(spells.filter((s) => !("custom" in s) && s.srdId === "thaumaturgy")).toEqual([
+      expect.objectContaining({ alwaysPrepared: true }),
+    ]);
+    expect(owed(draft)).toEqual([]);
+  });
+
+  // Every SRD 5.2.1 species with every caster: no cantrip, spell or book spell owed.
+  for (const classId of ["bard", "cleric", "druid", "sorcerer", "warlock", "wizard"]) {
+    for (const raceId of [
+      "dragonborn",
+      "dwarf",
+      "elf",
+      "gnome",
+      "goliath",
+      "halfling",
+      "human",
+      "orc",
+      "tiefling",
+    ]) {
+      for (const level of [1, 3, 5]) {
+        it(`${classId} ${level} + ${raceId}: no spell pick owed`, () => {
+          const draft = filled(classId, level, raceId);
+          expect(owed(draft).filter((o) => SPELL_KINDS.has(o.pick))).toEqual([]);
+        });
+      }
+    }
+  }
+});
