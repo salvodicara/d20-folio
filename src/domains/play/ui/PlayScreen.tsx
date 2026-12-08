@@ -54,6 +54,10 @@ import { asLocale, type Locale } from "@/lib/locale";
 import { localeDistance } from "@/lib/utils";
 import { useCombatStatusStore } from "@/features/campaigns/global-combat-context";
 import { useAuthStore } from "@/stores/authStore";
+import { useUndoStore } from "@/stores/undoStore";
+import { useToasts } from "@/hooks/useToasts";
+import { useUndoActions } from "@/hooks/useUndoActions";
+import { useUndoRedoShortcut } from "@/hooks/useUndoRedoShortcut";
 import { useCharacterStore } from "@/stores/characterStore";
 import { useCombatStore } from "@/stores/combatStore";
 import type { CharacterDoc } from "@/types/character";
@@ -108,6 +112,18 @@ function sectionIcon(id: Section, classId: string): IconName {
 }
 
 const signed = (n: number) => (n >= 0 ? `+${n}` : `−${Math.abs(n)}`);
+
+/** The undo and redo keys, as a menu entry's trailing hint, on a device with a
+ *  keyboard and a fine pointer only (a phone has neither). */
+function undoKeyHints(): { undo: string; redo: string } {
+  const fine =
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(pointer: fine)").matches;
+  if (!fine) return { undo: "", redo: "" };
+  return /Mac|iPhone|iPad/.test(navigator.platform)
+    ? { undo: " · ⌘Z", redo: " · ⌘⇧Z" }
+    : { undo: " · Ctrl+Z", redo: " · Ctrl+Shift+Z" };
+}
 
 export function PlayScreen() {
   const { characterId } = useParams<{ characterId: string }>();
@@ -173,7 +189,38 @@ export function PlaySheet({
   const [snapshotsOpen, setSnapshotsOpen] = useState(false);
   const sheetExport = useSheetExport();
   const owner = !!doc && doc.id === characterId && !readonly && !!uid;
+  // undo and redo past the toast (every editor's Edit menu, and ⌘Z / ⌘⇧Z), naming
+  // what they take back or put again
+  // the new UI's windows are native <dialog>s: no ⌘Z while any is open
+  useUndoRedoShortcut(readonly, { anyDialog: true });
+  const { triggerUndo, triggerRedo } = useUndoActions();
+  const { toastMessage } = useToasts();
+  const undoTop = useUndoStore((s) => s.past.at(-1));
+  const redoTop = useUndoStore((s) => s.future.at(-1));
+  // a keyboard's shortcut beside the entry, so it can be learned (not on touch)
+  const keys = undoKeyHints();
+  const undoActions: PageMenuAction[] = owner
+    ? [
+        ...(undoTop
+          ? [
+              {
+                label: `${t("combat.undoControl", { action: toastMessage(undoTop.label) })}${keys.undo}`,
+                onSelect: () => void triggerUndo(),
+              },
+            ]
+          : []),
+        ...(redoTop
+          ? [
+              {
+                label: `${t("combat.redoControl", { action: toastMessage(redoTop.label) })}${keys.redo}`,
+                onSelect: () => void triggerRedo(),
+              },
+            ]
+          : []),
+      ]
+    : [];
   const sheetActions: PageMenuAction[] = [
+    ...undoActions,
     ...(levelUp
       ? [
           {
@@ -693,7 +740,7 @@ function PlayHeader({
                     a.onSelect();
                   }}
                 >
-                  <Icon name={a.icon} />
+                  {a.icon && <Icon name={a.icon} />}
                   {a.label}
                 </button>
               ))}
