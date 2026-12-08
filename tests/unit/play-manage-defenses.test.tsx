@@ -1,10 +1,11 @@
 /**
  * «Manage defenses» on the Play screen (parity checklist gap 8, part three). Pattern
  * source: D&D Beyond's «Defenses» customize. Each kind (resistances, immunities,
- * vulnerabilities, condition immunities) lists what the character has; a search adds
- * a permanent one. What a grant gives is locked and names its source («from …»). It
- * writes the same build override maps the classic sheet writes, and never a
- * force-remove pin. Each change is undoable, and a read-only sheet has no button.
+ * vulnerabilities, condition immunities) lists what the character has; «+ Add» opens
+ * the missing types as «+» chips. What a grant gives is locked and names its source
+ * («from …»). It writes the same build override maps the classic sheet writes, and
+ * never a force-remove pin. Each change is undoable, and a read-only sheet has no
+ * button.
  */
 import { beforeEach, describe, expect, it, vi } from "vitest";
 vi.mock("@/lib/firebase", () => ({}));
@@ -14,6 +15,7 @@ import { asRaceId } from "@/data/srd-names";
 import { PlayDefenses } from "@/domains/play/ui/PlayDefenses";
 import i18n from "@/i18n";
 import { useCharacterStore } from "@/stores/characterStore";
+import { useToastStore } from "@/stores/toastStore";
 import { useUndoStore } from "@/stores/undoStore";
 import type { CharacterDoc } from "@/types/character";
 import { makeCharacterDoc } from "./_helpers";
@@ -32,9 +34,14 @@ const open = () => {
 };
 const section = (name: string) =>
   within(screen.getByRole("dialog")).getByRole("region", { name });
-const search = (region: HTMLElement, value: string) =>
-  fireEvent.change(within(region).getByRole("searchbox", { name: "Add" }), {
-    target: { value },
+/** «+ Add» on one kind, then the type's «+» chip. */
+const add = (kind: string, region: string, type: string) => {
+  fireEvent.click(within(section(region)).getByRole("button", { name: `Add ${kind}` }));
+  fireEvent.click(within(section(region)).getByRole("button", { name: `Add: ${type}` }));
+};
+const setCharacter = (patch: Partial<CharacterDoc["character"]>) =>
+  useCharacterStore.setState({
+    character: { ...live(), character: { ...live().character, ...patch } },
   });
 
 beforeEach(async () => {
@@ -54,12 +61,13 @@ beforeEach(async () => {
 });
 
 describe("a permanent defense", () => {
-  it("a search adds a resistance; it is stored as the classic override, and undo takes it back", () => {
+  it("«+ Add» lists the missing types; one tap stores the classic override, and undo takes it back", () => {
     open();
-    search(section("Resistances"), "fir");
-    fireEvent.click(
-      within(section("Resistances")).getByRole("button", { name: "Add: Fire" })
-    );
+    // closed until asked: the window stays short
+    expect(
+      within(section("Resistances")).queryByRole("button", { name: "Add: Fire" })
+    ).toBeNull();
+    add("resistance", "Resistances", "Fire");
     expect(live().character.damageResistanceOverrides).toEqual({ fire: true });
     expect(
       within(section("Resistances")).getByRole("button", { name: "Remove: Fire" })
@@ -68,16 +76,16 @@ describe("a permanent defense", () => {
     expect(live().character.damageResistanceOverrides).toBeUndefined();
   });
 
+  it("the toast names the kind and what happened", () => {
+    open();
+    add("vulnerability", "Vulnerabilities", "Thunder");
+    expect(JSON.stringify(useToastStore.getState().toasts)).toContain(
+      "Added vulnerability: Thunder"
+    );
+  });
+
   it("removes one added by hand, leaving the map empty", () => {
-    useCharacterStore.setState({
-      character: {
-        ...live(),
-        character: {
-          ...live().character,
-          conditionImmunityOverrides: { frightened: true },
-        },
-      },
-    });
+    setCharacter({ conditionImmunityOverrides: { frightened: true } });
     open();
     fireEvent.click(
       within(section("Condition Immunities")).getByRole("button", {
@@ -89,61 +97,67 @@ describe("a permanent defense", () => {
 
   it("adds an immunity and a vulnerability in their own lists", () => {
     open();
-    search(section("Immunities"), "cold");
-    fireEvent.click(
-      within(section("Immunities")).getByRole("button", { name: "Add: Cold" })
-    );
-    search(section("Vulnerabilities"), "thun");
-    fireEvent.click(
-      within(section("Vulnerabilities")).getByRole("button", { name: "Add: Thunder" })
-    );
+    add("immunity", "Immunities", "Cold");
+    add("vulnerability", "Vulnerabilities", "Thunder");
     expect(live().character.damageImmunityOverrides).toEqual({ cold: true });
     expect(live().character.damageVulnerabilityOverrides).toEqual({ thunder: true });
+  });
+
+  it("a type another list holds says so", () => {
+    setCharacter({ damageVulnerabilityOverrides: { cold: true } });
+    open();
+    fireEvent.click(
+      within(section("Resistances")).getByRole("button", { name: "Add resistance" })
+    );
+    expect(
+      within(section("Resistances"))
+        .getByRole("button", { name: "Add: Cold" })
+        .getAttribute("title")
+    ).toBe("Already held as: vulnerability");
   });
 });
 
 describe("a granted defense", () => {
-  it("is locked and names its source: a fact, not a control", () => {
-    open();
+  it("is locked, names its source and comes first: a fact, not a control", () => {
+    setCharacter({ damageResistanceOverrides: { acid: true } });
+    const dialog = open();
     const res = section("Resistances");
     expect(within(res).getByText("Poison · from Dwarven Resilience")).toBeTruthy();
     expect(within(res).queryByRole("button", { name: /Poison/ })).toBeNull();
+    // the locked chip leads, the one added by hand follows
+    const text = res.textContent;
+    expect(text.indexOf("Poison")).toBeLessThan(text.indexOf("Acid"));
     // a held one is not offered again
-    search(res, "poi");
+    fireEvent.click(within(res).getByRole("button", { name: "Add resistance" }));
     expect(
-      within(section("Resistances")).queryByRole("button", { name: /Poison/ })
+      within(section("Resistances")).queryByRole("button", { name: "Add: Poison" })
     ).toBeNull();
+    expect(within(dialog).getByText(/come from a rule/)).toBeTruthy();
   });
 
   it("one the classic sheet switched off can come back, and no off pin is ever written", () => {
-    useCharacterStore.setState({
-      character: {
-        ...live(),
-        character: { ...live().character, damageResistanceOverrides: { poison: false } },
-      },
-    });
+    setCharacter({ damageResistanceOverrides: { poison: false } });
     open();
-    const res = section("Resistances");
-    expect(within(res).queryByText(/Poison · from/)).toBeNull();
-    search(res, "poi");
-    fireEvent.click(
-      within(section("Resistances")).getByRole("button", { name: "Add: Poison" })
-    );
+    expect(within(section("Resistances")).queryByText(/Poison · from/)).toBeNull();
+    add("resistance", "Resistances", "Poison");
     expect(live().character.damageResistanceOverrides).toBeUndefined();
     expect(
       within(section("Resistances")).getByText("Poison · from Dwarven Resilience")
     ).toBeTruthy();
   });
+
+  it("with nothing locked, no hint", () => {
+    setCharacter({ race: asRaceId("human") });
+    const dialog = open();
+    expect(within(dialog).queryByText(/come from a rule/)).toBeNull();
+  });
 });
 
 describe("the two ways to add", () => {
-  it("the window says it changes the character; the panel's Add stays temporary", () => {
-    const dialog = open();
-    expect(
-      within(dialog).getByText(
-        "These stay with the character. For a potion or a spell, use Add under Defenses."
-      )
-    ).toBeTruthy();
+  it("the panel's chip says temporary; «Manage defenses» sits beside the Defenses label", () => {
+    render(<Live />);
+    expect(screen.getByRole("button", { name: "Temporary defense" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Manage defenses" })).toBeTruthy();
   });
 });
 

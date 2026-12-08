@@ -3,8 +3,9 @@
  * Points panel carries its Defenses. One group per kind the character has; the build's
  * own defenses are plain chips, a chosen resistance (Fiendish Resilience) is a chip that
  * opens its options in place, and a temporary one (a potion, a spell) reads
- * «· temporanea» with × to take it off. «+ Aggiungi» asks the kind, then the type
- * (D&D Beyond's kind + type pair); one already held is offered disabled.
+ * «· temporanea» with × to take it off. «+ Difesa temporanea» asks the kind, then the type
+ * (D&D Beyond's kind + type pair); one already held is offered disabled. «Gestisci
+ * difese» on the label row edits the permanent ones (`PlayManageDefenses`).
  */
 import { useState } from "react";
 import type { TFunction } from "i18next";
@@ -69,7 +70,15 @@ export function PlayDefenses({ doc, locale }: { doc: CharacterDoc; locale: Local
   if (groups.length === 0 && readonly) return null;
   return (
     <div className="f-ask">
-      <span className="f-lbl">{t("character.hud.defenses")}</span>
+      {/* «Gestisci» on the section's own label row, as D&D Beyond's Defenses */}
+      <div className="f-ask-row">
+        <span className="f-lbl">{t("character.hud.defenses")}</span>
+        {!readonly && (
+          <Button kind="quiet" aria-haspopup="dialog" onClick={() => setManaging(true)}>
+            {t("play.defense.manage")}
+          </Button>
+        )}
+      </div>
       {groups.map((kind) => {
         const { permanent, session } = views[kind];
         const fixed = permanent.filter(
@@ -125,11 +134,8 @@ export function PlayDefenses({ doc, locale }: { doc: CharacterDoc; locale: Local
           <div className="f-chips">
             <Chip pressed={false} onClick={() => setAdding(true)}>
               <Icon name="u-add" />
-              {t("common.add")}
+              {t("play.defense.addTitle")}
             </Chip>
-            <Button kind="quiet" aria-haspopup="dialog" onClick={() => setManaging(true)}>
-              {t("play.defense.manage")}
-            </Button>
           </div>
         ))}
       {managing && (
