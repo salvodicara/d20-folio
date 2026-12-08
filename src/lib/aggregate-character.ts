@@ -304,6 +304,7 @@ export function computeCharacterAC(
     | "acBonus"
     | "conditionalAcBonus"
     | "acFormulas"
+    | "mediumArmorDexCap"
   >,
   itemResources?: CharacterDoc["session"]["itemResources"]
 ): number {
@@ -331,7 +332,7 @@ export function computeCharacterAC(
     // AC. Previously dropped here, so a Moon form's AC never reached the cockpit/
     // roster. The override still wins upstream in {@link acFromAggregate}.
     agg.acFormulas,
-    null,
+    agg.mediumArmorDexCap,
     agg.conditionalAcBonus
   );
 }
@@ -434,6 +435,7 @@ export function computeCharacterAcBreakdown(
     | "acBonus"
     | "conditionalAcBonus"
     | "acFormulas"
+    | "mediumArmorDexCap"
   >,
   itemResources?: CharacterDoc["session"]["itemResources"]
 ): RawBreakdownPart[] {
@@ -456,7 +458,7 @@ export function computeCharacterAcBreakdown(
     // breakdown tip composes the SAME total the headline shows (rule 6): a lit
     // form reads "Form base 13 · +4 WIS", a Barkskin floor "AC floor 17".
     agg.acFormulas,
-    null,
+    agg.mediumArmorDexCap,
     agg.conditionalAcBonus
   ).parts;
 }
@@ -479,6 +481,7 @@ export function acFromAggregate(
     | "acBonus"
     | "conditionalAcBonus"
     | "acFormulas"
+    | "mediumArmorDexCap"
   >,
   itemResources?: CharacterDoc["session"]["itemResources"]
 ): number {
