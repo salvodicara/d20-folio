@@ -93,6 +93,7 @@ export function partyRows(
       name: member.displayName,
       player: member.displayName,
       portraitUrl: null,
+      portraitCrop: null,
       classLine: "",
       hp: null,
       ac: null,
