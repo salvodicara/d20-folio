@@ -48,7 +48,7 @@ export const MOCK_CHARACTER: CharacterDoc = {
     classes: [{ classId: "bard", subclassId: "college-of-lore", level: 9 }],
     background: "criminal",
     alignment: asAlignmentId("chaotic-good"),
-    playerName: "Salvatore",
+    playerName: "Marta Velieri", // a made-up player name: never a real person's
     speed: "30", // plain number; formatted via formatSpeed()
     // Lyra's armour is unstructured prose (armorNote below), so computeAC can't
     // derive it — it would fall back to unarmoured (10 + DEX = 13). The 17 is
