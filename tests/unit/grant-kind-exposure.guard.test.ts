@@ -297,7 +297,8 @@ const EXPOSURE: Record<string, Exposure> = {
   },
   "heal-bonus": { via: "resolveHealBonus", consumer: "src/lib/smart-tracker.ts" },
   "self-heal-on-other": {
-    open: "consumer removed with the mandatory resolution flow (2026-09-21)",
+    via: "selfHealOnOther",
+    consumer: "src/lib/smart-tracker.ts",
   },
   "maximize-spell-healing": {
     open: "consumer removed with the mandatory resolution flow (2026-09-21)",
