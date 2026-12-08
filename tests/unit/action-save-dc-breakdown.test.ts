@@ -156,52 +156,68 @@ function knowingEveryManeuver(doc: CharacterDoc): CharacterDoc | undefined {
   };
 }
 
-/** Every scenario, plus one variant per concentration spell held (its follow-up
- *  row carries its own DC) and one per maneuver user knowing every maneuver. */
-function* sweep(): Generator<[string, CharacterDoc, RawResolvedAction]> {
-  for (const id of Object.keys(DEV_SCENARIOS)) {
-    const doc = buildDevScenario(id);
-    if (!doc) continue;
-    const maneuvers = knowingEveryManeuver(doc);
-    if (maneuvers) {
-      for (const a of resolveActions(maneuvers)) yield [`${id}+maneuvers`, maneuvers, a];
-    }
-    for (const scope of ["combat", "spellbook"] as const) {
-      const actions = resolveActions(doc, scope);
-      for (const a of actions) yield [id, doc, a];
-      for (const a of actions) {
-        if (!a.concentration || !a.spellId) continue;
-        const held: CharacterDoc = {
-          ...doc,
-          session: { ...doc.session, concentration: concentrationValue(a.spellId) },
-        };
-        for (const b of resolveActions(held, scope)) {
-          if (b.id.endsWith("-recurring")) yield [`${id}+${a.spellId}`, held, b];
-        }
+const SCENARIO_IDS = Object.keys(DEV_SCENARIOS);
+
+/** The maneuver variant of one scenario: a maneuver user knowing every maneuver. */
+function* sweepManeuvers(
+  id: string
+): Generator<[string, CharacterDoc, RawResolvedAction]> {
+  const doc = buildDevScenario(id);
+  const maneuvers = doc ? knowingEveryManeuver(doc) : null;
+  if (maneuvers) {
+    for (const a of resolveActions(maneuvers)) yield [`${id}+maneuvers`, maneuvers, a];
+  }
+}
+
+/** One scenario, plus its maneuver variant and one variant per concentration spell
+ *  held (its follow-up row carries its own DC). */
+function* sweep(id: string): Generator<[string, CharacterDoc, RawResolvedAction]> {
+  const doc = buildDevScenario(id);
+  if (!doc) return;
+  yield* sweepManeuvers(id);
+  for (const scope of ["combat", "spellbook"] as const) {
+    const actions = resolveActions(doc, scope);
+    for (const a of actions) yield [id, doc, a];
+    for (const a of actions) {
+      if (!a.concentration || !a.spellId) continue;
+      const held: CharacterDoc = {
+        ...doc,
+        session: { ...doc.session, concentration: concentrationValue(a.spellId) },
+      };
+      for (const b of resolveActions(held, scope)) {
+        if (b.id.endsWith("-recurring")) yield [`${id}+${a.spellId}`, held, b];
       }
     }
   }
 }
 
 describe("action save DC guard", () => {
-  it("every action DC equals the sum of its lines, across every dev scenario", () => {
-    let explained = 0;
-    for (const [id, doc, a] of sweep()) {
-      const { saveDC } = a.summary;
-      const dc = actionSaveDc(a.summary);
-      if (saveDC == null) {
-        expect(dc, `${id} ${a.id}`).toBeNull();
-        continue;
-      }
-      expect(dc?.total, `${id} ${a.id}`).toBe(saveDC);
-      const pinned = doc.character.spellcasting?.saveDCOverride != null;
-      if (!pinned) expect(dc?.parts, `${id} ${a.id} has no lines`).not.toBeNull();
-      if (dc?.parts) {
-        expect(breakdownTotal(dc.parts), `${id} ${a.id}`).toBe(saveDC);
-        explained++;
+  // One test per scenario, so the sweep never runs as one long test that a loaded
+  // runner times out (it grows with every new scenario).
+  let explained = 0;
+  it.each(SCENARIO_IDS)(
+    "every action DC equals the sum of its lines: %s",
+    (scenarioId) => {
+      for (const [id, doc, a] of sweep(scenarioId)) {
+        const { saveDC } = a.summary;
+        const dc = actionSaveDc(a.summary);
+        if (saveDC == null) {
+          expect(dc, `${id} ${a.id}`).toBeNull();
+          continue;
+        }
+        expect(dc?.total, `${id} ${a.id}`).toBe(saveDC);
+        const pinned = doc.character.spellcasting?.saveDCOverride != null;
+        if (!pinned) expect(dc?.parts, `${id} ${a.id} has no lines`).not.toBeNull();
+        if (dc?.parts) {
+          expect(breakdownTotal(dc.parts), `${id} ${a.id}`).toBe(saveDC);
+          explained++;
+        }
       }
     }
-    // Spells, feature actions and the Grapple/Shove rows all reach the sweep.
+  );
+
+  it("spells, feature actions and the Grapple/Shove rows all reach the sweep", () => {
+    // Counted by the per-scenario tests above, which run first in this file.
     expect(explained).toBeGreaterThan(30);
   });
 
@@ -210,7 +226,7 @@ describe("action save DC guard", () => {
     // Other granted actions force saves too (Open Hand Technique); only maneuvers count here.
     const maneuverIds = new Set(SRD_MANEUVERS.map((m) => m.id));
     const swept = new Set<string>();
-    for (const [, , a] of sweep()) {
+    for (const [, , a] of SCENARIO_IDS.flatMap((id) => [...sweepManeuvers(id)])) {
       const sourceId = a.id.split(":")[1] ?? "";
       if (
         a.id.startsWith("granted-action:") &&

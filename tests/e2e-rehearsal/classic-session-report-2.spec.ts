@@ -107,8 +107,22 @@ async function attack(page: Page, weapon: string): Promise<void> {
  * The player's own initiative from the sheet's turn band: the d20 typed, the total read
  * from the band's «+bonus = total», then Enter. In an encounter it is the report's
  * initiative line; solo it starts the sheet's own fight.
+ *
+ * In an encounter the player rolls once their sheet shows the DM's fight (the top bar's
+ * «Round N · roll your initiative» pip), as a player at the table does. A roll typed
+ * before the fight reaches the sheet goes solo, and the DM never sees it (#1523).
  */
-async function rollOwnInitiative(page: Page, d20: number): Promise<number> {
+async function rollOwnInitiative(
+  page: Page,
+  d20: number,
+  where: "encounter" | "solo"
+): Promise<number> {
+  if (where === "encounter") {
+    await expect(
+      page.getByRole("button", { name: /^Round \d+ · roll your initiative$/ }),
+      "the sheet shows the DM's fight"
+    ).toBeVisible({ timeout: 30_000 });
+  }
   await page
     .getByRole("button", { name: "Roll initiative", exact: true })
     .first()
@@ -205,9 +219,9 @@ test("classic UI: a second evening, read back from the hub's Journal", async ({
       dm.getByRole("button", { name: /^Begin (turns|with)/ }).first()
     ).toBeVisible();
     await openSheet(bard, SANDBOX_USERS.bard.characterId);
-    bardInitiative = await rollOwnInitiative(bard, BARD_D20);
+    bardInitiative = await rollOwnInitiative(bard, BARD_D20, "encounter");
     await openSheet(paladin, SANDBOX_USERS.paladin.characterId);
-    paladinInitiative = await rollOwnInitiative(paladin, PALADIN_D20);
+    paladinInitiative = await rollOwnInitiative(paladin, PALADIN_D20, "encounter");
     // Both rolls on the hub, then the turns begin.
     await expect(dm.getByRole("button", { name: "Begin turns" })).toBeVisible({
       timeout: 30_000,
@@ -238,7 +252,7 @@ test("classic UI: a second evening, read back from the hub's Journal", async ({
 
   await test.step(`a solo fight: Paladin rolls initiative alone, Bard hits once (${String(SOLO_HIT)}), Paladin ends it`, async () => {
     await openSheet(paladin, SANDBOX_USERS.paladin.characterId);
-    await rollOwnInitiative(paladin, PALADIN_D20);
+    await rollOwnInitiative(paladin, PALADIN_D20, "solo");
     await openSheet(bard, SANDBOX_USERS.bard.characterId);
     await attack(bard, BARD_WEAPON);
     await markHit(bard, SOLO_HIT);
@@ -262,7 +276,7 @@ test("classic UI: a second evening, read back from the hub's Journal", async ({
       dm.getByRole("button", { name: /^Begin (turns|with)/ }).first()
     ).toBeVisible();
     await openSheet(bard, SANDBOX_USERS.bard.characterId);
-    forgottenInitiative = await rollOwnInitiative(bard, BARD_D20);
+    forgottenInitiative = await rollOwnInitiative(bard, BARD_D20, "encounter");
     // The Bard rolled on the sheet: the DM rolls for the Paladin only, once the Bard's
     // own roll has reached the hub.
     await rollEachHero(dm, { pending: 1 });
