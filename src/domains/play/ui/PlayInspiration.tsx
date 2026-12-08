@@ -5,7 +5,7 @@
  * and «Segna ricevuta» / «Usa». A die received is picked by its size; every spend has an undo.
  * The same popover as «Effetti» and «Condizioni».
  */
-import { useEffect, useId, useRef, useState } from "react";
+import { useId } from "react";
 import { useTranslation } from "react-i18next";
 
 import {
@@ -18,30 +18,13 @@ import { registerUndoableToast } from "@/stores/undoStore";
 import type { CharacterDoc } from "@/types/character";
 import { Art, Button, Chip, Icon, Panel, PanelClose } from "@/ui";
 import { ActionGlyph } from "./ActionIcon";
+import { usePopover } from "./use-popover";
 
 export function PlayInspiration({ doc }: { doc: CharacterDoc }) {
   const { t } = useTranslation();
   const readonly = useSheetReadonly();
-  const [open, setOpen] = useState(false);
+  const { open, setOpen, close, ref } = usePopover();
   const diceQ = useId();
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!open) return;
-    const close = (e: MouseEvent | KeyboardEvent) => {
-      if (
-        e instanceof KeyboardEvent
-          ? e.key === "Escape"
-          : !ref.current?.contains(e.target as Node)
-      )
-        setOpen(false);
-    };
-    document.addEventListener("mousedown", close);
-    document.addEventListener("keydown", close);
-    return () => {
-      document.removeEventListener("mousedown", close);
-      document.removeEventListener("keydown", close);
-    };
-  }, [open]);
   const view = playInspirationView(doc);
   if (readonly && view.count === 0) return null;
   const store = () => useCharacterStore.getState();
@@ -85,9 +68,7 @@ export function PlayInspiration({ doc }: { doc: CharacterDoc }) {
           <Panel
             color="res"
             title={t("character.inspiration")}
-            aside={
-              <PanelClose label={t("common.close")} onClose={() => setOpen(false)} />
-            }
+            aside={<PanelClose label={t("common.close")} onClose={close} />}
           >
             <div className="f-cond-row f-fx-row f-insp-row">
               {slot("fighter-champion-heroic-warrior", "feature")}
@@ -131,7 +112,7 @@ export function PlayInspiration({ doc }: { doc: CharacterDoc }) {
                   !readonly && (
                     // the chips answer a question (D&D Beyond's «Which die?»)
                     <div className="f-ask" role="group" aria-labelledby={diceQ}>
-                      <span id={diceQ} className="f-lbl">
+                      <span id={diceQ} className="f-help">
                         {t("play.insp.whichDie")}
                       </span>
                       <div className="f-chips">

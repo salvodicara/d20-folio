@@ -7230,9 +7230,20 @@
   color: var(--hp-r);
 }
 
-/* «Ispirazione»: each row's art, name and what it does, then its one action */
-.fui .f-insp-row {
-  grid-template-columns: var(--slot-size) minmax(0, 1fr) auto;
+/* «Ispirazione»: each row's art, name and what it does, then its one action on a line
+   of its own under the words, so a longer label («Segna ricevuta») never squeezes them */
+.fui .f-insp-row,
+.fui .f-insp-row:has(> .f-btn) {
+  grid-template-columns: var(--slot-size) minmax(0, 1fr);
+  row-gap: 12px;
+}
+.fui .f-insp-row > .f-btn {
+  grid-column: 2;
+  justify-self: start;
+}
+/* the die question under the description: one group with its chips, apart from it */
+.fui .f-cond-main > .f-ask {
+  margin-top: 8px;
 }
 
 /* a save's d20 entry: the faces, what is added after the roll, and its die */

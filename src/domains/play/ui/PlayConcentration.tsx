@@ -4,7 +4,6 @@
  * «Effetti», with the spell, the rounds it still holds, the condition that breaks it
  * (Incapacitated) as a warning, and «Interrompi concentrazione», with the store's undo.
  */
-import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import {
@@ -15,6 +14,7 @@ import { useSheetReadonly } from "@/hooks/useSheetReadonly";
 import type { Locale } from "@/lib/locale";
 import type { CharacterDoc } from "@/types/character";
 import { Button, Chip, Icon, Panel, PanelClose } from "@/ui";
+import { usePopover } from "./use-popover";
 
 export function PlayConcentration({
   doc,
@@ -25,25 +25,7 @@ export function PlayConcentration({
 }) {
   const { t } = useTranslation();
   const readonly = useSheetReadonly();
-  const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!open) return;
-    const close = (e: MouseEvent | KeyboardEvent) => {
-      if (
-        e instanceof KeyboardEvent
-          ? e.key === "Escape"
-          : !ref.current?.contains(e.target as Node)
-      )
-        setOpen(false);
-    };
-    document.addEventListener("mousedown", close);
-    document.addEventListener("keydown", close);
-    return () => {
-      document.removeEventListener("mousedown", close);
-      document.removeEventListener("keydown", close);
-    };
-  }, [open]);
+  const { open, setOpen, close, ref } = usePopover();
   const model = concentrationModel(doc, locale);
   if (!model.spell) return null;
   return (
@@ -58,9 +40,7 @@ export function PlayConcentration({
           <Panel
             color="res"
             title={t("combat.concentration")}
-            aside={
-              <PanelClose label={t("common.close")} onClose={() => setOpen(false)} />
-            }
+            aside={<PanelClose label={t("common.close")} onClose={close} />}
           >
             <div className="f-cond-row">
               <div className="f-cond-main">

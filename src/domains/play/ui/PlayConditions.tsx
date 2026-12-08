@@ -6,7 +6,7 @@
  * by hand ask «Da chi?» among the fight's other combatants (or skip). On a phone the
  * panel is a sheet from the bottom.
  */
-import { Fragment, useEffect, useRef, useState } from "react";
+import { Fragment, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { asksSource, conditionsPanelView } from "@/domains/play/play-conditions-view";
@@ -20,33 +20,16 @@ import { useCharacterStore } from "@/stores/characterStore";
 import { registerUndoableResult } from "@/stores/undoStore";
 import type { CharacterDoc, SessionState } from "@/types/character";
 import { Button, Chip, Icon, Panel, PanelClose, Stepper } from "@/ui";
+import { usePopover } from "./use-popover";
 
 export function PlayConditions({ doc, locale }: { doc: CharacterDoc; locale: Locale }) {
   const { t } = useTranslation();
   const readonly = useSheetReadonly();
-  const [open, setOpen] = useState(false);
+  const { open, setOpen, close, ref } = usePopover();
   const [adding, setAdding] = useState(false);
   /** A condition waiting for «Da chi?». */
   const [pending, setPending] = useState<string | null>(null);
-  const ref = useRef<HTMLDivElement>(null);
   const encounter = useNamedConditionEncounter(doc.id);
-  useEffect(() => {
-    if (!open) return;
-    const close = (e: MouseEvent | KeyboardEvent) => {
-      if (
-        e instanceof KeyboardEvent
-          ? e.key === "Escape"
-          : !ref.current?.contains(e.target as Node)
-      )
-        setOpen(false);
-    };
-    document.addEventListener("mousedown", close);
-    document.addEventListener("keydown", close);
-    return () => {
-      document.removeEventListener("mousedown", close);
-      document.removeEventListener("keydown", close);
-    };
-  }, [open]);
   const view = conditionsPanelView(doc, locale, encounter);
   if (readonly && view.count === 0 && !doc.session.burning) return null;
   const store = () => useCharacterStore.getState();
@@ -149,9 +132,7 @@ export function PlayConditions({ doc, locale }: { doc: CharacterDoc; locale: Loc
           <Panel
             color="cond"
             title={t("combat.effectReview.conditions")}
-            aside={
-              <PanelClose label={t("common.close")} onClose={() => setOpen(false)} />
-            }
+            aside={<PanelClose label={t("common.close")} onClose={close} />}
           >
             {view.count === 0 && <p className="f-quiet">{t("character.noConditions")}</p>}
             {view.exhaustion.level > 0 && (

@@ -79,6 +79,10 @@ describe("the popovers", () => {
       within(screen.getByRole("dialog")).getByRole("button", { name: "Close" })
     );
     expect(screen.queryByRole("dialog")).toBeNull();
+    // the keyboard keeps its place: the focus is back on the chip
+    expect(document.activeElement).toBe(
+      screen.getByRole("button", { name: /^Concentration · / })
+    );
   });
 
   it("Inspiration asks which die, and its button says what it does", () => {

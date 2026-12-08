@@ -35,6 +35,16 @@ export function Menu({
     }
     if (!open && d.open) d.close();
   }, [open, anchor]);
+  // dropped under its button, it closes when the page moves under it, never floating away
+  useEffect(() => {
+    if (!open || !anchor) return;
+    window.addEventListener("resize", onClose);
+    window.addEventListener("scroll", onClose, { passive: true });
+    return () => {
+      window.removeEventListener("resize", onClose);
+      window.removeEventListener("scroll", onClose);
+    };
+  }, [open, anchor, onClose]);
   return (
     <dialog
       ref={ref}
