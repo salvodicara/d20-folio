@@ -133,6 +133,15 @@ export interface Round1DoubleClauseRule {
   saveDcAbility: AbilityCode;
 }
 
+/** A bonus to the damage of the character's weapons, its amount resolved by the reader. */
+export interface WeaponDamageBonusClauseRule {
+  op: "clause";
+  target: "weapon:damage-bonus";
+  amount?: number | "PB";
+  sourceKey?: string;
+  scope: GrantOf<"weapon-damage-bonus">["scope"];
+}
+
 /** How a save's damage resolves (Evasion: none on a success, half on a failure). */
 export interface SaveDamageClauseRule {
   op: "clause";
@@ -378,6 +387,7 @@ export type RollClauseRule =
   | DieReductionClauseRule
   | FlatReductionClauseRule
   | Round1DoubleClauseRule
+  | WeaponDamageBonusClauseRule
   | SaveDamageClauseRule
   | HitDieFloorClauseRule;
 
@@ -400,6 +410,7 @@ type RollGrant = GrantOf<
   | "flat-damage-reduction"
   | "damage-penetration"
   | "round1-damage-double"
+  | "weapon-damage-bonus"
   | "save-damage-rule"
   | "hit-die-floor"
   | "spell-damage-bonus"
@@ -556,6 +567,16 @@ export function compileRollGrant(
           target: "roll:damage:round1-double",
           saveAbility: grant.saveAbility,
           saveDcAbility: grant.saveDcAbility,
+        },
+      ];
+    case "weapon-damage-bonus":
+      return [
+        {
+          op: "clause",
+          target: "weapon:damage-bonus",
+          ...(grant.amount !== undefined ? { amount: grant.amount } : {}),
+          ...(grant.sourceKey ? { sourceKey: grant.sourceKey } : {}),
+          scope: grant.scope,
         },
       ];
     case "spell-damage-bonus":
@@ -911,6 +932,11 @@ export interface RollRows<Text> {
   /** The flat reductions of attack damage, each with its source, in grant order. */
   flatDamageReductions: (Fields<FlatReductionClauseRule> & { sourceId: string })[];
   round1DamageDoubles: Round1DoubleRow[];
+  /** The weapon damage bonuses in grant order, each with its source and its toggle. */
+  weaponDamageBonuses: (Fields<WeaponDamageBonusClauseRule> & {
+    sourceId: string;
+    whileActiveKey?: string;
+  })[];
   saveDamageRules: SaveDamageRow[];
   /** The highest Hit Die floor (the first one on a tie); absent without one. */
   hitDieFloor?: Fields<HitDieFloorClauseRule>;
@@ -998,6 +1024,7 @@ export function rollRows<Text>(
     damageDieReductions: [],
     flatDamageReductions: [],
     round1DamageDoubles: [],
+    weaponDamageBonuses: [],
     saveDamageRules: [],
     spellDamageBonuses: [],
     spellDamageTypeOverrides: [],
@@ -1119,6 +1146,12 @@ export function rollRows<Text>(
       rows.flatDamageReductions.push({
         ...fieldsOf(clause as FlatReductionClauseRule),
         sourceId,
+      });
+    else if (key === "weapon:damage-bonus")
+      rows.weaponDamageBonuses.push({
+        ...fieldsOf(clause as WeaponDamageBonusClauseRule),
+        sourceId,
+        ...active,
       });
     else if (what === "round1-double")
       rows.round1DamageDoubles.push({
