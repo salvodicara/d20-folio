@@ -102,6 +102,18 @@ const CLASS_PICK_LOOK: Record<
   expertise: { look: "chips", info: "skill" },
 };
 
+/** A class pick named as a noun («Stile di Combattimento», «Padronanza d'Armi»). */
+export function classPickNoun(kind: keyof ClassChoicePicks, locale: Locale): string {
+  const t = i18n.getFixedT(locale);
+  return {
+    fightingStyles: t("feats.category_fighting-style"),
+    weaponMasteries: t("character.weaponMastery"),
+    invocations: t("invocations.section"),
+    metamagic: t("metamagic.section"),
+    expertise: t("abilities.legendExpertise"),
+  }[kind];
+}
+
 /** A class feature's gist (or its text when it has none); "" when unknown. */
 function featureText(id: string, locale: Locale, prefer: "gist" | "description") {
   for (const field of [prefer, prefer === "gist" ? "description" : "gist"])
@@ -152,22 +164,48 @@ const SLOT_GROUP: Record<ChoiceSlotRow["kind"], ChoicesGroup> = {
   language: "languages",
 };
 
-/** A slot row as a section, titled by what confers it («Iniziato alla Magia: …»). */
+/** What a slot asks for, as a noun («Trucchetti», «Strumento»). */
+function slotNoun(row: ChoiceSlotRow, locale: Locale): string {
+  const t = i18n.getFixedT(locale);
+  switch (row.kind) {
+    case "spell":
+      return row.options.every((o) => SPELL_LEVEL.get(o.id) === 0)
+        ? t("spells.cantrips")
+        : t("create.stepSpells");
+    case "tool":
+      return t("items.kind_tool");
+    case "language":
+      return t("create.stepLanguages");
+    case "expertise":
+      return t("abilities.legendExpertise");
+    default:
+      return t("character.skills");
+  }
+}
+
+const SPELL_LEVEL = new Map(allSpells.map((sp) => [sp.id, sp.level]));
+
+/**
+ * A slot row as a section, titled by what confers it and what it asks
+ * («Iniziato alla Magia (Chierico) · Trucchetti»); its rubric («Scegli 2 trucchetti
+ * da Chierico») and the feat's gist explain it.
+ */
 function slotSection(
   row: ChoiceSlotRow,
   group: ChoicesGroup,
-  locale: Locale
+  locale: Locale,
+  source = slotSourceName(row.slotId, locale)
 ): ChoicesSection {
-  const source = slotSourceName(row.slotId, locale);
   const sourceId = row.slotId.split("::")[0] ?? "";
   const gist = hasSrd("feat", sourceId, "gist", locale)
     ? localizeSrd("feat", sourceId, "gist", locale)
     : "";
+  const noun = slotNoun(row, locale);
   return {
     key: `slot:${row.kind}:${row.slotId}`,
     group,
-    title: source ? `${source}: ${row.title}` : row.title,
-    help: gist,
+    title: source ? `${source} · ${noun}` : noun,
+    help: [row.title, gist].filter(Boolean).join(". "),
     count: row.amount,
     picked: row.picked,
     options: row.options,
@@ -235,7 +273,14 @@ export function choicesSections(
       { skills: owned.skills, spells: new Set(draft.cantrips) },
       locale
     ))
-      out.push({ ...slotSection(row, "class", locale), title: row.title });
+      out.push(
+        slotSection(
+          row,
+          "class",
+          locale,
+          s.options.find((o) => o.id === s.picked)?.label ?? s.title
+        )
+      );
   }
   for (const kind of CLASS_PICK_ORDER) {
     const s = classSections.find((c) => c.kind === kind);
@@ -243,11 +288,11 @@ export function choicesSections(
     out.push({
       key: `classPick:${kind}`,
       group: kind === "expertise" ? "skills" : "class",
-      title: s.title,
+      title: classPickNoun(kind, locale),
       help: featureText(`${draft.classId}-${CLASS_PICK_FEATURE[kind]}`, locale, "gist"),
       count: s.count,
       picked: s.picked,
-      options: s.options,
+      options: [...s.options].sort((a, b) => a.label.localeCompare(b.label, locale)),
       ...CLASS_PICK_LOOK[kind],
       target: { to: "classPick", kind },
     });
@@ -343,10 +388,20 @@ export function choicesSections(
   const rank = (s: ChoicesSection) =>
     GROUP_ORDER.indexOf(s.group) * 10 +
     (s.key === "classSkills" ? 0 : s.key === "classPick:expertise" ? 1 : 2);
+  // A feat's gist explains its first question only (Magic Initiate asks two).
+  const explained = new Set<string>();
   return out
     .map((s, i) => ({ s, i }))
     .sort((a, b) => rank(a.s) - rank(b.s) || a.i - b.i)
-    .map(({ s }) => s);
+    .map(({ s }) => {
+      if (s.target.to !== "slot") return s;
+      const source = s.target.row.slotId.split("::")[0] ?? "";
+      if (!explained.has(source)) {
+        explained.add(source);
+        return s;
+      }
+      return { ...s, help: s.target.row.title };
+    });
 }
 
 export const GROUP_ORDER: readonly ChoicesGroup[] = [
@@ -413,7 +468,8 @@ export function choicesComplete(facts: CreationFacts): boolean {
 export interface ChoicesReviewRow {
   group: ChoicesGroup;
   title: string;
-  detail: string;
+  /** One line per question: «Trucchetti: Guida, Luce», then the next. */
+  lines: string[];
 }
 
 export const GROUP_TITLE: Record<ChoicesGroup, string> = {
@@ -438,19 +494,10 @@ export function choicesReview(
 ): ChoicesReviewRow[] {
   const t = i18n.getFixedT(locale);
   const and = new Intl.ListFormat(locale, { type: "conjunction" });
-  const noun: Record<keyof ClassChoicePicks, string> = {
-    fightingStyles: t("feats.category_fighting-style"),
-    weaponMasteries: t("character.weaponMastery"),
-    invocations: t("invocations.section"),
-    metamagic: t("metamagic.section"),
-    expertise: t("abilities.legendExpertise"),
-  };
-  const short = (s: ChoicesSection) =>
-    s.target.to === "classPick"
-      ? noun[s.target.kind]
-      : s.target.to === "slot"
-        ? slotSourceName(s.target.row.slotId, locale) || s.title
-        : s.title;
+  const name = (s: ChoicesSection) =>
+    s.target.to === "slot"
+      ? slotSourceName(s.target.row.slotId, locale) || s.title
+      : s.title;
   const sections = choicesSections(draft, facts, locale);
   return GROUP_ORDER.flatMap((group): ChoicesReviewRow[] => {
     // «Name: picks», the picks of two questions with one name together.
@@ -465,15 +512,14 @@ export function choicesReview(
         .filter(
           (n) => group !== "skills" || s.key.includes("expertise") || !skills.includes(n)
         );
-      const name = group === "languages" ? null : short(s);
-      parts.set(name, [...(parts.get(name) ?? []), ...names]);
+      const key = group === "languages" ? null : name(s);
+      parts.set(key, [...(parts.get(key) ?? []), ...names]);
     }
-    const detail = [...parts]
+    const lines = [...parts]
       .filter(([, names]) => names.length > 0)
-      .map(([name, names]) =>
-        name === null ? and.format(names) : `${name}: ${and.format(names)}`
-      )
-      .join(" · ");
-    return detail ? [{ group, title: t(GROUP_TITLE[group]), detail }] : [];
+      .map(([key, names]) =>
+        key === null ? and.format(names) : `${key}: ${and.format(names)}`
+      );
+    return lines.length > 0 ? [{ group, title: t(GROUP_TITLE[group]), lines }] : [];
   });
 }

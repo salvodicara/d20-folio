@@ -50,7 +50,7 @@ import {
   type ToolChoiceContext,
   type ToolChoiceKind,
 } from "@/data/background-equipment";
-import { localizeSrd } from "@/i18n/resolver";
+import { hasSrd, localizeSrd } from "@/i18n/resolver";
 import {
   grantField,
   grantFieldEn,
@@ -187,6 +187,24 @@ export function raceTraitName(raceId: string, traitId: string, locale: Locale): 
     (e) => e.raceId === raceId && e.id === `${raceId}-${traitId}`
   );
   return entry ? localizeSrd("race", raceTraitCatKey(entry), "name", locale) : "";
+}
+
+/** Every trait of a species, named, with its text ("" when the catalogue has none). */
+export function raceTraitTexts(
+  raceId: string,
+  locale: Locale
+): { name: string; text: string }[] {
+  return raceFeatureEntries
+    .filter((e) => e.raceId === raceId)
+    .map((e) => {
+      const key = raceTraitCatKey(e);
+      return {
+        name: localizeSrd("race", key, "name", locale),
+        text: hasSrd("race", key, "description", locale)
+          ? localizeSrd("race", key, "description", locale)
+          : "",
+      };
+    });
 }
 
 export function raceTraitNames(raceId: string, limit: number, locale: Locale): string[] {

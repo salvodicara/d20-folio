@@ -308,7 +308,7 @@ export function PickGrid({
             )}
             {groups.map(([lv, items]) => (
               <div key={String(lv)} className="f-slotrow">
-                {lv !== null && (
+                {lv !== null && groups.length > 1 && (
                   <span className="f-slotrow-l" title={levelName(lv)}>
                     {lv === 0 ? "T" : ROMAN[lv]}
                   </span>

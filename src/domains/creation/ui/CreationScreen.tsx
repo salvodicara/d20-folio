@@ -294,37 +294,39 @@ export function CreationScreen() {
                       value={bgQuery}
                       onChange={(e) => setBgQuery(e.target.value)}
                     />
-                    <div className="f-choices f-create-list">
-                      {shownBackgrounds.map((bg) => (
-                        <Choice
-                          key={bg.id}
-                          on={bgPicked && draft.backgroundId === bg.id}
-                          onClick={() => {
-                            setBgPicked(true);
-                            dispatch({ type: "selectBackground", backgroundId: bg.id });
-                          }}
-                        >
-                          <span className="f-row-main">
-                            <span className="f-row-t">{bg.name}</span>
-                            <span className="f-row-s">
-                              {[
-                                new Intl.ListFormat(locale, {
-                                  type: "conjunction",
-                                }).format(bg.skills),
-                                t("create.screen.featLine", { feat: bg.feat }),
-                              ].join(" · ")}
+                    <div className="f-create-browse">
+                      <div className="f-choices f-create-list">
+                        {shownBackgrounds.map((bg) => (
+                          <Choice
+                            key={bg.id}
+                            on={bgPicked && draft.backgroundId === bg.id}
+                            onClick={() => {
+                              setBgPicked(true);
+                              dispatch({ type: "selectBackground", backgroundId: bg.id });
+                            }}
+                          >
+                            <span className="f-row-main">
+                              <span className="f-row-t">{bg.name}</span>
+                              <span className="f-row-s">
+                                {[
+                                  new Intl.ListFormat(locale, {
+                                    type: "conjunction",
+                                  }).format(bg.skills),
+                                  t("create.screen.featLine", { feat: bg.feat }),
+                                ].join(" · ")}
+                              </span>
                             </span>
-                          </span>
-                        </Choice>
-                      ))}
+                          </Choice>
+                        ))}
+                      </div>
+                      {background && (
+                        <OptionPitch
+                          name={background}
+                          detail={backgroundDetail(draft.backgroundId, locale)}
+                          hint={t("create.screen.backgroundHint")}
+                        />
+                      )}
                     </div>
-                    {background && (
-                      <OptionPitch
-                        name={background}
-                        detail={backgroundDetail(draft.backgroundId, locale)}
-                        hint={t("create.screen.backgroundHint")}
-                      />
-                    )}
                   </div>
                 ) : step === 2 ? (
                   <SpeciesStep
@@ -382,6 +384,7 @@ export function CreationScreen() {
                       summary.background ?? "",
                     ].join(" · ")}
                     dispatch={dispatch}
+                    onEdit={() => go(CHOICES)}
                   />
                 )}
               </Panel>

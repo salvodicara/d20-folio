@@ -52,6 +52,10 @@ export interface OptionInfo {
 const field = (kind: SrdKind, id: string, name: string, locale: Locale) =>
   hasSrd(kind, id, name, locale) ? localizeSrd(kind, id, name, locale) || null : null;
 
+/** A chip label starts with a capital, as its neighbours («Azione», «Contatto»). */
+const sentence = (text: string, locale: Locale) =>
+  text.charAt(0).toLocaleUpperCase(locale) + text.slice(1);
+
 const INVOCATIONS = new Set(SRD_INVOCATIONS.map((i) => i.id));
 
 export function optionInfo(
@@ -72,7 +76,7 @@ export function optionInfo(
         chips: [
           s.castingTime,
           s.range,
-          ...(s.concentration ? [t("play.concentration")] : []),
+          ...(s.concentration ? [sentence(t("play.concentration"), locale)] : []),
           ...(s.ritual ? [t("spells.pick.ritual")] : []),
         ],
         text: s.description,

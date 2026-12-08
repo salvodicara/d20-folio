@@ -23,6 +23,7 @@ import {
   localizeSize,
   raceTraitNameOfSlot,
   raceTraitNames,
+  raceTraitTexts,
 } from "@/lib/views/creation-view";
 import type { AbilityCode } from "@/types/ability";
 import type { IconName } from "@/ui/icon-names";
@@ -165,6 +166,8 @@ export interface OptionDetail {
   /** What it gives: a label, a value, and a few words about it when they help
    *  (the origin feat's gist). */
   facts: OptionFact[];
+  /** A species' traits, each named with its text (opened on request). */
+  traits?: { name: string; text: string }[];
 }
 
 export interface OptionFact {
@@ -218,22 +221,18 @@ export function backgroundDetail(id: string, locale: Locale): OptionDetail {
   };
 }
 
-/** A species as D&D Beyond opens it: its size, speed and every trait by name. */
+/** A species as D&D Beyond opens it: its size, speed, then every trait with its text. */
 export function speciesDetail(id: string, locale: Locale): OptionDetail {
   const t = i18n.getFixedT(locale);
   const race = SRD_RACES.find((r) => r.id === id);
   if (!race) return { description: "", facts: [] };
-  const and = new Intl.ListFormat(locale, { type: "conjunction" });
   return {
     description: "",
     facts: [
       { label: t("monster.size"), value: localizeSize(race.size, t) },
       { label: t("character.speed"), value: formatSpeed(String(race.speed), locale) },
-      {
-        label: t("pdf.sheet.speciesTraits"),
-        value: and.format(raceTraitNames(race.id, Infinity, locale)),
-      },
     ],
+    traits: raceTraitTexts(race.id, locale),
   };
 }
 

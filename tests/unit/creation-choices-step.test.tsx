@@ -210,6 +210,9 @@ describe("the Choices step", () => {
     toChoices("Cleric");
     fireEvent.click(screen.getByRole("button", { name: "Protector" }));
     expect(enabled(next())).toBe(true);
+    // Answered questions sit closed: «Edit» opens the cantrips.
+    expect(screen.queryByRole("button", { name: "Light" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Edit Cantrips" }));
     const [guidance] = screen.getAllByRole("button", { name: "Guidance", pressed: true });
     if (guidance) fireEvent.click(guidance);
     expect(enabled(next())).toBe(false);

@@ -7,7 +7,7 @@
  * buy, rolled at the table), six tiles with the score's breakdown, and the
  * background's +2/+1 (or +1/+1/+1) placed on its three abilities.
  */
-import { Fragment, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import {
@@ -28,6 +28,7 @@ import {
   type CreationDraftAction,
   type CreationFacts,
 } from "@/lib/creation/draft";
+import { BlockMarkdown } from "@/components/shared/BlockMarkdown";
 import { choicesReview } from "@/domains/creation/choices-view";
 import { ChoiceRowChips } from "@/domains/creation/ui/ChoiceRowChips";
 import { PickGrid } from "@/domains/spells/ui/PickGrid";
@@ -41,7 +42,7 @@ import {
 import { originFeatVMs } from "@/lib/views/feat-pick-view";
 import type { Locale } from "@/lib/locale";
 import type { AbilityCode } from "@/types/ability";
-import { Chip, Choice, Field, Stepper } from "@/ui";
+import { Button, Chip, Choice, Field, Stepper } from "@/ui";
 
 export type AbilityMethod = "suggested" | "pointBuy" | "rolled";
 
@@ -85,8 +86,9 @@ export function OptionPitch({
   detail: OptionDetail;
   hint: string;
 }) {
+  const { t } = useTranslation();
   return (
-    <blockquote className="f-create-pitch">
+    <div className="f-create-pitch" aria-live="polite">
       <b>{name}</b>
       {detail.description && <p>{detail.description}</p>}
       <dl className="f-create-facts f-create-pitch-facts">
@@ -100,8 +102,20 @@ export function OptionPitch({
           </div>
         ))}
       </dl>
+      {/* every trait by name, its text one tap away (D&D Beyond's trait list) */}
+      {detail.traits && detail.traits.length > 0 && (
+        <div className="f-lvl-reveal">
+          <span className="f-lbl">{t("pdf.sheet.speciesTraits")}</span>
+          {detail.traits.map((tr) => (
+            <details key={tr.name}>
+              <summary>{tr.name}</summary>
+              {tr.text && <BlockMarkdown className="f-prose" text={tr.text} />}
+            </details>
+          ))}
+        </div>
+      )}
       <p className="f-help">{hint}</p>
-    </blockquote>
+    </div>
   );
 }
 
@@ -165,27 +179,29 @@ export function SpeciesStep({
         value={query}
         onChange={(e) => setQuery(e.target.value)}
       />
-      <div className="f-choices f-create-list f-create-two">
-        {shown.map((r) => (
-          <Choice
-            key={r.id}
-            on={picked && draft.raceId === r.id}
-            onClick={() => onPick(r.id)}
-          >
-            <span className="f-row-main">
-              <span className="f-row-t">{r.name}</span>
-              <span className="f-row-s">{r.traits.join("\u00a0· ")}</span>
-            </span>
-          </Choice>
-        ))}
+      <div className="f-create-browse">
+        <div className="f-choices f-create-list f-create-two">
+          {shown.map((r) => (
+            <Choice
+              key={r.id}
+              on={picked && draft.raceId === r.id}
+              onClick={() => onPick(r.id)}
+            >
+              <span className="f-row-main">
+                <span className="f-row-t">{r.name}</span>
+                <span className="f-row-s">{r.traits.join("\u00a0· ")}</span>
+              </span>
+            </Choice>
+          ))}
+        </div>
+        {current && (
+          <OptionPitch
+            name={current.name}
+            detail={speciesDetail(current.id, locale)}
+            hint={t("create.screen.speciesNote")}
+          />
+        )}
       </div>
-      {current && (
-        <OptionPitch
-          name={current.name}
-          detail={speciesDetail(current.id, locale)}
-          hint={t("create.screen.speciesNote")}
-        />
-      )}
       {bundles.map((b) => (
         <div key={b.bundleKey} className="f-ask">
           <span className="f-lbl">{b.label}</span>
@@ -497,6 +513,7 @@ export function ReviewStep({
   locale,
   identity,
   dispatch,
+  onEdit,
 }: {
   draft: CreationDraft;
   facts: CreationFacts;
@@ -504,6 +521,8 @@ export function ReviewStep({
   /** «Chierico 1 · Nano · Accolito». */
   identity: string;
   dispatch: (action: CreationDraftAction) => void;
+  /** Back to the «Scelte» step. */
+  onEdit: () => void;
 }) {
   const { t } = useTranslation();
   const review = creationReview(draft, facts, locale);
@@ -540,9 +559,27 @@ export function ReviewStep({
             `${t("character.speed")} ${review.speed}`,
           ].join(" · ")
         )}
-        {/* The picks of the «Scelte» step, grouped as it asks them. */}
+        {/* The picks of the «Scelte» step, grouped as it asks them, one line per
+            question, each group one tap from the step to change it (D&D Beyond's
+            summary links back to each choice). */}
         {choicesReview(draft, facts, locale, review.skills).map((r) => (
-          <Fragment key={r.group}>{row(r.title, r.detail)}</Fragment>
+          <div key={r.group} className="f-row">
+            <span className="f-row-main">
+              <span className="f-row-t">{r.title}</span>
+              {r.lines.map((line) => (
+                <span key={line} className="f-row-s f-create-review-line">
+                  {line}
+                </span>
+              ))}
+            </span>
+            <Button
+              kind="ghost"
+              aria-label={`${t("common.edit")} ${r.title}`}
+              onClick={onEdit}
+            >
+              {t("common.edit")}
+            </Button>
+          </div>
         ))}
       </div>
       {missing.length > 0 ? (

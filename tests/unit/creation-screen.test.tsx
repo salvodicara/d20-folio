@@ -173,7 +173,7 @@ describe("CreationScreen — an order's own pick", () => {
     fireEvent.click(screen.getByRole("button", { name: "Thaumaturge" }));
     // The order's cantrip is owed: Next waits, and its row offers Cleric cantrips.
     expect(next().getAttribute("aria-disabled")).toBe("true");
-    const order = screen.getByRole("group", { name: "Pick 1 Cleric Cantrip" });
+    const order = screen.getByRole("group", { name: "Thaumaturge · Cantrips" });
     fireEvent.click(within(order).getByRole("button", { name: "Spare the Dying" }));
     expect(next().getAttribute("aria-disabled")).toBeNull();
     fireEvent.click(next());

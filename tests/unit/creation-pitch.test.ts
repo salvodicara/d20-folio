@@ -27,12 +27,16 @@ describe("backgroundDetail", () => {
 });
 
 describe("speciesDetail", () => {
-  it("the Dwarf: size, speed and every trait by name", () => {
+  it("the Dwarf: size, speed, then every trait with what it does", () => {
     const d = speciesDetail("dwarf", "en");
-    const facts = d.facts.map((f) => [f.label, f.value]);
-    expect(facts[0]).toEqual(["Size", "Medium"]);
-    expect(facts[1]).toEqual(["Speed", "30 ft"]);
-    expect(facts[2]?.[0]).toBe("Species Traits");
-    expect(facts[2]?.[1]).toMatch(/Darkvision.*Dwarven Resilience/);
+    expect(d.facts.map((f) => [f.label, f.value])).toEqual([
+      ["Size", "Medium"],
+      ["Speed", "30 ft"],
+    ]);
+    const names = d.traits?.map((tr) => tr.name).join(", ");
+    expect(names).toMatch(/Darkvision.*Dwarven Resilience/);
+    expect(d.traits?.find((tr) => tr.name === "Darkvision")?.text).toMatch(
+      /^You have Darkvision/
+    );
   });
 });

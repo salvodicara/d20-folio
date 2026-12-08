@@ -38,8 +38,8 @@ describe("choicesSections", () => {
       ["skills", "Class skills", 2],
       ["spells", "Cantrips", 3],
       ["spells", "Prepared spells", 4],
-      ["spells", "Magic Initiate (Cleric): Pick 2 Cleric Cantrips", 2],
-      ["spells", "Magic Initiate (Cleric): Pick 1 Cleric Spell", 1],
+      ["spells", "Magic Initiate (Cleric) · Cantrips", 2],
+      ["spells", "Magic Initiate (Cleric) · Spells", 1],
       ["languages", "Languages", 2],
     ]);
     const skills = sections.find((s) => s.key === "classSkills");

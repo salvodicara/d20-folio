@@ -5446,11 +5446,50 @@
 /* what the picked option gives, side by side where there is room */
 .fui .f-create-pitch-facts {
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  align-items: start;
   column-gap: 24px;
 }
 .fui .f-create-pitch-facts dd {
   display: grid;
+  align-content: start;
   gap: 2px;
+}
+.fui .f-create-pitch .f-lvl-reveal {
+  padding-top: 8px;
+}
+/* the list and the pick explained beside it on a wide screen (D&D Beyond's
+   builder opens the pick next to the list), stacked on a phone */
+.fui .f-create-browse {
+  display: grid;
+  gap: 16px;
+}
+@media (min-width: 1101px) {
+  .fui .f-create-browse:has(> .f-create-pitch) {
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 380px);
+    align-items: start;
+    gap: 24px;
+  }
+  .fui .f-create-browse > .f-create-pitch {
+    position: sticky;
+    top: 24px;
+    margin: 0;
+  }
+}
+/* the Scelte step: its lead line set apart from the first group */
+.fui .f-create-lead {
+  margin-bottom: 16px;
+}
+/* a question already answered: its picks in a line, «Modifica» beside the title */
+.fui .f-lvl-sec > h4 > .f-btn {
+  margin-left: auto;
+}
+.fui .f-create-picked {
+  margin: 0;
+  color: var(--text);
+}
+/* the Riepilogo: one line per question under its group */
+.fui .f-create-review-line {
+  display: block;
 }
 .fui .f-create-who {
   display: grid;
@@ -5949,9 +5988,13 @@
 .fui .f-lvl-count[data-state="done"] {
   color: var(--ok-text);
 }
-/* «Scelte: 0 di 1»: a pick still owed reads at a glance */
+/* «Scelte: 0 di 1»: a pick still owed reads at a glance (a to-do, not an error),
+   a full one as done, as the level-up's counter */
 .fui .f-slots-cap[data-state="owed"] {
-  color: var(--danger);
+  color: var(--gold);
+}
+.fui .f-slots-cap[data-state="done"] {
+  color: var(--ok-text);
 }
 .fui .f-lvl-hp-n {
   font: 600 var(--fs-xl) var(--font-title);
@@ -6105,7 +6148,7 @@
 .fui .f-slots-run {
   display: grid;
   /* two named columns beside the inspect card on a laptop, one on a phone */
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 184px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 208px), 1fr));
   gap: 8px;
 }
 .fui .f-slots-run > .f-lvl-inspect {
@@ -6197,6 +6240,8 @@
   color: var(--strong);
   font: 600 var(--fs-md) / 1.2 var(--font-text);
   text-wrap: balance;
+  /* a long Italian name breaks at a syllable with a hyphen, never mid-word bare */
+  hyphens: auto;
 }
 .fui .f-slotrow-picked > .f-slotrow-l {
   height: 56px;
