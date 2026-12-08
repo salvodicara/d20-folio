@@ -171,6 +171,40 @@ describe("generic rules grammar — a ritual never makes a source count for stac
   });
 });
 
+describe("generic rules grammar — familiar forms", () => {
+  it("each special familiar form is a flag, in grant order, deduplicated", () => {
+    expect(
+      compileGrant({ type: "familiar-forms", monsterIds: ["imp", "quasit"] })
+    ).toEqual([
+      { op: "flag", target: "familiar:form:imp" },
+      { op: "flag", target: "familiar:form:quasit" },
+    ]);
+    const out = evaluateGrants([
+      source("pact-of-the-chain", [
+        { type: "familiar-forms", monsterIds: ["imp", "sprite"] },
+      ]),
+      source("other", [{ type: "familiar-forms", monsterIds: ["sprite", "quasit"] }]),
+    ]);
+    expect([...out.familiarFormIds]).toEqual(["imp", "sprite", "quasit"]);
+  });
+
+  it("a same-name source with only familiar forms leaves the other's bonuses summed", () => {
+    const charm = (id: string, grants: GrantSource["grants"]): GrantSource => ({
+      id,
+      name: { en: "Charm", it: "Amuleto" },
+      grants,
+    });
+    const out = evaluateGrants([
+      charm("a", [
+        { type: "ac-bonus", amount: 1 },
+        { type: "ac-bonus", amount: 1 },
+      ]),
+      charm("b", [{ type: "familiar-forms", monsterIds: ["imp"] }]),
+    ]);
+    expect(out.acBonus).toBe(2);
+  });
+});
+
 describe("generic rules grammar — defenses", () => {
   it("unions damage defenses and keeps source-bound condition immunities apart", () => {
     const out = evaluateGrants([
