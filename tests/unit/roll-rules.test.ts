@@ -646,6 +646,41 @@ describe("roll rules: spell and cantrip damage and healing compile to clauses", 
     expect(compileGrant({ type: "cantrip-damage-bonus", choiceKey: "pick" })).toEqual([]);
   });
 
+  it("a component waiver is a clause on spell casting, with its defaults", () => {
+    expect(compileGrant({ type: "component-waiver", waive: ["v", "s"] })).toEqual([
+      {
+        op: "clause",
+        target: "roll:spell-cast:component-waiver",
+        schools: [],
+        waive: ["v", "s"],
+        scope: "all",
+      },
+    ]);
+    const out = evaluateGrants(
+      [
+        source("psychic-spells", [
+          {
+            type: "component-waiver",
+            waive: ["v", "s"],
+            schools: ["enchantment", "illusion"],
+            scope: "warlock",
+          },
+        ]),
+        source("plain", [{ type: "component-waiver", waive: ["m"] }]),
+      ],
+      new Set()
+    );
+    expect(out.componentWaivers).toEqual([
+      { schools: ["enchantment", "illusion"], waive: ["v", "s"], scope: "warlock" },
+      { schools: [], waive: ["m"], scope: "all" },
+    ]);
+    expect(
+      out.ruleOrigins
+        .filter(({ rule }) => rule.op === "clause")
+        .map(({ rule }) => rule.target)
+    ).toEqual(["roll:spell-cast:component-waiver", "roll:spell-cast:component-waiver"]);
+  });
+
   it("the evaluator resolves the picked cantrip, then reads the compiled rows", () => {
     const out = evaluateGrants(
       [

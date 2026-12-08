@@ -157,6 +157,15 @@ export interface SpellDamageTypeClauseRule {
   scope: SpellScope;
 }
 
+/** The character casts these spells without the waived components. */
+export interface ComponentWaiverClauseRule {
+  op: "clause";
+  target: "roll:spell-cast:component-waiver";
+  schools: readonly string[];
+  waive: GrantOf<"component-waiver">["waive"];
+  scope: SpellScope;
+}
+
 /** One spell's damage die grows (the largest `toDie` wins per spell). */
 export interface SpellDieAugmentClauseRule {
   op: "clause";
@@ -206,6 +215,7 @@ export interface MaximizeHealingClauseRule {
 export type RollClauseRule =
   | SpellDamageBonusClauseRule
   | SpellDamageTypeClauseRule
+  | ComponentWaiverClauseRule
   | SpellDieAugmentClauseRule
   | CantripDamageClauseRule
   | CantripRangeClauseRule
@@ -242,6 +252,7 @@ type RollGrant = GrantOf<
   | "save-damage-rule"
   | "spell-damage-bonus"
   | "spell-damage-type-override"
+  | "component-waiver"
   | "spell-die-augment"
   | "cantrip-damage-bonus"
   | "cantrip-range-bonus"
@@ -392,6 +403,16 @@ export function compileRollGrant(
           op: "clause",
           target: "roll:spell-damage:type-override",
           toType: grant.toType,
+          scope: grant.scope ?? "all",
+        },
+      ];
+    case "component-waiver":
+      return [
+        {
+          op: "clause",
+          target: "roll:spell-cast:component-waiver",
+          schools: grant.schools ?? [],
+          waive: grant.waive,
           scope: grant.scope ?? "all",
         },
       ];
@@ -558,6 +579,7 @@ export interface RollRows<Text> {
   saveDamageRules: SaveDamageRow[];
   spellDamageBonuses: Fields<SpellDamageBonusClauseRule>[];
   spellDamageTypeOverrides: Fields<SpellDamageTypeClauseRule>[];
+  componentWaivers: Fields<ComponentWaiverClauseRule>[];
   /** One row per spell: the largest die wins, in the place the spell first appeared. */
   spellDieAugments: Fields<SpellDieAugmentClauseRule>[];
   cantripDamageBonuses: Fields<CantripDamageClauseRule>[];
@@ -570,6 +592,7 @@ export interface RollRows<Text> {
 const SPELL_ROWS = {
   "spell-damage:bonus": "spellDamageBonuses",
   "spell-damage:type-override": "spellDamageTypeOverrides",
+  "spell-cast:component-waiver": "componentWaivers",
   "cantrip-damage:bonus": "cantripDamageBonuses",
   "cantrip:range-bonus": "cantripRangeBonuses",
   "spell-heal:bonus": "healBonuses",
@@ -609,6 +632,7 @@ export function rollRows<Text>(
     saveDamageRules: [],
     spellDamageBonuses: [],
     spellDamageTypeOverrides: [],
+    componentWaivers: [],
     spellDieAugments: [],
     cantripDamageBonuses: [],
     cantripRangeBonuses: [],

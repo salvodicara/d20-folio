@@ -83,7 +83,6 @@ const NOT_COMPILED_YET = {
     "rule",
     "context: a passive change to a summoned creature, not the character",
   ],
-  "component-waiver": ["rule", "fits: a flag per component, scope and school"],
   "copy-to-2nd-target": ["rule", "grammar: a prose record per source"],
   "cunning-strike-option": [
     "activity",
