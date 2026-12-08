@@ -2636,6 +2636,44 @@
 .fui .f-pips i[data-on] {
   background: var(--pip, var(--c-res));
 }
+/* a pip the player taps (death saves): the same diamond, spaced so each one's
+   26px hit area (WCAG's 24px target) never overlaps its neighbour's */
+.fui .f-pips:has(> .f-pip) {
+  gap: 14px;
+}
+.fui .f-pips .f-pip {
+  position: relative;
+  flex: none;
+  width: 12px;
+  height: 12px;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border-radius: 0;
+  transform: rotate(45deg);
+  border: 1px solid var(--pip, var(--c-res));
+  background: none;
+  cursor: pointer;
+}
+.fui .f-pips .f-pip::before {
+  content: "";
+  position: absolute;
+  inset: -7px;
+}
+.fui .f-pips .f-pip:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--pip, var(--c-res)) 35%, transparent);
+}
+.fui .f-pips .f-pip[data-on] {
+  background: var(--pip, var(--c-res));
+}
+.fui .f-pips .f-pip:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+.fui .f-pips .f-pip:focus-visible {
+  outline: 2px solid var(--focus, currentColor);
+  outline-offset: 2px;
+}
 /* colour with a meaning (gold is the identity's): class resources amber, Hit Dice heal */
 .fui .f-res[data-kind="class-resource"] {
   --pip: var(--c-tes);
