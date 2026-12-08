@@ -2,10 +2,10 @@
  * «Ispirazione» on the Play header (BG3's status icon with its count; D&D Beyond's
  * Inspiration toggle): the chip turns gold while the character holds Heroic Inspiration
  * or an ally's Bardic Inspiration die, and opens a panel with each one, what it does,
- * and «Ricevuta» / «Usa». A die received is picked by its size; every spend has an undo.
+ * and «Segna ricevuta» / «Usa». A die received is picked by its size; every spend has an undo.
  * The same popover as «Effetti» and «Condizioni».
  */
-import { useEffect, useRef, useState } from "react";
+import { useId } from "react";
 import { useTranslation } from "react-i18next";
 
 import {
@@ -16,31 +16,15 @@ import { useSheetReadonly } from "@/hooks/useSheetReadonly";
 import { useCharacterStore } from "@/stores/characterStore";
 import { registerUndoableToast } from "@/stores/undoStore";
 import type { CharacterDoc } from "@/types/character";
-import { Art, Button, Chip, Icon, Panel } from "@/ui";
+import { Art, Button, Chip, Icon, Panel, PanelClose } from "@/ui";
 import { ActionGlyph } from "./ActionIcon";
+import { usePopover } from "./use-popover";
 
 export function PlayInspiration({ doc }: { doc: CharacterDoc }) {
   const { t } = useTranslation();
   const readonly = useSheetReadonly();
-  const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!open) return;
-    const close = (e: MouseEvent | KeyboardEvent) => {
-      if (
-        e instanceof KeyboardEvent
-          ? e.key === "Escape"
-          : !ref.current?.contains(e.target as Node)
-      )
-        setOpen(false);
-    };
-    document.addEventListener("mousedown", close);
-    document.addEventListener("keydown", close);
-    return () => {
-      document.removeEventListener("mousedown", close);
-      document.removeEventListener("keydown", close);
-    };
-  }, [open]);
+  const { open, setOpen, close, ref } = usePopover();
+  const diceQ = useId();
   const view = playInspirationView(doc);
   if (readonly && view.count === 0) return null;
   const store = () => useCharacterStore.getState();
@@ -81,7 +65,11 @@ export function PlayInspiration({ doc }: { doc: CharacterDoc }) {
       </Chip>
       {open && (
         <div className="f-condpop" role="dialog" aria-label={t("character.inspiration")}>
-          <Panel color="res" title={t("character.inspiration")}>
+          <Panel
+            color="res"
+            title={t("character.inspiration")}
+            aside={<PanelClose label={t("common.close")} onClose={close} />}
+          >
             <div className="f-cond-row f-fx-row f-insp-row">
               {slot("fighter-champion-heroic-warrior", "feature")}
               <div className="f-cond-main">
@@ -105,7 +93,7 @@ export function PlayInspiration({ doc }: { doc: CharacterDoc }) {
                       )
                     }
                   >
-                    {t("play.insp.received")}
+                    {t("play.insp.markReceived")}
                   </Button>
                 ))}
             </div>
@@ -122,21 +110,23 @@ export function PlayInspiration({ doc }: { doc: CharacterDoc }) {
                   <span className="f-row-s">{t("play.insp.held")}</span>
                 ) : (
                   !readonly && (
-                    <div
-                      className="f-chips"
-                      role="group"
-                      aria-label={t("play.insp.receivedDie")}
-                    >
-                      {INSPIRATION_DICE.map((die) => (
-                        <Chip
-                          key={die}
-                          pressed={false}
-                          ariaLabel={t("character.inspirationDieSet", { die })}
-                          onClick={() => store().setBardicInspirationDie(die)}
-                        >
-                          {die}
-                        </Chip>
-                      ))}
+                    // the chips answer a question (D&D Beyond's «Which die?»)
+                    <div className="f-ask" role="group" aria-labelledby={diceQ}>
+                      <span id={diceQ} className="f-help">
+                        {t("play.insp.whichDie")}
+                      </span>
+                      <div className="f-chips">
+                        {INSPIRATION_DICE.map((die) => (
+                          <Chip
+                            key={die}
+                            pressed={false}
+                            ariaLabel={t("character.inspirationDieSet", { die })}
+                            onClick={() => store().setBardicInspirationDie(die)}
+                          >
+                            {die}
+                          </Chip>
+                        ))}
+                      </div>
                     </div>
                   )
                 )}

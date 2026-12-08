@@ -6,7 +6,6 @@
  * of Protection is one of them, with «Fuori dall'aura» for a character standing outside
  * it (the classic aura chip's toggle; it clears on any rest).
  */
-import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { playEffectsView, type PlayEffectRow } from "@/domains/play/play-effects-view";
@@ -19,36 +18,19 @@ import { registerUndoableToast } from "@/stores/undoStore";
 import type { Locale } from "@/lib/locale";
 import type { CharacterDoc } from "@/types/character";
 import { SpellArt } from "@/domains/spells/ui/SpellArt";
-import { Button, Chip, Icon, Panel } from "@/ui";
+import { Button, Chip, Icon, Panel, PanelClose } from "@/ui";
 import { effectRowAction, runEffectRowAction } from "@/domains/play/concentration-model";
 import { useSheetReadonly } from "@/hooks/useSheetReadonly";
 import { ActionGlyph } from "./ActionIcon";
+import { usePopover } from "./use-popover";
 
 export function PlayEffects({ doc, locale }: { doc: CharacterDoc; locale: Locale }) {
   const { t } = useTranslation();
   const readonly = useSheetReadonly();
-  const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
+  const { open, setOpen, close, ref } = usePopover();
   const rows = useCombatStatusStore((s) => s.status?.view.rows);
   const party = usePartyRosterStore((s) => s.party);
   const auras = usePartyAuraOffers((s) => s.offers);
-  useEffect(() => {
-    if (!open) return;
-    const close = (e: MouseEvent | KeyboardEvent) => {
-      if (
-        e instanceof KeyboardEvent
-          ? e.key === "Escape"
-          : !ref.current?.contains(e.target as Node)
-      )
-        setOpen(false);
-    };
-    document.addEventListener("mousedown", close);
-    document.addEventListener("keydown", close);
-    return () => {
-      document.removeEventListener("mousedown", close);
-      document.removeEventListener("keydown", close);
-    };
-  }, [open]);
   const nameOf = (id: string) =>
     rows?.find((r) => r.id === id)?.name ||
     party?.members.find((m) => m.ref.combatantId === id)?.name ||
@@ -89,7 +71,11 @@ export function PlayEffects({ doc, locale }: { doc: CharacterDoc; locale: Locale
       </Chip>
       {open && (
         <div className="f-condpop" role="dialog" aria-label={t("play.effects")}>
-          <Panel color="res" title={t("play.effects")}>
+          <Panel
+            color="res"
+            title={t("play.effects")}
+            aside={<PanelClose label={t("common.close")} onClose={close} />}
+          >
             {view.rows.map((row) => (
               <div key={row.id} className="f-cond-row f-fx-row">
                 <span className="f-act-slot" data-painted="" aria-hidden="true">

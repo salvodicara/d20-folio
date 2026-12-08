@@ -1,7 +1,7 @@
 /**
  * The Play screen's left column (approved prototype x-play): «Risorse», each pool with
- * what is left of it as pips (numbers alone past eight), and «Abilità», the six skills
- * worth seeing at a glance with all 18 one tap away; a skill opens its pane.
+ * what is left of it as pips (numbers alone past eight), and «Abilità», all 18 skills
+ * with a proficiency dot each (D&D Beyond's skills box); a skill opens its pane.
  */
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -32,9 +32,11 @@ export function PlayLeft({ doc, locale }: { doc: CharacterDoc; locale: Locale })
   const { t } = useTranslation();
   const view = playLeftView(doc, locale);
   const readonly = useSheetReadonly();
-  const [all, setAll] = useState(false);
   const [skillOpen, setSkillOpen] = useState<string | null>(null);
-  const skills = all ? view.allSkills : view.topSkills;
+  // in the reader's alphabet, as D&D Beyond lists them in each language
+  const skills = view.skills
+    .map((s) => ({ ...s, name: t(`skills.${s.id}`) }))
+    .sort((a, b) => a.name.localeCompare(b.name, locale));
   const label = (r: PlayResource) => {
     const row = r.row;
     if (row.kind === "spell-slot")
@@ -208,16 +210,35 @@ export function PlayLeft({ doc, locale }: { doc: CharacterDoc; locale: Locale })
             aria-haspopup="dialog"
             onClick={() => setSkillOpen(s.id)}
           >
+            {/* D&D Beyond's proficiency dot: empty, filled, or ringed for Expertise */}
+            <span
+              className="f-skill-dot"
+              data-p={s.expertise ? "expertise" : s.proficient ? "proficient" : undefined}
+              aria-hidden="true"
+            />
+            {s.proficient && (
+              <span className="f-sr">
+                {t(
+                  s.expertise ? "abilities.legendExpertise" : "abilities.legendProficient"
+                )}
+              </span>
+            )}
             <span className="f-lbl">{t(`abilities.${s.ability}_short`)}</span>
-            <span className="f-skill-t">{t(`skills.${s.id}`)}</span>
+            <span className="f-skill-t">{s.name}</span>
             <b>{signed(s.bonus)}</b>
           </button>
         ))}
-        <Button kind="quiet" onClick={() => setAll(!all)}>
-          {all
-            ? t("play.fewerSkills")
-            : t("play.allSkills", { count: view.allSkills.length })}
-        </Button>
+        {/* what the dots mean, for a reader new to the sheet */}
+        <p className="f-skill-key f-lbl" aria-hidden="true">
+          <span>
+            <span className="f-skill-dot" data-p="proficient" />
+            {t("abilities.legendProficient")}
+          </span>
+          <span>
+            <span className="f-skill-dot" data-p="expertise" />
+            {t("abilities.legendExpertise")}
+          </span>
+        </p>
       </Panel>
       {/* D&D Beyond's Senses box under the skills: the passives and the senses */}
       <PlaySenses doc={doc} locale={locale} readonly={readonly} />

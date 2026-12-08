@@ -16,7 +16,7 @@ export { Icon } from "./Icon";
 export { initialOf } from "./initial";
 export { Menu } from "./Menu";
 export { ICON_NAMES, type IconName } from "./icon-names";
-export { Panel, PanelHeader, type PanelColor } from "./Panel";
+export { Panel, PanelClose, PanelHeader, type PanelColor } from "./Panel";
 export { Room, type RoomName } from "./Room";
 export { StatBadge } from "./StatBadge";
 export { Stepper } from "./Stepper";

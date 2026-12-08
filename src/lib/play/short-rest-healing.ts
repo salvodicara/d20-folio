@@ -24,18 +24,28 @@ export function shortRestHealing(
   rolled: number | null
 ): number | null {
   const aggregate = aggregateCharacterGrants(doc.character, doc.session);
-  const con = aggregateAbilityScores(
-    doc.character.abilityScores,
-    aggregate,
-    doc.character.abilityScoreOverrides
-  ).CON;
   return hitDiceHealing({
     pool: hitDicePool(doc.character),
     count,
     rolled,
-    conMod: abilityModifier(con),
+    conMod: shortRestConMod(doc, aggregate),
     aggregate,
   });
+}
+
+/** The Constitution modifier each spent Hit Die adds: the effective score, so an
+ *  Amulet of Health counts. */
+export function shortRestConMod(
+  doc: CharacterDoc,
+  aggregate = aggregateCharacterGrants(doc.character, doc.session)
+): number {
+  return abilityModifier(
+    aggregateAbilityScores(
+      doc.character.abilityScores,
+      aggregate,
+      doc.character.abilityScoreOverrides
+    ).CON
+  );
 }
 
 /** A Short Rest's heal for `count` dice and the roll the player typed, or null while

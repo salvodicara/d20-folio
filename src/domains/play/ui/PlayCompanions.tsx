@@ -39,7 +39,16 @@ export function PlayCompanions({ doc, locale }: { doc: CharacterDoc; locale: Loc
     companion: PlayCompanion;
     attack: PlayCompanionAttack;
   } | null>(null);
+  // the attacks whose rules are open (a tap on the name, as a feature row opens)
+  const [shown, setShown] = useState<ReadonlySet<string>>(() => new Set());
   if (companions.length === 0) return null;
+  const toggle = (key: string) =>
+    setShown((prev) => {
+      const next = new Set(prev);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+      return next;
+    });
   const strike = (
     companion: PlayCompanion,
     attack: PlayCompanionAttack,
@@ -108,27 +117,54 @@ export function PlayCompanions({ doc, locale }: { doc: CharacterDoc; locale: Loc
             <p className="f-help">{t("play.companions.fallen")}</p>
           )}
           {c.revive && <ReviveRow companion={c} revive={c.revive} readonly={readonly} />}
-          {c.attacks.map((a) => (
-            <div key={a.id} className="f-act">
-              <span className="f-act-slot" aria-hidden="true">
-                <Icon name="g-combat" />
-              </span>
-              <div className="f-row-main">
-                <div className="f-row-t">{a.name}</div>
-                {a.rider && <div className="f-row-s">{a.rider}</div>}
+          {c.attacks.map((a) => {
+            const key = `${c.key}-${a.id}`;
+            const open = shown.has(key);
+            return (
+              <div key={a.id} className="f-act">
+                <span className="f-act-slot" aria-hidden="true">
+                  <Icon name="g-combat" />
+                </span>
+                <div className="f-row-main">
+                  {/* the rules beyond damage wait behind the name (D&D Beyond's attack
+                    row: numbers in the row, details on a tap) */}
+                  {a.rider ? (
+                    <button
+                      type="button"
+                      className="f-row-t f-row-open"
+                      aria-expanded={open}
+                      aria-controls={`${key}-rules`}
+                      onClick={() => toggle(key)}
+                    >
+                      {a.name}
+                      <Icon name="u-expand" />
+                    </button>
+                  ) : (
+                    <div className="f-row-t">{a.name}</div>
+                  )}
+                  {/* the phone reads the numbers under the name, as the character's rows */}
+                  <div className="f-row-s f-act-m">
+                    {`${signed(a.hit)}\u00a0· ${a.damage}`}
+                  </div>
+                </div>
+                <span className="f-act-c">{localeDistance(a.reachFt, locale)}</span>
+                <span className="f-act-c">{signed(a.hit)}</span>
+                <span className="f-act-c f-act-e">{a.damage}</span>
+                <Button
+                  disabled={readonly || c.fallen}
+                  aria-label={`${t("combat.attack")}: ${c.name}, ${a.name}`}
+                  onClick={() => attackWith(c, a)}
+                >
+                  {t("combat.attack")}
+                </Button>
+                {a.rider && open && (
+                  <div id={`${key}-rules`} className="f-row-s f-act-rider">
+                    {a.rider}
+                  </div>
+                )}
               </div>
-              <span className="f-act-c">{localeDistance(a.reachFt, locale)}</span>
-              <span className="f-act-c">{signed(a.hit)}</span>
-              <span className="f-act-c f-act-e">{a.damage}</span>
-              <Button
-                disabled={readonly || c.fallen}
-                aria-label={`${t("combat.attack")}: ${c.name}, ${a.name}`}
-                onClick={() => attackWith(c, a)}
-              >
-                {t("combat.attack")}
-              </Button>
-            </div>
-          ))}
+            );
+          })}
         </section>
       ))}
       {aiming && (

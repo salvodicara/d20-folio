@@ -68,4 +68,9 @@ describe("sheet phone targets reach 44 px", () => {
     expect(h + 2 * pad).toBeGreaterThanOrEqual(44);
     expect(px(b, "margin-block")).toBe(-pad);
   });
+
+  // #1468: the last controls under 44 px on a phone (measured on every new-UI screen)
+  it("the footer's legal links are at least 44 px high", () => {
+    expect(px(phoneBodies(".fui .f-foot a"), "min-height")).toBeGreaterThanOrEqual(44);
+  });
 });
