@@ -182,6 +182,43 @@ describe("the comparison names the sheet and the section", () => {
     });
   });
 
+  it("a passive rule the sheet never shows moves the grants section, nothing else", async () => {
+    const documents = await fixtures();
+    const before = await digestDocuments(documents, false);
+    for (const kind of [
+      "component-waiver",
+      "familiar-forms",
+      "form-casting",
+      "metamagic-per-spell",
+      "ritual-casting",
+      "ritual-casting-any",
+      "zero-hp-floor",
+    ]) {
+      const copy = structuredClone(documents);
+      const wizard = copy.find((d) => d.path.endsWith("/wizard-5-homebrew"));
+      if (!wizard) throw new Error("no wizard fixture");
+      type Granted = { type: string; grants?: Granted[] };
+      const build = wizard.data.build as {
+        customs: { features: Array<{ grants: Granted[] }> };
+      };
+      // The kind's grants go, at the top level and inside a toggle.
+      const without = (grants: Granted[]): Granted[] =>
+        grants
+          .filter((g) => g.type !== kind)
+          .map((g) => (g.grants ? { ...g, grants: without(g.grants) } : g));
+      const all = build.customs.features.flatMap((f) => f.grants);
+      const held = (grants: Granted[]): boolean =>
+        grants.some((g) => g.type === kind || held(g.grants ?? []));
+      if (!held(all)) throw new Error(`no homebrew ${kind}`);
+      for (const feature of build.customs.features)
+        feature.grants = without(feature.grants);
+      const comparison = compareDigests(before, await digestDocuments(copy, false));
+      expect(comparison.changed, kind).toEqual({
+        "users/fixtures/characters/wizard-5-homebrew": ["grants"],
+      });
+    }
+  });
+
   it("a sheet on one side only, and a sheet that stops reading", async () => {
     const documents = await fixtures();
     const before = await digestDocuments(documents, false);
