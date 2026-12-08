@@ -20,6 +20,7 @@ import { getSpellById, spells as allSpells } from "@/data/spells";
 import type { AbilityCode } from "@/data/types";
 import { localizeSrd } from "@/i18n/resolver";
 import i18n from "@/i18n";
+import { classFeatureIndex } from "@/data/classes";
 import { featAsi } from "@/lib/feat-asi";
 import { abilityStep, expertiseNote } from "@/lib/views/pick-numbers";
 import { featGateCtx } from "@/lib/feat-prereq";
@@ -171,7 +172,15 @@ export interface AskRow {
   count: number;
   picked: readonly string[];
   /** `note`: the number the option changes («8 → 10», «DES · +7 → +11»). */
-  options: ReadonlyArray<{ id: string; label: string; note?: string }>;
+  options: ReadonlyArray<{
+    id: string;
+    label: string;
+    note?: string;
+    disabled?: boolean;
+  }>;
+  /** A class feature's choice: the class that owns it (its art stands in for the
+   *  options' own). */
+  ownerClass?: string;
   /** The options are spells: drawn as rows that say what each one is. */
   spell?: boolean;
   /** One plain line under the title (a Wizard's book picks are not prepared). */
@@ -259,26 +268,17 @@ export function levelUpAsks(
       : undefined;
   const featBoost = chosenFeat ? featAsi(chosenFeat) : null;
   if (plan.needsAsi) {
-    const open = ABILITIES.filter((code) => c.abilityScores[code] < 20);
-    // D&D Beyond's ASI: each score before and after; one already at 20 is named
-    const stepped = (step: number) =>
-      open.map((code) => {
-        const { before, after } = abilityStep(c.abilityScores[code], step);
+    // D&D Beyond's ASI: each score before and after; one already at 20 keeps its
+    // place, greyed out
+    const stepped = (codes: readonly string[], step: number) =>
+      codes.map((code) => {
+        const score = c.abilityScores[code as keyof typeof c.abilityScores];
+        if (score >= 20) {
+          return { ...ability(code), note: t("levelUp.asi.atMax"), disabled: true };
+        }
+        const { before, after } = abilityStep(score, step);
         return { ...ability(code), note: `${String(before)} → ${String(after)}` };
       });
-    const maxed = ABILITIES.filter((code) => c.abilityScores[code] >= 20).map((code) =>
-      t(`abilities.${code}`)
-    );
-    const maxedHelp =
-      maxed.length > 0
-        ? {
-            help: t("levelUp.asi.maxed", {
-              abilities: new Intl.ListFormat(locale, { type: "conjunction" }).format(
-                maxed
-              ),
-            }),
-          }
-        : {};
     // Level 19 too: «an Epic Boon feat … or another feat» (SRD 5.2.1), and Ability
     // Score Improvement is a General feat, so the +2 / +1+1 / feat choice stays.
     rows.push({
@@ -298,8 +298,7 @@ export function levelUpAsks(
         title: t("levelUp.asi.plus2"),
         count: 1,
         picked: one(a.asi.plusTwo),
-        options: stepped(2),
-        ...maxedHelp,
+        options: stepped(ABILITIES, 2),
       });
     } else if (a.asi.mode === "plus1_1") {
       rows.push({
@@ -307,8 +306,7 @@ export function levelUpAsks(
         title: t("levelUp.asi.plus1_1"),
         count: 2,
         picked: [...one(a.asi.plusOneA), ...one(a.asi.plusOneB)],
-        options: stepped(1),
-        ...maxedHelp,
+        options: stepped(ABILITIES, 1),
       });
     } else {
       rows.push({
@@ -328,7 +326,7 @@ export function levelUpAsks(
           title: t("levelUp.screen.featAbility", { amount: featBoost.amount }),
           count: 1,
           picked: one(a.asi.featAbility),
-          options: featBoost.abilities.map(ability),
+          options: stepped(featBoost.abilities, featBoost.amount),
         });
       }
     }
@@ -345,6 +343,9 @@ export function levelUpAsks(
       picked: one(a.bundlePicks[b.bundleKey] ?? null),
       options: b.options.map((o) => ({ id: o.id, label: localizeText(o.label, locale) })),
       ...(from ? { owedFrom: { classId: from.class, level: from.level } } : {}),
+      ...(classFeatureIndex.get(b.sourceId)?.class
+        ? { ownerClass: classFeatureIndex.get(b.sourceId)?.class }
+        : {}),
     });
   }
   if (plan.needsFightingStyle) {

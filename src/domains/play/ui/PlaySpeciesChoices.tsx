@@ -342,9 +342,6 @@ function SpeciesChoicesDialog({
           <div key={row.key} className="f-ask">
             <span className="f-lbl">{row.source}</span>
             <p className="f-help">{row.title}</p>
-            {row.pick === "expertise" && (
-              <p className="f-help">{t("levelUp.expertiseDoubles")}</p>
-            )}
             {/* The level-up's pick grid: art, the card, and a name filter on a long
                 list (about 38 weapons to master, a whole spellbook). Expertise reads
                 as D&D Beyond's skill picks: chips, each with its bonus before and
@@ -382,6 +379,9 @@ function SpeciesChoicesDialog({
                 })
               }
             />
+            {row.pick === "expertise" && (
+              <p className="f-help f-pick-why">{t("levelUp.expertiseDoubles")}</p>
+            )}
           </div>
         ))}
         {forms && (

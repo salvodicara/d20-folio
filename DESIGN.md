@@ -741,6 +741,13 @@ not clipped. The sheet's status chips keep their own width on a phone (never str
 button-wide bars). The glyph icons in the status chips (◉ ⚠ ✧ ✦) move to the SVG `Icon` in a later
 slice. The classic UI's badges below stay until each screen is rebuilt.
 
+A pick shows the number it changes, as D&D Beyond's ability and skill picks do (#1483): beside a
+chip's name (`.f-chip-note`) or under a tile's name (`.f-slot-note`). The number is muted, `--fs-sm`
+and tabular, and reads «before → after» («14 → 16», «DES · +7 → +11»). It is never colour-coded, and
+screen readers read it after the name. An option that cannot be taken, such as a score already at 20,
+stays in its place as a disabled chip. A pick with no painting of its own borrows its class's painting,
+dimmed so it reads as a stand-in (`.f-art-stand`).
+
 **Classic UI:**
 
 - **Style:** one atom parameterized by `--bd-c` (the hue). Background is a 14% tint of the hue over the

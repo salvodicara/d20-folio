@@ -51,7 +51,7 @@
       "searchFeat": "Search feats…",
       "prerequisite": "Requires:",
       "featAbilityHint": "Choose which ability to increase by +{{amount}}:",
-      "maxed": "Already at 20: {{abilities}}."
+      "atMax": "20 · max"
     },
     "spells": {
       "selectCount_one": "Pick {{count}} more",

@@ -51,7 +51,7 @@
       "searchFeat": "Cerca talenti…",
       "prerequisite": "Requisito:",
       "featAbilityHint": "Scegli quale caratteristica aumentare di +{{amount}}:",
-      "maxed": "Già a 20: {{abilities}}."
+      "atMax": "20 · max"
     },
     "spells": {
       "selectCount_one": "Seleziona ancora {{count}}",

@@ -6334,10 +6334,20 @@
 }
 /* the same number beside a chip's name («DES · +7 → +11») */
 .fui .f-chip-note {
-  margin-left: 8px;
   color: var(--muted);
-  font-size: var(--fs-sm);
+  font: 400 var(--fs-sm) / 1 var(--font-num);
   font-variant-numeric: tabular-nums;
+}
+/* why a pick matters, under its options: a sentence, never balanced to a ragged block */
+.fui .f-pick-why {
+  text-wrap: pretty;
+}
+/* a pick that borrows its class's painting: dimmed, a stand-in, never a highlight */
+.fui .f-art-stand {
+  display: contents;
+}
+.fui .f-art-stand > * {
+  opacity: 0.6;
 }
 .fui .f-slotrow-picked > .f-slotrow-l {
   height: 56px;

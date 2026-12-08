@@ -16,6 +16,7 @@ import {
 import { spellPickRows } from "@/domains/spells/spell-pick-rows";
 import { totalLevel } from "@/lib/classes";
 import { commitLevelUp } from "@/lib/level-up-commit";
+import { buildDevScenario } from "@/lib/dev-scenarios";
 import { makeCharacterDoc } from "./_helpers";
 
 function answerAll(doc: ReturnType<typeof makeCharacterDoc>, classId: string) {
@@ -295,14 +296,59 @@ describe("the picks show their numbers (#1483, D&D Beyond's ASI)", () => {
     expect(plusTwo()?.options.map((o) => [o.id, o.note])).toEqual([
       ["STR", "19 → 20"],
       ["DEX", "14 → 16"],
+      ["CON", "20 · max"],
       ["INT", "8 → 10"],
       ["WIS", "10 → 12"],
       ["CHA", "10 → 12"],
     ]);
   });
 
-  it("a score already at 20 is named, not dropped in silence", () => {
-    expect(plusTwo()?.help).toBe("Already at 20: Constitution.");
+  it("a score already at 20 keeps its place, greyed out (D&D Beyond)", () => {
+    const con = plusTwo()?.options.find((o) => o.id === "CON");
+    expect(con?.disabled).toBe(true);
+    expect(
+      plusTwo()
+        ?.options.filter((o) => o.disabled)
+        .map((o) => o.id)
+    ).toEqual(["CON"]);
+  });
+
+  it("a feat's ability pick shows its numbers too", () => {
+    const doc = fighter();
+    const mode = levelUpAsks(doc, "fighter", NO_ANSWERS, "en").rows.find(
+      (r) => r.key === "asiMode"
+    );
+    if (!mode) throw new Error("no mode row");
+    const featRow = levelUpAsks(
+      doc,
+      "fighter",
+      toggleAnswer(NO_ANSWERS, mode, "feat"),
+      "en"
+    ).rows.find((r) => r.key === "feat");
+    // a feat that raises one ability by 1, chosen among two or more
+    const asked = (featRow?.options ?? [])
+      .map((o) =>
+        levelUpAsks(
+          doc,
+          "fighter",
+          toggleAnswer(toggleAnswer(NO_ANSWERS, mode, "feat"), featRow ?? mode, o.id),
+          "en"
+        ).rows.find((r) => r.key === "featAbility")
+      )
+      .find((r) => r && r.options.length > 1);
+    expect(asked?.options.every((o) => /^\d+ (→ \d+|· max)$/.test(o.note ?? ""))).toBe(
+      true
+    );
+  });
+
+  it("a class feature's choice names the class that owns it, for its art", () => {
+    const doc = buildDevScenario("wizard-cleric-multiclass");
+    if (!doc) throw new Error("no scenario");
+    const bundles = levelUpAsks(doc, "wizard", NO_ANSWERS, "en").rows.filter((r) =>
+      r.key.startsWith("bundle:")
+    );
+    expect(bundles.length).toBeGreaterThan(0);
+    expect(bundles.map((r) => r.ownerClass)).toContain("cleric");
   });
 
   it("the +1/+1 row steps each score by one", () => {

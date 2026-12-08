@@ -17,6 +17,7 @@ import {
   createElement,
   Fragment,
   useEffect,
+  useId,
   useMemo,
   useRef,
   useState,
@@ -53,6 +54,8 @@ export interface PickOption {
   id: string;
   label: string;
   note?: string;
+  /** It cannot be taken now (a score already at 20): it keeps its place, greyed. */
+  disabled?: boolean;
 }
 
 export function PickGrid({
@@ -95,7 +98,13 @@ export function PickGrid({
   fallback?: ReactNode;
   onToggle: (id: string) => void;
 }) {
-  const noArt = fallback ?? createElement(FolioFeatIcon, { "aria-hidden": true });
+  // a borrowed painting is dimmed: a stand-in, never a highlight
+  const noArt = fallback ? (
+    <span className="f-art-stand">{fallback}</span>
+  ) : (
+    createElement(FolioFeatIcon, { "aria-hidden": true })
+  );
+  const noteId = useId();
   const { t } = useTranslation();
   const wide = useMediaQuery("(min-width: 1101px)");
   const kind: InfoKind | undefined = spells ? "spell" : info;
@@ -182,14 +191,10 @@ export function PickGrid({
           <Chip
             pressed={picked.includes(o.id)}
             description={o.note}
+            disabled={o.disabled}
             onClick={() => toggle(o.id)}
           >
             {o.label}
-            {o.note && (
-              <span className="f-chip-note" aria-hidden="true">
-                {o.note}
-              </span>
-            )}
           </Chip>
         </span>
       ))}
@@ -213,7 +218,7 @@ export function PickGrid({
           className="f-slot"
           aria-pressed={on}
           aria-label={o.label}
-          {...(o.note ? { "aria-description": o.note } : {})}
+          aria-describedby={o.note ? `${noteId}-${o.id}` : undefined}
           // the row the card reads (BG3's highlighted entry), told apart from a pick
           data-inspected={(kind && !inPicked && o.id === inspectedId) || undefined}
           onClick={() => toggle(o.id)}
@@ -234,7 +239,11 @@ export function PickGrid({
           {/* the name at every width (critique D7): never an icon alone */}
           <span className="f-slot-n" aria-hidden="true">
             {o.label.replace(/\//g, "/\u200b")}
-            {o.note && <span className="f-slot-note">{o.note}</span>}
+            {o.note && (
+              <span id={`${noteId}-${o.id}`} className="f-slot-note">
+                {o.note}
+              </span>
+            )}
           </span>
         </button>
         {!wide && !inPicked && o.id === inspectedId && inspectCard}
@@ -307,14 +316,10 @@ export function PickGrid({
         data-inspect={!chips && (card || (wide && kind)) ? "" : undefined}
       >
         {chips ? (
-          cap ? (
-            <div className="f-slotbook">
-              {cap}
-              {chipRow}
-            </div>
-          ) : (
-            chipRow
-          )
+          <div className="f-slotbook">
+            {cap}
+            {chipRow}
+          </div>
         ) : (
           <div className="f-slotbook" role="group" aria-label={label}>
             {cap}

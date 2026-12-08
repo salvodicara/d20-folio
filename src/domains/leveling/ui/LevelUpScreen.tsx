@@ -622,8 +622,8 @@ function Question({
         chips={CHIP_ROWS.has(row.key)}
         // a subclass or a class feature's option without its own painting wears the
         // class's, never the feat ribbon
-        {...(row.key === "subclass" || row.key.startsWith("bundle:")
-          ? { fallback: <ClassArt classId={classId} /> }
+        {...(row.key === "subclass" || row.ownerClass
+          ? { fallback: <ClassArt classId={row.ownerClass ?? classId} /> }
           : {})}
         count={row.count}
         locale={locale}

@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 
 /** A chip: a single choice (pressed) or a state with its colour (concentration, condition, effect, a form, inspiration held). */
 export function Chip({
@@ -18,11 +18,12 @@ export function Chip({
   title?: string;
   /** The full name when the visible label is short (a bare level numeral). */
   ariaLabel?: string;
-  /** What else it says, read after its name (a pick's numbers). */
+  /** What else it says, beside its name and read after it (a pick's numbers). */
   description?: string;
   onClick?: () => void;
   children: ReactNode;
 }) {
+  const noteId = useId();
   // A chip that only shows a state is not a control (it may sit inside a link row).
   if (!onClick && pressed === undefined) {
     return (
@@ -38,12 +39,17 @@ export function Chip({
       data-kind={kind}
       aria-pressed={pressed}
       aria-label={ariaLabel}
-      {...(description ? { "aria-description": description } : {})}
+      aria-describedby={description ? noteId : undefined}
       aria-disabled={disabled || undefined}
       title={title}
       onClick={disabled ? undefined : onClick}
     >
       {children}
+      {description && (
+        <span id={noteId} className="f-chip-note" aria-hidden="true">
+          {description}
+        </span>
+      )}
     </button>
   );
 }

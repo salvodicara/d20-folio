@@ -326,10 +326,11 @@ describe("PlaySpeciesChoices: the four kinds the live survey found owed (#1397)"
     const chip = within(dialog).getByRole("button", { name: "Performance" });
     expect(chip.className).toBe("f-chip");
     // the bonus now, and with Expertise: the Proficiency Bonus once more
-    expect(chip.getAttribute("aria-description")).toMatch(/^CHA · \+\d+ → \+\d+$/);
-    const [before, after] = (chip.getAttribute("aria-description") ?? "")
-      .match(/\d+/g)
-      ?.map(Number) ?? [0, 0];
+    const note =
+      document.getElementById(chip.getAttribute("aria-describedby") ?? "")?.textContent ??
+      "";
+    expect(note).toMatch(/^CHA · \+\d+ → \+\d+$/);
+    const [before, after] = note.match(/\d+/g)?.map(Number) ?? [0, 0];
     expect((after ?? 0) - (before ?? 0)).toBe(4);
   }, 15_000);
 

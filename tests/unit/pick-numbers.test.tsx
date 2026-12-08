@@ -52,7 +52,44 @@ describe("PickGrid draws each option's numbers", () => {
     );
     const chip = screen.getByRole("button", { name: "Acrobatics" });
     expect(chip.textContent).toContain("DEX · +7 → +11");
-    expect(chip.getAttribute("aria-description")).toBe("DEX · +7 → +11");
+    // read after the name, by every screen reader (aria-describedby)
+    expect(screen.getByRole("button", { description: "DEX · +7 → +11" })).toBe(chip);
+  });
+
+  it("an option that cannot be taken stays in its place, greyed out", () => {
+    const onToggle = vi.fn();
+    render(
+      <PickGrid
+        label="Ability"
+        options={[
+          { id: "STR", label: "Strength", note: "8 → 10" },
+          { id: "INT", label: "Intelligence", note: "20 · max", disabled: true },
+        ]}
+        picked={[]}
+        chips
+        locale="en"
+        onToggle={onToggle}
+      />
+    );
+    const int = screen.getByRole("button", { name: "Intelligence" });
+    expect(int.getAttribute("aria-disabled")).toBe("true");
+    fireEvent.click(int);
+    expect(onToggle).not.toHaveBeenCalled();
+  });
+
+  it("chips with a count say how many are picked", () => {
+    render(
+      <PickGrid
+        label="Expertise"
+        options={[{ id: "acrobatics", label: "Acrobatics" }]}
+        picked={[]}
+        chips
+        count={1}
+        locale="en"
+        onToggle={() => {}}
+      />
+    );
+    expect(screen.getByText("Picked: 0 of 1")).toBeTruthy();
   });
 
   it("a tile shows its note under its name", () => {
@@ -67,6 +104,7 @@ describe("PickGrid draws each option's numbers", () => {
     );
     const tile = screen.getByRole("button", { name: "Strength" });
     expect(tile.textContent).toContain("8 → 10");
+    expect(screen.getByRole("button", { description: "8 → 10" })).toBe(tile);
   });
 
   it("an option with no painted art wears the caller's fallback, not the ribbon", () => {
@@ -85,5 +123,9 @@ describe("PickGrid draws each option's numbers", () => {
     // the painted file is missing: the image fails, the fallback shows
     for (const img of container.querySelectorAll("img")) fireEvent.error(img);
     expect(screen.getAllByTestId("crest").length).toBeGreaterThan(0);
+    // a borrowed painting reads as a stand-in, so it never looks recommended
+    expect(screen.getAllByTestId("crest")[0]?.parentElement?.className).toBe(
+      "f-art-stand"
+    );
   });
 });
