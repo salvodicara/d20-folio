@@ -15,7 +15,7 @@ import type { ResolvedAction } from "@/lib/smart-tracker";
 import type { VerdictOutcome } from "@/components/shared/UniversalCard";
 import { chipText } from "@/lib/views/combat-action-view";
 import { conditionLabel } from "@/lib/views/tracker-view";
-import { formatModifier } from "@/lib/utils";
+import { appendAbilityModToDice } from "@/lib/utils";
 import type { Locale } from "@/lib/locale";
 
 /**
@@ -149,7 +149,8 @@ export function combatVerdict(
     const { dice, bonus } = summary.damageReduction;
     // A flat reduction (Slow Fall) has no die: "−20".
     if (!dice) return chipText(`−${bonus}`) ?? "";
-    return chipText(`−${dice}${bonus !== 0 ? formatModifier(bonus) : ""}`) ?? "";
+    // the formula keeps the ASCII hyphen; the leading «−» is the chip's own sign
+    return chipText(`−${appendAbilityModToDice(dice, bonus)}`) ?? "";
   }
   // A no-save action whose whole effect is a condition (Hill's Tumble) names it.
   if (locale && summary.conditionApplication && !summary.saveAbility) {
