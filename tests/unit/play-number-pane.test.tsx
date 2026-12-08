@@ -261,3 +261,39 @@ describe("a fixed value says it is fixed, never a correction (only max HP is sto
     expect(screen.queryByText("Computed value")).toBeNull();
   });
 });
+
+// #1476: an ability's pane reads as D&D Beyond's ability box (the score and its modifier
+// together), and «Customize» waits closed until the player opens it.
+describe("an ability's pane", () => {
+  it("shows the modifier the sheet shows, worked out from the score", () => {
+    open({ kind: "ability", ability: "STR" });
+    expect(screen.getByText("Modifier −1 = (8 − 10) ÷ 2, rounded down")).toBeTruthy();
+  });
+
+  it("lists the base score as a score, not as a bonus", () => {
+    open({ kind: "ability", ability: "STR" });
+    const first = screen.getByRole("list", { name: "Breakdown" }).querySelector("li b");
+    expect(first?.textContent).toBe("8");
+  });
+
+  it("a save or a skill has no modifier line", () => {
+    open({ kind: "save", ability: "STR" });
+    expect(screen.queryByText(/^Modifier /)).toBeNull();
+  });
+});
+
+describe("Customize", () => {
+  const custom = () =>
+    document.querySelector("details.f-num-custom") as HTMLDetailsElement;
+
+  it("waits closed while no fixed value is set", () => {
+    open({ kind: "ac" });
+    expect(custom().open).toBe(false);
+  });
+
+  it("is open when a fixed value is set, so «Use the computed value» is at hand", () => {
+    live().character.acOverride = 21;
+    open({ kind: "ac" });
+    expect(custom().open).toBe(true);
+  });
+});

@@ -537,6 +537,7 @@
       }
     },
     "number": {
+      "abilityMod": "Modifier {{mod}} = ({{score}} − 10) ÷ 2, rounded down",
       "override": "Fixed value",
       "overrideHelp": "Replaces the computed value. «Use the computed value» brings it back.",
       "computed": "Computed value",

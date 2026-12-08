@@ -4580,8 +4580,27 @@
   padding-top: 16px;
   border-top: 1px solid var(--divider);
 }
-.fui .f-num-custom > h3 {
+/* #1476: «Personalizza» is a disclosure, closed until opened (D&D Beyond's «Customize»):
+   its line the whole 44 px target, the chevron turning as the playbook's does */
+.fui .f-num-custom > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  margin: -12px 0;
+  cursor: pointer;
+  list-style: none;
+}
+.fui .f-num-custom > summary::-webkit-details-marker {
+  display: none;
+}
+.fui .f-num-custom[open] > summary .f-ic {
+  transform: rotate(180deg);
+}
+/* the modifier under an ability's score: the sheet's number, worked out */
+.fui .f-num-mod {
   margin: 0;
+  color: var(--strong);
 }
 .fui .f-num-acts {
   display: flex;
