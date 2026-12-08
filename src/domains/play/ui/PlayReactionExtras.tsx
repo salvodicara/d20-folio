@@ -77,7 +77,7 @@ export function OtherReactionRow({ locale }: { locale: Locale }) {
         )
       : undefined;
   return (
-    <div className="f-act" data-blocked={blocking ? "" : undefined}>
+    <div className="f-act" data-blocked={blocking ? true : undefined}>
       <ActionIcon icon={{ kind: "base", id: "other-reaction" }} />
       <div className="f-row-main">
         <div className="f-row-t">{name}</div>
