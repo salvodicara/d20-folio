@@ -463,9 +463,18 @@
       "addTitle": "Temporary defense",
       "addHelp": "From a potion or a spell: it ends when you remove it, without touching the character.",
       "manage": "Manage defenses",
-      "manageHelp": "These stay with the character. For a potion or a spell, use Add under Defenses.",
+      "lockedHint": "Those marked “from …” come from a rule (species, class, an item or an active effect) and can’t be removed here.",
       "from": "from {{source}}",
-      "toast": "Defenses updated: {{name}}",
+      "toastAdd": "Added {{kind}}: {{name}}",
+      "toastRemove": "Removed {{kind}}: {{name}}",
+      "addKind": "Add {{kind}}",
+      "alsoHeld": "Already held as: {{kinds}}",
+      "kind": {
+        "resistance": "resistance",
+        "immunity": "immunity",
+        "vulnerability": "vulnerability",
+        "conditionImmunity": "condition immunity"
+      },
       "repick": {
         "short-or-long-rest": "{{source}}, choose the type again after every Short or Long Rest.",
         "long-rest": "{{source}}, choose the type again after every Long Rest.",

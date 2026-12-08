@@ -1,21 +1,24 @@
 /**
  * «Gestisci difese»: the four defense kinds of the Defenses panel, each with what the
- * character has permanently and a search to add one (D&D Beyond's «Defenses»
- * customize). The same window as «Gestisci competenze»: one a grant gives is locked
- * and names its source; one added by hand carries a «×». A temporary defense (a
- * potion, a spell) stays on the panel's own «Aggiungi».
+ * character has permanently (D&D Beyond's «Defenses» customize). The window of
+ * «Gestisci competenze»: one a grant gives is locked and names its source; one added
+ * by hand carries a «×». The lists are short and closed (13 damage types, 15
+ * conditions), so «+ Aggiungi» opens the missing types as «+» chips, one kind at a
+ * time: three taps and no keyboard, as the panel's temporary defense. A temporary
+ * defense (a potion, a spell) stays on the panel.
  */
-import { useState } from "react";
+import { useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import {
   defenseEditView,
   setDefense,
+  type DefenseEditView,
   type DefenseItem,
 } from "@/domains/play/play-defense-edit";
 import type { Locale } from "@/lib/locale";
 import type { CharacterDoc, SessionDefenseKind } from "@/types/character";
-import { Button, Chip, Dialog, Field, Icon } from "@/ui";
+import { Button, Chip, Dialog, Icon } from "@/ui";
 
 const KINDS: { kind: SessionDefenseKind; label: string }[] = [
   { kind: "resistance", label: "abilities.resistancesLabel" },
@@ -35,6 +38,9 @@ export function PlayManageDefenses({
 }) {
   const { t } = useTranslation();
   const view = defenseEditView(doc, locale, t);
+  // one kind's missing types open at a time: the window stays short
+  const [open, setOpen] = useState<SessionDefenseKind | null>(null);
+  const anyLocked = Object.values(view).some((items) => items.some((i) => i.locked));
   return (
     <Dialog
       open
@@ -48,12 +54,18 @@ export function PlayManageDefenses({
         </Button>
       }
     >
-      <div className="f-stack">
-        <p className="f-help">{t("play.defense.manageHelp")}</p>
-        {KINDS.map(({ kind, label }) => (
-          <DefenseSection key={kind} kind={kind} title={t(label)} items={view[kind]} />
-        ))}
-      </div>
+      {/* one list after another, 24 px apart (`.f-ask + .f-ask`) */}
+      {anyLocked && <p className="f-help f-ask">{t("play.defense.lockedHint")}</p>}
+      {KINDS.map(({ kind, label }) => (
+        <DefenseSection
+          key={kind}
+          kind={kind}
+          title={t(label)}
+          view={view}
+          open={open === kind}
+          onToggle={() => setOpen(open === kind ? null : kind)}
+        />
+      ))}
     </Dialog>
   );
 }
@@ -61,60 +73,107 @@ export function PlayManageDefenses({
 function DefenseSection({
   kind,
   title,
-  items,
+  view,
+  open,
+  onToggle,
 }: {
   kind: SessionDefenseKind;
   title: string;
-  items: DefenseItem[];
+  view: DefenseEditView;
+  open: boolean;
+  onToggle: () => void;
 }) {
   const { t } = useTranslation();
-  const [query, setQuery] = useState("");
-  const toggle = (item: DefenseItem, on: boolean) =>
-    setDefense(kind, item.id, on, t("play.defense.toast", { name: item.label }));
-  // what a grant gives is a fact naming its source; one added by hand carries a «×»;
-  // what a search finds carries a «+»
-  const chip = (item: DefenseItem) => {
-    if (item.locked)
-      return (
-        <Chip key={item.id}>
-          {item.source
-            ? `${item.label} · ${t("play.defense.from", { source: item.source })}`
-            : item.label}
-        </Chip>
-      );
-    return (
-      <Chip
-        key={item.id}
-        ariaLabel={`${t(item.on ? "common.remove" : "common.add")}: ${item.label}`}
-        onClick={() => {
-          toggle(item, !item.on);
-          // a found one joins the list above: the search is done
-          if (!item.on) setQuery("");
-        }}
-      >
-        {!item.on && <Icon name="u-add" size={16} />}
-        {item.label}
-        {item.on && <Icon name="u-close" size={16} />}
-      </Chip>
+  const headingId = useId();
+  const ref = useRef<HTMLElement>(null);
+  const items = view[kind];
+  // the chip just tapped goes away: focus stays in the list, on its «+ Aggiungi»
+  const refocus = () =>
+    requestAnimationFrame(() =>
+      ref.current?.querySelector<HTMLElement>("button[aria-pressed]")?.focus()
     );
+  const toggle = (item: DefenseItem, on: boolean) => {
+    setDefense(
+      kind,
+      item.id,
+      on,
+      t(on ? "play.defense.toastAdd" : "play.defense.toastRemove", {
+        kind: t(`play.defense.kind.${kind}`),
+        name: item.label,
+      })
+    );
+    refocus();
   };
-  const had = items.filter((i) => i.on);
-  const q = query.trim().toLocaleLowerCase();
-  const found = q
-    ? items.filter((i) => !i.on && i.label.toLocaleLowerCase().includes(q))
-    : [];
+  // the other lists that already hold a type (a resistance and a vulnerability both)
+  const heldElsewhere = (id: string) =>
+    KINDS.filter(
+      (k) => k.kind !== kind && view[k.kind].some((i) => i.id === id && i.on)
+    ).map((k) => t(`play.defense.kind.${k.kind}`));
+  // what a grant gives first (a fact naming its source), then the ones added by hand
+  const had = [
+    ...items.filter((i) => i.on && i.locked),
+    ...items.filter((i) => i.on && !i.locked),
+  ];
+  const missing = items.filter((i) => !i.on);
   return (
-    <section className="f-ask" aria-label={title}>
-      <h3 className="f-lbl">{title}</h3>
-      {had.length > 0 && <div className="f-chips">{had.map(chip)}</div>}
-      <Field
-        label={t("common.add")}
-        type="search"
-        autoComplete="off"
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-      />
-      {found.length > 0 && <div className="f-chips">{found.map(chip)}</div>}
+    <section ref={ref} className="f-ask" aria-labelledby={headingId}>
+      <h3 id={headingId} className="f-lbl">
+        {title}
+      </h3>
+      <div className="f-chips">
+        {had.map((item) =>
+          item.locked ? (
+            <Chip key={item.id}>
+              {item.source
+                ? `${item.label} · ${t("play.defense.from", { source: item.source })}`
+                : item.label}
+            </Chip>
+          ) : (
+            <Chip
+              key={item.id}
+              ariaLabel={`${t("common.remove")}: ${item.label}`}
+              onClick={() => toggle(item, false)}
+            >
+              {item.label}
+              <Icon name="u-close" size={16} />
+            </Chip>
+          )
+        )}
+        {missing.length > 0 && (
+          <Chip
+            pressed={open}
+            ariaLabel={t("play.defense.addKind", {
+              kind: t(`play.defense.kind.${kind}`),
+            })}
+            onClick={onToggle}
+          >
+            <Icon name="u-add" size={16} />
+            {t("common.add")}
+          </Chip>
+        )}
+      </div>
+      {open && missing.length > 0 && (
+        <div className="f-chips" role="group" aria-labelledby={headingId}>
+          {missing.map((item) => {
+            const elsewhere = heldElsewhere(item.id);
+            return (
+              <Chip
+                key={item.id}
+                ariaLabel={`${t("common.add")}: ${item.label}`}
+                title={
+                  elsewhere.length
+                    ? t("play.defense.alsoHeld", { kinds: elsewhere.join(", ") })
+                    : undefined
+                }
+                onClick={() => toggle(item, true)}
+              >
+                <Icon name="u-add" size={16} />
+                {item.label}
+              </Chip>
+            );
+          })}
+        </div>
+      )}
     </section>
   );
 }
