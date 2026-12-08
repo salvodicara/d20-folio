@@ -7,7 +7,7 @@
  */
 import { beforeEach, describe, expect, it, vi } from "vitest";
 vi.mock("@/lib/firebase", () => ({}));
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 
 import { PlayProficiencies } from "@/domains/play/ui/PlayFeatures";
 import i18n from "@/i18n";
@@ -89,7 +89,7 @@ describe("languages and tools", () => {
   it("a search adds a language, and it can be removed", () => {
     const dialog = open();
     const langs = section(dialog, "Languages");
-    fireEvent.change(within(langs).getByRole("searchbox", { name: "Add" }), {
+    fireEvent.change(within(langs).getByRole("searchbox", { name: "Add a language" }), {
       target: { value: "elv" },
     });
     // a real match: no homebrew «elv» offered beside it
@@ -105,13 +105,53 @@ describe("languages and tools", () => {
   it("a tool the catalogue lacks is added by its name", () => {
     const dialog = open();
     const tools = section(dialog, "Tools");
-    fireEvent.change(within(tools).getByRole("searchbox", { name: "Add" }), {
+    fireEvent.change(within(tools).getByRole("searchbox", { name: "Add a tool" }), {
       target: { value: "Glassblower's kit" },
     });
     fireEvent.click(
       within(tools).getByRole("button", { name: "Add “Glassblower's kit”" })
     );
     expect(live().character.customToolProficiencies).toEqual(["Glassblower's kit"]);
+  });
+
+  it("after a tap, focus stays on the list's search, not lost with the chip", async () => {
+    const dialog = open();
+    const search = () =>
+      within(section(dialog, "Languages")).getByRole("searchbox", {
+        name: "Add a language",
+      });
+    fireEvent.change(search(), { target: { value: "elv" } });
+    fireEvent.click(
+      within(section(dialog, "Languages")).getByRole("button", { name: "Add: Elvish" })
+    );
+    await waitFor(() => expect(document.activeElement).toBe(search()));
+    (document.activeElement as HTMLElement).blur();
+    fireEvent.click(
+      within(section(dialog, "Languages")).getByRole("button", { name: "Remove: Elvish" })
+    );
+    await waitFor(() => expect(document.activeElement).toBe(search()));
+  });
+
+  it("locked ones come first, then the removable ones", () => {
+    const dialog = open();
+    const text = section(dialog, "Languages").textContent;
+    // alphabetically Common would lead; the granted Thieves' Cant goes first
+    expect(text.indexOf("Thieves' Cant")).toBeGreaterThanOrEqual(0);
+    expect(text.indexOf("Thieves' Cant")).toBeLessThan(text.indexOf("Common"));
+  });
+
+  it("each search has its own name", () => {
+    const dialog = open();
+    for (const name of ["Add a weapon", "Add a tool", "Add a language"])
+      expect(within(dialog).getByRole("searchbox", { name })).toBeTruthy();
+  });
+
+  it("with nothing locked, no hint", () => {
+    useCharacterStore.setState({
+      character: { ...live(), character: { ...live().character, features: [] } },
+    });
+    const dialog = open();
+    expect(within(dialog).queryByText(/come from a rule/)).toBeNull();
   });
 
   it("a language a feature gives is locked: shown as a fact, not a control", () => {
@@ -122,7 +162,7 @@ describe("languages and tools", () => {
     expect(within(langs).getByRole("button", { name: "Remove: Common" })).toBeTruthy();
     expect(
       within(dialog).getByText(
-        "Locked ones come from your class, species, background or a feat."
+        "Those without × come from a rule and can’t be removed here."
       )
     ).toBeTruthy();
   });

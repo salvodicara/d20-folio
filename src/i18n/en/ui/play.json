@@ -545,7 +545,12 @@
     "prof": {
       "manage": "Manage proficiencies",
       "addCustom": "Add “{{name}}”",
-      "lockedHint": "Locked ones come from your class, species, background or a feat.",
+      "lockedHint": "Those without × come from a rule and can’t be removed here.",
+      "add": {
+        "weapons": "Add a weapon",
+        "tools": "Add a tool",
+        "languages": "Add a language"
+      },
       "toast": "Proficiencies updated: {{name}}"
     }
   }
