@@ -6,7 +6,8 @@ import type { IconName } from "./icon-names";
 /** A page's own entry in the shell menu (Play: «Sali di livello»). */
 export interface PageMenuAction {
   label: string;
-  icon: IconName;
+  /** Absent for a plain text entry (Undo, Redo: an editor's Edit menu has none). */
+  icon?: IconName;
   onSelect: () => void;
 }
 

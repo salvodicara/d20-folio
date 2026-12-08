@@ -9,6 +9,7 @@
  *   - Weapon Mastery (Barbarian, Fighter, Paladin, Ranger, Rogue): the class
  *     table's count of masterable weapons, on the class entry;
  *   - Eldritch Invocations (Warlock): the known count, on the class entry;
+ *   - Metamagic (Sorcerer): the known count, in `metamagicChoices`;
  *   - Expertise (Rogue): two proficient skills promoted.
  *
  * Pure module — no React, no locale reads.
@@ -21,6 +22,11 @@ import {
   invocationsKnownAt,
   isInvocationPlaceholder,
 } from "@/lib/invocation-pick";
+import {
+  isMetamagicPlaceholder,
+  listMetamagicOptions,
+  metamagicKnownAt,
+} from "@/lib/metamagic-pick";
 import {
   isWeaponMasteryPlaceholder,
   listMasterableWeapons,
@@ -35,6 +41,7 @@ export interface ClassChoiceNeeds {
   weaponMasteries: number;
   invocations: number;
   expertise: number;
+  metamagic: number;
 }
 
 /** The class's own picks a draft holds (the bundles live with the species' ones). */
@@ -43,6 +50,7 @@ export interface ClassChoicePicks {
   weaponMasteries: readonly string[];
   invocations: readonly string[];
   expertise: readonly string[];
+  metamagic: readonly string[];
 }
 
 export const NO_CLASS_PICKS: ClassChoicePicks = {
@@ -50,6 +58,7 @@ export const NO_CLASS_PICKS: ClassChoicePicks = {
   weaponMasteries: [],
   invocations: [],
   expertise: [],
+  metamagic: [],
 };
 
 /** Every feature the class (and its subclass, once chosen) grants through `level`. */
@@ -98,6 +107,7 @@ export function classChoiceNeeds(
     // The table lists Expertise at each level that grants it (Bard 2 and 9, Rogue 1
     // and 6); the feature itself is defined once, at its first level.
     expertise: expertiseGrantsThrough(classId, level) * EXPERTISE_PICKS_PER_GRANT,
+    metamagic: has(isMetamagicPlaceholder) ? metamagicKnownAt(level) : 0,
   };
 }
 
@@ -112,6 +122,7 @@ export function classChoiceOptions(
     weaponMasteries: listMasterableWeapons(classId).map((w) => w.id),
     invocations: eligibleInvocations(level, []).map((i) => i.id),
     expertise: [...proficientSkills],
+    metamagic: listMetamagicOptions().map((o) => o.id),
   };
 }
 
@@ -129,6 +140,7 @@ export function classChoicesComplete(
     full("fightingStyles", needs.fightingStyles) &&
     full("weaponMasteries", needs.weaponMasteries) &&
     full("invocations", needs.invocations) &&
-    full("expertise", needs.expertise)
+    full("expertise", needs.expertise) &&
+    full("metamagic", needs.metamagic)
   );
 }

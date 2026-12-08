@@ -37,6 +37,7 @@ import {
 import { getFeaturesAtLevel } from "@/data/classes";
 import { collectGrantBundles } from "@/lib/feature-choices";
 import { resolveGrantSourcesForFeatures } from "@/lib/resolve-grant-sources";
+import { metamagicName } from "@/lib/views/level-up-view";
 import { localizeText } from "@/lib/views/srd-i18n";
 import type { ClassChoicePicks } from "@/lib/creation/class-choices";
 import { ORIGIN_LANGUAGE_SLOT_ID } from "@/lib/creation-choices";
@@ -467,15 +468,23 @@ export function classChoiceSections(
     weaponMasteries: (id) => equipmentName(id, locale),
     invocations: (id) => invocationName(id, locale),
     expertise: (id) => t(`skills.${id}`),
+    metamagic: (id) => metamagicName(id, locale),
   };
   const titles: Record<keyof ClassChoicePicks, string> = {
     fightingStyles: t("levelUp.chooseFightingStyle"),
     weaponMasteries: t("levelUp.chooseWeaponMastery", { n: classNeeds.weaponMasteries }),
     invocations: t("levelUp.chooseInvocations", { n: classNeeds.invocations }),
     expertise: t("levelUp.chooseExpertise", { n: classNeeds.expertise }),
+    metamagic: t("levelUp.chooseMetamagic", { n: classNeeds.metamagic }),
   };
   const picks = (
-    ["fightingStyles", "weaponMasteries", "invocations", "expertise"] as const
+    [
+      "fightingStyles",
+      "weaponMasteries",
+      "invocations",
+      "metamagic",
+      "expertise",
+    ] as const
   )
     .filter((kind) => classNeeds[kind] > 0)
     .map(

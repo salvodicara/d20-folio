@@ -9,6 +9,7 @@
  *   - Fighting Style: Fighter 1, Paladin 2, Ranger 2 — a style the class allows;
  *   - Expertise: Rogue 1 and 6, Bard 2 and 9, two proficient skills each time;
  *   - Eldritch Invocations: the Warlock's known count;
+ *   - Metamagic: the Sorcerer's known count (2 at 2, 4 at 10, 6 at 17);
  *   - the Wizard's spellbook: six level-1 spells, then two per Wizard level.
  */
 import { describe, expect, it } from "vitest";
@@ -28,7 +29,13 @@ import { listMasterableWeapons } from "@/lib/weapon-mastery-pick";
 import { wizardBookOwed } from "@/lib/wizard-spellbook";
 import type { CharacterData } from "@/types/character";
 
-const KINDS = ["fightingStyles", "weaponMasteries", "invocations", "expertise"] as const;
+const KINDS = [
+  "fightingStyles",
+  "weaponMasteries",
+  "invocations",
+  "expertise",
+  "metamagic",
+] as const;
 
 const apply = (d: CreationDraft, ...a: CreationDraftAction[]) =>
   a.reduce(creationDraftReducer, d);
@@ -74,6 +81,7 @@ describe("the ready-made fill makes the class's own picks", () => {
     "ranger",
     "rogue",
     "bard",
+    "sorcerer",
     "warlock",
     "wizard",
   ]) {
@@ -129,6 +137,18 @@ describe("the ready-made fill makes the class's own picks", () => {
     const ids = built(draft).features.map((f) => ("srdId" in f ? f.srdId : ""));
     for (const style of draft.classPicks.fightingStyles) expect(ids).toContain(style);
   });
+
+  for (const [level, known] of [
+    [1, 0],
+    [2, 2],
+    [3, 2],
+    [10, 4],
+  ] as const) {
+    it(`a Sorcerer at ${level} knows ${known} Metamagic options`, () => {
+      const character = built(readyMade("sorcerer", level));
+      expect(character.classes[0]?.metamagicChoices ?? []).toHaveLength(known);
+    });
+  }
 
   it("a Bard at 2 has Expertise in two of its own proficient skills", () => {
     const character = built(readyMade("bard", 2));

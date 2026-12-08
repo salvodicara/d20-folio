@@ -48,7 +48,7 @@ export const MOCK_CHARACTER: CharacterDoc = {
     classes: [{ classId: "bard", subclassId: "college-of-lore", level: 9 }],
     background: "criminal",
     alignment: asAlignmentId("chaotic-good"),
-    playerName: "Salvatore",
+    playerName: "Marta Velieri", // a made-up player name: never a real person's
     speed: "30", // plain number; formatted via formatSpeed()
     // Lyra's armour is unstructured prose (armorNote below), so computeAC can't
     // derive it — it would fall back to unarmoured (10 + DEX = 13). The 17 is
@@ -453,5 +453,39 @@ export const MOCK_MULTICLASS_CHARACTER: CharacterDoc = {
       { classId: "bard", subclassId: "college-of-lore", level: 7 },
       { classId: "wizard", subclassId: "evoker", level: 2 },
     ],
+  },
+};
+
+/**
+ * The dev SHOWCASE of Lyra (`/characters/mock-lyra`, dev bypass only), for the frames
+ * the owner and his friends see: the same Bard 9 as {@link MOCK_CHARACTER}, made a
+ * coherent game. Only her own class's features (the base mock carries a Fighter's and
+ * a Rogue's on purpose, for the action-card tests), no stale death saves at 38 HP,
+ * and a log that tells one fight: her spells, a 17-point hit that took her from 55 to
+ * 38 of her 66, then the captain's Frightful Presence. Derived from the base mock, so
+ * every other value stays the tests' Lyra.
+ */
+export const MOCK_SHOWCASE_ID = "mock-lyra";
+export const MOCK_SHOWCASE_CHARACTER: CharacterDoc = {
+  ...MOCK_CHARACTER,
+  id: MOCK_SHOWCASE_ID,
+  character: {
+    ...MOCK_CHARACTER.character,
+    features: MOCK_CHARACTER.character.features.filter(
+      (f) => "srdId" in f && f.srdId.startsWith("bard-")
+    ),
+  },
+  session: {
+    ...MOCK_CHARACTER.session,
+    trackers: { "bard-bardic-inspiration": { used: 2 } },
+    deathSucc: 0,
+    deathFail: 0,
+    logEntries: MOCK_CHARACTER.session.logEntries
+      .filter((e) => e.event.kind !== "death-save" && e.event.kind !== "hp-heal")
+      .map((e) =>
+        e.event.kind === "hp-damage"
+          ? { ...e, event: { ...e.event, amount: 17, current: 38, max: 66 } }
+          : e
+      ),
   },
 };

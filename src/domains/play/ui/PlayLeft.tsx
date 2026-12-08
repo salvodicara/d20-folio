@@ -8,6 +8,7 @@ import { useTranslation } from "react-i18next";
 
 import {
   playLeftView,
+  resourceRestore,
   resourceSpend,
   type PlayResource,
 } from "@/domains/play/play-left-view";
@@ -131,7 +132,68 @@ export function PlayLeft({ doc, locale }: { doc: CharacterDoc; locale: Locale })
                 {body}
               </div>
             );
-            return refill ? [row, refill] : row;
+            // A use spent by mistake comes back by hand (D&D Beyond's unticked box),
+            // beside the row, as one undoable write with its report line. A pool that
+            // can give one back keeps the «+» column even when full, so its count
+            // never moves under the finger.
+            const restore = readonly ? null : resourceRestore(r);
+            const restorable =
+              !readonly &&
+              (r.row.kind === "spell-slot" || r.row.kind === "class-resource");
+            const restoreName = t("play.res.restoreLabel", { name: label(r) });
+            const line = !restorable ? (
+              row
+            ) : (
+              <div key={r.id} className="f-res-line" data-res-id={r.id}>
+                {row}
+                {restore ? (
+                  <Button
+                    kind="quiet"
+                    icon="u-add"
+                    aria-label={restoreName}
+                    title={restoreName}
+                    onClick={() => {
+                      // the last one back fills the pool and the «+» goes: focus
+                      // stays on the row, not lost to the page
+                      const fills = r.left + 1 >= r.max;
+                      registerUndoableToast(
+                        {
+                          message: t("play.res.restored", {
+                            name: label(r),
+                            left: r.left + 1,
+                            max: r.max,
+                          }),
+                        },
+                        () => {
+                          let undo: (() => void) | null = null;
+                          return useCharacterStore.getState().changeResourceByHand(
+                            () => {
+                              undo = useCharacterStore.getState().dispatch(restore);
+                            },
+                            () => undo?.()
+                          );
+                        },
+                        { turnScoped: false }
+                      );
+                      if (fills)
+                        requestAnimationFrame(() => {
+                          document
+                            .querySelector<HTMLElement>(
+                              `[data-res-id="${r.id}"] > .f-res`
+                            )
+                            ?.focus();
+                        });
+                    }}
+                  >
+                    {/* the «+» alone: a narrow rail keeps the row's name whole */}
+                    <span className="f-sr">{t("combat.restore")}</span>
+                  </Button>
+                ) : (
+                  <span aria-hidden="true" />
+                )}
+              </div>
+            );
+            return refill ? [line, refill] : line;
           })}
         </Panel>
       )}

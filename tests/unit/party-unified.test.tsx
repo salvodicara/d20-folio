@@ -588,12 +588,13 @@ describe("Party combat — DM (editable layer)", () => {
     renderParty();
     await screen.findAllByLabelText(/^Armor Class:/);
     // Sorted initiative DESC, blanks last with a deterministic id tiebreak (the total
-    // order): Shadow(16), Goblin(14), Boss(12), then the blank-init PCs by id —
-    // pc-member-bren before pc-member-mara. currentCombatantId starts on pc-member-mara
-    // (now LAST), so Next WRAPS to the top (Shadow) and increments the round (2 → 3).
+    // order): Shadow(16), Goblin(14), Boss(12), then the PCs in the dev fight's frozen
+    // order — the bard (pc-member-mara) before the paladin (pc-member-bren), as their
+    // totals read. currentCombatantId starts on the bard, so Next passes to the paladin
+    // in the same round.
     fireEvent.click(screen.getByRole("button", { name: /next turn/i }));
-    expect(currentEncounter().currentCombatantId).toBe("monster-3");
-    expect(currentEncounter().round).toBe(3);
+    expect(currentEncounter().currentCombatantId).toBe("pc-member-bren");
+    expect(currentEncounter().round).toBe(2);
   });
 
   it("a monster reuses the shared HP popover with TEMP and clamps HP to [0, maxHp]", async () => {
@@ -828,9 +829,9 @@ describe("Party combat — C3 freeze / lock / reorder (DM)", () => {
       expect(currentEncounter().order).toEqual([
         "monster-3",
         "monster-1",
-        "pc-member-bren",
-        "monster-2",
         "pc-member-mara",
+        "monster-2",
+        "pc-member-bren",
       ]);
     });
     expect(currentEncounter().currentCombatantId).toBe("pc-member-mara"); // pinned
@@ -852,8 +853,8 @@ describe("Party combat — C3 freeze / lock / reorder (DM)", () => {
       expect(currentEncounter().order).toEqual([
         "monster-3",
         "monster-1",
-        "pc-member-bren",
         "pc-member-mara",
+        "pc-member-bren",
         "monster-2",
       ]);
     });
@@ -921,8 +922,8 @@ describe("Party combat — C3 freeze / lock / reorder (DM)", () => {
         "monster-1",
         "monster-2",
         "monster-4",
-        "pc-member-bren",
         "pc-member-mara",
+        "pc-member-bren",
       ]);
       expect(currentEncounter().currentCombatantId).toBe("pc-member-mara"); // pinned
     });

@@ -6,7 +6,7 @@ import { NotesTab } from "@/domains/notes/ui/NotesTab";
 import { RulesTab } from "@/domains/campaign/ui/RulesTab";
 import { Coins } from "@/domains/treasury/ui/Coins";
 import { TreasuryTab } from "@/domains/treasury/ui/TreasuryTab";
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, Navigate, useParams } from "react-router";
 
@@ -20,7 +20,7 @@ import { useLocale } from "@/hooks/useLocale";
 import { asLocale, intlTag, type Locale } from "@/lib/locale";
 import { useAuthStore } from "@/stores/authStore";
 import type { CampaignDoc } from "@/types/campaign";
-import { Button, Chip, HpRing, Panel, Tabs, Toast } from "@/ui";
+import { Button, Chip, HpRing, initialOf, Panel, Tabs, Toast } from "@/ui";
 
 import { partyRows, type PartyRow } from "../party-rows-view";
 import { useLiveDocs } from "./use-party";
@@ -219,7 +219,19 @@ function PartyTab({
   const { t } = useTranslation();
   const { characters: roster } = useCharacters();
   const isDm = uid !== undefined && uid === campaign.dmUid;
-  const dm = isDm ? campaign.memberDetails[uid] : null;
+  // My own character in the campaign: attach, swap or let it go (the DM's is the DMPC)
+  const me = uid !== undefined ? campaign.memberDetails[uid] : undefined;
+  const mine =
+    me && uid ? (
+      <DmpcControl
+        characterId={me.characterId}
+        {...(me.character?.name ? { name: me.character.name } : {})}
+        roster={roster}
+        inCombat={Boolean(campaign.encounter)}
+        {...(isDm ? {} : { attachLabel: t("campaignHub.attachCharacter") })}
+        onAttach={(id) => void attachCharacter(id, uid, roster, t)}
+      />
+    ) : null;
   const live = useLiveDocs(campaign);
   const rows = partyRows(campaign, live, locale);
   // The DM's whole-party table, from the same live sheets as the rows above.
@@ -245,19 +257,9 @@ function PartyTab({
             color="grp"
             title={t("campaignHub.party")}
             aside={rows.length > 0 && t("campaignScreen.partyHint")}
-            foot={
-              dm &&
-              uid && (
-                // the DM plays a character too (the classic DM tile)
-                <DmpcControl
-                  characterId={dm.characterId}
-                  {...(dm.character?.name ? { name: dm.character.name } : {})}
-                  roster={roster}
-                  inCombat={Boolean(campaign.encounter)}
-                  onAttach={(id) => void attachCharacter(id, uid, roster, t)}
-                />
-              )
-            }
+            // the DM's own character, or a player's once attached; a player with none
+            // attaches from their own row
+            foot={(isDm || me?.character) && mine}
           >
             {rows.length === 0 && (
               <p className="f-note">{t("campaignScreen.noCharacters")}</p>
@@ -267,6 +269,7 @@ function PartyTab({
                 key={row.uid}
                 row={row}
                 href={`/campaigns/${campaign.id}/sheets/${row.uid}`}
+                {...(row.noCharacter && row.uid === uid ? { attach: mine } : {})}
               />
             ))}
           </Panel>
@@ -292,8 +295,33 @@ function PartyTab({
   );
 }
 
-function PartyLine({ row, href }: { row: PartyRow; href: string }) {
+function PartyLine({
+  row,
+  href,
+  attach,
+}: {
+  row: PartyRow;
+  href: string;
+  /** On my own row with no character: the attach. */
+  attach?: ReactNode;
+}) {
   const { t } = useTranslation();
+  if (row.noCharacter) {
+    // a player who joined with no character yet: named, with the way in on their own row
+    return (
+      <div className="f-row" data-no-character="">
+        {/* no HP ring: there is no character to be hurt yet */}
+        <span className="f-av f-row-av" aria-hidden="true">
+          {initialOf(row.name)}
+        </span>
+        <div className="f-row-main">
+          <div className="f-row-t">{row.name}</div>
+          <div className="f-row-s">{t("campaignHub.attachNone")}</div>
+        </div>
+        {attach && <div className="f-row-end">{attach}</div>}
+      </div>
+    );
+  }
   const hp = row.hp;
   const share = hp && hp.max > 0 ? hp.current / hp.max : 1;
   if (row.loading) {
