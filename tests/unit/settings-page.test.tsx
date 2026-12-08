@@ -136,7 +136,20 @@ describe("SettingsPage", () => {
   });
 
   // #1233: the per-player opt-in, saved to the account (then the page reloads into it).
+  it("«Try the new interface» is hidden from a non-admin who has not opted in", () => {
+    renderPage();
+    expect(screen.queryByRole("button", { name: "New" })).not.toBeInTheDocument();
+  });
+
+  it("a non-admin who opted in still sees it, so they can switch back", () => {
+    authState.profile = { displayName: "Tester", newUi: true };
+    renderPage();
+    fireEvent.click(screen.getByRole("button", { name: "Classic" }));
+    expect(saveNewUiMock).toHaveBeenCalledWith("u1", false);
+  });
+
   it("«Try the new interface» saves the choice; the classic one is the default", () => {
+    isAdminState.value = true;
     renderPage();
     expect(screen.getByRole("button", { name: "Classic" })).toHaveAttribute(
       "aria-pressed",
@@ -147,6 +160,7 @@ describe("SettingsPage", () => {
   });
 
   it("choosing the interface already in use writes nothing", () => {
+    isAdminState.value = true;
     renderPage();
     fireEvent.click(screen.getByRole("button", { name: "Classic" }));
     expect(saveNewUiMock).not.toHaveBeenCalled();

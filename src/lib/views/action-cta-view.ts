@@ -23,7 +23,7 @@ import {
 import type { CharacterDoc } from "@/types/character";
 import { localizeSrd } from "@/i18n/resolver";
 import type { Locale } from "@/lib/locale";
-import { isActionDepleted } from "./action-row-view";
+import { isActionDepleted, ridesOnNothing } from "./action-row-view";
 import { attacksRemainingInAction, isPipAttackAction } from "./combat-action-view";
 import { canAssignActionClaims, economyClaimsForTurn } from "@/lib/combat-economy";
 import { READY_ACTION_ID } from "@/lib/play/ready";
@@ -167,7 +167,9 @@ export function actionBlockReason(
     const blocker = spellcastingBlocker(doc, action.spellId);
     if (blocker === "form") return { kind: "in-form" };
     if (blocker === "state") return { kind: "spellcasting-blocked" };
-    return depleted ? { kind: "no-uses" } : null;
+    if (depleted) return { kind: "no-uses" };
+    // a slot a condition forbids (Unconscious): the reason line, as on a weapon row
+    return action.type === "free" ? null : conditionReason(action.type, conditions);
   }
   const committed = [
     ...turn.selected.action,
@@ -196,8 +198,19 @@ export function actionBlockReason(
   if (blocker) return { kind: blocker };
   // The true economy kind is `action.type`: reactions fold into "free" for the
   // slot, but a condition still gates them. A free action is never gated.
-  if (action.type === "free")
-    return depleted ? { kind: "no-uses" } : weaponAdvisory(action, turn);
+  if (action.type === "free") {
+    if (depleted) return { kind: "no-uses" };
+    // an object interaction with no action and no move to ride on
+    if (
+      ridesOnNothing(
+        action,
+        conditions.effects.blockedSlots,
+        conditions.effects.speedZero
+      )
+    )
+      return conditionReason("action", conditions);
+    return weaponAdvisory(action, turn);
+  }
   const reason = blockedReasonFor({
     slot: action.type,
     blockedSlots: conditions.effects.blockedSlots,
@@ -205,10 +218,20 @@ export function actionBlockReason(
   });
   if (!reason) return weaponAdvisory(action, turn);
   if (reason.kind === "depleted") return { kind: "no-uses" };
+  return conditionReason(reason.slot, conditions);
+}
+
+/** The slot's block, named by the first active condition that forbids it; null when
+ *  none does. */
+function conditionReason(
+  slot: GatedSlot,
+  conditions: ActionConditions
+): ActionBlockReason | null {
+  if (!conditions.effects.blockedSlots.has(slot)) return null;
   return {
     kind: "condition",
     condition: conditions.list.find((id) =>
-      resolveConditionEffects([id], conditions.facts).blockedSlots.has(reason.slot)
+      resolveConditionEffects([id], conditions.facts).blockedSlots.has(slot)
     ),
   };
 }

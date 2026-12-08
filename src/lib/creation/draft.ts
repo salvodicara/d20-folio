@@ -28,7 +28,6 @@ import {
   type QuickbuildPreset,
 } from "@/data/quickbuild";
 import type { ToolChoiceContext } from "@/data/background-equipment";
-import { buildGrantedFeatures } from "@/lib/character-build";
 import { abilityModifier, calculateMaxHP, proficiencyBonus } from "@/lib/compute";
 import { hpPerLevelGrantBonus } from "@/lib/level-up";
 import {
@@ -39,6 +38,9 @@ import {
 import { speciesNeedsSpellAbility } from "@/lib/species-spell-ability";
 import { speciesBundleKeys } from "@/lib/species-choices";
 import { fillReadyMadePicks } from "./ready-made";
+import { draftGrantedFeatures } from "./granted-spells";
+
+export { draftGrantedFeatures };
 import {
   classChoiceNeeds,
   classChoiceOptions,
@@ -71,7 +73,6 @@ import {
   toolChoiceContextForClass,
 } from "@/lib/resolve-grant-sources";
 import { ALL_SKILLS, skillNameToId } from "@/lib/skills";
-import type { SrdFeatureRef } from "@/types/character";
 import { pointBuyRemaining } from "./point-buy";
 import { CREATION_STEPS, type CreationStep } from "./steps";
 import { toggleLockedPick, togglePick } from "./picks";
@@ -343,24 +344,6 @@ function effectiveOptionLabel(
   chosen: string
 ): string {
   return options.some((o) => o.label === chosen) ? chosen : (options[0]?.label ?? chosen);
-}
-
-/** The granted feature set a draft confers (class/subclass + species + feats). */
-export function draftGrantedFeatures(
-  draft: Pick<
-    CreationDraft,
-    "classId" | "level" | "subclassId" | "humanFeat" | "backgroundId"
-  >,
-  raceId: string
-): SrdFeatureRef[] {
-  return buildGrantedFeatures({
-    classId: draft.classId,
-    level: draft.level,
-    subclassId: draft.subclassId,
-    raceId,
-    originFeat: draft.humanFeat,
-    bgFeat: SRD_BACKGROUNDS.find((b) => b.id === draft.backgroundId)?.feat,
-  });
 }
 
 /** Everything a draft implies — read by the screens, the gates and the build. */
