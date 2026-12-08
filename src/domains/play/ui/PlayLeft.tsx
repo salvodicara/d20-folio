@@ -16,6 +16,8 @@ import { useSheetReadonly } from "@/hooks/useSheetReadonly";
 import { hasSrd, localizeSrd } from "@/i18n/resolver";
 import type { Locale } from "@/lib/locale";
 import { hitDiceLabel, hitDicePool } from "@/lib/play/hit-dice";
+import { useItemResourceSpend } from "@/features/character/useItemResourceSpend";
+import { buildItemResourceViewModels } from "@/lib/views/item-resource-view";
 import { useCharacterStore } from "@/stores/characterStore";
 import { registerUndoableToast } from "@/stores/undoStore";
 import type { CharacterDoc } from "@/types/character";
@@ -33,6 +35,7 @@ export function PlayLeft({ doc, locale }: { doc: CharacterDoc; locale: Locale })
   const view = playLeftView(doc, locale);
   const readonly = useSheetReadonly();
   const [skillOpen, setSkillOpen] = useState<string | null>(null);
+  const itemSpend = useItemResourceSpend();
   // in the reader's alphabet, as D&D Beyond lists them in each language
   const skills = view.skills
     .map((s) => ({ ...s, name: t(`skills.${s.id}`) }))
@@ -70,6 +73,19 @@ export function PlayLeft({ doc, locale }: { doc: CharacterDoc; locale: Locale })
             // A pool with something left spends one on a tap (prototype «Tocca per
             // spendere»), with its undo toast.
             const spend = readonly ? null : resourceSpend(r);
+            // An item's charge spends through the item-resource commands, as the
+            // classic rail's item row (charges not rolled yet stay a display).
+            const charge =
+              !readonly &&
+              itemSpend.available &&
+              r.row.kind === "item-charges" &&
+              r.row.canSpend &&
+              r.row.current !== null &&
+              r.left > 0
+                ? buildItemResourceViewModels(doc).resources.find(
+                    (vm) => vm.identity.key === r.id
+                  )
+                : undefined;
             // A spell slot refills one spent use (Font of Inspiration), as the classic
             // rail's «Spend a slot →».
             const refill =
@@ -126,6 +142,21 @@ export function PlayLeft({ doc, locale }: { doc: CharacterDoc; locale: Locale })
                     { turnScoped: false }
                   )
                 }
+              >
+                {body}
+              </button>
+            ) : charge ? (
+              <button
+                key={r.id}
+                type="button"
+                className="f-res"
+                data-kind={r.row.kind}
+                aria-label={t("play.res.spendLabel", {
+                  name: label(r),
+                  left: r.left,
+                  max: r.max,
+                })}
+                onClick={() => void itemSpend.spend(charge, label(r))}
               >
                 {body}
               </button>
