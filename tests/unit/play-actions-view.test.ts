@@ -15,6 +15,7 @@ import { effectiveSessionConditions } from "@/lib/effective-conditions";
 import { buildDevScenario } from "@/lib/dev-scenarios";
 import type { ActionTurnState } from "@/lib/views/action-cta-view";
 import { makeCharacterDoc } from "./_helpers";
+import { MOCK_CHARACTER } from "@/lib/mock";
 
 const wizard = (session = {}) =>
   makeCharacterDoc(
@@ -213,5 +214,25 @@ describe("playActionsView at 0 Hit Points, Unconscious (#1478)", () => {
     // Incapacitated alone leaves the move: the free interaction rides on it
     const incapacitated = wizard({ conditions: ["incapacitated"] });
     expect(row(incapacitated, "base-object-interaction").blocked).toBe(false);
+  });
+});
+
+describe("a Versatile weapon's row shows both grips (parity #27)", () => {
+  const doc = makeCharacterDoc({ ...MOCK_CHARACTER.character });
+  const rows = playActionsView(doc, "en").groups.flatMap((g) => g.rows);
+  const engine = sortActions(localizeActions(doc, "en"));
+
+  it("a quarterstaff carries its two-handed damage next to the one-handed one", () => {
+    const staff = rows.find((r) => r.action.weaponFacts && /quarterstaff/i.test(r.id));
+    const facts = engine.find((a) => a.id === staff?.id)?.weaponFacts;
+    expect(facts?.damageTwoHanded).toBeTruthy();
+    expect(staff?.damage).toBe(facts?.damageOneHanded);
+    expect(staff?.damageTwoHanded).toBe(facts?.damageTwoHanded);
+  });
+
+  it("a weapon with one grip has no two-handed damage", () => {
+    const rapier = rows.find((r) => r.action.weaponFacts && /rapier/i.test(r.id));
+    expect(rapier).toBeDefined();
+    expect(rapier?.damageTwoHanded).toBeUndefined();
   });
 });

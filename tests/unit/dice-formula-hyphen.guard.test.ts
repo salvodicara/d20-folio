@@ -31,6 +31,8 @@ describe("a dice formula keeps the ASCII hyphen", () => {
         const formulas = [
           a.summary.damage,
           a.summary.healing, // the localized heal: `formatActionHeal`'s output
+          a.summary.versatileDamage, // a Versatile weapon's two-handed damage
+          a.weaponFacts?.damageTwoHanded, // the same, as the Play row reads it
         ].filter((f): f is string => typeof f === "string" && /\dd\d/.test(f));
         for (const f of formulas)
           if (f.includes(TRUE_MINUS)) found.push(`${id}/${a.id}: ${f}`);

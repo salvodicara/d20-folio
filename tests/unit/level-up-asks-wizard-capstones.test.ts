@@ -31,7 +31,6 @@ describe("Wizard capstones on the new level-up screen", () => {
   it("17 → 18: Spell Mastery's two rows, action spells only, saved always prepared", () => {
     const doc = wizard(17);
     let asks = levelUpAsks(doc, "wizard", NO_ANSWERS, "en");
-    expect(asks.supported).toBe(true);
     expect(row(asks, "spellMastery1")?.options.map((o) => o.id)).toEqual([
       "magic-missile",
     ]);
@@ -58,7 +57,6 @@ describe("Wizard capstones on the new level-up screen", () => {
     const doc = wizard(19);
     let a = NO_ANSWERS;
     const first = levelUpAsks(doc, "wizard", a, "en");
-    expect(first.supported).toBe(true);
     const sig = row(first, "signatureSpells");
     expect(sig?.count).toBe(2);
     expect(sig?.options.map((o) => o.id).sort()).toEqual(["counterspell", "fireball"]);

@@ -22,14 +22,15 @@ export function Dialog({
   children: ReactNode;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const close = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     const d = ref.current;
     if (!d) return;
     if (open && !d.open) {
       d.showModal();
-      // showModal focuses the first control (the close button): a field that asked
-      // for focus gets it back.
-      d.querySelector<HTMLElement>("[data-autofocus]")?.focus();
+      // The first focus is the field that asks for it, else the ✕: never a footer
+      // button, whose focus ring would light «Annulla» like the main action (#1488).
+      (d.querySelector<HTMLElement>("[data-autofocus]") ?? close.current)?.focus();
     }
     if (!open && d.open) d.close();
     // while open, the toasts are drawn inside it (the page under it is inert)
@@ -93,6 +94,7 @@ export function Dialog({
         aside={
           <button
             type="button"
+            ref={close}
             className="f-close"
             aria-label={closeLabel}
             onClick={onClose}

@@ -376,13 +376,7 @@ export function buildRouter(NEW_UI: boolean) {
               )}
               {/* Level-up — the full-screen wizard-F flow (own route so it gets the
                 useBlocker leave-confirm + beforeunload, like creation). */}
-              {PlayScreen ? (
-                // The classic wizard takes the levels the new screen does not draw yet.
-                <Route
-                  path="/characters/:characterId/level-up/classic"
-                  element={<LevelUpWizard />}
-                />
-              ) : (
+              {!PlayScreen && (
                 <Route
                   path="/characters/:characterId/level-up"
                   element={<LevelUpWizard />}

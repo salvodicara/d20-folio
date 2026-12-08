@@ -13,7 +13,16 @@
  * Options without art (skills, tools) are chips with the same card.
  * Shared by the level-up, creation and «Scelte da completare».
  */
-import { createElement, Fragment, useMemo, useState, type ReactNode } from "react";
+import {
+  createElement,
+  Fragment,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { useTranslation } from "react-i18next";
 
 import { BlockMarkdown } from "@/components/shared/BlockMarkdown";
@@ -40,6 +49,15 @@ const CARD_ART: Partial<Record<InfoKind, ArtKind>> = {
   weapon: "equipment",
 };
 
+/** One option to pick: its id, its name, and the number it changes, if any. */
+export interface PickOption {
+  id: string;
+  label: string;
+  note?: string;
+  /** It cannot be taken now (a score already at 20): it keeps its place, greyed. */
+  disabled?: boolean;
+}
+
 export function PickGrid({
   label,
   options,
@@ -51,10 +69,14 @@ export function PickGrid({
   count,
   locale,
   searchLabel,
+  startAll,
+  fallback,
   onToggle,
 }: {
   label: string;
-  options: ReadonlyArray<{ id: string; label: string }>;
+  /** Each option; `note` is the number it changes («DES · +7 → +11», «8 → 10»),
+   *  shown under its name and read as its description. */
+  options: ReadonlyArray<PickOption>;
   picked: readonly string[];
   /** The options are spells: school art, level badge, filters. */
   spells?: boolean;
@@ -69,8 +91,20 @@ export function PickGrid({
   locale: Locale;
   /** The name filter's label for a long list that isn't spells («Cerca armi»). */
   searchLabel?: string;
+  /** Open on «Tutti»: the list is the hero's own (the spells a swap may replace). */
+  startAll?: boolean;
+  /** The art an option without its own painting wears (a subclass: its class's
+   *  crest); the feat ribbon only when none is given. */
+  fallback?: ReactNode;
   onToggle: (id: string) => void;
 }) {
+  // a borrowed painting is dimmed: a stand-in, never a highlight
+  const noArt = fallback ? (
+    <span className="f-art-stand">{fallback}</span>
+  ) : (
+    createElement(FolioFeatIcon, { "aria-hidden": true })
+  );
+  const noteId = useId();
   const { t } = useTranslation();
   const wide = useMediaQuery("(min-width: 1101px)");
   const kind: InfoKind | undefined = spells ? "spell" : info;
@@ -88,9 +122,11 @@ export function PickGrid({
   const [query, setQuery] = useState("");
   const filtering = spellRows.length > SPELL_FILTER_FROM;
   const levels = [...new Set(spellRows.map((r) => r.level))].sort((a, b) => a - b);
-  // A long list opens on its newest level (BG3's spellbook tab), «Tutti» one tap away.
+  // A long list to learn from opens on its newest level (BG3's spellbook tab), «Tutti»
+  // one tap away; the hero's own list opens on «Tutti» (D&D Beyond), so a swap offers
+  // every spell known, not only the newest level's (audit #1484).
   const [level, setLevel] = useState<number | null>(() =>
-    filtering && levels.length > 1 ? (levels.at(-1) ?? null) : null
+    filtering && !startAll && levels.length > 1 ? (levels.at(-1) ?? null) : null
   );
   const [focus, setFocus] = useState<string | null>(null);
   // A long list of other options (about 38 weapons to master) narrows by name too.
@@ -100,7 +136,7 @@ export function PickGrid({
     ? (searchLabel ?? t("common.search"))
     : t("spells.pick.search");
   // A long list narrows by name and level; the picks stay on top whatever the filter.
-  const shown = byName
+  const shown: readonly PickOption[] = byName
     ? [
         ...options.filter((o) => picked.includes(o.id)),
         ...options.filter(
@@ -149,10 +185,21 @@ export function PickGrid({
       </p>
     ) : null;
   const chipRow = (
-    <div className="f-chips" role="group" aria-label={label}>
+    <div
+      className="f-chips"
+      role="group"
+      aria-label={label}
+      // every option has its numbers: a phone lines them up as rows to compare
+      data-numbered={shown.length > 0 && shown.every((o) => o.note) ? "" : undefined}
+    >
       {shown.map((o) => (
         <span key={o.id} {...reads(o.id)}>
-          <Chip pressed={picked.includes(o.id)} onClick={() => toggle(o.id)}>
+          <Chip
+            pressed={picked.includes(o.id)}
+            description={o.note}
+            disabled={o.disabled}
+            onClick={() => toggle(o.id)}
+          >
             {o.label}
           </Chip>
         </span>
@@ -160,13 +207,13 @@ export function PickGrid({
     </div>
   );
   // BG3's spellbook: one row per spell level (T, I, II…); other kinds one row.
-  const groups: [number | null, { id: string; label: string }[]][] = spells
+  const groups: [number | null, PickOption[]][] = spells
     ? [...new Set(shown.map((o) => byId.get(o.id)?.level ?? 0))]
         .sort((a, b) => a - b)
         .map((lv) => [lv, shown.filter((o) => (byId.get(o.id)?.level ?? 0) === lv)])
     : [[null, [...shown]]];
   /** One named tile: the art, its name beside it, BG3's selected frame when picked. */
-  const slot = (o: { id: string; label: string }, inPicked = false) => {
+  const slot = (o: PickOption, inPicked = false) => {
     const on = picked.includes(o.id);
     const spell = byId.get(o.id);
     const school = SCHOOL.get(o.id);
@@ -177,6 +224,7 @@ export function PickGrid({
           className="f-slot"
           aria-pressed={on}
           aria-label={o.label}
+          aria-describedby={o.note ? `${noteId}-${o.id}` : undefined}
           // the row the card reads (BG3's highlighted entry), told apart from a pick
           data-inspected={(kind && !inPicked && o.id === inspectedId) || undefined}
           onClick={() => toggle(o.id)}
@@ -186,11 +234,7 @@ export function PickGrid({
             {spell && school ? (
               <SpellArt id={o.id} school={school} size="fill" />
             ) : (
-              <Art
-                kind={art ?? "feat"}
-                id={o.id}
-                fallback={createElement(FolioFeatIcon, { "aria-hidden": true })}
-              />
+              <Art kind={art ?? "feat"} id={o.id} fallback={noArt} />
             )}
           </span>
           {on && (
@@ -201,6 +245,11 @@ export function PickGrid({
           {/* the name at every width (critique D7): never an icon alone */}
           <span className="f-slot-n" aria-hidden="true">
             {o.label.replace(/\//g, "/\u200b")}
+            {o.note && (
+              <span id={`${noteId}-${o.id}`} className="f-slot-note">
+                {o.note}
+              </span>
+            )}
           </span>
         </button>
         {!wide && !inPicked && o.id === inspectedId && inspectCard}
@@ -222,11 +271,7 @@ export function PickGrid({
             />
           ) : CARD_ART[kind] ? (
             <span className="f-spellart" data-size="lg">
-              <Art
-                kind={CARD_ART[kind] ?? "feat"}
-                id={inspectedId}
-                fallback={createElement(FolioFeatIcon, { "aria-hidden": true })}
-              />
+              <Art kind={CARD_ART[kind] ?? "feat"} id={inspectedId} fallback={noArt} />
             </span>
           ) : null
         }
@@ -277,14 +322,10 @@ export function PickGrid({
         data-inspect={!chips && (card || (wide && kind)) ? "" : undefined}
       >
         {chips ? (
-          cap ? (
-            <div className="f-slotbook">
-              {cap}
-              {chipRow}
-            </div>
-          ) : (
-            chipRow
-          )
+          <div className="f-slotbook">
+            {cap}
+            {chipRow}
+          </div>
         ) : (
           <div className="f-slotbook" role="group" aria-label={label}>
             {cap}
@@ -337,8 +378,26 @@ function Inspect({
 }) {
   const { t } = useTranslation();
   const [full, setFull] = useState(open);
+  // The wide card scrolls inside: its cut bottom fades, so the text never just stops
+  // mid-line (audit #1487); the fade goes once the end is in view.
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !open) return;
+    const mark = () => {
+      el.dataset.more = String(el.scrollTop + el.clientHeight < el.scrollHeight - 4);
+    };
+    mark();
+    el.addEventListener("scroll", mark, { passive: true });
+    const seen = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(mark);
+    seen?.observe(el);
+    return () => {
+      el.removeEventListener("scroll", mark);
+      seen?.disconnect();
+    };
+  }, [open, card]);
   return (
-    <article className="f-lvl-inspect" aria-live="polite">
+    <article ref={ref} className="f-lvl-inspect" aria-live="polite">
       {art}
       <div>
         <h3>{tieLast(card.name)}</h3>

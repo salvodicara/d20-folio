@@ -684,13 +684,13 @@ in-game UI. Every kind shares one height (40 px; 44 on a phone), one radius (4 p
 the same text case. The plate is BG3's glass: a darker top, a peak at 44 %, a gloss break, a darker
 base.
 
-| Kind (`data-kind`)            | Rest                                                                                          | Hover (real hover only)                                       | Pressed                       | Disabled                                                     |
-| ----------------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------- | ----------------------------- | ------------------------------------------------------------ |
-| `primary`                     | our blue lit glass, 1.5 px gold rim, cream text at 600 (4.9:1 on the peak), a faint cyan glow | brighter glass, light-gold rim, cyan halo, white text (4.6:1) | dark flat glass, inset shadow | same shape, dark fill, dark-tan text (never an opacity wash) |
-| default / `ghost` (secondary) | brown pillow, brass rim, cream text                                                           | lighter pillow, gold rim                                      | the peak drops, inset shadow  | as above                                                     |
-| `quiet` (ghost)               | gold words, no plate; red when it deletes (trash icon)                                        | a faint gold wash                                             | —                             | dark-tan words                                               |
-| `danger`                      | red pillow, red rim                                                                           | brighter rim                                                  | inset shadow                  | as above                                                     |
-| `heal`                        | green pillow, green rim, pale-green text                                                      | brighter pillow, full green rim                               | inset shadow                  | as above                                                     |
+| Kind (`data-kind`)            | Rest                                                                                          | Hover (real hover only)                                       | Pressed                       | Disabled                                                                                                                             |
+| ----------------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `primary`                     | our blue lit glass, 1.5 px gold rim, cream text at 600 (4.9:1 on the peak), a faint cyan glow | brighter glass, light-gold rim, cyan halo, white text (4.6:1) | dark flat glass, inset shadow | a dark trace of its blue and gold rim, dimmed text, its reason in words beside it where the screen knows one (never an opacity wash) |
+| default / `ghost` (secondary) | brown pillow, brass rim, cream text                                                           | lighter pillow, gold rim                                      | the peak drops, inset shadow  | as above                                                                                                                             |
+| `quiet` (ghost)               | gold words, no plate; red when it deletes (trash icon)                                        | a faint gold wash                                             | —                             | dark-tan words                                                                                                                       |
+| `danger`                      | red pillow, red rim                                                                           | brighter rim                                                  | inset shadow                  | as above                                                                                                                             |
+| `heal`                        | green pillow, green rim, pale-green text                                                      | brighter pillow, full green rim                               | inset shadow                  | as above                                                                                                                             |
 
 Focus on every kind: a light-gold rim and a 2 px outline. «Danni» and «Cura» are one pair of equal
 verbs, `danger` and `heal` in the markup, each with its heart icon, neither lit: on the sheet's
@@ -740,6 +740,13 @@ above and below; a row that scrolls sideways keeps at least 4 px of block paddin
 not clipped. The sheet's status chips keep their own width on a phone (never stretched into
 button-wide bars). The glyph icons in the status chips (◉ ⚠ ✧ ✦) move to the SVG `Icon` in a later
 slice. The classic UI's badges below stay until each screen is rebuilt.
+
+A pick shows the number it changes, as D&D Beyond's ability and skill picks do (#1483): beside a
+chip's name (`.f-chip-note`) or under a tile's name (`.f-slot-note`). The number is muted, `--fs-sm`
+and tabular, and reads «before → after» («14 → 16», «DES · +7 → +11»). It is never colour-coded, and
+screen readers read it after the name. An option that cannot be taken, such as a score already at 20,
+stays in its place as a disabled chip. A pick with no painting of its own borrows its class's painting,
+dimmed so it reads as a stand-in (`.f-art-stand`).
 
 **Classic UI:**
 

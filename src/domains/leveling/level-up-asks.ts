@@ -10,16 +10,15 @@
  * choices its features and feat open, new cantrips and spells, a new class's
  * skill, and the optional swaps: a spell, a cantrip, a Fighting Style feat, a
  * Metamagic option, an invocation.
- *
- * `supported` is false for the few picks this screen does not draw yet (Spell
- * Mastery, Signature Spells): the classic wizard takes those levels.
  */
+import { classFeatureIndex } from "@/data/classes";
 import { SRD_FEATS } from "@/data/feats";
 import { getSpellById, spells as allSpells } from "@/data/spells";
 import type { AbilityCode } from "@/data/types";
 import { localizeSrd } from "@/i18n/resolver";
 import i18n from "@/i18n";
 import { featAsi } from "@/lib/feat-asi";
+import { abilityStep, atNextLevel, expertiseNote } from "@/lib/views/pick-numbers";
 import { featGateCtx } from "@/lib/feat-prereq";
 import {
   EMPTY_CHOICE_PICKS,
@@ -168,7 +167,16 @@ export interface AskRow {
   /** How many to take (0 for an optional row: the swap). */
   count: number;
   picked: readonly string[];
-  options: ReadonlyArray<{ id: string; label: string }>;
+  /** `note`: the number the option changes («8 → 10», «DES · +7 → +11»). */
+  options: ReadonlyArray<{
+    id: string;
+    label: string;
+    note?: string;
+    disabled?: boolean;
+  }>;
+  /** A class feature's choice: the class that owns it (its art stands in for the
+   *  options' own). */
+  ownerClass?: string;
   /** The options are spells: drawn as rows that say what each one is. */
   spell?: boolean;
   /** One plain line under the title (a Wizard's book picks are not prepared). */
@@ -180,6 +188,12 @@ export interface AskRow {
    * features and its always-prepared spells (BG3's and D&D Beyond's subclass detail).
    */
   reveal?: ReturnType<typeof subclassReveal>;
+  /**
+   * A pick an earlier level still owes (a Cleric 1's Divine Order on a Wizard's level):
+   * the class and level whose feature asks it. D&D Beyond lists an unfinished choice
+   * under its class.
+   */
+  owedFrom?: { classId: string; level: number };
 }
 
 export interface LevelUpAsks {
@@ -188,8 +202,6 @@ export interface LevelUpAsks {
   hpDie: number;
   rows: AskRow[];
   complete: boolean;
-  /** False when the level asks a pick this screen does not draw yet. */
-  supported: boolean;
   picks: LevelUpPicks;
 }
 
@@ -250,7 +262,17 @@ export function levelUpAsks(
       : undefined;
   const featBoost = chosenFeat ? featAsi(chosenFeat) : null;
   if (plan.needsAsi) {
-    const open = ABILITIES.filter((code) => c.abilityScores[code] < 20);
+    // D&D Beyond's ASI: each score before and after; one already at 20 keeps its
+    // place, greyed out
+    const stepped = (codes: readonly string[], step: number) =>
+      codes.map((code) => {
+        const score = c.abilityScores[code as keyof typeof c.abilityScores];
+        if (score >= 20) {
+          return { ...ability(code), note: t("levelUp.asi.atMax"), disabled: true };
+        }
+        const { before, after } = abilityStep(score, step);
+        return { ...ability(code), note: `${String(before)} → ${String(after)}` };
+      });
     // Level 19 too: «an Epic Boon feat … or another feat» (SRD 5.2.1), and Ability
     // Score Improvement is a General feat, so the +2 / +1+1 / feat choice stays.
     rows.push({
@@ -270,7 +292,7 @@ export function levelUpAsks(
         title: t("levelUp.asi.plus2"),
         count: 1,
         picked: one(a.asi.plusTwo),
-        options: open.map(ability),
+        options: stepped(ABILITIES, 2),
       });
     } else if (a.asi.mode === "plus1_1") {
       rows.push({
@@ -278,7 +300,7 @@ export function levelUpAsks(
         title: t("levelUp.asi.plus1_1"),
         count: 2,
         picked: [...one(a.asi.plusOneA), ...one(a.asi.plusOneB)],
-        options: open.map(ability),
+        options: stepped(ABILITIES, 1),
       });
     } else {
       rows.push({
@@ -298,19 +320,26 @@ export function levelUpAsks(
           title: t("levelUp.screen.featAbility", { amount: featBoost.amount }),
           count: 1,
           picked: one(a.asi.featAbility),
-          options: featBoost.abilities.map(ability),
+          options: stepped(featBoost.abilities, featBoost.amount),
         });
       }
     }
   }
 
   for (const b of plan.needsBundles ? plan.levelUpBundles : []) {
+    // A feature the hero already had asks it: an earlier level owes the pick.
+    const owned = c.features.some((f) => "srdId" in f && f.srdId === b.sourceId);
+    const from = owned ? classFeatureIndex.get(b.sourceId) : undefined;
     rows.push({
       key: `bundle:${b.bundleKey}`,
       title: localizeText(b.label, locale),
       count: 1,
       picked: one(a.bundlePicks[b.bundleKey] ?? null),
       options: b.options.map((o) => ({ id: o.id, label: localizeText(o.label, locale) })),
+      ...(from ? { owedFrom: { classId: from.class, level: from.level } } : {}),
+      ...(classFeatureIndex.get(b.sourceId)?.class
+        ? { ownerClass: classFeatureIndex.get(b.sourceId)?.class }
+        : {}),
     });
   }
   if (plan.needsFightingStyle) {
@@ -334,7 +363,13 @@ export function levelUpAsks(
       title: t("levelUp.chooseExpertise", { n: expertiseCount }),
       count: expertiseCount,
       picked: a.expertise,
-      options: plan.expertiseEligible.map((id) => ({ id, label: t(`skills.${id}`) })),
+      help: t("levelUp.expertiseDoubles"),
+      options: plan.expertiseEligible.map((id) => ({
+        id,
+        label: t(`skills.${id}`),
+        // read at the new level: its proficiency bonus may have risen
+        note: expertiseNote(atNextLevel(doc, classId), id, t),
+      })),
     });
   }
   const masteredAlready = plan.advancingEntry?.weaponMasteries ?? [];
@@ -835,7 +870,6 @@ export function levelUpAsks(
     hpDie,
     rows,
     complete,
-    supported: true,
     picks,
   };
 }
