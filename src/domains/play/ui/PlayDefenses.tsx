@@ -28,6 +28,8 @@ import { useCharacterStore } from "@/stores/characterStore";
 import type { CharacterDoc, SessionDefenseKind } from "@/types/character";
 import { Button, Chip, Icon } from "@/ui";
 
+import { PlayManageDefenses } from "./PlayManageDefenses";
+
 /** The kind chips reuse the app's one word for each defense. */
 const KIND_LABEL = {
   resistance: "common.resistance",
@@ -56,6 +58,7 @@ export function PlayDefenses({ doc, locale }: { doc: CharacterDoc; locale: Local
   const views = defenseKindViews(doc);
   const slots = choiceResistanceView(doc);
   const [adding, setAdding] = useState(false);
+  const [managing, setManaging] = useState(false);
   const label = (kind: SessionDefenseKind, id: string) =>
     kind === "conditionImmunity" ? conditionLabel(id, locale) : t(`srd.damage_${id}`);
   const chosen = new Set<string>(slots.flatMap((s) => s.picked));
@@ -124,8 +127,18 @@ export function PlayDefenses({ doc, locale }: { doc: CharacterDoc; locale: Local
               <Icon name="u-add" />
               {t("common.add")}
             </Chip>
+            <Button kind="quiet" aria-haspopup="dialog" onClick={() => setManaging(true)}>
+              {t("play.defense.manage")}
+            </Button>
           </div>
         ))}
+      {managing && (
+        <PlayManageDefenses
+          doc={doc}
+          locale={locale}
+          onClose={() => setManaging(false)}
+        />
+      )}
     </div>
   );
 }

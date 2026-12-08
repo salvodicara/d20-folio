@@ -462,6 +462,10 @@
       "remove": "Togli {{name}}",
       "addTitle": "Difesa temporanea",
       "addHelp": "Da una pozione o un incantesimo: finisce quando la togli, senza toccare il personaggio.",
+      "manage": "Gestisci difese",
+      "manageHelp": "Queste restano al personaggio. Per una pozione o un incantesimo usa Aggiungi sotto Difese.",
+      "from": "da {{source}}",
+      "toast": "Difese aggiornate: {{name}}",
       "repick": {
         "short-or-long-rest": "{{source}}, scegli di nuovo il tipo dopo ogni Riposo Breve o Lungo.",
         "long-rest": "{{source}}, scegli di nuovo il tipo dopo ogni Riposo Lungo.",
