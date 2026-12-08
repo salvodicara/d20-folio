@@ -31,7 +31,7 @@ type GrantKind = Grant["type"];
 type Piece = "rule" | "activity" | "status" | "resource" | "choice";
 
 /**
- * Kinds without a compiler case today (2026-12-08: 76 of 161), each with its piece and
+ * Kinds without a compiler case today (2026-12-08: 67 of 161), each with its piece and
  * why. Each one is still read by bespoke code (`AggregatedGrants` fields, choice
  * collectors, actions, resources, statuses). This list may only shrink: never add a kind
  * here, give it a case in `compileGrant` instead.

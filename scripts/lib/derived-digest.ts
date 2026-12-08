@@ -240,7 +240,8 @@ const ROLL_ROWS = [
  * components waived, familiar forms, casting in a form, Metamagic per spell, ritual
  * casting, the HP floor a lit state holds, companion and familiar upgrades, an
  * effect copied to a second target, healing yourself when you heal another, spell
- * damage on a miss or a save, a cantrip's push, a bound weapon, and defense notes.
+ * damage on a miss or a save, a cantrip's push, a bound weapon, defense notes, the
+ * AC formula candidates (with their source and state) and the Medium armor DEX cap.
  * A moved passive rule shows here (#1534).
  */
 const GRANT_ROWS = [
@@ -259,7 +260,12 @@ const GRANT_ROWS = [
   "cantripEffectRiders",
   "weaponBindings",
   "defenseNotes",
+  "acFormulas",
+  "mediumArmorDexCap",
 ] as const;
+
+/** Passive rows the aggregate holds only when a grant gives them: the Hit Die floor. */
+const OPTIONAL_GRANT_ROWS = ["hitDieFloor"] as const;
 
 export type SheetDigest =
   | { sheet: string; sections: Record<Section, string> }
@@ -385,6 +391,7 @@ export function derivedSections(
     if (!(row in aggregate)) throw new TypeError(`the aggregate has no ${row}`);
     sections.grants[row] = aggregate[row];
   }
+  for (const row of OPTIONAL_GRANT_ROWS) sections.grants[row] = aggregate[row] ?? null;
   const actions = engine.resolveActions(doc);
   const isAttack = (a: { summary: RawMap }) => typeof a.summary.attackBonus === "number";
   sections.attacks.rows = actions.filter(isAttack);
