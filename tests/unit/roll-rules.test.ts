@@ -762,6 +762,43 @@ describe("roll rules: spell and cantrip damage and healing compile to clauses", 
     ).toEqual(["spell-cast:component-waiver", "spell-cast:component-waiver"]);
   });
 
+  it("a granted Unarmed Strike die is a clause on the unarmed strike, with its source", () => {
+    expect(
+      compileGrant({ type: "unarmed-strike-die", die: "1d6", damageType: "bludgeoning" })
+    ).toEqual([
+      {
+        op: "clause",
+        target: "unarmed-strike:die",
+        die: "1d6",
+        damageType: "bludgeoning",
+      },
+    ]);
+    const out = evaluateGrants([
+      source("tavern-brawler", [
+        { type: "unarmed-strike-die", die: "1d4", damageType: "bludgeoning" },
+      ]),
+      source("alter-self", [
+        {
+          type: "unarmed-strike-die",
+          die: "1d6",
+          damageType: "slashing",
+          attackAbility: "spellcasting",
+          damageAbility: "spellcasting",
+        },
+      ]),
+    ]);
+    expect(out.unarmedStrikeDice).toEqual([
+      { die: "1d4", damageType: "bludgeoning", sourceId: "tavern-brawler" },
+      {
+        die: "1d6",
+        attackAbility: "spellcasting",
+        damageAbility: "spellcasting",
+        damageType: "slashing",
+        sourceId: "alter-self",
+      },
+    ]);
+  });
+
   it("casting in a form is a clause on spell casting, read back with its source", () => {
     expect(
       compileGrant({
