@@ -33,6 +33,7 @@ import { HelpedCheck } from "@/domains/combat/ui/HelpedCheck";
 import { NextAttackNotes } from "@/domains/combat/ui/NextAttackNote";
 import { PlaySpeciesChoices } from "@/domains/play/ui/PlaySpeciesChoices";
 import { PlayRest } from "@/domains/play/ui/PlayRest";
+import { PlayShare } from "@/domains/play/ui/PlayShare";
 import { PlaySnapshots } from "@/domains/play/ui/PlaySnapshots";
 import { PlayTime } from "@/domains/play/ui/PlayTime";
 import { PlayRight } from "@/domains/play/ui/PlayRight";
@@ -171,6 +172,7 @@ export function PlaySheet({
   // export): its saved copies, and the sheet as a PDF or a file
   const uid = useAuthStore((st) => st.user?.uid);
   const [snapshotsOpen, setSnapshotsOpen] = useState(false);
+  const [sharing, setSharing] = useState(false);
   const sheetExport = useSheetExport();
   const owner = !!doc && doc.id === characterId && !readonly && !!uid;
   const sheetActions: PageMenuAction[] = [
@@ -189,6 +191,12 @@ export function PlaySheet({
             label: t("snapshots.title"),
             icon: "u-time" as const,
             onSelect: () => setSnapshotsOpen(true),
+          },
+          // D&D Beyond's sheet menu: share, beside the exports
+          {
+            label: t("common.share"),
+            icon: "u-link" as const,
+            onSelect: () => setSharing(true),
           },
           {
             label: t("roster.exportPdf"),
@@ -349,6 +357,7 @@ export function PlaySheet({
           {passing && (
             <PlayTime doc={doc} locale={locale} onClose={() => setPassing(false)} />
           )}
+          {uid && !readonly && sharing && <PlayShare onClose={() => setSharing(false)} />}
           {uid && !readonly && snapshotsOpen && (
             <PlaySnapshots
               uid={uid}
