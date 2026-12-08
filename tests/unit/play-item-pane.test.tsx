@@ -137,6 +137,37 @@ describe("the item pane", () => {
     expect(fact("Damage (two-handed)")).toBe("1d8−1 Bludgeoning");
     // the two-handed die is already a row of its own
     expect(fact("Properties")).toBe("Simple, Versatile");
+    // each property opens its rule, as the classic sheet's chips do
+    for (const term of ["Simple", "Versatile"]) {
+      expect(
+        screen.getByRole("button", { name: term }).getAttribute("aria-haspopup")
+      ).toBe("dialog");
+    }
+  });
+
+  it("armor that hampers Stealth says so; a charged item counts its charges", () => {
+    const fact = (label: string) =>
+      screen.getByText(label, { selector: "dt" }).nextElementSibling?.textContent;
+    const base = itemNamed(/torch/i);
+    const { unmount } = render(
+      <PlayItemPane
+        item={{ ...base, stealthDisadvantage: true }}
+        locale="en"
+        readonly
+        onClose={() => undefined}
+      />
+    );
+    expect(fact("Stealth")).toBe("Disadvantage");
+    unmount();
+    render(
+      <PlayItemPane
+        item={{ ...base, line: { kind: "charges", current: 3, max: 7 } }}
+        locale="en"
+        readonly
+        onClose={() => undefined}
+      />
+    );
+    expect(fact("Charges")).toBe("3/7");
   });
 
   it("armor and a potion name their number: Armor Class, healing", () => {

@@ -14,11 +14,13 @@
  *
  * Both write through the shared inventory moves, the same ones the classic sheet uses.
  */
-import { useState, type ReactNode } from "react";
+import { Fragment, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
 import { highlightRulesText } from "@/components/shared/highlightRulesText";
 import { InlineMarkdown } from "@/components/shared/InlineMarkdown";
+import { RuleWord } from "@/components/shared/RuleWord";
+import { weaponChipTerm } from "@/components/shared/weapon-chip-term";
 import { signed } from "@/domains/creation/creation-view";
 import type { PlayInventoryView, PlayItem } from "@/domains/play/play-inventory-view";
 import {
@@ -28,6 +30,7 @@ import {
   toggleEquipped,
 } from "@/features/character/inventory-commands";
 import type { Locale } from "@/lib/locale";
+import type { WeaponChipVM } from "@/lib/views/weapon-facts-view";
 import { formatWeight } from "@/lib/utils";
 import { Button, Chip, Dialog, Field, Stepper } from "@/ui";
 
@@ -67,8 +70,23 @@ export function PlayItemPane({
   const several = item.quantity > 1;
   const damageOf = (dice: string) =>
     attack ? `${dice} ${t(`srd.damage_${attack.damageType}`)}` : dice;
-  // a fact whose words are rules terms (a property, a mastery) opens their gloss
-  const terms = highlightRulesText(locale, { tappable: true });
+  // each property and mastery opens its rule (the classic sheet's glossed chips)
+  const glossed = (chips: WeaponChipVM[]) =>
+    chips.map((chip, i) => {
+      const term = weaponChipTerm(chip);
+      return (
+        <Fragment key={`${chip.kind}:${chip.label}`}>
+          {i > 0 && ", "}
+          {term ? (
+            <RuleWord term={term} title={chip.label}>
+              {chip.label}
+            </RuleWord>
+          ) : (
+            chip.label
+          )}
+        </Fragment>
+      );
+    });
   const facts: [label: string, value: ReactNode][] = [];
   if (attack) {
     facts.push([
@@ -86,12 +104,15 @@ export function PlayItemPane({
     } else {
       facts.push([t("equipment.damage"), damageOf(attack.damage)]);
     }
-    const properties = [attack.category, ...attack.properties].filter(Boolean);
+    const properties = [
+      ...(attack.category ? [attack.category] : []),
+      ...attack.properties,
+    ];
     if (properties.length > 0) {
-      facts.push([t("equipment.properties"), terms(properties.join(", "))]);
+      facts.push([t("equipment.properties"), glossed(properties)]);
     }
     if (attack.mastery.length > 0) {
-      facts.push([t("play.hit.mastery"), terms(attack.mastery.join(", "))]);
+      facts.push([t("play.hit.mastery"), glossed(attack.mastery)]);
     }
   }
   // anything else names its one number at the table
