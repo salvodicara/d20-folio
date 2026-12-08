@@ -8,7 +8,15 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 vi.mock("@/lib/firebase", () => ({}));
-import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 
 import { playLeftView } from "@/domains/play/play-left-view";
@@ -80,6 +88,18 @@ describe("giving a spent use back", () => {
     expect(slot1()).toBe(0);
     expect(useUndoStore.getState().undo()).toBe(true);
     expect(slot1()).toBe(1);
+  });
+
+  it("the last one back fills the pool: the «+» goes and focus stays on the row", async () => {
+    render(<Left />);
+    fireEvent.click(screen.getByRole("button", { name: /^Level 1 slots/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Restore: Level 1 slots" }));
+    expect(screen.queryByRole("button", { name: "Restore: Level 1 slots" })).toBeNull();
+    await waitFor(() =>
+      expect(document.activeElement).toBe(
+        screen.getByRole("button", { name: /^Level 1 slots/ })
+      )
+    );
   });
 
   it("a read-only sheet has no «Restore»", () => {
