@@ -507,6 +507,10 @@
       "addsDamage": "+1{{die}} danni",
       "addsAttack": "+1{{die}} al tiro per colpire"
     },
+    "armed": {
+      "onToast": "{{name}}: attivo",
+      "offToast": "{{name}}: disattivato"
+    },
     "aura": {
       "source": "Aura di {{name}}",
       "chip": "Aura di {{name}} +{{bonus}}",
