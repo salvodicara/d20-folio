@@ -44,14 +44,16 @@ function renderRest() {
 describe("PlayRest: the Hit Dice tiles", () => {
   it("says what a tap does", () => {
     renderRest();
-    expect(screen.getByText(/Tap a die, then type what you rolled/)).toBeTruthy();
+    expect(
+      screen.getByText(/^Tap a die, then type what you rolled\. \d+ of \d+ available\.$/)
+    ).toBeTruthy();
   });
 
   it("each die shows the effective Constitution it adds", () => {
     renderRest();
     const tiles = document.querySelectorAll(".f-rest-dice > *");
     expect(tiles.length).toBeGreaterThan(0);
-    for (const tile of tiles) expect(tile.textContent).toMatch(/^d\d+\+4$/);
+    for (const tile of tiles) expect(tile.textContent).toMatch(/^d\d+Constitution \+4$/);
   });
 
   it("a picked die shows where the Hit Points go before the roll is typed", () => {
@@ -59,8 +61,12 @@ describe("PlayRest: the Hit Dice tiles", () => {
     const die = document.querySelector<HTMLElement>(".f-rest-dice > *");
     if (!die) throw new Error("no Hit Die tile");
     fireEvent.click(die);
+    // the lowest and highest one die can restore: d8 + 4 (effective CON) is 5 to 12
+    const from = doc.session.hp.current;
     expect(
-      screen.getByText(`Hit Points ${String(doc.session.hp.current)} → …`)
+      screen.getByText(
+        `Hit Points ${String(from)} → ${String(from + 5)}–${String(from + 12)}`
+      )
     ).toBeTruthy();
   });
 });

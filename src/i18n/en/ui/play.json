@@ -97,7 +97,7 @@
       "shortTitle": "Short rest · 1 hour",
       "longTitle": "Long rest · 8 hours",
       "spend": "Spend Hit Point Dice",
-      "tapHint": "Tap a die, then type what you rolled.",
+      "tapHint": "Tap a die, then type what you rolled. {{available}} of {{total}} available.",
       "hpPreview": "Hit Points {{from}} → {{to}}",
       "alsoRecover": "You also recover",
       "onWaking": "When you wake",

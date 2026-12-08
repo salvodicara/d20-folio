@@ -133,9 +133,11 @@ export function PlayCompanions({ doc, locale }: { doc: CharacterDoc; locale: Loc
                       type="button"
                       className="f-row-t f-row-open"
                       aria-expanded={open}
+                      aria-controls={`${key}-rules`}
                       onClick={() => toggle(key)}
                     >
                       {a.name}
+                      <Icon name="u-expand" />
                     </button>
                   ) : (
                     <div className="f-row-t">{a.name}</div>
@@ -144,9 +146,6 @@ export function PlayCompanions({ doc, locale }: { doc: CharacterDoc; locale: Loc
                   <div className="f-row-s f-act-m">
                     {`${signed(a.hit)}\u00a0· ${a.damage}`}
                   </div>
-                  {a.rider && open && (
-                    <div className="f-row-s f-act-rider">{a.rider}</div>
-                  )}
                 </div>
                 <span className="f-act-c">{localeDistance(a.reachFt, locale)}</span>
                 <span className="f-act-c">{signed(a.hit)}</span>
@@ -158,6 +157,11 @@ export function PlayCompanions({ doc, locale }: { doc: CharacterDoc; locale: Loc
                 >
                   {t("combat.attack")}
                 </Button>
+                {a.rider && open && (
+                  <div id={`${key}-rules`} className="f-row-s f-act-rider">
+                    {a.rider}
+                  </div>
+                )}
               </div>
             );
           })}

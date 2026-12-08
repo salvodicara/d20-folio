@@ -97,7 +97,7 @@
       "shortTitle": "Riposo breve · 1 ora",
       "longTitle": "Riposo lungo · 8 ore",
       "spend": "Spendi i Dadi Vita",
-      "tapHint": "Tocca un dado, poi scrivi il risultato.",
+      "tapHint": "Tocca un dado, poi scrivi il risultato. {{available}} di {{total}} disponibili.",
       "hpPreview": "Punti ferita {{from}} → {{to}}",
       "alsoRecover": "Recuperi anche",
       "onWaking": "Al risveglio",

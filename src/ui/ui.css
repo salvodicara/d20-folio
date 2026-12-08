@@ -2938,6 +2938,25 @@
 .fui .f-row-main > .f-act-m {
   display: none;
 }
+/* a companion attack's rules, opened from its name: a full-width line under the row
+   (as the feed pick), its name a 44 px target with the features' turning chevron */
+.fui .f-act > .f-act-rider {
+  grid-column: 1 / -1;
+  margin: 0 0 8px;
+}
+.fui .f-act button.f-row-open[aria-expanded] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+.fui .f-act button.f-row-open[aria-expanded] > .f-ic {
+  flex: none;
+  color: var(--muted);
+}
+.fui .f-act button.f-row-open[aria-expanded="true"] > .f-ic {
+  transform: rotate(180deg);
+}
 .fui .f-playbook-h[aria-expanded="true"] .f-ic:last-child {
   transform: rotate(180deg);
 }
@@ -4405,13 +4424,6 @@
 }
 .fui .f-rest-dice > .f-choice[data-tile] {
   min-height: 56px;
-}
-/* each die says what it adds to its roll: «d8» over «+2» (D&D Beyond's short rest) */
-.fui .f-rest-con {
-  display: block;
-  font-size: var(--fs-sm);
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
 }
 /* a link inside a sentence (the advice line's «riposo breve»): the words, underlined */
 .fui .f-link {
