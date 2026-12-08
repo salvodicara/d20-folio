@@ -157,6 +157,16 @@ export interface SpellDamageTypeClauseRule {
   scope: SpellScope;
 }
 
+/** The character's spells still deal half damage on a miss or a successful save. */
+export interface SpellDamageOutcomeClauseRule {
+  op: "clause";
+  target: "roll:spell-damage:outcome";
+  scope: SpellScope;
+  cantripOnly: boolean;
+  damageOnMiss?: "half";
+  damageOnSave?: "half";
+}
+
 /** The character casts these spells without the waived components. */
 export interface ComponentWaiverClauseRule {
   op: "clause";
@@ -275,6 +285,7 @@ export interface MaximizeHealingClauseRule {
 export type RollClauseRule =
   | SpellDamageBonusClauseRule
   | SpellDamageTypeClauseRule
+  | SpellDamageOutcomeClauseRule
   | ComponentWaiverClauseRule
   | FormCastingClauseRule
   | ZeroHpFloorClauseRule
@@ -319,6 +330,7 @@ type RollGrant = GrantOf<
   | "save-damage-rule"
   | "spell-damage-bonus"
   | "spell-damage-type-override"
+  | "spell-damage-outcome"
   | "component-waiver"
   | "form-casting"
   | "zero-hp-floor"
@@ -478,6 +490,17 @@ export function compileRollGrant(
           target: "roll:spell-damage:type-override",
           toType: grant.toType,
           scope: grant.scope ?? "all",
+        },
+      ];
+    case "spell-damage-outcome":
+      return [
+        {
+          op: "clause",
+          target: "roll:spell-damage:outcome",
+          scope: grant.scope ?? "all",
+          cantripOnly: grant.cantripOnly ?? false,
+          ...(grant.damageOnMiss ? { damageOnMiss: grant.damageOnMiss } : {}),
+          ...(grant.damageOnSave ? { damageOnSave: grant.damageOnSave } : {}),
         },
       ];
     case "component-waiver":
@@ -734,6 +757,7 @@ export interface RollRows<Text> {
   saveDamageRules: SaveDamageRow[];
   spellDamageBonuses: Fields<SpellDamageBonusClauseRule>[];
   spellDamageTypeOverrides: Fields<SpellDamageTypeClauseRule>[];
+  spellDamageOutcomes: Fields<SpellDamageOutcomeClauseRule>[];
   componentWaivers: Fields<ComponentWaiverClauseRule>[];
   /** One row per source: the form it lets the character cast in. */
   formCasting: FormCastingRow[];
@@ -760,6 +784,7 @@ export interface RollRows<Text> {
 const SPELL_ROWS = {
   "spell-damage:bonus": "spellDamageBonuses",
   "spell-damage:type-override": "spellDamageTypeOverrides",
+  "spell-damage:outcome": "spellDamageOutcomes",
   "spell-cast:component-waiver": "componentWaivers",
   "cantrip-damage:bonus": "cantripDamageBonuses",
   "cantrip:range-bonus": "cantripRangeBonuses",
@@ -803,6 +828,7 @@ export function rollRows<Text>(
     saveDamageRules: [],
     spellDamageBonuses: [],
     spellDamageTypeOverrides: [],
+    spellDamageOutcomes: [],
     componentWaivers: [],
     formCasting: [],
     zeroHpFloors: [],

@@ -31,7 +31,7 @@ type GrantKind = Grant["type"];
 type Piece = "rule" | "activity" | "status" | "resource" | "choice";
 
 /**
- * Kinds without a compiler case today (2026-12-08: 76 of 161), each with its piece and
+ * Kinds without a compiler case today (2026-12-08: 75 of 161), each with its piece and
  * why. Each one is still read by bespoke code (`AggregatedGrants` fields, choice
  * collectors, actions, resources, statuses). This list may only shrink: never add a kind
  * here, give it a case in `compileGrant` instead.
@@ -167,10 +167,6 @@ const NOT_COMPILED_YET = {
   "scoped-extra-spell-slot": [
     "resource",
     "an extra one-use spell slot for a scope, with its own recovery",
-  ],
-  "spell-damage-outcome": [
-    "rule",
-    "grammar: half damage on a miss or a save, a new spell-damage clause",
   ],
   "spell-slot-tracker-recovery": [
     "resource",
