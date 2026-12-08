@@ -31,6 +31,7 @@ import {
   type IgnoreResistanceTarget,
   type RollClauseRule,
 } from "./roll-rules";
+import { compileSheetNumberGrant, type SheetNumberTarget } from "./sheet-number-kinds";
 
 /** The sense kinds, in display order (the i18n coverage guard reads this list). */
 export const SENSE_KINDS = [
@@ -50,6 +51,7 @@ export type MoveMode = "fly" | "swim" | "climb" | "burrow";
 
 /** What a rule modifies. Grows one family at a time. */
 export type RuleTarget =
+  | SheetNumberTarget
   | `sense:${SenseKind}`
   /** The sense works at any distance the character can see (See Invisibility). */
   | `sense:${SenseKind}:unlimited`
@@ -491,6 +493,8 @@ export function compileGrant(grant: Grant): Rule[] | null {
     case "heal-bonus":
     case "maximize-spell-healing":
       return compileRollGrant(grant);
+    case "unarmed-strike-damage-type-option":
+      return compileSheetNumberGrant(grant);
     default:
       return null;
   }
