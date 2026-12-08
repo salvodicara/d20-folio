@@ -114,3 +114,29 @@ describe("turnBarView", () => {
     expect(reaction).toMatchObject({ used: 1, state: "spent", spentNames: [] });
   });
 });
+
+describe("turnBarView: what a condition forbids (#1478)", () => {
+  it("an Incapacitated hero with Speed 0 has every slot blocked, in a fight or not", () => {
+    const forbids = {
+      slots: new Set(["action", "bonus", "reaction"] as const),
+      speedZero: true,
+    };
+    for (const mode of ["combat", "exploration"] as const)
+      expect(turnBarView(turn({ mode, forbids })).map((s) => s.state)).toEqual([
+        "blocked",
+        "blocked",
+        "blocked",
+        "blocked",
+      ]);
+  });
+
+  it("a blocked Reaction leaves the rest open", () => {
+    const forbids = { slots: new Set(["reaction"] as const), speedZero: false };
+    expect(turnBarView(turn({ forbids })).map((s) => s.state)).toEqual([
+      "open",
+      "open",
+      "blocked",
+      "open",
+    ]);
+  });
+});

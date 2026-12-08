@@ -931,6 +931,9 @@ export interface ResolvedAction {
   /** A once-per-turn free action whose next use this turn takes another action:
    *  that action's id (a second object interaction is the Utilize action). */
   repeatUseCosts?: string;
+  /** A free use that rides on the turn's action or move (an object interaction): with
+   *  neither (Unconscious: no action, Speed 0) a condition blocks it too. */
+  ridesOnActionOrMove?: true;
   /** The use names a creature even with nothing to resolve (Help): the optional
    *  "On whom?" step tags the log line with the pick. */
   namesTarget?: true;
@@ -1563,6 +1566,8 @@ export const BASE_ACTIONS: ReadonlyArray<{
   hasTrigger?: true;
   /** The action a second use this turn takes (see `ResolvedAction.repeatUseCosts`). */
   repeatUseCosts?: string;
+  /** See `ResolvedAction.ridesOnActionOrMove`. */
+  ridesOnActionOrMove?: true;
   /** The condition the action is offered under; absent = always on the board. */
   whileCondition?: string;
 }> = [
@@ -1634,6 +1639,7 @@ export const BASE_ACTIONS: ReadonlyArray<{
     id: "base-object-interaction",
     type: "free",
     repeatUseCosts: "base-utilize",
+    ridesOnActionOrMove: true,
   },
   {
     // RA-04 — 2024 Unarmed Strike option: the target makes a Strength or
@@ -8874,6 +8880,7 @@ function resolveTemporaryHpActions(
           }
         : {}),
       ...(ba.repeatUseCosts ? { repeatUseCosts: ba.repeatUseCosts } : {}),
+      ...(ba.ridesOnActionOrMove ? { ridesOnActionOrMove: true as const } : {}),
       costsSlot: false,
       pinned: pinnedSet.has(ba.id),
       defaultPinned: false,

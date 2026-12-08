@@ -12,7 +12,11 @@ import { reactionExtrasView } from "@/domains/play/reactions-resistance-view";
 import { ActionIcon } from "@/domains/play/ui/ActionIcon";
 import { useTurnEconomy } from "@/features/character/center/useTurnEconomy";
 import { useSheetReadonly } from "@/hooks/useSheetReadonly";
+import { effectiveConditions } from "@/lib/aggregate-character";
+import { resolveConditionEffects } from "@/lib/condition-effects";
+import { conditionFactsFor } from "@/lib/condition-sources";
 import type { Locale } from "@/lib/locale";
+import { conditionLabel } from "@/lib/views/tracker-view";
 import { offListReactionAction } from "@/lib/views/off-list-reaction";
 import { useCharacterStore } from "@/stores/characterStore";
 import { useCombatStore } from "@/stores/combatStore";
@@ -54,20 +58,33 @@ export function ReadiedNote({ locale }: { locale: Locale }) {
   );
 }
 
-/** «Altra reazione», the last row of the Reactions group. */
-export function OtherReactionRow() {
+/** «Altra reazione», the last row of the Reactions group. A condition that forbids
+ *  the Reaction (Unconscious) dims it with its name, as on the other reaction rows:
+ *  still tappable, the table decides. */
+export function OtherReactionRow({ locale }: { locale: Locale }) {
   const { t } = useTranslation();
   const readonly = useSheetReadonly();
   const turn = useReactionTurn();
   const { executeAction } = useTurnEconomy();
+  const doc = useCharacterStore((s) => s.character);
   const action = useMemo(() => offListReactionAction(t), [t]);
   const name = t("combat.otherReactionName");
+  const facts = doc ? conditionFactsFor(doc) : null;
+  const blocking =
+    doc && facts
+      ? effectiveConditions(doc).find((id) =>
+          resolveConditionEffects([id], facts).blockedSlots.has("reaction")
+        )
+      : undefined;
   return (
-    <div className="f-act">
+    <div className="f-act" data-blocked={blocking ? true : undefined}>
       <ActionIcon icon={{ kind: "base", id: "other-reaction" }} />
       <div className="f-row-main">
         <div className="f-row-t">{name}</div>
         <div className="f-row-s">{t("combat.otherReactionGloss")}</div>
+        {blocking && !turn.reactionUsed && (
+          <div className="f-row-s f-act-why">{conditionLabel(blocking, locale)}</div>
+        )}
       </div>
       <span className="f-act-c" />
       <span className="f-act-c" />
@@ -76,6 +93,7 @@ export function OtherReactionRow() {
         <Button
           kind="ghost"
           disabled={turn.reactionUsed}
+          data-dim={(blocking && !turn.reactionUsed) || undefined}
           aria-label={`${turn.reactionUsedId === action.id ? t("combat.used") : t("combat.markReactionUsed")}: ${name}`}
           onClick={() => executeAction(action)}
         >

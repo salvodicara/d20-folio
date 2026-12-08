@@ -100,14 +100,29 @@ export function isActionDepleted(
   return false;
 }
 
+/** A free use that rides on the action or the move, with neither left this turn. */
+export function ridesOnNothing(
+  action: { ridesOnActionOrMove?: true },
+  blockedSlots: ReadonlySet<GatedSlot>,
+  speedZero: boolean
+): boolean {
+  return action.ridesOnActionOrMove === true && blockedSlots.has("action") && speedZero;
+}
+
 export function actionRowFacts(
   character: CharacterDoc,
   action: CombatAction,
-  blockedSlots: ReadonlySet<GatedSlot>
+  blockedSlots: ReadonlySet<GatedSlot>,
+  /** Speed is 0 (`ResolvedConditionEffects.speedZero`). */
+  speedZero = false
 ): ActionRowFacts {
   const depleted = isActionDepleted(character, action);
-  // A free action is never condition-blocked (it has no gated slot).
-  const conditionBlocked = action.type !== "free" && blockedSlots.has(action.type);
+  // A free action has no gated slot; one that rides on the action or the move
+  // (an object interaction) is blocked when both are gone.
+  const conditionBlocked =
+    action.type === "free"
+      ? ridesOnNothing(action, blockedSlots, speedZero)
+      : blockedSlots.has(action.type);
   return {
     group: actionGroup(action.type),
     ritual: executionFor(action, true)?.ritual === true,
