@@ -9,6 +9,8 @@ import { Art, Chip } from "@/ui";
  *  and a tap on the HP for «Danni e cure» (D&D Beyond's tracker). */
 export interface FightLineDm {
   hp: { current: number; max: number };
+  /** The line's Armor Class as the DM reads it (a hidden monster's too); none if mixed. */
+  ac?: number | null;
   label: string;
   onHp: () => void;
   /** A monster line: a tap on its initiative edits it (D&D Beyond's tracker). */
@@ -32,6 +34,7 @@ export function FightLine({
 }) {
   const { t } = useTranslation();
   const hp = dm?.hp ?? row.hp;
+  const ac = dm ? (dm.ac ?? null) : row.ac;
   const share = hp && hp.max > 0 ? hp.current / hp.max : 1;
   const bandLabel = (band: FightRow["bands"][number]["band"]) =>
     band === "down"
@@ -82,6 +85,15 @@ export function FightLine({
             <span className="f-count">{"\u00a0×\u2060" + String(row.count)}</span>
           )}
         </div>
+        {/* whose turn it is, or who must roll: one tag under the name on every screen
+            (D&D Beyond's and Foundry's trackers mark the active line the same way) */}
+        {(row.current || row.mustRoll) && (
+          <div className="f-fight-tag">
+            <span className={row.current ? "f-now" : "f-must"}>
+              {row.current ? t("fight.now") : t("fight.mustRoll")}
+            </span>
+          </div>
+        )}
         {worst && (
           <div className="f-row-s" data-band={worst}>
             {row.bands
@@ -107,11 +119,10 @@ export function FightLine({
         )}
         {action && <div className="f-fight-act">{action}</div>}
       </div>
-      <span className="f-fight-state">
-        {row.current && <span className="f-now">{t("fight.now")}</span>}
-        {row.mustRoll && <span className="f-must">{t("fight.mustRoll")}</span>}
-      </span>
       <span className="f-fight-hpcol">
+        {ac !== null && (
+          <span className="f-fight-ac">{`${t("stats.ac")} ${String(ac)}`}</span>
+        )}
         {value &&
           (dm?.onHp ? (
             <button

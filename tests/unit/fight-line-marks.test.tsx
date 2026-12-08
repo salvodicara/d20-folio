@@ -17,6 +17,7 @@ const ogre: FightRow = {
   current: false,
   mustRoll: false,
   hp: { current: 40, max: 59, temp: 0 },
+  ac: null,
   bands: [{ band: "healthy", count: 1 }],
   chips: [],
   art: null,

@@ -182,6 +182,7 @@
       "deleteBody": "Esce dai tuoi mostri. Le creature già in uno scontro restano.",
       "savedDone": "Salvato nei tuoi mostri: {{name}}",
       "deletedDone": "Eliminato: {{name}}"
-    }
+    },
+    "moreActions": "Altre azioni dello scontro"
   }
 }

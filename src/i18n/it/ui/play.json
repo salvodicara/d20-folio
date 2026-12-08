@@ -444,7 +444,8 @@
     "pip": {
       "gathering": "Iniziativa: tira",
       "mine": "Round {{round}} · tocca a te",
-      "theirs": "Round {{round}} · {{name}}"
+      "theirs": "Round {{round}} · {{name}}",
+      "rollShort": "Tira!"
     },
     "roll": {
       "surprised": "Sorpreso",

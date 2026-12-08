@@ -46,6 +46,8 @@ export function CombatPipBody({ status }: { status: GlobalCombat }) {
         )}
       </span>
       <span className="f-pip-t">{label}</span>
+      {/* #1502: on a phone the full label is hidden; a roll still owed keeps a word */}
+      {status.gathering && <span className="f-pip-short">{t("play.pip.rollShort")}</span>}
     </Link>
   );
 }
