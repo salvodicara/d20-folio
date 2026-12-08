@@ -137,3 +137,21 @@ describe("creation: equipment and scores, named", () => {
     expect(screen.getAllByText(/^Coins only · \d+ gp$/).length).toBeGreaterThan(0);
   });
 });
+
+describe("creation: a waiting «Next» stays reachable and says what is owed", () => {
+  it("is focusable (aria-disabled, never disabled) and described by the owed hint", () => {
+    toSpecies();
+    fireEvent.click(next());
+    fireEvent.click(screen.getByRole("button", { name: /^Elf/ }));
+    const button = next();
+    expect(button.getAttribute("aria-disabled")).toBe("true");
+    expect(button.hasAttribute("disabled")).toBe(false);
+    const id = button.getAttribute("aria-describedby");
+    expect(id).toBeTruthy();
+    const hint = document.getElementById(id ?? "");
+    // the description is the visible hint beside it, naming the owed choice
+    expect(hint?.textContent.trim()).not.toBe("");
+    const foot = button.parentElement as HTMLElement;
+    expect(foot.contains(hint)).toBe(true);
+  });
+});

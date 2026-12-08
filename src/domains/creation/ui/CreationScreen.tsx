@@ -223,11 +223,13 @@ export function CreationScreen() {
       {/* the hint leads to the choice it names, when that choice is on the page */}
       {blocked &&
         ((step === 2 && speciesPicked) || owedQuestion ? (
-          <Button kind="quiet" onClick={goToOpen}>
+          <Button kind="quiet" id="create-owed-hint" onClick={goToOpen}>
             {blockedHint}
           </Button>
         ) : (
-          <span className="f-help">{blockedHint}</span>
+          <span className="f-help" id="create-owed-hint">
+            {blockedHint}
+          </span>
         ))}
       {step > 0 && <Button onClick={() => go(step - 1)}>{t("common.back")}</Button>}
       {createError && last && (
@@ -248,7 +250,14 @@ export function CreationScreen() {
               : t("roster.create")}
         </Button>
       ) : (
-        <Button kind="primary" disabled={blocked} onClick={() => go(step + 1)}>
+        <Button
+          kind="primary"
+          disabled={blocked}
+          // dimmed but reachable: a screen reader hears what is still owed (BG3's locked
+          // Accept names the missing pick)
+          {...(blocked ? { "aria-describedby": "create-owed-hint" } : {})}
+          onClick={() => go(step + 1)}
+        >
           {t("common.next")}
         </Button>
       )}
