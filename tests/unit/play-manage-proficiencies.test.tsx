@@ -89,9 +89,11 @@ describe("languages and tools", () => {
   it("a search adds a language, and it can be removed", () => {
     const dialog = open();
     const langs = section(dialog, "Languages");
-    fireEvent.change(within(langs).getByRole("searchbox", { name: "Add to Languages" }), {
+    fireEvent.change(within(langs).getByRole("searchbox", { name: "Add" }), {
       target: { value: "elv" },
     });
+    // a real match: no homebrew «elv» offered beside it
+    expect(within(langs).queryByRole("button", { name: "Add “elv”" })).toBeNull();
     fireEvent.click(within(langs).getByRole("button", { name: "Add: Elvish" }));
     expect(live().character.languageIds).toEqual(["common", "elvish"]);
     fireEvent.click(
@@ -103,7 +105,7 @@ describe("languages and tools", () => {
   it("a tool the catalogue lacks is added by its name", () => {
     const dialog = open();
     const tools = section(dialog, "Tools");
-    fireEvent.change(within(tools).getByRole("searchbox", { name: "Add to Tools" }), {
+    fireEvent.change(within(tools).getByRole("searchbox", { name: "Add" }), {
       target: { value: "Glassblower's kit" },
     });
     fireEvent.click(
@@ -112,14 +114,12 @@ describe("languages and tools", () => {
     expect(live().character.customToolProficiencies).toEqual(["Glassblower's kit"]);
   });
 
-  it("a language a feature gives is locked", () => {
+  it("a language a feature gives is locked: shown as a fact, not a control", () => {
     const dialog = open();
-    const cant = within(section(dialog, "Languages")).getByRole("button", {
-      name: /Thieves' Cant/,
-    });
-    expect(cant).toHaveAttribute("aria-disabled", "true");
-    fireEvent.click(cant);
-    expect(live().character.languageIds).toEqual(["common"]);
+    const langs = section(dialog, "Languages");
+    expect(within(langs).getByText("Thieves' Cant")).toBeTruthy();
+    expect(within(langs).queryByRole("button", { name: /Thieves' Cant/ })).toBeNull();
+    expect(within(langs).getByRole("button", { name: "Remove: Common" })).toBeTruthy();
     expect(
       within(dialog).getByText(
         "Locked ones come from your class, species, background or a feat."
