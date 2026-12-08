@@ -576,6 +576,13 @@
       "unsaved": "You have unsaved changes. Discard them?",
       "keepWriting": "Keep editing"
     },
+    "share": {
+      "off": "The sheet is private. With a link, whoever gets it sees the sheet read-only, never your account.",
+      "create": "Create the link",
+      "link": "Link",
+      "revoke": "Revoke the link",
+      "revokeHelp": "Revoked, the link stops working for everyone who has it. You can create it again."
+    },
     "features": {
       "species": "Species traits",
       "none": "No features yet.",
