@@ -135,6 +135,12 @@ describe("editing", () => {
     expect(
       within(dialog).getByText("You have unsaved changes. Discard them?")
     ).toBeTruthy();
+    // a second Esc (or the browser closing the modal itself on it) is «Discard»: the
+    // window goes, nothing is written, and «Edit» opens it again
+    fireEvent(dialog, new Event("cancel", { cancelable: true }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(live().character.lore.backstory).toMatch(/border fort/);
+    expect(edit("Backstory")).toBeTruthy();
   });
 
   it("a window saves only its own fields: a backstory saved meanwhile is kept", () => {

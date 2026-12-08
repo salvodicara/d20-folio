@@ -171,8 +171,10 @@ function BioEditor({
           (k) => identity[k] !== start[k]
         )
       : PART_LORE[part].some((k) => lore[k] !== cd.lore[k]);
+  // a second request while asking is the answer «Abbandona»: Esc, Esc closes, as the
+  // browser itself closes a modal on a repeated Esc
   const requestClose = () => {
-    if (dirty) setAsking(true);
+    if (dirty && !asking) setAsking(true);
     else onClose();
   };
   const save = () => {
