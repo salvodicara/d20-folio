@@ -38,8 +38,7 @@ type T = ReturnType<typeof useTranslation>["t"];
 
 /** The roll: «+4» or «TS DES · CD 21»; `short`, the chip's «+4» or «CD 21». */
 function checkOf(action: MonsterAction, t: T, short = false): string {
-  if (action.toHit !== undefined)
-    return formatModifier(action.toHit);
+  if (action.toHit !== undefined) return formatModifier(action.toHit);
   if (!action.save) return "";
   if (short) return t("play.dc", { dc: action.save.dc });
   return t("combat.cunningStrikeSave", {
