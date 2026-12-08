@@ -6,6 +6,7 @@
  */
 import type { FightRow } from "@/domains/combat/fight-rows-view";
 import { hpBand, type HpBandValue } from "@/lib/hp-band";
+import type { PortraitCrop } from "@/types/character";
 
 export interface PlayInitiativeRow {
   key: string;
@@ -15,6 +16,8 @@ export interface PlayInitiativeRow {
   name: string;
   /** A character's portrait from the fight, when it has one (else its initial). */
   portrait: string | null;
+  /** The crop its owner set on that portrait. */
+  portraitCrop: PortraitCrop | null;
   count: number;
   mine: boolean;
   current: boolean;
@@ -47,6 +50,7 @@ export function playInitiativeRows(
       // A compact list: a character by first name, a creature in full.
       name: r.kind === "pc" ? (r.name.split(/\s+/)[0] ?? r.name) : r.name,
       portrait: r.kind === "pc" && r.art && "url" in r.art ? r.art.url : null,
+      portraitCrop: r.kind === "pc" && r.art && "url" in r.art ? r.art.crop : null,
       count: r.count,
       mine,
       current: r.current,

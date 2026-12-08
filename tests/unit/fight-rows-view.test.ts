@@ -129,7 +129,7 @@ describe("fightRows", () => {
     expect(art).toEqual([
       { kind: "monster", id: "goblin-warrior" },
       null,
-      { url: "https://img/ana.webp" },
+      { url: "https://img/ana.webp", crop: null },
       { kind: "class", id: "wizard" },
     ]);
   });
