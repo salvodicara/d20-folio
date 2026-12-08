@@ -237,7 +237,9 @@ describe("roll rules: rerolls, floors and dice on a roll compile to roll clauses
     ]);
     const out = evaluateGrants(
       [
-        source("dueling", [{ type: "weapon-damage-bonus", amount: 2, scope: "melee" }]),
+        source("one-hand-focus", [
+          { type: "weapon-damage-bonus", amount: 2, scope: "melee" },
+        ]),
         source("rage", [
           {
             type: "while-active",
@@ -255,7 +257,7 @@ describe("roll rules: rerolls, floors and dice on a roll compile to roll clauses
       new Set(["rage-lit"])
     );
     expect(out.weaponDamageBonuses).toEqual([
-      { amount: 2, scope: "melee", sourceId: "dueling" },
+      { amount: 2, scope: "melee", sourceId: "one-hand-focus" },
       {
         sourceKey: "rage-damage",
         scope: "strength",
