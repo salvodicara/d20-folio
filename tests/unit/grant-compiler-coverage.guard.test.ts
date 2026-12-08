@@ -205,7 +205,6 @@ const NOT_COMPILED_YET = {
     "status",
     "a toggled state; its inner grants apply only while it is lit",
   ],
-  "zero-hp-floor": ["rule", "fits: a max op on a new target while its state holds"],
 } as const satisfies Partial<Record<GrantKind, readonly [Piece, string]>>;
 
 const SCHEMA_KINDS = Object.keys(GRANT_SCHEMA.variants) as GrantKind[];
