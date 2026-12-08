@@ -78,11 +78,11 @@ describe("a permanent defense", () => {
     expect(live().character.damageResistanceOverrides).toBeUndefined();
   });
 
-  it("after a tap, focus stays on the list's «+ Add», not lost with the chip", async () => {
+  it("after a tap, focus stays on the list's open toggle, not lost with the chip", async () => {
     open();
     add("resistance", "Resistances", "Fire");
     const toggle = within(section("Resistances")).getByRole("button", {
-      name: "Add resistance",
+      name: "Close: resistance",
     });
     await waitFor(() => expect(document.activeElement).toBe(toggle));
     fireEvent.click(
@@ -90,7 +90,7 @@ describe("a permanent defense", () => {
     );
     await waitFor(() =>
       expect(document.activeElement).toBe(
-        within(section("Resistances")).getByRole("button", { name: "Add resistance" })
+        within(section("Resistances")).getByRole("button", { name: "Close: resistance" })
       )
     );
   });
@@ -146,11 +146,27 @@ describe("a permanent defense", () => {
     fireEvent.click(
       within(section("Resistances")).getByRole("button", { name: "Add resistance" })
     );
+    // visible on the chip: a phone has no hover
     expect(
-      within(section("Resistances"))
-        .getByRole("button", { name: "Add: Cold" })
-        .getAttribute("title")
-    ).toBe("Already held as: vulnerability");
+      within(section("Resistances")).getByRole("button", {
+        name: "Add: Cold · already vulnerability",
+      })
+    ).toHaveTextContent("Cold · already vulnerability");
+  });
+
+  it("the open toggle reads Close and says it is expanded", () => {
+    open();
+    const toggle = within(section("Immunities")).getByRole("button", {
+      name: "Add immunity",
+    });
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    fireEvent.click(toggle);
+    expect(
+      within(section("Immunities")).getByRole("button", { name: "Close: immunity" })
+    ).toHaveAttribute("aria-expanded", "true");
+    expect(
+      within(section("Immunities")).getByText("Tap a type to add it to this list.")
+    ).toBeTruthy();
   });
 });
 
@@ -191,10 +207,18 @@ describe("a granted defense", () => {
 });
 
 describe("the two ways to add", () => {
-  it("the panel's chip says temporary; «Manage defenses» sits beside the Defenses label", () => {
+  it("the panel's chip says temporary; «Manage defenses» sits beside it at the foot", () => {
     render(<Live />);
     expect(screen.getByRole("button", { name: "Temporary defense" })).toBeTruthy();
     expect(screen.getByRole("button", { name: "Manage defenses" })).toBeTruthy();
+  });
+
+  it("the panel lists a kind in the window's order: granted, then added by hand", () => {
+    setCharacter({ damageResistanceOverrides: { acid: true } });
+    render(<Live />);
+    const group = screen.getByRole("group", { name: "Resistances" });
+    const text = group.textContent;
+    expect(text.indexOf("Poison")).toBeLessThan(text.indexOf("Acid"));
   });
 });
 
