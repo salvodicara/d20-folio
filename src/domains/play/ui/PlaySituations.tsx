@@ -4,7 +4,9 @@
  * Unseen Attacker, Ranged in Melee, Long Range, Underwater, Mounted, Squeezing, the
  * light) and the attack rows net it into their Advantage / Disadvantage. An attack
  * fact ends with the turn; Underwater and Mounted when the fight ends; a second tap
- * clears it. A lit one says the rule line the sheet cannot apply for you.
+ * clears it. A lit one says the rule line the sheet cannot apply for you. Cover (Half,
+ * Three-Quarters) is one level at a time, as the classic sheet's cover toggle: its AC and
+ * Dexterity-save bonus hold until the start of the next turn.
  *
  * On a phone the row is one line: only the lit chips, after a «Situation ▾» disclosure
  * that opens the full set (Foundry's collapsed status-effect tray); the desktop has the
@@ -14,15 +16,17 @@ import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import {
+  commitCover,
   commitLight,
   commitSituation,
 } from "@/features/character/center/action-state-commit";
 import { useLocale } from "@/hooks/useLocale";
 import { useSheetReadonly } from "@/hooks/useSheetReadonly";
+import { COVER_STATES, litCoverLevel } from "@/lib/cover-states";
 import { litLightLevel } from "@/lib/light-states";
 import { sheetDarkvisionFt } from "@/lib/play/light";
 import { localeDistance } from "@/lib/utils";
-import { lightChipsView, situationChipsView } from "@/lib/views/tracker-view";
+import { coverText, lightChipsView, situationChipsView } from "@/lib/views/tracker-view";
 import { useCharacterStore } from "@/stores/characterStore";
 import { registerUndoableToast } from "@/stores/undoStore";
 import { Chip, Icon } from "@/ui";
@@ -43,6 +47,11 @@ export function PlaySituations() {
   }));
   const lit = litLightLevel({ activeFeatures });
   const lights = lightChipsView(locale, darkvisionFt);
+  const cover = litCoverLevel({ activeFeatures });
+  const covers = COVER_STATES.map((state) => ({
+    level: state.level,
+    ...coverText(state.level, locale),
+  }));
   const litNotes = [
     ...chips
       .filter((c) => c.on)
@@ -53,6 +62,7 @@ export function PlaySituations() {
         (l) =>
           `${l.name}: ${"text" in l.note ? l.note.text : t(l.note.key, { range: localeDistance(darkvisionFt, locale) })}`
       ),
+    ...covers.filter((c) => c.level === cover).map((c) => `${c.name}: ${c.summary}`),
   ];
   return (
     <div className="f-ask f-situations" data-open={open || undefined}>
@@ -111,6 +121,30 @@ export function PlaySituations() {
                     ),
                   },
                   () => commitLight(on ? null : chip.level),
+                  { turnScoped: true }
+                )
+              }
+            >
+              {chip.name}
+            </Chip>
+          );
+        })}
+        {covers.map((chip) => {
+          const on = cover === chip.level;
+          return (
+            <Chip
+              key={chip.level}
+              pressed={on}
+              disabled={readonly}
+              title={chip.summary}
+              onClick={() =>
+                registerUndoableToast(
+                  {
+                    message: on
+                      ? t("character.vitals.coverClearedToast")
+                      : t("character.vitals.coverToast", { name: chip.name }),
+                  },
+                  () => commitCover(on ? null : chip.level),
                   { turnScoped: true }
                 )
               }

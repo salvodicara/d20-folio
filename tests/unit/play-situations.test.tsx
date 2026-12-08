@@ -15,6 +15,7 @@ vi.mock("@/lib/firebase", () => ({
 }));
 
 import { PlaySituations } from "@/domains/play/ui/PlaySituations";
+import { effectiveAC } from "@/lib/aggregate-character";
 import { useCharacterStore } from "@/stores/characterStore";
 import { makeCharacterDoc } from "./_helpers";
 
@@ -48,5 +49,33 @@ describe("PlaySituations", () => {
     fireEvent.click(toggle);
     expect(toggle.getAttribute("aria-expanded")).toBe("true");
     expect(container.querySelector(".f-situations[data-open]")).toBeTruthy();
+  });
+
+  it("cover lights one level at a time and raises AC (parity #23)", () => {
+    const ac = () => {
+      const doc = useCharacterStore.getState().character;
+      if (!doc) throw new Error("no character");
+      return effectiveAC(doc.character, doc.session);
+    };
+    const base = ac();
+    render(<PlaySituations />);
+    fireEvent.click(screen.getByRole("button", { name: "Half Cover" }));
+    expect(active()).toContain("cover-half");
+    expect(ac()).toBe(base + 2);
+    fireEvent.click(screen.getByRole("button", { name: "Three-Quarters Cover" }));
+    expect(active()).toContain("cover-three-quarters");
+    expect(active()).not.toContain("cover-half");
+    expect(ac()).toBe(base + 5);
+    fireEvent.click(screen.getByRole("button", { name: "Three-Quarters Cover" }));
+    expect(active().some((k) => k.startsWith("cover-"))).toBe(false);
+    expect(ac()).toBe(base);
+  });
+
+  it("a lit cover says its rule line", () => {
+    render(<PlaySituations />);
+    fireEvent.click(screen.getByRole("button", { name: "Half Cover" }));
+    expect(
+      screen.getByText("Half Cover: +2 AC and +2 Dexterity saving throws.")
+    ).toBeTruthy();
   });
 });
