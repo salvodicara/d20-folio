@@ -111,6 +111,54 @@
                 }
               ],
               "instanceId": "custom-field-training"
+            },
+            {
+              "custom": true,
+              "title": "Arcane Habits",
+              "emoji": "*",
+              "source": "Homebrew",
+              "tags": [],
+              "contentBlocks": [],
+              "grants": [
+                {
+                  "type": "component-waiver",
+                  "waive": ["v", "s"],
+                  "schools": ["enchantment"],
+                  "scope": "wizard"
+                },
+                {
+                  "type": "familiar-forms",
+                  "monsterIds": ["imp"]
+                },
+                {
+                  "type": "form-casting",
+                  "form": "druid-wild-shape",
+                  "exceptCostlyMaterial": true
+                },
+                {
+                  "type": "metamagic-per-spell",
+                  "max": 2
+                },
+                {
+                  "type": "ritual-casting",
+                  "spellId": "detect-magic"
+                },
+                {
+                  "type": "ritual-casting-any",
+                  "classSpellList": "cleric"
+                },
+                {
+                  "type": "while-active",
+                  "activeKey": "homebrew-last-stand",
+                  "grants": [
+                    {
+                      "type": "zero-hp-floor",
+                      "hitPoints": 1
+                    }
+                  ]
+                }
+              ],
+              "instanceId": "custom-arcane-habits"
             }
           ]
         }
@@ -138,7 +186,9 @@
       "round": 1,
       "playState": {
         "version": 1,
-        "state": {}
+        "state": {
+          "activeFeatures": ["homebrew-last-stand"]
+        }
       }
     }
   }
