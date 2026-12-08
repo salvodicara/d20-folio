@@ -66,7 +66,7 @@ Which build: rows assume a player who turned the new UI on in Settings. Two thin
 | Other speeds (fly, swim, climb), jumps                                              | missing |                                                                               |
 | Spend a slot or use; slot→tracker refill                                            | present |                                                                               |
 | Restore a slot or use by hand; Font of Magic conversions                            | missing |                                                                               |
-| Item charges on the Resources rail                                                  | partial | Shown, not tappable unless the item has an action row                         |
+| Item charges on the Resources rail                                                  | present | A charge not rolled yet stays a display                                       |
 | Items: quantity, equip, remove, attune, Wild Shape gear, scrolls                    | present |                                                                               |
 | Items: add from the catalogue                                                       | partial | Free only; cannot buy and pay gold                                            |
 | Items: custom item                                                                  | partial | Created, then cannot be edited                                                |
