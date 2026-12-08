@@ -264,6 +264,17 @@ export interface CantripRangeClauseRule {
   scalesWith: GrantOf<"cantrip-range-bonus">["scalesWith"];
 }
 
+/** One cantrip pushes or pulls what it hits (the picked one, resolved before compiling). */
+export interface CantripEffectRiderClauseRule {
+  op: "clause";
+  target: "roll:cantrip:effect-rider";
+  spellId: string;
+  effect: GrantOf<"cantrip-effect-rider">["effect"];
+  direction: GrantOf<"cantrip-effect-rider">["direction"];
+  distanceFt: number;
+  maxTargetSize: GrantOf<"cantrip-effect-rider">["maxTargetSize"];
+}
+
 /** Extra healing on the character's healing spells. */
 export interface HealBonusClauseRule {
   op: "clause";
@@ -305,6 +316,7 @@ export type RollClauseRule =
   | SpellDieAugmentClauseRule
   | WeaponReachBonusClauseRule
   | CantripDamageClauseRule
+  | CantripEffectRiderClauseRule
   | CantripRangeClauseRule
   | WeaponAttackAbilityClauseRule
   | HealBonusClauseRule
@@ -355,6 +367,7 @@ type RollGrant = GrantOf<
   | "weapon-attack-ability"
   | "heal-bonus"
   | "self-heal-on-other"
+  | "cantrip-effect-rider"
   | "maximize-spell-healing"
 >;
 
@@ -635,6 +648,21 @@ export function compileRollGrant(
           scope: grant.scope ?? "all",
         },
       ];
+    case "cantrip-effect-rider": {
+      const spellId = grant.spellId ?? grant.defaultSpellId;
+      if (!spellId) return [];
+      return [
+        {
+          op: "clause",
+          target: "roll:cantrip:effect-rider",
+          spellId,
+          effect: grant.effect,
+          direction: grant.direction,
+          distanceFt: grant.distanceFt,
+          maxTargetSize: grant.maxTargetSize,
+        },
+      ];
+    }
     case "heal-bonus":
       return [
         {
@@ -802,6 +830,7 @@ export interface RollRows<Text> {
   weaponAttackAbilities: (Fields<WeaponAttackAbilityClauseRule> & { sourceId: string })[];
   healBonuses: Fields<HealBonusClauseRule>[];
   selfHealOnOther: Fields<SelfHealOnOtherClauseRule>[];
+  cantripEffectRiders: Fields<CantripEffectRiderClauseRule>[];
   maximizeSpellHealing: Fields<MaximizeHealingClauseRule>[];
 }
 
@@ -815,6 +844,7 @@ const SPELL_ROWS = {
   "cantrip:range-bonus": "cantripRangeBonuses",
   "spell-heal:bonus": "healBonuses",
   "spell-heal:self-on-other": "selfHealOnOther",
+  "cantrip:effect-rider": "cantripEffectRiders",
   "spell-heal:maximize": "maximizeSpellHealing",
 } as const satisfies Record<string, keyof RollRows<unknown>>;
 
@@ -867,6 +897,7 @@ export function rollRows<Text>(
     weaponAttackAbilities: [],
     healBonuses: [],
     selfHealOnOther: [],
+    cantripEffectRiders: [],
     maximizeSpellHealing: [],
   };
   rules.forEach((rule, index) => {

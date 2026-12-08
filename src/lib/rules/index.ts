@@ -522,6 +522,7 @@ export function compileGrant(grant: Grant): Rule[] | null {
     case "heal-bonus":
     case "self-heal-on-other":
     case "maximize-spell-healing":
+    case "cantrip-effect-rider":
       return compileRollGrant(grant);
     case "ability-check-bonus":
     case "skill-ability-option":
