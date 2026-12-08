@@ -65,4 +65,38 @@ describe("the DM's own character", () => {
       screen.queryByRole("button", { name: "Attach a character (optional)" })
     ).toBeNull();
   });
+
+  it("a player attaches their own character, with their own words", () => {
+    const onAttach = vi.fn();
+    render(
+      <DmpcControl
+        characterId={null}
+        roster={roster}
+        inCombat={false}
+        attachLabel="Attach your character"
+        onAttach={onAttach}
+      />
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Attach your character" }));
+    fireEvent.click(screen.getByRole("button", { name: "Vesper" }));
+    expect(onAttach).toHaveBeenCalledWith("c1");
+  });
+
+  it("an attached character can be swapped for another", () => {
+    const onAttach = vi.fn();
+    render(
+      <DmpcControl
+        characterId="c1"
+        name="Vesper"
+        roster={roster}
+        inCombat={false}
+        onAttach={onAttach}
+      />
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Change character" }));
+    // the one attached now is not offered again
+    expect(screen.queryByRole("button", { name: "Vesper" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Orrin" }));
+    expect(onAttach).toHaveBeenCalledWith("c2");
+  });
 });
