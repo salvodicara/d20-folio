@@ -1323,14 +1323,15 @@ function sameEffectsDontStack(
     sources.map((source) => [source.id, effectIdentity(source)])
   );
   const sourcesOf = new Map<string, Set<string>>();
-  // A source that gives only roll-time rules, ritual flags or familiar forms joins no
-  // group: those rules are not stacked numbers, and before they compiled the source
-  // gave no rule.
+  // A source that gives only roll-time rules, ritual flags, familiar forms or a
+  // metamagic cap joins no group: those rules are not stacked numbers, and before
+  // they compiled the source gave no rule.
   const stackingIds = ruleSourceIds.filter((_, i) => {
     const rule = rules[i];
     return (
       rule !== undefined &&
       !isRollTimeRule(rule) &&
+      rule.target !== "metamagic:per-spell" &&
       !(
         rule.op === "flag" &&
         (rule.target.startsWith("spell:ritual") ||
@@ -2646,7 +2647,6 @@ export function evaluateGrants(
   const spellSlotTrackerRecoveries: AggregatedGrants["spellSlotTrackerRecoveries"][number][] =
     [];
   const triggers: TriggerRule[] = [];
-  let metamagicPerSpell = 1;
   const initiativeTrackerTopUps: AggregatedGrants["initiativeTrackerTopUps"][number][] =
     [];
   const atZeroHpInterrupts: AggregatedGrants["atZeroHpInterrupts"][number][] = [];
@@ -3021,7 +3021,7 @@ export function evaluateGrants(
         break;
       // Read where the maintained states are resolved (`resolveActiveMaintainedEffects`).
       case "metamagic-per-spell":
-        metamagicPerSpell = Math.max(metamagicPerSpell, Math.floor(g.max));
+        rules.push(...(compileGrant(g) ?? []));
         break;
       case "upkeep-waiver":
         break;
@@ -4083,7 +4083,7 @@ export function evaluateGrants(
     spellSlotTrackerRecoveries,
     initiativeTrackerTopUps,
     triggers,
-    metamagicPerSpell,
+    metamagicPerSpell: Math.max(1, ruleNumber(values, "metamagic:per-spell")),
     atZeroHpInterrupts,
     incomingDamageScales,
     damageAbsorbPools,

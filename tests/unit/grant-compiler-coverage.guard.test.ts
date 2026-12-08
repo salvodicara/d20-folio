@@ -139,7 +139,6 @@ const NOT_COMPILED_YET = {
   ],
   "manifested-weapon": ["activity", "a conjured weapon attack row"],
   "medium-armor-dex-cap": ["rule", "grammar: a paired cap and minimum DEX"],
-  "metamagic-per-spell": ["rule", "fits: a max op on a new target"],
   "on-crit-movement-rider": [
     "activity",
     "on a crit, an optional move the player decides",
