@@ -24,7 +24,7 @@ import type { BreakdownLine, RawBreakdownPart } from "@/lib/value-breakdown";
 import type { AbilityCode } from "@/data/types";
 import type { CharacterDoc } from "@/types/character";
 import { hasSrd, localizeSrd } from "@/i18n/resolver";
-import { formatModifier } from "@/lib/utils";
+import { appendAbilityModToDice, formatModifier } from "@/lib/utils";
 import { weaponDisplayName } from "@/lib/views/weapon-display-name";
 import { localizeText, resolveWhy } from "@/lib/views/srd-i18n";
 import { uiText } from "@/lib/loc-text";
@@ -138,8 +138,9 @@ function classLevelPhrase(cls: string, locale: Locale): string {
  * to roll, with every known quantity already resolved by the engine.
  */
 export function formatActionHeal(heal: ResolvedActionHeal): string {
-  const bonus = heal.bonus !== 0 ? formatModifier(heal.bonus) : "";
-  return heal.dice ? `${heal.dice}${bonus}` : String(heal.bonus);
+  // a dice formula keeps the ASCII hyphen («2d6-1»): the modifier's true minus is for a
+  // modifier on its own (`formatModifier`), not for a formula that is parsed again
+  return heal.dice ? appendAbilityModToDice(heal.dice, heal.bonus) : String(heal.bonus);
 }
 
 /**
