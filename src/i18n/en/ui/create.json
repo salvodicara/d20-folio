@@ -99,7 +99,7 @@
     "equipOption": "Option {{label}}",
     "equipOptionGold": "Option {{label}} · {{gold}} {{gp}}",
     "equipKit": "Full kit",
-    "equipKitNamed": "Kit {{label}}",
+    "equipKitWith": "Kit with {{item}}",
     "equipCoinsOnly": "Coins only · {{gold}} {{gp}}",
     "equipPlusGold": "+ {{gold}} {{gp}}",
     "equipManual": "(add manually)",

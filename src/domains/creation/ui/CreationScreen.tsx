@@ -197,10 +197,28 @@ export function CreationScreen() {
       setSaving(false);
     }
   };
+  // The open choice in sight and in hand: scrolled to, its first option focused.
+  const goToOpen = () => {
+    const open = document.getElementById("create-open");
+    if (!open) return;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    open.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" });
+    open.querySelector<HTMLElement>("button[aria-pressed=false]")?.focus({
+      preventScroll: true,
+    });
+  };
   const nav = (
     <>
+      {/* the hint leads to the choice it names, when that choice is on the page */}
+      {blocked &&
+        (step === 2 && speciesPicked ? (
+          <Button kind="quiet" onClick={goToOpen}>
+            {blockedHint}
+          </Button>
+        ) : (
+          <span className="f-help">{blockedHint}</span>
+        ))}
       {step > 0 && <Button onClick={() => go(step - 1)}>{t("common.back")}</Button>}
-      {blocked && <span className="f-help">{blockedHint}</span>}
       {createError && last && (
         <span className="f-err" role="alert">
           {createError}
@@ -330,7 +348,6 @@ export function CreationScreen() {
                               its own text and what it gives (#1490, #1491) */}
                           {background && draft.backgroundId === bg.id && (
                             <OptionPitch
-                              name={background}
                               detail={backgroundDetail(draft.backgroundId, locale)}
                               hint={t("create.screen.backgroundHint")}
                             />

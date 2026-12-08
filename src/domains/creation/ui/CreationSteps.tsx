@@ -73,23 +73,15 @@ function SlotChips({
 }
 
 /**
- * The option picked, explained as D&D Beyond opens it (#1491): its name, its own
- * text, what it gives (skills, tool, feat with its gist, abilities; or size, speed,
- * traits), then the step's general rule in one line.
+ * The option picked, explained as D&D Beyond opens it in place under its row (#1491):
+ * its own text, what it gives (skills, tool, feat with its gist, abilities; or size,
+ * speed, traits), then the step's general rule in one line. The row above already
+ * names it, so the name is not repeated here.
  */
-export function OptionPitch({
-  name,
-  detail,
-  hint,
-}: {
-  name: string;
-  detail: OptionDetail;
-  hint: string;
-}) {
+export function OptionPitch({ detail, hint }: { detail: OptionDetail; hint: string }) {
   const { t } = useTranslation();
   return (
     <div className="f-create-pitch" aria-live="polite">
-      <b>{name}</b>
       {detail.description && <p>{detail.description}</p>}
       <dl className="f-create-facts f-create-pitch-facts">
         {detail.facts.map((f) => (
@@ -175,7 +167,6 @@ export function SpeciesStep({
   const open = current && (
     <div id="create-open" className="f-create-open">
       <OptionPitch
-        name={current.name}
         detail={speciesDetail(current.id, locale)}
         hint={t("create.screen.speciesNote")}
       />
@@ -431,7 +422,7 @@ function packageRows(
         opt.items.length === 0
           ? t("create.equipCoinsOnly", { gold: opt.gold, gp })
           : kits > 1
-            ? t("create.equipKitNamed", { label: opt.label })
+            ? t("create.equipKitWith", { item: items[0] ?? opt.label })
             : t("create.equipKit"),
       line: [
         ...items,

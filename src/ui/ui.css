@@ -5424,6 +5424,22 @@
   .fui .f-ph[data-compact] .f-btn-lab {
     display: none;
   }
+  /* the title takes the line, the quick-build icon sits at its end, 44 px square */
+  .fui .f-ph[data-compact] > div:first-child {
+    flex: 1;
+  }
+  .fui .f-ph[data-compact] h1 {
+    overflow-wrap: normal;
+  }
+  .fui .f-ph[data-compact] .f-ph-acts {
+    width: auto;
+    margin-left: auto;
+  }
+  .fui .f-ph[data-compact] .f-ph-acts > * {
+    flex: none;
+    min-width: 44px;
+    min-height: 44px;
+  }
 }
 /* the picked row's note and its owed choices, joined to the row above */
 .fui .f-create-open {
@@ -5445,6 +5461,21 @@
 /* in the two-column list the opened row spans the width, above its own choices */
 .fui .f-create-list > :has(+ .f-create-open) {
   grid-column: 1 / -1;
+}
+/* a right-column row spanning the width leaves no hole beside the row before it */
+.fui .f-create-list.f-create-two {
+  grid-auto-flow: row dense;
+}
+/* the six scores sit apart from the facts above them */
+.fui .f-create-sum .f-lvl-abil {
+  margin-top: 12px;
+}
+/* a waiting «Avanti» explains on the left, the two buttons together on the right */
+.fui .f-create-step > .f-pn-foot > .f-help,
+.fui .f-create-step > .f-pn-foot > .f-btn[data-kind="quiet"] {
+  white-space: normal;
+  margin-right: auto;
+  align-self: center;
 }
 .fui .f-create-open > .f-create-pitch {
   margin: 0;
@@ -5627,7 +5658,8 @@
 }
 /* On phone the step's hint takes its own line above Back and Next. */
 @media (max-width: 640px) {
-  .fui .f-create-step .f-pn-foot > .f-help {
+  .fui .f-create-step .f-pn-foot > .f-help,
+  .fui .f-create-step .f-pn-foot > .f-btn[data-kind="quiet"] {
     order: -1;
     flex-basis: 100%;
     text-align: end;
@@ -5738,7 +5770,7 @@
   background:
     radial-gradient(
       circle at 50% 46%,
-      color-mix(in srgb, var(--gold) 38%, transparent),
+      color-mix(in srgb, var(--gold) 24%, transparent),
       transparent 58%
     ),
     radial-gradient(circle, var(--raised), var(--bg) 72%);
@@ -5746,7 +5778,7 @@
 .fui .f-crest-glyph > svg {
   width: calc(var(--sz) * 0.55);
   height: calc(var(--sz) * 0.55);
-  filter: drop-shadow(0 0 calc(var(--sz) * 0.06) var(--gold-hi));
+  filter: drop-shadow(0 0 calc(var(--sz) * 0.06) var(--gold));
 }
 
 /* ---------- level up: the moment (owner's pick 2026-11-05, mockup A «Momento BG3») ---------- */

@@ -99,7 +99,7 @@
     "equipOption": "Opzione {{label}}",
     "equipOptionGold": "Opzione {{label}} · {{gold}} {{gp}}",
     "equipKit": "Equipaggiamento completo",
-    "equipKitNamed": "Equipaggiamento {{label}}",
+    "equipKitWith": "Equipaggiamento con {{item}}",
     "equipCoinsOnly": "Solo monete · {{gold}} {{gp}}",
     "equipPlusGold": "+ {{gold}} {{gp}}",
     "equipManual": "(aggiungi manualmente)",

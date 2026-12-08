@@ -54,7 +54,10 @@ describe("creation: a pick opens in place", () => {
     const label = open?.querySelector(".f-lbl")?.textContent ?? "";
     expect(label).not.toBe("");
     const foot = next().parentElement as HTMLElement;
-    expect(within(foot).getByText(`Choose: ${label}.`)).toBeTruthy();
+    // the hint leads there: the open choice's first option takes the focus
+    Element.prototype.scrollIntoView = () => {};
+    fireEvent.click(within(foot).getByRole("button", { name: `Choose: ${label}.` }));
+    expect(open?.contains(document.activeElement)).toBe(true);
   });
 });
 
