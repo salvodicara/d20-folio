@@ -316,6 +316,7 @@ function PartyLine({ row, href }: { row: PartyRow; href: string }) {
         temp={hp?.temp}
         size={48}
         portrait={row.portraitUrl ?? undefined}
+        crop={row.portraitCrop}
         name={row.name}
       />
       <div className="f-row-main">

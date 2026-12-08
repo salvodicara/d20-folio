@@ -8,6 +8,7 @@ import { primaryClassId, totalLevel } from "@/lib/classes";
 import { isCharacterDead } from "@/lib/character-status";
 import type { RosterCharacterDoc } from "@/lib/character-cache";
 import type { Locale } from "@/lib/locale";
+import type { PortraitCrop } from "@/types/character";
 import { formatSpeed } from "@/lib/utils";
 import {
   localizeClassName,
@@ -27,6 +28,7 @@ export interface RosterCard {
   campaign: string | null;
   updated: string | null;
   portrait: string | null;
+  portraitCrop: PortraitCrop | null;
   state: "active" | "fallen" | "retired";
 }
 
@@ -71,6 +73,7 @@ export function rosterCards(
         campaign: campaignOf[doc.id] ?? null,
         updated,
         portrait: doc.portraitUrl ?? null,
+        portraitCrop: doc.portraitCrop ?? null,
         state,
         touched: doc.updatedAt instanceof Date ? doc.updatedAt.getTime() : 0,
       };

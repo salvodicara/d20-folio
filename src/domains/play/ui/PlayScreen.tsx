@@ -470,6 +470,7 @@ function PlayHeader({
             temp={view.hp.temp}
             size={tiny ? 86 : narrow ? 88 : 120}
             portrait={view.portraitUrl ?? undefined}
+            crop={view.portraitCrop}
             name={view.name}
             ornate
           />

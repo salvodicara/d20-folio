@@ -1257,6 +1257,15 @@
   border-radius: 50%;
   object-fit: cover;
 }
+/* A cropped portrait: a round window; the photo inside is placed by its crop */
+.fui .f-ring .f-ring-pic {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 50%;
+}
+.fui .f-ring .f-ring-pic > img {
+  border-radius: 0;
+}
 /* No portrait: the initial in the panel's colour. */
 .fui .f-ring .f-ring-ini {
   position: absolute;
