@@ -2653,7 +2653,6 @@ export function evaluateGrants(
   const incomingDamageScales: AggregatedGrants["incomingDamageScales"][number][] = [];
   const damageAbsorbPools: AggregatedGrants["damageAbsorbPools"][number][] = [];
   const resources: AggregatedGrants["resources"][number][] = [];
-  const zeroHpFloors: AggregatedGrants["zeroHpFloors"][number][] = [];
   const weaponBindings: AggregatedGrants["weaponBindings"][number][] = [];
   const restExpertise: AggregatedGrants["restExpertise"][number][] = [];
   const extraActions: AggregatedGrants["extraActions"][number][] = [];
@@ -3061,9 +3060,7 @@ export function evaluateGrants(
         damageAbsorbPools.push({ sourceId, trackerId: g.trackerId });
         break;
       case "zero-hp-floor":
-        if (activeKey) {
-          zeroHpFloors.push({ sourceId, activeKey, hitPoints: g.hitPoints });
-        }
+        pushClauses(g, gref, activeKey);
         break;
       case "rest-expertise": {
         restExpertise.push({ sourceId, choiceKey: g.choiceKey });
@@ -3977,10 +3974,17 @@ export function evaluateGrants(
     }
   }
 
+  const policed = sameEffectsDontStack(rules, ruleSourceIds, sources);
+  const values = foldRules(policed);
+  const clauses = rollRows(policed, (i) => ({
+    sourceId: ruleSourceIds[i] ?? "",
+    ...(clauseContexts[i] ?? { description: litText(EMPTY_LOCALE_TEXT) }),
+  }));
   // Live engine-world `zero-hp-floor` standings merge in deduped by active
   // key: a world floor whose buff also contributed a derived `zero-hp-floor`
   // row (the SRD shape) collapses onto that row; a floor with no derived twin
   // still reaches the manual damage path.
+  const zeroHpFloors = [...clauses.zeroHpFloors];
   for (const floor of context.worldZeroHpFloors ?? []) {
     if (zeroHpFloors.some((entry) => entry.activeKey === floor.key)) continue;
     zeroHpFloors.push({
@@ -3990,12 +3994,6 @@ export function evaluateGrants(
     });
   }
 
-  const policed = sameEffectsDontStack(rules, ruleSourceIds, sources);
-  const values = foldRules(policed);
-  const clauses = rollRows(policed, (i) => ({
-    sourceId: ruleSourceIds[i] ?? "",
-    ...(clauseContexts[i] ?? { description: litText(EMPTY_LOCALE_TEXT) }),
-  }));
   const ruleOrigins: RuleOrigin[] = policed.map((rule, i) => {
     const source = ruleSources[i];
     return source ? { rule, source } : { rule };
