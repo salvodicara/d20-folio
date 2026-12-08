@@ -21,7 +21,7 @@ import { compileGrant } from "@/lib/rules";
 type GrantKind = Grant["type"];
 
 /**
- * Kinds without a compiler case today (2026-11-27: 78 of 161). Each one is still read by
+ * Kinds without a compiler case today (2026-11-27: 76 of 161). Each one is still read by
  * bespoke code (`AggregatedGrants` fields, choice collectors, actions, resources,
  * statuses). This list may only shrink: never add a kind here, give it a case in
  * `compileGrant` instead. A trailing comment says why a classified kind is still here:
@@ -29,7 +29,6 @@ type GrantKind = Grant["type"];
  * grant), `per-item`, or `active` (an Activity, not a passive Rule).
  */
 const NOT_COMPILED_YET = [
-  "ability-check-bonus",
   "ac-formula", // grammar: a candidate formula record, highest wins (#1431)
   "action-outcome-rider",
   "always-prepared-spell",
@@ -89,7 +88,6 @@ const NOT_COMPILED_YET = [
   "ritual-casting-any",
   "scoped-extra-spell-slot",
   "self-heal-on-other",
-  "skill-ability-option",
   "spell-damage-outcome",
   "spell-slot-tracker-recovery",
   "state-condition",
