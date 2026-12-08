@@ -189,6 +189,24 @@ export interface DefenseNoteClauseRule {
   description?: LocaleText;
 }
 
+/** The source lets an effect reach a second target (its text is the evaluator's). */
+export interface CopyToTargetClauseRule {
+  op: "clause";
+  target: "spell-cast:copy-to-2nd-target";
+  copyId: string;
+  appliesToFeature?: string;
+}
+
+/** The character's Unarmed Strike deals this die (the reader picks the best). */
+export interface UnarmedStrikeDieClauseRule {
+  op: "clause";
+  target: "unarmed-strike:die";
+  die: string;
+  attackAbility?: GrantOf<"unarmed-strike-die">["attackAbility"];
+  damageAbility?: GrantOf<"unarmed-strike-die">["damageAbility"];
+  damageType: DamageType;
+}
+
 /** One spell's damage die grows (the largest `toDie` wins per spell). */
 export interface SpellDieAugmentClauseRule {
   op: "clause";
@@ -252,6 +270,8 @@ export type RollClauseRule =
   | FormCastingClauseRule
   | ZeroHpFloorClauseRule
   | DefenseNoteClauseRule
+  | CopyToTargetClauseRule
+  | UnarmedStrikeDieClauseRule
   | SpellDieAugmentClauseRule
   | CantripDamageClauseRule
   | CantripRangeClauseRule
@@ -293,6 +313,8 @@ type RollGrant = GrantOf<
   | "form-casting"
   | "zero-hp-floor"
   | "defense-note"
+  | "copy-to-2nd-target"
+  | "unarmed-strike-die"
   | "spell-die-augment"
   | "cantrip-damage-bonus"
   | "cantrip-range-bonus"
@@ -469,6 +491,26 @@ export function compileRollGrant(
       ];
     case "defense-note":
       return [{ op: "clause", target: "defense:note", ...textOf(grant.description) }];
+    case "copy-to-2nd-target":
+      return [
+        {
+          op: "clause",
+          target: "spell-cast:copy-to-2nd-target",
+          copyId: grant.copyId,
+          ...(grant.appliesToFeature ? { appliesToFeature: grant.appliesToFeature } : {}),
+        },
+      ];
+    case "unarmed-strike-die":
+      return [
+        {
+          op: "clause",
+          target: "unarmed-strike:die",
+          die: grant.die,
+          ...(grant.attackAbility ? { attackAbility: grant.attackAbility } : {}),
+          ...(grant.damageAbility ? { damageAbility: grant.damageAbility } : {}),
+          damageType: grant.damageType,
+        },
+      ];
     case "zero-hp-floor":
       return [
         {
@@ -626,6 +668,17 @@ export interface ZeroHpFloorRow {
   activeKey: string;
   hitPoints: number;
 }
+export interface CopyToTargetRow<Text> {
+  sourceId: string;
+  copyId: string;
+  appliesToFeature?: string;
+  effect: Text;
+}
+
+export type UnarmedStrikeDieRow = Omit<UnarmedStrikeDieClauseRule, "op" | "target"> & {
+  sourceId: string;
+};
+
 export type DieModifierRow = { sourceId: string } & Omit<
   DieModifierClauseRule,
   "op" | "target"
@@ -667,6 +720,10 @@ export interface RollRows<Text> {
   zeroHpFloors: ZeroHpFloorRow[];
   /** The defense notes, with their source and state. */
   defenseNotes: IncomingAttackRow<Text>[];
+  /** One row per source; `effect` is the clause's text. */
+  copyToTargets: CopyToTargetRow<Text>[];
+  /** One row per source, in grant order: the die and the source it came from. */
+  unarmedStrikeDice: UnarmedStrikeDieRow[];
   /** One row per spell: the largest die wins, in the place the spell first appeared. */
   spellDieAugments: Fields<SpellDieAugmentClauseRule>[];
   cantripDamageBonuses: Fields<CantripDamageClauseRule>[];
@@ -727,6 +784,8 @@ export function rollRows<Text>(
     formCasting: [],
     zeroHpFloors: [],
     defenseNotes: [],
+    copyToTargets: [],
+    unarmedStrikeDice: [],
     spellDieAugments: [],
     cantripDamageBonuses: [],
     cantripRangeBonuses: [],
@@ -756,6 +815,19 @@ export function rollRows<Text>(
     }
     if (key === "defense:note") {
       rows.defenseNotes.push({ sourceId, description, ...active });
+    } else if (what === "copy-to-2nd-target") {
+      const copy = clause as CopyToTargetClauseRule;
+      rows.copyToTargets.push({
+        sourceId,
+        copyId: copy.copyId,
+        ...(copy.appliesToFeature ? { appliesToFeature: copy.appliesToFeature } : {}),
+        effect: description,
+      });
+    } else if (key === "unarmed-strike:die") {
+      rows.unarmedStrikeDice.push({
+        ...fieldsOf(clause as UnarmedStrikeDieClauseRule),
+        sourceId,
+      });
     } else if (what === "zero-hp-floor") {
       if (whileActiveKey)
         rows.zeroHpFloors.push({

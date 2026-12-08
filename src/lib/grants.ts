@@ -2642,7 +2642,6 @@ export function evaluateGrants(
   const startOfTurnRegen: AggregatedGrants["startOfTurnRegen"][number][] = [];
   const onCritMovement: AggregatedGrants["onCritMovement"][number][] = [];
   const replaceAttackWithCast: AggregatedGrants["replaceAttackWithCast"][number][] = [];
-  const unarmedStrikeDice: AggregatedGrants["unarmedStrikeDice"][number][] = [];
   const weaponReachBonuses: AggregatedGrants["weaponReachBonuses"][number][] = [];
   const spellSlotTrackerRecoveries: AggregatedGrants["spellSlotTrackerRecoveries"][number][] =
     [];
@@ -2703,7 +2702,6 @@ export function evaluateGrants(
 
   // PRIM batch (2026-06-10)
   const auras: AuraClause[] = [];
-  const copyToTargets: CopyToTargetClause[] = [];
   const resourceConversions: ResourceConversionEntry[] = [];
 
   // Activatable toggles (L11)
@@ -2781,11 +2779,20 @@ export function evaluateGrants(
     }
   }
 
-  function pushClauses(g: Grant, gref: GrantRef, activeKey: string | undefined): void {
+  /** `textField` names the grant's text the clause carries (its `description`, or
+   *  the `effect` of an effect copied to a second target). */
+  function pushClauses(
+    g: Grant,
+    gref: GrantRef,
+    activeKey: string | undefined,
+    textField: "description" | "effect" = "description"
+  ): void {
     const description = grantField(
       gref,
-      "description",
-      "description" in g ? g.description : undefined
+      textField,
+      textField in g
+        ? (g as Partial<Record<typeof textField, LocaleText>>)[textField]
+        : undefined
     );
     for (const rule of compileGrant(g) ?? []) {
       clauseContexts[rules.length] = {
@@ -2994,13 +3001,7 @@ export function evaluateGrants(
         });
         break;
       case "unarmed-strike-die":
-        unarmedStrikeDice.push({
-          die: g.die,
-          ...(g.attackAbility ? { attackAbility: g.attackAbility } : {}),
-          ...(g.damageAbility ? { damageAbility: g.damageAbility } : {}),
-          damageType: g.damageType,
-          sourceId,
-        });
+        pushClauses(g, gref, activeKey);
         break;
       case "weapon-reach-bonus":
         weaponReachBonuses.push({
@@ -3442,12 +3443,7 @@ export function evaluateGrants(
         });
         break;
       case "copy-to-2nd-target":
-        copyToTargets.push({
-          sourceId,
-          copyId: g.copyId,
-          ...(g.appliesToFeature && { appliesToFeature: g.appliesToFeature }),
-          effect: grantField(gref, "effect", g.effect),
-        });
+        pushClauses(g, gref, activeKey, "effect");
         break;
       case "resource-conversion":
         resourceConversions.push({
@@ -4063,7 +4059,7 @@ export function evaluateGrants(
     startOfTurnRegen,
     onCritMovement,
     replaceAttackWithCast,
-    unarmedStrikeDice,
+    unarmedStrikeDice: clauses.unarmedStrikeDice,
     weaponReachBonuses,
     spellSlotTrackerRecoveries,
     initiativeTrackerTopUps,
@@ -4171,7 +4167,7 @@ export function evaluateGrants(
     defenseNotes: clauses.defenseNotes,
     auras,
     spellDieAugments: clauses.spellDieAugments,
-    copyToTargets,
+    copyToTargets: clauses.copyToTargets,
     resourceConversions,
     activatableGroups,
     grantBundles,

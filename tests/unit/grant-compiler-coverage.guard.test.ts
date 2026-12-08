@@ -83,7 +83,6 @@ const NOT_COMPILED_YET = {
     "rule",
     "context: a passive change to a summoned creature, not the character",
   ],
-  "copy-to-2nd-target": ["rule", "grammar: a prose record per source"],
   "cunning-strike-option": [
     "activity",
     "a Sneak Attack rider paid by giving up damage dice",
@@ -184,7 +183,6 @@ const NOT_COMPILED_YET = {
   ],
   "tracker-alt-recovery": ["resource", "restores a tracker by spending another tracker"],
   trigger: ["activity", "on an event, does an effect, with a usage limit"],
-  "unarmed-strike-die": ["rule", "grammar: a record (die, damage type, abilities)"],
   "upkeep-waiver": [
     "rule",
     "context: read from the lifecycle sources, not the aggregate; moves with the M2/M3 Status work",

@@ -762,6 +762,43 @@ describe("roll rules: spell and cantrip damage and healing compile to clauses", 
     ).toEqual(["spell-cast:component-waiver", "spell-cast:component-waiver"]);
   });
 
+  it("a granted Unarmed Strike die is a clause on the unarmed strike, with its source", () => {
+    expect(
+      compileGrant({ type: "unarmed-strike-die", die: "1d6", damageType: "bludgeoning" })
+    ).toEqual([
+      {
+        op: "clause",
+        target: "unarmed-strike:die",
+        die: "1d6",
+        damageType: "bludgeoning",
+      },
+    ]);
+    const out = evaluateGrants([
+      source("tavern-brawler", [
+        { type: "unarmed-strike-die", die: "1d4", damageType: "bludgeoning" },
+      ]),
+      source("alter-self", [
+        {
+          type: "unarmed-strike-die",
+          die: "1d6",
+          damageType: "slashing",
+          attackAbility: "spellcasting",
+          damageAbility: "spellcasting",
+        },
+      ]),
+    ]);
+    expect(out.unarmedStrikeDice).toEqual([
+      { die: "1d4", damageType: "bludgeoning", sourceId: "tavern-brawler" },
+      {
+        die: "1d6",
+        attackAbility: "spellcasting",
+        damageAbility: "spellcasting",
+        damageType: "slashing",
+        sourceId: "alter-self",
+      },
+    ]);
+  });
+
   it("casting in a form is a clause on spell casting, read back with its source", () => {
     expect(
       compileGrant({
@@ -804,6 +841,44 @@ describe("roll rules: spell and cantrip damage and healing compile to clauses", 
         charm("b", [{ type: "form-casting", form: "wild-shape" }]),
       ]).acBonus
     ).toBe(2);
+  });
+
+  it("an effect copied to a second target is a clause, read back with its source and text", () => {
+    expect(
+      compileGrant({
+        type: "copy-to-2nd-target",
+        copyId: "twin",
+        appliesToFeature: "sorcery-points",
+        effect: NOTE,
+      })
+    ).toEqual([
+      {
+        op: "clause",
+        target: "spell-cast:copy-to-2nd-target",
+        copyId: "twin",
+        appliesToFeature: "sorcery-points",
+      },
+    ]);
+    const out = evaluateGrants([
+      source("twinned", [
+        {
+          type: "copy-to-2nd-target",
+          copyId: "twin",
+          appliesToFeature: "sorcery-points",
+          effect: NOTE,
+        },
+      ]),
+      source("echo", [{ type: "copy-to-2nd-target", copyId: "echo", effect: NOTE }]),
+    ]);
+    expect(out.copyToTargets.map(({ effect, ...row }) => [row, Boolean(effect)])).toEqual(
+      [
+        [
+          { sourceId: "twinned", copyId: "twin", appliesToFeature: "sorcery-points" },
+          true,
+        ],
+        [{ sourceId: "echo", copyId: "echo" }, true],
+      ]
+    );
   });
 
   it("the evaluator resolves the picked cantrip, then reads the compiled rows", () => {
