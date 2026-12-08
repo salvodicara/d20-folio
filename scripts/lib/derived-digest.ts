@@ -238,7 +238,10 @@ const ROLL_ROWS = [
 /**
  * Passive aggregate rows that no sheet section shows and no roll reads: spell
  * components waived, familiar forms, casting in a form, Metamagic per spell, ritual
- * casting, and the HP floor a lit state holds. A moved passive rule shows here (#1534).
+ * casting, the HP floor a lit state holds, companion and familiar upgrades, an
+ * effect copied to a second target, healing yourself when you heal another, spell
+ * damage on a miss or a save, a cantrip's push, a bound weapon, and defense notes.
+ * A moved passive rule shows here (#1534).
  */
 const GRANT_ROWS = [
   "componentWaivers",
@@ -248,6 +251,14 @@ const GRANT_ROWS = [
   "ritualSpells",
   "ritualAnyClasses",
   "zeroHpFloors",
+  "companionMods",
+  "familiarEnhancements",
+  "copyToTargets",
+  "selfHealOnOther",
+  "spellDamageOutcomes",
+  "cantripEffectRiders",
+  "weaponBindings",
+  "defenseNotes",
 ] as const;
 
 export type SheetDigest =
