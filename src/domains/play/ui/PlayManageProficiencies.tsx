@@ -5,7 +5,7 @@
  * show what the character has; a search finds one to add, and a tool or a language
  * the catalogue lacks is added by its own name. One a grant gives is locked.
  */
-import { useState } from "react";
+import { useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import {
@@ -73,9 +73,18 @@ function ProfSection({
   items: ProfItem[];
 }) {
   const { t } = useTranslation();
+  const headingId = useId();
+  const ref = useRef<HTMLElement>(null);
   const [query, setQuery] = useState("");
-  const toggle = (item: ProfItem, on: boolean) =>
+  // the chip just tapped goes away: focus stays in the list, on its search (as
+  // «Gestisci difese» keeps it on its «+ Aggiungi»)
+  const toggle = (item: ProfItem, on: boolean) => {
     setProf(list, item, on, t("play.prof.toast", { name: item.label }));
+    if (list !== "armor")
+      requestAnimationFrame(() => {
+        ref.current?.querySelector<HTMLElement>("input")?.focus();
+      });
+  };
   // armour: a switch (on or off); the long lists: what is had carries a «×» and
   // goes on a tap, what a search finds carries a «+»; what a grant gives is a fact
   const chip = (item: ProfItem) => {
@@ -106,12 +115,18 @@ function ProfSection({
   // armour is four kinds: each a choice; the long lists show what is had, then a search
   if (list === "armor")
     return (
-      <section className="f-prof-set" aria-label={title}>
-        <h3 className="f-lbl">{title}</h3>
+      <section className="f-prof-set" aria-labelledby={headingId}>
+        <h3 id={headingId} className="f-lbl">
+          {title}
+        </h3>
         <div className="f-chips">{items.map(chip)}</div>
       </section>
     );
-  const had = items.filter((i) => i.on);
+  // what a grant gives first (a fact), then the ones that can be taken away
+  const had = [
+    ...items.filter((i) => i.on && i.locked),
+    ...items.filter((i) => i.on && !i.locked),
+  ];
   const q = query.trim().toLocaleLowerCase();
   const found = q
     ? items
@@ -127,18 +142,20 @@ function ProfSection({
       ? query.trim()
       : null;
   return (
-    <section className="f-prof-set" aria-label={title}>
-      <h3 className="f-lbl">{title}</h3>
+    <section ref={ref} className="f-prof-set" aria-labelledby={headingId}>
+      <h3 id={headingId} className="f-lbl">
+        {title}
+      </h3>
       {had.length > 0 && <div className="f-chips">{had.map(chip)}</div>}
       <Field
-        label={t("common.add")}
+        label={t(`play.prof.add.${list}`)}
         type="search"
         autoComplete="off"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
       />
       {(found.length > 0 || custom) && (
-        <div className="f-chips">
+        <div className="f-chips" aria-live="polite">
           {found.map((item) => chip(item))}
           {custom && (
             <Chip
