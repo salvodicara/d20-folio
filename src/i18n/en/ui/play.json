@@ -8,7 +8,6 @@
     "concentrating": "Concentration: {{spell}}",
     "slot": "Level {{level}} slots",
     "pactSlot": "Level {{level}} pact slots",
-    "saveCopyFile": "Save a copy (file)",
     "filterLabel": "Filter the actions",
     "filter": {
       "all": "All",
@@ -25,6 +24,7 @@
     "playbookTitle": "What you should do",
     "spellLevel": "Level {{level}}",
     "concentration": "concentration",
+    "saveCopyFile": "Save a copy (file)",
     "uses": "{{current}} of {{total}}",
     "dc": "DC {{dc}}",
     "healing": "{{amount}} HP",

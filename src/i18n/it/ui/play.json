@@ -8,7 +8,6 @@
     "concentrating": "Concentrazione: {{spell}}",
     "slot": "Slot di {{level}}°",
     "pactSlot": "Slot del patto di {{level}}°",
-    "saveCopyFile": "Salva una copia (file)",
     "filterLabel": "Filtra le azioni",
     "filter": {
       "all": "Tutto",
@@ -25,6 +24,7 @@
     "playbookTitle": "Cosa ti conviene fare",
     "spellLevel": "{{level}}° livello",
     "concentration": "concentrazione",
+    "saveCopyFile": "Salva una copia (file)",
     "uses": "{{current}} su {{total}}",
     "dc": "CD {{dc}}",
     "healing": "{{amount}} PF",
