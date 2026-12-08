@@ -84,6 +84,10 @@ describe("the turn strip at 0 Hit Points", () => {
     const other = screen.getByText("Other reaction").closest(".f-act");
     expect(other).toHaveAttribute("data-blocked");
     expect(other?.querySelector(".f-act-why")?.textContent).toBe("Unconscious");
+    // its button dims as the other rows' do, still tappable
+    const button = other?.querySelector("button");
+    expect(button).toHaveAttribute("data-dim");
+    expect(button).not.toBeDisabled();
   });
 
   it("a standing hero's «Other reaction» is open", () => {

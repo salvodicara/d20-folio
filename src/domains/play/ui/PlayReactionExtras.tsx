@@ -93,6 +93,7 @@ export function OtherReactionRow({ locale }: { locale: Locale }) {
         <Button
           kind="ghost"
           disabled={turn.reactionUsed}
+          data-dim={(blocking && !turn.reactionUsed) || undefined}
           aria-label={`${turn.reactionUsedId === action.id ? t("combat.used") : t("combat.markReactionUsed")}: ${name}`}
           onClick={() => executeAction(action)}
         >
