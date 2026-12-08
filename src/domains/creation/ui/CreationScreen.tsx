@@ -569,7 +569,7 @@ function ClassStep({
 }) {
   const { t } = useTranslation();
   return (
-    <div className="f-ask">
+    <div className="f-ask f-class-step">
       <div className="f-class-grid">
         {cards.map((c) => (
           <button

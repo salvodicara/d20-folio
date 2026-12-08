@@ -5433,6 +5433,19 @@
   margin: -4px 0 8px;
   padding: 0 0 16px 16px;
 }
+/* a wide screen reads the class's explanation above its tiles: under them the step's
+   pinned foot would cover it on first view (audit #1490); a phone keeps it under the
+   tile tapped, in reach of the thumb */
+@media (min-width: 641px) {
+  .fui .f-class-step > .f-create-pitch {
+    order: -1;
+    margin: 0 0 8px;
+  }
+}
+/* in the two-column list the opened row spans the width, above its own choices */
+.fui .f-create-list > :has(+ .f-create-open) {
+  grid-column: 1 / -1;
+}
 .fui .f-create-open > .f-create-pitch {
   margin: 0;
 }
