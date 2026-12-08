@@ -108,6 +108,12 @@
                 {
                   "type": "unarmed-strike-damage-type-option",
                   "toType": "force"
+                },
+                {
+                  "type": "unarmed-strike-die",
+                  "die": "1d8",
+                  "damageType": "bludgeoning",
+                  "attackAbility": "DEX"
                 }
               ],
               "instanceId": "custom-field-training"
