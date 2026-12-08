@@ -45,7 +45,7 @@ export function PlayManageDefenses({
     <Dialog
       open
       onClose={onClose}
-      color="ini"
+      color="abi"
       title={t("play.defense.manage")}
       closeLabel={t("common.close")}
       actions={
@@ -87,18 +87,24 @@ function DefenseSection({
   const headingId = useId();
   const ref = useRef<HTMLElement>(null);
   const items = view[kind];
-  // the chip just tapped goes away: focus stays in the list, on its «+ Aggiungi»
+  const kindLabel = t(`play.defense.kind.${kind}`);
+  const addLabel = t("play.defense.addKind", { kind: kindLabel });
+  // the chip just tapped goes away: focus stays in the list, on its «+ Aggiungi» (or
+  // on the heading, once nothing is left to add)
   const refocus = () =>
-    requestAnimationFrame(() =>
-      ref.current?.querySelector<HTMLElement>("button[aria-pressed]")?.focus()
-    );
+    requestAnimationFrame(() => {
+      (
+        ref.current?.querySelector<HTMLElement>("button[aria-expanded]") ??
+        ref.current?.querySelector<HTMLElement>("h3")
+      )?.focus();
+    });
   const toggle = (item: DefenseItem, on: boolean) => {
     setDefense(
       kind,
       item.id,
       on,
       t(on ? "play.defense.toastAdd" : "play.defense.toastRemove", {
-        kind: t(`play.defense.kind.${kind}`),
+        kind: kindLabel,
         name: item.label,
       })
     );
@@ -117,61 +123,67 @@ function DefenseSection({
   const missing = items.filter((i) => !i.on);
   return (
     <section ref={ref} className="f-ask" aria-labelledby={headingId}>
-      <h3 id={headingId} className="f-lbl">
-        {title}
-      </h3>
-      <div className="f-chips">
-        {had.map((item) =>
-          item.locked ? (
-            <Chip key={item.id}>
-              {item.source
-                ? `${item.label} · ${t("play.defense.from", { source: item.source })}`
-                : item.label}
-            </Chip>
-          ) : (
-            <Chip
-              key={item.id}
-              ariaLabel={`${t("common.remove")}: ${item.label}`}
-              onClick={() => toggle(item, false)}
-            >
-              {item.label}
-              <Icon name="u-close" size={16} />
-            </Chip>
-          )
-        )}
+      {/* the list's own «+ Aggiungi» on its heading row: tags and pills never share
+          a row with it, and an empty kind costs one line */}
+      <div className="f-ask-row">
+        <h3 id={headingId} className="f-lbl" tabIndex={-1}>
+          {title}
+        </h3>
         {missing.length > 0 && (
           <Chip
-            pressed={open}
-            ariaLabel={t("play.defense.addKind", {
-              kind: t(`play.defense.kind.${kind}`),
-            })}
+            expanded={open}
+            ariaLabel={open ? `${t("common.close")}: ${kindLabel}` : addLabel}
             onClick={onToggle}
           >
-            <Icon name="u-add" size={16} />
-            {t("common.add")}
+            <Icon name={open ? "u-close" : "u-add"} size={16} />
+            {t(open ? "common.close" : "common.add")}
           </Chip>
         )}
       </div>
-      {open && missing.length > 0 && (
-        <div className="f-chips" role="group" aria-labelledby={headingId}>
-          {missing.map((item) => {
-            const elsewhere = heldElsewhere(item.id);
-            return (
+      {had.length > 0 && (
+        <div className="f-chips">
+          {had.map((item) =>
+            item.locked ? (
+              <Chip key={item.id}>
+                {item.source
+                  ? `${item.label} · ${t("play.defense.from", { source: item.source })}`
+                  : item.label}
+              </Chip>
+            ) : (
               <Chip
                 key={item.id}
-                ariaLabel={`${t("common.add")}: ${item.label}`}
-                title={
-                  elsewhere.length
-                    ? t("play.defense.alsoHeld", { kinds: elsewhere.join(", ") })
-                    : undefined
-                }
-                onClick={() => toggle(item, true)}
+                ariaLabel={`${t("common.remove")}: ${item.label}`}
+                onClick={() => toggle(item, false)}
               >
-                <Icon name="u-add" size={16} />
                 {item.label}
+                <Icon name="u-close" size={16} />
               </Chip>
-            );
-          })}
+            )
+          )}
+        </div>
+      )}
+      {open && missing.length > 0 && (
+        <div className="f-ask" role="group" aria-label={addLabel}>
+          <p className="f-help">{t("play.defense.pickHint")}</p>
+          <div className="f-chips">
+            {missing.map((item) => {
+              const elsewhere = heldElsewhere(item.id);
+              // one another list holds says so, visibly: a phone has no hover
+              const name = elsewhere.length
+                ? `${item.label} · ${t("play.defense.alsoHeld", { kinds: elsewhere.join(", ") })}`
+                : item.label;
+              return (
+                <Chip
+                  key={item.id}
+                  ariaLabel={`${t("common.add")}: ${name}`}
+                  onClick={() => toggle(item, true)}
+                >
+                  <Icon name="u-add" size={16} />
+                  {name}
+                </Chip>
+              );
+            })}
+          </div>
         </div>
       )}
     </section>
