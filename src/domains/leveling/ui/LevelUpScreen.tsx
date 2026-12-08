@@ -19,7 +19,6 @@
  */
 import { createElement, useEffect, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { Navigate } from "react-router";
 
 import {
   FolioBookIcon,
@@ -64,7 +63,7 @@ import type { InfoKind } from "@/domains/spells/option-info";
 import { PickGrid } from "@/domains/spells/ui/PickGrid";
 import { tieLast } from "@/lib/text-ties";
 
-import { ClassCrest } from "./ClassCrest";
+import { ClassArt, ClassCrest } from "./ClassCrest";
 import { SubclassReveal } from "./SubclassReveal";
 
 /** The questions whose options are catalogue entries with painted art. */
@@ -87,7 +86,16 @@ const ROW_INFO: Partial<Record<string, InfoKind>> = {
   wildShapeForms: "beast",
 };
 /** Questions whose options are skills: chips, like the sheet's skill list. */
-const SKILL_ROWS = new Set(["expertise", "mcSkills"]);
+// Picks with no painting of their own read as chips (D&D Beyond's skill and ability
+// picks), each with the number it changes.
+const CHIP_ROWS = new Set([
+  "expertise",
+  "mcSkills",
+  "asiMode",
+  "asiPlusTwo",
+  "asiPlusOne",
+  "featAbility",
+]);
 const ROW_ART: Partial<Record<string, ArtKind>> = {
   subclass: "subclass",
   feat: "feat",
@@ -156,12 +164,35 @@ export function LevelUpScreen({
   const review = after ? levelUpReview(doc, after, locale) : null;
   const summary = levelUpSummary(after ?? doc, locale);
 
-  const classic = `/characters/${doc.id}/level-up/classic`;
-  if (!asks.supported) return <Navigate to={classic} replace />;
   const conMod = abilityModifier(c.abilityScores.CON);
   // «5 + 2», «d8 − 1»: the die, then the CON modifier every level adds.
   const plusCon = conMod >= 0 ? `+ ${String(conMod)}` : `− ${String(-conMod)}`;
-  const classLine = `${className(classId, locale)}\u00a0${String(plan.newClassLevel)}`;
+  // Every class with its level after this one (\u00abMago 6 \u00b7 Chierico 3\u00bb), as D&D Beyond's
+  // builder lists them: a multiclass hero is never shown as one class (audit #1486).
+  // The \u00ab\u00b7\u00bb stays with the class before it when the line wraps.
+  const classLine = [
+    ...owned.map((e) => ({
+      id: e.classId,
+      level: e.classId === classId ? plan.newClassLevel : e.level,
+    })),
+    ...(starting ? [{ id: classId, level: plan.newClassLevel }] : []),
+  ]
+    .map((e) => `${className(e.id, locale)}\u00a0${String(e.level)}`)
+    .join("\u00a0\u00b7 ");
+  // The spells known today: the summary shows this level's new ones by name.
+  const knownBefore = new Set(c.spells.flatMap((r) => ("srdId" in r ? [r.srdId] : [])));
+  // \u00abMancano 2 scelte\u00bb leads to the first of them (D&D Beyond's builder jumps to an
+  // unfinished step); the step rail hides below 1,100 px, so this is the way there.
+  // The focus goes with the eyes, so a keyboard or a screen reader lands there too.
+  const firstOwed = steps.find((s) => s.state === "owed");
+  const goToOwed = () => {
+    const sec = firstOwed && document.getElementById(`lvl-${firstOwed.key}`);
+    if (!sec) return;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    sec.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+    sec.setAttribute("tabindex", "-1");
+    sec.focus({ preventScroll: true });
+  };
 
   async function confirm() {
     if (!after || !uid || !asks.complete) return;
@@ -378,6 +409,7 @@ export function LevelUpScreen({
               key={row.key}
               row={row}
               step={steps.find((s) => s.key === row.key)}
+              classId={classId}
               locale={locale}
               onToggle={(id) => toggle(row, id)}
             />
@@ -415,22 +447,34 @@ export function LevelUpScreen({
           <KnownRow
             label={t("levelUp.screen.cantripsKnown", { count: summary.cantrips.length })}
             known={summary.cantrips}
+            before={knownBefore}
             owed={steps.some((s) => s.key === "newCantrips" && s.state === "owed")}
           />
           <KnownRow
             label={t("levelUp.screen.spellsKnown", { count: summary.spells.length })}
             known={summary.spells}
+            before={knownBefore}
             owed={steps.some((s) => s.key === "newSpells" && s.state === "owed")}
           />
-          {error && (
-            <p className="f-err" role="alert">
-              {error}
-            </p>
-          )}
-          {owed > 0 && <p className="f-lvl-owed">{owedLabel}</p>}
-          <Button kind="primary" disabled={!canConfirm} onClick={() => void confirm()}>
-            {confirmLabel}
-          </Button>
+          {/* pinned at the summary's foot: what is missing and «Conferma» never scroll
+              away, however long the summary grows (BG3's level-up footer) */}
+          <div className="f-lvl-sum-foot">
+            {error && (
+              <p className="f-err" role="alert">
+                {error}
+              </p>
+            )}
+            {owed > 0 && (
+              <p className="f-lvl-owed">
+                <Button kind="quiet" onClick={goToOwed}>
+                  {owedLabel}
+                </Button>
+              </p>
+            )}
+            <Button kind="primary" disabled={!canConfirm} onClick={() => void confirm()}>
+              {confirmLabel}
+            </Button>
+          </div>
         </aside>
 
         <div className="f-lvl-bar">
@@ -440,7 +484,11 @@ export function LevelUpScreen({
               {createElement(FolioSupportIcon, { "aria-hidden": true })}
               {summary.hp}
             </b>
-            {owed > 0 && <small>{owedLabel}</small>}
+            {owed > 0 && (
+              <Button kind="quiet" onClick={goToOwed}>
+                {owedLabel}
+              </Button>
+            )}
           </span>
           <Button kind="primary" disabled={!canConfirm} onClick={() => void confirm()}>
             {t("common.confirm")}
@@ -527,10 +575,12 @@ function Gains({
 function Question({
   row,
   step,
+  classId,
   locale,
   onToggle,
 }: {
   row: AskRow;
+  classId: string;
   step: LevelUpStep | undefined;
   locale: Locale;
   onToggle: (id: string) => void;
@@ -543,6 +593,15 @@ function Question({
           "aria-hidden": true,
         })}
         {row.title}
+        {row.owedFrom && (
+          // an earlier level's pick, not this one's: D&D Beyond lists it under its class
+          <span className="f-lvl-owedfrom">
+            {t("levelUp.screen.owedFrom", {
+              class: className(row.owedFrom.classId, locale),
+              level: row.owedFrom.level,
+            })}
+          </span>
+        )}
         {row.count > 0 && (
           <span className="f-lvl-count" data-state={step?.state}>
             {`${String(row.picked.length)}/${String(row.count)}`}
@@ -557,9 +616,15 @@ function Question({
         spells={row.spell}
         art={ROW_ART[row.key]}
         info={ROW_INFO[row.key]}
-        chips={SKILL_ROWS.has(row.key)}
+        chips={CHIP_ROWS.has(row.key)}
+        // a subclass or a class feature's option without its own painting wears the
+        // class's, never the feat ribbon
+        {...(row.key === "subclass" || row.ownerClass
+          ? { fallback: <ClassArt classId={row.ownerClass ?? classId} /> }
+          : {})}
         count={row.count}
         locale={locale}
+        startAll={row.key.endsWith("Remove")}
         onToggle={onToggle}
       />
       {row.reveal && <SubclassReveal reveal={row.reveal} locale={locale} />}
@@ -568,22 +633,35 @@ function Question({
   );
 }
 
+/** From this many spells a summary row shows only this level's picks by name. */
+const KNOWN_OPEN_UP_TO = 8;
+
 function KnownRow({
   label,
   known,
+  before,
   owed,
 }: {
   label: string;
   known: ReturnType<typeof levelUpSummary>["spells"];
+  /** The spells known before this level: the new ones stay in sight. */
+  before: ReadonlySet<string>;
   owed: boolean;
 }) {
+  const { t } = useTranslation();
+  const [all, setAll] = useState(false);
   if (known.length === 0 && !owed) return null;
+  // A long list (a Wizard 18's 49 spells) would push «Confirm» far below the fold
+  // (audit #1485): the count, this level's picks, the rest one tap away.
+  const long = known.length > KNOWN_OPEN_UP_TO;
+  const shown = long && !all ? known.filter((s) => !before.has(s.id)) : known;
+  const hidden = known.length - shown.length;
   return (
     <div className="f-lvl-known">
       <span className="f-lbl">{label}</span>
       <div>
         {/* every icon carries its name at every width (critique D7): no hover to read it */}
-        {known.map((s) => (
+        {shown.map((s) => (
           <span key={s.id} className="f-known">
             <SpellArt id={s.id} school={s.school} size="sm" />
             <span>{s.name}</span>
@@ -595,6 +673,12 @@ function KnownRow({
           </span>
         )}
       </div>
+      {/* the rest is named, never an empty row: «Mostra i 49 già noti» */}
+      {long && (all || hidden > 0) && (
+        <Button kind="quiet" aria-expanded={all} onClick={() => setAll(!all)}>
+          {all ? t("common.showLess") : t("levelUp.screen.showKnown", { count: hidden })}
+        </Button>
+      )}
     </div>
   );
 }

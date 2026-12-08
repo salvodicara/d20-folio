@@ -28,6 +28,7 @@
     "toSheet": "Vai alla scheda",
     "chooseFightingStyle": "Scegli uno Stile di Combattimento",
     "chooseExpertise": "Scegli {{n}} abilità per la Maestria",
+    "expertiseDoubles": "La Maestria raddoppia il tuo bonus di competenza nelle prove di quell'abilità.",
     "chooseWeaponMastery": "Scegli {{n}} Padronanze d'Armi",
     "chooseMetamagic": "Scegli {{n}} opzioni di Metamagia",
     "chooseInvocations": "Scegli {{n}} Suppliche Occulte",
@@ -49,7 +50,8 @@
       "feat": "Scegli un Talento",
       "searchFeat": "Cerca talenti…",
       "prerequisite": "Requisito:",
-      "featAbilityHint": "Scegli quale caratteristica aumentare di +{{amount}}:"
+      "featAbilityHint": "Scegli quale caratteristica aumentare di +{{amount}}:",
+      "atMax": "20 · max"
     },
     "spells": {
       "selectCount_one": "Seleziona ancora {{count}}",
@@ -193,6 +195,9 @@
       "new": "Nuovo",
       "cantripsKnown": "Trucchetti · {{count}}",
       "spellsKnown": "Incantesimi · {{count}}",
+      "showKnown_one": "Mostra quello già noto",
+      "showKnown_other": "Mostra i {{count}} già noti",
+      "owedFrom": "Da completare · {{class}} {{level}}",
       "gist": "In breve",
       "readAll": "Leggi tutto",
       "invocation": "Supplica occulta",

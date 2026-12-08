@@ -316,6 +316,24 @@ describe("PlaySpeciesChoices: the four kinds the live survey found owed (#1397)"
     expect(owedNow()).toEqual([]);
   }, 15_000);
 
+  it("each owed Expertise skill is a chip with its ability and bonus, before and after (#1483)", () => {
+    const dialog = open("bard-9-no-expertise");
+    expect(
+      within(dialog).getByText(
+        "Expertise doubles your Proficiency Bonus on that skill's checks."
+      )
+    ).toBeTruthy();
+    const chip = within(dialog).getByRole("button", { name: "Performance" });
+    expect(chip.className).toBe("f-chip");
+    // the bonus now, and with Expertise: the Proficiency Bonus once more
+    const note =
+      document.getElementById(chip.getAttribute("aria-describedby") ?? "")?.textContent ??
+      "";
+    expect(note).toMatch(/^CHA · \+\d+ → \+\d+$/);
+    const [before, after] = note.match(/\d+/g)?.map(Number) ?? [0, 0];
+    expect((after ?? 0) - (before ?? 0)).toBe(4);
+  }, 15_000);
+
   it("a Wizard 5 (Evoker) adds 8 spells to the book, unprepared, and owes none", () => {
     const dialog = open("wizard-book-short");
     // Five short of the book's fourteen, plus the Evoker's three Savant spells.
