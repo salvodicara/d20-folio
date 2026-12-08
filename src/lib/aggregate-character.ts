@@ -24,6 +24,7 @@
 import { partyAuraSource } from "@/lib/play/aura-source";
 import { resolveRiderSpeedLossSources } from "@/lib/play/rider-speed-loss";
 import type { Exhaustion } from "@/lib/compute";
+import { characterHoldsFeat } from "@/lib/character-build";
 import { isMagicalCopy } from "@/lib/item-copies";
 import { itemCopyItemId } from "@/lib/homebrew-items";
 import { resolveBaseActionStateSources } from "@/lib/base-action-states";
@@ -45,7 +46,6 @@ import {
   computeACDetailed,
   buildInitiativeBreakdown,
   computeInitiative,
-  characterHasFeat,
   effectiveProficiencyBonus,
   abilityAcBonus,
   aggregateAbilityScores,
@@ -772,11 +772,7 @@ function initiativeInputs(
   return [
     scores.DEX,
     effectiveProficiencyBonus(totalLevel(character), character.proficiencyBonusOverride),
-    characterHasFeat("alert", {
-      humanOriginFeat: character.humanOriginFeat,
-      bgFeat: character.bgFeat,
-      features: character.features,
-    }),
+    characterHoldsFeat("alert", character),
     exhaustion,
     grantBonus,
   ];

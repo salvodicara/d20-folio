@@ -112,7 +112,7 @@ import {
 } from "@/features/campaigns/encounter-view";
 import { useLiftReorder } from "@/features/campaigns/use-lift-reorder";
 import { derivePcLive } from "@/features/campaigns/party-stats";
-import { characterHasFeat } from "@/lib/compute";
+import { characterHoldsFeat } from "@/lib/character-build";
 import {
   THIEFS_REFLEXES_ID,
   THIEFS_REFLEXES_INITIATIVE_OFFSET,
@@ -545,11 +545,7 @@ function CombatLayer({
     const state = ctx.docs[row.memberUid];
     if (state?.status !== "ready") return false;
     const character = state.doc.character;
-    return characterHasFeat("alert", {
-      humanOriginFeat: character.humanOriginFeat,
-      bgFeat: character.bgFeat,
-      features: character.features,
-    });
+    return characterHoldsFeat("alert", character);
   });
   const alertTargetsFor = (sourceId: string) =>
     view.rows.filter(
