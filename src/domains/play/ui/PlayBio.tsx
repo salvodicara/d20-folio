@@ -60,7 +60,8 @@ export function PlayBio({ doc }: { doc: CharacterDoc }) {
   const character: [string, string][] = [
     [t("character.name"), cd.name],
     [t("lore.player"), cd.playerName.trim()],
-    [t("lore.alignment"), t(`lore.alignments.${cd.alignment}`)],
+    // an empty alignment (a character never given one) is left out, as classic does
+    [t("lore.alignment"), cd.alignment ? t(`lore.alignments.${cd.alignment}`) : ""],
     [t("lore.quote"), cd.quote.trim()],
   ];
   return (
@@ -101,8 +102,12 @@ function BioSection({
   const id = useId();
   return (
     <section className="f-bio-part" aria-labelledby={id}>
-      <h3 className="f-act-gh">
-        <span id={id}>{title}</span>
+      {/* the rule carries the heading and «Modifica» side by side; the heading's
+          name stays the part's own */}
+      <div className="f-act-gh">
+        <h3 id={id} className="f-bio-h">
+          {title}
+        </h3>
         {onEdit && (
           <Button
             kind="quiet"
@@ -113,7 +118,7 @@ function BioSection({
             {t("common.edit")}
           </Button>
         )}
-      </h3>
+      </div>
       {children}
     </section>
   );
@@ -159,18 +164,22 @@ function BioEditor({
     alignment: cd.alignment,
     quote: cd.quote,
   };
+  // what the window opened with: a sync from another device while it is open does
+  // not make it look changed
+  const [opened] = useState(() => ({ identity: start, lore: cd.lore }));
   const [identity, setIdentity] = useState<BioIdentity>(start);
   const [lore, setLore] = useState<CharacterLore>(cd.lore);
   const [asking, setAsking] = useState(false);
   const title = t(PART_LABEL[part]);
   const idPatch = part === "character" ? identityPatch(identity) : null;
   const blocked = part === "character" && idPatch === null;
+  // changed as it would be saved: spaces alone are no change
   const dirty =
     part === "character"
       ? (Object.keys(start) as (keyof BioIdentity)[]).some(
-          (k) => identity[k] !== start[k]
+          (k) => identity[k].trim() !== opened.identity[k].trim()
         )
-      : PART_LORE[part].some((k) => lore[k] !== cd.lore[k]);
+      : PART_LORE[part].some((k) => lore[k].trim() !== opened.lore[k].trim());
   // a second request while asking is the answer «Abbandona»: Esc, Esc closes, as the
   // browser itself closes a modal on a repeated Esc
   const requestClose = () => {
@@ -294,7 +303,7 @@ function BioEditor({
         {part === "personality" && PERSONALITY.map((k) => loreField(k, true))}
         {part === "appearance" && (
           <>
-            <div className="f-form-pair">
+            <div className="f-form-pair" data-n="3">
               {(["age", "height", "weight"] as const).map((k) => loreField(k, false))}
             </div>
             {(["eyes", "hair", "skin"] as const).map((k) => loreField(k, false))}

@@ -4656,8 +4656,19 @@
 .fui .f-bio-part > .f-act-gh {
   margin: 0;
 }
-.fui .f-bio-part > .f-act-gh > :first-child {
+/* the heading inside the rule takes the rule's type; «Modifica» ends on the rule's end */
+.fui .f-bio-h {
   flex: 1 1 auto;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}
+.fui .f-bio-part > .f-act-gh > .f-btn {
+  margin-inline-end: -12px;
+}
+/* three short fields in one row (age, height, weight) */
+.fui .f-form-pair[data-n="3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 /* short details side by side (D&D Beyond's characteristics): two on a phone, more wider */
 .fui .f-prof-l[data-grid] {

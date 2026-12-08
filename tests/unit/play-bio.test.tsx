@@ -73,6 +73,34 @@ beforeEach(async () => {
 });
 
 describe("reading", () => {
+  it("a character with no alignment shows no alignment row, never a raw key", () => {
+    useCharacterStore.setState({
+      character: {
+        ...live(),
+        character: { ...live().character, alignment: "" as never },
+      },
+    });
+    render(<Live />);
+    expect(within(region("Character")).queryByText("Alignment")).toBeNull();
+    expect(within(region("Character")).queryByText(/lore\.alignments/)).toBeNull();
+  });
+
+  it("a part's heading is its own name; «Edit» sits beside it, not inside it", () => {
+    render(<Live />);
+    expect(screen.getByRole("heading", { name: "Personality" })).toBeTruthy();
+  });
+
+  it("spaces alone are no change: closing does not ask", () => {
+    render(<Live />);
+    const dialog = edit("Backstory");
+    const box = within(dialog).getByRole("textbox", { name: "Backstory" });
+    fireEvent.change(box, {
+      target: { value: `${(box as HTMLTextAreaElement).value}   ` },
+    });
+    fireEvent.click(within(dialog).getByRole("button", { name: "Cancel" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
   it("shows the details, personality, appearance and backstory", () => {
     render(<Live />);
     expect(within(region("Character")).getByText("Test Player")).toBeTruthy();
