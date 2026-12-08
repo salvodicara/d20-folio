@@ -51,7 +51,8 @@ describe("creation: a pick opens in place", () => {
     const row = screen.getByRole("button", { name: /^Elf/ });
     const open = row.nextElementSibling as HTMLElement | null;
     expect(open?.classList.contains("f-create-open")).toBe(true);
-    const label = open?.querySelector(".f-lbl")?.textContent ?? "";
+    // the owed choice's own label (the explanation above it has its fact labels)
+    const label = open?.querySelector(":scope > .f-ask > .f-lbl")?.textContent ?? "";
     expect(label).not.toBe("");
     const foot = next().parentElement as HTMLElement;
     // the hint leads there: the open choice's first option takes the focus
@@ -69,6 +70,12 @@ describe("creation: equipment and scores, named", () => {
     fireEvent.click(next());
     const sum = screen.getByText("Character").closest("section") ?? document.body;
     expect(sum.querySelectorAll(".f-lvl-abil > div")).toHaveLength(6);
+    fireEvent.click(next());
+    // «Choices»: ready-made, but the Cleric's Divine Order is the player's to pick
+    const order = document.querySelector<HTMLElement>(
+      '.f-create-step .f-chips button[aria-pressed="false"]'
+    );
+    if (order) fireEvent.click(order);
     fireEvent.click(next());
     expect(screen.queryByText(/^Option [A-Z]/)).toBeNull();
     expect(screen.getAllByText(/^Coins only · \d+ gp$/).length).toBeGreaterThan(0);
