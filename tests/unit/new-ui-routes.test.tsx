@@ -1,8 +1,8 @@
 /**
- * Which frame each screen opens in, per interface (#1233). With the player's toggle on,
- * the rebuilt screens open in the new frame, but the campaign hub, its member sheet and
- * the campaign list (and the invite link that lands in the hub) stay classic for everyone until they reach parity (Coordinator,
- * 2026-11-23). The VITE_NEW_UI build (preview, rehearsal) still opens them new.
+ * One switch for the whole new UI (#1233, coordinator 2026-12-07): the player's toggle
+ * opens every screen in the new frame, the campaign list, the campaign, its member sheet
+ * and the invite link included, so an opted-in player never meets a classic campaign
+ * screen and an opted-out one never meets a new one.
  */
 import { describe, expect, it, vi } from "vitest";
 import { matchRoutes, type RouteObject } from "react-router";
@@ -22,24 +22,24 @@ function inClassicFrame(routes: RouteObject[], path: string): boolean {
 }
 
 const CAMPAIGN = ["/campaigns/c1", "/campaigns/c1/sheets/u2", "/campaigns", "/join/abc"];
-const REBUILT = ["/characters", "/characters/c1", "/compendium", "/settings"];
+const REBUILT = [
+  "/characters",
+  "/characters/new",
+  "/characters/c1",
+  "/compendium",
+  "/settings",
+];
 
 describe("routes per interface", () => {
-  it("classic: every screen is classic", () => {
-    const { routes } = buildRouter(false, false);
+  it("classic: every screen is classic, the campaign ones included", () => {
+    const { routes } = buildRouter(false);
     for (const path of [...CAMPAIGN, ...REBUILT]) {
       expect(inClassicFrame(routes, path), path).toBe(true);
     }
   });
 
-  it("the player's toggle: rebuilt screens new, campaign screens classic", () => {
-    const { routes } = buildRouter(true, false);
-    for (const path of REBUILT) expect(inClassicFrame(routes, path), path).toBe(false);
-    for (const path of CAMPAIGN) expect(inClassicFrame(routes, path), path).toBe(true);
-  });
-
-  it("the VITE_NEW_UI build: everything new", () => {
-    const { routes } = buildRouter(true, true);
+  it("the player's toggle: every screen is new, the campaign ones included", () => {
+    const { routes } = buildRouter(true);
     for (const path of [...CAMPAIGN, ...REBUILT]) {
       expect(inClassicFrame(routes, path), path).toBe(false);
     }
@@ -52,8 +52,8 @@ describe("routes per interface", () => {
 // per choice, kept for the page's life.
 describe("routerFor", () => {
   it("hands back the same router for the same choice", () => {
-    expect(routerFor(true, false)).toBe(routerFor(true, false));
-    expect(routerFor(false, false)).toBe(routerFor(false, false));
-    expect(routerFor(true, false)).not.toBe(routerFor(false, false));
+    expect(routerFor(true)).toBe(routerFor(true));
+    expect(routerFor(false)).toBe(routerFor(false));
+    expect(routerFor(true)).not.toBe(routerFor(false));
   });
 });
