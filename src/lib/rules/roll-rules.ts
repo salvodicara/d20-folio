@@ -175,6 +175,13 @@ export interface FormCastingClauseRule {
   spells?: "subclass";
 }
 
+/** Damage that would drop the character to 0 HP leaves this many instead. */
+export interface ZeroHpFloorClauseRule {
+  op: "clause";
+  target: "damage-taken:zero-hp-floor";
+  hitPoints: number;
+}
+
 /** One spell's damage die grows (the largest `toDie` wins per spell). */
 export interface SpellDieAugmentClauseRule {
   op: "clause";
@@ -226,6 +233,7 @@ export type RollClauseRule =
   | SpellDamageTypeClauseRule
   | ComponentWaiverClauseRule
   | FormCastingClauseRule
+  | ZeroHpFloorClauseRule
   | SpellDieAugmentClauseRule
   | CantripDamageClauseRule
   | CantripRangeClauseRule
@@ -264,6 +272,7 @@ type RollGrant = GrantOf<
   | "spell-damage-type-override"
   | "component-waiver"
   | "form-casting"
+  | "zero-hp-floor"
   | "spell-die-augment"
   | "cantrip-damage-bonus"
   | "cantrip-range-bonus"
@@ -437,6 +446,14 @@ export function compileRollGrant(
           ...(grant.spells ? { spells: grant.spells } : {}),
         },
       ];
+    case "zero-hp-floor":
+      return [
+        {
+          op: "clause",
+          target: "damage-taken:zero-hp-floor",
+          hitPoints: grant.hitPoints,
+        },
+      ];
     case "spell-die-augment":
       return [
         {
@@ -570,6 +587,11 @@ export type FormCastingRow = { sourceId: string } & Omit<
   FormCastingClauseRule,
   "op" | "target"
 >;
+export interface ZeroHpFloorRow {
+  sourceId: string;
+  activeKey: string;
+  hitPoints: number;
+}
 export type DieModifierRow = { sourceId: string } & Omit<
   DieModifierClauseRule,
   "op" | "target"
@@ -607,6 +629,8 @@ export interface RollRows<Text> {
   componentWaivers: Fields<ComponentWaiverClauseRule>[];
   /** One row per source: the form it lets the character cast in. */
   formCasting: FormCastingRow[];
+  /** One row per lit toggle: a floor outside a toggle gives no row. */
+  zeroHpFloors: ZeroHpFloorRow[];
   /** One row per spell: the largest die wins, in the place the spell first appeared. */
   spellDieAugments: Fields<SpellDieAugmentClauseRule>[];
   cantripDamageBonuses: Fields<CantripDamageClauseRule>[];
@@ -663,6 +687,7 @@ export function rollRows<Text>(
     spellDamageTypeOverrides: [],
     componentWaivers: [],
     formCasting: [],
+    zeroHpFloors: [],
     spellDieAugments: [],
     cantripDamageBonuses: [],
     cantripRangeBonuses: [],
@@ -689,7 +714,14 @@ export function rollRows<Text>(
       else if (augment.toDie > existing.toDie) Object.assign(existing, augment);
       return;
     }
-    if (what === "form-casting")
+    if (what === "zero-hp-floor") {
+      if (whileActiveKey)
+        rows.zeroHpFloors.push({
+          sourceId,
+          activeKey: whileActiveKey,
+          hitPoints: (clause as ZeroHpFloorClauseRule).hitPoints,
+        });
+    } else if (what === "form-casting")
       rows.formCasting.push({ sourceId, ...fieldsOf(clause as FormCastingClauseRule) });
     else if (what === "die-modifier")
       rows.damageDieModifiers.push({
