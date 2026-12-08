@@ -6360,6 +6360,23 @@
   font: 400 var(--fs-sm) / 1 var(--font-num);
   font-variant-numeric: tabular-nums;
 }
+/* the number the pick gives, louder than the number it replaces */
+.fui .f-chip-to {
+  color: inherit;
+  font-weight: 600;
+}
+/* a picker whose every option carries its numbers: on a phone one full row each, the
+   numbers in one right-hand column to compare (D&D Beyond's ASI and skill lists) */
+@media (max-width: 640px) {
+  .fui .f-chips[data-numbered] > * {
+    display: flex;
+    flex: 1 1 100%;
+  }
+  .fui .f-chips[data-numbered] .f-chip {
+    flex: 1;
+    justify-content: space-between;
+  }
+}
 /* why a pick matters, under its options: a sentence, never balanced to a ragged block */
 .fui .f-pick-why {
   text-wrap: pretty;

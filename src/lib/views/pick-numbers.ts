@@ -29,6 +29,22 @@ export function expertiseStep(
   };
 }
 
+/** The hero one level up in `classId` (a new class enters at level 1): a level-up
+ *  pick's numbers read the level it is taken at, so a rising proficiency bonus counts. */
+export function atNextLevel(doc: CharacterDoc, classId: string): CharacterDoc {
+  const classes = doc.character.classes;
+  const has = classes.some((c) => c.classId === classId);
+  return {
+    ...doc,
+    character: {
+      ...doc.character,
+      classes: has
+        ? classes.map((c) => (c.classId === classId ? { ...c, level: c.level + 1 } : c))
+        : [...classes, { classId, level: 1 }],
+    },
+  };
+}
+
 /** A score before and after a step up, never past 20. */
 export function abilityStep(
   score: number,

@@ -185,7 +185,13 @@ export function PickGrid({
       </p>
     ) : null;
   const chipRow = (
-    <div className="f-chips" role="group" aria-label={label}>
+    <div
+      className="f-chips"
+      role="group"
+      aria-label={label}
+      // every option has its numbers: a phone lines them up as rows to compare
+      data-numbered={shown.length > 0 && shown.every((o) => o.note) ? "" : undefined}
+    >
       {shown.map((o) => (
         <span key={o.id} {...reads(o.id)}>
           <Chip

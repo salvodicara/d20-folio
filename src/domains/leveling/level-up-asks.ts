@@ -18,7 +18,7 @@ import type { AbilityCode } from "@/data/types";
 import { localizeSrd } from "@/i18n/resolver";
 import i18n from "@/i18n";
 import { featAsi } from "@/lib/feat-asi";
-import { abilityStep, expertiseNote } from "@/lib/views/pick-numbers";
+import { abilityStep, atNextLevel, expertiseNote } from "@/lib/views/pick-numbers";
 import { featGateCtx } from "@/lib/feat-prereq";
 import {
   EMPTY_CHOICE_PICKS,
@@ -367,7 +367,8 @@ export function levelUpAsks(
       options: plan.expertiseEligible.map((id) => ({
         id,
         label: t(`skills.${id}`),
-        note: expertiseNote(doc, id, t),
+        // read at the new level: its proficiency bonus may have risen
+        note: expertiseNote(atNextLevel(doc, classId), id, t),
       })),
     });
   }

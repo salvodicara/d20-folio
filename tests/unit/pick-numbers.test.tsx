@@ -12,6 +12,7 @@ vi.mock("@/lib/firebase", () => ({}));
 
 import { PickGrid } from "@/domains/spells/ui/PickGrid";
 import { abilityStep, expertiseStep } from "@/lib/views/pick-numbers";
+import { levelUpAsks, NO_ANSWERS } from "@/domains/leveling/level-up-asks";
 import { MOCK_CHARACTER } from "@/lib/mock";
 import { deriveSavesAndChecks } from "@/lib/views/saves-checks-view";
 
@@ -30,6 +31,22 @@ describe("the numbers a pick changes", () => {
       MOCK_CHARACTER.session
     ).skills.find((s) => s.id === "acrobatics");
     expect(expertiseStep(MOCK_CHARACTER, "acrobatics").before).toBe(sheet?.bonus);
+  });
+
+  it("Expertise at a level that raises the proficiency bonus reads the new level", () => {
+    // A Bard 8 (bonus +3) reaching 9 (bonus +4): Acrobatics, DEX 16, is +7 at level 9
+    // and +11 with Expertise, never the level-8 sheet's +6 → +9 (browser check).
+    const bard8 = {
+      ...MOCK_CHARACTER,
+      character: {
+        ...MOCK_CHARACTER.character,
+        classes: [{ classId: "bard", subclassId: "college-of-lore", level: 8 }],
+      },
+    };
+    const row = levelUpAsks(bard8, "bard", NO_ANSWERS, "en").rows.find(
+      (r) => r.key === "expertise"
+    );
+    expect(row?.options.find((o) => o.id === "acrobatics")?.note).toBe("DEX · +7 → +11");
   });
 
   it("an ability score rises by the step, never past 20", () => {
@@ -54,6 +71,55 @@ describe("PickGrid draws each option's numbers", () => {
     expect(chip.textContent).toContain("DEX · +7 → +11");
     // read after the name, by every screen reader (aria-describedby)
     expect(screen.getByRole("button", { description: "DEX · +7 → +11" })).toBe(chip);
+  });
+
+  it("a picker whose every option has numbers marks itself to lay them out as rows", () => {
+    // on a phone the numbers line up in one column to compare (browser check)
+    const { rerender } = render(
+      <PickGrid
+        label="Expertise"
+        options={[
+          { id: "acrobatics", label: "Acrobatics", note: "DEX · +7 → +11" },
+          { id: "history", label: "History", note: "INT · +6 → +10" },
+        ]}
+        picked={[]}
+        chips
+        locale="en"
+        onToggle={() => {}}
+      />
+    );
+    expect(
+      screen.getByRole("group", { name: "Expertise" }).hasAttribute("data-numbered")
+    ).toBe(true);
+    rerender(
+      <PickGrid
+        label="Expertise"
+        options={[{ id: "acrobatics", label: "Acrobatics" }]}
+        picked={[]}
+        chips
+        locale="en"
+        onToggle={() => {}}
+      />
+    );
+    expect(
+      screen.getByRole("group", { name: "Expertise" }).hasAttribute("data-numbered")
+    ).toBe(false);
+  });
+
+  it("a chip's number after the pick stands apart from the number before it", () => {
+    render(
+      <PickGrid
+        label="Expertise"
+        options={[{ id: "acrobatics", label: "Acrobatics", note: "DEX · +7 → +11" }]}
+        picked={[]}
+        chips
+        locale="en"
+        onToggle={() => {}}
+      />
+    );
+    const chip = screen.getByRole("button", { name: "Acrobatics" });
+    expect(chip.querySelector(".f-chip-to")?.textContent).toBe("+11");
+    expect(chip.textContent).toContain("DEX · +7 → +11");
   });
 
   it("an option that cannot be taken stays in its place, greyed out", () => {

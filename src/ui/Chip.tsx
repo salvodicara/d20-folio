@@ -24,6 +24,8 @@ export function Chip({
   children: ReactNode;
 }) {
   const noteId = useId();
+  // «+7 → +11»: the number after the pick stands apart from the one before it
+  const arrow = description?.indexOf("→ ") ?? -1;
   // A chip that only shows a state is not a control (it may sit inside a link row).
   if (!onClick && pressed === undefined) {
     return (
@@ -47,7 +49,14 @@ export function Chip({
       {children}
       {description && (
         <span id={noteId} className="f-chip-note" aria-hidden="true">
-          {description}
+          {arrow < 0 ? (
+            description
+          ) : (
+            <>
+              {description.slice(0, arrow + 2)}
+              <span className="f-chip-to">{description.slice(arrow + 2)}</span>
+            </>
+          )}
         </span>
       )}
     </button>
