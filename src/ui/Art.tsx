@@ -1,7 +1,17 @@
-import { useState, type ReactNode } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 
 import { artUrl, type ArtKind } from "./art-url";
 import { usePackIcons } from "./pack-icons";
+
+/** A painting still loading: invisible, 1 px, at its own static place (no offsets), so
+ *  lazy loading still waits for its row. Inline, so it holds on the classic screens too. */
+const WAITING: CSSProperties = {
+  position: "absolute",
+  width: 1,
+  height: 1,
+  opacity: 0,
+  pointerEvents: "none",
+};
 
 /**
  * A painted icon, loaded when it scrolls into view and cached by the service worker on
@@ -38,6 +48,7 @@ export function Art({
         // while it loads it waits invisible at its place (so lazy loading still waits for
         // the row to scroll into view), the glyph standing in
         data-loading={loaded === src ? undefined : ""}
+        style={loaded === src ? undefined : WAITING}
         onLoad={() => setLoaded(src)}
         onError={() => setFailed(src)}
       />

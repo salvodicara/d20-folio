@@ -5744,15 +5744,6 @@
   object-fit: cover;
   border-radius: inherit;
 }
-/* #1475: a painting still loading waits invisible at its own place (no offsets: its static
-   position, so lazy loading still waits for its row), the glyph standing in (BG3) */
-.fui .f-art[data-loading] {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-  pointer-events: none;
-}
 .fui .f-spellart {
   --sz: 64px;
   display: grid;
