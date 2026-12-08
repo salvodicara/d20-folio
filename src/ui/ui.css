@@ -6442,8 +6442,11 @@
   color: var(--strong);
   font: 600 var(--fs-md) / 1.2 var(--font-text);
   text-wrap: balance;
-  /* a long Italian name breaks at a syllable with a hyphen, never mid-word bare */
+  /* #1469: beside the open card a long word («Prestidigitazione») is wider than the name
+     column; it breaks at a syllable with a hyphen, never mid-word with no mark. Only a
+     long word, so a short name never hyphenates to fill a line. */
   hyphens: auto;
+  hyphenate-limit-chars: 12 5 5;
 }
 /* the number a pick changes («8 → 10»), under its name (D&D Beyond's ASI) */
 .fui .f-slot-note {
