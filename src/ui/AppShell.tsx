@@ -150,7 +150,7 @@ export function AppShell({
               a.onSelect();
             }}
           >
-            <Icon name={a.icon} />
+            {a.icon && <Icon name={a.icon} />}
             {a.label}
           </button>
         ))}

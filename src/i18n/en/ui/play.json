@@ -148,7 +148,9 @@
     },
     "res": {
       "spendLabel": "{{name}}: {{left}} of {{max}}. Tap to spend one",
-      "spent": "{{name}}: {{left}} of {{max}}"
+      "spent": "{{name}}: {{left}} of {{max}}",
+      "restoreLabel": "Restore: {{name}}",
+      "restored": "{{name}}: {{left}} of {{max}} (+1)"
     },
     "unprepared": "not prepared",
     "spells": {

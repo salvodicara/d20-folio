@@ -4614,13 +4614,32 @@
 }
 /* a pool's follow-up («Spendi uno slot → Ispirazione Bardica»): a quiet line under its
    pool, from the name's edge, that wraps rather than running out of the panel */
-.fui .f-sheet .f-res + .f-btn[data-kind="quiet"] {
+.fui .f-sheet :is(.f-res, .f-res-line) + .f-btn[data-kind="quiet"]:not(.f-res-line > *) {
   justify-content: flex-start;
   max-width: 100%;
   height: auto;
   padding-inline: 0;
   text-align: left;
   white-space: normal;
+}
+/* a pool that can give a use back: the row, then a fixed «+» column, kept on every such
+   row (empty when nothing is spent) so the counts never move under the finger */
+.fui .f-res-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 28px;
+  align-items: center;
+  gap: 4px;
+}
+/* the «+»: as tall as a row (44 px), narrow so the laptop's rail keeps the names */
+.fui .f-res-line > .f-btn {
+  width: 28px;
+  min-height: 44px;
+  padding: 0;
+  justify-content: center;
+}
+/* a name too long for the rail breaks at a syllable, never anywhere */
+.fui .f-res-line .f-res-t {
+  hyphens: auto;
 }
 /* the narrowest phones: the three centre tabs at 12 px, so all three fit */
 @media (max-width: 360px) {
