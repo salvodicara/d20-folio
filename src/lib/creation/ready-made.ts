@@ -4,7 +4,8 @@
  * is filled the way the class's own quickbuild preset would (its class skills,
  * cantrips and level-1 spells, its other choice picks when it shares the
  * background), then from the first legal options; then the class's own picks
- * (`fillClassPicks`: Weapon Mastery, a Fighting Style, invocations, Expertise).
+ * (`fillClassPicks`: Weapon Mastery, a Fighting Style, invocations, Metamagic,
+ * Expertise).
  * The Riepilogo shows the result and every pick stays editable later from the
  * sheet. Pattern source: D&D Beyond's quick build, which makes every class pick.
  *
@@ -179,7 +180,7 @@ const READY_MADE_STYLE = "defense";
 
 /**
  * `draft` with each class pick (Fighting Style, Weapon Mastery, invocations,
- * Expertise) at its count: the legal picks already made are kept, then the ones a
+ * Metamagic, Expertise) at its count: the legal picks already made are kept, then the ones a
  * player would make — Defense, the weapons the chosen starting kit carries, the
  * class skills — then the first legal options.
  */
@@ -194,6 +195,9 @@ function fillClassPicks(draft: CreationDraft, facts: CreationFacts): CreationDra
     weaponMasteries: kit,
     invocations: [],
     expertise: draft.classSkills,
+    // The two a new Sorcerer most often takes: a spell as a Bonus Action, and the
+    // same spell on a second target.
+    metamagic: ["quickened-spell", "twinned-spell"],
   };
   let classPicks = draft.classPicks;
   for (const kind of Object.keys(preferred) as (keyof ClassChoicePicks)[]) {
