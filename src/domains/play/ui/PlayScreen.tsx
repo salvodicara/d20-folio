@@ -132,7 +132,7 @@ const SECTION_ICON: Record<Section, IconName> = {
   // the character's own class crest when there is one (sectionIcon)
   features: "g-create",
   proficiencies: "g-combat",
-  bio: "g-create",
+  bio: "g-compass",
   notes: "u-edit",
   fight: "g-journal",
 };

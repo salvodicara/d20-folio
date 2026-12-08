@@ -2,9 +2,10 @@
  * «Bio», the Play screen's centre tab after «Privilegi» (parity checklist gap 5).
  * Pattern source: D&D Beyond's Background tab (details, personality, appearance,
  * backstory, read in place) and its Description editor (each part edited in its own
- * form); the 2026-10-23 direction's «Storia» tab. Four sections, each with «Modifica»
- * for the owner; an empty detail is left out, an empty section says so. The portrait
- * is its own change (gap 5, part two).
+ * form); the 2026-10-23 direction's story tab. Four sections headed as the other
+ * centre tabs head their groups, each with «Modifica» for the owner; an empty detail
+ * is left out, an empty section says so. The portrait is its own change (gap 5,
+ * part two).
  */
 import { useId, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
@@ -16,10 +17,9 @@ import {
   type BioIdentity,
 } from "@/domains/play/play-bio-edit";
 import { useSheetReadonly } from "@/hooks/useSheetReadonly";
-import type { Locale } from "@/lib/locale";
 import { ALIGNMENT_IDS, asAlignmentId } from "@/lib/lore-utils";
 import type { CharacterDoc, CharacterLore } from "@/types/character";
-import { Button, Chip, Dialog, Field, TextArea } from "@/ui";
+import { Button, Choice, Dialog, Field, TextArea } from "@/ui";
 
 type Part = "character" | "personality" | "appearance" | "backstory";
 
@@ -32,8 +32,14 @@ const PART_LABEL: Record<Part, string> = {
 
 const PERSONALITY = ["traits", "ideals", "bonds", "flaws"] as const;
 const APPEARANCE = ["age", "height", "weight", "eyes", "hair", "skin"] as const;
+/** The lore fields each window edits: a save writes only its own. */
+const PART_LORE: Record<Exclude<Part, "character">, readonly (keyof CharacterLore)[]> = {
+  personality: PERSONALITY,
+  appearance: APPEARANCE,
+  backstory: ["backstory"],
+};
 
-export function PlayBio({ doc }: { doc: CharacterDoc; locale: Locale }) {
+export function PlayBio({ doc }: { doc: CharacterDoc }) {
   const { t } = useTranslation();
   const readonly = useSheetReadonly();
   const [editing, setEditing] = useState<Part | null>(null);
@@ -50,29 +56,30 @@ export function PlayBio({ doc }: { doc: CharacterDoc; locale: Locale }) {
       {empty ? <p className="f-help">{t("play.bio.empty")}</p> : body}
     </BioSection>
   );
-  const character = [
+  // the name leads (it is edited here too), then the details and the motto
+  const character: [string, string][] = [
+    [t("character.name"), cd.name],
     [t("lore.player"), cd.playerName.trim()],
     [t("lore.alignment"), t(`lore.alignments.${cd.alignment}`)],
-  ].filter(([, v]) => v) as [string, string][];
+    [t("lore.quote"), cd.quote.trim()],
+  ];
   return (
-    <div>
-      {section(
-        "character",
-        <>
-          <List rows={character} />
-          {cd.quote.trim() && <p className="f-bio-text">“{cd.quote.trim()}”</p>}
-        </>,
-        false
-      )}
+    <div className="f-bio">
+      {section("character", <List rows={character.filter(([, v]) => v)} />, false)}
       {section(
         "personality",
         <List rows={rows(PERSONALITY)} />,
         !rows(PERSONALITY).length
       )}
-      {section("appearance", <List rows={rows(APPEARANCE)} />, !rows(APPEARANCE).length)}
+      {section(
+        "appearance",
+        // short values side by side, as D&D Beyond's characteristics
+        <List rows={rows(APPEARANCE)} grid />,
+        !rows(APPEARANCE).length
+      )}
       {section(
         "backstory",
-        <p className="f-bio-text">{lore.backstory.trim()}</p>,
+        <p className="f-prose f-item-notes">{lore.backstory.trim()}</p>,
         !lore.backstory.trim()
       )}
       {editing && <BioEditor doc={doc} part={editing} onClose={() => setEditing(null)} />}
@@ -80,7 +87,7 @@ export function PlayBio({ doc }: { doc: CharacterDoc; locale: Locale }) {
   );
 }
 
-/** One part: its heading with «Modifica» on the same row, then what is written. */
+/** One part: its heading (with «Modifica» on the same rule), then what is written. */
 function BioSection({
   title,
   onEdit,
@@ -93,11 +100,9 @@ function BioSection({
   const { t } = useTranslation();
   const id = useId();
   return (
-    <section className="f-ask" aria-labelledby={id}>
-      <div className="f-ask-row">
-        <h3 id={id} className="f-lbl">
-          {title}
-        </h3>
+    <section className="f-bio-part" aria-labelledby={id}>
+      <h3 className="f-act-gh">
+        <span id={id}>{title}</span>
         {onEdit && (
           <Button
             kind="quiet"
@@ -108,28 +113,35 @@ function BioSection({
             {t("common.edit")}
           </Button>
         )}
-      </div>
+      </h3>
       {children}
     </section>
   );
 }
 
 /** Labelled lines, as the Proficiencies panel lists its own. */
-function List({ rows }: { rows: readonly (readonly [string, string])[] }) {
+function List({
+  rows,
+  grid,
+}: {
+  rows: readonly (readonly [string, string])[];
+  grid?: boolean;
+}) {
   if (rows.length === 0) return null;
   return (
-    <dl className="f-prof-l">
+    <dl className="f-prof-l" data-grid={grid || undefined}>
       {rows.map(([label, value]) => (
         <div key={label}>
           <dt className="f-lbl">{label}</dt>
-          <dd className="f-bio-text">{value}</dd>
+          <dd className="f-item-notes">{value}</dd>
         </div>
       ))}
     </dl>
   );
 }
 
-/** The window for one part: its fields, «Salva» as one undoable write. */
+/** The window for one part: its fields, «Salva» as one undoable write. Closing with
+ *  unsaved writing asks first. */
 function BioEditor({
   doc,
   part,
@@ -141,18 +153,36 @@ function BioEditor({
 }) {
   const { t } = useTranslation();
   const cd = doc.character;
-  const [identity, setIdentity] = useState<BioIdentity>({
+  const start: BioIdentity = {
     name: cd.name,
     playerName: cd.playerName,
     alignment: cd.alignment,
     quote: cd.quote,
-  });
+  };
+  const [identity, setIdentity] = useState<BioIdentity>(start);
   const [lore, setLore] = useState<CharacterLore>(cd.lore);
+  const [asking, setAsking] = useState(false);
   const title = t(PART_LABEL[part]);
   const idPatch = part === "character" ? identityPatch(identity) : null;
   const blocked = part === "character" && idPatch === null;
+  const dirty =
+    part === "character"
+      ? (Object.keys(start) as (keyof BioIdentity)[]).some(
+          (k) => identity[k] !== start[k]
+        )
+      : PART_LORE[part].some((k) => lore[k] !== cd.lore[k]);
+  const requestClose = () => {
+    if (dirty) setAsking(true);
+    else onClose();
+  };
   const save = () => {
-    const patch = part === "character" ? idPatch : lorePatch(cd.lore, lore);
+    const patch =
+      part === "character"
+        ? idPatch
+        : lorePatch(
+            cd.lore,
+            Object.fromEntries(PART_LORE[part].map((k) => [k, lore[k]]))
+          );
     if (!patch) return;
     saveBio(patch, t("play.bio.saved", { part: title }));
     onClose();
@@ -178,19 +208,30 @@ function BioEditor({
   return (
     <Dialog
       open
-      onClose={onClose}
+      onClose={requestClose}
       color="abi"
       title={title}
       closeLabel={t("common.close")}
       actions={
-        <>
-          <Button kind="ghost" onClick={onClose}>
-            {t("common.cancel")}
-          </Button>
-          <Button kind="primary" disabled={blocked} onClick={save}>
-            {t("common.save")}
-          </Button>
-        </>
+        asking ? (
+          <>
+            <Button kind="ghost" onClick={() => setAsking(false)}>
+              {t("play.bio.keepWriting")}
+            </Button>
+            <Button kind="danger" onClick={onClose}>
+              {t("common.discard")}
+            </Button>
+          </>
+        ) : (
+          <>
+            <Button kind="ghost" onClick={requestClose}>
+              {t("common.cancel")}
+            </Button>
+            <Button kind="primary" disabled={blocked} onClick={save}>
+              {t("common.save")}
+            </Button>
+          </>
+        )
       }
     >
       <form
@@ -201,6 +242,11 @@ function BioEditor({
           if (!blocked) save();
         }}
       >
+        {asking && (
+          <p className="f-note" data-c="ini" role="alert">
+            {t("play.bio.unsaved")}
+          </p>
+        )}
         {part === "character" && (
           <>
             <Field
@@ -217,25 +263,27 @@ function BioEditor({
               value={identity.playerName}
               onChange={(e) => setIdentity({ ...identity, playerName: e.target.value })}
             />
-            <div className="f-ask" role="group" aria-label={t("lore.alignment")}>
+            {/* the alignment grid every table knows: law across, good to evil down */}
+            <div className="f-field" role="group" aria-label={t("lore.alignment")}>
               <span className="f-lbl">{t("lore.alignment")}</span>
-              <div className="f-chips">
+              <div className="f-align">
                 {ALIGNMENT_IDS.map((id) => (
-                  <Chip
+                  <Choice
                     key={id}
-                    pressed={identity.alignment === id}
+                    color="abi"
+                    on={identity.alignment === id}
                     onClick={() =>
                       setIdentity({ ...identity, alignment: asAlignmentId(id) })
                     }
                   >
                     {t(`lore.alignments.${id}`)}
-                  </Chip>
+                  </Choice>
                 ))}
               </div>
             </div>
-            <Field
+            <TextArea
               label={t("lore.quote")}
-              autoComplete="off"
+              rows={2}
               value={identity.quote}
               onChange={(e) => setIdentity({ ...identity, quote: e.target.value })}
             />
@@ -243,7 +291,12 @@ function BioEditor({
         )}
         {part === "personality" && PERSONALITY.map((k) => loreField(k, true))}
         {part === "appearance" && (
-          <div className="f-form-pair">{APPEARANCE.map((k) => loreField(k, false))}</div>
+          <>
+            <div className="f-form-pair">
+              {(["age", "height", "weight"] as const).map((k) => loreField(k, false))}
+            </div>
+            {(["eyes", "hair", "skin"] as const).map((k) => loreField(k, false))}
+          </>
         )}
         {part === "backstory" && loreField("backstory", true)}
       </form>

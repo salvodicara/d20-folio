@@ -261,7 +261,7 @@ export function PlayCentre({
           ) : shown === "features" ? (
             <PlayFeatures doc={doc} locale={locale} />
           ) : shown === "bio" ? (
-            <PlayBio doc={doc} locale={locale} />
+            <PlayBio doc={doc} />
           ) : shown === "notes" ? (
             <PlayNotes />
           ) : (

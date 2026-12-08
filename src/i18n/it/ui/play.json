@@ -572,7 +572,9 @@
     },
     "bio": {
       "empty": "Ancora niente di scritto.",
-      "saved": "Bio aggiornata: {{part}}"
+      "saved": "Salvato: {{part}}",
+      "unsaved": "Hai modifiche non salvate. Vuoi abbandonarle?",
+      "keepWriting": "Continua a modificare"
     },
     "features": {
       "species": "Tratti della specie",

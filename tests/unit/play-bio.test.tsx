@@ -17,6 +17,7 @@ import { PlaySheet } from "@/domains/play/ui/PlayScreen";
 import i18n from "@/i18n";
 import { asAlignmentId } from "@/lib/lore-utils";
 import { useCharacterStore } from "@/stores/characterStore";
+import { useToastStore } from "@/stores/toastStore";
 import { useUndoStore } from "@/stores/undoStore";
 import type { CharacterDoc } from "@/types/character";
 import { makeCharacterDoc } from "./_helpers";
@@ -25,7 +26,7 @@ const live = () => useCharacterStore.getState().character as CharacterDoc;
 
 function Live() {
   const doc = useCharacterStore((s) => s.character);
-  return doc ? <PlayBio doc={doc} locale="en" /> : null;
+  return doc ? <PlayBio doc={doc} /> : null;
 }
 
 const region = (name: string) => screen.getByRole("region", { name });
@@ -45,6 +46,7 @@ beforeEach(async () => {
     this.open = false;
   };
   useUndoStore.getState().clear();
+  useToastStore.setState({ toasts: [] });
   const doc = makeCharacterDoc({ classId: "fighter", level: 3 });
   doc.character.playerName = "Test Player";
   doc.character.alignment = asAlignmentId("neutral-good");
@@ -75,7 +77,9 @@ describe("reading", () => {
     render(<Live />);
     expect(within(region("Character")).getByText("Test Player")).toBeTruthy();
     expect(within(region("Character")).getByText("Neutral Good")).toBeTruthy();
-    expect(within(region("Character")).getByText("“Steel answers.”")).toBeTruthy();
+    expect(within(region("Character")).getByText("Steel answers.")).toBeTruthy();
+    // the name leads: it is renamed here too
+    expect(within(region("Character")).getByText("Character Name")).toBeTruthy();
     expect(within(region("Personality")).getByText("Duty.")).toBeTruthy();
     expect(within(region("Appearance")).getByText("Grey")).toBeTruthy();
     // an empty detail is left out, as D&D Beyond leaves it out
@@ -98,14 +102,69 @@ describe("editing", () => {
     expect(live().character.lore.ideals).toBe("Duty.");
   });
 
-  it("Cancel writes nothing", () => {
+  it("Cancel with unsaved writing asks first; Discard writes nothing", () => {
     render(<Live />);
     const dialog = edit("Backstory");
     fireEvent.change(within(dialog).getByRole("textbox", { name: "Backstory" }), {
       target: { value: "Nothing." },
     });
     fireEvent.click(within(dialog).getByRole("button", { name: "Cancel" }));
+    expect(
+      within(dialog).getByText("You have unsaved changes. Discard them?")
+    ).toBeTruthy();
+    // «Keep editing» goes back with the text still there
+    fireEvent.click(within(dialog).getByRole("button", { name: "Keep editing" }));
+    expect(within(dialog).getByRole("textbox", { name: "Backstory" })).toHaveValue(
+      "Nothing."
+    );
+    fireEvent.click(within(dialog).getByRole("button", { name: "Cancel" }));
+    fireEvent.click(within(dialog).getByRole("button", { name: "Discard" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
     expect(live().character.lore.backstory).toMatch(/border fort/);
+  });
+
+  it("Esc with unsaved writing asks too, instead of closing", () => {
+    render(<Live />);
+    const dialog = edit("Backstory");
+    fireEvent.change(within(dialog).getByRole("textbox", { name: "Backstory" }), {
+      target: { value: "Nothing." },
+    });
+    const cancel = new Event("cancel", { cancelable: true });
+    fireEvent(dialog, cancel);
+    expect(cancel.defaultPrevented).toBe(true);
+    expect(
+      within(dialog).getByText("You have unsaved changes. Discard them?")
+    ).toBeTruthy();
+  });
+
+  it("a window saves only its own fields: a backstory saved meanwhile is kept", () => {
+    render(<Live />);
+    const dialog = edit("Personality");
+    // another device saves the backstory while the window is open
+    useCharacterStore.setState({
+      character: {
+        ...live(),
+        character: {
+          ...live().character,
+          lore: { ...live().character.lore, backstory: "Rewritten elsewhere." },
+        },
+      },
+    });
+    fireEvent.change(within(dialog).getByRole("textbox", { name: "Ideals" }), {
+      target: { value: "  Glory.  " },
+    });
+    fireEvent.click(within(dialog).getByRole("button", { name: "Save" }));
+    expect(live().character.lore.backstory).toBe("Rewritten elsewhere.");
+    // what the player typed is stored trimmed
+    expect(live().character.lore.ideals).toBe("Glory.");
+  });
+
+  it("Save with nothing changed writes nothing and shows no toast", () => {
+    render(<Live />);
+    const dialog = edit("Appearance");
+    fireEvent.click(within(dialog).getByRole("button", { name: "Save" }));
+    expect(useToastStore.getState().toasts).toHaveLength(0);
+    expect(useUndoStore.getState().undo()).toBe(false);
   });
 
   it("renames the character, sets the player and the alignment", () => {

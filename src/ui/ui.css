@@ -4643,13 +4643,34 @@
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
-/* «Bio»: what the player wrote, as written (line breaks kept), at a reading width */
-.fui .f-bio-text {
+/* «Bio»: four parts, each headed as the centre's groups (its «Modifica» at the end of
+   the rule), what is written below */
+.fui .f-bio {
+  display: grid;
+  gap: 24px;
+}
+.fui .f-bio-part {
+  display: grid;
+  gap: 12px;
+}
+.fui .f-bio-part > .f-act-gh {
   margin: 0;
-  max-width: 68ch;
-  white-space: pre-line;
-  overflow-wrap: anywhere;
-  color: var(--text);
+}
+.fui .f-bio-part > .f-act-gh > :first-child {
+  flex: 1 1 auto;
+}
+/* short details side by side (D&D Beyond's characteristics): two on a phone, more wider */
+.fui .f-prof-l[data-grid] {
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+}
+/* the alignment grid: law across, good to evil down; «Non allineato» on its own row */
+.fui .f-align {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.fui .f-align > :last-child {
+  grid-column: 1 / -1;
 }
 /* two short fields side by side (a custom item's weight and cost) */
 .fui .f-form-pair {

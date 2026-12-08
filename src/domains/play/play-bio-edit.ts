@@ -30,19 +30,28 @@ export function identityPatch(next: BioIdentity): Partial<CharacterData> | null 
   };
 }
 
-/** The whole lore with some of its fields replaced. */
+/** The whole lore with some of its fields replaced, each trimmed. Only the fields
+ *  given change: another part saved meanwhile is kept. */
 export function lorePatch(
   lore: CharacterLore,
   next: Partial<CharacterLore>
 ): Partial<CharacterData> {
-  return { lore: { ...lore, ...next } };
+  const trimmed = Object.fromEntries(
+    Object.entries(next).map(([k, v]) => [k, v.trim()])
+  ) as Partial<CharacterLore>;
+  return { lore: { ...lore, ...trimmed } };
 }
 
-/** One undoable write of `patch` on the open sheet; nothing when read-only. */
+/** One undoable write of `patch` on the open sheet; nothing when read-only or when
+ *  nothing changes (no toast for a save that saved nothing). */
 export function saveBio(patch: Partial<CharacterData>, message: string): void {
   const state = useCharacterStore.getState();
   const doc = state.character;
   if (!doc || state.readonly) return;
+  const same = (Object.keys(patch) as (keyof CharacterData)[]).every(
+    (k) => JSON.stringify(patch[k]) === JSON.stringify(doc.character[k])
+  );
+  if (same) return;
   const before = Object.fromEntries(
     Object.keys(patch).map((k) => [k, doc.character[k as keyof CharacterData]])
   ) as Partial<CharacterData>;
