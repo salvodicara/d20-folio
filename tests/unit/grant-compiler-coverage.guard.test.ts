@@ -31,7 +31,7 @@ type GrantKind = Grant["type"];
 type Piece = "rule" | "activity" | "status" | "resource" | "choice";
 
 /**
- * Kinds without a compiler case today (2026-12-08: 76 of 161), each with its piece and
+ * Kinds without a compiler case today (2026-12-08: 75 of 161), each with its piece and
  * why. Each one is still read by bespoke code (`AggregatedGrants` fields, choice
  * collectors, actions, resources, statuses). This list may only shrink: never add a kind
  * here, give it a case in `compileGrant` instead.
@@ -196,7 +196,6 @@ const NOT_COMPILED_YET = {
   ],
   "weapon-bonus-attack": ["activity", "an extra Bonus Action weapon attack row"],
   "weapon-damage-bonus": ["rule", "context: the toggle marker and a scaling amount"],
-  "weapon-reach-bonus": ["rule", "grammar: a record (which weapons, extra masteries)"],
   "while-active": [
     "status",
     "a toggled state; its inner grants apply only while it is lit",
