@@ -7,11 +7,12 @@
  * draft (`useCreationDraft`), its facts `creationFacts`: the screen keeps only
  * which step is open and what the player has picked so far.
  */
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useSearchParams } from "react-router";
 
 import {
+  abilityTiles,
   backgroundDetail,
   backgroundRows,
   classCards,
@@ -19,7 +20,6 @@ import {
   previewArmorClass,
   rapidPicksLine,
   speciesRows,
-  signed,
   suggestedBonus,
   suggestedScores,
   type ClassCard,
@@ -50,7 +50,7 @@ import {
 } from "@/lib/creation/draft";
 import { createCharacterOffline } from "@/features/creation/create-offline";
 import { clearCreationDraft } from "@/lib/local-draft";
-import { BUILD_ERROR_KEYS } from "@/lib/views/creation-view";
+import { BUILD_ERROR_KEYS, lineageBundleVMs } from "@/lib/views/creation-view";
 import { useAuthStore } from "@/stores/authStore";
 import { Button, Choice, Field, Panel, Room } from "@/ui";
 
@@ -132,6 +132,13 @@ export function CreationScreen() {
     (step === 1 && !bgPicked) ||
     (step === 2 && !speciesReady) ||
     (step === ABILITIES && !abilitiesReady);
+  // A waiting «Avanti» names the open choice by its own label, never another name for
+  // it (audit #1489: «lignaggio» for a choice titled otherwise).
+  const openLineage = speciesPicked
+    ? lineageBundleVMs(draft.raceId, locale).find(
+        (b) => !draft.lineageChoices[b.bundleKey]
+      )
+    : undefined;
   const blockedHint =
     step === CHOICES
       ? t("create.screen.choices.pending")
@@ -141,7 +148,9 @@ export function CreationScreen() {
           ? !speciesPicked
             ? t("create.screen.pickSpecies")
             : !facts.lineageComplete
-              ? t("create.lineageRequired")
+              ? openLineage
+                ? t("create.screen.chooseNamed", { label: openLineage.label })
+                : t("create.lineageRequired")
               : facts.needsSpeciesSpellAbility && !draft.speciesSpellAbility
                 ? t("create.screen.speciesAbilityRequired")
                 : facts.isHuman && !draft.humanFeat
@@ -220,7 +229,8 @@ export function CreationScreen() {
     <>
       <Room room="armoury" band />
       <main id="main" className="f-page f-create">
-        <header className="f-ph">
+        {/* past the first step the phone keeps the header short: the list comes first */}
+        <header className="f-ph" data-compact={(!rapid && step > 0) || undefined}>
           <div>
             <h1>{t(rapid ? "create.screen.rapid" : "create.screen.title")}</h1>
             <p>{t(rapid ? "create.screen.rapidSub" : "create.screen.subtitle")}</p>
@@ -294,11 +304,10 @@ export function CreationScreen() {
                       value={bgQuery}
                       onChange={(e) => setBgQuery(e.target.value)}
                     />
-                    <div className="f-create-browse">
-                      <div className="f-choices f-create-list">
-                        {shownBackgrounds.map((bg) => (
+                    <div className="f-choices f-create-list">
+                      {shownBackgrounds.map((bg) => (
+                        <Fragment key={bg.id}>
                           <Choice
-                            key={bg.id}
                             on={bgPicked && draft.backgroundId === bg.id}
                             onClick={() => {
                               setBgPicked(true);
@@ -317,15 +326,17 @@ export function CreationScreen() {
                               </span>
                             </span>
                           </Choice>
-                        ))}
-                      </div>
-                      {background && (
-                        <OptionPitch
-                          name={background}
-                          detail={backgroundDetail(draft.backgroundId, locale)}
-                          hint={t("create.screen.backgroundHint")}
-                        />
-                      )}
+                          {/* the pick explained in place, under its row (D&D Beyond):
+                              its own text and what it gives (#1490, #1491) */}
+                          {background && draft.backgroundId === bg.id && (
+                            <OptionPitch
+                              name={background}
+                              detail={backgroundDetail(draft.backgroundId, locale)}
+                              hint={t("create.screen.backgroundHint")}
+                            />
+                          )}
+                        </Fragment>
+                      ))}
                     </div>
                   </div>
                 ) : step === 2 ? (
@@ -431,15 +442,19 @@ export function CreationScreen() {
                       <dd>{previewArmorClass(draft, facts)}</dd>
                     </div>
                   )}
-                  {step >= ABILITIES && summary.primaryScore && (
-                    <div>
-                      <dt className="f-lbl">
-                        {t(`abilities.${summary.primaryScore.code}`)}
-                      </dt>
-                      <dd>{`${String(summary.primaryScore.score)} (${signed(summary.primaryScore.mod)})`}</dd>
-                    </div>
-                  )}
                 </dl>
+                {/* all six scores from the abilities step on, as the level-up's summary
+                    shows them (never one score alone; audit #1492) */}
+                {step >= ABILITIES && (
+                  <dl className="f-lvl-abil">
+                    {abilityTiles(draft, facts).map((a) => (
+                      <div key={a.code}>
+                        <dt>{t(`abilities.${a.code}_short`)}</dt>
+                        <dd>{a.score}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
               </Panel>
             </div>
           </>

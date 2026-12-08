@@ -1,0 +1,73 @@
+/**
+ * The new-UI audit of creation (2026-12-07, #1489, #1490, #1492), on D&D Beyond's
+ * builder:
+ *
+ *   - a pick's explanation and its own choices open in place, right under the picked
+ *     row (never under a list that scrolls on its own);
+ *   - a waiting «Next» names the open choice by its own label;
+ *   - the starting equipment names each package by what it is, never «Option A/B»;
+ *   - from the abilities step the summary shows all six scores.
+ */
+import { describe, expect, it, vi } from "vitest";
+import { fireEvent, render, screen, within } from "@testing-library/react";
+import { createMemoryRouter, RouterProvider } from "react-router";
+
+import { CreationScreen } from "@/domains/creation/ui/CreationScreen";
+
+vi.mock("@/lib/firebase", () => ({ db: {} }));
+
+function renderScreen() {
+  const router = createMemoryRouter(
+    [
+      { path: "/characters/new", element: <CreationScreen /> },
+      { path: "*", element: null },
+    ],
+    { initialEntries: ["/characters/new"] }
+  );
+  return render(<RouterProvider router={router} />);
+}
+
+const next = () => screen.getByRole("button", { name: "Next" });
+
+function toSpecies() {
+  renderScreen();
+  fireEvent.click(screen.getByRole("button", { name: "Cleric" }));
+  fireEvent.click(next());
+  fireEvent.click(screen.getByRole("button", { name: /^Acolyte/ }));
+}
+
+describe("creation: a pick opens in place", () => {
+  it("the background's explanation sits right under the picked row", () => {
+    toSpecies();
+    const row = screen.getByRole("button", { name: /^Acolyte/ });
+    const after = row.nextElementSibling;
+    expect(after?.classList.contains("f-create-pitch")).toBe(true);
+  });
+
+  it("the species' own choice sits under it, and Next names that choice", () => {
+    toSpecies();
+    fireEvent.click(next());
+    fireEvent.click(screen.getByRole("button", { name: /^Elf/ }));
+    const row = screen.getByRole("button", { name: /^Elf/ });
+    const open = row.nextElementSibling as HTMLElement | null;
+    expect(open?.classList.contains("f-create-open")).toBe(true);
+    const label = open?.querySelector(".f-lbl")?.textContent ?? "";
+    expect(label).not.toBe("");
+    const foot = next().parentElement as HTMLElement;
+    expect(within(foot).getByText(`Choose: ${label}.`)).toBeTruthy();
+  });
+});
+
+describe("creation: equipment and scores, named", () => {
+  it("names each package by what it is, and the summary shows six scores", () => {
+    toSpecies();
+    fireEvent.click(next());
+    fireEvent.click(screen.getByRole("button", { name: /^Dwarf/ }));
+    fireEvent.click(next());
+    const sum = screen.getByText("Character").closest("section") ?? document.body;
+    expect(sum.querySelectorAll(".f-lvl-abil > div")).toHaveLength(6);
+    fireEvent.click(next());
+    expect(screen.queryByText(/^Option [A-Z]/)).toBeNull();
+    expect(screen.getAllByText(/^Coins only · \d+ gp$/).length).toBeGreaterThan(0);
+  });
+});

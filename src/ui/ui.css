@@ -5086,14 +5086,6 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
-/* Quick build on a phone: the species list flows at full height (no scroll box
-   inside the scrolling page), so the name and «Crea» simply follow it. */
-@media (max-width: 640px) {
-  .fui .f-create-rapid .f-create-list {
-    max-height: none;
-    overflow: visible;
-  }
-}
 .fui .f-rapid-picks {
   color: var(--text);
 }
@@ -5414,12 +5406,38 @@
   width: 112px;
   height: 112px;
 }
-/* a long list (the pack's backgrounds) scrolls in place: the step's buttons stay near */
+/* a long list flows with the page, never a scroll box inside it: the step's buttons
+   stay near in the pinned foot, and a pick opens in place under its row (D&D Beyond's
+   builder; audit #1490) */
 .fui .f-create-list {
   display: flex;
   flex-direction: column;
-  max-height: min(480px, 60vh);
-  overflow: auto;
+}
+/* past the first step a phone keeps creation's header to one line: the title and the
+   «Creazione rapida» icon (audit #1490) */
+@media (max-width: 640px) {
+  .fui .f-ph[data-compact] {
+    flex-wrap: nowrap;
+    align-items: center;
+  }
+  .fui .f-ph[data-compact] p,
+  .fui .f-ph[data-compact] .f-btn-lab {
+    display: none;
+  }
+}
+/* the picked row's note and its owed choices, joined to the row above */
+.fui .f-create-open {
+  display: grid;
+  gap: 16px;
+  grid-column: 1 / -1;
+  margin: -4px 0 8px;
+  padding: 0 0 16px 16px;
+}
+.fui .f-create-open > .f-create-pitch {
+  margin: 0;
+}
+.fui .f-create-list > .f-create-pitch {
+  margin: 0 0 8px 16px;
 }
 .fui .f-create-list > * {
   flex: none;
@@ -5456,24 +5474,6 @@
 }
 .fui .f-create-pitch .f-lvl-reveal {
   padding-top: 8px;
-}
-/* the list and the pick explained beside it on a wide screen (D&D Beyond's
-   builder opens the pick next to the list), stacked on a phone */
-.fui .f-create-browse {
-  display: grid;
-  gap: 16px;
-}
-@media (min-width: 1101px) {
-  .fui .f-create-browse:has(> .f-create-pitch) {
-    grid-template-columns: minmax(0, 1fr) minmax(280px, 380px);
-    align-items: start;
-    gap: 24px;
-  }
-  .fui .f-create-browse > .f-create-pitch {
-    position: sticky;
-    top: 24px;
-    margin: 0;
-  }
 }
 /* the Scelte step: its lead line set apart from the first group */
 .fui .f-create-lead {
@@ -5714,9 +5714,26 @@
   --sz: 52px;
   box-shadow: none;
 }
+/* a class with no painted crest yet stands among the painted ones (BG3's one style per
+   class row; audit #1493): its glyph glows on the crests' own vignette, the painted
+   look's key light, until its art is painted */
+.fui .f-crest-glyph {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(
+      circle at 50% 46%,
+      color-mix(in srgb, var(--gold) 38%, transparent),
+      transparent 58%
+    ),
+    radial-gradient(circle, var(--raised), var(--bg) 72%);
+}
 .fui .f-crest-glyph > svg {
   width: calc(var(--sz) * 0.55);
   height: calc(var(--sz) * 0.55);
+  filter: drop-shadow(0 0 calc(var(--sz) * 0.06) var(--gold-hi));
 }
 
 /* ---------- level up: the moment (owner's pick 2026-11-05, mockup A «Momento BG3») ---------- */

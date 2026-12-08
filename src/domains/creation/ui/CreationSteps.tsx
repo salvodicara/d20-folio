@@ -7,7 +7,7 @@
  * buy, rolled at the table), six tiles with the score's breakdown, and the
  * background's +2/+1 (or +1/+1/+1) placed on its three abilities.
  */
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import {
@@ -170,38 +170,15 @@ export function SpeciesStep({
   const featSlots = picked
     ? choiceSlotRows(facts.humanFeatSlots, draft.choicePicks, owned, locale)
     : [];
-  return (
-    <div className="f-ask">
-      <Field
-        label={t("create.screen.searchSpecies")}
-        type="search"
-        autoComplete="off"
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
+  // The pick opens in place (D&D Beyond's builder): its own text, what it gives, and
+  // every choice it owes sit right under its row, never under a list (#1489-#1491).
+  const open = current && (
+    <div id="create-open" className="f-create-open">
+      <OptionPitch
+        name={current.name}
+        detail={speciesDetail(current.id, locale)}
+        hint={t("create.screen.speciesNote")}
       />
-      <div className="f-create-browse">
-        <div className="f-choices f-create-list f-create-two">
-          {shown.map((r) => (
-            <Choice
-              key={r.id}
-              on={picked && draft.raceId === r.id}
-              onClick={() => onPick(r.id)}
-            >
-              <span className="f-row-main">
-                <span className="f-row-t">{r.name}</span>
-                <span className="f-row-s">{r.traits.join("\u00a0· ")}</span>
-              </span>
-            </Choice>
-          ))}
-        </div>
-        {current && (
-          <OptionPitch
-            name={current.name}
-            detail={speciesDetail(current.id, locale)}
-            hint={t("create.screen.speciesNote")}
-          />
-        )}
-      </div>
       {bundles.map((b) => (
         <div key={b.bundleKey} className="f-ask">
           <span className="f-lbl">{b.label}</span>
@@ -261,6 +238,30 @@ export function SpeciesStep({
           <SlotChips rows={featSlots} draft={draft} dispatch={dispatch} />
         </div>
       )}
+    </div>
+  );
+  return (
+    <div className="f-ask">
+      <Field
+        label={t("create.screen.searchSpecies")}
+        type="search"
+        autoComplete="off"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+      />
+      <div className="f-choices f-create-list f-create-two">
+        {shown.map((r) => (
+          <Fragment key={r.id}>
+            <Choice on={picked && draft.raceId === r.id} onClick={() => onPick(r.id)}>
+              <span className="f-row-main">
+                <span className="f-row-t">{r.name}</span>
+                <span className="f-row-s">{r.traits.join("\u00a0· ")}</span>
+              </span>
+            </Choice>
+            {current?.id === r.id && open}
+          </Fragment>
+        ))}
+      </div>
     </div>
   );
 }
@@ -413,6 +414,9 @@ function packageRows(
   t: (key: string, args?: Record<string, string | number>) => string
 ) {
   const gp = t("equipment.currencyAbbr.gp");
+  // Each package named by what it is (D&D Beyond's «Starting Equipment»), never
+  // «Opzione A/B»: the kit, or the coins alone (audit #1492).
+  const kits = options.filter((o) => o.items.length > 0).length;
   return options.map((opt) => {
     const items = opt.items.map((item) =>
       item.placeholder
@@ -425,8 +429,10 @@ function packageRows(
       label: opt.label,
       title:
         opt.items.length === 0
-          ? t("create.equipOptionGold", { label: opt.label, gold: opt.gold, gp })
-          : t("create.equipOption", { label: opt.label }),
+          ? t("create.equipCoinsOnly", { gold: opt.gold, gp })
+          : kits > 1
+            ? t("create.equipKitNamed", { label: opt.label })
+            : t("create.equipKit"),
       line: [
         ...items,
         ...(opt.gold > 0 && items.length > 0 ? [`${String(opt.gold)} ${gp}`] : []),
