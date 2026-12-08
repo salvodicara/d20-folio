@@ -17,6 +17,7 @@ function row(
     current: false,
     mustRoll: false,
     hp: null,
+    ac: null,
     bands: [],
     chips: [],
     art: null,

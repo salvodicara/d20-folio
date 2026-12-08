@@ -94,6 +94,88 @@ export async function startNewSitting(): Promise<void> {
   }
 }
 
+/** A Firestore REST value as plain JSON (read-only diagnostics). */
+function plainValue(value: Record<string, unknown> | undefined): unknown {
+  if (!value) return undefined;
+  if ("mapValue" in value) {
+    const fields = (
+      value.mapValue as { fields?: Record<string, Record<string, unknown>> }
+    ).fields;
+    return Object.fromEntries(
+      Object.entries(fields ?? {}).map(([key, inner]) => [key, plainValue(inner)])
+    );
+  }
+  if ("arrayValue" in value) {
+    const values = (value.arrayValue as { values?: Record<string, unknown>[] }).values;
+    return (values ?? []).map((inner) => plainValue(inner));
+  }
+  if ("integerValue" in value) return Number(value.integerValue);
+  if ("nullValue" in value) return null;
+  return Object.values(value)[0];
+}
+
+/**
+ * The sandbox campaign's session log as stored, one line per item (#1458): when a
+ * Journal check fails, the failure shows what the log holds, not only what the page
+ * drew. Ids, kinds, times and fight stamps only: no line text, no names.
+ */
+export async function sessionLogDump(): Promise<string> {
+  const logs = `${FIRESTORE}/campaigns/${SANDBOX_CAMPAIGN}/sessionLogs`;
+  const response = await fetch(`${logs}?pageSize=300`, { headers: OWNER });
+  if (!response.ok) return `session logs: HTTP ${String(response.status)}`;
+  const body = (await response.json()) as {
+    documents?: Array<{ name: string; fields?: Record<string, Record<string, unknown>> }>;
+  };
+  const time = (ms: unknown) =>
+    typeof ms === "number" ? new Date(ms).toISOString().slice(11, 23) : String(ms);
+  const text = (v: unknown) =>
+    typeof v === "string" || typeof v === "number" ? String(v) : "";
+  const out: string[] = [];
+  const docs = [...(body.documents ?? [])].sort(
+    (a, b) => Number(plainValue(b.fields?.lastAt)) - Number(plainValue(a.fields?.lastAt))
+  );
+  for (const doc of docs.slice(0, 3)) {
+    const id = doc.name.split("/").at(-1) ?? "";
+    const items = (plainValue(doc.fields?.log) ?? []) as Array<Record<string, unknown>>;
+    out.push(`session ${id} lastAt=${time(plainValue(doc.fields?.lastAt))}`);
+    for (const item of items) {
+      const event = item.event as Record<string, unknown> | undefined;
+      const seen = item.seen as Record<string, unknown> | undefined;
+      out.push(
+        [
+          `  ${time(item.at)}`,
+          String(item.type),
+          text(event?.kind),
+          text(event?.encounterId ?? event?.round),
+          `id=${String(item.id)}`,
+          `by=${String(item.by)}`,
+          `target=${text(item.target)}`,
+          seen ? `seen=${String(seen.encounterId)}/${String(seen.round)}` : "",
+        ].join(" ")
+      );
+    }
+  }
+  const campaign = await fetch(
+    `${FIRESTORE}/campaigns/${SANDBOX_CAMPAIGN}?mask.fieldPaths=encounter&mask.fieldPaths=endedEncounter`,
+    { headers: OWNER }
+  );
+  if (campaign.ok) {
+    const fields = (
+      (await campaign.json()) as { fields?: Record<string, Record<string, unknown>> }
+    ).fields;
+    for (const key of ["encounter", "endedEncounter"]) {
+      const fight = plainValue(fields?.[key]) as
+        | Record<string, unknown>
+        | null
+        | undefined;
+      out.push(
+        `${key}: ${fight ? `epoch=${String(fight.epoch)} round=${String(fight.round)} ended=${JSON.stringify(fight.ended ?? null)}` : String(fight)}`
+      );
+    }
+  }
+  return out.join("\n");
+}
+
 /** The spell a hero concentrates on, as stored on the emulator ("" when none). */
 export async function storedConcentration(
   uid: string,

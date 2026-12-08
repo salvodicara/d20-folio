@@ -14,6 +14,8 @@ export interface DmTarget {
   kind: "pc" | "monster";
   name: string;
   hp: { current: number; max: number; temp: number };
+  /** Armor Class, so the DM reads an attack's bonus against it (#1500). */
+  ac?: number;
   conditions: string[];
   memberUid?: string;
   characterId?: string;
@@ -54,6 +56,7 @@ export function dmTargets(
         kind: r.kind,
         name: r.name,
         hp: { current: r.currentHp, max: r.maxHp, temp: r.tempHp },
+        ...(r.ac > 0 ? { ac: r.ac } : {}),
         conditions: r.conditions,
         ...(r.memberUid ? { memberUid: r.memberUid } : {}),
         ...(r.characterId ? { characterId: r.characterId } : {}),

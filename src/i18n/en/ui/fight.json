@@ -182,6 +182,7 @@
       "deleteBody": "It leaves your monsters. Creatures already in a fight stay.",
       "savedDone": "Saved to your monsters: {{name}}",
       "deletedDone": "Deleted: {{name}}"
-    }
+    },
+    "moreActions": "More fight actions"
   }
 }

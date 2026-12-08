@@ -444,7 +444,8 @@
     "pip": {
       "gathering": "Initiative: roll",
       "mine": "Round {{round}} · your turn",
-      "theirs": "Round {{round}} · {{name}}"
+      "theirs": "Round {{round}} · {{name}}",
+      "rollShort": "Roll!"
     },
     "roll": {
       "surprised": "Surprised",
