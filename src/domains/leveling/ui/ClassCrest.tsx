@@ -44,15 +44,23 @@ export function ClassCrest({
 }) {
   return (
     <span className="f-crest-art" data-size={size} data-identity aria-hidden="true">
-      <Art
-        kind="class"
-        id={classId}
-        fallback={
-          <span className="f-crest-glyph">
-            {createElement(GLYPH[classId] ?? FolioFeatIcon)}
-          </span>
-        }
-      />
+      <ClassArt classId={classId} />
     </span>
+  );
+}
+
+/** The class's painting, else its glyph: what a pick of that class wears when it has
+ *  no painting of its own (a subclass, a class feature's option). */
+export function ClassArt({ classId }: { classId: string }) {
+  return (
+    <Art
+      kind="class"
+      id={classId}
+      fallback={
+        <span className="f-crest-glyph">
+          {createElement(GLYPH[classId] ?? FolioFeatIcon)}
+        </span>
+      }
+    />
   );
 }
