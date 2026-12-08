@@ -27,9 +27,12 @@ export function Dialog({
     if (!d) return;
     if (open && !d.open) {
       d.showModal();
-      // showModal focuses the first control (the close button): a field that asked
-      // for focus gets it back.
-      d.querySelector<HTMLElement>("[data-autofocus]")?.focus();
+      // The first focus is the field that asks for it, else the ✕: never a footer
+      // button, whose focus ring would light «Annulla» like the main action (#1488).
+      (
+        d.querySelector<HTMLElement>("[data-autofocus]") ??
+        d.querySelector<HTMLElement>(".f-close")
+      )?.focus();
     }
     if (!open && d.open) d.close();
     // while open, the toasts are drawn inside it (the page under it is inert)

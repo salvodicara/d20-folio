@@ -194,6 +194,13 @@ function SpeciesChoicesDialog({
     featId !== null ||
     Object.keys(featAbilities).length > 0 ||
     rows.some((row) => row.picked.length > 0);
+  const waiting = subclassOpen
+    ? t("play.speciesChoices.waitSubclassChoices")
+    : chosen
+      ? null
+      : subclassRow
+        ? t("play.speciesChoices.waitSubclass")
+        : t("play.speciesChoices.waitPick");
   const save = () => {
     const store = useCharacterStore.getState();
     for (const [key, optionId] of Object.entries(bundlePicks))
@@ -241,6 +248,8 @@ function SpeciesChoicesDialog({
       closeLabel={t("common.close")}
       actions={
         <>
+          {/* a Save that waits says what for (D&D Beyond's modals) */}
+          {waiting && <span className="f-help">{waiting}</span>}
           <Button kind="ghost" onClick={onClose}>
             {t("common.cancel")}
           </Button>

@@ -539,6 +539,14 @@
   border-color: transparent;
   background: none;
 }
+/* a waiting primary keeps a dark trace of its blue glass and gold rim: it still reads
+   as the main action, never weaker than the «Annulla» beside it (#1488); its reason
+   sits next to it in words */
+.fui .f-btn[data-kind="primary"][aria-disabled="true"] {
+  border: 1.5px solid color-mix(in srgb, var(--rim) 45%, var(--disabled-rim));
+  background: color-mix(in srgb, var(--lit-bot) 55%, var(--disabled-fill));
+  color: var(--disabled-text);
+}
 .fui .f-btn:focus-visible {
   border-color: var(--rim-hi);
   outline: 2px solid var(--rim-hi);
