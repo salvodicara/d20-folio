@@ -34,11 +34,11 @@
         "ac": "1ca3adbaaff64a1c",
         "actions": "57c303fd028fa560",
         "attacks": "dda09c539e8fd350",
-        "breakdowns": "e6e960e726b70b07",
+        "breakdowns": "57ed6ea5568d71e0",
         "conditions": "b6794d24ec17c510",
         "defenses": "9b46f1e6aad7f70d",
         "hp": "40aa9c8fc4dcdfe2",
-        "initiative": "313b5e7cea99b811",
+        "initiative": "28091e4cc7559ced",
         "languages": "8ee6ec0af89a767c",
         "level": "e7c9809a83c0ff3f",
         "other": "44136fa355b3678a",
@@ -52,7 +52,7 @@
         "spellcasting": "8d3be01dbb3e0c38",
         "spells": "142ff99db1cd0fc5"
       },
-      "sheet": "f31dc933e21adffc"
+      "sheet": "73063cc9c92d6607"
     },
     "users/fixtures/characters/fighter-5-armoured": {
       "sections": {
@@ -86,11 +86,11 @@
         "ac": "1ca3adbaaff64a1c",
         "actions": "18722636fdfe1f9c",
         "attacks": "dda09c539e8fd350",
-        "breakdowns": "f7656edde8d4112f",
+        "breakdowns": "71b0473e77928713",
         "conditions": "b6794d24ec17c510",
         "defenses": "9b46f1e6aad7f70d",
         "hp": "edb875d6051315c8",
-        "initiative": "313b5e7cea99b811",
+        "initiative": "28091e4cc7559ced",
         "languages": "8ee6ec0af89a767c",
         "level": "e7c9809a83c0ff3f",
         "other": "44136fa355b3678a",
@@ -104,7 +104,7 @@
         "spellcasting": "8d3be01dbb3e0c38",
         "spells": "3a7439c6febd587b"
       },
-      "sheet": "17190d1d9ef377de"
+      "sheet": "90e6a5ea56bad144"
     },
     "users/fixtures/characters/wizard-5-homebrew": {
       "sections": {
