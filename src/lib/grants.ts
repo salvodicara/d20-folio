@@ -2701,7 +2701,6 @@ export function evaluateGrants(
   const concentrationSaveSchoolBonuses: Array<
     AggregatedGrants["concentrationSaveSchoolBonuses"][number]
   > = [];
-  const defenseNotes: IncomingAttackClause[] = [];
 
   // PRIM batch (2026-06-10)
   const auras: AuraClause[] = [];
@@ -3433,11 +3432,7 @@ export function evaluateGrants(
       case "defense-note":
         // SELF-side defensive reminder line (Warding Bond's shared-damage /
         // resistance posture). Prose only; the engine computes nothing from it.
-        defenseNotes.push({
-          sourceId,
-          description: grantField(gref, "description", g.description),
-          ...(activeKey ? { whileActiveKey: activeKey } : {}),
-        });
+        pushClauses(g, gref, activeKey);
         break;
 
       // ── PRIM batch (2026-06-10) ─────────────────────────────────────
@@ -4181,7 +4176,7 @@ export function evaluateGrants(
     rollDieAdjustments: clauses.rollDieAdjustments,
     incomingAttackAdvantages: clauses.incomingAttackAdvantages,
     incomingAttackDisadvantages: clauses.incomingAttackDisadvantages,
-    defenseNotes,
+    defenseNotes: clauses.defenseNotes,
     auras,
     spellDieAugments: clauses.spellDieAugments,
     copyToTargets,
