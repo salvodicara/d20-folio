@@ -33,7 +33,7 @@ import {
   type AbilityMethod,
 } from "@/domains/creation/ui/CreationSteps";
 import { ChoicesStep } from "@/domains/creation/ui/ChoicesStep";
-import { choicesComplete } from "@/domains/creation/choices-view";
+import { choicesComplete, choicesSections } from "@/domains/creation/choices-view";
 import { ClassCrest } from "@/domains/leveling/ui/ClassCrest";
 import { useCreationDraft } from "@/features/creation/use-creation-draft";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
@@ -139,9 +139,17 @@ export function CreationScreen() {
         (b) => !draft.lineageChoices[b.bundleKey]
       )
     : undefined;
+  // On «Scelte» the waiting «Avanti» names the first question still owed, as the species
+  // step names its choice (D&D Beyond names every unmade choice where it sits)
+  const owedQuestion =
+    step === CHOICES
+      ? choicesSections(draft, facts, locale).find((s) => s.picked.length < s.count)
+      : undefined;
   const blockedHint =
     step === CHOICES
-      ? t("create.screen.choices.pending")
+      ? owedQuestion
+        ? t("create.screen.chooseNamed", { label: owedQuestion.title })
+        : t("create.screen.choices.pending")
       : step === 1
         ? t("create.screen.pickBackground")
         : step === 2
@@ -199,7 +207,10 @@ export function CreationScreen() {
   };
   // The open choice in sight and in hand: scrolled to, its first option focused.
   const goToOpen = () => {
-    const open = document.getElementById("create-open");
+    const open =
+      step === CHOICES
+        ? document.querySelector<HTMLElement>(".f-create-step [data-owed]")
+        : document.getElementById("create-open");
     if (!open) return;
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     open.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" });
@@ -211,7 +222,7 @@ export function CreationScreen() {
     <>
       {/* the hint leads to the choice it names, when that choice is on the page */}
       {blocked &&
-        (step === 2 && speciesPicked ? (
+        ((step === 2 && speciesPicked) || owedQuestion ? (
           <Button kind="quiet" onClick={goToOpen}>
             {blockedHint}
           </Button>

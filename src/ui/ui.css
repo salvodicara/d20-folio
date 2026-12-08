@@ -5448,12 +5448,16 @@
   gap: 16px;
   grid-column: 1 / -1;
   margin: 4px 0 8px;
+  min-width: 0;
   padding: 12px 0 12px 16px;
   border-left: 2px solid var(--text);
 }
-/* the facts at a reading width: two short facts never drift a screen apart */
-.fui .f-create-open .f-create-pitch-facts {
-  max-width: 720px;
+/* the facts at a reading width on a wide screen: two short facts never drift a screen
+   apart (a phone keeps them stacked: a cap there would widen the drawer past it) */
+@media (min-width: 641px) {
+  .fui .f-create-open .f-create-pitch-facts {
+    max-width: 720px;
+  }
 }
 /* a wide screen reads the class's explanation above its tiles: under them the step's
    pinned foot would cover it on first view (audit #1490); a phone keeps it under the
@@ -5531,7 +5535,9 @@
 }
 /* a question already answered: its picks in a line, «Modifica» beside the title */
 .fui .f-lvl-sec > h4 > .f-btn {
+  flex-shrink: 0;
   margin-left: auto;
+  white-space: nowrap;
 }
 .fui .f-create-picked {
   margin: 0;

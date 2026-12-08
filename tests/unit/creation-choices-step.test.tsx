@@ -216,7 +216,8 @@ describe("the Choices step", () => {
     const [guidance] = screen.getAllByRole("button", { name: "Guidance", pressed: true });
     if (guidance) fireEvent.click(guidance);
     expect(enabled(next())).toBe(false);
-    expect(screen.getByText("Finish the choices to continue.")).toBeTruthy();
+    // the waiting «Next» names the question it waits for
+    expect(screen.getByRole("button", { name: "Choose: Cantrips." })).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Light", pressed: false }));
     expect(enabled(next())).toBe(true);
   });

@@ -93,7 +93,7 @@ function Question({
     (id) => section.options.find((o) => o.id === id)?.label ?? id
   );
   return (
-    <section className="f-lvl-sec">
+    <section className="f-lvl-sec" data-owed={!done || undefined}>
       <h4>
         {createElement(section.look === "spells" ? FolioBookIcon : FolioFeatIcon, {
           "aria-hidden": true,

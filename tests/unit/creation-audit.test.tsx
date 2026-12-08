@@ -84,6 +84,38 @@ describe("creation: the opened species, in order and owed first", () => {
     expect(css).not.toMatch(/:has\(\+ \.f-create-open\)\s*\{[^}]*grid-column/);
     expect(css).toMatch(/\.f-create-open\s*\{[^}]*grid-column:\s*1 \/ -1/);
   });
+
+  it("a phone's drawer never caps its facts: the cap would widen it past the screen", () => {
+    const css = readFileSync(join(process.cwd(), "src/ui/ui.css"), "utf8").replace(
+      /\/\*[\s\S]*?\*\//g,
+      ""
+    );
+    // an auto-fit grid with a max-width counts its tracks from that width when the
+    // drawer sizes to its content: two 220 px facts made a 390 px phone 515 px wide
+    const top = css.replace(/@media[^{]*\{(?:[^{}]*\{[^}]*\})*\s*\}/g, "");
+    expect(top).not.toMatch(/\.f-create-open \.f-create-pitch-facts\s*\{[^}]*max-width/);
+  });
+
+  it("an answered question's «Modifica» keeps its size beside a long title", () => {
+    const css = readFileSync(join(process.cwd(), "src/ui/ui.css"), "utf8");
+    expect(css).toMatch(/\.f-lvl-sec > h4 > \.f-btn\s*\{[^}]*flex-shrink:\s*0/);
+  });
+});
+
+describe("creation: a waiting «Next» on «Choices» names its question", () => {
+  it("names the first owed question and leads to it, as the species step does", () => {
+    toSpecies();
+    fireEvent.click(next());
+    fireEvent.click(screen.getByRole("button", { name: /^Dwarf/ }));
+    fireEvent.click(next()); // Abilities
+    fireEvent.click(next()); // Choices: the Cleric's Divine Order is owed
+    const foot = next().parentElement as HTMLElement;
+    Element.prototype.scrollIntoView = () => {};
+    fireEvent.click(within(foot).getByRole("button", { name: "Choose: Divine Order." }));
+    const owed = document.querySelector("[data-owed]");
+    expect(owed?.textContent).toContain("Divine Order");
+    expect(owed?.contains(document.activeElement)).toBe(true);
+  });
 });
 
 describe("creation: equipment and scores, named", () => {

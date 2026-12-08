@@ -109,7 +109,7 @@ describe("CreationScreen", () => {
     fireEvent.click(next());
     // Scelte: the Cleric's Divine Order is asked first, and Next waits for it.
     expect(next().getAttribute("aria-disabled")).toBe("true");
-    expect(screen.getByText("Finish the choices to continue.")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Choose: Divine Order." })).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Protector" }));
     expect(next().getAttribute("aria-disabled")).toBeNull();
     fireEvent.click(next());
