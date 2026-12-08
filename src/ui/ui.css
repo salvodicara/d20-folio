@@ -543,9 +543,10 @@
    as the main action, never weaker than the «Annulla» beside it (#1488); its reason
    sits next to it in words */
 .fui .f-btn[data-kind="primary"][aria-disabled="true"] {
-  border: 1.5px solid color-mix(in srgb, var(--rim) 45%, var(--disabled-rim));
-  background: color-mix(in srgb, var(--lit-bot) 55%, var(--disabled-fill));
-  color: var(--disabled-text);
+  border: 1.5px solid color-mix(in srgb, var(--rim) 60%, var(--disabled-rim));
+  background: color-mix(in srgb, var(--lit-bot) 70%, var(--disabled-fill));
+  /* about 4.5:1 on the dark glass: the label still reads */
+  color: color-mix(in srgb, var(--muted) 60%, var(--disabled-text));
 }
 .fui .f-btn:focus-visible {
   border-color: var(--rim-hi);
@@ -1228,6 +1229,14 @@
   border-top-color: transparent;
   box-shadow: none;
 }
+/* what a waiting Save waits for: its own line above the buttons, by the Save it
+   explains (never read as «Annulla»'s caption) */
+.fui dialog.f-dlg .f-pn-foot > .f-help {
+  order: -1;
+  flex-basis: 100%;
+  margin: 0;
+  text-align: end;
+}
 .fui .f-close {
   display: flex;
   align-items: center;
@@ -1264,6 +1273,11 @@
   }
   .fui dialog.f-dlg .f-pn-foot > .f-btn {
     width: 100%;
+  }
+  /* the stack is reversed on a phone: the reason still reads on top */
+  .fui dialog.f-dlg .f-pn-foot > .f-help {
+    order: 1;
+    text-align: center;
   }
 }
 
@@ -7973,7 +7987,8 @@
   font-weight: 400;
 }
 /* a dialog's instructions and counts read at the text size, not the label size */
-.fui dialog.f-dlg .f-bd :is(p, .f-help) {
+.fui dialog.f-dlg .f-bd :is(p, .f-help),
+.fui dialog.f-dlg .f-pn-foot > .f-help {
   font-size: var(--fs-text);
 }
 

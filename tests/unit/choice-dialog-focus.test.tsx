@@ -64,6 +64,10 @@ describe("a Save that waits says why", () => {
     render(<PlaySpeciesChoices doc={live} locale="en" readonly={false} />);
     fireEvent.click(screen.getByRole("button", { name: "Finish" }));
     expect(screen.getByText("Choose a subclass to save")).toBeTruthy();
+    // a screen reader hears the reason on the Save it explains
+    const save = screen.getByRole("button", { name: "Save" });
+    const why = document.getElementById(save.getAttribute("aria-describedby") ?? "");
+    expect(why?.textContent).toBe("Choose a subclass to save");
     fireEvent.click(screen.getByRole("button", { name: /^Thief/ }));
     expect(screen.queryByText("Choose a subclass to save")).toBeNull();
   });

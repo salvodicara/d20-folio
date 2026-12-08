@@ -20,7 +20,7 @@ import type { InfoKind } from "@/domains/spells/option-info";
 import type { ClassPickKind } from "@/lib/owed-class-picks";
 import type { ArtKind } from "@/ui";
 import { unpickedSpeciesAbility } from "@/lib/resolve-spell-ability";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { choiceSlotRows, toggleChoicePick } from "@/domains/creation/creation-view";
@@ -194,6 +194,7 @@ function SpeciesChoicesDialog({
     featId !== null ||
     Object.keys(featAbilities).length > 0 ||
     rows.some((row) => row.picked.length > 0);
+  const waitId = useId();
   const waiting = subclassOpen
     ? t("play.speciesChoices.waitSubclassChoices")
     : chosen
@@ -249,11 +250,20 @@ function SpeciesChoicesDialog({
       actions={
         <>
           {/* a Save that waits says what for (D&D Beyond's modals) */}
-          {waiting && <span className="f-help">{waiting}</span>}
+          {waiting && (
+            <span id={waitId} className="f-help">
+              {waiting}
+            </span>
+          )}
           <Button kind="ghost" onClick={onClose}>
             {t("common.cancel")}
           </Button>
-          <Button kind="primary" disabled={!chosen || subclassOpen} onClick={save}>
+          <Button
+            kind="primary"
+            disabled={!chosen || subclassOpen}
+            aria-describedby={waiting ? waitId : undefined}
+            onClick={save}
+          >
             {t("common.save")}
           </Button>
         </>
