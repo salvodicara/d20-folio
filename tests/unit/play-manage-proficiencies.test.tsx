@@ -128,6 +128,27 @@ describe("languages and tools", () => {
   });
 });
 
+describe("one order for the panel and the window", () => {
+  it("armour reads Light · Medium · Heavy · Shields in both, weapons Simple · Martial", () => {
+    const doc = live();
+    doc.character.classes = [{ classId: "fighter", level: 3 }];
+    useCharacterStore.setState({ character: { ...doc } });
+    render(<Live />);
+    const panel = screen
+      .getByText("Proficiencies and training")
+      .closest("section") as HTMLElement;
+    expect(panel).toHaveTextContent("Light armor, Medium armor, Heavy armor, Shields");
+    expect(panel).toHaveTextContent("Simple weapons, Martial weapons");
+    fireEvent.click(screen.getByRole("button", { name: "Manage proficiencies" }));
+    const armor = section(screen.getByRole("dialog"), "Armor");
+    expect(
+      within(armor)
+        .getAllByRole("button")
+        .map((b) => b.textContent)
+    ).toEqual(["Light armor", "Medium armor", "Heavy armor", "Shields"]);
+  });
+});
+
 describe("a read-only sheet", () => {
   it("has no «Manage proficiencies»", () => {
     useCharacterStore.setState({ readonly: true });
