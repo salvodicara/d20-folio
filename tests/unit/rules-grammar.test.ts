@@ -120,6 +120,57 @@ describe("generic rules grammar — proficiencies", () => {
   });
 });
 
+describe("generic rules grammar — ritual casting", () => {
+  it("a ritual spell and a ritual class list are flags, in grant order, deduplicated", () => {
+    expect(compileGrant({ type: "ritual-casting", spellId: "detect-magic" })).toEqual([
+      { op: "flag", target: "spell:ritual:detect-magic" },
+    ]);
+    expect(
+      compileGrant({ type: "ritual-casting-any", classSpellList: "wizard" })
+    ).toEqual([{ op: "flag", target: "spell:ritual-any:wizard" }]);
+    const out = evaluateGrants([
+      source("ritual-adept", [
+        { type: "ritual-casting-any", classSpellList: "wizard" },
+        { type: "ritual-casting", spellId: "detect-magic" },
+      ]),
+      source("banneret", [
+        { type: "ritual-casting", spellId: "comprehend-languages" },
+        { type: "ritual-casting", spellId: "detect-magic" },
+        { type: "ritual-casting-any", classSpellList: "cleric" },
+      ]),
+    ]);
+    expect([...out.ritualSpells]).toEqual(["detect-magic", "comprehend-languages"]);
+    expect([...out.ritualAnyClasses]).toEqual(["wizard", "cleric"]);
+    expect(ruleFlagIds(out.values, "spell:ritual:")).toEqual([
+      "detect-magic",
+      "comprehend-languages",
+    ]);
+  });
+});
+
+describe("generic rules grammar — a ritual never makes a source count for stacking", () => {
+  it("a same-name source with only a ritual leaves the other's bonuses summed", () => {
+    const charm = (id: string, grants: GrantSource["grants"]): GrantSource => ({
+      id,
+      name: { en: "Charm", it: "Amuleto" },
+      grants,
+    });
+    for (const ritual of [
+      { type: "ritual-casting", spellId: "detect-magic" },
+      { type: "ritual-casting-any", classSpellList: "wizard" },
+    ] as const) {
+      const out = evaluateGrants([
+        charm("a", [
+          { type: "ac-bonus", amount: 1 },
+          { type: "ac-bonus", amount: 1 },
+        ]),
+        charm("b", [ritual]),
+      ]);
+      expect(out.acBonus, ritual.type).toBe(2);
+    }
+  });
+});
+
 describe("generic rules grammar — defenses", () => {
   it("unions damage defenses and keeps source-bound condition immunities apart", () => {
     const out = evaluateGrants([

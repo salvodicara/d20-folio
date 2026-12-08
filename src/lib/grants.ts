@@ -1323,11 +1323,15 @@ function sameEffectsDontStack(
     sources.map((source) => [source.id, effectIdentity(source)])
   );
   const sourcesOf = new Map<string, Set<string>>();
-  // A source that gives only roll-time rules joins no group: those rules are not
-  // stacked numbers, and before they compiled the source gave no rule at all.
+  // A source that gives only roll-time rules or ritual flags joins no group: those
+  // rules are not stacked numbers, and before they compiled the source gave no rule.
   const stackingIds = ruleSourceIds.filter((_, i) => {
     const rule = rules[i];
-    return rule !== undefined && !isRollTimeRule(rule);
+    return (
+      rule !== undefined &&
+      !isRollTimeRule(rule) &&
+      !(rule.op === "flag" && rule.target.startsWith("spell:ritual"))
+    );
   });
   for (const id of new Set(stackingIds)) {
     const identity = identityOf.get(id);
@@ -2670,8 +2674,6 @@ export function evaluateGrants(
 
   // Spell grants
   const alwaysPrepared: string[] = [];
-  const ritualSpells = new Set<string>();
-  const ritualAnyClasses = new Set<ClassId>();
   const freeCasts: FreeCastEntry[] = [];
   const freeCastFromList: FreeCastFromListEntry[] = [];
   const atWillCasts: AtWillCastEntry[] = [];
@@ -3284,10 +3286,8 @@ export function evaluateGrants(
         if (!alwaysPrepared.includes(g.spellId)) alwaysPrepared.push(g.spellId);
         break;
       case "ritual-casting":
-        ritualSpells.add(g.spellId);
-        break;
       case "ritual-casting-any":
-        ritualAnyClasses.add(g.classSpellList);
+        rules.push(...(compileGrant(g) ?? []));
         break;
       case "free-cast-spell": {
         // A typed item's grant (`resourceCost`) pays from the equipped physical
@@ -4172,8 +4172,8 @@ export function evaluateGrants(
       ruleFlagIds(values, "damage:ignore-resistance:any:") as DamageType[]
     ),
     alwaysPrepared,
-    ritualSpells,
-    ritualAnyClasses,
+    ritualSpells: new Set(ruleFlagIds(values, "spell:ritual:")),
+    ritualAnyClasses: new Set(ruleFlagIds(values, "spell:ritual-any:") as ClassId[]),
     freeCasts,
     freeCastFromList,
     atWillCasts,

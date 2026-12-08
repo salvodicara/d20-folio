@@ -141,6 +141,9 @@ describe("playFeaturesView", () => {
           source: "Ship life",
           description: "You never lose your footing on deck.",
           uses: null,
+          // a homebrew feature has no stored note field: nothing to write
+          notes: "",
+          noteIdx: null,
         },
       ],
     });

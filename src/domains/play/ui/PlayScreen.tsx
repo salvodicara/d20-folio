@@ -94,9 +94,10 @@ type Section =
   | "resources"
   | "features"
   | "proficiencies"
+  | "notes"
   | "fight";
 /** The sections the centre panel shows, each on its own tab. */
-const CENTRE_SECTIONS = ["actions", "spells", "inventory", "features"] as const;
+const CENTRE_SECTIONS = ["actions", "spells", "inventory", "features", "notes"] as const;
 type CentreSection = (typeof CENTRE_SECTIONS)[number];
 const isCentre = (id: Section): id is CentreSection =>
   (CENTRE_SECTIONS as readonly string[]).includes(id);
@@ -107,6 +108,7 @@ const SECTION_KEY: Record<Section, string> = {
   resources: "play.sections.resources",
   features: "play.sections.features",
   proficiencies: "play.sections.proficiencies",
+  notes: "notes.combatRubric",
   fight: "play.sections.fight",
 };
 const SECTION_ICON: Record<Section, IconName> = {
@@ -117,6 +119,7 @@ const SECTION_ICON: Record<Section, IconName> = {
   // the character's own class crest when there is one (sectionIcon)
   features: "g-create",
   proficiencies: "g-combat",
+  notes: "u-edit",
   fight: "g-journal",
 };
 
@@ -343,7 +346,7 @@ export function PlaySheet({
   const hasSpells = playSpellsView(doc, locale).groups.length > 0;
   // D&D Beyond's phone sections, in its order (#1472): actions, spells (a caster's),
   // inventory, resources and skills, features and traits, proficiencies and training,
-  // then the fight and the session report (always there: a solo hero's report, too).
+  // notes, then the fight and the session report (always there: a solo hero's report).
   const sections: Section[] = [
     "actions",
     ...(hasSpells ? (["spells"] as const) : []),
@@ -351,6 +354,7 @@ export function PlaySheet({
     "resources",
     "features",
     "proficiencies",
+    "notes",
     "fight",
   ];
   const openSection = (id: Section) => {
