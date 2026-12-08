@@ -15,6 +15,7 @@
  */
 import { getClassTable } from "@/data/classes";
 import { localizeSrd } from "@/i18n/resolver";
+import { localizeText } from "@/lib/views/srd-i18n";
 import { toolOptions } from "@/components/shared/srd-option";
 import { aggregateCharacterGrants } from "@/lib/aggregate-character";
 import { primaryClassId } from "@/lib/classes";
@@ -76,7 +77,7 @@ export function profEditView(doc: CharacterDoc, locale: Locale): ProfEditView {
         const token = effective.find((e) => e.id === o.id && !e.umbrellaId);
         return {
           id: o.id,
-          label: locale === "it" ? o.name.it : o.name.en,
+          label: localizeText({ lit: o.name }, locale),
           on: token !== undefined,
           locked: token?.granted === true && !token.manual,
         };
