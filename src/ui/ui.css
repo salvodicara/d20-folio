@@ -5441,13 +5441,19 @@
     min-height: 44px;
   }
 }
-/* the picked row's note and its owed choices, joined to the row above */
+/* the picked row's owed choices and its note, one drawer under the row with one gold
+   rule (D&D Beyond's builder opens the option in place) */
 .fui .f-create-open {
   display: grid;
   gap: 16px;
   grid-column: 1 / -1;
-  margin: -4px 0 8px;
-  padding: 0 0 16px 16px;
+  margin: 4px 0 8px;
+  padding: 12px 0 12px 16px;
+  border-left: 2px solid var(--text);
+}
+/* the facts at a reading width: two short facts never drift a screen apart */
+.fui .f-create-open .f-create-pitch-facts {
+  max-width: 720px;
 }
 /* a wide screen reads the class's explanation above its tiles: under them the step's
    pinned foot would cover it on first view (audit #1490); a phone keeps it under the
@@ -5458,11 +5464,9 @@
     margin: 0 0 8px;
   }
 }
-/* in the two-column list the opened row spans the width, above its own choices */
-.fui .f-create-list > :has(+ .f-create-open) {
-  grid-column: 1 / -1;
-}
-/* a right-column row spanning the width leaves no hole beside the row before it */
+/* in the two-column list the picked row keeps its column and only its opened panel
+   spans the width under that row; dense packing fills the picked row's neighbour back
+   beside it, so the list keeps its order and leaves no hole */
 .fui .f-create-list.f-create-two {
   grid-auto-flow: row dense;
 }
@@ -5479,6 +5483,8 @@
 }
 .fui .f-create-open > .f-create-pitch {
   margin: 0;
+  padding: 0;
+  border-left: 0;
 }
 .fui .f-create-list > .f-create-pitch {
   margin: 0 0 8px 16px;

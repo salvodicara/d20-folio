@@ -162,14 +162,10 @@ export function SpeciesStep({
   const featSlots = picked
     ? choiceSlotRows(facts.humanFeatSlots, draft.choicePicks, owned, locale)
     : [];
-  // The pick opens in place (D&D Beyond's builder): its own text, what it gives, and
-  // every choice it owes sit right under its row, never under a list (#1489-#1491).
+  // The pick opens in place (D&D Beyond's builder): every choice it owes, then its own
+  // text and what it gives, right under its row, never under a list (#1489-#1491).
   const open = current && (
     <div id="create-open" className="f-create-open">
-      <OptionPitch
-        detail={speciesDetail(current.id, locale)}
-        hint={t("create.screen.speciesNote")}
-      />
       {bundles.map((b) => (
         <div key={b.bundleKey} className="f-ask">
           <span className="f-lbl">{b.label}</span>
@@ -229,6 +225,12 @@ export function SpeciesStep({
           <SlotChips rows={featSlots} draft={draft} dispatch={dispatch} />
         </div>
       )}
+      {/* what it is and gives, after what it still owes: the reason «Avanti» waits
+          stays in sight (#1489) */}
+      <OptionPitch
+        detail={speciesDetail(current.id, locale)}
+        hint={t("create.screen.speciesNote")}
+      />
     </div>
   );
   return (

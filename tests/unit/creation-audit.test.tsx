@@ -8,6 +8,8 @@
  *   - the starting equipment names each package by what it is, never «Option A/B»;
  *   - from the abilities step the summary shows all six scores.
  */
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
@@ -59,6 +61,28 @@ describe("creation: a pick opens in place", () => {
     Element.prototype.scrollIntoView = () => {};
     fireEvent.click(within(foot).getByRole("button", { name: `Choose: ${label}.` }));
     expect(open?.contains(document.activeElement)).toBe(true);
+  });
+});
+
+describe("creation: the opened species, in order and owed first", () => {
+  it("what the species still owes comes first under its row, its explanation after", () => {
+    toSpecies();
+    fireEvent.click(next());
+    fireEvent.click(screen.getByRole("button", { name: /^Elf/ }));
+    const open = document.getElementById("create-open");
+    // the reason «Next» waits is in sight first; the traits to read come after it
+    expect(open?.firstElementChild?.classList.contains("f-ask")).toBe(true);
+    expect(open?.lastElementChild?.classList.contains("f-create-pitch")).toBe(true);
+  });
+
+  it("the picked row keeps its column: only its opened panel spans the list", () => {
+    const css = readFileSync(join(process.cwd(), "src/ui/ui.css"), "utf8").replace(
+      /\/\*[\s\S]*?\*\//g,
+      ""
+    );
+    // a spanning row would let the dense grid pull the next row above it (A, C, B)
+    expect(css).not.toMatch(/:has\(\+ \.f-create-open\)\s*\{[^}]*grid-column/);
+    expect(css).toMatch(/\.f-create-open\s*\{[^}]*grid-column:\s*1 \/ -1/);
   });
 });
 
