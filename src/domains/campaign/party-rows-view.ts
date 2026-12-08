@@ -37,6 +37,9 @@ export interface PartyRow {
   ac: number | null;
   perception: number | null;
   chips: PartyChip[];
+  /** A player who joined with no character yet: the row names the player, and on
+   *  their own screen it carries the attach (the classic party card's compact tile). */
+  noCharacter?: true;
 }
 
 export function partyRows(
@@ -76,6 +79,24 @@ export function partyRows(
           label: conditionLabel(id, locale),
         })),
       ],
+    });
+  }
+  // Players who joined with no character yet, after the characters: they belong to the
+  // party and need a way in (the DM's own character is the DMPC, at the panel's foot).
+  for (const [uid, member] of partyOrder(campaign.memberDetails, locale)) {
+    if (!members.has(uid) || member.character || member.role === "dm") continue;
+    rows.push({
+      uid,
+      loading: false,
+      name: member.displayName,
+      player: member.displayName,
+      portraitUrl: null,
+      classLine: "",
+      hp: null,
+      ac: null,
+      perception: null,
+      chips: [],
+      noCharacter: true,
     });
   }
   return rows;

@@ -7813,3 +7813,12 @@
     padding-bottom: calc(72px + var(--pwa-banner-h, 0px) + var(--rescue-dock-h, 0px));
   }
 }
+/* a party row with no character yet: the player's initial in the ring's place */
+.fui .f-row-av {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  color: var(--muted);
+}
