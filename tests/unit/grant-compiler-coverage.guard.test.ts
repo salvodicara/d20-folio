@@ -109,7 +109,6 @@ const NOT_COMPILED_YET = {
     "rule",
     "context: passive upgrades to a familiar, not the character",
   ],
-  "familiar-forms": ["rule", "fits: a flag per familiar form"],
   "flat-damage-reduction": [
     "rule",
     "grammar: an amount equal to the proficiency bonus on a list of damage types",

@@ -138,6 +138,8 @@ export type RuleTarget =
   | `spell:ritual:${string}`
   /** The character can cast any Ritual spell of this class list as a Ritual. */
   | `spell:ritual-any:${string}`
+  /** A special form the character's familiar can take (Pact of the Chain). */
+  | `familiar:form:${string}`
   /** Something the character cannot do while the flag holds. */
   | "block:spellcasting"
   | "block:concentration"
@@ -342,6 +344,12 @@ export function compileGrant(grant: Grant): Rule[] | null {
       return [{ op: "flag", target: `spell:ritual:${grant.spellId}` }];
     case "ritual-casting-any":
       return [{ op: "flag", target: `spell:ritual-any:${grant.classSpellList}` }];
+    case "familiar-forms":
+      // A bare stub (only `type`) compiles to nothing.
+      return ((grant.monsterIds as readonly string[] | undefined) ?? []).map((id) => ({
+        op: "flag" as const,
+        target: `familiar:form:${id}` as const,
+      }));
     case "expertise":
       return [{ op: "flag", target: `prof:expertise:${grant.skill}` }];
     case "language":
