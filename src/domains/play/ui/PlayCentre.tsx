@@ -535,7 +535,6 @@ function InventoryPane({
       {openItem && (
         <PlayItemPane
           item={openItem}
-          line={line(openItem)}
           locale={locale}
           readonly={readonly}
           onClose={() => setOpened(null)}

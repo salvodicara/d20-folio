@@ -54,7 +54,6 @@ describe("the item pane", () => {
     render(
       <PlayItemPane
         item={itemNamed(/torch/i)}
-        line={null}
         locale="en"
         readonly={false}
         onClose={() => undefined}
@@ -75,7 +74,6 @@ describe("the item pane", () => {
     const { unmount } = render(
       <PlayItemPane
         item={itemNamed(/chain shirt/i)}
-        line={null}
         locale="en"
         readonly={false}
         onClose={() => undefined}
@@ -87,7 +85,6 @@ describe("the item pane", () => {
     render(
       <PlayItemPane
         item={itemNamed(/torch/i)}
-        line={null}
         locale="en"
         readonly={false}
         onClose={() => undefined}
@@ -100,7 +97,6 @@ describe("the item pane", () => {
     render(
       <PlayItemPane
         item={itemNamed(/rapier/i)}
-        line="1d8+3 Piercing"
         locale="en"
         readonly
         onClose={() => undefined}
@@ -108,7 +104,16 @@ describe("the item pane", () => {
     );
     const fact = (label: string) =>
       screen.getByText(label, { selector: "dt" }).nextElementSibling?.textContent;
-    expect(fact("To hit")).toBe("+3 · Untrained");
+    // reach next to the bonus, so a versatile weapon's two damages share a row
+    expect(screen.getAllByRole("term").map((dt) => dt.textContent)).toEqual([
+      "To hit",
+      "Range",
+      "Damage",
+      "Properties",
+      "Weight",
+      "Cost",
+    ]);
+    expect(fact("To hit")).toBe("+3 · untrained");
     expect(fact("Damage")).toBe("1d8+3 Piercing");
     expect(fact("Range")).toBe("5 ft");
     expect(fact("Properties")).toBe("Martial, Finesse");
@@ -121,7 +126,6 @@ describe("the item pane", () => {
     render(
       <PlayItemPane
         item={itemNamed(/quarterstaff/i)}
-        line={null}
         locale="en"
         readonly
         onClose={() => undefined}
@@ -131,13 +135,51 @@ describe("the item pane", () => {
       screen.getByText(label, { selector: "dt" }).nextElementSibling?.textContent;
     expect(fact("Damage (one-handed)")).toBe("1d6−1 Bludgeoning");
     expect(fact("Damage (two-handed)")).toBe("1d8−1 Bludgeoning");
+    // the two-handed die is already a row of its own
+    expect(fact("Properties")).toBe("Simple, Versatile");
+  });
+
+  it("armor and a potion name their number: Armor Class, healing", () => {
+    const doc = live();
+    useCharacterStore.setState({
+      character: {
+        ...doc,
+        character: {
+          ...doc.character,
+          equipment: [
+            ...doc.character.equipment,
+            { srdId: "potion-of-healing", instanceId: "potion", quantity: 2 },
+          ],
+        },
+      },
+    });
+    const fact = (label: string) =>
+      screen.getByText(label, { selector: "dt" }).nextElementSibling?.textContent;
+    const { unmount } = render(
+      <PlayItemPane
+        item={itemNamed(/chain shirt/i)}
+        locale="en"
+        readonly
+        onClose={() => undefined}
+      />
+    );
+    expect(fact("Armor Class")).toBe("13");
+    unmount();
+    render(
+      <PlayItemPane
+        item={itemNamed(/potion of healing/i)}
+        locale="en"
+        readonly
+        onClose={() => undefined}
+      />
+    );
+    expect(fact("Heal")).toBe("2d4+2");
   });
 
   it("a catalogue item shows its rules text, a read-only sheet too", () => {
     render(
       <PlayItemPane
         item={itemNamed(/torch/i)}
-        line={null}
         locale="en"
         readonly
         onClose={() => undefined}
@@ -167,22 +209,23 @@ describe("the item pane", () => {
     render(
       <PlayItemPane
         item={itemNamed(/brooch/i)}
-        line={null}
         locale="en"
-        readonly
+        readonly={false}
         onClose={() => undefined}
       />
     );
-    expect(
-      screen.getByText("Type", { selector: "dt" }).nextElementSibling?.textContent
-    ).toBe("Wondrous · Uncommon · Requires attunement");
+    // D&D Beyond's subtitle under the name
+    expect(screen.getByText("Wondrous · Uncommon · Requires attunement")).toBeTruthy();
+    // wearing it and attuning to it are one row of choices
+    expect(screen.getByRole("button", { name: "Equip" }).parentElement).toBe(
+      screen.getByRole("button", { name: "Attune" }).parentElement
+    );
   });
 
   it("removing is the quiet red action, last", () => {
     render(
       <PlayItemPane
         item={itemNamed(/torch/i)}
-        line={null}
         locale="en"
         readonly={false}
         onClose={() => undefined}
@@ -199,7 +242,6 @@ describe("the item pane", () => {
     render(
       <PlayItemPane
         item={itemNamed(/torch/i)}
-        line={null}
         locale="en"
         readonly={false}
         onClose={onClose}
@@ -219,7 +261,6 @@ describe("the item pane", () => {
     render(
       <PlayItemPane
         item={itemNamed(/torch/i)}
-        line={null}
         locale="en"
         readonly
         onClose={() => undefined}
@@ -253,7 +294,6 @@ describe("the item pane", () => {
     render(
       <PlayItemPane
         item={itemNamed(/lucky stone/i)}
-        line={null}
         locale="en"
         readonly={false}
         onClose={() => undefined}
