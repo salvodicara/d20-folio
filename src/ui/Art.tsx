@@ -5,7 +5,8 @@ import { usePackIcons } from "./pack-icons";
 
 /**
  * A painted icon, loaded when it scrolls into view and cached by the service worker on
- * first view. An entry whose icon is not painted yet shows `fallback` (its glyph).
+ * first view. Its glyph (`fallback`) shows until the painting has loaded, so a slot never
+ * draws an empty square (BG3, #1475); an entry whose icon is not painted keeps the glyph.
  */
 export function Art({
   kind,
@@ -22,16 +23,24 @@ export function Art({
   // A pack entry's icon comes from the pack; every other one from /assets/art.
   const src = pack?.[`${kind}/${id}`] ?? artUrl(kind, id);
   const [failed, setFailed] = useState<string | null>(null);
+  const [loaded, setLoaded] = useState<string | null>(null);
   if (failed === src) return <>{fallback}</>;
   return (
-    <img
-      className={className ? `f-art ${className}` : "f-art"}
-      src={src}
-      alt=""
-      loading="lazy"
-      decoding="async"
-      draggable={false}
-      onError={() => setFailed(src)}
-    />
+    <>
+      {loaded !== src && fallback}
+      <img
+        className={className ? `f-art ${className}` : "f-art"}
+        src={src}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        draggable={false}
+        // while it loads it waits invisible at its place (so lazy loading still waits for
+        // the row to scroll into view), the glyph standing in
+        data-loading={loaded === src ? undefined : ""}
+        onLoad={() => setLoaded(src)}
+        onError={() => setFailed(src)}
+      />
+    </>
   );
 }
