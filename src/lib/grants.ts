@@ -1323,14 +1323,19 @@ function sameEffectsDontStack(
     sources.map((source) => [source.id, effectIdentity(source)])
   );
   const sourcesOf = new Map<string, Set<string>>();
-  // A source that gives only roll-time rules or ritual flags joins no group: those
-  // rules are not stacked numbers, and before they compiled the source gave no rule.
+  // A source that gives only roll-time rules, ritual flags or familiar forms joins no
+  // group: those rules are not stacked numbers, and before they compiled the source
+  // gave no rule.
   const stackingIds = ruleSourceIds.filter((_, i) => {
     const rule = rules[i];
     return (
       rule !== undefined &&
       !isRollTimeRule(rule) &&
-      !(rule.op === "flag" && rule.target.startsWith("spell:ritual"))
+      !(
+        rule.op === "flag" &&
+        (rule.target.startsWith("spell:ritual") ||
+          rule.target.startsWith("familiar:form:"))
+      )
     );
   });
   for (const id of new Set(stackingIds)) {
@@ -2733,7 +2738,6 @@ export function evaluateGrants(
 
   // Familiar-enhancement bundles (Investment of the Chain Master) — deduped by sourceId.
   const familiarEnhancements: FamiliarEnhancement[] = [];
-  const familiarFormIds = new Set<string>();
 
   // Cunning Strike catalogue (deduped by optionId — first source wins)
   const cunningStrikeOptions: CunningStrikeOption[] = [];
@@ -3888,9 +3892,7 @@ export function evaluateGrants(
 
       // ── Familiar special forms (Pact of the Chain) ────────────────────
       case "familiar-forms":
-        // Set-union across sources — a caster could theoretically gain the
-        // pool from more than one feature; the ids dedupe naturally.
-        for (const id of g.monsterIds) familiarFormIds.add(id);
+        rules.push(...(compileGrant(g) ?? []));
         break;
 
       // ── Cunning Strike option (Rogue catalogue) ───────────────────────
@@ -4202,7 +4204,7 @@ export function evaluateGrants(
     pactWeapons,
     pactWeaponRiders,
     familiarEnhancements,
-    familiarFormIds,
+    familiarFormIds: new Set(ruleFlagIds(values, "familiar:form:")),
     tempHpGrants,
     formCasting,
     cunningStrikeOptions,
