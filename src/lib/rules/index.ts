@@ -134,6 +134,10 @@ export type RuleTarget =
   /** A spell save DC / spell attack bonus for one class's spells, or `all`. */
   | `spell:save-dc:${string}`
   | `spell:attack:${string}`
+  /** The character can cast this spell as a Ritual. */
+  | `spell:ritual:${string}`
+  /** The character can cast any Ritual spell of this class list as a Ritual. */
+  | `spell:ritual-any:${string}`
   /** Something the character cannot do while the flag holds. */
   | "block:spellcasting"
   | "block:concentration"
@@ -334,6 +338,10 @@ export function compileGrant(grant: Grant): Rule[] | null {
       return [{ op: "flag", target: `prof:save:${grant.ability}` }];
     case "skill-proficiency":
       return [{ op: "flag", target: `prof:skill:${grant.skill}` }];
+    case "ritual-casting":
+      return [{ op: "flag", target: `spell:ritual:${grant.spellId}` }];
+    case "ritual-casting-any":
+      return [{ op: "flag", target: `spell:ritual-any:${grant.classSpellList}` }];
     case "expertise":
       return [{ op: "flag", target: `prof:expertise:${grant.skill}` }];
     case "language":
@@ -487,6 +495,7 @@ export function compileGrant(grant: Grant): Rule[] | null {
     case "save-damage-rule":
     case "spell-damage-bonus":
     case "spell-damage-type-override":
+    case "component-waiver":
     case "spell-die-augment":
     case "cantrip-damage-bonus":
     case "cantrip-range-bonus":

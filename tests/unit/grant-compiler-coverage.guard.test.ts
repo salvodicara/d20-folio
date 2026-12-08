@@ -83,7 +83,6 @@ const NOT_COMPILED_YET = {
     "rule",
     "context: a passive change to a summoned creature, not the character",
   ],
-  "component-waiver": ["rule", "fits: a flag per component, scope and school"],
   "copy-to-2nd-target": ["rule", "grammar: a prose record per source"],
   "cunning-strike-option": [
     "activity",
@@ -170,8 +169,6 @@ const NOT_COMPILED_YET = {
     "choice",
     "an Expertise skill picked at each Long Rest; the pick already compiles to a flag",
   ],
-  "ritual-casting": ["rule", "fits: a flag per spell"],
-  "ritual-casting-any": ["rule", "fits: a flag per class list"],
   "scoped-extra-spell-slot": [
     "resource",
     "an extra one-use spell slot for a scope, with its own recovery",
