@@ -758,11 +758,12 @@ describe("roll rules: spell and cantrip damage and healing compile to clauses", 
         },
       ]);
     const out = evaluateGrants([
-      source("bladesong", [{ type: "weapon-attack-ability", ability: "INT" }]),
-      pact("pact-of-the-blade", "CHA"),
       source("battle-ready", [
         { type: "weapon-attack-ability", ability: "INT", magicOnly: true },
       ]),
+      // A magic-only swap does not stop the pact weapon's own INT.
+      pact("pact-of-the-blade", "INT"),
+      source("bladesong", [{ type: "weapon-attack-ability", ability: "CHA" }]),
       source("martial-arts", [
         {
           type: "weapon-attack-ability",
@@ -772,12 +773,12 @@ describe("roll rules: spell and cantrip damage and healing compile to clauses", 
         },
       ]),
       // A pact weapon adds its ability only when no plain swap already gives it.
-      pact("second-pact", "INT"),
+      pact("second-pact", "CHA"),
     ]);
     expect(out.weaponAttackAbilities).toEqual([
-      { ability: "INT", magicOnly: false, sourceId: "bladesong" },
-      { ability: "CHA", magicOnly: false, sourceId: "pact-of-the-blade" },
       { ability: "INT", magicOnly: true, sourceId: "battle-ready" },
+      { ability: "INT", magicOnly: false, sourceId: "pact-of-the-blade" },
+      { ability: "CHA", magicOnly: false, sourceId: "bladesong" },
       {
         ability: "DEX",
         magicOnly: false,
