@@ -1,5 +1,8 @@
 import { useId, type CSSProperties } from "react";
 
+import { cropToCssStyle, normalizePortraitCrop } from "@/lib/portrait-crop";
+import type { PortraitCrop } from "@/types/character";
+
 import { initialOf } from "./initial";
 
 /**
@@ -12,6 +15,7 @@ export function HpRing({
   temp = 0,
   size = 56,
   portrait,
+  crop,
   name,
   ornate = false,
 }: {
@@ -20,6 +24,8 @@ export function HpRing({
   temp?: number;
   size?: number;
   portrait?: string;
+  /** The crop the player set on the portrait (`portraitCrop`); absent = the whole photo. */
+  crop?: PortraitCrop | null;
   name?: string;
   /** The Play header's medal (prototype .medal): gradient arcs that glow, gold rims. */
   ornate?: boolean;
@@ -34,6 +40,7 @@ export function HpRing({
   const tempColor = ornate ? `url(#${id}-temp)` : "var(--temp)";
   const glow = ornate ? `url(#${id}-glow)` : undefined;
   const inset = size * 0.12;
+  const framed = normalizePortraitCrop(crop);
   return (
     <span
       className="f-ring"
@@ -46,7 +53,16 @@ export function HpRing({
         } as CSSProperties
       }
     >
-      {portrait ? (
+      {portrait && framed ? (
+        // the player's crop, as the classic portrait draws it: the photo over-sized
+        // and shifted inside a round window
+        <span
+          className="f-ring-pic"
+          style={{ inset, width: size - 2 * inset, height: size - 2 * inset }}
+        >
+          <img src={portrait} alt="" style={cropToCssStyle(framed)} />
+        </span>
+      ) : portrait ? (
         <img
           src={portrait}
           alt=""

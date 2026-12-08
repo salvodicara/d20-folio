@@ -2065,6 +2065,8 @@ export function buildDevRosterDocs(now = Date.now()): CharacterDoc[] {
       name?: string;
       status?: CharacterDoc["status"];
       portraitUrl?: string;
+      // the probe for a cropped portrait: the ring draws the crop, not the whole photo
+      portraitCrop?: CharacterDoc["portraitCrop"];
       hpPct?: number;
       agoMin: number;
     }
@@ -2085,6 +2087,7 @@ export function buildDevRosterDocs(now = Date.now()): CharacterDoc[] {
       id: `roster-${id}`,
       status: patch.status ?? "active",
       portraitUrl: patch.portraitUrl ?? null,
+      portraitCrop: patch.portraitCrop ?? null,
       updatedAt: ago(patch.agoMin),
       character: patch.name
         ? { ...doc.character, name: assertNonEmptyString(patch.name) }
@@ -2109,6 +2112,8 @@ export function buildDevRosterDocs(now = Date.now()): CharacterDoc[] {
     }),
     dress("battlemaster-fighter", {
       portraitUrl: devPortrait("#5a2f22", "#8a6d3b"),
+      // framed on the face, as a player crops a photo
+      portraitCrop: { x: 25, y: 15, width: 50, height: 50 },
       hpPct: 34,
       agoMin: 60 * 26,
     }),

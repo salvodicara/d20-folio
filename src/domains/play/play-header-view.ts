@@ -25,11 +25,12 @@ import {
 } from "@/lib/views/srd-i18n";
 import { concentrationLabel } from "@/lib/views/concentration-label";
 import { ABILITY_CODES, type AbilityCode } from "@/types/ability";
-import type { CharacterDoc } from "@/types/character";
+import type { CharacterDoc, PortraitCrop } from "@/types/character";
 
 export interface PlayHeaderView {
   name: string;
   portraitUrl: string | null;
+  portraitCrop: PortraitCrop | null;
   identity: string[];
   /** The phone's line (prototype x-play-m): each class with its level, then the species. */
   identityShort: string[];
@@ -65,6 +66,7 @@ export function playHeaderView(doc: CharacterDoc, locale: Locale): PlayHeaderVie
   return {
     name: c.name,
     portraitUrl: doc.portraitUrl,
+    portraitCrop: doc.portraitCrop,
     identity: [
       ...c.classes.flatMap((entry) => [
         `${localizeClassName(entry.classId, locale)} ${entry.level}`,
