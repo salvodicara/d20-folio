@@ -401,7 +401,7 @@ describe("roll rules: rerolls, floors and dice on a roll compile to roll clauses
             grants: [{ type: "ac-formula", base: 17, bonuses: [], condition: "always" }],
           },
         ]),
-        source("circle-forms", [
+        source("beast-shape", [
           {
             type: "ac-formula",
             base: 13,
@@ -430,7 +430,7 @@ describe("roll rules: rerolls, floors and dice on a roll compile to roll clauses
         activeKey: "spell-mage-armor",
       },
       {
-        sourceId: "circle-forms",
+        sourceId: "beast-shape",
         base: 13,
         bonuses: ["WIS"],
         condition: "while-active",
