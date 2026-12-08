@@ -114,7 +114,7 @@ describe("languages and tools", () => {
     expect(live().character.customToolProficiencies).toEqual(["Glassblower's kit"]);
   });
 
-  it("after a tap, focus stays on the list's search, not lost with the chip", async () => {
+  it("after an add focus goes back to the search, after a removal to the heading", async () => {
     const dialog = open();
     const search = () =>
       within(section(dialog, "Languages")).getByRole("searchbox", {
@@ -129,7 +129,15 @@ describe("languages and tools", () => {
     fireEvent.click(
       within(section(dialog, "Languages")).getByRole("button", { name: "Remove: Elvish" })
     );
-    await waitFor(() => expect(document.activeElement).toBe(search()));
+    // a removal goes to the heading: no keyboard pops up on a phone
+    await waitFor(() =>
+      expect(document.activeElement).toBe(
+        within(section(dialog, "Languages")).getByRole("heading", { name: "Languages" })
+      )
+    );
+    // a screen reader hears the count of what a search finds
+    fireEvent.change(search(), { target: { value: "dwar" } });
+    expect(within(section(dialog, "Languages")).getByText("Results: 1")).toBeTruthy();
   });
 
   it("locked ones come first, then the removable ones", () => {
@@ -162,7 +170,7 @@ describe("languages and tools", () => {
     expect(within(langs).getByRole("button", { name: "Remove: Common" })).toBeTruthy();
     expect(
       within(dialog).getByText(
-        "Those without × come from a rule and can’t be removed here."
+        "Weapons, tools and languages without × come from a rule and can’t be removed here."
       )
     ).toBeTruthy();
   });
