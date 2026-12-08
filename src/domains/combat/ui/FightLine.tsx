@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 
 import type { FightArt, FightRow } from "@/domains/combat/fight-rows-view";
 import { monsterPortraitUrl } from "@/data/monster-art";
-import { Art, Chip } from "@/ui";
+import { Art, Chip, CropImg } from "@/ui";
 
 /** The DM's hands on a line: its creatures' HP (a monster's numbers are the DM's own),
  *  and a tap on the HP for «Danni e cure» (D&D Beyond's tracker). */
@@ -135,7 +135,7 @@ function LineArt({ art, name }: { art: FightArt | null; name: string }) {
   const initial = <b className="f-dm-initial">{name.slice(0, 1)}</b>;
   if (!art) return initial;
   if ("url" in art)
-    return <img className="f-art" src={art.url} alt="" loading="lazy" decoding="async" />;
+    return <CropImg className="f-art" src={art.url} crop={art.crop} lazy />;
   if (art.kind === "class") return <Art kind="class" id={art.id} fallback={initial} />;
   // A monster's own painting, cropped to its head: every creature has its own (the icon
   // set still repeats a motif across kin, e.g. goblins).

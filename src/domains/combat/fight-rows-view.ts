@@ -13,6 +13,7 @@ import type { PartyChip } from "@/domains/campaign/party-rows-view";
 import type { EncounterCombatantView } from "@/features/campaigns/encounter-view";
 import { hpBand, type HpBandValue } from "@/lib/hp-band";
 import type { Locale } from "@/lib/locale";
+import type { PortraitCrop } from "@/types/character";
 import { conditionLabel } from "@/lib/views/tracker-view";
 
 export interface FightRow {
@@ -56,10 +57,13 @@ const monsterHp = (c: EncounterCombatantView) => ({
   temp: c.tempHp,
 });
 
-export type FightArt = { kind: "monster" | "class"; id: string } | { url: string };
+export type FightArt =
+  | { kind: "monster" | "class"; id: string }
+  | { url: string; crop: PortraitCrop | null };
 
-function artOf(c: EncounterCombatantView): FightArt | null {
-  if (c.portraitUrl) return { url: c.portraitUrl };
+/** The line's art; a portrait carries the crop its owner set (a character's, a DM's monster). */
+export function fightArtOf(c: EncounterCombatantView): FightArt | null {
+  if (c.portraitUrl) return { url: c.portraitUrl, crop: c.portraitCrop ?? null };
   if (c.kind === "monster") return c.srdId ? { kind: "monster", id: c.srdId } : null;
   const main = [...(c.classes ?? [])].sort((a, b) => b.level - a.level)[0];
   return main ? { kind: "class", id: main.classId } : null;
@@ -101,7 +105,7 @@ export function fightRows(
         hp: { current: c.currentHp, max: c.maxHp, temp: c.tempHp },
         bands: [],
         chips,
-        art: artOf(c),
+        art: fightArtOf(c),
         marks: [],
       });
       continue;
@@ -145,7 +149,7 @@ export function fightRows(
       hp: numbersShown(c) ? monsterHp(c) : null,
       bands: [{ band, count: 1 }],
       chips,
-      art: artOf(c),
+      art: fightArtOf(c),
       marks: marksOf(c).map((mark) => ({ mark, count: 1 })),
     });
   }

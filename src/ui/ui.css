@@ -1252,7 +1252,7 @@
   display: inline-block;
   flex: none;
 }
-.fui .f-ring img {
+.fui .f-ring > img {
   position: absolute;
   border-radius: 50%;
   object-fit: cover;
@@ -1263,8 +1263,14 @@
   overflow: hidden;
   border-radius: 50%;
 }
-.fui .f-ring .f-ring-pic > img {
-  border-radius: 0;
+/* a portrait in a slot that sizes it (a fight line, an initiative token), drawn
+   through its crop: the box clips, the photo inside is placed by the crop */
+.fui .f-crop {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
 }
 /* No portrait: the initial in the panel's colour. */
 .fui .f-ring .f-ring-ini {

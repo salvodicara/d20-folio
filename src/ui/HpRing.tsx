@@ -3,6 +3,7 @@ import { useId, type CSSProperties } from "react";
 import { cropToCssStyle, normalizePortraitCrop } from "@/lib/portrait-crop";
 import type { PortraitCrop } from "@/types/character";
 
+import { FACE_POSITION } from "./face-position";
 import { initialOf } from "./initial";
 
 /**
@@ -66,7 +67,12 @@ export function HpRing({
         <img
           src={portrait}
           alt=""
-          style={{ inset, width: size - 2 * inset, height: size - 2 * inset }}
+          style={{
+            inset,
+            width: size - 2 * inset,
+            height: size - 2 * inset,
+            ...FACE_POSITION,
+          }}
         />
       ) : (
         name && (

@@ -2113,7 +2113,7 @@ export function buildDevRosterDocs(now = Date.now()): CharacterDoc[] {
     dress("battlemaster-fighter", {
       portraitUrl: devPortrait("#5a2f22", "#8a6d3b"),
       // framed on the face, as a player crops a photo
-      portraitCrop: { x: 25, y: 15, width: 50, height: 50 },
+      portraitCrop: { x: 15, y: 5, width: 70, height: 70 },
       hpPct: 34,
       agoMin: 60 * 26,
     }),
