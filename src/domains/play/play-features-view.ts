@@ -45,6 +45,11 @@ export interface PlayFeatureRow {
   /** Rules text; empty when the catalogue has none (the row does not open). */
   description: string;
   uses: { left: number; max: number; recovery: RecoveryBadgeBucket | null } | null;
+  /** The player's own note on the feature (the classic sheet's), "" when none. */
+  notes: string;
+  /** Where the note is stored (`features[idx]`), or null when the feature has no
+   *  stored row to hold one: a homebrew feature, or one only the build computes. */
+  noteIdx: number | null;
 }
 
 export interface PlayFeaturesView {
@@ -92,6 +97,8 @@ export function playFeaturesView(doc: CharacterDoc, locale: Locale): PlayFeature
             recovery: trackerRecoveryBadgeBucket(tracker.recovery),
           }
         : null,
+      notes: f.notes,
+      noteIdx: !f.isCustom && f.idx >= 0 ? f.idx : null,
     };
     const last = groups.at(-1);
     if (last?.group === f.group) last.rows.push(row);

@@ -2697,6 +2697,11 @@
 .fui .f-centre > .f-tabs {
   padding: 0 24px;
 }
+/* a short tab («Note», a few features) keeps its rows at the top: the panel's spare
+   height stays below them, never spread into the turn strip */
+.fui .f-centre > .f-stack {
+  align-content: start;
+}
 /* the turn strip: round and whose turn, the four resources, «Fine turno» */
 .fui .f-turn {
   display: flex;
@@ -2936,7 +2941,55 @@
   --pip: var(--c-tes);
 }
 .fui .f-feat-d {
+  display: grid;
+  gap: 16px;
   padding: 0 0 16px;
+}
+/* a row that does not open (no rules text, no note to write) keeps a plain head */
+.fui div.f-feat-h {
+  cursor: auto;
+}
+@media (hover: hover) {
+  .fui div.f-feat-h:hover {
+    background-color: transparent;
+  }
+}
+/* the player's own note on a feature, under its head (the classic sheet's note): in
+   italic, so it reads as their hand, not the rules */
+.fui .f-feat:has(> .f-feat-n) > .f-feat-h {
+  padding-bottom: 4px;
+}
+.fui .f-feat-n {
+  margin: 0 0 12px;
+  padding-left: 12px;
+  border-left: 2px solid var(--rim-brass);
+  color: var(--text);
+  font-size: var(--fs-sm);
+  font-style: italic;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+/* a tap on an editable note opens its row */
+.fui .f-feat-n[data-edit] {
+  cursor: pointer;
+}
+.fui .f-feat-d textarea.f-area {
+  min-height: 96px;
+}
+/* «Note» (D&D Beyond's Notes tab): the player's own notes, a box that grows with them */
+.fui .f-notes textarea.f-area {
+  min-height: max(320px, 50vh);
+  field-sizing: content;
+}
+@media (max-width: 640px) {
+  .fui .f-notes textarea.f-area {
+    min-height: 200px;
+  }
+}
+.fui .f-notes-read {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 /* Proficiencies & Training: each list under its label */
 .fui .f-prof-l {
@@ -3686,6 +3739,7 @@
   .fui .f-play[data-section="features"] > :not(:nth-child(2)),
   .fui .f-play[data-section="spells"] > :not(:nth-child(2)),
   .fui .f-play[data-section="inventory"] > :not(:nth-child(2)),
+  .fui .f-play[data-section="notes"] > :not(:nth-child(2)),
   .fui .f-play[data-section="resources"] > :not(:nth-child(1)),
   .fui .f-play[data-section="proficiencies"] > :not(:nth-child(1)),
   .fui .f-play[data-section="fight"] > :not(:nth-child(3)) {
