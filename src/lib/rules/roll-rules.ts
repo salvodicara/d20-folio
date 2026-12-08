@@ -189,6 +189,14 @@ export interface DefenseNoteClauseRule {
   description?: LocaleText;
 }
 
+/** The source lets an effect reach a second target (its text is the evaluator's). */
+export interface CopyToTargetClauseRule {
+  op: "clause";
+  target: "spell-cast:copy-to-2nd-target";
+  copyId: string;
+  appliesToFeature?: string;
+}
+
 /** One spell's damage die grows (the largest `toDie` wins per spell). */
 export interface SpellDieAugmentClauseRule {
   op: "clause";
@@ -227,6 +235,16 @@ export interface HealBonusClauseRule {
   scope: SpellScope;
 }
 
+/** Healing another creature with a spell also heals the character. */
+export interface SelfHealOnOtherClauseRule {
+  op: "clause";
+  target: "roll:spell-heal:self-on-other";
+  amount: number;
+  perSpellLevel: boolean;
+  minSpellLevel: number;
+  scope: SpellScope;
+}
+
 /** The character's healing spells heal their maximum. */
 export interface MaximizeHealingClauseRule {
   op: "clause";
@@ -242,10 +260,12 @@ export type RollClauseRule =
   | FormCastingClauseRule
   | ZeroHpFloorClauseRule
   | DefenseNoteClauseRule
+  | CopyToTargetClauseRule
   | SpellDieAugmentClauseRule
   | CantripDamageClauseRule
   | CantripRangeClauseRule
   | HealBonusClauseRule
+  | SelfHealOnOtherClauseRule
   | MaximizeHealingClauseRule
   | VerdictClauseRule
   | RerollClauseRule
@@ -282,10 +302,12 @@ type RollGrant = GrantOf<
   | "form-casting"
   | "zero-hp-floor"
   | "defense-note"
+  | "copy-to-2nd-target"
   | "spell-die-augment"
   | "cantrip-damage-bonus"
   | "cantrip-range-bonus"
   | "heal-bonus"
+  | "self-heal-on-other"
   | "maximize-spell-healing"
 >;
 
@@ -457,6 +479,15 @@ export function compileRollGrant(
       ];
     case "defense-note":
       return [{ op: "clause", target: "defense:note", ...textOf(grant.description) }];
+    case "copy-to-2nd-target":
+      return [
+        {
+          op: "clause",
+          target: "spell-cast:copy-to-2nd-target",
+          copyId: grant.copyId,
+          ...(grant.appliesToFeature ? { appliesToFeature: grant.appliesToFeature } : {}),
+        },
+      ];
     case "zero-hp-floor":
       return [
         {
@@ -503,6 +534,17 @@ export function compileRollGrant(
         },
       ];
     }
+    case "self-heal-on-other":
+      return [
+        {
+          op: "clause",
+          target: "roll:spell-heal:self-on-other",
+          amount: grant.amount,
+          perSpellLevel: grant.perSpellLevel ?? false,
+          minSpellLevel: grant.minSpellLevel ?? 0,
+          scope: grant.scope ?? "all",
+        },
+      ];
     case "heal-bonus":
       return [
         {
@@ -603,6 +645,12 @@ export interface ZeroHpFloorRow {
   activeKey: string;
   hitPoints: number;
 }
+export interface CopyToTargetRow<Text> {
+  sourceId: string;
+  copyId: string;
+  appliesToFeature?: string;
+  effect: Text;
+}
 export type DieModifierRow = { sourceId: string } & Omit<
   DieModifierClauseRule,
   "op" | "target"
@@ -644,11 +692,14 @@ export interface RollRows<Text> {
   zeroHpFloors: ZeroHpFloorRow[];
   /** The defense notes, with their source and state. */
   defenseNotes: IncomingAttackRow<Text>[];
+  /** One row per source; `effect` is the clause's text. */
+  copyToTargets: CopyToTargetRow<Text>[];
   /** One row per spell: the largest die wins, in the place the spell first appeared. */
   spellDieAugments: Fields<SpellDieAugmentClauseRule>[];
   cantripDamageBonuses: Fields<CantripDamageClauseRule>[];
   cantripRangeBonuses: Fields<CantripRangeClauseRule>[];
   healBonuses: Fields<HealBonusClauseRule>[];
+  selfHealOnOther: Fields<SelfHealOnOtherClauseRule>[];
   maximizeSpellHealing: Fields<MaximizeHealingClauseRule>[];
 }
 
@@ -660,6 +711,7 @@ const SPELL_ROWS = {
   "cantrip-damage:bonus": "cantripDamageBonuses",
   "cantrip:range-bonus": "cantripRangeBonuses",
   "spell-heal:bonus": "healBonuses",
+  "spell-heal:self-on-other": "selfHealOnOther",
   "spell-heal:maximize": "maximizeSpellHealing",
 } as const satisfies Record<string, keyof RollRows<unknown>>;
 
@@ -702,10 +754,12 @@ export function rollRows<Text>(
     formCasting: [],
     zeroHpFloors: [],
     defenseNotes: [],
+    copyToTargets: [],
     spellDieAugments: [],
     cantripDamageBonuses: [],
     cantripRangeBonuses: [],
     healBonuses: [],
+    selfHealOnOther: [],
     maximizeSpellHealing: [],
   };
   rules.forEach((rule, index) => {
@@ -730,6 +784,14 @@ export function rollRows<Text>(
     }
     if (key === "defense:note") {
       rows.defenseNotes.push({ sourceId, description, ...active });
+    } else if (what === "copy-to-2nd-target") {
+      const copy = clause as CopyToTargetClauseRule;
+      rows.copyToTargets.push({
+        sourceId,
+        copyId: copy.copyId,
+        ...(copy.appliesToFeature ? { appliesToFeature: copy.appliesToFeature } : {}),
+        effect: description,
+      });
     } else if (what === "zero-hp-floor") {
       if (whileActiveKey)
         rows.zeroHpFloors.push({

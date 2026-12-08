@@ -58,7 +58,7 @@ describe("the pane's total is the tile's number", () => {
       expect(total({ kind: "save", ability: a.id })).toBe(a.saveTotal);
     }
     expect(head.abilities.map((a) => a.id)).toEqual(ABILITY_CODES);
-    for (const s of playLeftView(doc, "en").allSkills)
+    for (const s of playLeftView(doc, "en").skills)
       expect(total({ kind: "skill", id: s.id })).toBe(s.bonus);
   });
 });
@@ -259,5 +259,48 @@ describe("a fixed value says it is fixed, never a correction (only max HP is sto
       "Manual adjustment"
     );
     expect(screen.queryByText("Computed value")).toBeNull();
+  });
+});
+
+// #1476: an ability's pane reads as D&D Beyond's ability box (the score and its modifier
+// together), and «Customize» waits closed until the player opens it.
+describe("an ability's pane", () => {
+  it("shows the modifier the sheet shows, worked out from the score", () => {
+    open({ kind: "ability", ability: "STR" });
+    expect(screen.getByText("Modifier −1 = (8 − 10) ÷ 2, rounded down")).toBeTruthy();
+  });
+
+  it("keeps the worked-out formula on one line", () => {
+    // a phone broke «(8 − 10) ÷» from «2» (browser check)
+    open({ kind: "ability", ability: "STR" });
+    const line = screen.getByText(/^Modifier /);
+    expect(line.textContent).toContain("−1\u00a0=\u00a0(8\u00a0−\u00a010)\u00a0÷\u00a02");
+  });
+
+  it("lists the base score as a score, not as a bonus", () => {
+    open({ kind: "ability", ability: "STR" });
+    const first = screen.getByRole("list", { name: "Breakdown" }).querySelector("li b");
+    expect(first?.textContent).toBe("8");
+  });
+
+  it("a save or a skill has no modifier line", () => {
+    open({ kind: "save", ability: "STR" });
+    expect(screen.queryByText(/^Modifier /)).toBeNull();
+  });
+});
+
+describe("Customize", () => {
+  const custom = () =>
+    document.querySelector("details.f-num-custom") as HTMLDetailsElement;
+
+  it("waits closed while no fixed value is set", () => {
+    open({ kind: "ac" });
+    expect(custom().open).toBe(false);
+  });
+
+  it("is open when a fixed value is set, so «Use the computed value» is at hand", () => {
+    live().character.acOverride = 21;
+    open({ kind: "ac" });
+    expect(custom().open).toBe(true);
   });
 });

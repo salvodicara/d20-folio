@@ -8,8 +8,6 @@
     "concentrating": "Concentrazione: {{spell}}",
     "slot": "Slot di {{level}}°",
     "pactSlot": "Slot del patto di {{level}}°",
-    "allSkills": "Tutte le {{count}} abilità",
-    "fewerSkills": "Solo le principali",
     "filterLabel": "Filtra le azioni",
     "filter": {
       "all": "Tutto",
@@ -26,6 +24,7 @@
     "playbookTitle": "Cosa ti conviene fare",
     "spellLevel": "{{level}}° livello",
     "concentration": "concentrazione",
+    "saveCopyFile": "Salva una copia (file)",
     "uses": "{{current}} su {{total}}",
     "dc": "CD {{dc}}",
     "healing": "{{amount}} PF",
@@ -98,6 +97,7 @@
       "shortTitle": "Riposo breve · 1 ora",
       "longTitle": "Riposo lungo · 8 ore",
       "spend": "Spendi i Dadi Vita",
+      "tapHint": "Tocca un dado, poi scrivi il risultato. {{available}} di {{total}} disponibili.",
       "hpPreview": "Punti ferita {{from}} → {{to}}",
       "alsoRecover": "Recuperi anche",
       "onWaking": "Al risveglio",
@@ -432,8 +432,8 @@
       "bardicGist": "Se fallisci un Test del d20, tira il dado e aggiungilo.",
       "held": "Ce l'hai",
       "fromDm": "La concede il DM",
-      "received": "Ricevuta",
-      "receivedDie": "Dado ricevuto da un alleato"
+      "markReceived": "Segna ricevuta",
+      "whichDie": "Che dado ti hanno dato?"
     },
     "turnStart": "Inizio del turno",
     "solo": {
@@ -537,6 +537,7 @@
       }
     },
     "number": {
+      "abilityMod": "Modificatore {{mod}} = ({{score}} − 10) ÷ 2, arrotondato per difetto",
       "override": "Valore fisso",
       "overrideHelp": "Sostituisce il valore calcolato. «Usa il calcolo» lo riporta.",
       "computed": "Valore calcolato",

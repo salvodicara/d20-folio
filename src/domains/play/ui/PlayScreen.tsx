@@ -10,7 +10,11 @@ import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "rea
 import { useTranslation } from "react-i18next";
 import { Link, useMatch, useNavigate, useParams } from "react-router";
 
-import { playHeaderView, type PlayHeaderView } from "@/domains/play/play-header-view";
+import {
+  levelUpCue,
+  playHeaderView,
+  type PlayHeaderView,
+} from "@/domains/play/play-header-view";
 import { hpTone, stripShown } from "@/domains/play/play-strip";
 import { PlayCentre, type CentreTab } from "@/domains/play/ui/PlayCentre";
 import { PlayEffects } from "./PlayEffects";
@@ -244,9 +248,14 @@ export function PlaySheet({
   // The phone keeps its hero compact (#1473, D&D Beyond's phone header): the two rests
   // stay in the header, passing time joins «Sali di livello» in the ⋮ menu.
   const phone = useMediaQuery("(max-width: 800px)");
+  // The menu keeps «Sali di livello» only where nothing else shows it: the header's
+  // button (a milestone table out of a fight, on a laptop) or the note (an XP table
+  // that earned it). The phone's header has no level-up button, so its menu keeps it.
+  const cue = levelUp && doc ? levelUpCue(doc) : null;
+  const levelUpShown = cue === "xp-ready" || (cue === "milestone" && !inFight && !phone);
   const sheetActions: PageMenuAction[] = [
     ...undoActions,
-    ...(levelUp
+    ...(levelUp && !levelUpShown
       ? [
           {
             label: t("levelUp.screen.levelUp"),
@@ -277,7 +286,7 @@ export function PlaySheet({
             onSelect: () => void sheetExport.exportPdf(),
           },
           {
-            label: t("roster.exportJson"),
+            label: t("play.saveCopyFile"),
             icon: "u-download" as const,
             onSelect: () => void sheetExport.exportJson(),
           },
@@ -516,6 +525,8 @@ function PlayHeader({
   // «Danni e cure», and which of its actions leads (the button that opened it).
   const [hpOpen, setHpOpen] = useState<false | "damage" | "heal">(false);
   const [moreOpen, setMoreOpen] = useState(false);
+  // the menu opens under its ⋯, never over it (D&D Beyond's character menu)
+  const moreRef = useRef<HTMLButtonElement>(null);
   // The number whose pane is open (D&D Beyond: tap a number, see where it comes from).
   const [numberOpen, setNumberOpen] = useState<SheetNumberKey | null>(null);
   // The phone's band is D&D Beyond's: a smaller portrait beside the name.
@@ -760,6 +771,7 @@ function PlayHeader({
         {actions.length > 0 && (
           <>
             <button
+              ref={moreRef}
               type="button"
               className="f-btn f-char-more"
               data-kind="ghost"
@@ -769,7 +781,12 @@ function PlayHeader({
             >
               <Icon name="u-more" />
             </button>
-            <Menu open={moreOpen} onClose={() => setMoreOpen(false)} title={view.name}>
+            <Menu
+              open={moreOpen}
+              onClose={() => setMoreOpen(false)}
+              title={view.name}
+              anchor={moreRef}
+            >
               {actions.map((a) => (
                 <button
                   key={a.label}

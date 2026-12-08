@@ -179,3 +179,22 @@ export function stabilise(t: TFunction): void {
     { turnScoped: false }
   );
 }
+
+/** The count a tap on pip `index` sets: the track fills up to it, and a tap on the top
+ *  filled pip clears it (the classic sheet's pips, D&D Beyond's boxes). */
+export function pipTapCount(count: number, index: number): number {
+  return index === count - 1 ? index : index + 1;
+}
+
+/** Mark a death-save track by hand: a save rolled at the table, or a mark taken back. */
+export function setDeathSaveTrack(track: "successes" | "failures", count: number): void {
+  const doc = editable();
+  if (!doc || downView(doc).state === "dead") return;
+  const { successes, failures } = vitalDeathSaves(doc.session);
+  useCharacterStore
+    .getState()
+    .setDeathSaves(
+      track === "successes" ? count : successes,
+      track === "failures" ? count : failures
+    );
+}

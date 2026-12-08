@@ -144,16 +144,11 @@ describe("playHeaderView: the saving throws on the ability tiles", () => {
     expect(save(selene, "WIS")).toMatchObject({
       save: true,
       saveTotal: 6,
-      showSave: true,
     });
   });
 
-  it("a plain save (not proficient, nothing else) shows no total: it is the modifier", () => {
-    expect(save(selene, "STR")).toMatchObject({
-      save: false,
-      saveTotal: 3,
-      showSave: false,
-    });
+  it("a plain save (not proficient, nothing else) totals the modifier", () => {
+    expect(save(selene, "STR")).toMatchObject({ save: false, saveTotal: 3 });
   });
 
   it("a paladin's aura lifts a non-proficient save: the total shows, and its pane lists the aura", () => {
@@ -167,7 +162,7 @@ describe("playHeaderView: the saving throws on the ability tiles", () => {
       { partyAura: { from: "pal", name: "Bren", bonus: 3 } }
     );
     const str = save(aura, "STR");
-    expect(str).toMatchObject({ save: false, saveTotal: 6, showSave: true });
+    expect(str).toMatchObject({ save: false, saveTotal: 6 });
     const pane = playNumberView(aura, "it", { kind: "save", ability: "STR" });
     expect(pane.total).toBe(str?.saveTotal);
     expect(pane.parts?.map((p) => p.value)).toEqual(["+3", "+3"]);

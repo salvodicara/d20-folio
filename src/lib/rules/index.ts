@@ -511,10 +511,12 @@ export function compileGrant(grant: Grant): Rule[] | null {
     case "form-casting":
     case "zero-hp-floor":
     case "defense-note":
+    case "copy-to-2nd-target":
     case "spell-die-augment":
     case "cantrip-damage-bonus":
     case "cantrip-range-bonus":
     case "heal-bonus":
+    case "self-heal-on-other":
     case "maximize-spell-healing":
       return compileRollGrant(grant);
     case "ability-check-bonus":

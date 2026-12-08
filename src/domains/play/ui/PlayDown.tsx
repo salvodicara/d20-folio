@@ -12,7 +12,13 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { applyZeroHpSaver, downView, recordDeathSave } from "@/domains/play/down-model";
+import {
+  applyZeroHpSaver,
+  downView,
+  pipTapCount,
+  recordDeathSave,
+  setDeathSaveTrack,
+} from "@/domains/play/down-model";
 import { useLocale } from "@/hooks/useLocale";
 import { useSheetReadonly } from "@/hooks/useSheetReadonly";
 import { localizeSrd } from "@/i18n/resolver";
@@ -41,11 +47,32 @@ export function PlayDown({ doc }: { doc: CharacterDoc }) {
     roll.reset();
     setRolling(false);
   };
-  const pips = (n: number, of: number, kind: "succ" | "fail") => (
-    <span className="f-pips" data-kind={kind} aria-hidden="true">
-      {Array.from({ length: of }, (_, i) => (
-        <i key={i} data-on={i < n || undefined} />
-      ))}
+  // Each pip is a tap while the character is down (the classic sheet's pips, D&D
+  // Beyond's boxes): it fills the track up to it, the top filled one clears. Once
+  // Stable only a filled pip takes a tap (to take a mark back).
+  const pips = (n: number, of: number, kind: "succ" | "fail", label: string) => (
+    <span className="f-pips" data-kind={kind} role="group" aria-label={label}>
+      {Array.from({ length: of }, (_, i) =>
+        readonly ? (
+          <i key={i} data-on={i < n || undefined} aria-hidden="true" />
+        ) : (
+          <button
+            key={i}
+            type="button"
+            className="f-pip"
+            data-on={i < n || undefined}
+            aria-label={`${label} ${String(i + 1)}`}
+            aria-pressed={i < n}
+            disabled={down.state === "stable" && i >= n}
+            onClick={() =>
+              setDeathSaveTrack(
+                kind === "succ" ? "successes" : "failures",
+                pipTapCount(n, i)
+              )
+            }
+          />
+        )
+      )}
     </span>
   );
   const { successes, failures, limit } = down.deathSaves;
@@ -78,12 +105,12 @@ export function PlayDown({ doc }: { doc: CharacterDoc }) {
       </p>
       <div className="f-down-row">
         <span className="f-lbl">{t("deathSaves.successes")}</span>
-        {pips(successes, limit.successes, "succ")}
+        {pips(successes, limit.successes, "succ", t("deathSaves.successes"))}
         <span className="f-sr">{`${String(successes)}/${String(limit.successes)}`}</span>
       </div>
       <div className="f-down-row">
         <span className="f-lbl">{t("deathSaves.failures")}</span>
-        {pips(failures, limit.failures, "fail")}
+        {pips(failures, limit.failures, "fail", t("deathSaves.failures"))}
         <span className="f-sr">{`${String(failures)}/${String(limit.failures)}`}</span>
       </div>
       {down.state === "dying" && !readonly && (

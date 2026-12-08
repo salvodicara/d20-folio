@@ -284,6 +284,29 @@ describe("roll rules: rerolls, floors and dice on a roll compile to roll clauses
     ]);
   });
 
+  it("healing yourself when you heal another is a clause on spell healing", () => {
+    expect(compileGrant({ type: "self-heal-on-other", amount: 2 })).toEqual([
+      {
+        op: "clause",
+        target: "roll:spell-heal:self-on-other",
+        amount: 2,
+        perSpellLevel: false,
+        minSpellLevel: 0,
+        scope: "all",
+      },
+    ]);
+    const out = evaluateGrants([
+      source("blessed-healer", [
+        { type: "self-heal-on-other", amount: 2, perSpellLevel: true, minSpellLevel: 1 },
+      ]),
+      source("homebrew", [{ type: "self-heal-on-other", amount: 3, scope: "cleric" }]),
+    ]);
+    expect(out.selfHealOnOther).toEqual([
+      { amount: 2, perSpellLevel: true, minSpellLevel: 1, scope: "all" },
+      { amount: 3, perSpellLevel: false, minSpellLevel: 0, scope: "cleric" },
+    ]);
+  });
+
   it("a floor at 0 HP is a clause on damage taken, kept only inside a toggle", () => {
     expect(compileGrant({ type: "zero-hp-floor", hitPoints: 1 })).toEqual([
       { op: "clause", target: "damage-taken:zero-hp-floor", hitPoints: 1 },
@@ -781,6 +804,44 @@ describe("roll rules: spell and cantrip damage and healing compile to clauses", 
         charm("b", [{ type: "form-casting", form: "wild-shape" }]),
       ]).acBonus
     ).toBe(2);
+  });
+
+  it("an effect copied to a second target is a clause, read back with its source and text", () => {
+    expect(
+      compileGrant({
+        type: "copy-to-2nd-target",
+        copyId: "twin",
+        appliesToFeature: "sorcery-points",
+        effect: NOTE,
+      })
+    ).toEqual([
+      {
+        op: "clause",
+        target: "spell-cast:copy-to-2nd-target",
+        copyId: "twin",
+        appliesToFeature: "sorcery-points",
+      },
+    ]);
+    const out = evaluateGrants([
+      source("twinned", [
+        {
+          type: "copy-to-2nd-target",
+          copyId: "twin",
+          appliesToFeature: "sorcery-points",
+          effect: NOTE,
+        },
+      ]),
+      source("echo", [{ type: "copy-to-2nd-target", copyId: "echo", effect: NOTE }]),
+    ]);
+    expect(out.copyToTargets.map(({ effect, ...row }) => [row, Boolean(effect)])).toEqual(
+      [
+        [
+          { sourceId: "twinned", copyId: "twin", appliesToFeature: "sorcery-points" },
+          true,
+        ],
+        [{ sourceId: "echo", copyId: "echo" }, true],
+      ]
+    );
   });
 
   it("the evaluator resolves the picked cantrip, then reads the compiled rows", () => {

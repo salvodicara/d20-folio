@@ -88,10 +88,24 @@ describe("the hero's between-fights row", () => {
     expect(menu.map((a) => a.label)).toContain("Let time pass");
   });
 
+  it("phone: «Level up» stays in the ⋮ menu, the header has no button for it", () => {
+    asPhone(true);
+    renderSheet();
+    expect(within(band()).queryByRole("button", { name: "Level up" })).toBeNull();
+    expect(menu.map((a) => a.label)).toContain("Level up");
+  });
+
   it("laptop: the whole row stays in the header", () => {
     asPhone(false);
     renderSheet();
     expect(within(band()).getByRole("button", { name: "Let time pass" })).toBeTruthy();
     expect(menu.map((a) => a.label)).not.toContain("Let time pass");
+  });
+
+  it("laptop: a milestone table's «Level up» is the header's button, not a menu entry", () => {
+    asPhone(false);
+    renderSheet();
+    expect(within(band()).getByRole("button", { name: "Level up" })).toBeTruthy();
+    expect(menu.map((a) => a.label)).not.toContain("Level up");
   });
 });
