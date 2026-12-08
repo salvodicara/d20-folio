@@ -31,6 +31,7 @@ import { DmpcControl } from "./DmpcControl";
 import { attachCharacter } from "../attach-character";
 import { useCharacters } from "@/hooks/useCharacters";
 import { saveNextSession } from "@/domains/chronicle/session-moves";
+import { ManageCampaignDialog } from "./ManageCampaignDialog";
 
 type Tab = "party" | "fight" | "journal" | "treasure" | "notes" | "rules";
 
@@ -138,7 +139,7 @@ export function Header({
   campaign: CampaignDoc;
   locale: Locale;
   onCopyInvite: () => void;
-  /** The DM sets, changes or clears the next session; players only read it. */
+  /** The DM sets the next session and manages the campaign; players only read. */
   isDm?: boolean;
   /** A tab page past the landing one: on a phone the header shrinks to the crest and
    *  the name, so the tab's content starts on the first screen (a working page). */
@@ -152,6 +153,7 @@ export function Header({
   // a date already past is not a next session: it reads «da decidere» until a new one
   const [now] = useState(Date.now);
   const [dating, setDating] = useState(false);
+  const [managing, setManaging] = useState(false);
   const next =
     campaign.nextSessionAt && campaign.nextSessionAt > now
       ? new Date(campaign.nextSessionAt).toLocaleString(intlTag(locale), {
@@ -202,7 +204,15 @@ export function Header({
         <Button icon="u-link" onClick={onCopyInvite}>
           {t("campaignScreen.copyInvite")}
         </Button>
+        {isDm && (
+          <Button icon="u-settings" onClick={() => setManaging(true)}>
+            {t("campaignScreen.manage")}
+          </Button>
+        )}
       </div>
+      {managing && (
+        <ManageCampaignDialog uid={campaign.dmUid} onClose={() => setManaging(false)} />
+      )}
     </section>
   );
 }
