@@ -650,7 +650,7 @@ describe("roll rules: spell and cantrip damage and healing compile to clauses", 
     expect(compileGrant({ type: "component-waiver", waive: ["v", "s"] })).toEqual([
       {
         op: "clause",
-        target: "roll:spell-cast:component-waiver",
+        target: "spell-cast:component-waiver",
         schools: [],
         waive: ["v", "s"],
         scope: "all",
@@ -678,7 +678,51 @@ describe("roll rules: spell and cantrip damage and healing compile to clauses", 
       out.ruleOrigins
         .filter(({ rule }) => rule.op === "clause")
         .map(({ rule }) => rule.target)
-    ).toEqual(["roll:spell-cast:component-waiver", "roll:spell-cast:component-waiver"]);
+    ).toEqual(["spell-cast:component-waiver", "spell-cast:component-waiver"]);
+  });
+
+  it("casting in a form is a clause on spell casting, read back with its source", () => {
+    expect(
+      compileGrant({
+        type: "form-casting",
+        form: "wild-shape",
+        exceptCostlyMaterial: true,
+      })
+    ).toEqual([
+      {
+        op: "clause",
+        target: "spell-cast:form-casting",
+        form: "wild-shape",
+        exceptCostlyMaterial: true,
+      },
+    ]);
+    const out = evaluateGrants([
+      source("beast-spells", [
+        { type: "form-casting", form: "wild-shape", exceptCostlyMaterial: true },
+      ]),
+      source("circle-of-the-moon", [
+        { type: "form-casting", form: "wild-shape", spells: "subclass" },
+      ]),
+    ]);
+    expect(out.formCasting).toEqual([
+      { sourceId: "beast-spells", form: "wild-shape", exceptCostlyMaterial: true },
+      { sourceId: "circle-of-the-moon", form: "wild-shape", spells: "subclass" },
+    ]);
+    // A clause is roll-time: it never makes a source count for same-effect stacking.
+    const charm = (id: string, grants: GrantSource["grants"]): GrantSource => ({
+      id,
+      name: { en: "Charm", it: "Amuleto" },
+      grants,
+    });
+    expect(
+      evaluateGrants([
+        charm("a", [
+          { type: "ac-bonus", amount: 1 },
+          { type: "ac-bonus", amount: 1 },
+        ]),
+        charm("b", [{ type: "form-casting", form: "wild-shape" }]),
+      ]).acBonus
+    ).toBe(2);
   });
 
   it("the evaluator resolves the picked cantrip, then reads the compiled rows", () => {

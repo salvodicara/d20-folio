@@ -2740,7 +2740,6 @@ export function evaluateGrants(
 
   // Temporary-HP grants (override-first — never auto-applied)
   const tempHpGrants: TempHpEntry[] = [];
-  const formCasting: FormCastingEntry[] = [];
 
   // Cross-feature alternate-recovery grants (Sorcery Incarnate → Innate Sorcery)
   const trackerAltRecoveries: TrackerAltRecoveryEntry[] = [];
@@ -3913,12 +3912,7 @@ export function evaluateGrants(
 
       // ── Spells castable in a form that blocks casting (M2) ──────────────
       case "form-casting":
-        formCasting.push({
-          sourceId,
-          form: g.form,
-          ...(g.exceptCostlyMaterial ? { exceptCostlyMaterial: true as const } : {}),
-          ...(g.spells ? { spells: g.spells } : {}),
-        });
+        pushClauses(g, gref, activeKey);
         break;
 
       // ── Temporary HP grant (override-first — never auto-applied) ──────
@@ -4204,7 +4198,7 @@ export function evaluateGrants(
     familiarEnhancements,
     familiarFormIds,
     tempHpGrants,
-    formCasting,
+    formCasting: clauses.formCasting,
     cunningStrikeOptions,
     trackerAltRecoveries,
     pendingChoices,
