@@ -193,6 +193,8 @@
       "new": "New",
       "cantripsKnown": "Cantrips · {{count}}",
       "spellsKnown": "Spells · {{count}}",
+      "showAllKnown": "Show all {{count}}",
+      "owedFrom": "Still to choose · {{class}} {{level}}",
       "gist": "In short",
       "readAll": "Read the full text",
       "invocation": "Eldritch Invocation",

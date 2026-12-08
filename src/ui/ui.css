@@ -6054,6 +6054,17 @@
   align-items: baseline;
   gap: 12px;
 }
+/* «Da completare · Chierico 1»: a pick an earlier level owes, named by its class
+   (D&D Beyond lists an unfinished choice under its class); the «Nuovo» tag's shape */
+.fui .f-lvl-owedfrom {
+  padding: 4px 12px;
+  border-radius: var(--r-pill);
+  background: var(--danger-bg);
+  color: var(--danger-text);
+  font: 600 var(--fs-sm) var(--font-label);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
 .fui .f-lvl-count {
   margin-left: auto;
   font: 600 var(--fs-md) var(--font-title);
@@ -6351,6 +6362,10 @@
     max-height: calc(100vh - 48px);
     overflow: auto;
   }
+  /* more text below: the cut edge fades instead of stopping mid-line */
+  .fui .f-pick > .f-lvl-inspect[data-more="true"] {
+    mask-image: linear-gradient(180deg, var(--shade) calc(100% - 64px), transparent);
+  }
 }
 .fui .f-lvl-inspect {
   display: flex;
@@ -6403,6 +6418,10 @@
 .fui .f-lvl-sum {
   position: sticky;
   top: 24px;
+  /* «Conferma» never leaves the screen: a long summary scrolls inside (BG3 pins it) */
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 16px;
@@ -6493,12 +6512,16 @@
   font: 600 var(--fs-md) var(--font-title);
 }
 .fui .f-lvl-owed {
-  /* a status line, not a button: what is missing reads in its colour above the
-     Confirm it holds back (D&D Beyond's builder: «2 choices remaining» as text) */
+  /* what is missing reads in its colour above the Confirm it holds back, and leads to
+     the first missing choice (D&D Beyond's builder jumps to an unfinished step) */
   margin: 0;
-  color: var(--danger-text);
-  font: 600 var(--fs-md) var(--font-text);
   text-align: center;
+}
+.fui .f-lvl-owed > .f-btn,
+.fui .f-lvl-bar > span > .f-btn {
+  color: var(--danger-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .fui .f-lvl-bar {
   display: none;
@@ -6616,8 +6639,9 @@
     height: 18px;
     color: var(--hp-r);
   }
-  .fui .f-lvl-bar small {
-    color: var(--danger);
+  .fui .f-lvl-bar > span > .f-btn {
+    min-height: 32px;
+    padding: 0;
     font-size: var(--fs-sm);
   }
   /* the page ends clear of the fixed bar: its last card (the HP choice) is never under
@@ -6637,7 +6661,7 @@
   .fui .f-lvl-bar > .f-crest-art {
     display: none;
   }
-  .fui .f-lvl-bar small {
+  .fui .f-lvl-bar > span > .f-btn {
     white-space: nowrap;
   }
 }

@@ -14,6 +14,7 @@
  * `supported` is false for the few picks this screen does not draw yet (Spell
  * Mastery, Signature Spells): the classic wizard takes those levels.
  */
+import { classFeatureIndex } from "@/data/classes";
 import { SRD_FEATS } from "@/data/feats";
 import { getSpellById, spells as allSpells } from "@/data/spells";
 import type { AbilityCode } from "@/data/types";
@@ -180,6 +181,12 @@ export interface AskRow {
    * features and its always-prepared spells (BG3's and D&D Beyond's subclass detail).
    */
   reveal?: ReturnType<typeof subclassReveal>;
+  /**
+   * A pick an earlier level still owes (a Cleric 1's Divine Order on a Wizard's level):
+   * the class and level whose feature asks it. D&D Beyond lists an unfinished choice
+   * under its class.
+   */
+  owedFrom?: { classId: string; level: number };
 }
 
 export interface LevelUpAsks {
@@ -305,12 +312,16 @@ export function levelUpAsks(
   }
 
   for (const b of plan.needsBundles ? plan.levelUpBundles : []) {
+    // A feature the hero already had asks it: an earlier level owes the pick.
+    const owned = c.features.some((f) => "srdId" in f && f.srdId === b.sourceId);
+    const from = owned ? classFeatureIndex.get(b.sourceId) : undefined;
     rows.push({
       key: `bundle:${b.bundleKey}`,
       title: localizeText(b.label, locale),
       count: 1,
       picked: one(a.bundlePicks[b.bundleKey] ?? null),
       options: b.options.map((o) => ({ id: o.id, label: localizeText(o.label, locale) })),
+      ...(from ? { owedFrom: { classId: from.class, level: from.level } } : {}),
     });
   }
   if (plan.needsFightingStyle) {

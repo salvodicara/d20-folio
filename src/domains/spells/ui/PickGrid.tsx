@@ -13,7 +13,15 @@
  * Options without art (skills, tools) are chips with the same card.
  * Shared by the level-up, creation and «Scelte da completare».
  */
-import { createElement, Fragment, useMemo, useState, type ReactNode } from "react";
+import {
+  createElement,
+  Fragment,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { useTranslation } from "react-i18next";
 
 import { BlockMarkdown } from "@/components/shared/BlockMarkdown";
@@ -51,6 +59,7 @@ export function PickGrid({
   count,
   locale,
   searchLabel,
+  startAll,
   onToggle,
 }: {
   label: string;
@@ -69,6 +78,8 @@ export function PickGrid({
   locale: Locale;
   /** The name filter's label for a long list that isn't spells («Cerca armi»). */
   searchLabel?: string;
+  /** Open on «Tutti»: the list is the hero's own (the spells a swap may replace). */
+  startAll?: boolean;
   onToggle: (id: string) => void;
 }) {
   const { t } = useTranslation();
@@ -88,9 +99,11 @@ export function PickGrid({
   const [query, setQuery] = useState("");
   const filtering = spellRows.length > SPELL_FILTER_FROM;
   const levels = [...new Set(spellRows.map((r) => r.level))].sort((a, b) => a - b);
-  // A long list opens on its newest level (BG3's spellbook tab), «Tutti» one tap away.
+  // A long list to learn from opens on its newest level (BG3's spellbook tab), «Tutti»
+  // one tap away; the hero's own list opens on «Tutti» (D&D Beyond), so a swap offers
+  // every spell known, not only the newest level's (audit #1484).
   const [level, setLevel] = useState<number | null>(() =>
-    filtering && levels.length > 1 ? (levels.at(-1) ?? null) : null
+    filtering && !startAll && levels.length > 1 ? (levels.at(-1) ?? null) : null
   );
   const [focus, setFocus] = useState<string | null>(null);
   // A long list of other options (about 38 weapons to master) narrows by name too.
@@ -337,8 +350,26 @@ function Inspect({
 }) {
   const { t } = useTranslation();
   const [full, setFull] = useState(open);
+  // The wide card scrolls inside: its cut bottom fades, so the text never just stops
+  // mid-line (audit #1487); the fade goes once the end is in view.
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !open) return;
+    const mark = () => {
+      el.dataset.more = String(el.scrollTop + el.clientHeight < el.scrollHeight - 4);
+    };
+    mark();
+    el.addEventListener("scroll", mark, { passive: true });
+    const seen = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(mark);
+    seen?.observe(el);
+    return () => {
+      el.removeEventListener("scroll", mark);
+      seen?.disconnect();
+    };
+  }, [open, card]);
   return (
-    <article className="f-lvl-inspect" aria-live="polite">
+    <article ref={ref} className="f-lvl-inspect" aria-live="polite">
       {art}
       <div>
         <h3>{tieLast(card.name)}</h3>

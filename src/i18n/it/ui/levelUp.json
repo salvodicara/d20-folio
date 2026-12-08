@@ -193,6 +193,8 @@
       "new": "Nuovo",
       "cantripsKnown": "Trucchetti · {{count}}",
       "spellsKnown": "Incantesimi · {{count}}",
+      "showAllKnown": "Mostra tutti e {{count}}",
+      "owedFrom": "Da completare · {{class}} {{level}}",
       "gist": "In breve",
       "readAll": "Leggi tutto",
       "invocation": "Supplica occulta",
