@@ -551,6 +551,13 @@
       "species": "Tratti della specie",
       "none": "Ancora nessun privilegio.",
       "uses": "{{left}} usi rimasti su {{max}}"
+    },
+    "notes": {
+      "label": "Note personali",
+      "placeholder": "Alleati, nemici, organizzazioni, debiti, piani… tutto ciò che vale la pena ricordare.",
+      "none": "Ancora nessuna nota.",
+      "feature": "La tua nota",
+      "featureFor": "Nota su {{name}}"
     }
   }
 }

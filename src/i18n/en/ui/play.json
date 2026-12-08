@@ -551,6 +551,13 @@
       "species": "Species traits",
       "none": "No features yet.",
       "uses": "{{left}} of {{max}} uses left"
+    },
+    "notes": {
+      "label": "Personal notes",
+      "placeholder": "Allies, enemies, organisations, debts, plans… anything worth remembering.",
+      "none": "No notes yet.",
+      "feature": "Your note",
+      "featureFor": "Note on {{name}}"
     }
   }
 }

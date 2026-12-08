@@ -2936,7 +2936,42 @@
   --pip: var(--c-tes);
 }
 .fui .f-feat-d {
+  display: grid;
+  gap: 12px;
   padding: 0 0 16px;
+}
+/* a row that does not open (no rules text, no note to write) keeps a plain head */
+.fui div.f-feat-h {
+  cursor: auto;
+}
+@media (hover: hover) {
+  .fui div.f-feat-h:hover {
+    background-color: transparent;
+  }
+}
+/* the player's own note on a feature, under its head (the classic sheet's note) */
+.fui .f-feat-n {
+  margin: -4px 0 12px;
+  padding-left: 12px;
+  border-left: 2px solid var(--rim-brass);
+  color: var(--text);
+  font-size: var(--fs-sm);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.fui .f-feat-d textarea.f-area {
+  min-height: 96px;
+}
+/* «Note» (D&D Beyond's Notes tab): the player's own notes, one tall box */
+.fui .f-notes textarea.f-area {
+  min-height: 320px;
+}
+.fui .f-notes-read {
+  margin: 4px 0 0;
+  color: var(--text);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 /* Proficiencies & Training: each list under its label */
 .fui .f-prof-l {
@@ -3686,6 +3721,7 @@
   .fui .f-play[data-section="features"] > :not(:nth-child(2)),
   .fui .f-play[data-section="spells"] > :not(:nth-child(2)),
   .fui .f-play[data-section="inventory"] > :not(:nth-child(2)),
+  .fui .f-play[data-section="notes"] > :not(:nth-child(2)),
   .fui .f-play[data-section="resources"] > :not(:nth-child(1)),
   .fui .f-play[data-section="proficiencies"] > :not(:nth-child(1)),
   .fui .f-play[data-section="fight"] > :not(:nth-child(3)) {

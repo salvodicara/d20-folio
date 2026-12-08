@@ -2,8 +2,10 @@
  * «Privilegi e tratti» and «Competenze e addestramento» on the Play screen, read-only
  * (D&D Beyond's Features & Traits and Proficiencies & Training). Features come grouped
  * by origin; each row says its name, where it comes from and the uses left, and a tap
- * opens its rules text, where rule words open the glossary. Proficiencies are D&D
- * Beyond's four comma lists: armor, weapons, tools, languages.
+ * opens its rules text, where rule words open the glossary. The player's own note on a
+ * feature (the classic sheet's) shows under its row and is edited in the opened row, as
+ * D&D Beyond's feature pane keeps its notes. Proficiencies are D&D Beyond's four comma
+ * lists: armor, weapons, tools, languages.
  */
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -15,10 +17,12 @@ import {
   playProficienciesView,
   type PlayFeatureRow,
 } from "@/domains/play/play-features-view";
+import { saveFeatureNote } from "@/domains/play/feature-note";
+import { useSheetReadonly } from "@/hooks/useSheetReadonly";
 import type { Locale } from "@/lib/locale";
 import type { FeatureGroup } from "@/lib/views/feature-list";
 import type { CharacterDoc } from "@/types/character";
-import { Icon, Panel } from "@/ui";
+import { Icon, Panel, TextArea } from "@/ui";
 
 const MAX_PIPS = 8;
 
@@ -35,6 +39,7 @@ export function PlayFeatures({ doc, locale }: { doc: CharacterDoc; locale: Local
   const view = playFeaturesView(doc, locale);
   const [open, setOpen] = useState<string | null>(null);
   const highlight = highlightRulesText(locale, { tappable: true });
+  const readonly = useSheetReadonly();
   if (view.groups.length === 0)
     return <p className="f-note">{t("play.features.none")}</p>;
   return (
@@ -49,6 +54,12 @@ export function PlayFeatures({ doc, locale }: { doc: CharacterDoc; locale: Local
               open={open === row.id}
               onToggle={() => setOpen(open === row.id ? null : row.id)}
               highlight={highlight}
+              // a note lives on the feature's stored row; a viewer only reads it
+              onNote={
+                readonly || row.noteIdx === null
+                  ? undefined
+                  : (value) => saveFeatureNote(doc.id, row.noteIdx ?? -1, row.id, value)
+              }
             />
           ))}
         </section>
@@ -62,11 +73,14 @@ function FeatureRow({
   open,
   onToggle,
   highlight,
+  onNote,
 }: {
   row: PlayFeatureRow;
   open: boolean;
   onToggle: () => void;
   highlight: (plain: string) => React.ReactNode;
+  /** Saves the player's note; absent when the note cannot be edited here. */
+  onNote?: (value: string) => void;
 }) {
   const { t } = useTranslation();
   const source = row.featCategory
@@ -106,20 +120,45 @@ function FeatureRow({
       )}
     </>
   );
-  // A feature with no rules text in the catalogue has nothing to open.
-  if (!row.description) return <div className="f-feat">{head}</div>;
+  // The saved note, always in view; in the opened row its box shows it instead.
+  const note = row.notes && !(open && onNote) && <p className="f-feat-n">{row.notes}</p>;
+  // A feature with no rules text and no note to write has nothing to open.
+  if (!row.description && !onNote)
+    return note ? (
+      <div className="f-feat">
+        <div className="f-feat-h">{head}</div>
+        {note}
+      </div>
+    ) : (
+      <div className="f-feat">{head}</div>
+    );
   return (
     <div className="f-feat" data-open={open || undefined}>
       <button type="button" className="f-feat-h" aria-expanded={open} onClick={onToggle}>
         {head}
         <Icon name="u-expand" />
       </button>
+      {note}
       {open && (
-        <InlineMarkdown
-          text={row.description}
-          className="f-feat-d f-cmp-prose"
-          highlight={highlight}
-        />
+        <div className="f-feat-d">
+          {row.description && (
+            <InlineMarkdown
+              text={row.description}
+              className="f-cmp-prose"
+              highlight={highlight}
+            />
+          )}
+          {onNote && (
+            <TextArea
+              label={t("play.notes.feature")}
+              aria-label={t("play.notes.featureFor", { name: row.name })}
+              defaultValue={row.notes}
+              placeholder={t("common.notesPlaceholder")}
+              rows={3}
+              onBlur={(e) => onNote(e.target.value)}
+            />
+          )}
+        </div>
       )}
     </div>
   );
