@@ -11,7 +11,7 @@ import { useTranslation } from "react-i18next";
 import { longRestChange } from "@/domains/play/long-rest-change";
 import { prepareList } from "@/domains/play/play-spells-view";
 import { hitDieFloorOf, restView, type RestLine } from "@/domains/play/rest-view";
-import { shortRestHeal } from "@/lib/play/short-rest-healing";
+import { shortRestConMod, shortRestHeal } from "@/lib/play/short-rest-healing";
 import { PlayPrepare } from "@/domains/play/ui/PlayPrepare";
 import { restCantripSwaps } from "@/lib/rest-cantrip-swap";
 import { canSwapFormOnRest } from "@/lib/wild-shape-forms";
@@ -54,6 +54,9 @@ export function PlayRest({
   const swaps =
     kind === "long" && (restCantripSwaps(doc).length > 0 || canSwapFormOnRest(doc));
   const heal = shortRestHeal(doc, count, typed);
+  // what each die adds to its roll (D&D Beyond's «d8 + 2»)
+  const con = shortRestConMod(doc);
+  const conText = con >= 0 ? `+${String(con)}` : `−${String(Math.abs(con))}`;
   const floor = hitDieFloorOf(doc);
   const pool = hitDicePool(doc.character);
   const range = hitDiceTotalRange(pool, count);
@@ -147,11 +150,12 @@ export function PlayRest({
       {kind === "short" && !view.blocked && (
         <div className="f-ask">
           <span className="f-lbl">{t("play.rest.spend")}</span>
+          {/* what a tap does, then how many are left (D&D Beyond's short rest) */}
           <p className="f-help">
-            {t("rest.hitDiceAvailable", {
+            {`${t("play.rest.tapHint")} ${t("rest.hitDiceAvailable", {
               available: view.hitDice.available,
               total: view.hitDice.total,
-            })}
+            })}.`}
           </p>
           <div className="f-slots f-rest-dice">
             {view.hitDice.dice.map((die, i) => (
@@ -166,6 +170,7 @@ export function PlayRest({
                 }}
               >
                 <b>{`d${String(die)}`}</b>
+                <span className="f-rest-con">{conText}</span>
               </Choice>
             ))}
           </div>
@@ -204,14 +209,20 @@ export function PlayRest({
               })}
             </p>
           )}
-          {heal.heal !== null && heal.heal > 0 && (
-            <p className="f-note" data-c="res" role="status">
-              {t("play.rest.hpPreview", {
-                from: view.hp.current,
-                to: Math.min(view.hp.current + heal.heal, view.hp.max),
-              })}
-            </p>
-          )}
+          {/* where the Hit Points go: «…» until the roll is typed */}
+          {count > 0 &&
+            view.hp.current < view.hp.max &&
+            (heal.heal === null || heal.heal > 0) && (
+              <p className="f-note" data-c="res" role="status">
+                {t("play.rest.hpPreview", {
+                  from: view.hp.current,
+                  to:
+                    heal.heal === null
+                      ? "…"
+                      : Math.min(view.hp.current + heal.heal, view.hp.max),
+                })}
+              </p>
+            )}
         </div>
       )}
       {!view.blocked && (

@@ -4406,6 +4406,13 @@
 .fui .f-rest-dice > .f-choice[data-tile] {
   min-height: 56px;
 }
+/* each die says what it adds to its roll: «d8» over «+2» (D&D Beyond's short rest) */
+.fui .f-rest-con {
+  display: block;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
 /* a link inside a sentence (the advice line's «riposo breve»): the words, underlined */
 .fui .f-link {
   padding: 0;
