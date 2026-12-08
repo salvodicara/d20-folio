@@ -241,19 +241,32 @@ export function PlayCentre({
       <Tabs label={t("combat.actions")} items={items} value={shown} onChange={setTab} />
       <div className="f-pnb f-stack">
         <TurnStrip doc={doc} locale={locale} campaign={campaign} />
-        {shown === "actions" ? (
-          <ActionsPane doc={doc} locale={locale} turn={turn} onShortRest={onShortRest} />
-        ) : shown === "spells" ? (
-          <SpellsPane doc={doc} view={spells} locale={locale} />
-        ) : shown === "features" ? (
-          <PlayFeatures doc={doc} locale={locale} />
-        ) : (
-          <InventoryPane doc={doc} locale={locale} turn={turn} />
-        )}
+        {/* the tab's own content: a pick from «Sezioni» scrolls here, past the turn strip */}
+        <div className="f-stack f-centre-pane">
+          {shown === "actions" ? (
+            <ActionsPane
+              doc={doc}
+              locale={locale}
+              turn={turn}
+              onShortRest={onShortRest}
+            />
+          ) : shown === "spells" ? (
+            <SpellsPane doc={doc} view={spells} locale={locale} />
+          ) : shown === "features" ? (
+            <PlayFeatures doc={doc} locale={locale} />
+          ) : (
+            <InventoryPane doc={doc} locale={locale} turn={turn} />
+          )}
+        </div>
       </div>
     </section>
   );
 }
+
+/** The actions every creature has (the SRD's Dash, Disengage, Help…), but the
+ *  opportunity attack, which is the one reaction everyone keeps at hand. */
+const isCommonAction = (id: string) =>
+  id.startsWith("base-") && id !== "base-opportunity-attack";
 
 const SPELL_SCHOOL = new Map(allSpells.map((s) => [s.id, s.school]));
 
@@ -285,12 +298,18 @@ function ActionsPane({
 }) {
   const { t } = useTranslation();
   const [filter, setFilter] = useState<Filter>("all");
+  const [commonOpen, setCommonOpen] = useState(false);
   const actions = playActionsView(doc, locale, turn);
   const keep = (group: ActionGroup, row: PlayActionRow) =>
     filter === "all" ||
     (filter === "attacks" && row.attack) ||
     (filter === "limited" && row.limited) ||
     filter === group;
+  // #1474: the whole list leads with the character's own actions; the ones every
+  // creature has (Dash, Disengage…) close it in one «Azioni comuni» row (D&D Beyond's
+  // «Actions in Combat» line). The opportunity attack stays a reaction.
+  const isCommon = (row: PlayActionRow) => filter === "all" && isCommonAction(row.id);
+  const common = actions.groups.flatMap(({ rows }) => rows.filter(isCommon));
   return (
     <>
       <Playbook doc={doc} locale={locale} onShortRest={onShortRest} />
@@ -308,7 +327,7 @@ function ActionsPane({
       <div className="f-act-table">
         <TableHead />
         {actions.groups.map(({ group, rows, note }) => {
-          const kept = rows.filter((r) => keep(group, r));
+          const kept = rows.filter((r) => keep(group, r) && !isCommon(r));
           if (kept.length === 0) return null;
           return (
             <section key={group} className="f-act-group" data-group={group}>
@@ -334,6 +353,25 @@ function ActionsPane({
             </section>
           );
         })}
+        {common.length > 0 && (
+          <section className="f-act-group" data-group="common">
+            {/* a disclosure button, not <details>: the open rows stay the table's
+                subgrid rows, under its columns */}
+            <button
+              type="button"
+              className="f-act-common"
+              aria-expanded={commonOpen}
+              onClick={() => setCommonOpen(!commonOpen)}
+            >
+              <span className="f-act-common-t">{t("play.group.common")}</span>
+              <span className="f-act-common-names">
+                {common.map((r) => r.name).join(", ")}
+              </span>
+            </button>
+            {commonOpen &&
+              common.map((row) => <ActionLine key={row.id} row={row} locale={locale} />)}
+          </section>
+        )}
       </div>
       {(filter === "all" || filter === "attacks") && (
         <PlayCompanions doc={doc} locale={locale} />
