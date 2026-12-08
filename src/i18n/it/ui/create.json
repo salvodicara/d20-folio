@@ -98,6 +98,9 @@
     "equipFromBackground": "Dal tuo background",
     "equipOption": "Opzione {{label}}",
     "equipOptionGold": "Opzione {{label}} · {{gold}} {{gp}}",
+    "equipKit": "Equipaggiamento completo",
+    "equipKitWith": "Equipaggiamento con {{item}}",
+    "equipCoinsOnly": "Solo monete · {{gold}} {{gp}}",
     "equipPlusGold": "+ {{gold}} {{gp}}",
     "equipManual": "(aggiungi manualmente)",
     "equipToolChoice_artisan-or-instrument": "Strumenti da Artigiano o Strumento Musicale a tua scelta",
@@ -127,7 +130,7 @@
     "rerollConfirm": "Sorteggia",
     "screen": {
       "title": "Nuovo personaggio",
-      "subtitle": "Sei passi guidati, ogni scelta spiegata.",
+      "subtitle": "Sette passi guidati, ogni scelta spiegata.",
       "steps": "Passi della creazione",
       "of": "di {{total}}",
       "featLine": "talento {{feat}}",
@@ -162,13 +165,14 @@
       "speciesNote": "Nel 2024 la specie non cambia le caratteristiche: dà capacità.",
       "searchSpecies": "Cerca una specie",
       "pickSpecies": "Scegli una specie per andare avanti.",
+      "chooseNamed": "Scegli: {{label}}.",
       "howTitle": "Come le decidi?",
       "methodSuggested": "Valori consigliati",
       "methodRolled": "Tiro ai dadi",
       "rolledHint": "Tira al tavolo e scrivi qui i tuoi punteggi.",
       "pointsLeft": "Punti rimasti: {{count}}",
       "suggestedTitle": "Valori consigliati: {{values}}",
-      "suggestedHint": "Sono già al posto giusto per la classe {{class}}. Per spostarli usa l'acquisto a punti.",
+      "suggestedHint": "Sono già al posto giusto per la classe {{class}}. Per spostarli usa l'Acquisto dei Punti.",
       "pointBuyHint": "27 punti: ogni caratteristica va da 8 a 15.",
       "pickAbilities": "Assegna il bonus del background per andare avanti.",
       "overBudget": "Hai speso più di 27 punti.",
@@ -188,7 +192,20 @@
       "rapidSub": "Scegli classe e specie, al resto pensa Folio.",
       "rapidGo": "Personaggio in 1 minuto",
       "rapidNote": "Background, caratteristiche, competenze, incantesimi ed equipaggiamento li sceglie Folio, come consiglia la classe. Puoi cambiare tutto dalla scheda.",
-      "guided": "Creazione guidata"
+      "guided": "Creazione guidata",
+      "choices": {
+        "intro": "Folio ha già scelto come consiglia la tua classe. Cambia ciò che vuoi: ogni scelta dice a cosa serve.",
+        "pending": "Completa le scelte per continuare.",
+        "groupClass": "Privilegi di classe",
+        "groupSkills": "Abilità e strumenti",
+        "classSkills": "Abilità di classe",
+        "classSkillsHelp_one": "Il background ti dà già {{skills}}. Scegline un'altra dalla lista della classe {{class}}.",
+        "classSkillsHelp_other": "Il background ti dà già {{skills}}. Scegline altre {{count}} dalla lista della classe {{class}}.",
+        "cantripsHelp": "I trucchetti sono incantesimi che lanci quando vuoi, quante volte vuoi, senza usare slot incantesimo.",
+        "preparedHelp": "Gli incantesimi che hai pronti: ogni lancio usa uno slot incantesimo. Dopo un Riposo Lungo puoi cambiarli con altri della lista della tua classe.",
+        "spellbook": "Libro degli incantesimi",
+        "languagesHelp": "Tutti conoscono il Comune. Scegli altre 2 lingue che il personaggio parla, legge e scrive."
+      }
     }
   }
 }

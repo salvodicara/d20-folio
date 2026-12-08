@@ -1,35 +1,39 @@
 /**
  * «Nuovo personaggio» on the new frame (approved prototypes create-1…6): the armoury
- * above the page, six guided steps, and the «Personaggio» summary beside the step
- * (below it on a phone). Entering Equipaggiamento fills whatever class-side pick is
- * still missing the class preset's way (`fillReadyMade`), so the Riepilogo shows a
- * complete build; «Crea» saves it and opens the sheet. The form state is the core
+ * above the page, seven guided steps, and the «Personaggio» summary beside the step
+ * (below it on a phone). Entering «Scelte» fills whatever class-side pick is still
+ * missing the class preset's way (`fillReadyMade`), and the step shows every one of
+ * them for the player to keep or change; «Crea» saves it and opens the sheet. The form state is the core
  * draft (`useCreationDraft`), its facts `creationFacts`: the screen keeps only
  * which step is open and what the player has picked so far.
  */
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useSearchParams } from "react-router";
 
 import {
+  abilityTiles,
+  backgroundDetail,
   backgroundRows,
   classCards,
   creationSummary,
   previewArmorClass,
   rapidPicksLine,
   speciesRows,
-  signed,
   suggestedBonus,
   suggestedScores,
   type ClassCard,
 } from "@/domains/creation/creation-view";
 import {
   AbilitiesStep,
+  OptionPitch,
   EquipmentStep,
   ReviewStep,
   SpeciesStep,
   type AbilityMethod,
 } from "@/domains/creation/ui/CreationSteps";
+import { ChoicesStep } from "@/domains/creation/ui/ChoicesStep";
+import { choicesComplete, choicesSections } from "@/domains/creation/choices-view";
 import { ClassCrest } from "@/domains/leveling/ui/ClassCrest";
 import { useCreationDraft } from "@/features/creation/use-creation-draft";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
@@ -46,7 +50,7 @@ import {
 } from "@/lib/creation/draft";
 import { createCharacterOffline } from "@/features/creation/create-offline";
 import { clearCreationDraft } from "@/lib/local-draft";
-import { BUILD_ERROR_KEYS } from "@/lib/views/creation-view";
+import { BUILD_ERROR_KEYS, lineageBundleVMs } from "@/lib/views/creation-view";
 import { useAuthStore } from "@/stores/authStore";
 import { Button, Choice, Field, Panel, Room } from "@/ui";
 
@@ -55,9 +59,13 @@ const STEPS = [
   "create.stepBackground",
   "create.stepRace",
   "create.stepAbilities",
+  "levelUp.stepChoices",
   "create.stepEquipment",
   "levelUp.stepReview",
 ] as const;
+const ABILITIES = 3;
+const CHOICES = 4;
+const EQUIPMENT = 5;
 
 export function CreationScreen() {
   const { t } = useTranslation();
@@ -113,27 +121,44 @@ export function CreationScreen() {
   const abilitiesReady =
     facts.abilityBonusValid && (method !== "pointBuy" || facts.pointsRemaining >= 0);
   const go = (to: number) => {
-    if (to === 3 && method === "suggested" && suggestedFor !== draft.classId)
+    if (to === ABILITIES && method === "suggested" && suggestedFor !== draft.classId)
       applySuggested();
-    if (to >= 4) dispatch({ type: "fillReadyMade" });
+    if (to >= CHOICES) dispatch({ type: "fillReadyMade" });
     setStep(to);
     window.scrollTo({ top: 0 });
   };
   const blocked =
-    (step === 4 && !facts.classChoicesComplete) ||
+    (step === CHOICES && !choicesComplete(facts)) ||
     (step === 1 && !bgPicked) ||
     (step === 2 && !speciesReady) ||
-    (step === 3 && !abilitiesReady);
+    (step === ABILITIES && !abilitiesReady);
+  // A waiting «Avanti» names the open choice by its own label, never another name for
+  // it (audit #1489: «lignaggio» for a choice titled otherwise).
+  const openLineage = speciesPicked
+    ? lineageBundleVMs(draft.raceId, locale).find(
+        (b) => !draft.lineageChoices[b.bundleKey]
+      )
+    : undefined;
+  // On «Scelte» the waiting «Avanti» names the first question still owed, as the species
+  // step names its choice (D&D Beyond names every unmade choice where it sits)
+  const owedQuestion =
+    step === CHOICES
+      ? choicesSections(draft, facts, locale).find((s) => s.picked.length < s.count)
+      : undefined;
   const blockedHint =
-    step === 4
-      ? t("create.screen.classChoicesPending")
+    step === CHOICES
+      ? owedQuestion
+        ? t("create.screen.chooseNamed", { label: owedQuestion.title })
+        : t("create.screen.choices.pending")
       : step === 1
         ? t("create.screen.pickBackground")
         : step === 2
           ? !speciesPicked
             ? t("create.screen.pickSpecies")
             : !facts.lineageComplete
-              ? t("create.lineageRequired")
+              ? openLineage
+                ? t("create.screen.chooseNamed", { label: openLineage.label })
+                : t("create.lineageRequired")
               : facts.needsSpeciesSpellAbility && !draft.speciesSpellAbility
                 ? t("create.screen.speciesAbilityRequired")
                 : facts.isHuman && !draft.humanFeat
@@ -180,10 +205,33 @@ export function CreationScreen() {
       setSaving(false);
     }
   };
+  // The open choice in sight and in hand: scrolled to, its first option focused.
+  const goToOpen = () => {
+    const open =
+      step === CHOICES
+        ? document.querySelector<HTMLElement>(".f-create-step [data-owed]")
+        : document.getElementById("create-open");
+    if (!open) return;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    open.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" });
+    open.querySelector<HTMLElement>("button[aria-pressed=false]")?.focus({
+      preventScroll: true,
+    });
+  };
   const nav = (
     <>
+      {/* the hint leads to the choice it names, when that choice is on the page */}
+      {blocked &&
+        ((step === 2 && speciesPicked) || owedQuestion ? (
+          <Button kind="quiet" id="create-owed-hint" onClick={goToOpen}>
+            {blockedHint}
+          </Button>
+        ) : (
+          <span className="f-help" id="create-owed-hint">
+            {blockedHint}
+          </span>
+        ))}
       {step > 0 && <Button onClick={() => go(step - 1)}>{t("common.back")}</Button>}
-      {blocked && <span className="f-help">{blockedHint}</span>}
       {createError && last && (
         <span className="f-err" role="alert">
           {createError}
@@ -202,7 +250,14 @@ export function CreationScreen() {
               : t("roster.create")}
         </Button>
       ) : (
-        <Button kind="primary" disabled={blocked} onClick={() => go(step + 1)}>
+        <Button
+          kind="primary"
+          disabled={blocked}
+          // dimmed but reachable: a screen reader hears what is still owed (BG3's locked
+          // Accept names the missing pick)
+          {...(blocked ? { "aria-describedby": "create-owed-hint" } : {})}
+          onClick={() => go(step + 1)}
+        >
           {t("common.next")}
         </Button>
       )}
@@ -212,7 +267,8 @@ export function CreationScreen() {
     <>
       <Room room="armoury" band />
       <main id="main" className="f-page f-create">
-        <header className="f-ph">
+        {/* past the first step the phone keeps the header short: the list comes first */}
+        <header className="f-ph" data-compact={(!rapid && step > 0) || undefined}>
           <div>
             <h1>{t(rapid ? "create.screen.rapid" : "create.screen.title")}</h1>
             <p>{t(rapid ? "create.screen.rapidSub" : "create.screen.subtitle")}</p>
@@ -288,34 +344,37 @@ export function CreationScreen() {
                     />
                     <div className="f-choices f-create-list">
                       {shownBackgrounds.map((bg) => (
-                        <Choice
-                          key={bg.id}
-                          on={bgPicked && draft.backgroundId === bg.id}
-                          onClick={() => {
-                            setBgPicked(true);
-                            dispatch({ type: "selectBackground", backgroundId: bg.id });
-                          }}
-                        >
-                          <span className="f-row-main">
-                            <span className="f-row-t">{bg.name}</span>
-                            <span className="f-row-s">
-                              {[
-                                new Intl.ListFormat(locale, {
-                                  type: "conjunction",
-                                }).format(bg.skills),
-                                t("create.screen.featLine", { feat: bg.feat }),
-                              ].join(" · ")}
+                        <Fragment key={bg.id}>
+                          <Choice
+                            on={bgPicked && draft.backgroundId === bg.id}
+                            onClick={() => {
+                              setBgPicked(true);
+                              dispatch({ type: "selectBackground", backgroundId: bg.id });
+                            }}
+                          >
+                            <span className="f-row-main">
+                              <span className="f-row-t">{bg.name}</span>
+                              <span className="f-row-s">
+                                {[
+                                  new Intl.ListFormat(locale, {
+                                    type: "conjunction",
+                                  }).format(bg.skills),
+                                  t("create.screen.featLine", { feat: bg.feat }),
+                                ].join(" · ")}
+                              </span>
                             </span>
-                          </span>
-                        </Choice>
+                          </Choice>
+                          {/* the pick explained in place, under its row (D&D Beyond):
+                              its own text and what it gives (#1490, #1491) */}
+                          {background && draft.backgroundId === bg.id && (
+                            <OptionPitch
+                              detail={backgroundDetail(draft.backgroundId, locale)}
+                              hint={t("create.screen.backgroundHint")}
+                            />
+                          )}
+                        </Fragment>
                       ))}
                     </div>
-                    {background && (
-                      <blockquote className="f-create-pitch">
-                        <b>{background}</b>
-                        <p>{t("create.screen.backgroundHint")}</p>
-                      </blockquote>
-                    )}
                   </div>
                 ) : step === 2 ? (
                   <SpeciesStep
@@ -347,7 +406,14 @@ export function CreationScreen() {
                     }}
                     dispatch={dispatch}
                   />
-                ) : step === 4 ? (
+                ) : step === CHOICES ? (
+                  <ChoicesStep
+                    draft={draft}
+                    facts={facts}
+                    locale={locale}
+                    dispatch={dispatch}
+                  />
+                ) : step === EQUIPMENT ? (
                   <EquipmentStep
                     draft={draft}
                     facts={facts}
@@ -366,6 +432,7 @@ export function CreationScreen() {
                       summary.background ?? "",
                     ].join(" · ")}
                     dispatch={dispatch}
+                    onEdit={() => go(CHOICES)}
                   />
                 )}
               </Panel>
@@ -406,21 +473,25 @@ export function CreationScreen() {
                     <dt className="f-lbl">{t("create.speciesLabel")}</dt>
                     <dd>{speciesPicked ? summary.species : "—"}</dd>
                   </div>
-                  {step >= 4 && (
+                  {step >= CHOICES && (
                     <div>
                       <dt className="f-lbl">{t("character.armorClass")}</dt>
                       <dd>{previewArmorClass(draft, facts)}</dd>
                     </div>
                   )}
-                  {step >= 3 && summary.primaryScore && (
-                    <div>
-                      <dt className="f-lbl">
-                        {t(`abilities.${summary.primaryScore.code}`)}
-                      </dt>
-                      <dd>{`${String(summary.primaryScore.score)} (${signed(summary.primaryScore.mod)})`}</dd>
-                    </div>
-                  )}
                 </dl>
+                {/* all six scores from the abilities step on, as the level-up's summary
+                    shows them (never one score alone; audit #1492) */}
+                {step >= ABILITIES && (
+                  <dl className="f-lvl-abil">
+                    {abilityTiles(draft, facts).map((a) => (
+                      <div key={a.code}>
+                        <dt>{t(`abilities.${a.code}_short`)}</dt>
+                        <dd>{a.score}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
               </Panel>
             </div>
           </>
@@ -535,7 +606,7 @@ function ClassStep({
 }) {
   const { t } = useTranslation();
   return (
-    <div className="f-ask">
+    <div className="f-ask f-class-step">
       <div className="f-class-grid">
         {cards.map((c) => (
           <button

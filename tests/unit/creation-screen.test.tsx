@@ -55,6 +55,9 @@ describe("CreationScreen", () => {
     expect(next.getAttribute("aria-disabled")).toBe("true");
     fireEvent.click(screen.getByRole("button", { name: /^Acolyte/ }));
     expect(within(summary()).getByText("Acolyte")).toBeTruthy();
+    // The pick explained by its own text and what it gives (#1491).
+    expect(screen.getByText(/^You devoted yourself to service in a temple/)).toBeTruthy();
+    expect(screen.getByText("Calligrapher's Supplies")).toBeTruthy();
     expect(
       screen.getByRole("button", { name: "Next" }).getAttribute("aria-disabled")
     ).toBeNull();
@@ -93,7 +96,7 @@ describe("CreationScreen", () => {
     expect(next().getAttribute("aria-disabled")).toBeNull();
   });
 
-  it("walks all six steps to a ready-made Riepilogo, and «Create» saves it", async () => {
+  it("walks all seven steps to a ready-made Riepilogo, and «Create» saves it", async () => {
     useAuthStore.setState({ user: { uid: "u1", displayName: "Tester" } as never });
     renderScreen();
     const next = () => screen.getByRole("button", { name: "Next" });
@@ -104,13 +107,14 @@ describe("CreationScreen", () => {
     fireEvent.click(screen.getByRole("button", { name: /^Dwarf/ }));
     fireEvent.click(next());
     fireEvent.click(next());
-    // Equipaggiamento: the class package is chosen, and the Armor Class shows.
-    expect(screen.getByText(/^Armor Class \d+$/)).toBeTruthy();
-    // The Cleric's Divine Order is asked first, and Next waits for it.
+    // Scelte: the Cleric's Divine Order is asked first, and Next waits for it.
     expect(next().getAttribute("aria-disabled")).toBe("true");
-    expect(screen.getByText("Finish the class choices to continue.")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Choose: Divine Order." })).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Protector" }));
     expect(next().getAttribute("aria-disabled")).toBeNull();
+    fireEvent.click(next());
+    // Equipaggiamento: the class package is chosen, and the Armor Class shows.
+    expect(screen.getByText(/^Armor Class \d+$/)).toBeTruthy();
     fireEvent.click(next());
     // Riepilogo: the class's ready-made spells, and only the name is owed.
     expect(screen.getByText(/Guidance/)).toBeTruthy();
@@ -169,8 +173,10 @@ describe("CreationScreen — an order's own pick", () => {
     fireEvent.click(screen.getByRole("button", { name: "Thaumaturge" }));
     // The order's cantrip is owed: Next waits, and its row offers Cleric cantrips.
     expect(next().getAttribute("aria-disabled")).toBe("true");
-    fireEvent.click(screen.getByRole("button", { name: "Spare the Dying" }));
+    const order = screen.getByRole("group", { name: "Thaumaturge · Cantrips" });
+    fireEvent.click(within(order).getByRole("button", { name: "Spare the Dying" }));
     expect(next().getAttribute("aria-disabled")).toBeNull();
+    fireEvent.click(next());
     fireEvent.click(next());
     fireEvent.change(screen.getByLabelText("Character Name"), {
       target: { value: "Selene" },

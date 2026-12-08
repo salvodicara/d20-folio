@@ -98,6 +98,9 @@
     "equipFromBackground": "From your background",
     "equipOption": "Option {{label}}",
     "equipOptionGold": "Option {{label}} · {{gold}} {{gp}}",
+    "equipKit": "Full kit",
+    "equipKitWith": "Kit with {{item}}",
+    "equipCoinsOnly": "Coins only · {{gold}} {{gp}}",
     "equipPlusGold": "+ {{gold}} {{gp}}",
     "equipManual": "(add manually)",
     "equipToolChoice_artisan-or-instrument": "Artisan's Tools or Musical Instrument of your choice",
@@ -127,7 +130,7 @@
     "rerollConfirm": "Reroll",
     "screen": {
       "title": "New character",
-      "subtitle": "Six guided steps, every choice explained.",
+      "subtitle": "Seven guided steps, every choice explained.",
       "steps": "Creation steps",
       "of": "of {{total}}",
       "featLine": "{{feat}} feat",
@@ -162,13 +165,14 @@
       "speciesNote": "In 2024 your species doesn't change your ability scores: it gives you traits.",
       "searchSpecies": "Search species",
       "pickSpecies": "Pick a species to go on.",
+      "chooseNamed": "Choose: {{label}}.",
       "howTitle": "How do you set them?",
       "methodSuggested": "Suggested",
       "methodRolled": "Rolled",
       "rolledHint": "Roll at the table and type your scores here.",
       "pointsLeft": "Points left: {{count}}",
       "suggestedTitle": "Suggested: {{values}}",
-      "suggestedHint": "Already where the {{class}} class needs them. To move them, use point buy.",
+      "suggestedHint": "Already where the {{class}} class needs them. To move them, use Point Buy.",
       "pointBuyHint": "27 points: each ability goes from 8 to 15.",
       "pickAbilities": "Place the background bonus to go on.",
       "overBudget": "You've spent more than 27 points.",
@@ -188,7 +192,20 @@
       "rapidSub": "Pick a class and a species; Folio does the rest.",
       "rapidGo": "A character in a minute",
       "rapidNote": "Folio picks the background, scores, skills, spells and gear the way the class recommends. You can change all of it from the sheet.",
-      "guided": "Guided creation"
+      "guided": "Guided creation",
+      "choices": {
+        "intro": "Folio has picked what your class recommends. Change anything you like: each choice says what it does.",
+        "pending": "Finish the choices to continue.",
+        "groupClass": "Class features",
+        "groupSkills": "Skills and tools",
+        "classSkills": "Class skills",
+        "classSkillsHelp_one": "Your background already gives you {{skills}}. Choose {{count}} more from the {{class}}'s list.",
+        "classSkillsHelp_other": "Your background already gives you {{skills}}. Choose {{count}} more from the {{class}}'s list.",
+        "cantripsHelp": "Cantrips are spells you cast at will, as often as you like, without using a spell slot.",
+        "preparedHelp": "The spells you have ready: each cast uses a spell slot. After a Long Rest you can swap them for others on your class's list.",
+        "spellbook": "Spellbook",
+        "languagesHelp": "Everyone knows Common. Choose 2 more languages your character speaks, reads and writes."
+      }
     }
   }
 }
