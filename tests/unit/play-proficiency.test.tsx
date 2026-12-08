@@ -1,7 +1,7 @@
 /**
  * Permanent build edits, part one (parity checklist gap 8): a skill's or a save's
  * proficiency set by hand in its number pane. Pattern source: D&D Beyond's skill and
- * save panes, «Customize» → Proficiency (None · Proficient · Expertise). The stored
+ * save panes, Proficiency (None · Proficient · Expertise) above «Customize». The stored
  * dots are the character's own (`skills`, `savingThrows`); what a class, feat or
  * species grants is a floor the pane says it cannot go below. Undoable.
  */
@@ -52,6 +52,23 @@ beforeEach(async () => {
     loading: false,
     error: null,
     readonly: false,
+  });
+});
+
+// D&D Beyond shows proficiency as a top-level toggle: the owner sets it without opening
+// «Customize», which keeps only the fixed value (browser check of the build-edits bundle).
+describe("the proficiency choice", () => {
+  it.each([
+    [{ kind: "skill", id: "athletics" } as const],
+    [{ kind: "save", ability: "WIS" } as const],
+  ])("sits above «Customize», never inside it (%o)", (numberKey) => {
+    render(<Live numberKey={numberKey} />);
+    const custom = screen.getByText("Customize").closest("details");
+    expect(custom).not.toBeNull();
+    expect(custom?.contains(group())).toBe(false);
+    expect(
+      group().compareDocumentPosition(custom as Node) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
   });
 });
 

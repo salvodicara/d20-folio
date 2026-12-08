@@ -10,10 +10,11 @@
  * - Where it comes from, a line each (the same lines the classic sheet's tips show).
  *   A fixed value lists the computed lines and «Valore calcolato», what «Usa il
  *   calcolo» brings back; max HP lists its «Correzione manuale», which it stores.
+ * - A skill or a save sets its proficiency above «Personalizza», always in view for
+ *   the owner (D&D Beyond's top-level toggle): Nessuna · Competente (· Maestria), never
+ *   below what a class, feat or species grants, which the pane says.
  * - «Personalizza»: a fixed value replaces the computed one, «Usa il calcolo» puts
- *   the computed one back. Both undoable. A skill or a save also sets its proficiency
- *   there (DDB's «Customize» → Proficiency): Nessuna · Competente (· Maestria), never
- *   below what a class, feat or species grants, which the pane says. Speed is typed in the player's units (metres
+ *   the computed one back. Both undoable. Speed is typed in the player's units (metres
  *   in Italian) and stored in feet. A read-only sheet shows the number alone.
  */
 import { useId, useState } from "react";
@@ -170,6 +171,43 @@ export function PlayNumberPane({
             )}
           </ul>
         )}
+        {/* proficiency is a top-level choice for the owner (D&D Beyond's skill and save
+            panes): set without opening «Personalizza», which keeps the fixed value */}
+        {!readonly && prof && profKey && (
+          <div className="f-num-field">
+            <span className="f-lbl" id={profId}>
+              {profLabel}
+            </span>
+            <div className="f-chips" role="group" aria-labelledby={profId}>
+              {profLevels.map((level) => (
+                <Chip
+                  key={level}
+                  pressed={prof.level === level}
+                  disabled={PROF_RANK[level] < PROF_RANK[prof.floor]}
+                  onClick={() =>
+                    prof.level !== level &&
+                    setProficiency(
+                      profKey,
+                      level,
+                      t("play.number.proficiencyToast", { name })
+                    )
+                  }
+                >
+                  {t(PROF_LABEL[level])}
+                </Chip>
+              ))}
+            </div>
+            {prof.floor !== "none" && (
+              <p className="f-help">
+                {t(
+                  prof.floor === profLevels.at(-1)
+                    ? "play.number.grantedLocked"
+                    : "play.number.grantedFloor"
+                )}
+              </p>
+            )}
+          </div>
+        )}
         {!readonly && (
           // closed until the player opens it (D&D Beyond's «Customize»); open when a
           // fixed value is set, so «Use the computed value» is at hand (#1476)
@@ -178,41 +216,6 @@ export function PlayNumberPane({
               {t("common.customize")}
               <Icon name="u-expand" />
             </summary>
-            {prof && profKey && (
-              <div className="f-num-field">
-                <span className="f-lbl" id={profId}>
-                  {profLabel}
-                </span>
-                <div className="f-chips" role="group" aria-labelledby={profId}>
-                  {profLevels.map((level) => (
-                    <Chip
-                      key={level}
-                      pressed={prof.level === level}
-                      disabled={PROF_RANK[level] < PROF_RANK[prof.floor]}
-                      onClick={() =>
-                        prof.level !== level &&
-                        setProficiency(
-                          profKey,
-                          level,
-                          t("play.number.proficiencyToast", { name })
-                        )
-                      }
-                    >
-                      {t(PROF_LABEL[level])}
-                    </Chip>
-                  ))}
-                </div>
-                {prof.floor !== "none" && (
-                  <p className="f-help">
-                    {t(
-                      prof.floor === profLevels.at(-1)
-                        ? "play.number.grantedLocked"
-                        : "play.number.grantedFloor"
-                    )}
-                  </p>
-                )}
-              </div>
-            )}
             <div className="f-num-field">
               <Field
                 label={
