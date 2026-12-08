@@ -160,10 +160,19 @@ export interface SpellDamageTypeClauseRule {
 /** The character casts these spells without the waived components. */
 export interface ComponentWaiverClauseRule {
   op: "clause";
-  target: "roll:spell-cast:component-waiver";
+  target: "spell-cast:component-waiver";
   schools: readonly string[];
   waive: GrantOf<"component-waiver">["waive"];
   scope: SpellScope;
+}
+
+/** The source lets the character cast in this form, within the grant's limits. */
+export interface FormCastingClauseRule {
+  op: "clause";
+  target: "spell-cast:form-casting";
+  form: string;
+  exceptCostlyMaterial?: true;
+  spells?: "subclass";
 }
 
 /** One spell's damage die grows (the largest `toDie` wins per spell). */
@@ -216,6 +225,7 @@ export type RollClauseRule =
   | SpellDamageBonusClauseRule
   | SpellDamageTypeClauseRule
   | ComponentWaiverClauseRule
+  | FormCastingClauseRule
   | SpellDieAugmentClauseRule
   | CantripDamageClauseRule
   | CantripRangeClauseRule
@@ -253,6 +263,7 @@ type RollGrant = GrantOf<
   | "spell-damage-bonus"
   | "spell-damage-type-override"
   | "component-waiver"
+  | "form-casting"
   | "spell-die-augment"
   | "cantrip-damage-bonus"
   | "cantrip-range-bonus"
@@ -410,10 +421,20 @@ export function compileRollGrant(
       return [
         {
           op: "clause",
-          target: "roll:spell-cast:component-waiver",
+          target: "spell-cast:component-waiver",
           schools: grant.schools ?? [],
           waive: grant.waive,
           scope: grant.scope ?? "all",
+        },
+      ];
+    case "form-casting":
+      return [
+        {
+          op: "clause",
+          target: "spell-cast:form-casting",
+          form: grant.form,
+          ...(grant.exceptCostlyMaterial ? { exceptCostlyMaterial: true as const } : {}),
+          ...(grant.spells ? { spells: grant.spells } : {}),
         },
       ];
     case "spell-die-augment":
@@ -545,6 +566,10 @@ export type ConcentrationProofRow = { sourceId: string } & Omit<
   "op" | "target"
 >;
 
+export type FormCastingRow = { sourceId: string } & Omit<
+  FormCastingClauseRule,
+  "op" | "target"
+>;
 export type DieModifierRow = { sourceId: string } & Omit<
   DieModifierClauseRule,
   "op" | "target"
@@ -580,6 +605,8 @@ export interface RollRows<Text> {
   spellDamageBonuses: Fields<SpellDamageBonusClauseRule>[];
   spellDamageTypeOverrides: Fields<SpellDamageTypeClauseRule>[];
   componentWaivers: Fields<ComponentWaiverClauseRule>[];
+  /** One row per source: the form it lets the character cast in. */
+  formCasting: FormCastingRow[];
   /** One row per spell: the largest die wins, in the place the spell first appeared. */
   spellDieAugments: Fields<SpellDieAugmentClauseRule>[];
   cantripDamageBonuses: Fields<CantripDamageClauseRule>[];
@@ -607,7 +634,9 @@ function fieldsOf<R extends RollClauseRule>(rule: R): Omit<R, "op" | "target"> {
   return fields as Omit<R, "op" | "target">;
 }
 
-const ROLL_TARGET = /^roll:([a-z0-9-]+):([a-z0-9-]+)$/;
+// A clause on a roll is `roll:<roll>:<what>`; a clause that is not about a roll (a
+// spell being cast, damage being taken) drops the `roll:` prefix.
+const ROLL_TARGET = /^(?:roll:)?([a-z0-9-]+):([a-z0-9-]+)$/;
 
 /**
  * The readers' roll rows, from the compiled rules in grant order. `contextOf(i)` is
@@ -633,6 +662,7 @@ export function rollRows<Text>(
     spellDamageBonuses: [],
     spellDamageTypeOverrides: [],
     componentWaivers: [],
+    formCasting: [],
     spellDieAugments: [],
     cantripDamageBonuses: [],
     cantripRangeBonuses: [],
@@ -659,7 +689,9 @@ export function rollRows<Text>(
       else if (augment.toDie > existing.toDie) Object.assign(existing, augment);
       return;
     }
-    if (what === "die-modifier")
+    if (what === "form-casting")
+      rows.formCasting.push({ sourceId, ...fieldsOf(clause as FormCastingClauseRule) });
+    else if (what === "die-modifier")
       rows.damageDieModifiers.push({
         sourceId,
         ...fieldsOf(clause as DieModifierClauseRule),

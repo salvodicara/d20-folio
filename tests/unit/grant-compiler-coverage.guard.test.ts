@@ -113,7 +113,6 @@ const NOT_COMPILED_YET = {
     "grammar: an amount equal to the proficiency bonus on a list of damage types",
   ],
   "form-attack": ["activity", "a natural-weapon attack row offered while a form is lit"],
-  "form-casting": ["rule", "fits: a flag per form and casting mode"],
   "free-cast-from-list": [
     "activity",
     "a spell cast from a list, paid by a tracker or an item charge",
