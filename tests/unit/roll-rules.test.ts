@@ -726,6 +726,68 @@ describe("roll rules: spell and cantrip damage and healing compile to clauses", 
     ]);
   });
 
+  it("a weapon attack ability is a clause on the character's weapons, read back with its source", () => {
+    expect(
+      compileGrant({
+        type: "weapon-attack-ability",
+        ability: "DEX",
+        weaponScope: "monk-melee",
+        dieUpgrade: "1d8",
+      })
+    ).toEqual([
+      {
+        op: "clause",
+        target: "weapon:attack-ability",
+        ability: "DEX",
+        magicOnly: false,
+        weaponScope: "monk-melee",
+        dieUpgrade: "1d8",
+      },
+    ]);
+    const pact = (id: string, attackAbility: "CHA" | "INT"): GrantSource =>
+      source(id, [
+        {
+          type: "pact-weapon",
+          id: "pact-blade",
+          attackAbility,
+          conjureSlot: "bonus",
+          damageTypeChoices: ["slashing"],
+          defaultDamageDie: "1d8",
+          defaultDamageType: "slashing",
+          isFocus: true,
+        },
+      ]);
+    const out = evaluateGrants([
+      source("bladesong", [{ type: "weapon-attack-ability", ability: "INT" }]),
+      pact("pact-of-the-blade", "CHA"),
+      source("battle-ready", [
+        { type: "weapon-attack-ability", ability: "INT", magicOnly: true },
+      ]),
+      source("martial-arts", [
+        {
+          type: "weapon-attack-ability",
+          ability: "DEX",
+          weaponScope: "monk-melee",
+          dieUpgrade: "1d8",
+        },
+      ]),
+      // A pact weapon adds its ability only when no plain swap already gives it.
+      pact("second-pact", "INT"),
+    ]);
+    expect(out.weaponAttackAbilities).toEqual([
+      { ability: "INT", magicOnly: false, sourceId: "bladesong" },
+      { ability: "CHA", magicOnly: false, sourceId: "pact-of-the-blade" },
+      { ability: "INT", magicOnly: true, sourceId: "battle-ready" },
+      {
+        ability: "DEX",
+        magicOnly: false,
+        weaponScope: "monk-melee",
+        dieUpgrade: "1d8",
+        sourceId: "martial-arts",
+      },
+    ]);
+  });
+
   it("a cantrip modifier compiles only once its cantrip is known", () => {
     expect(
       compileGrant({ type: "cantrip-damage-bonus", spellId: "eldritch-blast", value: 2 })
