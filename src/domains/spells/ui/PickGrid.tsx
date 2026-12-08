@@ -135,6 +135,30 @@ export function PickGrid({
     if (kind) setFocus(id);
   };
   const names = new Map(options.map((o) => [o.id, o.label]));
+  // «Scelte: 1 di 2», D&D Beyond's builder counter: told apart when still owed.
+  const cap =
+    count !== undefined && count > 0 ? (
+      <p
+        className="f-help f-slots-cap"
+        data-state={picked.length >= count ? "done" : "owed"}
+      >
+        {t("spells.pick.slots", {
+          picked: String(Math.min(picked.length, count)),
+          count: String(count),
+        })}
+      </p>
+    ) : null;
+  const chipRow = (
+    <div className="f-chips" role="group" aria-label={label}>
+      {shown.map((o) => (
+        <span key={o.id} {...reads(o.id)}>
+          <Chip pressed={picked.includes(o.id)} onClick={() => toggle(o.id)}>
+            {o.label}
+          </Chip>
+        </span>
+      ))}
+    </div>
+  );
   // BG3's spellbook: one row per spell level (T, I, II…); other kinds one row.
   const groups: [number | null, { id: string; label: string }[]][] = spells
     ? [...new Set(shown.map((o) => byId.get(o.id)?.level ?? 0))]
@@ -253,25 +277,17 @@ export function PickGrid({
         data-inspect={!chips && (card || (wide && kind)) ? "" : undefined}
       >
         {chips ? (
-          <div className="f-chips" role="group" aria-label={label}>
-            {shown.map((o) => (
-              <span key={o.id} {...reads(o.id)}>
-                <Chip pressed={picked.includes(o.id)} onClick={() => toggle(o.id)}>
-                  {o.label}
-                </Chip>
-              </span>
-            ))}
-          </div>
+          cap ? (
+            <div className="f-slotbook">
+              {cap}
+              {chipRow}
+            </div>
+          ) : (
+            chipRow
+          )
         ) : (
           <div className="f-slotbook" role="group" aria-label={label}>
-            {count !== undefined && count > 0 && (
-              <p className="f-help f-slots-cap">
-                {t("spells.pick.slots", {
-                  picked: String(Math.min(picked.length, count)),
-                  count: String(count),
-                })}
-              </p>
-            )}
+            {cap}
             {count !== undefined && count > 1 && (
               // BG3's learned row: the picks so far, then empty slots up to the count.
               // A one-pick list (a subclass) shows its pick ticked in the list alone.

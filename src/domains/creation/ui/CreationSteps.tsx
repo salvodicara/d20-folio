@@ -7,16 +7,14 @@
  * buy, rolled at the table), six tiles with the score's breakdown, and the
  * background's +2/+1 (or +1/+1/+1) placed on its three abilities.
  */
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import {
   abilityTiles,
   choiceSlotRows,
-  classChoiceSections,
   creationReview,
   previewArmorClass,
-  toggleCount,
   signed,
   speciesRows,
   toggleChoicePick,
@@ -24,11 +22,11 @@ import {
 } from "@/domains/creation/creation-view";
 import {
   missingCreationRequirements,
-  slotsWithPrefix,
   type CreationDraft,
   type CreationDraftAction,
   type CreationFacts,
 } from "@/lib/creation/draft";
+import { choicesReview } from "@/domains/creation/choices-view";
 import { ChoiceRowChips } from "@/domains/creation/ui/ChoiceRowChips";
 import { PickGrid } from "@/domains/spells/ui/PickGrid";
 import {
@@ -384,7 +382,7 @@ function packageRows(
   });
 }
 
-/** Step 5: the class's package and the background's, then what the Armor Class comes to. */
+/** Step 6: the class's package and the background's, then what the Armor Class comes to. */
 export function EquipmentStep({
   draft,
   facts,
@@ -436,66 +434,8 @@ export function EquipmentStep({
         </div>
       </div>
     );
-  const sections = classChoiceSections(draft, facts, locale);
   return (
     <div className="f-ask">
-      {/* The class's own level-1 choices first (Divine Order, Fighting Style,
-          Weapon Mastery…): they can change the armor it wears and its attacks. */}
-      {sections.map((section) => (
-        <div
-          key={section.kind === "bundle" ? section.bundleKey : section.kind}
-          className="f-ask"
-        >
-          <span className="f-lbl">{section.title}</span>
-          <div className="f-chips">
-            {section.options.map((o) =>
-              section.kind === "bundle" ? (
-                <Chip
-                  key={o.id}
-                  pressed={section.picked === o.id}
-                  onClick={() =>
-                    dispatch({
-                      type: "setLineageChoice",
-                      bundleKey: section.bundleKey,
-                      optionId: o.id,
-                    })
-                  }
-                >
-                  {o.label}
-                </Chip>
-              ) : (
-                <Chip
-                  key={o.id}
-                  pressed={section.picked.includes(o.id)}
-                  onClick={() =>
-                    dispatch({
-                      type: "setClassPick",
-                      kind: section.kind,
-                      ids: toggleCount(section.picked, o.id, section.count),
-                    })
-                  }
-                >
-                  {o.label}
-                </Chip>
-              )
-            )}
-          </div>
-          {/* The chosen option's own choices (Thaumaturge: one extra cantrip),
-              right under it, so the player picks them here. */}
-          {section.kind === "bundle" && (
-            <SlotChips
-              rows={choiceSlotRows(
-                slotsWithPrefix(facts.otherChoiceSlots, `${section.bundleKey}:`),
-                draft.choicePicks,
-                { skills: new Set(draft.classSkills), spells: new Set(draft.cantrips) },
-                locale
-              )}
-              draft={draft}
-              dispatch={dispatch}
-            />
-          )}
-        </div>
-      ))}
       {group(t("create.equipFromClass"), classRows, facts.classEquipLabel, (label) =>
         dispatch({ type: "setClassEquipment", label })
       )}
@@ -513,7 +453,7 @@ export function EquipmentStep({
   );
 }
 
-/** Step 6: the name, then what the character is made of, and anything still owed. */
+/** Step 7: the name, then what the character is made of, and anything still owed. */
 export function ReviewStep({
   draft,
   facts,
@@ -531,7 +471,6 @@ export function ReviewStep({
   const { t } = useTranslation();
   const review = creationReview(draft, facts, locale);
   const missing = missingCreationRequirements(draft, facts);
-  const and = new Intl.ListFormat(locale, { type: "conjunction" });
   const row = (title: string, detail?: string) => (
     <div className="f-row">
       <span className="f-row-main">
@@ -564,18 +503,10 @@ export function ReviewStep({
             `${t("character.speed")} ${review.speed}`,
           ].join(" · ")
         )}
-        {review.cantrips.length > 0 &&
-          row(
-            `${t("spells.cantrips")} ${String(review.cantrips.length)}`,
-            and.format(review.cantrips)
-          )}
-        {review.spells.length > 0 &&
-          row(
-            `${t("create.screen.preparedSpells")} ${String(review.spells.length)}`,
-            and.format(review.spells)
-          )}
-        {row(t("character.skills"), and.format(review.skills))}
-        {row(t("create.stepLanguages"), and.format(review.languages))}
+        {/* The picks of the «Scelte» step, grouped as it asks them. */}
+        {choicesReview(draft, facts, locale, review.skills).map((r) => (
+          <Fragment key={r.group}>{row(r.title, r.detail)}</Fragment>
+        ))}
       </div>
       {missing.length > 0 ? (
         <div className="f-note" role="status">

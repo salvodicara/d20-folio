@@ -1,9 +1,9 @@
 /**
  * «Nuovo personaggio» on the new frame (approved prototypes create-1…6): the armoury
- * above the page, six guided steps, and the «Personaggio» summary beside the step
- * (below it on a phone). Entering Equipaggiamento fills whatever class-side pick is
- * still missing the class preset's way (`fillReadyMade`), so the Riepilogo shows a
- * complete build; «Crea» saves it and opens the sheet. The form state is the core
+ * above the page, seven guided steps, and the «Personaggio» summary beside the step
+ * (below it on a phone). Entering «Scelte» fills whatever class-side pick is still
+ * missing the class preset's way (`fillReadyMade`), and the step shows every one of
+ * them for the player to keep or change; «Crea» saves it and opens the sheet. The form state is the core
  * draft (`useCreationDraft`), its facts `creationFacts`: the screen keeps only
  * which step is open and what the player has picked so far.
  */
@@ -30,6 +30,8 @@ import {
   SpeciesStep,
   type AbilityMethod,
 } from "@/domains/creation/ui/CreationSteps";
+import { ChoicesStep } from "@/domains/creation/ui/ChoicesStep";
+import { choicesComplete } from "@/domains/creation/choices-view";
 import { ClassCrest } from "@/domains/leveling/ui/ClassCrest";
 import { useCreationDraft } from "@/features/creation/use-creation-draft";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
@@ -55,9 +57,13 @@ const STEPS = [
   "create.stepBackground",
   "create.stepRace",
   "create.stepAbilities",
+  "levelUp.stepChoices",
   "create.stepEquipment",
   "levelUp.stepReview",
 ] as const;
+const ABILITIES = 3;
+const CHOICES = 4;
+const EQUIPMENT = 5;
 
 export function CreationScreen() {
   const { t } = useTranslation();
@@ -113,20 +119,20 @@ export function CreationScreen() {
   const abilitiesReady =
     facts.abilityBonusValid && (method !== "pointBuy" || facts.pointsRemaining >= 0);
   const go = (to: number) => {
-    if (to === 3 && method === "suggested" && suggestedFor !== draft.classId)
+    if (to === ABILITIES && method === "suggested" && suggestedFor !== draft.classId)
       applySuggested();
-    if (to >= 4) dispatch({ type: "fillReadyMade" });
+    if (to >= CHOICES) dispatch({ type: "fillReadyMade" });
     setStep(to);
     window.scrollTo({ top: 0 });
   };
   const blocked =
-    (step === 4 && !facts.classChoicesComplete) ||
+    (step === CHOICES && !choicesComplete(facts)) ||
     (step === 1 && !bgPicked) ||
     (step === 2 && !speciesReady) ||
-    (step === 3 && !abilitiesReady);
+    (step === ABILITIES && !abilitiesReady);
   const blockedHint =
-    step === 4
-      ? t("create.screen.classChoicesPending")
+    step === CHOICES
+      ? t("create.screen.choices.pending")
       : step === 1
         ? t("create.screen.pickBackground")
         : step === 2
@@ -347,7 +353,14 @@ export function CreationScreen() {
                     }}
                     dispatch={dispatch}
                   />
-                ) : step === 4 ? (
+                ) : step === CHOICES ? (
+                  <ChoicesStep
+                    draft={draft}
+                    facts={facts}
+                    locale={locale}
+                    dispatch={dispatch}
+                  />
+                ) : step === EQUIPMENT ? (
                   <EquipmentStep
                     draft={draft}
                     facts={facts}
@@ -406,13 +419,13 @@ export function CreationScreen() {
                     <dt className="f-lbl">{t("create.speciesLabel")}</dt>
                     <dd>{speciesPicked ? summary.species : "—"}</dd>
                   </div>
-                  {step >= 4 && (
+                  {step >= CHOICES && (
                     <div>
                       <dt className="f-lbl">{t("character.armorClass")}</dt>
                       <dd>{previewArmorClass(draft, facts)}</dd>
                     </div>
                   )}
-                  {step >= 3 && summary.primaryScore && (
+                  {step >= ABILITIES && summary.primaryScore && (
                     <div>
                       <dt className="f-lbl">
                         {t(`abilities.${summary.primaryScore.code}`)}

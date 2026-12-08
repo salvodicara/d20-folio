@@ -3,7 +3,8 @@
  * 2026-11-05: «like BG3's tooltips, so the choice is informed»): its name, a
  * subtitle, the effect in a few words, the catalogue's gist, chips of facts, and
  * the full text. One shape for every kind: spells, feats and fighting styles,
- * invocations, Metamagic, maneuvers, weapon masteries, skills, beasts (Wild Shape forms).
+ * invocations, Metamagic, maneuvers, weapon masteries, skills, languages, tools, beasts
+ * (Wild Shape forms).
  *
  * Pure: everything resolves here in the reader's language, from the catalogues.
  */
@@ -30,6 +31,8 @@ export type InfoKind =
   | "maneuver"
   | "weapon"
   | "skill"
+  | "language"
+  | "tool"
   | "beast";
 
 export interface OptionInfo {
@@ -146,6 +149,26 @@ export function optionInfo(
         gist: null,
         chips: [],
         text: null,
+      };
+    case "language":
+      if (!hasSrd("language", id, "name", locale)) return null;
+      return {
+        name: localizeSrd("language", id, "name", locale),
+        sub: t("settings.language"),
+        effect: null,
+        gist: field("language", id, "gist", locale),
+        chips: [],
+        text: null,
+      };
+    case "tool":
+      if (!hasSrd("equipment", id, "name", locale)) return null;
+      return {
+        name: localizeSrd("equipment", id, "name", locale),
+        sub: t("items.kind_tool"),
+        effect: null,
+        gist: null,
+        chips: [],
+        text: field("equipment", id, "description", locale),
       };
     case "beast": {
       const beast = getBeast(id);

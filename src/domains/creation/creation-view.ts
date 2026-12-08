@@ -424,6 +424,8 @@ export type ClassChoiceSection =
   | {
       kind: "bundle";
       bundleKey: string;
+      /** The class feature that asks (`cleric-divine-order`). */
+      sourceId: string;
       title: string;
       picked: string | null;
       options: ReadonlyArray<{ id: string; label: string }>;
@@ -455,6 +457,7 @@ export function classChoiceSections(
       (b): ClassChoiceSection => ({
         kind: "bundle",
         bundleKey: b.bundleKey,
+        sourceId: b.sourceId,
         title: localizeText(b.label, locale),
         picked: draft.lineageChoices[b.bundleKey] ?? null,
         options: b.options.map((o) => ({

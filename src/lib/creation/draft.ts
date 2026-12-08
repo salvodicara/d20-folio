@@ -290,7 +290,14 @@ export function creationDraftReducer(
         classSkillCount(draft.classId),
         backgroundSkillIds(draft.backgroundId)
       );
-      return classSkills === draft.classSkills ? draft : { ...draft, classSkills };
+      if (classSkills === draft.classSkills) return draft;
+      // A skill given up takes its Expertise with it (#1397): Expertise needs the
+      // proficiency, so the pick would be dropped at build time and owed.
+      const lost = draft.classSkills.filter((id) => !classSkills.includes(id));
+      const expertise = draft.classPicks.expertise.filter((id) => !lost.includes(id));
+      return expertise.length === draft.classPicks.expertise.length
+        ? { ...draft, classSkills }
+        : { ...draft, classSkills, classPicks: { ...draft.classPicks, expertise } };
     }
     case "toggleClassSpell":
       return {

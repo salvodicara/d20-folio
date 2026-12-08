@@ -5861,7 +5861,8 @@
   background: var(--panel);
   scroll-margin-top: 24px;
 }
-.fui .f-lvl-sec h2 {
+.fui .f-lvl-sec h2,
+.fui .f-lvl-sec > h4 {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -5870,7 +5871,8 @@
   color: var(--strong);
   text-wrap: balance;
 }
-.fui .f-lvl-sec h2 > svg {
+.fui .f-lvl-sec h2 > svg,
+.fui .f-lvl-sec > h4 > svg {
   flex: none;
   width: 22px;
   height: 22px;
@@ -5937,6 +5939,10 @@
 }
 .fui .f-lvl-count[data-state="done"] {
   color: var(--ok-text);
+}
+/* «Scelte: 0 di 1»: a pick still owed reads at a glance */
+.fui .f-slots-cap[data-state="owed"] {
+  color: var(--danger);
 }
 .fui .f-lvl-hp-n {
   font: 600 var(--fs-xl) var(--font-title);
