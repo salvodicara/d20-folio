@@ -449,6 +449,10 @@
       "remove": "Remove {{name}}",
       "addTitle": "Temporary defense",
       "addHelp": "From a potion or a spell: it ends when you remove it, without touching the character.",
+      "manage": "Manage defenses",
+      "manageHelp": "These stay with the character. For a potion or a spell, use Add under Defenses.",
+      "from": "from {{source}}",
+      "toast": "Defenses updated: {{name}}",
       "repick": {
         "short-or-long-rest": "{{source}}, choose the type again after every Short or Long Rest.",
         "long-rest": "{{source}}, choose the type again after every Long Rest.",
