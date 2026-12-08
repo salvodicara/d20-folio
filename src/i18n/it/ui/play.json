@@ -148,7 +148,9 @@
     },
     "res": {
       "spendLabel": "{{name}}: {{left}} su {{max}}. Tocca per spenderne uno",
-      "spent": "{{name}}: {{left}} su {{max}}"
+      "spent": "{{name}}: {{left}} su {{max}}",
+      "restoreLabel": "Recupera: {{name}}",
+      "restored": "Recuperato: {{name}} {{left}} su {{max}}"
     },
     "unprepared": "non preparato",
     "spells": {

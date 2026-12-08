@@ -8,6 +8,7 @@ import { useTranslation } from "react-i18next";
 
 import {
   playLeftView,
+  resourceRestore,
   resourceSpend,
   type PlayResource,
 } from "@/domains/play/play-left-view";
@@ -131,7 +132,45 @@ export function PlayLeft({ doc, locale }: { doc: CharacterDoc; locale: Locale })
                 {body}
               </div>
             );
-            return refill ? [row, refill] : row;
+            // A use spent by mistake comes back by hand (D&D Beyond's unticked box),
+            // beside the row, as one undoable write with its report line
+            const restore = readonly ? null : resourceRestore(r);
+            const line = restore ? (
+              <div key={r.id} className="f-res-line">
+                {row}
+                <Button
+                  kind="quiet"
+                  icon="u-add"
+                  aria-label={t("play.res.restoreLabel", { name: label(r) })}
+                  onClick={() =>
+                    registerUndoableToast(
+                      {
+                        message: t("play.res.restored", {
+                          name: label(r),
+                          left: r.left + 1,
+                          max: r.max,
+                        }),
+                      },
+                      () => {
+                        let undo: (() => void) | null = null;
+                        return useCharacterStore.getState().changeResourceByHand(
+                          () => {
+                            undo = useCharacterStore.getState().dispatch(restore);
+                          },
+                          () => undo?.()
+                        );
+                      },
+                      { turnScoped: false }
+                    )
+                  }
+                >
+                  {t("combat.restore")}
+                </Button>
+              </div>
+            ) : (
+              row
+            );
+            return refill ? [line, refill] : line;
           })}
         </Panel>
       )}

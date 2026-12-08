@@ -2605,6 +2605,16 @@
   }
 }
 /* a pool: its name, what is left as pips, and the count */
+/* a spent pool's row with «Recupera» at its end */
+.fui .f-res-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.fui .f-res-line > .f-res {
+  flex: 1;
+  min-width: 0;
+}
 .fui .f-res {
   display: flex;
   align-items: center;
