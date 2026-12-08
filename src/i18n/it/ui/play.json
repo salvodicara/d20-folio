@@ -568,7 +568,6 @@
     },
     "prof": {
       "manage": "Gestisci competenze",
-      "find": "Cerca da aggiungere ({{list}})",
       "addCustom": "Aggiungi «{{name}}»",
       "lockedHint": "Quelle bloccate vengono dalla classe, dalla specie, dal background o da un talento.",
       "toast": "Competenze aggiornate: {{name}}"

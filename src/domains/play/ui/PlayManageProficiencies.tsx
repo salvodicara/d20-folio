@@ -16,7 +16,7 @@ import {
 } from "@/domains/play/play-proficiency-edit";
 import type { Locale } from "@/lib/locale";
 import type { CharacterDoc } from "@/types/character";
-import { Button, Chip, Dialog, Field } from "@/ui";
+import { Button, Chip, Dialog, Field, Icon } from "@/ui";
 
 const LISTS: { list: ProfList; label: string }[] = [
   { list: "armor", label: "abilities.armorProfs" },
@@ -76,25 +76,33 @@ function ProfSection({
   const [query, setQuery] = useState("");
   const toggle = (item: ProfItem, on: boolean) =>
     setProf(list, item, on, t("play.prof.toast", { name: item.label }));
-  const chip = (item: ProfItem) => (
-    <Chip
-      key={item.id ?? `custom:${item.label}`}
-      pressed={item.on}
-      disabled={item.locked}
-      ariaLabel={
-        list === "armor"
-          ? item.label
-          : `${t(item.on ? "common.remove" : "common.add")}: ${item.label}`
-      }
-      onClick={() => {
-        toggle(item, !item.on);
-        // a found one joins the list above: the search is done
-        if (!item.on) setQuery("");
-      }}
-    >
-      {item.label}
-    </Chip>
-  );
+  // armour: a switch (on or off); the long lists: what is had carries a «×» and
+  // goes on a tap, what a search finds carries a «+»; what a grant gives is a fact
+  const chip = (item: ProfItem) => {
+    const key = item.id ?? `custom:${item.label}`;
+    if (item.locked) return <Chip key={key}>{item.label}</Chip>;
+    if (list === "armor")
+      return (
+        <Chip key={key} pressed={item.on} onClick={() => toggle(item, !item.on)}>
+          {item.label}
+        </Chip>
+      );
+    return (
+      <Chip
+        key={key}
+        ariaLabel={`${t(item.on ? "common.remove" : "common.add")}: ${item.label}`}
+        onClick={() => {
+          toggle(item, !item.on);
+          // a found one joins the list above: the search is done
+          if (!item.on) setQuery("");
+        }}
+      >
+        {!item.on && <Icon name="u-add" size={16} />}
+        {item.label}
+        {item.on && <Icon name="u-close" size={16} />}
+      </Chip>
+    );
+  };
   // armour is four kinds: each a choice; the long lists show what is had, then a search
   if (list === "armor")
     return (
@@ -110,8 +118,10 @@ function ProfSection({
         .filter((i) => !i.on && i.label.toLocaleLowerCase().includes(q))
         .slice(0, SHOWN)
     : [];
+  // a homebrew one by its name, only when the catalogue has nothing like it
   const custom =
     q &&
+    found.length === 0 &&
     (list === "tools" || list === "languages") &&
     !items.some((i) => i.label.toLocaleLowerCase() === q)
       ? query.trim()
@@ -121,7 +131,7 @@ function ProfSection({
       <h3 className="f-lbl">{title}</h3>
       {had.length > 0 && <div className="f-chips">{had.map(chip)}</div>}
       <Field
-        label={t("play.prof.find", { list: title })}
+        label={t("common.add")}
         type="search"
         autoComplete="off"
         value={query}
@@ -137,6 +147,7 @@ function ProfSection({
                 setQuery("");
               }}
             >
+              <Icon name="u-add" size={16} />
               {t("play.prof.addCustom", { name: custom })}
             </Chip>
           )}

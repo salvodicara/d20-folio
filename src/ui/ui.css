@@ -3137,6 +3137,10 @@
 .fui .f-prof-set > h3 {
   margin: 0;
 }
+/* the search starts apart from the chips above it */
+.fui .f-prof-set > .f-chips + .f-field {
+  margin-top: 8px;
+}
 @media (max-width: 640px) {
   .fui .f-act {
     grid-template-columns: minmax(0, 1fr) 96px;

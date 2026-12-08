@@ -568,7 +568,6 @@
     },
     "prof": {
       "manage": "Manage proficiencies",
-      "find": "Add to {{list}}",
       "addCustom": "Add “{{name}}”",
       "lockedHint": "Locked ones come from your class, species, background or a feat.",
       "toast": "Proficiencies updated: {{name}}"
