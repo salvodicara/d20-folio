@@ -164,7 +164,8 @@ export function PlayLeft({ doc, locale }: { doc: CharacterDoc; locale: Locale })
                     )
                   }
                 >
-                  {t("combat.restore")}
+                  {/* the «+» alone: a narrow rail keeps the row's name whole */}
+                  <span className="f-sr">{t("combat.restore")}</span>
                 </Button>
               </div>
             ) : (
