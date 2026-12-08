@@ -5086,14 +5086,6 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
-/* Quick build on a phone: the species list flows at full height (no scroll box
-   inside the scrolling page), so the name and «Crea» simply follow it. */
-@media (max-width: 640px) {
-  .fui .f-create-rapid .f-create-list {
-    max-height: none;
-    overflow: visible;
-  }
-}
 .fui .f-rapid-picks {
   color: var(--text);
 }
@@ -5414,12 +5406,92 @@
   width: 112px;
   height: 112px;
 }
-/* a long list (the pack's backgrounds) scrolls in place: the step's buttons stay near */
+/* a long list flows with the page, never a scroll box inside it: the step's buttons
+   stay near in the pinned foot, and a pick opens in place under its row (D&D Beyond's
+   builder; audit #1490) */
 .fui .f-create-list {
   display: flex;
   flex-direction: column;
-  max-height: min(480px, 60vh);
-  overflow: auto;
+}
+/* past the first step a phone keeps creation's header to one line: the title and the
+   «Creazione rapida» icon (audit #1490) */
+@media (max-width: 640px) {
+  .fui .f-ph[data-compact] {
+    flex-wrap: nowrap;
+    align-items: center;
+  }
+  .fui .f-ph[data-compact] p,
+  .fui .f-ph[data-compact] .f-btn-lab {
+    display: none;
+  }
+  /* the title takes the line, the quick-build icon sits at its end, 44 px square */
+  .fui .f-ph[data-compact] > div:first-child {
+    flex: 1;
+  }
+  .fui .f-ph[data-compact] h1 {
+    overflow-wrap: normal;
+  }
+  .fui .f-ph[data-compact] .f-ph-acts {
+    width: auto;
+    margin-left: auto;
+  }
+  .fui .f-ph[data-compact] .f-ph-acts > * {
+    flex: none;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+/* the picked row's owed choices and its note, one drawer under the row with one gold
+   rule (D&D Beyond's builder opens the option in place) */
+.fui .f-create-open {
+  display: grid;
+  gap: 16px;
+  grid-column: 1 / -1;
+  margin: 4px 0 8px;
+  min-width: 0;
+  padding: 12px 0 12px 16px;
+  border-left: 2px solid var(--text);
+}
+/* the facts at a reading width on a wide screen: two short facts never drift a screen
+   apart (a phone keeps them stacked: a cap there would widen the drawer past it) */
+@media (min-width: 641px) {
+  .fui .f-create-open .f-create-pitch-facts {
+    max-width: 720px;
+  }
+}
+/* a wide screen reads the class's explanation above its tiles: under them the step's
+   pinned foot would cover it on first view (audit #1490); a phone keeps it under the
+   tile tapped, in reach of the thumb */
+@media (min-width: 641px) {
+  .fui .f-class-step > .f-create-pitch {
+    order: -1;
+    margin: 0 0 8px;
+  }
+}
+/* in the two-column list the picked row keeps its column and only its opened panel
+   spans the width under that row; dense packing fills the picked row's neighbour back
+   beside it, so the list keeps its order and leaves no hole */
+.fui .f-create-list.f-create-two {
+  grid-auto-flow: row dense;
+}
+/* the six scores sit apart from the facts above them */
+.fui .f-create-sum .f-lvl-abil {
+  margin-top: 12px;
+}
+/* a waiting «Avanti» explains on the left, the two buttons together on the right */
+.fui .f-create-step > .f-pn-foot > .f-help,
+.fui .f-create-step > .f-pn-foot > .f-btn[data-kind="quiet"] {
+  white-space: normal;
+  margin-right: auto;
+  align-self: center;
+}
+.fui .f-create-open > .f-create-pitch {
+  margin: 0;
+  padding: 0;
+  border-left: 0;
+}
+.fui .f-create-list > .f-create-pitch {
+  margin: 0 0 8px 16px;
 }
 .fui .f-create-list > * {
   flex: none;
@@ -5442,6 +5514,38 @@
 }
 .fui .f-create-pitch > p {
   margin: 0;
+}
+/* what the picked option gives, side by side where there is room */
+.fui .f-create-pitch-facts {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  align-items: start;
+  column-gap: 24px;
+}
+.fui .f-create-pitch-facts dd {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+}
+.fui .f-create-pitch .f-lvl-reveal {
+  padding-top: 8px;
+}
+/* the Scelte step: its lead line set apart from the first group */
+.fui .f-create-lead {
+  margin-bottom: 16px;
+}
+/* a question already answered: its picks in a line, «Modifica» beside the title */
+.fui .f-lvl-sec > h4 > .f-btn {
+  flex-shrink: 0;
+  margin-left: auto;
+  white-space: nowrap;
+}
+.fui .f-create-picked {
+  margin: 0;
+  color: var(--text);
+}
+/* the Riepilogo: one line per question under its group */
+.fui .f-create-review-line {
+  display: block;
 }
 .fui .f-create-who {
   display: grid;
@@ -5566,7 +5670,8 @@
 }
 /* On phone the step's hint takes its own line above Back and Next. */
 @media (max-width: 640px) {
-  .fui .f-create-step .f-pn-foot > .f-help {
+  .fui .f-create-step .f-pn-foot > .f-help,
+  .fui .f-create-step .f-pn-foot > .f-btn[data-kind="quiet"] {
     order: -1;
     flex-basis: 100%;
     text-align: end;
@@ -5666,9 +5771,26 @@
   --sz: 52px;
   box-shadow: none;
 }
+/* a class with no painted crest yet stands among the painted ones (BG3's one style per
+   class row; audit #1493): its glyph glows on the crests' own vignette, the painted
+   look's key light, until its art is painted */
+.fui .f-crest-glyph {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(
+      circle at 50% 46%,
+      color-mix(in srgb, var(--gold) 24%, transparent),
+      transparent 58%
+    ),
+    radial-gradient(circle, var(--raised), var(--bg) 72%);
+}
 .fui .f-crest-glyph > svg {
   width: calc(var(--sz) * 0.55);
   height: calc(var(--sz) * 0.55);
+  filter: drop-shadow(0 0 calc(var(--sz) * 0.06) var(--gold));
 }
 
 /* ---------- level up: the moment (owner's pick 2026-11-05, mockup A «Momento BG3») ---------- */
@@ -5861,7 +5983,8 @@
   background: var(--panel);
   scroll-margin-top: 24px;
 }
-.fui .f-lvl-sec h2 {
+.fui .f-lvl-sec h2,
+.fui .f-lvl-sec > h4 {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -5870,7 +5993,8 @@
   color: var(--strong);
   text-wrap: balance;
 }
-.fui .f-lvl-sec h2 > svg {
+.fui .f-lvl-sec h2 > svg,
+.fui .f-lvl-sec > h4 > svg {
   flex: none;
   width: 22px;
   height: 22px;
@@ -5936,6 +6060,14 @@
   color: var(--danger);
 }
 .fui .f-lvl-count[data-state="done"] {
+  color: var(--ok-text);
+}
+/* «Scelte: 0 di 1»: a pick still owed reads at a glance (a to-do, not an error),
+   a full one as done, as the level-up's counter */
+.fui .f-slots-cap[data-state="owed"] {
+  color: var(--gold);
+}
+.fui .f-slots-cap[data-state="done"] {
   color: var(--ok-text);
 }
 .fui .f-lvl-hp-n {
@@ -6090,7 +6222,7 @@
 .fui .f-slots-run {
   display: grid;
   /* two named columns beside the inspect card on a laptop, one on a phone */
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 184px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 208px), 1fr));
   gap: 8px;
 }
 .fui .f-slots-run > .f-lvl-inspect {
@@ -6182,6 +6314,8 @@
   color: var(--strong);
   font: 600 var(--fs-md) / 1.2 var(--font-text);
   text-wrap: balance;
+  /* a long Italian name breaks at a syllable with a hyphen, never mid-word bare */
+  hyphens: auto;
 }
 .fui .f-slotrow-picked > .f-slotrow-l {
   height: 56px;

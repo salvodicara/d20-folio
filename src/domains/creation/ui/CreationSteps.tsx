@@ -7,28 +7,29 @@
  * buy, rolled at the table), six tiles with the score's breakdown, and the
  * background's +2/+1 (or +1/+1/+1) placed on its three abilities.
  */
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import {
   abilityTiles,
   choiceSlotRows,
-  classChoiceSections,
   creationReview,
   previewArmorClass,
-  toggleCount,
   signed,
+  speciesDetail,
   speciesRows,
   toggleChoicePick,
   type ChoiceSlotRow,
+  type OptionDetail,
 } from "@/domains/creation/creation-view";
 import {
   missingCreationRequirements,
-  slotsWithPrefix,
   type CreationDraft,
   type CreationDraftAction,
   type CreationFacts,
 } from "@/lib/creation/draft";
+import { BlockMarkdown } from "@/components/shared/BlockMarkdown";
+import { choicesReview } from "@/domains/creation/choices-view";
 import { ChoiceRowChips } from "@/domains/creation/ui/ChoiceRowChips";
 import { PickGrid } from "@/domains/spells/ui/PickGrid";
 import {
@@ -41,7 +42,7 @@ import {
 import { originFeatVMs } from "@/lib/views/feat-pick-view";
 import type { Locale } from "@/lib/locale";
 import type { AbilityCode } from "@/types/ability";
-import { Chip, Choice, Field, Stepper } from "@/ui";
+import { Button, Chip, Choice, Field, Stepper } from "@/ui";
 
 export type AbilityMethod = "suggested" | "pointBuy" | "rolled";
 
@@ -68,6 +69,45 @@ function SlotChips({
         })
       }
     />
+  );
+}
+
+/**
+ * The option picked, explained as D&D Beyond opens it in place under its row (#1491):
+ * its own text, what it gives (skills, tool, feat with its gist, abilities; or size,
+ * speed, traits), then the step's general rule in one line. The row above already
+ * names it, so the name is not repeated here.
+ */
+export function OptionPitch({ detail, hint }: { detail: OptionDetail; hint: string }) {
+  const { t } = useTranslation();
+  return (
+    <div className="f-create-pitch" aria-live="polite">
+      {detail.description && <p>{detail.description}</p>}
+      <dl className="f-create-facts f-create-pitch-facts">
+        {detail.facts.map((f) => (
+          <div key={f.label}>
+            <dt className="f-lbl">{f.label}</dt>
+            <dd>
+              {f.value}
+              {f.note && <span className="f-row-s">{f.note}</span>}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      {/* every trait by name, its text one tap away (D&D Beyond's trait list) */}
+      {detail.traits && detail.traits.length > 0 && (
+        <div className="f-lvl-reveal">
+          <span className="f-lbl">{t("pdf.sheet.speciesTraits")}</span>
+          {detail.traits.map((tr) => (
+            <details key={tr.name}>
+              <summary>{tr.name}</summary>
+              {tr.text && <BlockMarkdown className="f-prose" text={tr.text} />}
+            </details>
+          ))}
+        </div>
+      )}
+      <p className="f-help">{hint}</p>
+    </div>
   );
 }
 
@@ -122,35 +162,10 @@ export function SpeciesStep({
   const featSlots = picked
     ? choiceSlotRows(facts.humanFeatSlots, draft.choicePicks, owned, locale)
     : [];
-  return (
-    <div className="f-ask">
-      <Field
-        label={t("create.screen.searchSpecies")}
-        type="search"
-        autoComplete="off"
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-      />
-      <div className="f-choices f-create-list f-create-two">
-        {shown.map((r) => (
-          <Choice
-            key={r.id}
-            on={picked && draft.raceId === r.id}
-            onClick={() => onPick(r.id)}
-          >
-            <span className="f-row-main">
-              <span className="f-row-t">{r.name}</span>
-              <span className="f-row-s">{r.traits.join("\u00a0· ")}</span>
-            </span>
-          </Choice>
-        ))}
-      </div>
-      {current && (
-        <blockquote className="f-create-pitch">
-          <b>{current.name}</b>
-          <p>{t("create.screen.speciesNote")}</p>
-        </blockquote>
-      )}
+  // The pick opens in place (D&D Beyond's builder): every choice it owes, then its own
+  // text and what it gives, right under its row, never under a list (#1489-#1491).
+  const open = current && (
+    <div id="create-open" className="f-create-open">
       {bundles.map((b) => (
         <div key={b.bundleKey} className="f-ask">
           <span className="f-lbl">{b.label}</span>
@@ -210,6 +225,36 @@ export function SpeciesStep({
           <SlotChips rows={featSlots} draft={draft} dispatch={dispatch} />
         </div>
       )}
+      {/* what it is and gives, after what it still owes: the reason «Avanti» waits
+          stays in sight (#1489) */}
+      <OptionPitch
+        detail={speciesDetail(current.id, locale)}
+        hint={t("create.screen.speciesNote")}
+      />
+    </div>
+  );
+  return (
+    <div className="f-ask">
+      <Field
+        label={t("create.screen.searchSpecies")}
+        type="search"
+        autoComplete="off"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+      />
+      <div className="f-choices f-create-list f-create-two">
+        {shown.map((r) => (
+          <Fragment key={r.id}>
+            <Choice on={picked && draft.raceId === r.id} onClick={() => onPick(r.id)}>
+              <span className="f-row-main">
+                <span className="f-row-t">{r.name}</span>
+                <span className="f-row-s">{r.traits.join("\u00a0· ")}</span>
+              </span>
+            </Choice>
+            {current?.id === r.id && open}
+          </Fragment>
+        ))}
+      </div>
     </div>
   );
 }
@@ -362,6 +407,9 @@ function packageRows(
   t: (key: string, args?: Record<string, string | number>) => string
 ) {
   const gp = t("equipment.currencyAbbr.gp");
+  // Each package named by what it is (D&D Beyond's «Starting Equipment»), never
+  // «Opzione A/B»: the kit, or the coins alone (audit #1492).
+  const kits = options.filter((o) => o.items.length > 0).length;
   return options.map((opt) => {
     const items = opt.items.map((item) =>
       item.placeholder
@@ -374,8 +422,10 @@ function packageRows(
       label: opt.label,
       title:
         opt.items.length === 0
-          ? t("create.equipOptionGold", { label: opt.label, gold: opt.gold, gp })
-          : t("create.equipOption", { label: opt.label }),
+          ? t("create.equipCoinsOnly", { gold: opt.gold, gp })
+          : kits > 1
+            ? t("create.equipKitWith", { item: items[0] ?? opt.label })
+            : t("create.equipKit"),
       line: [
         ...items,
         ...(opt.gold > 0 && items.length > 0 ? [`${String(opt.gold)} ${gp}`] : []),
@@ -384,7 +434,7 @@ function packageRows(
   });
 }
 
-/** Step 5: the class's package and the background's, then what the Armor Class comes to. */
+/** Step 6: the class's package and the background's, then what the Armor Class comes to. */
 export function EquipmentStep({
   draft,
   facts,
@@ -436,66 +486,8 @@ export function EquipmentStep({
         </div>
       </div>
     );
-  const sections = classChoiceSections(draft, facts, locale);
   return (
     <div className="f-ask">
-      {/* The class's own level-1 choices first (Divine Order, Fighting Style,
-          Weapon Mastery…): they can change the armor it wears and its attacks. */}
-      {sections.map((section) => (
-        <div
-          key={section.kind === "bundle" ? section.bundleKey : section.kind}
-          className="f-ask"
-        >
-          <span className="f-lbl">{section.title}</span>
-          <div className="f-chips">
-            {section.options.map((o) =>
-              section.kind === "bundle" ? (
-                <Chip
-                  key={o.id}
-                  pressed={section.picked === o.id}
-                  onClick={() =>
-                    dispatch({
-                      type: "setLineageChoice",
-                      bundleKey: section.bundleKey,
-                      optionId: o.id,
-                    })
-                  }
-                >
-                  {o.label}
-                </Chip>
-              ) : (
-                <Chip
-                  key={o.id}
-                  pressed={section.picked.includes(o.id)}
-                  onClick={() =>
-                    dispatch({
-                      type: "setClassPick",
-                      kind: section.kind,
-                      ids: toggleCount(section.picked, o.id, section.count),
-                    })
-                  }
-                >
-                  {o.label}
-                </Chip>
-              )
-            )}
-          </div>
-          {/* The chosen option's own choices (Thaumaturge: one extra cantrip),
-              right under it, so the player picks them here. */}
-          {section.kind === "bundle" && (
-            <SlotChips
-              rows={choiceSlotRows(
-                slotsWithPrefix(facts.otherChoiceSlots, `${section.bundleKey}:`),
-                draft.choicePicks,
-                { skills: new Set(draft.classSkills), spells: new Set(draft.cantrips) },
-                locale
-              )}
-              draft={draft}
-              dispatch={dispatch}
-            />
-          )}
-        </div>
-      ))}
       {group(t("create.equipFromClass"), classRows, facts.classEquipLabel, (label) =>
         dispatch({ type: "setClassEquipment", label })
       )}
@@ -513,13 +505,14 @@ export function EquipmentStep({
   );
 }
 
-/** Step 6: the name, then what the character is made of, and anything still owed. */
+/** Step 7: the name, then what the character is made of, and anything still owed. */
 export function ReviewStep({
   draft,
   facts,
   locale,
   identity,
   dispatch,
+  onEdit,
 }: {
   draft: CreationDraft;
   facts: CreationFacts;
@@ -527,11 +520,12 @@ export function ReviewStep({
   /** «Chierico 1 · Nano · Accolito». */
   identity: string;
   dispatch: (action: CreationDraftAction) => void;
+  /** Back to the «Scelte» step. */
+  onEdit: () => void;
 }) {
   const { t } = useTranslation();
   const review = creationReview(draft, facts, locale);
   const missing = missingCreationRequirements(draft, facts);
-  const and = new Intl.ListFormat(locale, { type: "conjunction" });
   const row = (title: string, detail?: string) => (
     <div className="f-row">
       <span className="f-row-main">
@@ -564,18 +558,28 @@ export function ReviewStep({
             `${t("character.speed")} ${review.speed}`,
           ].join(" · ")
         )}
-        {review.cantrips.length > 0 &&
-          row(
-            `${t("spells.cantrips")} ${String(review.cantrips.length)}`,
-            and.format(review.cantrips)
-          )}
-        {review.spells.length > 0 &&
-          row(
-            `${t("create.screen.preparedSpells")} ${String(review.spells.length)}`,
-            and.format(review.spells)
-          )}
-        {row(t("character.skills"), and.format(review.skills))}
-        {row(t("create.stepLanguages"), and.format(review.languages))}
+        {/* The picks of the «Scelte» step, grouped as it asks them, one line per
+            question, each group one tap from the step to change it (D&D Beyond's
+            summary links back to each choice). */}
+        {choicesReview(draft, facts, locale, review.skills).map((r) => (
+          <div key={r.group} className="f-row">
+            <span className="f-row-main">
+              <span className="f-row-t">{r.title}</span>
+              {r.lines.map((line) => (
+                <span key={line} className="f-row-s f-create-review-line">
+                  {line}
+                </span>
+              ))}
+            </span>
+            <Button
+              kind="ghost"
+              aria-label={`${t("common.edit")} ${r.title}`}
+              onClick={onEdit}
+            >
+              {t("common.edit")}
+            </Button>
+          </div>
+        ))}
       </div>
       {missing.length > 0 ? (
         <div className="f-note" role="status">
