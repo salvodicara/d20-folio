@@ -20,7 +20,9 @@ import { PlaySituations } from "@/domains/play/ui/PlaySituations";
 import { useCharacterStore } from "@/stores/characterStore";
 import { useToastStore } from "@/stores/toastStore";
 import { useUndoStore } from "@/stores/undoStore";
+import type { CustomFeature } from "@/types/character";
 import { makeCharacterDoc } from "./_helpers";
+import { customInstanceId } from "./__helpers__/custom-items";
 
 const STUDIED = "fighter-studied-attacks";
 const active = () => useCharacterStore.getState().character?.session.activeFeatures ?? [];
@@ -74,6 +76,51 @@ describe("the new Play's hand-armed states", () => {
     });
     render(<PlaySituations />);
     expect(screen.queryByRole("button", { name: /^Rage/ })).toBeNull();
+  });
+
+  it("a form an action assumes (Wild Shape) is not a chip", () => {
+    // A feature that adds a benefit while Wild Shaped keys its group to the form.
+    const whileShaped: CustomFeature = {
+      custom: true,
+      title: "Hide of the Wild",
+      emoji: "*",
+      source: "Homebrew",
+      tags: [],
+      contentBlocks: [],
+      grants: [
+        {
+          type: "while-active",
+          activeKey: "druid-wild-shape",
+          grants: [{ type: "damage-resistance", damageType: "cold" }],
+        },
+      ],
+      instanceId: customInstanceId("hide-of-the-wild"),
+    };
+    useCharacterStore.setState({
+      character: makeCharacterDoc({
+        classId: "druid",
+        level: 4,
+        features: [{ srdId: "druid-wild-shape" }, whileShaped],
+      }),
+      readonly: false,
+    });
+    render(<PlaySituations />);
+    expect(
+      screen.queryByRole("button", { name: /Wild Shape|Hide of the Wild/ })
+    ).toBeNull();
+  });
+
+  it("a spell's own state (Bless) is lit by its cast, not a chip", () => {
+    useCharacterStore.setState({
+      character: makeCharacterDoc({
+        classId: "cleric",
+        level: 1,
+        spells: [{ srdId: "bless", prepared: true }],
+      }),
+      readonly: false,
+    });
+    render(<PlaySituations />);
+    expect(screen.queryByRole("button", { name: /Bless/ })).toBeNull();
   });
 
   it("a read-only sheet shows it but cannot switch it", () => {
