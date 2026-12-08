@@ -205,6 +205,41 @@ describe("generic rules grammar — familiar forms", () => {
   });
 });
 
+describe("generic rules grammar — metamagic per spell", () => {
+  it("the most Metamagic options on one spell is the largest, at least 1", () => {
+    expect(compileGrant({ type: "metamagic-per-spell", max: 2.5 })).toEqual([
+      { op: "max", target: "metamagic:per-spell", value: 2 },
+    ]);
+    expect(evaluateGrants([]).metamagicPerSpell).toBe(1);
+    const out = evaluateGrants([
+      source("a", [{ type: "metamagic-per-spell", max: 2 }]),
+      source("b", [{ type: "metamagic-per-spell", max: 3 }]),
+      source("c", [{ type: "metamagic-per-spell", max: 0 }]),
+    ]);
+    expect(out.metamagicPerSpell).toBe(3);
+    expect(
+      evaluateGrants([source("a", [{ type: "metamagic-per-spell", max: 0 }])])
+        .metamagicPerSpell
+    ).toBe(1);
+  });
+
+  it("a same-name source with only a metamagic cap leaves the other's bonuses summed", () => {
+    const charm = (id: string, grants: GrantSource["grants"]): GrantSource => ({
+      id,
+      name: { en: "Charm", it: "Amuleto" },
+      grants,
+    });
+    const out = evaluateGrants([
+      charm("a", [
+        { type: "ac-bonus", amount: 1 },
+        { type: "ac-bonus", amount: 1 },
+      ]),
+      charm("b", [{ type: "metamagic-per-spell", max: 2 }]),
+    ]);
+    expect(out.acBonus).toBe(2);
+  });
+});
+
 describe("generic rules grammar — defenses", () => {
   it("unions damage defenses and keeps source-bound condition immunities apart", () => {
     const out = evaluateGrants([

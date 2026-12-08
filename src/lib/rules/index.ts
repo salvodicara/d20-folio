@@ -140,6 +140,8 @@ export type RuleTarget =
   | `spell:ritual-any:${string}`
   /** A special form the character's familiar can take (Pact of the Chain). */
   | `familiar:form:${string}`
+  /** The most Metamagic options the character can use on one spell. */
+  | "metamagic:per-spell"
   /** Something the character cannot do while the flag holds. */
   | "block:spellcasting"
   | "block:concentration"
@@ -350,6 +352,8 @@ export function compileGrant(grant: Grant): Rule[] | null {
         op: "flag" as const,
         target: `familiar:form:${id}` as const,
       }));
+    case "metamagic-per-spell":
+      return [{ op: "max", target: "metamagic:per-spell", value: Math.floor(grant.max) }];
     case "expertise":
       return [{ op: "flag", target: `prof:expertise:${grant.skill}` }];
     case "language":
