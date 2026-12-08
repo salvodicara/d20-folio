@@ -351,8 +351,8 @@ describe("a weapon's attack in the item pane (#1479, D&D Beyond's weapon details
       twoHanded: null,
       damageType: "piercing",
       range: "1,5 m",
-      category: "Marziale",
-      properties: ["Accurata"],
+      category: { kind: "category", id: "martial", label: "Marziale" },
+      properties: [{ kind: "property", id: "finesse", label: "Accurata" }],
       mastery: [],
     });
     expect(weapon("Stocco")?.description).toMatch(/^Una sottile spada/);

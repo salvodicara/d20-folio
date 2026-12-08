@@ -25,6 +25,7 @@ import {
   type ItemRowVM,
   type WeaponRowVM,
 } from "@/lib/views/inventory-view";
+import type { WeaponChipVM } from "@/lib/views/weapon-facts-view";
 import type { CharacterDoc } from "@/types/character";
 import type { DamageType } from "@/types/damage";
 
@@ -86,12 +87,12 @@ export interface PlayWeaponAttack {
   damageType: DamageType;
   /** Localized reach or range ("1,5 m", "24/96 m"), or null. */
   range: string | null;
-  /** Localized category ("Marziale"), or null. */
-  category: string | null;
-  /** Localized properties, as printed on the weapon. */
-  properties: string[];
+  /** The category ("Marziale"), or null; each chip keeps its id for its gloss. */
+  category: WeaponChipVM | null;
+  /** The properties, as printed on the weapon. */
+  properties: WeaponChipVM[];
   /** The masteries the character owns for it. */
-  mastery: string[];
+  mastery: WeaponChipVM[];
 }
 
 export interface PlayAttune {
@@ -278,7 +279,9 @@ function weaponAttack(w: WeaponRowVM): PlayWeaponAttack {
     w.facts.chips
       .filter((c) => c.kind === kind)
       // «Versatile (1d8)»: the two-handed damage is a row of its own
-      .map((c) => (c.id === "versatile" ? c.label.replace(/\s*\(.*\)$/, "") : c.label));
+      .map((c) =>
+        c.id === "versatile" ? { ...c, label: c.label.replace(/\s*\(.*\)$/, "") } : c
+      );
   return {
     toHit: w.facts.attackBonus,
     proficient: w.isProficient,

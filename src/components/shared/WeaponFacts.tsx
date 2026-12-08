@@ -21,7 +21,8 @@
 import type { ComponentType, ReactNode, SVGProps } from "react";
 import { useTranslation } from "react-i18next";
 import { Swords, Crosshair, Ruler } from "lucide-react";
-import { GlossaryTip, type GlossaryTermId } from "@/components/shared/GlossaryTip";
+import { GlossaryTip } from "@/components/shared/GlossaryTip";
+import { weaponChipTerm } from "@/components/shared/weapon-chip-term";
 import { BreakdownTip } from "@/components/shared/BreakdownTip";
 import { ActionRiders } from "@/components/shared/ActionRiders";
 import { UniversalCardFacts, UniversalCardFoot } from "@/components/shared/UniversalCard";
@@ -29,35 +30,6 @@ import { formatModifier } from "@/lib/utils";
 import type { BreakdownLine } from "@/lib/value-breakdown";
 import type { RiderVM } from "@/lib/views/rider-view";
 import type { WeaponChipVM, WeaponFactsVM } from "@/lib/views/weapon-facts-view";
-
-/**
- * Stable chip id → glossary term. Literal `term:` entries keep the catalogue's
- * no-dead-entry guard satisfied. Terms are judged per rule 19: every property,
- * category, and mastery token carries a real 2024 rule a beginner can't infer
- * from the name alone, so each gets a tip; "special" is absent because no 2024
- * SRD weapon carries it (and a custom property has no stable id → plain chip).
- */
-const CHIP_TERM: Record<string, { term: GlossaryTermId }> = {
-  "category:simple": { term: "weaponSimple" },
-  "category:martial": { term: "weaponMartial" },
-  "property:finesse": { term: "weaponFinesse" },
-  "property:light": { term: "weaponLight" },
-  "property:heavy": { term: "weaponHeavy" },
-  "property:reach": { term: "weaponReach" },
-  "property:two-handed": { term: "weaponTwoHanded" },
-  "property:versatile": { term: "weaponVersatile" },
-  "property:thrown": { term: "weaponThrown" },
-  "property:ammunition": { term: "weaponAmmunition" },
-  "property:loading": { term: "weaponLoading" },
-  "mastery:cleave": { term: "masteryCleave" },
-  "mastery:graze": { term: "masteryGraze" },
-  "mastery:nick": { term: "masteryNick" },
-  "mastery:push": { term: "masteryPush" },
-  "mastery:sap": { term: "masterySap" },
-  "mastery:slow": { term: "masterySlow" },
-  "mastery:topple": { term: "masteryTopple" },
-  "mastery:vex": { term: "masteryVex" },
-};
 
 /** One per-surface extra facts row (inventory weight / value / enchant). */
 export interface WeaponExtraFact {
@@ -71,10 +43,10 @@ export interface WeaponExtraFact {
  *  rubric is the term name WITHOUT the per-weapon parenthetical ("Thrown", not
  *  "Thrown (Range 20/60)") — the numbers stay on the visible chip. */
 function WeaponChip({ chip }: { chip: WeaponChipVM }) {
-  const entry = chip.id ? CHIP_TERM[`${chip.kind}:${chip.id}`] : undefined;
-  if (!entry) return chip.label;
+  const term = weaponChipTerm(chip);
+  if (!term) return chip.label;
   return (
-    <GlossaryTip term={entry.term} rubric={chip.label.replace(/\s*\(.*\)\s*$/, "")}>
+    <GlossaryTip term={term} rubric={chip.label.replace(/\s*\(.*\)\s*$/, "")}>
       {chip.label}
     </GlossaryTip>
   );
