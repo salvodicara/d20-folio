@@ -54,7 +54,7 @@ Which build: rows assume a player who turned the new UI on in Settings. Two thin
 | Short and long rest, rest re-pick of grant bundles, pass time                       | present |                                                                               |
 | Damage, heal, temp HP, hit dice, inspiration, conditions, exhaustion, concentration | present |                                                                               |
 | Death saves                                                                         | partial | Rolled only; pips cannot be set or cleared by hand                            |
-| Max-HP reduction and restore; falling preset                                        | missing |                                                                               |
+| Max-HP reduction and restore; falling preset                                        | present |                                                                               |
 | Activatable features (Rage, Bladesong…)                                             | partial | Switched on only from their action row; one with no action may be unreachable |
 | Cover; initiative advantage override                                                | missing |                                                                               |
 | Wish follow-up                                                                      | partial | The note only; no duplicate-a-spell or Wish Stress buttons                    |

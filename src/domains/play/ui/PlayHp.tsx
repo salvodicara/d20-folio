@@ -200,6 +200,29 @@ export function PlayHp({
           {t("combat.heal")}
         </Button>
       </div>
+      {/* The classic popover's «Max HP −» (a life drain such as Harm, back on a Long
+          Rest) takes the typed amount off the maximum; «Restore» gives it back. */}
+      {!fall && (
+        <div className="f-acts f-ask">
+          <Button
+            kind="quiet"
+            title={t("combat.reduceMaxHpHint")}
+            disabled={!amount || hp.dead}
+            onClick={() => {
+              if (!amount) return;
+              hp.reduceMax(amount);
+              onClose();
+            }}
+          >
+            {t("combat.reduceMaxHp")}
+          </Button>
+          {hp.maxReduction > 0 && (
+            <Button kind="quiet" onClick={() => hp.restoreMax()}>
+              {t("combat.restoreMaxHp", { amount: hp.maxReduction })}
+            </Button>
+          )}
+        </div>
+      )}
       {lines.length > 0 && (
         <p className="f-note f-ask" data-c="ini" role="status">
           {lines.join(" ")}
