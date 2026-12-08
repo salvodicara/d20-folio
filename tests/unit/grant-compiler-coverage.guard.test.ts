@@ -83,7 +83,6 @@ const NOT_COMPILED_YET = {
     "rule",
     "context: a passive change to a summoned creature, not the character",
   ],
-  "copy-to-2nd-target": ["rule", "grammar: a prose record per source"],
   "cunning-strike-option": [
     "activity",
     "a Sneak Attack rider paid by giving up damage dice",
