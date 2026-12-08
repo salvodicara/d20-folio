@@ -17,6 +17,9 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import { highlightRulesText } from "@/components/shared/highlightRulesText";
+import { InlineMarkdown } from "@/components/shared/InlineMarkdown";
+import { signed } from "@/domains/creation/creation-view";
 import type { PlayInventoryView, PlayItem } from "@/domains/play/play-inventory-view";
 import {
   adjustCoins,
@@ -51,20 +54,68 @@ export function PlayItemPane({
 }) {
   const { t } = useTranslation();
   const { list, idx } = item.source;
-  const facts = [
-    line,
-    item.weight > 0
-      ? t("play.inv.weightEach", { weight: formatWeight(item.weight, locale) })
-      : null,
-    item.cost
-      ? t("play.inv.costEach", {
-          cost: t(`equipment.coinAmount.${item.cost.unit}`, {
-            amount: item.cost.amount,
-          }),
-        })
-      : null,
+  const { attack } = item;
+  // A weapon's attack has its own rows; anything else keeps its one line (Armor Class,
+  // healing, charges) as the pane's headline.
+  const headline = [
+    attack ? null : line,
     item.stealthDisadvantage ? t("play.inv.stealth") : null,
   ].filter(Boolean);
+  // «l'uno» only when there are several
+  const several = item.quantity > 1;
+  const damageOf = (dice: string) =>
+    attack ? `${dice} ${t(`srd.damage_${attack.damageType}`)}` : dice;
+  const facts: [label: string, value: string][] = [];
+  if (item.magic) {
+    // D&D Beyond's «Wondrous item, uncommon (requires attunement)»
+    facts.push([
+      t("magicItems.type"),
+      [
+        t(`magicItems.type_${item.magic.type}`),
+        item.magic.rarity ? t(`magicItems.rarity_${item.magic.rarity}`) : null,
+        item.attune ? t("magicItems.attunementRequired") : null,
+      ]
+        .filter(Boolean)
+        .join(" · "),
+    ]);
+  }
+  if (attack) {
+    facts.push([
+      t("play.inv.toHit"),
+      [signed(attack.toHit), attack.proficient ? null : t("equipment.unproficient")]
+        .filter(Boolean)
+        .join(" · "),
+    ]);
+    if (attack.twoHanded) {
+      facts.push(
+        [t("equipment.damageOneHanded"), damageOf(attack.damage)],
+        [t("equipment.damageTwoHanded"), damageOf(attack.twoHanded)]
+      );
+    } else {
+      facts.push([t("equipment.damage"), damageOf(attack.damage)]);
+    }
+    if (attack.range) facts.push([t("spells.range"), attack.range]);
+    const properties = [attack.category, ...attack.properties].filter(Boolean);
+    if (properties.length > 0) {
+      facts.push([t("equipment.properties"), properties.join(", ")]);
+    }
+    if (attack.mastery.length > 0) {
+      facts.push([t("play.hit.mastery"), attack.mastery.join(", ")]);
+    }
+  }
+  if (item.weight > 0) {
+    const weight = formatWeight(item.weight, locale);
+    facts.push([
+      t("equipment.weight"),
+      several ? t("play.inv.weightEach", { weight }) : weight,
+    ]);
+  }
+  if (item.cost) {
+    const cost = t(`equipment.coinAmount.${item.cost.unit}`, {
+      amount: item.cost.amount,
+    });
+    facts.push([t("equipment.cost"), several ? t("play.inv.costEach", { cost }) : cost]);
+  }
   return (
     <Dialog
       open
@@ -75,7 +126,8 @@ export function PlayItemPane({
       actions={
         readonly ? undefined : (
           <Button
-            kind="ghost"
+            kind="quiet"
+            icon="u-delete"
             onClick={() => {
               deleteItem(list, idx, item.name, t);
               onClose();
@@ -87,8 +139,17 @@ export function PlayItemPane({
       }
     >
       <div className="f-stack">
-        {facts.length > 0 && <p className="f-help">{facts.join(" · ")}</p>}
-        {item.notes && <p className="f-item-notes">{item.notes}</p>}
+        {headline.length > 0 && <p className="f-help">{headline.join(" · ")}</p>}
+        {facts.length > 0 && (
+          <dl className="f-facts">
+            {facts.map(([label, value]) => (
+              <div key={label}>
+                <dt className="f-lbl">{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
         <div className="f-field">
           <span className="f-lbl">{t("common.quantity")}</span>
           {readonly ? (
@@ -118,6 +179,16 @@ export function PlayItemPane({
         {item.attune && !readonly && (
           <PlayAttuneRow attune={item.attune} name={item.name} locale={locale} />
         )}
+        {/* the rules text last, under the controls: a long magic item never pushes
+            them off a phone */}
+        {item.description && (
+          <InlineMarkdown
+            text={item.description}
+            className="f-cmp-prose"
+            highlight={highlightRulesText(locale, { tappable: true })}
+          />
+        )}
+        {item.notes && <p className="f-item-notes">{item.notes}</p>}
       </div>
     </Dialog>
   );

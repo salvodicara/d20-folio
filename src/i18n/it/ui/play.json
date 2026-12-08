@@ -214,7 +214,8 @@
       "optional": "Facoltativo",
       "customNumber": "Scrivi un numero, come 2 o 0,5.",
       "customAdd": "Aggiungi all'inventario",
-      "costEach": "{{cost}} l'uno"
+      "costEach": "{{cost}} l'uno",
+      "toHit": "Per colpire"
     },
     "tray": {
       "ifAtOrBelow": "Se ha {{max}} punti ferita o meno: {{then}}.",

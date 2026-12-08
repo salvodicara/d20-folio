@@ -7,6 +7,8 @@
  * list has its use (a potion, a charged item's spells), that action's id for «Usa».
  * Weights stay raw (pounds); the screen formats them.
  */
+import { getMagicItem } from "@/data/magic-items";
+import type { MagicItemRarity, MagicItemType } from "@/data/types";
 import { hasSrd, localizeSrd } from "@/i18n/resolver";
 import {
   attunables,
@@ -48,8 +50,14 @@ export interface PlayItem {
   /** What one costs, in its own coin (the catalogue's list price, or a homebrew
    *  item's own); null when it has none. */
   cost: CostVM | null;
-  /** A homebrew item's own notes (a catalogue item's text stays in the Compendium). */
+  /** A homebrew item's own notes, as written. */
   notes?: string;
+  /** A catalogue item's own rules text (Markdown), for the item pane (#1479). */
+  description?: string;
+  /** A weapon's attack, for the item pane (D&D Beyond's weapon details, #1479). */
+  attack?: PlayWeaponAttack;
+  /** A magic item's type and rarity, for the item pane's «Tipo» line. */
+  magic?: { type: MagicItemType; rarity: MagicItemRarity | null };
   line: ItemLine;
   stealthDisadvantage: boolean;
   needsAttunement: boolean;
@@ -65,6 +73,25 @@ export interface PlayItem {
   scroll?: { index: number; spellId: string | null; spellName: string | null };
   /** The catalogue entry's painted icon; a homebrew item has none. */
   art: { kind: "equipment" | "item"; id: string } | null;
+}
+
+export interface PlayWeaponAttack {
+  toHit: number;
+  /** Whether the character is trained with it (an untrained weapon adds no bonus). */
+  proficient: boolean;
+  /** One-handed damage, the modifier folded in ("1d8+3"). */
+  damage: string;
+  /** A Versatile weapon's two-handed damage, else null. */
+  twoHanded: string | null;
+  damageType: DamageType;
+  /** Localized reach or range ("1,5 m", "24/96 m"), or null. */
+  range: string | null;
+  /** Localized category ("Marziale"), or null. */
+  category: string | null;
+  /** Localized properties, as printed on the weapon. */
+  properties: string[];
+  /** The masteries the character owns for it. */
+  mastery: string[];
 }
 
 export interface PlayAttune {
@@ -157,6 +184,8 @@ export function playInventoryView(doc: CharacterDoc, locale: Locale): PlayInvent
       type: w.damageType,
     },
     stealthDisadvantage: false,
+    ...prose(w),
+    attack: weaponAttack(w),
     art: w.isCustom ? null : { kind: "equipment", id: w.id },
     ...attuneOf(weaponKey(w.idx)),
     useActionId: null,
@@ -189,7 +218,10 @@ export function playInventoryView(doc: CharacterDoc, locale: Locale): PlayInvent
     quantity: i.quantity,
     weight: i.weight,
     cost: i.cost,
-    ...(i.isCustom && i.description ? { notes: i.description } : {}),
+    ...prose(i),
+    ...(i.magicItemType
+      ? { magic: { type: i.magicItemType, rarity: getMagicItem(i.id)?.rarity ?? null } }
+      : {}),
     line: i.armorAc
       ? i.armorAc.category === "shield"
         ? { kind: "ac-bonus", bonus: i.armorAc.base }
@@ -229,6 +261,32 @@ export function playInventoryView(doc: CharacterDoc, locale: Locale): PlayInvent
       { kind: "attuned" as const, items: attuned },
       { kind: "pack" as const, items: pack },
     ].filter((g) => g.items.length > 0),
+  };
+}
+
+/** A homebrew item's text is its notes, as written; a catalogue item's is rules text. */
+function prose(row: {
+  isCustom: boolean;
+  description: string;
+}): Pick<PlayItem, "notes" | "description"> {
+  if (!row.description) return {};
+  return row.isCustom ? { notes: row.description } : { description: row.description };
+}
+
+function weaponAttack(w: WeaponRowVM): PlayWeaponAttack {
+  const chips = (kind: "category" | "property" | "mastery") =>
+    w.facts.chips.filter((c) => c.kind === kind).map((c) => c.label);
+  return {
+    toHit: w.facts.attackBonus,
+    proficient: w.isProficient,
+    // the row's own dice, with a true minus
+    damage: signedDice(w.damageDie, w.damageMod),
+    twoHanded: w.versatileDie ? signedDice(w.versatileDie, w.damageMod) : null,
+    damageType: w.damageType,
+    range: w.facts.range,
+    category: chips("category")[0] ?? null,
+    properties: chips("property"),
+    mastery: chips("mastery"),
   };
 }
 

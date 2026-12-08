@@ -96,6 +96,104 @@ describe("the item pane", () => {
     expect(screen.queryByRole("button", { name: /^Equip/ })).toBeNull();
   });
 
+  it("a weapon shows its attack: to hit, damage, range and properties (#1479)", () => {
+    render(
+      <PlayItemPane
+        item={itemNamed(/rapier/i)}
+        line="1d8+3 Piercing"
+        locale="en"
+        readonly
+        onClose={() => undefined}
+      />
+    );
+    const fact = (label: string) =>
+      screen.getByText(label, { selector: "dt" }).nextElementSibling?.textContent;
+    expect(fact("To hit")).toBe("+3 · Untrained");
+    expect(fact("Damage")).toBe("1d8+3 Piercing");
+    expect(fact("Range")).toBe("5 ft");
+    expect(fact("Properties")).toBe("Martial, Finesse");
+    expect(fact("Weight")).toBe("2 lb");
+    expect(fact("Cost")).toBe("25 gp");
+    expect(screen.getByText(/^A slender thrusting sword/)).toBeTruthy();
+  });
+
+  it("a versatile weapon names both damages", () => {
+    render(
+      <PlayItemPane
+        item={itemNamed(/quarterstaff/i)}
+        line={null}
+        locale="en"
+        readonly
+        onClose={() => undefined}
+      />
+    );
+    const fact = (label: string) =>
+      screen.getByText(label, { selector: "dt" }).nextElementSibling?.textContent;
+    expect(fact("Damage (one-handed)")).toBe("1d6−1 Bludgeoning");
+    expect(fact("Damage (two-handed)")).toBe("1d8−1 Bludgeoning");
+  });
+
+  it("a catalogue item shows its rules text, a read-only sheet too", () => {
+    render(
+      <PlayItemPane
+        item={itemNamed(/torch/i)}
+        line={null}
+        locale="en"
+        readonly
+        onClose={() => undefined}
+      />
+    );
+    // its rules terms are tappable, so the sentence spans several nodes
+    expect(
+      screen.getByText(
+        (_, el) => el?.tagName === "P" && /^Burns for 1 hour/.test(el.textContent)
+      )
+    ).toBeTruthy();
+  });
+
+  it("a magic item says its type, rarity and that it takes attunement", () => {
+    const doc = live();
+    useCharacterStore.setState({
+      character: {
+        ...doc,
+        character: {
+          ...doc.character,
+          equipment: [
+            { srdId: "brooch-of-shielding", instanceId: "brooch", quantity: 1 },
+          ],
+        },
+      },
+    });
+    render(
+      <PlayItemPane
+        item={itemNamed(/brooch/i)}
+        line={null}
+        locale="en"
+        readonly
+        onClose={() => undefined}
+      />
+    );
+    expect(
+      screen.getByText("Type", { selector: "dt" }).nextElementSibling?.textContent
+    ).toBe("Wondrous · Uncommon · Requires attunement");
+  });
+
+  it("removing is the quiet red action, last", () => {
+    render(
+      <PlayItemPane
+        item={itemNamed(/torch/i)}
+        line={null}
+        locale="en"
+        readonly={false}
+        onClose={() => undefined}
+      />
+    );
+    const remove = screen.getByRole("button", { name: "Remove from inventory" });
+    // DESIGN.md's button table: a quiet action reads red when it carries the trash icon
+    expect(remove.dataset.kind).toBe("quiet");
+    expect(remove.querySelector('use[href$="#u-delete"]')).toBeTruthy();
+  });
+
   it("removes the item and closes; undo brings it back", () => {
     const onClose = vi.fn();
     render(
@@ -144,7 +242,7 @@ describe("the item pane", () => {
               custom: true,
               name: "Lucky stone",
               description: "Warm to the touch.",
-              quantity: 1,
+              quantity: 2,
               mechanics: { weight: 0.5, price: "25 GP" },
               instanceId: "4b7e1c62-3f0a-4c7e-9d11-2a6f5b8e9c01",
             },
@@ -161,7 +259,11 @@ describe("the item pane", () => {
         onClose={() => undefined}
       />
     );
-    expect(screen.getByText("0.5 lb each · 25 gp each")).toBeTruthy();
+    // two of them: the weight and the cost are each one's
+    const fact = (label: string) =>
+      screen.getByText(label, { selector: "dt" }).nextElementSibling?.textContent;
+    expect(fact("Weight")).toBe("0.5 lb each");
+    expect(fact("Cost")).toBe("25 gp each");
     expect(screen.getByText("Warm to the touch.")).toBeTruthy();
   });
 });

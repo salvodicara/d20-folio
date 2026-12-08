@@ -214,7 +214,8 @@
       "optional": "Optional",
       "customNumber": "Write a number, such as 2 or 0.5.",
       "customAdd": "Add to inventory",
-      "costEach": "{{cost}} each"
+      "costEach": "{{cost}} each",
+      "toHit": "To hit"
     },
     "tray": {
       "ifAtOrBelow": "With {{max}} Hit Points or fewer: {{then}}.",
