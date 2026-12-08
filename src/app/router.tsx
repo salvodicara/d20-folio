@@ -106,14 +106,14 @@ const SharedCharacterView = lazy(() =>
 // The route tree for one interface (#1233): `NEW_UI` is this page load's choice
 // (`useNewUi`), not a build constant, so every build ships both interfaces. The new
 // screens stay lazy chunks; the tree is built once per choice.
-// `NEW_CAMPAIGN`: the campaign hub, its member sheet and the campaign list follow the new
-// interface only on the VITE_NEW_UI build until they reach parity (Coordinator,
-// 2026-11-23): with the player's toggle they stay classic, the same for everyone.
+// One switch (coordinator, 2026-12-07): the campaign list, the campaign, its member sheet
+// and the invite link follow the same choice as every other screen, so a player never
+// meets a mix of the two interfaces.
 // Exported for the per-interface route test; the router module is never hot-swapped.
 // eslint-disable-next-line react-refresh/only-export-components
-export function buildRouter(NEW_UI: boolean, NEW_CAMPAIGN: boolean) {
+export function buildRouter(NEW_UI: boolean) {
   // The new campaign page replaces the old hub when the new interface is on.
-  const CampaignScreen = NEW_CAMPAIGN
+  const CampaignScreen = NEW_UI
     ? lazy(() =>
         import("@/domains/campaign/ui/CampaignScreen").then((m) => ({
           default: m.CampaignScreen,
@@ -147,7 +147,7 @@ export function buildRouter(NEW_UI: boolean, NEW_CAMPAIGN: boolean) {
     : null;
 
   // The new campaign list and settings replace the old pages in the same build.
-  const CampaignsScreen = NEW_CAMPAIGN
+  const CampaignsScreen = NEW_UI
     ? lazy(() =>
         import("@/domains/campaign/ui/CampaignsScreen").then((m) => ({
           default: m.CampaignsScreen,
@@ -163,7 +163,7 @@ export function buildRouter(NEW_UI: boolean, NEW_CAMPAIGN: boolean) {
     : null;
 
   // The invite link, the new legal page and the unknown page, in the same build.
-  const JoinScreen = NEW_CAMPAIGN
+  const JoinScreen = NEW_UI
     ? lazy(() =>
         import("@/domains/campaign/ui/JoinScreen").then((m) => ({
           default: m.JoinScreen,
@@ -193,7 +193,7 @@ export function buildRouter(NEW_UI: boolean, NEW_CAMPAIGN: boolean) {
     : null;
 
   // The DM's read-only view of a party member, on the new Play sheet.
-  const MemberSheetScreen = NEW_CAMPAIGN
+  const MemberSheetScreen = NEW_UI
     ? lazy(() =>
         import("@/domains/campaign/ui/MemberSheetScreen").then((m) => ({
           default: m.MemberSheetScreen,
@@ -438,11 +438,11 @@ export function buildRouter(NEW_UI: boolean, NEW_CAMPAIGN: boolean) {
  *  it (the /ui stories page): its lazy screens never resolved and the page stayed blank. */
 const routers = new Map<string, ReturnType<typeof buildRouter>>();
 // eslint-disable-next-line react-refresh/only-export-components
-export function routerFor(newUi: boolean, newCampaign: boolean) {
-  const key = `${newUi}-${newCampaign}`;
+export function routerFor(newUi: boolean) {
+  const key = String(newUi);
   let router = routers.get(key);
   if (!router) {
-    router = buildRouter(newUi, newCampaign);
+    router = buildRouter(newUi);
     routers.set(key, router);
   }
   return router;
@@ -450,9 +450,7 @@ export function routerFor(newUi: boolean, newCampaign: boolean) {
 
 export function AppRouter() {
   const newUi = useNewUi();
-  // The campaign screens are not at parity yet: new only on the VITE_NEW_UI build.
-  const newCampaign = newUi && import.meta.env.VITE_NEW_UI === "1";
-  const router = routerFor(newUi, newCampaign);
+  const router = routerFor(newUi);
   // A router kept from an earlier choice (a sign-out, then a sign-in) may still hold the
   // address it last showed: bring it to the address the browser shows now.
   useLayoutEffect(() => {
@@ -466,7 +464,7 @@ export function AppRouter() {
     <>
       {/* Keyed per interface: RouterProvider keeps the first router's state, so a new
           route tree (the profile's choice arriving, a sign-out) must remount it. */}
-      <RouterProvider key={`${newUi}-${newCampaign}`} router={router} />
+      <RouterProvider key={String(newUi)} router={router} />
       {/* Global overlays — store-driven, no router context needed, so they sit
           beside the provider (lifted out of the old router body in the data-router
           swap). */}

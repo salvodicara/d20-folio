@@ -105,3 +105,18 @@ describe("the stored opt-in, as the profile reads it", () => {
     }
   });
 });
+
+describe("the switch is the admins' until the go/no-go", () => {
+  it("a player already opted in keeps the new interface, admin or not", () => {
+    // the choice reads only the stored opt-in: the admin rule hides the switch, it
+    // never takes the new interface away from a player who chose it
+    expect(chooseNewUi({ forced: false, override: null, optedIn: true })).toBe(true);
+  });
+
+  it("a player who has not opted in gets the classic interface", () => {
+    expect(chooseNewUi({ forced: false, override: null, optedIn: undefined })).toBe(
+      false
+    );
+    expect(chooseNewUi({ forced: false, override: null, optedIn: false })).toBe(false);
+  });
+});
