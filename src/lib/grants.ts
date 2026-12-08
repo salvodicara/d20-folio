@@ -2642,7 +2642,6 @@ export function evaluateGrants(
   const startOfTurnRegen: AggregatedGrants["startOfTurnRegen"][number][] = [];
   const onCritMovement: AggregatedGrants["onCritMovement"][number][] = [];
   const replaceAttackWithCast: AggregatedGrants["replaceAttackWithCast"][number][] = [];
-  const unarmedStrikeDice: AggregatedGrants["unarmedStrikeDice"][number][] = [];
   const weaponReachBonuses: AggregatedGrants["weaponReachBonuses"][number][] = [];
   const spellSlotTrackerRecoveries: AggregatedGrants["spellSlotTrackerRecoveries"][number][] =
     [];
@@ -3002,13 +3001,7 @@ export function evaluateGrants(
         });
         break;
       case "unarmed-strike-die":
-        unarmedStrikeDice.push({
-          die: g.die,
-          ...(g.attackAbility ? { attackAbility: g.attackAbility } : {}),
-          ...(g.damageAbility ? { damageAbility: g.damageAbility } : {}),
-          damageType: g.damageType,
-          sourceId,
-        });
+        pushClauses(g, gref, activeKey);
         break;
       case "weapon-reach-bonus":
         weaponReachBonuses.push({
@@ -4066,7 +4059,7 @@ export function evaluateGrants(
     startOfTurnRegen,
     onCritMovement,
     replaceAttackWithCast,
-    unarmedStrikeDice,
+    unarmedStrikeDice: clauses.unarmedStrikeDice,
     weaponReachBonuses,
     spellSlotTrackerRecoveries,
     initiativeTrackerTopUps,
