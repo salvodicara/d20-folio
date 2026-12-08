@@ -151,7 +151,10 @@ describe("the targets, grouped", () => {
       />
     );
     const group = screen.getByRole("group", { name: "On whom?" });
-    const names = [...group.querySelectorAll("button")].map((b) => b.textContent);
+    // the chip's name (its AC suffix is aria-hidden, #1500)
+    const names = [...group.querySelectorAll("button")].map(
+      (b) => b.firstChild?.textContent
+    );
     expect(names).toEqual(["Ana", "Bo", "Wolf", "Orc"]);
     expect(screen.getByText("Heroes")).toBeInTheDocument();
     expect(screen.getByText("Allies")).toBeInTheDocument();
