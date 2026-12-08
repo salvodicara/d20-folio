@@ -1,10 +1,11 @@
 /**
- * «Gestisci incantesimi» on the Play screen: the levelled spells a prepared caster
- * chooses among, by level, each a choice that flips prepared (`togglePrepared`, the
- * one rule), with how many are prepared against the most. A spell a subclass always
- * prepares stays on and says so; going over the limit is allowed and noted.
+ * «Gestisci incantesimi» on the Play screen, for every character (D&D Beyond's
+ * «Manage Spells»): the levelled spells a prepared caster chooses among, by level,
+ * each a choice that flips prepared (`togglePrepared`, the one rule), with how many
+ * are prepared against the most; every spell on the sheet, each removable with undo
+ * (a spell a subclass always prepares stays); and the spells to add.
  */
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import {
@@ -13,7 +14,7 @@ import {
   type LongRestChange,
 } from "@/domains/play/long-rest-change";
 
-import { prepareList } from "@/domains/play/play-spells-view";
+import { knownSpells, prepareList } from "@/domains/play/play-spells-view";
 import { ActionGlyph } from "@/domains/play/ui/ActionIcon";
 import { PlayCantripSwap } from "@/domains/play/ui/PlayCantripSwap";
 import { PlayFormSwap } from "@/domains/play/ui/PlayFormSwap";
@@ -22,6 +23,7 @@ import { SpellArt } from "@/domains/spells/ui/SpellArt";
 import type { Locale } from "@/lib/locale";
 import { setViaClass, togglePrepared } from "@/lib/play/spell-prep";
 import { useCharacterStore } from "@/stores/characterStore";
+import { registerUndoableToast } from "@/stores/undoStore";
 import type { CharacterDoc } from "@/types/character";
 import { Button, Chip, Choice, Dialog, Tabs } from "@/ui";
 
@@ -54,13 +56,19 @@ export function PlayPrepare({
     ...(afterLongRest ? { afterLongRest } : {}),
   });
   const sections = title === "play.rest.afterTitle";
-  const [tab, setTab] = useState<"prepared" | "add">("prepared");
+  const known = canAdd ? knownSpells(doc, locale) : [];
+  // a character who prepares nothing opens on its spells, or on «Aggiungi» with none
+  const [tab, setTab] = useState<"prepared" | "mine" | "add">(
+    list.prepares || !canAdd ? "prepared" : known.length > 0 ? "mine" : "add"
+  );
   // the homebrew spell form is open: its own add and back are the only way on
   const [customOpen, setCustomOpen] = useState(false);
   // each spell's level line and effect tag, as the spell picks show them
   const pick = new Map(
     spellPickRows(
-      list.levels.flatMap((g) => g.spells.flatMap((x) => (x.spellId ? [x.spellId] : []))),
+      [...list.levels, ...known].flatMap((g) =>
+        g.spells.flatMap((x) => (x.spellId ? [x.spellId] : []))
+      ),
       locale
     ).map((r) => [
       r.id,
@@ -90,6 +98,34 @@ export function PlayPrepare({
     for (const idx of [...start, ...preparedNow])
       if (start.has(idx) !== preparedNow.has(idx)) flip(idx);
     onClose();
+  };
+  // the list keeps the focus when the row it was on goes
+  const mineRef = useRef<HTMLDivElement>(null);
+  // the classic sheet's delete: the spell leaves the list; undo puts it back in place
+  const remove = (idx: number, name: string) => {
+    mineRef.current?.focus({ preventScroll: true });
+    registerUndoableToast(
+      { message: t("play.spells.removedToast", { name }) },
+      () => {
+        const store = useCharacterStore.getState();
+        const cur = store.character;
+        const removed = cur?.character.spells[idx];
+        if (!cur || !removed) return null;
+        const spells = [...cur.character.spells];
+        spells.splice(idx, 1);
+        store.setCharacter({ ...cur, character: { ...cur.character, spells } });
+        return () => {
+          const now = useCharacterStore.getState().character;
+          if (!now) return;
+          const back = [...now.character.spells];
+          back.splice(idx, 0, removed);
+          useCharacterStore
+            .getState()
+            .setCharacter({ ...now, character: { ...now.character, spells: back } });
+        };
+      },
+      { turnScoped: false }
+    );
   };
   const via = (idx: number, classId: string) => {
     const store = useCharacterStore.getState();
@@ -123,8 +159,11 @@ export function PlayPrepare({
         <Tabs
           label={t("play.spells.manage")}
           items={[
-            { id: "prepared", label: t("create.screen.preparedSpells") },
-            { id: "add", label: t("common.add") },
+            ...(list.prepares
+              ? [{ id: "prepared" as const, label: t("play.spells.tabPrepared") }]
+              : []),
+            { id: "mine" as const, label: t("play.spells.mine") },
+            { id: "add" as const, label: t("common.add") },
           ]}
           value={tab}
           onChange={(next) => {
@@ -135,11 +174,68 @@ export function PlayPrepare({
       )}
       {tab === "add" ? (
         <PlayAddSpell locale={locale} onCustomChange={setCustomOpen} />
+      ) : tab === "mine" ? (
+        mineList()
       ) : (
         preparedList()
       )}
     </Dialog>
   );
+
+  function mineList() {
+    if (known.length === 0)
+      return <p className="f-quiet">{t("play.spells.emptyTitle")}</p>;
+    return (
+      <div ref={mineRef} className="f-add-list" tabIndex={-1}>
+        {known.map(({ level, spells }) => (
+          <div key={level} className="f-ask">
+            <span className="f-lbl">
+              {level === 0 ? t("spells.cantrips") : t("spells.level", { level })}
+            </span>
+            {spells.map((s) => (
+              <div key={s.idx} className="f-act f-add-row">
+                <span className="f-act-slot" data-painted="" aria-hidden="true">
+                  {s.spellId && s.school ? (
+                    <SpellArt id={s.spellId} school={s.school} size="fill" />
+                  ) : (
+                    <ActionGlyph icon={{ kind: "spell" }} />
+                  )}
+                </span>
+                <span className="f-row-main">
+                  <span className="f-row-t">{s.name}</span>
+                  {/* why it stays reads as a fact of the spell, as on «Preparati» */}
+                  <span className="f-row-s">
+                    {[
+                      pick.get(s.spellId ?? "")?.levelLine ??
+                        (level === 0
+                          ? t("spells.cantrip")
+                          : t("spells.level", { level })),
+                      s.kept === "always"
+                        ? t("play.spells.always")
+                        : s.kept === "feature"
+                          ? t("play.spells.fromFeature")
+                          : null,
+                    ]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  </span>
+                </span>
+                {!s.kept && (
+                  <Button
+                    kind="quiet"
+                    aria-label={`${t("common.remove")}: ${s.name}`}
+                    onClick={() => remove(s.idx, s.name)}
+                  >
+                    {t("common.remove")}
+                  </Button>
+                )}
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    );
+  }
 
   function preparedList() {
     return (
@@ -172,7 +268,7 @@ export function PlayPrepare({
             <span className="f-lbl">{t("spells.level", { level })}</span>
             <div className="f-choices">
               {spells.map((s) => (
-                <div key={s.idx} className="f-prep">
+                <div key={s.idx} className="f-prep" data-always={s.always || undefined}>
                   <Choice
                     on={s.prepared}
                     disabled={s.always || !canFlip(s.idx)}

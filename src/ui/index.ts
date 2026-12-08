@@ -8,6 +8,7 @@ export { Button } from "./Button";
 export { Chip } from "./Chip";
 export { Choice } from "./Choice";
 export { Dialog } from "./Dialog";
+export { useTopDialog } from "./dialog-stack";
 export { Field } from "./Field";
 export { Filters } from "./Filters";
 export { HpRing } from "./HpRing";

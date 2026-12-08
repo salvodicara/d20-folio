@@ -1,6 +1,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { PanelHeader, type PanelColor } from "./Panel";
 import { Icon } from "./Icon";
+import { popDialog, pushDialog } from "./dialog-stack";
 
 /** A modal: centred on laptop, a bottom sheet on phone. Uses the native <dialog> (focus trap, Esc, backdrop). */
 export function Dialog({
@@ -31,6 +32,10 @@ export function Dialog({
       d.querySelector<HTMLElement>("[data-autofocus]")?.focus();
     }
     if (!open && d.open) d.close();
+    // while open, the toasts are drawn inside it (the page under it is inert)
+    if (open) pushDialog(d);
+    else popDialog(d);
+    return () => popDialog(d);
   }, [open]);
   // A phone's keyboard covers the bottom of the screen; the sheet rises above it (the
   // pattern every mobile bottom sheet follows) and the field typed in scrolls into the

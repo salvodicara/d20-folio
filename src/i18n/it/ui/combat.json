@@ -398,6 +398,7 @@
     "riderInfoAria": "Informazioni su {{rider}}",
     "blockedReasonStunned": "Stordito",
     "blockedReasonNoUses": "Nessun uso rimasto",
+    "blockedReasonNoSlot": "Nessuno slot: serve uno slot o un lancio gratuito",
     "blockedReasonNoConcentration": "Non puoi concentrarti",
     "blockedReasonSpellcasting": "Uno stato attivo impedisce di lanciare incantesimi",
     "blockedReasonHeavyArmor": "L'armatura pesante impedisce questo stato",
