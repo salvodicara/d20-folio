@@ -189,6 +189,14 @@ export interface DefenseNoteClauseRule {
   description?: LocaleText;
 }
 
+/** The source lets an effect reach a second target (its text is the evaluator's). */
+export interface CopyToTargetClauseRule {
+  op: "clause";
+  target: "spell-cast:copy-to-2nd-target";
+  copyId: string;
+  appliesToFeature?: string;
+}
+
 /** One spell's damage die grows (the largest `toDie` wins per spell). */
 export interface SpellDieAugmentClauseRule {
   op: "clause";
@@ -242,6 +250,7 @@ export type RollClauseRule =
   | FormCastingClauseRule
   | ZeroHpFloorClauseRule
   | DefenseNoteClauseRule
+  | CopyToTargetClauseRule
   | SpellDieAugmentClauseRule
   | CantripDamageClauseRule
   | CantripRangeClauseRule
@@ -282,6 +291,7 @@ type RollGrant = GrantOf<
   | "form-casting"
   | "zero-hp-floor"
   | "defense-note"
+  | "copy-to-2nd-target"
   | "spell-die-augment"
   | "cantrip-damage-bonus"
   | "cantrip-range-bonus"
@@ -457,6 +467,15 @@ export function compileRollGrant(
       ];
     case "defense-note":
       return [{ op: "clause", target: "defense:note", ...textOf(grant.description) }];
+    case "copy-to-2nd-target":
+      return [
+        {
+          op: "clause",
+          target: "spell-cast:copy-to-2nd-target",
+          copyId: grant.copyId,
+          ...(grant.appliesToFeature ? { appliesToFeature: grant.appliesToFeature } : {}),
+        },
+      ];
     case "zero-hp-floor":
       return [
         {
@@ -603,6 +622,12 @@ export interface ZeroHpFloorRow {
   activeKey: string;
   hitPoints: number;
 }
+export interface CopyToTargetRow<Text> {
+  sourceId: string;
+  copyId: string;
+  appliesToFeature?: string;
+  effect: Text;
+}
 export type DieModifierRow = { sourceId: string } & Omit<
   DieModifierClauseRule,
   "op" | "target"
@@ -644,6 +669,8 @@ export interface RollRows<Text> {
   zeroHpFloors: ZeroHpFloorRow[];
   /** The defense notes, with their source and state. */
   defenseNotes: IncomingAttackRow<Text>[];
+  /** One row per source; `effect` is the clause's text. */
+  copyToTargets: CopyToTargetRow<Text>[];
   /** One row per spell: the largest die wins, in the place the spell first appeared. */
   spellDieAugments: Fields<SpellDieAugmentClauseRule>[];
   cantripDamageBonuses: Fields<CantripDamageClauseRule>[];
@@ -702,6 +729,7 @@ export function rollRows<Text>(
     formCasting: [],
     zeroHpFloors: [],
     defenseNotes: [],
+    copyToTargets: [],
     spellDieAugments: [],
     cantripDamageBonuses: [],
     cantripRangeBonuses: [],
@@ -730,6 +758,14 @@ export function rollRows<Text>(
     }
     if (key === "defense:note") {
       rows.defenseNotes.push({ sourceId, description, ...active });
+    } else if (what === "copy-to-2nd-target") {
+      const copy = clause as CopyToTargetClauseRule;
+      rows.copyToTargets.push({
+        sourceId,
+        copyId: copy.copyId,
+        ...(copy.appliesToFeature ? { appliesToFeature: copy.appliesToFeature } : {}),
+        effect: description,
+      });
     } else if (what === "zero-hp-floor") {
       if (whileActiveKey)
         rows.zeroHpFloors.push({
