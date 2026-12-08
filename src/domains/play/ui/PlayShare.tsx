@@ -3,8 +3,10 @@
  * Beyond's and Google Docs' share window: one link anyone can open read-only, created,
  * copied (or handed to the phone's share sheet) and revoked in one place. It runs the
  * classic sheet's own sharing write (`useShareCharacter`: the `shared` flag and its
- * public projection), so the link is the same on both sheets.
+ * public projection), so the link is the same on both sheets. The link IS the sheet's
+ * address, so turning sharing back on brings the same link back; the copy says so.
  */
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { copyWithToast, shareOrCopy } from "@/components/shared/copy-to-clipboard";
@@ -14,28 +16,42 @@ import { Button, Dialog, Field } from "@/ui";
 
 export function PlayShare({ onClose }: { onClose: () => void }) {
   const { t } = useTranslation();
-  const { shared, link, setShared } = useShareCharacter();
+  const { shared, link, setShared, pending } = useShareCharacter();
   const name = useCharacterStore((s) => s.character?.character.name ?? "");
-  // the phone's own share sheet, where there is one
+  const [revoking, setRevoking] = useState(false);
+  const [copied, setCopied] = useState(false);
+  // «Copiato» on the button for a moment: the toast can sit under a phone's sheet
+  useEffect(() => {
+    if (!copied) return;
+    const id = window.setTimeout(() => setCopied(false), 2000);
+    return () => window.clearTimeout(id);
+  }, [copied]);
+  // the phone's own share sheet, where there is one, leads (WhatsApp, Telegram…)
   const canShare =
     typeof (navigator as Navigator & { share?: unknown }).share === "function";
+  const copy = () => {
+    copyWithToast(link, t("share.linkCopied"));
+    setCopied(true);
+  };
+  const nativeShare = () =>
+    void shareOrCopy(link, {
+      title: t("share.shareTitle", { name }),
+      text: t("share.shareText", { name }),
+      copiedToast: t("share.linkCopied"),
+    });
   return (
     <Dialog
       open
       onClose={onClose}
       color="abi"
-      title={t("common.share")}
+      title={t("play.share.title", { name })}
       closeLabel={t("common.close")}
-      actions={
-        <Button kind="primary" onClick={onClose}>
-          {t("common.done")}
-        </Button>
-      }
+      actions={<Button onClick={onClose}>{t("common.done")}</Button>}
     >
-      <div className="f-stack">
-        {shared ? (
-          <>
-            <p className="f-help">{t("share.visibilityHint")}</p>
+      {shared ? (
+        <>
+          <div className="f-ask">
+            <p className="f-help">{t("play.share.on")}</p>
             <Field
               label={t("play.share.link")}
               readOnly
@@ -43,48 +59,67 @@ export function PlayShare({ onClose }: { onClose: () => void }) {
               onFocus={(e) => e.currentTarget.select()}
             />
             <div className="f-acts">
-              <Button
-                kind="primary"
-                icon="u-copy"
-                onClick={() => copyWithToast(link, t("share.linkCopied"))}
-              >
-                {t("share.copyLink")}
-              </Button>
               {canShare && (
-                <Button
-                  icon="u-link"
-                  onClick={() =>
-                    void shareOrCopy(link, {
-                      title: t("share.shareTitle", { name }),
-                      text: t("share.shareText", { name }),
-                      copiedToast: t("share.linkCopied"),
-                    })
-                  }
-                >
+                <Button kind="primary" onClick={nativeShare}>
                   {t("common.share")}
                 </Button>
               )}
+              <Button
+                kind={canShare ? "ghost" : "primary"}
+                icon={copied ? "u-check" : "u-copy"}
+                onClick={copy}
+              >
+                {t(copied ? "play.share.copied" : "share.copyLink")}
+              </Button>
             </div>
-            <div className="f-ask">
-              <p className="f-help">{t("play.share.revokeHelp")}</p>
+          </div>
+          {/* the danger is one step away from copying, as Google Docs keeps it */}
+          <div className="f-ask">
+            {revoking ? (
+              <>
+                <p className="f-help" role="alert">
+                  {t("play.share.revokeHelp")}
+                </p>
+                <div className="f-acts">
+                  <Button kind="ghost" onClick={() => setRevoking(false)}>
+                    {t("common.cancel")}
+                  </Button>
+                  <Button
+                    kind="danger"
+                    busy={pending}
+                    onClick={() => {
+                      setShared(false);
+                      setRevoking(false);
+                    }}
+                  >
+                    {t("play.share.revoke")}
+                  </Button>
+                </div>
+              </>
+            ) : (
               <div className="f-acts">
-                <Button kind="danger" onClick={() => setShared(false)}>
+                <Button kind="quiet" onClick={() => setRevoking(true)}>
                   {t("play.share.revoke")}
                 </Button>
               </div>
-            </div>
-          </>
-        ) : (
-          <>
-            <p className="f-help">{t("play.share.off")}</p>
-            <div className="f-acts">
-              <Button kind="primary" icon="u-link" onClick={() => setShared(true)}>
-                {t("play.share.create")}
-              </Button>
-            </div>
-          </>
-        )}
-      </div>
+            )}
+          </div>
+        </>
+      ) : (
+        <div className="f-ask">
+          <p className="f-help">{t("play.share.off")}</p>
+          <div className="f-acts">
+            <Button
+              kind="primary"
+              icon="u-link"
+              busy={pending}
+              onClick={() => setShared(true)}
+            >
+              {t("play.share.create")}
+            </Button>
+          </div>
+        </div>
+      )}
     </Dialog>
   );
 }
