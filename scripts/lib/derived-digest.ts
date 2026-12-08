@@ -175,6 +175,7 @@ export const SECTIONS = [
   "actions",
   "spells",
   "rolls",
+  "grants",
   "breakdowns",
   "other",
 ] as const;
@@ -232,6 +233,21 @@ const ROLL_ROWS = [
   "cantripRangeBonuses",
   "healBonuses",
   "maximizeSpellHealing",
+] as const;
+
+/**
+ * Passive aggregate rows that no sheet section shows and no roll reads: spell
+ * components waived, familiar forms, casting in a form, Metamagic per spell, ritual
+ * casting, and the HP floor a lit state holds. A moved passive rule shows here (#1534).
+ */
+const GRANT_ROWS = [
+  "componentWaivers",
+  "familiarFormIds",
+  "formCasting",
+  "metamagicPerSpell",
+  "ritualSpells",
+  "ritualAnyClasses",
+  "zeroHpFloors",
 ] as const;
 
 export type SheetDigest =
@@ -354,6 +370,10 @@ export function derivedSections(
     sections.rolls[row] = aggregate[row];
   }
   sections.rolls.savesAndChecks = engine.deriveSavesAndChecks(doc.character, doc.session);
+  for (const row of GRANT_ROWS) {
+    if (!(row in aggregate)) throw new TypeError(`the aggregate has no ${row}`);
+    sections.grants[row] = aggregate[row];
+  }
   const actions = engine.resolveActions(doc);
   const isAttack = (a: { summary: RawMap }) => typeof a.summary.attackBonus === "number";
   sections.attacks.rows = actions.filter(isAttack);
