@@ -1989,6 +1989,10 @@
   .fui .f-foot {
     margin: 48px 16px 0;
   }
+  /* the finger's 44 px (#1468): the legal links were the last controls under it */
+  .fui .f-foot a {
+    min-height: 44px;
+  }
 }
 
 /* ---------- list beside a page (Diario): sessions left, the chosen one right ---------- */
