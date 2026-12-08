@@ -10,9 +10,6 @@
  * choices its features and feat open, new cantrips and spells, a new class's
  * skill, and the optional swaps: a spell, a cantrip, a Fighting Style feat, a
  * Metamagic option, an invocation.
- *
- * `supported` is false for the few picks this screen does not draw yet (Spell
- * Mastery, Signature Spells): the classic wizard takes those levels.
  */
 import { classFeatureIndex } from "@/data/classes";
 import { SRD_FEATS } from "@/data/feats";
@@ -206,8 +203,6 @@ export interface LevelUpAsks {
   hpDie: number;
   rows: AskRow[];
   complete: boolean;
-  /** False when the level asks a pick this screen does not draw yet. */
-  supported: boolean;
   picks: LevelUpPicks;
 }
 
@@ -875,7 +870,6 @@ export function levelUpAsks(
     hpDie,
     rows,
     complete,
-    supported: true,
     picks,
   };
 }

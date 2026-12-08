@@ -55,7 +55,6 @@ describe("levelUpAsks", () => {
           },
         });
         const asks = answerAll(doc, table.id);
-        if (!asks.supported) continue;
         drawn++;
         for (const row of asks.rows) {
           expect(

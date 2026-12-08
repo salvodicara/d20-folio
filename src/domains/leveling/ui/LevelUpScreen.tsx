@@ -19,7 +19,6 @@
  */
 import { createElement, useEffect, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { Navigate } from "react-router";
 
 import {
   FolioBookIcon,
@@ -165,8 +164,6 @@ export function LevelUpScreen({
   const review = after ? levelUpReview(doc, after, locale) : null;
   const summary = levelUpSummary(after ?? doc, locale);
 
-  const classic = `/characters/${doc.id}/level-up/classic`;
-  if (!asks.supported) return <Navigate to={classic} replace />;
   const conMod = abilityModifier(c.abilityScores.CON);
   // «5 + 2», «d8 − 1»: the die, then the CON modifier every level adds.
   const plusCon = conMod >= 0 ? `+ ${String(conMod)}` : `− ${String(-conMod)}`;

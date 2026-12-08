@@ -18,15 +18,8 @@ const NOT_YET_MOVED = new Set([
   "/admin/users/:uid/characters/:charId", // owner-only, after the go/no-go
 ]);
 
-/** Not player pages: dev probes, the sign-in, the classic level-up kept on purpose. */
-const NOT_PAGES = new Set([
-  "/_crash",
-  "/_crash-root",
-  "/_specimens",
-  "/ui",
-  "/login",
-  "/characters/:characterId/level-up/classic",
-]);
+/** Not player pages: dev probes, the sign-in. */
+const NOT_PAGES = new Set(["/_crash", "/_crash-root", "/_specimens", "/ui", "/login"]);
 
 /** A value for each route parameter, from the dev fixtures. */
 const SAMPLE: Record<string, string> = {
