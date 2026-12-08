@@ -58,7 +58,7 @@ describe("the pane's total is the tile's number", () => {
       expect(total({ kind: "save", ability: a.id })).toBe(a.saveTotal);
     }
     expect(head.abilities.map((a) => a.id)).toEqual(ABILITY_CODES);
-    for (const s of playLeftView(doc, "en").allSkills)
+    for (const s of playLeftView(doc, "en").skills)
       expect(total({ kind: "skill", id: s.id })).toBe(s.bonus);
   });
 });

@@ -2715,6 +2715,26 @@
   color: var(--strong);
   font-weight: 600;
 }
+/* «Abilità» lists all 18 (D&D Beyond's skills box): a proficiency dot leads each row,
+   empty, filled gold when proficient, ringed for Expertise */
+.fui button.f-skill:has(> .f-skill-dot) {
+  grid-template-columns: 12px 36px minmax(0, 1fr) auto;
+}
+.fui .f-skill-dot {
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--muted);
+  border-radius: 50%;
+}
+.fui .f-skill-dot[data-p] {
+  border-color: var(--gold);
+  background: var(--gold);
+}
+.fui .f-skill-dot[data-p="expertise"] {
+  box-shadow:
+    0 0 0 2px var(--panel),
+    0 0 0 3px var(--gold);
+}
 
 /* ---------- Play: the centre column ---------- */
 .fui .f-centre > .f-tabs {
@@ -3937,29 +3957,22 @@
   width: 24px;
   height: 24px;
 }
-/* laptop (prototype: D&D Beyond's model): the columns fill the screen and the centre
-   scrolls inside its box, its filters held at the top */
+/* laptop (prototype: D&D Beyond's model): the centre scrolls inside its box, its
+   filters held at the top */
 @media (min-width: 961px) {
+  /* the side columns grow with the page, every skill in sight (D&D Beyond's sheet);
+     the centre keeps its screen-high box and stays in view while the page scrolls */
   .fui .f-sheet .f-play {
-    height: calc(100vh - 24px);
-    align-items: stretch;
-  }
-  .fui .f-sheet .f-play > * {
-    min-height: 0;
-    overflow-y: auto;
-    scrollbar-width: thin;
-    scrollbar-color: var(--frame) transparent;
-    overscroll-behavior: contain;
+    align-items: start;
   }
   .fui .f-sheet .f-play > .f-centre {
+    position: sticky;
+    top: 12px;
     display: flex;
     flex-direction: column;
+    height: calc(100vh - 24px);
+    min-height: 0;
     overflow: hidden;
-  }
-  /* the side columns end with their content, never an empty stretch of panel */
-  .fui .f-sheet .f-play > :not(.f-centre) {
-    align-self: start;
-    max-height: 100%;
   }
   .fui .f-sheet .f-centre > .f-pnb {
     /* a row brought into view stops below the pinned filters, not under them */
@@ -3975,8 +3988,7 @@
   }
   /* a box that scrolls says so: its last rows fade into the panel's foot, and the
      end of the list scrolls clear of the fade (D&D Beyond's scrolling sheet panes) */
-  .fui .f-sheet .f-centre > .f-pnb,
-  .fui .f-sheet .f-play > :not(.f-centre) {
+  .fui .f-sheet .f-centre > .f-pnb {
     --fade: 40px;
     mask-image: linear-gradient(
       to bottom,
@@ -3986,9 +3998,6 @@
   }
   .fui .f-sheet .f-centre > .f-pnb {
     padding-bottom: var(--fade);
-  }
-  .fui .f-sheet .f-play > :not(.f-centre) > :last-child {
-    margin-bottom: var(--fade);
   }
   .fui .f-sheet .f-centre .f-filters {
     position: sticky;

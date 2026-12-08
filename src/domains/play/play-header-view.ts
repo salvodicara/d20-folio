@@ -41,9 +41,6 @@ export interface PlayHeaderView {
     save: boolean;
     /** The save as the sheet rolls it (override, Exhaustion and every bonus in). */
     saveTotal: number;
-    /** The tile shows the total: always when proficient, and whenever something
-     *  moves it off the modifier (an ally's aura, a cloak), as the classic tile does. */
-    showSave: boolean;
   }[];
   numbers: { ac: number; initiative: number; speedFt: number; proficiency: number };
   hp: { current: number; max: number; temp: number };
@@ -94,7 +91,6 @@ export function playHeaderView(doc: CharacterDoc, locale: Locale): PlayHeaderVie
         score,
         save,
         saveTotal,
-        showSave: save || saveTotal !== mod,
       };
     }),
     numbers: {

@@ -1,6 +1,6 @@
 /**
- * An ability tile's save on the Play header: «Save +6» shows when the classic tile
- * shows it, and a tap opens the save's pane (D&D Beyond's tap-for-breakdown; the
+ * An ability tile's save on the Play header: «Save +6» shows under every ability, as
+ * D&D Beyond shows all six saves (#1480), and a tap opens the save's pane (D&D Beyond's tap-for-breakdown; the
  * pane's own test covers what it lists).
  */
 import { describe, expect, it, vi } from "vitest";
@@ -14,7 +14,6 @@ const str = {
   score: 8,
   save: false,
   saveTotal: 2,
-  showSave: true,
 };
 
 describe("PlayAbilitySave", () => {
@@ -29,15 +28,14 @@ describe("PlayAbilitySave", () => {
     expect(onOpen).toHaveBeenCalledOnce();
   });
 
-  it("a save that is only the modifier shows nothing", () => {
-    const { container } = render(
+  it("a save that is only the modifier still shows its total", () => {
+    render(
       <dl>
-        <PlayAbilitySave
-          ability={{ ...str, saveTotal: -1, showSave: false }}
-          onOpen={vi.fn()}
-        />
+        <PlayAbilitySave ability={{ ...str, saveTotal: -1 }} onOpen={vi.fn()} />
       </dl>
     );
-    expect(container.querySelector(".f-ab-save")).toBeNull();
+    expect(
+      screen.getByRole("button", { name: /Saving Throw · Strength −1$/ })
+    ).toBeTruthy();
   });
 });
