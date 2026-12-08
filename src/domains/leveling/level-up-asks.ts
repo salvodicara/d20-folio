@@ -17,7 +17,6 @@ import { getSpellById, spells as allSpells } from "@/data/spells";
 import type { AbilityCode } from "@/data/types";
 import { localizeSrd } from "@/i18n/resolver";
 import i18n from "@/i18n";
-import { classFeatureIndex } from "@/data/classes";
 import { featAsi } from "@/lib/feat-asi";
 import { abilityStep, expertiseNote } from "@/lib/views/pick-numbers";
 import { featGateCtx } from "@/lib/feat-prereq";
