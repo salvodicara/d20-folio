@@ -33,6 +33,10 @@ export function PlayLeft({ doc, locale }: { doc: CharacterDoc; locale: Locale })
   const view = playLeftView(doc, locale);
   const readonly = useSheetReadonly();
   const [skillOpen, setSkillOpen] = useState<string | null>(null);
+  // in the reader's alphabet, as D&D Beyond lists them in each language
+  const skills = view.skills
+    .map((s) => ({ ...s, name: t(`skills.${s.id}`) }))
+    .sort((a, b) => a.name.localeCompare(b.name, locale));
   const label = (r: PlayResource) => {
     const row = r.row;
     if (row.kind === "spell-slot")
@@ -197,41 +201,44 @@ export function PlayLeft({ doc, locale }: { doc: CharacterDoc; locale: Locale })
       )}
       <Panel color="abi" title={t("character.skills")}>
         {/* A tap opens the skill's pane: where the bonus comes from, «Personalizza». */}
-        {/* in the reader's alphabet, as D&D Beyond lists them in each language */}
-        {[...view.skills]
-          .map((s) => ({ ...s, name: t(`skills.${s.id}`) }))
-          .sort((a, b) => a.name.localeCompare(b.name, locale))
-          .map((s) => (
-            <button
-              key={s.id}
-              type="button"
-              className="f-skill"
-              data-prof={s.proficient || undefined}
-              aria-haspopup="dialog"
-              onClick={() => setSkillOpen(s.id)}
-            >
-              {/* D&D Beyond's proficiency dot: empty, filled, or ringed for Expertise */}
-              <span
-                className="f-skill-dot"
-                data-p={
-                  s.expertise ? "expertise" : s.proficient ? "proficient" : undefined
-                }
-                aria-hidden="true"
-              />
-              {s.proficient && (
-                <span className="f-sr">
-                  {t(
-                    s.expertise
-                      ? "abilities.legendExpertise"
-                      : "abilities.legendProficient"
-                  )}
-                </span>
-              )}
-              <span className="f-lbl">{t(`abilities.${s.ability}_short`)}</span>
-              <span className="f-skill-t">{s.name}</span>
-              <b>{signed(s.bonus)}</b>
-            </button>
-          ))}
+        {skills.map((s) => (
+          <button
+            key={s.id}
+            type="button"
+            className="f-skill"
+            data-prof={s.proficient || undefined}
+            aria-haspopup="dialog"
+            onClick={() => setSkillOpen(s.id)}
+          >
+            {/* D&D Beyond's proficiency dot: empty, filled, or ringed for Expertise */}
+            <span
+              className="f-skill-dot"
+              data-p={s.expertise ? "expertise" : s.proficient ? "proficient" : undefined}
+              aria-hidden="true"
+            />
+            {s.proficient && (
+              <span className="f-sr">
+                {t(
+                  s.expertise ? "abilities.legendExpertise" : "abilities.legendProficient"
+                )}
+              </span>
+            )}
+            <span className="f-lbl">{t(`abilities.${s.ability}_short`)}</span>
+            <span className="f-skill-t">{s.name}</span>
+            <b>{signed(s.bonus)}</b>
+          </button>
+        ))}
+        {/* what the dots mean, for a reader new to the sheet */}
+        <p className="f-skill-key f-lbl" aria-hidden="true">
+          <span>
+            <span className="f-skill-dot" data-p="proficient" />
+            {t("abilities.legendProficient")}
+          </span>
+          <span>
+            <span className="f-skill-dot" data-p="expertise" />
+            {t("abilities.legendExpertise")}
+          </span>
+        </p>
       </Panel>
       {/* D&D Beyond's Senses box under the skills: the passives and the senses */}
       <PlaySenses doc={doc} locale={locale} readonly={readonly} />

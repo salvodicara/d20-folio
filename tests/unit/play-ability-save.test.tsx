@@ -38,4 +38,15 @@ describe("PlayAbilitySave", () => {
       screen.getByRole("button", { name: /Saving Throw · Strength −1$/ })
     ).toBeTruthy();
   });
+
+  it("a proficient save says so to a screen reader", () => {
+    render(
+      <dl>
+        <PlayAbilitySave ability={{ ...str, save: true }} onOpen={vi.fn()} />
+      </dl>
+    );
+    expect(
+      screen.getByRole("button", { name: "Saving Throw · Strength +2 (Proficient)" })
+    ).toBeTruthy();
+  });
 });

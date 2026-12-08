@@ -48,7 +48,7 @@ describe("PlayLeft: every skill, the proficient ones marked", () => {
   it("lists them in the reader's alphabet (Italian: Inganno after Indagare)", async () => {
     await i18n.changeLanguage("it");
     render(<PlayLeft doc={doc} locale="it" />);
-    const names = [...document.querySelectorAll(".f-skill-dot")].map(
+    const names = [...document.querySelectorAll("button.f-skill > .f-skill-dot")].map(
       (dot) => dot.parentElement?.querySelector(".f-skill-t")?.textContent ?? ""
     );
     expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b, "it")));

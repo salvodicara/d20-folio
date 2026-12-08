@@ -2414,7 +2414,15 @@
   color: var(--gold);
 }
 .fui .f-ab-save[data-prof] > button::before {
-  content: "• ";
+  /* the skills' gold dot, smaller: one symbol for proficiency on the sheet */
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 4px;
+  vertical-align: middle;
+  border-radius: 50%;
+  background: var(--gold);
 }
 .fui .f-ab-parts {
   display: grid;
@@ -2686,6 +2694,7 @@
 }
 /* a skill row is a button: a tap opens the skill's pane */
 .fui button.f-skill {
+  position: relative;
   width: 100%;
   padding: 0;
   border: 0;
@@ -2731,9 +2740,24 @@
   background: var(--gold);
 }
 .fui .f-skill-dot[data-p="expertise"] {
-  box-shadow:
-    0 0 0 2px var(--panel),
-    0 0 0 3px var(--gold);
+  outline: 1px solid var(--gold);
+  outline-offset: 2px;
+}
+/* the proficiency name stays plain: the dot alone marks it (D&D Beyond) */
+.fui button.f-skill:has(> .f-skill-dot)[data-prof] .f-skill-t {
+  font-weight: inherit;
+}
+/* the dots' legend under the list: what a filled and a ringed dot mean */
+.fui .f-skill-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 12px;
+}
+.fui .f-skill-key > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
 /* ---------- Play: the centre column ---------- */
@@ -3525,6 +3549,17 @@
   .fui .f-sheet .f-play {
     grid-template-columns: 290px minmax(0, 1fr);
   }
+  /* two columns: the log goes under the centre, not under the long left column (the
+     second row takes the left column's extra height, so the log follows the centre) */
+  .fui .f-sheet .f-play {
+    grid-template-rows: auto 1fr;
+  }
+  .fui .f-sheet .f-play > :first-child {
+    grid-row: span 2;
+  }
+  .fui .f-sheet .f-play > .f-right {
+    grid-column: 2;
+  }
 }
 /* out of a fight with no campaign the right column has nothing: the centre takes it */
 @media (min-width: 1281px) {
@@ -3974,6 +4009,19 @@
     min-height: 0;
     overflow: hidden;
   }
+}
+/* three columns: the log stays in view beside the centre as the page scrolls */
+@media (min-width: 1281px) {
+  .fui .f-sheet .f-play > .f-right {
+    position: sticky;
+    top: 12px;
+    max-height: calc(100vh - 24px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--frame) transparent;
+  }
+}
+@media (min-width: 961px) {
   .fui .f-sheet .f-centre > .f-pnb {
     /* a row brought into view stops below the pinned filters, not under them */
     scroll-padding-top: 64px;
@@ -3984,7 +4032,7 @@
     overflow-y: auto;
     scrollbar-width: thin;
     scrollbar-color: var(--frame) transparent;
-    overscroll-behavior: contain;
+    /* at the list's ends the wheel scrolls the page, so the box comes into view */
   }
   /* a box that scrolls says so: its last rows fade into the panel's foot, and the
      end of the list scrolls clear of the fade (D&D Beyond's scrolling sheet panes) */

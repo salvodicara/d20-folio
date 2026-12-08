@@ -27,7 +27,13 @@ export function PlayAbilitySave({
       <button
         type="button"
         aria-haspopup="dialog"
-        aria-label={`${title} ${signed(ability.saveTotal)}`}
+        aria-label={[
+          title,
+          signed(ability.saveTotal),
+          ability.save ? `(${t("abilities.legendProficient")})` : null,
+        ]
+          .filter(Boolean)
+          .join(" ")}
         onClick={onOpen}
       >
         {`${t("abilities.save")} ${signed(ability.saveTotal)}`}
