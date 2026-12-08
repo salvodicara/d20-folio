@@ -136,11 +136,9 @@ const CAMPAIGN: Record<string, { classic: string; answer: Answer }> = {
   },
   "Attach a character": {
     classic: "src/features/campaigns/Party.tsx",
-    // The DM's own character from the Gruppo panel (gap map row 29).
-    answer: {
-      partial: "src/domains/campaign/ui/DmpcControl.tsx",
-      missing: "a player attaching or changing their own character",
-    },
+    // Every member's own character from the Gruppo panel: attach, swap, let go (gap map
+    // row 29 for the DM; parity checklist gap 2 for a player).
+    answer: { covered: "src/domains/campaign/ui/DmpcControl.tsx" },
   },
   "Hide a creature, reveal its HP, ally or enemy, reorder the turns": {
     classic: "src/features/campaigns/party-encounter.tsx",

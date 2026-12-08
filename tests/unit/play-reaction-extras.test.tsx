@@ -34,7 +34,7 @@ function renderExtras() {
     <MemoryRouter>
       <TurnEconomyProvider renderPrompts={false}>
         <ReadiedNote locale="en" />
-        <OtherReactionRow />
+        <OtherReactionRow locale="en" />
       </TurnEconomyProvider>
     </MemoryRouter>
   );

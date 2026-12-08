@@ -6,7 +6,11 @@
  *
  * In exploration (no fight running) nothing gates: a use is counted and named, and a
  * row is never spent, so two Actions in a row (Search, then Study) both go through.
+ *
+ * What an active condition forbids (Unconscious at 0 HP: no Action, Bonus Action or
+ * Reaction, Speed 0) is blocked in any mode (#1478).
  */
+import type { GatedSlot } from "@/lib/condition-effects";
 import type { PlayMode } from "@/lib/play/cast-execution";
 
 export type TurnBarKind = "action" | "bonus" | "reaction" | "move";
@@ -17,7 +21,7 @@ export interface TurnBarSlot {
   used: number;
   /** The turn's allowance; feet (the walking speed) for movement. */
   budget: number;
-  state: "open" | "spent";
+  state: "open" | "spent" | "blocked";
   /** Display names of what was spent on it, in order. */
   spentNames: string[];
 }
@@ -32,6 +36,8 @@ export interface TurnBarInput {
   budget: { action: number; bonus: number };
   reaction: { used: boolean; name?: string };
   movement: { usedFt: number; speedFt: number };
+  /** What the active conditions forbid (`resolveConditionEffects`). */
+  forbids?: { slots: ReadonlySet<GatedSlot>; speedZero: boolean };
 }
 
 export function turnBarView(input: TurnBarInput): TurnBarSlot[] {
@@ -45,7 +51,11 @@ export function turnBarView(input: TurnBarInput): TurnBarSlot[] {
     kind,
     used,
     budget,
-    state: gated && used >= budget ? "spent" : "open",
+    state: (kind === "move" ? input.forbids?.speedZero : input.forbids?.slots.has(kind))
+      ? "blocked"
+      : gated && used >= budget
+        ? "spent"
+        : "open",
     spentNames,
   });
   const names = (list: readonly { name: string }[]) => list.map((entry) => entry.name);

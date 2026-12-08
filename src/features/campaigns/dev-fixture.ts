@@ -413,7 +413,9 @@ export function makeDevNotes(): SharedNote[] {
  */
 function devEncounterInitSeed(): Record<string, number> {
   const mode = encounterDemo();
-  if (mode === "reflexes") return { "member-bren": 3, "member-mara": 15 };
+  // Vess rolls 9: + DEX 5 + Alert 6 (her Criminal background's feat) = 20, so her
+  // second turn (Initiative − 10) sits at 10, after the Goblin Chief (12).
+  if (mode === "reflexes") return { "member-bren": 3, "member-mara": 9 };
   if (mode === "table")
     // The characters start without a roll: the DM's «Tira per chi manca» (or each
     // player's own roll) slots them in with their real bonuses.

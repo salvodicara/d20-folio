@@ -55,6 +55,23 @@ describe("partyRows", () => {
     expect(partyRows(campaign, {}, "it").map((r) => r.uid)).toEqual(["b", "a"]);
   });
 
+  it("a player who joined with no character has a row of their own, after the characters", () => {
+    const joined = {
+      members: ["dm", "a", "b", "c"],
+      memberDetails: {
+        ...details,
+        c: { displayName: "Bea", characterId: null, role: "player" },
+      } as unknown as CampaignDoc["memberDetails"],
+    };
+    const rows = partyRows(joined, {}, "it");
+    expect(rows.map((r) => r.uid)).toEqual(["b", "a", "c"]);
+    const bea = rowOf("c", rows);
+    expect(bea.noCharacter).toBe(true);
+    expect(bea.player).toBe("Bea");
+    // the DM with no character is still not a row: their own character is the DMPC
+    expect(rows.some((r) => r.uid === "dm")).toBe(false);
+  });
+
   it("live numbers come from the hydrated doc, as the sheet derives them", () => {
     const stats = derivePartyMemberStats(cleric);
     const row = rowOf("a", partyRows(campaign, { a: cleric }, "it"));
