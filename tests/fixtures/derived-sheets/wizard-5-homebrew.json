@@ -148,12 +148,68 @@
                   "classSpellList": "cleric"
                 },
                 {
+                  "type": "companion-mod",
+                  "companion": "homebrew-hound",
+                  "hpBonus": {
+                    "perCharacterLevel": 2
+                  }
+                },
+                {
+                  "type": "familiar-enhancement",
+                  "extraSpeedFt": 10,
+                  "extraSpeedModes": ["fly"],
+                  "usesOwnerSaveDc": true
+                },
+                {
+                  "type": "copy-to-2nd-target",
+                  "copyId": "homebrew-echo",
+                  "effect": {
+                    "en": "The effect also reaches a second creature.",
+                    "it": "L'effetto raggiunge anche una seconda creatura."
+                  }
+                },
+                {
+                  "type": "self-heal-on-other",
+                  "amount": 2,
+                  "perSpellLevel": true,
+                  "minSpellLevel": 1,
+                  "scope": "wizard"
+                },
+                {
+                  "type": "spell-damage-outcome",
+                  "damageOnSave": "half",
+                  "cantripOnly": true,
+                  "scope": "wizard"
+                },
+                {
+                  "type": "cantrip-effect-rider",
+                  "spellId": "fire-bolt",
+                  "effect": "forced-movement",
+                  "direction": "push",
+                  "distanceFt": 10,
+                  "maxTargetSize": "Large"
+                },
+                {
+                  "type": "defense-note",
+                  "description": {
+                    "en": "Attackers see a shimmer first.",
+                    "it": "Chi attacca vede prima un riflesso."
+                  }
+                },
+                {
                   "type": "while-active",
                   "activeKey": "homebrew-last-stand",
                   "grants": [
                     {
                       "type": "zero-hp-floor",
                       "hitPoints": 1
+                    },
+                    {
+                      "type": "weapon-binding",
+                      "choiceKey": "homebrew-bound-weapon",
+                      "weaponIds": ["quarterstaff"],
+                      "bonus": 1,
+                      "damageDie": "1d8"
                     }
                   ]
                 }

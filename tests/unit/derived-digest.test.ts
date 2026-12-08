@@ -182,7 +182,8 @@ describe("the comparison names the sheet and the section", () => {
     });
   });
 
-  it("a passive rule the sheet never shows moves the grants section, nothing else", async () => {
+  it("a passive rule moves the grants section, and only the attack line it shows on", async () => {
+    const ON_THE_ATTACK_LINE = new Set(["spell-damage-outcome", "cantrip-effect-rider"]);
     const documents = await fixtures();
     const before = await digestDocuments(documents, false);
     for (const kind of [
@@ -193,6 +194,14 @@ describe("the comparison names the sheet and the section", () => {
       "ritual-casting",
       "ritual-casting-any",
       "zero-hp-floor",
+      "companion-mod",
+      "familiar-enhancement",
+      "copy-to-2nd-target",
+      "self-heal-on-other",
+      "spell-damage-outcome",
+      "cantrip-effect-rider",
+      "weapon-binding",
+      "defense-note",
     ]) {
       const copy = structuredClone(documents);
       const wizard = copy.find((d) => d.path.endsWith("/wizard-5-homebrew"));
@@ -213,8 +222,11 @@ describe("the comparison names the sheet and the section", () => {
       for (const feature of build.customs.features)
         feature.grants = without(feature.grants);
       const comparison = compareDigests(before, await digestDocuments(copy, false));
+      // Half damage on a miss or a save, and a cantrip's push, also show on the
+      // cantrip's attack line.
+      const sections = ON_THE_ATTACK_LINE.has(kind) ? ["attacks", "grants"] : ["grants"];
       expect(comparison.changed, kind).toEqual({
-        "users/fixtures/characters/wizard-5-homebrew": ["grants"],
+        "users/fixtures/characters/wizard-5-homebrew": sections,
       });
     }
   });

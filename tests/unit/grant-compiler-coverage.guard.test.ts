@@ -98,7 +98,6 @@ const NOT_COMPILED_YET = {
     "status",
     "while a bond holds, damage taken also reaches the effect's source",
   ],
-  "defense-note": ["rule", "grammar: a prose record per source"],
   "ends-concentration": [
     "status",
     "a state that ends the target's Concentration when it lands",
