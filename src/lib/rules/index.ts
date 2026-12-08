@@ -515,6 +515,7 @@ export function compileGrant(grant: Grant): Rule[] | null {
     case "defense-note":
     case "copy-to-2nd-target":
     case "unarmed-strike-die":
+    case "medium-armor-dex-cap":
     case "spell-die-augment":
     case "weapon-reach-bonus":
     case "cantrip-damage-bonus":

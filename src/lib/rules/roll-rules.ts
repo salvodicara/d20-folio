@@ -225,6 +225,14 @@ export interface UnarmedStrikeDieClauseRule {
   damageType: DamageType;
 }
 
+/** Medium armor lets more DEX into AC: up to `cap`, at a DEX score of `minDex` or more. */
+export interface MediumArmorDexCapClauseRule {
+  op: "clause";
+  target: "armor:medium-dex-cap";
+  cap: number;
+  minDex: number;
+}
+
 /** One spell's damage die grows (the largest `toDie` wins per spell). */
 export interface SpellDieAugmentClauseRule {
   op: "clause";
@@ -321,6 +329,7 @@ export type RollClauseRule =
   | DefenseNoteClauseRule
   | CopyToTargetClauseRule
   | UnarmedStrikeDieClauseRule
+  | MediumArmorDexCapClauseRule
   | SpellDieAugmentClauseRule
   | WeaponReachBonusClauseRule
   | CantripDamageClauseRule
@@ -370,6 +379,7 @@ type RollGrant = GrantOf<
   | "defense-note"
   | "copy-to-2nd-target"
   | "unarmed-strike-die"
+  | "medium-armor-dex-cap"
   | "spell-die-augment"
   | "weapon-reach-bonus"
   | "cantrip-damage-bonus"
@@ -586,6 +596,16 @@ export function compileRollGrant(
           op: "clause",
           target: "damage-taken:zero-hp-floor",
           hitPoints: grant.hitPoints,
+        },
+      ];
+    case "medium-armor-dex-cap":
+      // The minimum DEX score defaults to 16.
+      return [
+        {
+          op: "clause",
+          target: "armor:medium-dex-cap",
+          cap: grant.cap,
+          minDex: grant.minDex ?? 16,
         },
       ];
     case "spell-die-augment":
@@ -841,6 +861,8 @@ export interface RollRows<Text> {
   copyToTargets: CopyToTargetRow<Text>[];
   /** One row per source, in grant order: the die and the source it came from. */
   unarmedStrikeDice: UnarmedStrikeDieRow[];
+  /** The Medium armor DEX cap: the larger cap wins, then the lower DEX score. */
+  mediumArmorDexCap: Fields<MediumArmorDexCapClauseRule> | null;
   /** One row per spell: the largest die wins, in the place the spell first appeared. */
   spellDieAugments: Fields<SpellDieAugmentClauseRule>[];
   /** The melee reach bonuses, in grant order. */
@@ -911,6 +933,7 @@ export function rollRows<Text>(
     defenseNotes: [],
     copyToTargets: [],
     unarmedStrikeDice: [],
+    mediumArmorDexCap: null,
     spellDieAugments: [],
     weaponReachBonuses: [],
     cantripDamageBonuses: [],
@@ -926,6 +949,13 @@ export function rollRows<Text>(
     const clause = rule as RollClauseRule;
     const [, roll, what] = ROLL_TARGET.exec(clause.target) ?? [];
     if (!roll || !what) return;
+    if (clause.target === "armor:medium-dex-cap") {
+      const { cap, minDex } = clause;
+      const best = rows.mediumArmorDexCap;
+      if (!best || cap > best.cap || (cap === best.cap && minDex < best.minDex))
+        rows.mediumArmorDexCap = { cap, minDex };
+      return;
+    }
     const { sourceId, description, whileActiveKey } = contextOf(index);
     const active = whileActiveKey ? { whileActiveKey } : {};
     const key = `${roll}:${what}`;
