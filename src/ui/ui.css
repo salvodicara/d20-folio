@@ -2697,6 +2697,11 @@
 .fui .f-centre > .f-tabs {
   padding: 0 24px;
 }
+/* a short tab («Note», a few features) keeps its rows at the top: the panel's spare
+   height stays below them, never spread into the turn strip */
+.fui .f-centre > .f-stack {
+  align-content: start;
+}
 /* the turn strip: round and whose turn, the four resources, «Fine turno» */
 .fui .f-turn {
   display: flex;
