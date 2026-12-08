@@ -259,6 +259,39 @@ describe("roll rules: rerolls, floors and dice on a roll compile to roll clauses
     ]);
   });
 
+  it("a floor at 0 HP is a clause on damage taken, kept only inside a toggle", () => {
+    expect(compileGrant({ type: "zero-hp-floor", hitPoints: 1 })).toEqual([
+      { op: "clause", target: "damage-taken:zero-hp-floor", hitPoints: 1 },
+    ]);
+    const ward = (hitPoints: number): GrantSource =>
+      source("death-ward", [
+        {
+          type: "while-active",
+          activeKey: "spell-death-ward",
+          grants: [{ type: "zero-hp-floor", hitPoints }],
+        },
+      ]);
+    const loose = source("loose", [{ type: "zero-hp-floor", hitPoints: 5 }]);
+    const out = evaluateGrants(
+      [ward(1), loose],
+      new Set(["spell-death-ward"]),
+      new Map(),
+      {
+        worldZeroHpFloors: [
+          { key: "spell-death-ward", hitPoints: 9 },
+          { key: "spell-other", hitPoints: 2 },
+        ],
+      }
+    );
+    // The toggle's row first, then a world floor with no derived twin; a floor
+    // outside a toggle gives nothing, and the world twin of a derived row collapses.
+    expect(out.zeroHpFloors).toEqual([
+      { sourceId: "death-ward", activeKey: "spell-death-ward", hitPoints: 1 },
+      { sourceId: "world-standing:spell-other", activeKey: "spell-other", hitPoints: 2 },
+    ]);
+    expect(evaluateGrants([ward(1)]).zeroHpFloors).toEqual([]);
+  });
+
   it("damage that cannot break concentration is a clause on the concentration save", () => {
     expect(
       compileGrant({

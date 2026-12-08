@@ -190,7 +190,10 @@ const NOT_COMPILED_YET = {
   "tracker-alt-recovery": ["resource", "restores a tracker by spending another tracker"],
   trigger: ["activity", "on an event, does an effect, with a usage limit"],
   "unarmed-strike-die": ["rule", "grammar: a record (die, damage type, abilities)"],
-  "upkeep-waiver": ["rule", "fits: a flag per maintained state"],
+  "upkeep-waiver": [
+    "rule",
+    "context: read from the lifecycle sources, not the aggregate; moves with the M2/M3 Status work",
+  ],
   "weapon-attack-ability": ["rule", "grammar: a record (scope, magic only, die upgrade)"],
   "weapon-attack-bonus": ["rule", "context: the toggle marker and an ability amount"],
   "weapon-attack-cantrip": ["activity", "a cantrip that makes a weapon attack"],
@@ -205,7 +208,6 @@ const NOT_COMPILED_YET = {
     "status",
     "a toggled state; its inner grants apply only while it is lit",
   ],
-  "zero-hp-floor": ["rule", "fits: a max op on a new target while its state holds"],
 } as const satisfies Partial<Record<GrantKind, readonly [Piece, string]>>;
 
 const SCHEMA_KINDS = Object.keys(GRANT_SCHEMA.variants) as GrantKind[];
