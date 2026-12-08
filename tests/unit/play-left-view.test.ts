@@ -33,25 +33,11 @@ describe("playLeftView", () => {
     for (const r of view.resources) expect(r.left).toBeLessThanOrEqual(r.max);
   });
 
-  it("the six skills at a glance: proficient first, best bonus first", () => {
+  it("lists all 18 skills in the engine's order, the proficient ones marked", () => {
     const rows = deriveSavesAndChecks(cleric.character, cleric.session).skills;
-    const proficient = rows.filter(
-      (s) => s.proficiency === "proficient" || s.proficiency === "expertise"
-    );
-    expect(view.topSkills).toHaveLength(6);
-    expect(
-      view.topSkills
-        .slice(0, proficient.length)
-        .map((s) => s.id)
-        .sort()
-    ).toEqual(proficient.map((s) => s.id).sort());
-    expect(proficient).toHaveLength(4);
-    const bonuses = view.topSkills.slice(0, proficient.length).map((s) => s.bonus);
-    expect(bonuses).toEqual([...bonuses].sort((a, b) => b - a));
-  });
-
-  it("all 18 skills stay one tap away", () => {
-    expect(view.allSkills).toHaveLength(18);
+    expect(view.skills.map((s) => s.id)).toEqual(rows.map((s) => s.id));
+    expect(view.skills).toHaveLength(18);
+    expect(view.skills.filter((s) => s.proficient)).toHaveLength(4);
   });
 });
 

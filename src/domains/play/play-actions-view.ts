@@ -60,6 +60,8 @@ export interface PlayActionRow {
   /** The abilities the target picks from (Grapple, Shove). */
   saveAbilities?: string[];
   damage?: string;
+  /** A Versatile weapon's damage held in two hands («1d10+3»), beside `damage`. */
+  damageTwoHanded?: string;
   damageType?: string;
   healing?: string;
   uses?: { current: number; total: number };
@@ -128,6 +130,9 @@ export function playActionsView(
       saveAbility: s.saveAbility,
       ...(s.saveAbilities ? { saveAbilities: s.saveAbilities } : {}),
       damage: a.weaponFacts?.damageOneHanded ?? s.damage,
+      ...(a.weaponFacts?.damageTwoHanded
+        ? { damageTwoHanded: a.weaponFacts.damageTwoHanded }
+        : {}),
       damageType: a.weaponFacts?.damageTypeId ?? s.damageType,
       healing: s.healing,
       ...(s.uses ? { uses: { current: s.uses.current, total: s.uses.total } } : {}),

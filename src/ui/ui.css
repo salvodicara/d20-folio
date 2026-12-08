@@ -539,6 +539,15 @@
   border-color: transparent;
   background: none;
 }
+/* a waiting primary keeps a dark trace of its blue glass and gold rim: it still reads
+   as the main action, never weaker than the «Annulla» beside it (#1488); its reason
+   sits next to it in words */
+.fui .f-btn[data-kind="primary"][aria-disabled="true"] {
+  border: 1.5px solid color-mix(in srgb, var(--rim) 60%, var(--disabled-rim));
+  background: color-mix(in srgb, var(--lit-bot) 70%, var(--disabled-fill));
+  /* about 4.5:1 on the dark glass: the label still reads */
+  color: color-mix(in srgb, var(--muted) 60%, var(--disabled-text));
+}
 .fui .f-btn:focus-visible {
   border-color: var(--rim-hi);
   outline: 2px solid var(--rim-hi);
@@ -1220,6 +1229,14 @@
   border-top-color: transparent;
   box-shadow: none;
 }
+/* what a waiting Save waits for: its own line above the buttons, by the Save it
+   explains (never read as «Annulla»'s caption) */
+.fui dialog.f-dlg .f-pn-foot > .f-help {
+  order: -1;
+  flex-basis: 100%;
+  margin: 0;
+  text-align: end;
+}
 .fui .f-close {
   display: flex;
   align-items: center;
@@ -1256,6 +1273,11 @@
   }
   .fui dialog.f-dlg .f-pn-foot > .f-btn {
     width: 100%;
+  }
+  /* the stack is reversed on a phone: the reason still reads on top */
+  .fui dialog.f-dlg .f-pn-foot > .f-help {
+    order: 1;
+    text-align: center;
   }
 }
 
@@ -1967,6 +1989,10 @@
   .fui .f-foot {
     margin: 48px 16px 0;
   }
+  /* the finger's 44 px (#1468): the legal links were the last controls under it */
+  .fui .f-foot a {
+    min-height: 44px;
+  }
 }
 
 /* ---------- list beside a page (Diario): sessions left, the chosen one right ---------- */
@@ -2392,7 +2418,15 @@
   color: var(--gold);
 }
 .fui .f-ab-save[data-prof] > button::before {
-  content: "• ";
+  /* the skills' gold dot, smaller: one symbol for proficiency on the sheet */
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 4px;
+  vertical-align: middle;
+  border-radius: 50%;
+  background: var(--gold);
 }
 .fui .f-ab-parts {
   display: grid;
@@ -2702,6 +2736,7 @@
 }
 /* a skill row is a button: a tap opens the skill's pane */
 .fui button.f-skill {
+  position: relative;
   width: 100%;
   padding: 0;
   border: 0;
@@ -2730,6 +2765,41 @@
 .fui .f-skill[data-prof] .f-skill-t {
   color: var(--strong);
   font-weight: 600;
+}
+/* «Abilità» lists all 18 (D&D Beyond's skills box): a proficiency dot leads each row,
+   empty, filled gold when proficient, ringed for Expertise */
+.fui button.f-skill:has(> .f-skill-dot) {
+  grid-template-columns: 12px 36px minmax(0, 1fr) auto;
+}
+.fui .f-skill-dot {
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--muted);
+  border-radius: 50%;
+}
+.fui .f-skill-dot[data-p] {
+  border-color: var(--gold);
+  background: var(--gold);
+}
+.fui .f-skill-dot[data-p="expertise"] {
+  outline: 1px solid var(--gold);
+  outline-offset: 2px;
+}
+/* the proficiency name stays plain: the dot alone marks it (D&D Beyond) */
+.fui button.f-skill:has(> .f-skill-dot)[data-prof] .f-skill-t {
+  font-weight: inherit;
+}
+/* the dots' legend under the list: what a filled and a ringed dot mean */
+.fui .f-skill-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 12px;
+}
+.fui .f-skill-key > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
 /* ---------- Play: the centre column ---------- */
@@ -2909,6 +2979,25 @@
 }
 .fui .f-row-main > .f-act-m {
   display: none;
+}
+/* a companion attack's rules, opened from its name: a full-width line under the row
+   (as the feed pick), its name a 44 px target with the features' turning chevron */
+.fui .f-act > .f-act-rider {
+  grid-column: 1 / -1;
+  margin: 0 0 8px;
+}
+.fui .f-act button.f-row-open[aria-expanded] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+.fui .f-act button.f-row-open[aria-expanded] > .f-ic {
+  flex: none;
+  color: var(--muted);
+}
+.fui .f-act button.f-row-open[aria-expanded="true"] > .f-ic {
+  transform: rotate(180deg);
 }
 .fui .f-playbook-h[aria-expanded="true"] .f-ic:last-child {
   transform: rotate(180deg);
@@ -3521,6 +3610,17 @@
   .fui .f-sheet .f-play {
     grid-template-columns: 290px minmax(0, 1fr);
   }
+  /* two columns: the log goes under the centre, not under the long left column (the
+     second row takes the left column's extra height, so the log follows the centre) */
+  .fui .f-sheet .f-play {
+    grid-template-rows: auto 1fr;
+  }
+  .fui .f-sheet .f-play > :first-child {
+    grid-row: span 2;
+  }
+  .fui .f-sheet .f-play > .f-right {
+    grid-column: 2;
+  }
 }
 /* out of a fight with no campaign the right column has nothing: the centre takes it */
 @media (min-width: 1281px) {
@@ -3953,30 +4053,36 @@
   width: 24px;
   height: 24px;
 }
-/* laptop (prototype: D&D Beyond's model): the columns fill the screen and the centre
-   scrolls inside its box, its filters held at the top */
+/* laptop (prototype: D&D Beyond's model): the centre scrolls inside its box, its
+   filters held at the top */
 @media (min-width: 961px) {
+  /* the side columns grow with the page, every skill in sight (D&D Beyond's sheet);
+     the centre keeps its screen-high box and stays in view while the page scrolls */
   .fui .f-sheet .f-play {
-    height: calc(100vh - 24px);
-    align-items: stretch;
+    align-items: start;
   }
-  .fui .f-sheet .f-play > * {
+  .fui .f-sheet .f-play > .f-centre {
+    position: sticky;
+    top: 12px;
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 24px);
     min-height: 0;
+    overflow: hidden;
+  }
+}
+/* three columns: the log stays in view beside the centre as the page scrolls */
+@media (min-width: 1281px) {
+  .fui .f-sheet .f-play > .f-right {
+    position: sticky;
+    top: 12px;
+    max-height: calc(100vh - 24px);
     overflow-y: auto;
     scrollbar-width: thin;
     scrollbar-color: var(--frame) transparent;
-    overscroll-behavior: contain;
   }
-  .fui .f-sheet .f-play > .f-centre {
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-  }
-  /* the side columns end with their content, never an empty stretch of panel */
-  .fui .f-sheet .f-play > :not(.f-centre) {
-    align-self: start;
-    max-height: 100%;
-  }
+}
+@media (min-width: 961px) {
   .fui .f-sheet .f-centre > .f-pnb {
     /* a row brought into view stops below the pinned filters, not under them */
     scroll-padding-top: 64px;
@@ -3987,12 +4093,11 @@
     overflow-y: auto;
     scrollbar-width: thin;
     scrollbar-color: var(--frame) transparent;
-    overscroll-behavior: contain;
+    /* at the list's ends the wheel scrolls the page, so the box comes into view */
   }
   /* a box that scrolls says so: its last rows fade into the panel's foot, and the
      end of the list scrolls clear of the fade (D&D Beyond's scrolling sheet panes) */
-  .fui .f-sheet .f-centre > .f-pnb,
-  .fui .f-sheet .f-play > :not(.f-centre) {
+  .fui .f-sheet .f-centre > .f-pnb {
     --fade: 40px;
     mask-image: linear-gradient(
       to bottom,
@@ -4002,9 +4107,6 @@
   }
   .fui .f-sheet .f-centre > .f-pnb {
     padding-bottom: var(--fade);
-  }
-  .fui .f-sheet .f-play > :not(.f-centre) > :last-child {
-    margin-bottom: var(--fade);
   }
   .fui .f-sheet .f-centre .f-filters {
     position: sticky;
@@ -4596,8 +4698,27 @@
   padding-top: 16px;
   border-top: 1px solid var(--divider);
 }
-.fui .f-num-custom > h3 {
+/* #1476: «Personalizza» is a disclosure, closed until opened (D&D Beyond's «Customize»):
+   its line the whole 44 px target, the chevron turning as the playbook's does */
+.fui .f-num-custom > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  margin: -12px 0;
+  cursor: pointer;
+  list-style: none;
+}
+.fui .f-num-custom > summary::-webkit-details-marker {
+  display: none;
+}
+.fui .f-num-custom[open] > summary .f-ic {
+  transform: rotate(180deg);
+}
+/* the modifier under an ability's score: the sheet's number, worked out */
+.fui .f-num-mod {
   margin: 0;
+  color: var(--strong);
 }
 .fui .f-num-acts {
   display: flex;
@@ -6092,6 +6213,13 @@
   align-items: baseline;
   gap: 12px;
 }
+/* «Da completare · Chierico 1»: a pick an earlier level owes, named by its class
+   (D&D Beyond lists an unfinished choice under its class); a quiet note, the red
+   stays with the 0/1 count beside it */
+.fui .f-lvl-owedfrom {
+  color: var(--muted);
+  font: 400 var(--fs-sm) var(--font-text);
+}
 .fui .f-lvl-count {
   margin-left: auto;
   font: 600 var(--fs-md) var(--font-title);
@@ -6352,8 +6480,53 @@
   color: var(--strong);
   font: 600 var(--fs-md) / 1.2 var(--font-text);
   text-wrap: balance;
-  /* a long Italian name breaks at a syllable with a hyphen, never mid-word bare */
+  /* #1469: beside the open card a long word («Prestidigitazione») is wider than the name
+     column; it breaks at a syllable with a hyphen, never mid-word with no mark. Only a
+     long word, so a short name never hyphenates to fill a line. */
   hyphens: auto;
+  hyphenate-limit-chars: 12 5 5;
+}
+/* the number a pick changes («8 → 10»), under its name (D&D Beyond's ASI) */
+.fui .f-slot-note {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font: 400 var(--fs-sm) / 1.3 var(--font-text);
+  font-variant-numeric: tabular-nums;
+}
+/* the same number beside a chip's name («DES · +7 → +11») */
+.fui .f-chip-note {
+  color: var(--muted);
+  font: 400 var(--fs-sm) / 1 var(--font-num);
+  font-variant-numeric: tabular-nums;
+}
+/* the number the pick gives, louder than the number it replaces */
+.fui .f-chip-to {
+  color: inherit;
+  font-weight: 600;
+}
+/* a picker whose every option carries its numbers: on a phone one full row each, the
+   numbers in one right-hand column to compare (D&D Beyond's ASI and skill lists) */
+@media (max-width: 640px) {
+  .fui .f-chips[data-numbered] > * {
+    display: flex;
+    flex: 1 1 100%;
+  }
+  .fui .f-chips[data-numbered] .f-chip {
+    flex: 1;
+    justify-content: space-between;
+  }
+}
+/* why a pick matters, under its options: a sentence, never balanced to a ragged block */
+.fui .f-pick-why {
+  text-wrap: pretty;
+}
+/* a pick that borrows its class's painting: dimmed, a stand-in, never a highlight */
+.fui .f-art-stand {
+  display: contents;
+}
+.fui .f-art-stand > * {
+  opacity: 0.6;
 }
 .fui .f-slotrow-picked > .f-slotrow-l {
   height: 56px;
@@ -6388,6 +6561,10 @@
     /* the full text scrolls inside the card, the grid stays in place */
     max-height: calc(100vh - 48px);
     overflow: auto;
+  }
+  /* more text below: the cut edge fades instead of stopping mid-line */
+  .fui .f-pick > .f-lvl-inspect[data-more="true"] {
+    mask-image: linear-gradient(180deg, var(--shade) calc(100% - 64px), transparent);
   }
 }
 .fui .f-lvl-inspect {
@@ -6441,6 +6618,12 @@
 .fui .f-lvl-sum {
   position: sticky;
   top: 24px;
+  /* «Conferma» never leaves the screen: a long summary scrolls inside, its foot
+     pinned (BG3's level-up). The cap counts the page band above the summary, so the
+     foot is in sight on load too, not only once the summary sticks. */
+  max-height: calc(100dvh - 176px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 16px;
@@ -6530,13 +6713,35 @@
   color: var(--danger);
   font: 600 var(--fs-md) var(--font-title);
 }
+.fui .f-lvl-sum-foot {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  gap: 8px;
+  margin: 0 -20px -20px;
+  padding: 12px 20px 20px;
+  background: var(--sunk);
+}
 .fui .f-lvl-owed {
-  /* a status line, not a button: what is missing reads in its colour above the
-     Confirm it holds back (D&D Beyond's builder: «2 choices remaining» as text) */
+  /* what is missing reads in its colour above the Confirm it holds back, and leads to
+     the first missing choice (D&D Beyond's builder jumps to an unfinished step) */
   margin: 0;
-  color: var(--danger-text);
-  font: 600 var(--fs-md) var(--font-text);
   text-align: center;
+}
+/* the summary's text actions share one link look; the missing one in the danger red */
+.fui .f-lvl-owed > .f-btn,
+.fui .f-lvl-bar > span > .f-btn,
+.fui .f-lvl-known > .f-btn {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.fui .f-lvl-owed > .f-btn,
+.fui .f-lvl-bar > span > .f-btn {
+  color: var(--danger);
+}
+.fui .f-lvl-known > .f-btn {
+  justify-self: start;
+  padding-inline: 0;
 }
 .fui .f-lvl-bar {
   display: none;
@@ -6654,8 +6859,9 @@
     height: 18px;
     color: var(--hp-r);
   }
-  .fui .f-lvl-bar small {
-    color: var(--danger);
+  .fui .f-lvl-bar > span > .f-btn {
+    min-height: 44px;
+    padding: 0;
     font-size: var(--fs-sm);
   }
   /* the page ends clear of the fixed bar: its last card (the HP choice) is never under
@@ -6675,7 +6881,7 @@
   .fui .f-lvl-bar > .f-crest-art {
     display: none;
   }
-  .fui .f-lvl-bar small {
+  .fui .f-lvl-bar > span > .f-btn {
     white-space: nowrap;
   }
 }
@@ -7088,9 +7294,20 @@
   color: var(--hp-r);
 }
 
-/* «Ispirazione»: each row's art, name and what it does, then its one action */
-.fui .f-insp-row {
-  grid-template-columns: var(--slot-size) minmax(0, 1fr) auto;
+/* «Ispirazione»: each row's art, name and what it does, then its one action on a line
+   of its own under the words, so a longer label («Segna ricevuta») never squeezes them */
+.fui .f-insp-row,
+.fui .f-insp-row:has(> .f-btn) {
+  grid-template-columns: var(--slot-size) minmax(0, 1fr);
+  row-gap: 12px;
+}
+.fui .f-insp-row > .f-btn {
+  grid-column: 2;
+  justify-self: start;
+}
+/* the die question under the description: one group with its chips, apart from it */
+.fui .f-cond-main > .f-ask {
+  margin-top: 8px;
 }
 
 /* a save's d20 entry: the faces, what is added after the roll, and its die */
@@ -7938,7 +8155,8 @@
   font-weight: 400;
 }
 /* a dialog's instructions and counts read at the text size, not the label size */
-.fui dialog.f-dlg .f-bd :is(p, .f-help) {
+.fui dialog.f-dlg .f-bd :is(p, .f-help),
+.fui dialog.f-dlg .f-pn-foot > .f-help {
   font-size: var(--fs-text);
 }
 
@@ -8174,7 +8392,7 @@
 }
 @media (max-width: 640px) {
   /* a header's hint takes its own line under the title, flush left */
-  .fui .f-pn > .f-pnh > .f-x:not(:has(.f-btn)) {
+  .fui .f-pn > .f-pnh > .f-x:not(:has(.f-btn, .f-close)) {
     flex-basis: 100%;
     margin-left: 0;
     font-size: var(--fs-nav);
@@ -8355,7 +8573,7 @@
     flex: none;
   }
   /* a header's hint («tocca un personaggio…») is redundant on a touch list: hidden */
-  .fui .f-pn > .f-pnh > .f-x:not(:has(.f-btn)) {
+  .fui .f-pn > .f-pnh > .f-x:not(:has(.f-btn, .f-close)) {
     display: none;
   }
   /* the fight's footer: one column, every action full width, the lit one first */

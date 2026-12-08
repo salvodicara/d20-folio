@@ -8,8 +8,6 @@
     "concentrating": "Concentration: {{spell}}",
     "slot": "Level {{level}} slots",
     "pactSlot": "Level {{level}} pact slots",
-    "allSkills": "All {{count}} skills",
-    "fewerSkills": "Just the main ones",
     "filterLabel": "Filter the actions",
     "filter": {
       "all": "All",
@@ -26,6 +24,7 @@
     "playbookTitle": "What you should do",
     "spellLevel": "Level {{level}}",
     "concentration": "concentration",
+    "saveCopyFile": "Save a copy (file)",
     "uses": "{{current}} of {{total}}",
     "dc": "DC {{dc}}",
     "healing": "{{amount}} HP",
@@ -98,6 +97,7 @@
       "shortTitle": "Short rest · 1 hour",
       "longTitle": "Long rest · 8 hours",
       "spend": "Spend Hit Point Dice",
+      "tapHint": "Tap a die, then type what you rolled. {{available}} of {{total}} available.",
       "hpPreview": "Hit Points {{from}} → {{to}}",
       "alsoRecover": "You also recover",
       "onWaking": "When you wake",
@@ -347,6 +347,9 @@
       "title": "Choices to finish",
       "body": "Your species asks you to choose: {{items}}.",
       "open": "Finish",
+      "waitSubclass": "Choose a subclass to save",
+      "waitSubclassChoices": "Finish the subclass choices to save",
+      "waitPick": "Make a choice to save",
       "abilityNote": "Species spellcasting ability: it uses {{ability}} today. Choose the right one.",
       "featAbilityNote": "{{feats}}: choose the ability (+1 not applied yet).",
       "featAbilityLabel": "Ability increased by {{feat}}",
@@ -429,8 +432,8 @@
       "bardicGist": "When you fail a D20 Test, roll it and add it.",
       "held": "You have it",
       "fromDm": "The DM grants it",
-      "received": "Received",
-      "receivedDie": "Die received from an ally"
+      "markReceived": "Mark received",
+      "whichDie": "Which die did they give you?"
     },
     "turnStart": "Start of the turn",
     "solo": {
@@ -534,6 +537,7 @@
       }
     },
     "number": {
+      "abilityMod": "Modifier {{mod}} = ({{score}} − 10) ÷ 2, rounded down",
       "override": "Fixed value",
       "overrideHelp": "Replaces the computed value. «Use the computed value» brings it back.",
       "computed": "Computed value",

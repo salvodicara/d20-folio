@@ -83,7 +83,6 @@ const NOT_COMPILED_YET = {
     "rule",
     "context: a passive change to a summoned creature, not the character",
   ],
-  "copy-to-2nd-target": ["rule", "grammar: a prose record per source"],
   "cunning-strike-option": [
     "activity",
     "a Sneak Attack rider paid by giving up damage dice",
@@ -98,7 +97,6 @@ const NOT_COMPILED_YET = {
     "status",
     "while a bond holds, damage taken also reaches the effect's source",
   ],
-  "defense-note": ["rule", "grammar: a prose record per source"],
   "ends-concentration": [
     "status",
     "a state that ends the target's Concentration when it lands",
@@ -169,10 +167,6 @@ const NOT_COMPILED_YET = {
   "scoped-extra-spell-slot": [
     "resource",
     "an extra one-use spell slot for a scope, with its own recovery",
-  ],
-  "self-heal-on-other": [
-    "rule",
-    "grammar: healing another also heals you, a new spell-heal clause",
   ],
   "spell-damage-outcome": [
     "rule",

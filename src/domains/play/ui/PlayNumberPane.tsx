@@ -31,7 +31,7 @@ import type { Locale } from "@/lib/locale";
 import { localeDistance, speedFromLocaleValue, speedToLocaleValue } from "@/lib/utils";
 import { usesMetric } from "@/lib/locale";
 import type { CharacterDoc } from "@/types/character";
-import { Button, Dialog, Field } from "@/ui";
+import { Button, Dialog, Field, Icon } from "@/ui";
 
 const signed = (n: number) => (n >= 0 ? `+${String(n)}` : `−${String(Math.abs(n))}`);
 
@@ -99,6 +99,16 @@ export function PlayNumberPane({
             </span>
           )}
         </p>
+        {/* #1476: an ability's score and its modifier together (D&D Beyond's ability
+            box), the modifier worked out as the rules give it */}
+        {numberKey.kind === "ability" && (
+          <p className="f-num-mod">
+            {t("play.number.abilityMod", {
+              mod: signed(Math.floor((view.total - 10) / 2)),
+              score: String(view.total),
+            })}
+          </p>
+        )}
         <p className="f-num-rule">
           {highlightRulesText(locale, { tappable: true })(
             t(`glossary.term.${numberTerm(numberKey)}`)
@@ -109,7 +119,14 @@ export function PlayNumberPane({
             {view.parts.map((line, i) => (
               <li key={i}>
                 <span>{renderBreakdownLineLabel(line, t)}</span>
-                <b>{speed ? speedLine(line.value, locale) : line.value}</b>
+                <b>
+                  {speed
+                    ? speedLine(line.value, locale)
+                    : // an ability's first line is its base score (or a form's), not a bonus
+                      numberKey.kind === "ability" && i === 0
+                      ? line.value.replace(/^\+/, "")
+                      : line.value}
+                </b>
               </li>
             ))}
             {view.computed !== null && (
@@ -121,8 +138,13 @@ export function PlayNumberPane({
           </ul>
         )}
         {!readonly && (
-          <section className="f-stack f-num-custom" aria-label={t("common.customize")}>
-            <h3 className="f-lbl">{t("common.customize")}</h3>
+          // closed until the player opens it (D&D Beyond's «Customize»); open when a
+          // fixed value is set, so «Use the computed value» is at hand (#1476)
+          <details className="f-stack f-num-custom" open={view.stored !== null}>
+            <summary className="f-lbl">
+              {t("common.customize")}
+              <Icon name="u-expand" />
+            </summary>
             <Field
               label={
                 speed
@@ -163,7 +185,7 @@ export function PlayNumberPane({
                 </Button>
               )}
             </div>
-          </section>
+          </details>
         )}
       </div>
     </Dialog>

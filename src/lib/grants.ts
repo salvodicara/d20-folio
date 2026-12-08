@@ -2660,7 +2660,6 @@ export function evaluateGrants(
   const damageRiders: AggregatedGrants["damageRiders"][number][] = [];
   const weaponDamageBonuses: AggregatedGrants["weaponDamageBonuses"][number][] = [];
   const spellDamageOutcomes: SpellDamageOutcomeEntry[] = [];
-  const selfHealOnOther: SelfHealOnOtherEntry[] = [];
   const cantripEffectRiders: CantripEffectRiderEntry[] = [];
   const weaponAttackCantrips: WeaponAttackCantripEntry[] = [];
 
@@ -2701,11 +2700,9 @@ export function evaluateGrants(
   const concentrationSaveSchoolBonuses: Array<
     AggregatedGrants["concentrationSaveSchoolBonuses"][number]
   > = [];
-  const defenseNotes: IncomingAttackClause[] = [];
 
   // PRIM batch (2026-06-10)
   const auras: AuraClause[] = [];
-  const copyToTargets: CopyToTargetClause[] = [];
   const resourceConversions: ResourceConversionEntry[] = [];
 
   // Activatable toggles (L11)
@@ -2783,11 +2780,20 @@ export function evaluateGrants(
     }
   }
 
-  function pushClauses(g: Grant, gref: GrantRef, activeKey: string | undefined): void {
+  /** `textField` names the grant's text the clause carries (its `description`, or
+   *  the `effect` of an effect copied to a second target). */
+  function pushClauses(
+    g: Grant,
+    gref: GrantRef,
+    activeKey: string | undefined,
+    textField: "description" | "effect" = "description"
+  ): void {
     const description = grantField(
       gref,
-      "description",
-      "description" in g ? g.description : undefined
+      textField,
+      textField in g
+        ? (g as Partial<Record<typeof textField, LocaleText>>)[textField]
+        : undefined
     );
     for (const rule of compileGrant(g) ?? []) {
       clauseContexts[rules.length] = {
@@ -3157,6 +3163,7 @@ export function evaluateGrants(
       // Spell and cantrip modifiers compile to roll clauses (`lib/rules/roll-rules`).
       case "spell-damage-bonus":
       case "heal-bonus":
+      case "self-heal-on-other":
       case "maximize-spell-healing":
       case "spell-damage-type-override":
       case "component-waiver":
@@ -3178,14 +3185,6 @@ export function evaluateGrants(
           cantripOnly: g.cantripOnly ?? false,
           ...(g.damageOnMiss ? { damageOnMiss: g.damageOnMiss } : {}),
           ...(g.damageOnSave ? { damageOnSave: g.damageOnSave } : {}),
-        });
-        break;
-      case "self-heal-on-other":
-        selfHealOnOther.push({
-          amount: g.amount,
-          perSpellLevel: g.perSpellLevel ?? false,
-          minSpellLevel: g.minSpellLevel ?? 0,
-          scope: g.scope ?? "all",
         });
         break;
       // Migrated to the generic rules grammar (`rules/sheet-number-kinds`).
@@ -3433,11 +3432,7 @@ export function evaluateGrants(
       case "defense-note":
         // SELF-side defensive reminder line (Warding Bond's shared-damage /
         // resistance posture). Prose only; the engine computes nothing from it.
-        defenseNotes.push({
-          sourceId,
-          description: grantField(gref, "description", g.description),
-          ...(activeKey ? { whileActiveKey: activeKey } : {}),
-        });
+        pushClauses(g, gref, activeKey);
         break;
 
       // ── PRIM batch (2026-06-10) ─────────────────────────────────────
@@ -3455,12 +3450,7 @@ export function evaluateGrants(
         });
         break;
       case "copy-to-2nd-target":
-        copyToTargets.push({
-          sourceId,
-          copyId: g.copyId,
-          ...(g.appliesToFeature && { appliesToFeature: g.appliesToFeature }),
-          effect: grantField(gref, "effect", g.effect),
-        });
+        pushClauses(g, gref, activeKey, "effect");
         break;
       case "resource-conversion":
         resourceConversions.push({
@@ -4134,7 +4124,7 @@ export function evaluateGrants(
     spellDamageBonuses: clauses.spellDamageBonuses,
     spellDamageOutcomes,
     healBonuses: clauses.healBonuses,
-    selfHealOnOther,
+    selfHealOnOther: clauses.selfHealOnOther,
     maximizeSpellHealing: clauses.maximizeSpellHealing,
     spellDamageTypeOverrides: clauses.spellDamageTypeOverrides,
     componentWaivers: clauses.componentWaivers,
@@ -4181,10 +4171,10 @@ export function evaluateGrants(
     rollDieAdjustments: clauses.rollDieAdjustments,
     incomingAttackAdvantages: clauses.incomingAttackAdvantages,
     incomingAttackDisadvantages: clauses.incomingAttackDisadvantages,
-    defenseNotes,
+    defenseNotes: clauses.defenseNotes,
     auras,
     spellDieAugments: clauses.spellDieAugments,
-    copyToTargets,
+    copyToTargets: clauses.copyToTargets,
     resourceConversions,
     activatableGroups,
     grantBundles,
