@@ -28,6 +28,7 @@ import type { ChoicePicks, FeatureChoiceSlots } from "@/lib/feature-choices";
 import { classSkillPool, quickbuildDraft } from "@/lib/quickbuild";
 
 import type { ClassChoicePicks } from "./class-choices";
+import { draftGrantedSpellIds } from "./granted-spells";
 import type { CreationDraft, CreationFacts } from "./draft";
 
 /** `kept` topped up to `count` from `candidates`, in order, without repeats. */
@@ -97,8 +98,11 @@ export function fillReadyMadePicks(
   // Above level 1 (a group that starts at 3) the preset's level-1 spells are not
   // enough: the rest come from the class list, highest castable level first.
   if (facts.hasClassSpellPicks) {
+    // A spell the build grants by itself (a species' or a feat's, the subclass's
+    // list) is never a pick: it would merge into the granted copy (#1407).
+    const granted = draftGrantedSpellIds(next, facts.raceData?.id ?? next.raceId);
     const classList = allSpells
-      .filter((s) => s.classes.includes(next.classId))
+      .filter((s) => s.classes.includes(next.classId) && !granted.has(s.id))
       .sort((a, b) => b.level - a.level || a.id.localeCompare(b.id));
     if (!facts.cantripsComplete) {
       next = {
@@ -106,7 +110,7 @@ export function fillReadyMadePicks(
         cantrips: topUp(
           next.cantrips,
           [
-            ...(preset.cantrips ?? []),
+            ...(preset.cantrips ?? []).filter((id) => !granted.has(id)),
             ...classList.filter((s) => s.level === 0).map((s) => s.id),
           ],
           facts.cantripsNeeded
@@ -121,7 +125,10 @@ export function fillReadyMadePicks(
         ...next,
         spells: topUp(
           next.spells,
-          [...(preset.spells ?? []), ...castable.map((s) => s.id)],
+          [
+            ...(preset.spells ?? []).filter((id) => !granted.has(id)),
+            ...castable.map((s) => s.id),
+          ],
           facts.spellsNeeded
         ),
       };
@@ -239,6 +246,9 @@ export function fillChoiceSlots(
         legal.includes(id)
       );
       byId[slot.slotId] = topUp(have, [...fromPreset, ...legal], amount(slot));
+      // A spell picked here is owned from now on: the next slot (a feat's and the
+      // Evoker's Savant both offering Burning Hands) never picks it again (#1407).
+      if (kind === "spell") for (const id of byId[slot.slotId] ?? []) ownedSpells.add(id);
     }
     picks[kind] = byId;
   };

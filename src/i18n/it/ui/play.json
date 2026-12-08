@@ -290,7 +290,7 @@
       "reviveUnknown": "Momento della caduta sconosciuto: il limite è {{limit}} min."
     },
     "down": {
-      "title": "A 0 punti ferita: tiri salvezza contro la morte",
+      "title": "Privo di sensi a 0 punti ferita: tiri salvezza contro la morte",
       "roll": "Tira il dado",
       "rollTitle": "Tiro salvezza contro la morte",
       "face": "Cosa è uscito sul d20?",

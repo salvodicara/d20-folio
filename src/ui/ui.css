@@ -2761,11 +2761,11 @@
   border-radius: var(--r-pill);
 }
 /* a spent resource: hollow, its name struck through */
-.fui .f-turn-slots [data-spent] {
+.fui .f-turn-slots :is([data-spent], [data-blocked]) {
   color: var(--muted);
   text-decoration: line-through;
 }
-.fui .f-turn-slots [data-spent] i {
+.fui .f-turn-slots :is([data-spent], [data-blocked]) i {
   background: none;
   box-shadow: inset 0 0 0 2px var(--slot);
 }
@@ -7831,4 +7831,13 @@
   .fui .f-sheet {
     padding-bottom: calc(72px + var(--pwa-banner-h, 0px) + var(--rescue-dock-h, 0px));
   }
+}
+/* a party row with no character yet: the player's initial in the ring's place */
+.fui .f-row-av {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  color: var(--muted);
 }

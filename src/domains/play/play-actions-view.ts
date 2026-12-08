@@ -106,9 +106,9 @@ export function playActionsView(
   });
   // Two-Weapon Fighting: an off-hand attack is not offered (nor counted) yet.
   const actions = all.filter((a) => !ctas.get(a.id)?.hidden);
-  const facts = actions.map((a) => actionRowFacts(doc, a, blocked));
+  const facts = actions.map((a) => actionRowFacts(doc, a, blocked, effects.speedZero));
   const rows = actions.map((a, i): { group: ActionGroup; row: PlayActionRow } => {
-    const f = facts[i] ?? actionRowFacts(doc, a, blocked);
+    const f = facts[i] ?? actionRowFacts(doc, a, blocked, effects.speedZero);
     const s = a.summary;
     // actionCtaView keys every action it was given.
     const cta = ctas.get(a.id);

@@ -35,7 +35,7 @@ import { partyBonuses } from "@/domains/combat/party-bonuses";
 import { FightFeed } from "@/domains/combat/ui/FightFeed";
 import { alertSwapAllies, withSwappedInitiatives } from "@/domains/combat/alert-swap";
 import { alertSwapMove } from "@/features/campaigns/combat-lifecycle-io";
-import { characterHasFeat } from "@/lib/compute";
+import { characterHoldsFeat } from "@/lib/character-build";
 import { useTurnAdvanceShortcut } from "@/hooks/useTurnAdvanceShortcut";
 import {
   dmMoves,
@@ -687,14 +687,7 @@ function useParty(
       );
       if (pc) pcs[`pc-${ref.uid}`] = pc;
       const { character } = st.doc;
-      if (
-        characterHasFeat("alert", {
-          humanOriginFeat: character.humanOriginFeat,
-          bgFeat: character.bgFeat,
-          features: character.features,
-        })
-      )
-        alert.add(`pc-${ref.uid}`);
+      if (characterHoldsFeat("alert", character)) alert.add(`pc-${ref.uid}`);
       // The same live doc the Gruppo panel reads (its combat state folded in).
       const spell = hydrateMemberDoc(st.doc, states[ref.uid])?.session.concentration;
       if (spell)
