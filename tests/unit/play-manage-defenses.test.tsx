@@ -9,15 +9,17 @@
  */
 import { beforeEach, describe, expect, it, vi } from "vitest";
 vi.mock("@/lib/firebase", () => ({}));
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 
 import { asRaceId } from "@/data/srd-names";
+import { defenseEditView } from "@/domains/play/play-defense-edit";
+import { defenseKindViews } from "@/domains/play/forms-defenses-view";
 import { PlayDefenses } from "@/domains/play/ui/PlayDefenses";
 import i18n from "@/i18n";
 import { useCharacterStore } from "@/stores/characterStore";
 import { useToastStore } from "@/stores/toastStore";
 import { useUndoStore } from "@/stores/undoStore";
-import type { CharacterDoc } from "@/types/character";
+import type { CharacterDoc, SessionDefenseKind } from "@/types/character";
 import { makeCharacterDoc } from "./_helpers";
 
 const live = () => useCharacterStore.getState().character as CharacterDoc;
@@ -74,6 +76,41 @@ describe("a permanent defense", () => {
     ).toBeTruthy();
     expect(useUndoStore.getState().undo()).toBe(true);
     expect(live().character.damageResistanceOverrides).toBeUndefined();
+  });
+
+  it("after a tap, focus stays on the list's «+ Add», not lost with the chip", async () => {
+    open();
+    add("resistance", "Resistances", "Fire");
+    const toggle = within(section("Resistances")).getByRole("button", {
+      name: "Add resistance",
+    });
+    await waitFor(() => expect(document.activeElement).toBe(toggle));
+    fireEvent.click(
+      within(section("Resistances")).getByRole("button", { name: "Remove: Fire" })
+    );
+    await waitFor(() =>
+      expect(document.activeElement).toBe(
+        within(section("Resistances")).getByRole("button", { name: "Add resistance" })
+      )
+    );
+  });
+
+  it("every defense the panel shows as the build's is in the window", () => {
+    setCharacter({
+      damageResistanceOverrides: { fire: true, poison: false },
+      damageImmunityOverrides: { cold: true },
+      conditionImmunityOverrides: { charmed: true },
+    });
+    const doc = live();
+    const panel = defenseKindViews(doc);
+    const window = defenseEditView(doc, "en", i18n.getFixedT("en"));
+    for (const kind of Object.keys(panel) as SessionDefenseKind[])
+      expect(
+        window[kind]
+          .filter((i) => i.on)
+          .map((i) => i.id)
+          .sort()
+      ).toEqual([...panel[kind].permanent].sort());
   });
 
   it("the toast names the kind and what happened", () => {
