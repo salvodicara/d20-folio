@@ -31,6 +31,7 @@ import type { SrdClassFeatureData } from "@/data/types";
 import type { CharacterData } from "@/types/character";
 import type { SrdFeatureRef, LevelUpChecklistItem } from "@/types/character";
 import { deriveMaxHp } from "@/lib/aggregate-character";
+import { characterHoldsFeat } from "@/lib/character-build";
 
 // ─── The advancing-class context ──────────────────────────────────────────────
 // A level-up advances ONE class (id) to a NEW class level. Every resolver reads
@@ -274,7 +275,7 @@ export function levelUp(
  */
 export function hpPerLevelGrantBonus(
   character: Pick<CharacterData, "features" | "humanOriginFeat" | "bgFeat"> &
-    Partial<Pick<CharacterData, "race">>,
+    Partial<Pick<CharacterData, "race" | "background">>,
   forClass?: string
 ): { bonus: number; parts: Array<{ name: string; amount: number }> } {
   let bonus = 0;
@@ -306,8 +307,9 @@ export function hpPerLevelGrantBonus(
   // haven't been wrapped into a feature ref yet. (LevelUpModal injects a
   // SrdFeatureRef when the player picks Tough via ASI, so subsequent
   // level-ups go through the grants loop above.)
+  // A background that implies Tough counts with no `bgFeat` stored (#1509).
   if (
-    (character.humanOriginFeat === "tough" || character.bgFeat === "tough") &&
+    characterHoldsFeat("tough", character) &&
     !character.features.some((f) => !("custom" in f) && f.srdId === "tough")
   ) {
     bonus += 2;
