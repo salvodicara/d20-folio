@@ -86,7 +86,7 @@ describe("a feat's missing spell choice on «Privilegi»", () => {
     expect(within(dialog).getByText("Pick 1 Wizard Spell")).toBeTruthy();
 
     fireEvent.click(option(dialog, "Ray of Frost"));
-    fireEvent.click(option(dialog, "Mind Sliver"));
+    fireEvent.click(option(dialog, "Fire Bolt"));
     expect(save.getAttribute("aria-disabled") === "true").toBe(true);
     fireEvent.click(option(dialog, "Shield"));
     expect(save.getAttribute("aria-disabled") === "true").toBe(false);
@@ -94,7 +94,7 @@ describe("a feat's missing spell choice on «Privilegi»", () => {
 
     const spells = live().character.spells.filter((s) => !("custom" in s));
     expect(spells.map((s) => ("srdId" in s ? s.srdId : "")).sort()).toEqual([
-      "mind-sliver",
+      "fire-bolt",
       "ray-of-frost",
       "shield",
     ]);
