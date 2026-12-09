@@ -216,7 +216,13 @@
       "customAdd": "Aggiungi all'inventario",
       "costEach": "{{cost}} l'uno",
       "toHit": "Per colpire",
-      "untrained": "non competente"
+      "untrained": "non competente",
+      "searchInventory": "Cerca nell'inventario",
+      "noItemMatch": "Nessun oggetto corrisponde.",
+      "payWithCoins": "Paga con le monete",
+      "notes": "Le tue note",
+      "damageDie": "Dado del danno",
+      "attackAbility": "Caratteristica per l'attacco"
     },
     "tray": {
       "ifAtOrBelow": "Se ha {{max}} punti ferita o meno: {{then}}.",
@@ -614,6 +620,14 @@
         "languages": "Aggiungi una lingua"
       },
       "toast": "Competenze aggiornate: {{name}}"
+    },
+    "xp": {
+      "total": "PE totali",
+      "nextHelp": "Il prossimo livello a {{next}} PE",
+      "milestone": "Livelli per traguardi",
+      "savedToast": "PE: {{xp}}",
+      "milestoneToast": "Livelli per traguardi",
+      "invalid": "Un numero intero da 0 in su"
     }
   }
 }

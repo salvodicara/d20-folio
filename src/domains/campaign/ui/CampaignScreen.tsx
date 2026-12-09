@@ -8,7 +8,7 @@ import { Coins } from "@/domains/treasury/ui/Coins";
 import { TreasuryTab } from "@/domains/treasury/ui/TreasuryTab";
 import { useMemo, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, Navigate, useParams } from "react-router";
+import { Link, Navigate, useParams, useSearchParams } from "react-router";
 
 import { PERSONAL_CAMPAIGN_ID } from "@/app/_data/personal-campaign";
 import { useCampaignStore } from "@/features/campaigns/campaignStore";
@@ -34,6 +34,7 @@ import { useCharacters } from "@/hooks/useCharacters";
 import { saveNextSession } from "@/domains/chronicle/session-moves";
 import { ManageCampaignDialog } from "./ManageCampaignDialog";
 import { crestImageStyle } from "../banner-crop";
+import { LastTimeCard } from "@/domains/chronicle/ui/LastTimeCard";
 
 type Tab = "party" | "fight" | "journal" | "treasure" | "notes" | "rules";
 
@@ -55,6 +56,15 @@ function Campaign({ campaignId }: { campaignId: string }) {
   useSessionLogMirror(campaignId, uid, campaign?.dmUid);
   useDocumentTitle(campaign?.name);
   const [tab, setTab] = useState<Tab>("party");
+  const [, setParams] = useSearchParams();
+  // «L'ultima volta» opens its evening in the Diario (which reads ?session=…)
+  const openEvening = (id: string) => {
+    setParams((p) => {
+      p.set("session", id);
+      return p;
+    });
+    setTab("journal");
+  };
   const [toast, setToastState] = useState<{ text: string; undo?: () => void } | null>(
     null
   );
@@ -107,6 +117,7 @@ function Campaign({ campaignId }: { campaignId: string }) {
             locale={locale}
             uid={uid}
             onOpenFight={() => setTab("fight")}
+            onOpenEvening={openEvening}
           />
         ) : tab === "fight" ? (
           <FightTab campaign={campaign} locale={locale} onToast={setToast} />
@@ -233,11 +244,13 @@ function PartyTab({
   locale,
   uid,
   onOpenFight,
+  onOpenEvening,
 }: {
   campaign: CampaignDoc;
   locale: Locale;
   uid: string | undefined;
   onOpenFight: () => void;
+  onOpenEvening: (id: string) => void;
 }) {
   const { t } = useTranslation();
   const { characters: roster } = useCharacters();
@@ -306,7 +319,11 @@ function PartyTab({
             <Coins treasury={campaign.treasury} />
           </Panel>
         </div>
-        <FightCard round={encounter ? encounter.round : null} onOpen={onOpenFight} />
+        {/* the side column: the fight, then where the table stopped last time */}
+        <div className="f-stack f-camp-side">
+          <FightCard round={encounter ? encounter.round : null} onOpen={onOpenFight} />
+          <LastTimeCard campaignId={campaign.id} locale={locale} onOpen={onOpenEvening} />
+        </div>
       </div>
       {/* the DM's whole-party table, the screen's full width: every column fits */}
       {isDm && (table.rows.length > 0 || table.loading > 0) && (

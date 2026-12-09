@@ -2387,6 +2387,45 @@
 .fui .f-char-id .f-hero-sub {
   margin: 0;
 }
+/* The XP line inside the identity line's cell (D&D Beyond's XP bar): the total against
+   the next level, a thin bar; a button that opens «Experience points» on an own sheet. */
+.fui .f-xp {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  min-height: 28px;
+  margin: 2px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: start;
+}
+.fui button.f-xp {
+  cursor: pointer;
+}
+.fui button.f-xp:hover .f-xp-num {
+  color: var(--strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.fui .f-xp-bar {
+  position: relative;
+  width: 96px;
+  height: 4px;
+  overflow: hidden;
+  border-radius: var(--r-sm);
+  background: var(--line);
+}
+.fui .f-xp-bar > span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: inherit;
+  background: var(--c-res);
+}
 .fui .f-abilities {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
@@ -2630,7 +2669,10 @@
   }
   .fui .f-char-stats {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    /* four numbers sized to their labels, spread edge to edge: «Proficiency» is the
+       longest and still fits a 320px phone */
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
     justify-items: center;
   }
   .fui .f-char-id h1 {
@@ -4038,7 +4080,8 @@
   .fui .f-sheet .f-char-stats {
     grid-area: stats;
     margin-top: 12px;
-    gap: 8px;
+    /* the four columns spread edge to edge, so no fixed gap between them */
+    gap: 8px 0;
   }
   /* the three numbers plain: value, then its small label */
   .fui .f-sheet .f-char-stats .f-badge {
@@ -5122,6 +5165,129 @@
   .fui .f-roster-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
+  }
+}
+/* the row above the cards: search, the In play / Retired shelf, «Seleziona» */
+.fui .f-roster-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-bottom: 24px;
+}
+.fui .f-roster-tools:empty {
+  display: none;
+}
+.fui .f-roster-tools > .f-filters {
+  min-width: 0;
+}
+.fui .f-roster-nothing {
+  margin-bottom: 24px;
+}
+.fui .f-roster-nothing-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.fui .f-roster-select {
+  margin-left: auto;
+}
+/* selecting several (Google Drive): a card is a toggle with its check, the ⋮ steps aside */
+.fui .f-ccard[data-picked] .f-ccard-menu {
+  display: none;
+}
+.fui .f-ccard[data-picked="true"] {
+  border-color: var(--gold-line);
+  box-shadow: inset 0 0 0 1px var(--gold-line);
+}
+.fui .f-ccard-pick {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.fui .f-ccard-check {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  color: var(--panel);
+}
+.fui .f-ccard[data-picked="true"] .f-ccard-check {
+  border-color: var(--gold);
+  background: var(--gold);
+}
+.fui .f-roster:has(.f-roster-bar) {
+  padding-bottom: 120px;
+}
+.fui .f-roster-bar {
+  position: fixed;
+  z-index: 20;
+  left: 50%;
+  bottom: calc(24px + var(--pwa-banner-h, 0px) + var(--rescue-dock-h, 0px));
+  transform: translateX(-50%);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: 8px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r);
+  background: var(--panel);
+  box-shadow: 0 20px 60px var(--shade);
+}
+.fui .f-roster-bar-lead,
+.fui .f-roster-bar-acts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.fui .f-roster-bar-count {
+  min-width: 10ch;
+  font-weight: 600;
+  color: var(--strong);
+}
+/* phone: the full width at the bottom, the actions on their own row of equal buttons */
+@media (max-width: 640px) {
+  .fui .f-roster-bar {
+    inset: auto 0 calc(var(--pwa-banner-h, 0px) + var(--rescue-dock-h, 0px)) 0;
+    transform: none;
+    width: auto;
+    max-width: none;
+    padding: 8px 16px calc(12px + env(safe-area-inset-bottom));
+    border-width: 1px 0 0;
+    border-radius: var(--r-lg) var(--r-lg) 0 0;
+  }
+  .fui .f-roster-bar-lead,
+  .fui .f-roster-bar-acts {
+    width: 100%;
+  }
+  .fui .f-roster-bar-lead > .f-btn {
+    margin-left: auto;
+  }
+  .fui .f-roster-bar-acts {
+    flex-wrap: wrap;
+  }
+  /* equal shares of the row; four actions wrap onto two rows rather than overlap */
+  .fui .f-roster-bar-acts > .f-btn {
+    flex: 1 1 auto;
+    white-space: nowrap;
+  }
+  .fui .f-roster-tools > .f-srch {
+    width: 100%;
+  }
+  .fui .f-roster:has(.f-roster-bar) {
+    padding-bottom: 160px;
   }
 }
 .fui .f-ccard {
@@ -8853,10 +9019,36 @@
 .fui .f-camp-live > p {
   margin: 0;
 }
+/* the side column (fight, «L'ultima volta»): on a phone its cards join the page's one
+   column, so a running fight can still lead it */
 @media (max-width: 640px) {
-  .fui .f-split > .f-pn:has(.f-camp-live) {
+  .fui .f-camp-side {
+    display: contents;
+  }
+  .fui .f-camp-side > .f-pn:has(.f-camp-live) {
     order: -1;
   }
+}
+/* «L'ultima volta»: the evening, then a few lines of its text faded out; «Read all» opens
+   the rest in the Diario */
+.fui .f-last-meta {
+  margin: 0 0 8px;
+}
+.fui .f-last-text {
+  --line: calc(var(--fs-prose) * 1.75);
+  max-height: calc(var(--line) * 5);
+  overflow: hidden;
+  /* stops in lines, not percent: a short text stays whole, only a long one fades */
+  mask-image: linear-gradient(
+    to bottom,
+    var(--shade) calc(var(--line) * 3.5),
+    transparent calc(var(--line) * 5)
+  );
+}
+/* an excerpt's headings read as its lines, not as the card's titles */
+.fui .f-last-text .f-prose :is(h1, h2, h3, h4) {
+  margin-bottom: 4px;
+  font: 600 var(--fs-prose) / 1.75 var(--font-text);
 }
 
 /* #1499: whose turn it is and who must roll, as one tag under the name on every screen */
