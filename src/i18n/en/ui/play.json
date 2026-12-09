@@ -599,7 +599,12 @@
     "features": {
       "species": "Species traits",
       "none": "No features yet.",
-      "uses": "{{left}} of {{max}} uses left"
+      "uses": "{{left}} of {{max}} uses left",
+      "addCustom": "Add a homebrew feature",
+      "customAdd": "Add feature",
+      "customAdded": "{{name}} added",
+      "customLimited": "Limited uses",
+      "customTotalHelp": "A number, or PB, CHA…"
     },
     "notes": {
       "label": "Personal notes",

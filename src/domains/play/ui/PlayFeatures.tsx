@@ -24,6 +24,7 @@ import type { FeatureGroup } from "@/lib/views/feature-list";
 import type { CharacterDoc } from "@/types/character";
 import { Button, Icon, Panel, TextArea } from "@/ui";
 
+import { PlayCustomFeature } from "./PlayCustomFeature";
 import { PlayManageProficiencies } from "./PlayManageProficiencies";
 
 const MAX_PIPS = 8;
@@ -42,8 +43,23 @@ export function PlayFeatures({ doc, locale }: { doc: CharacterDoc; locale: Local
   const [open, setOpen] = useState<string | null>(null);
   const highlight = highlightRulesText(locale, { tappable: true });
   const readonly = useSheetReadonly();
+  const [adding, setAdding] = useState(false);
+  // D&D Beyond's «Add custom feature»: after the list, for the owner only
+  const add = !readonly && (
+    <>
+      <Button kind="quiet" aria-haspopup="dialog" onClick={() => setAdding(true)}>
+        {t("play.features.addCustom")}
+      </Button>
+      {adding && <PlayCustomFeature locale={locale} onClose={() => setAdding(false)} />}
+    </>
+  );
   if (view.groups.length === 0)
-    return <p className="f-note">{t("play.features.none")}</p>;
+    return (
+      <>
+        <p className="f-note">{t("play.features.none")}</p>
+        {add}
+      </>
+    );
   return (
     <div className="f-feats">
       {view.groups.map(({ group, rows }) => (
@@ -66,6 +82,7 @@ export function PlayFeatures({ doc, locale }: { doc: CharacterDoc; locale: Local
           ))}
         </section>
       ))}
+      {add}
     </div>
   );
 }

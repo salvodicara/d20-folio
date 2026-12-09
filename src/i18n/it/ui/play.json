@@ -599,7 +599,12 @@
     "features": {
       "species": "Tratti della specie",
       "none": "Ancora nessun privilegio.",
-      "uses": "{{left}} usi rimasti su {{max}}"
+      "uses": "{{left}} usi rimasti su {{max}}",
+      "addCustom": "Aggiungi privilegio personalizzato",
+      "customAdd": "Aggiungi privilegio",
+      "customAdded": "{{name}} aggiunto",
+      "customLimited": "Usi limitati",
+      "customTotalHelp": "Un numero, oppure PB (bonus di competenza), CHA…"
     },
     "notes": {
       "label": "Note personali",
