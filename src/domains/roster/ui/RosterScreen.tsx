@@ -9,8 +9,20 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { useTranslation } from "react-i18next";
 
-import { rosterCards, type RosterCard } from "@/domains/roster/roster-view";
+import {
+  rosterCards,
+  searchCards,
+  shelfCards,
+  type RosterCard,
+  type RosterShelf,
+} from "@/domains/roster/roster-view";
+import { CardOpen, type CardPick } from "@/domains/roster/ui/CardOpen";
+import { RetireItem } from "@/domains/roster/ui/RetireItem";
+import { RosterBulkBar } from "@/domains/roster/ui/RosterBulkBar";
+import { useRosterPick } from "@/domains/roster/ui/use-roster-pick";
 import { RosterLoadError } from "@/domains/roster/ui/RosterLoadError";
+import { RosterNothing } from "@/domains/roster/ui/RosterNothing";
+import { RosterTools } from "@/domains/roster/ui/RosterTools";
 import { deleteCharacterAndDetach } from "@/features/roster/delete-character";
 import { ImportCharacterHost } from "@/features/roster/ImportCharacterHost";
 import { triggerCharacterImport } from "@/features/roster/import-trigger";
@@ -58,6 +70,18 @@ export function RosterScreen() {
     [characters, campaignOf, locale, now]
   );
   const docs = useMemo(() => new Map(characters.map((c) => [c.id, c])), [characters]);
+  // The retired wait on their own shelf; the last one brought back returns the player
+  // to the characters in play.
+  const [pickedShelf, setShelf] = useState<RosterShelf>("play");
+  const retiredCount = cards.filter((c) => c.state === "retired").length;
+  const shelf = retiredCount > 0 ? pickedShelf : "play";
+  const otherShelf: RosterShelf = shelf === "play" ? "retired" : "play";
+  const [query, setQuery] = useState("");
+  const shown = useMemo(
+    () => searchCards(shelfCards(cards, shelf), query),
+    [cards, shelf, query]
+  );
+  const pick = useRosterPick(shown, docs);
   const create = () => void navigate("/characters/new");
   const [deleting, setDeleting] = useState<{ id: string; name: string } | null>(null);
   return (
@@ -80,6 +104,27 @@ export function RosterScreen() {
             </Button>
           </div>
         </header>
+        {!loading && !error && cards.length > 0 && (
+          <>
+            <RosterTools
+              query={query}
+              onQuery={setQuery}
+              shelf={shelf}
+              onShelf={setShelf}
+              retiredCount={retiredCount}
+              onSelect={!pick.selecting && shown.length > 1 ? pick.enter : undefined}
+            />
+            {shown.length === 0 && (
+              <RosterNothing
+                query={query}
+                onClear={() => setQuery("")}
+                shelf={shelf}
+                otherHits={searchCards(shelfCards(cards, otherShelf), query).length}
+                onOther={() => setShelf(otherShelf)}
+              />
+            )}
+          </>
+        )}
         {!loading && error ? (
           // a reload gives a fresh Firestore instance, as on the classic roster
           <RosterLoadError onRetry={() => window.location.reload()} />
@@ -89,7 +134,7 @@ export function RosterScreen() {
           </section>
         ) : (
           <div className="f-roster-grid">
-            {cards.map((card) => {
+            {shown.map((card) => {
               const doc = docs.get(card.id);
               return doc ? (
                 <CharacterCard
@@ -97,11 +142,30 @@ export function RosterScreen() {
                   card={card}
                   doc={doc}
                   onDelete={() => setDeleting({ id: card.id, name: card.name })}
+                  {...(pick.selecting
+                    ? {
+                        pick: {
+                          selected: pick.isSelected(card.id),
+                          onToggle: () => pick.toggle(card.id),
+                        },
+                      }
+                    : {})}
                 />
               ) : null;
             })}
             {!loading && <NewTile />}
           </div>
+        )}
+        {pick.selecting && (
+          <RosterBulkBar
+            count={pick.count}
+            allSelected={pick.allSelected}
+            canSelectAll={pick.canSelectAll}
+            onToggleAll={pick.toggleAll}
+            onCancel={pick.cancel}
+            actions={pick.actions}
+            busyKey={pick.busyKey}
+          />
         )}
       </main>
       {deleting && (
@@ -170,10 +234,13 @@ function CharacterCard({
   card,
   doc,
   onDelete,
+  pick,
 }: {
   card: RosterCard;
   doc: RosterCharacterDoc;
   onDelete: () => void;
+  /** While selecting: the card is a toggle and its ⋮ menu steps aside. */
+  pick?: CardPick;
 }) {
   const { t } = useTranslation();
   const actions = useRosterActions(doc);
@@ -197,8 +264,12 @@ function CharacterCard({
     };
   }, [menu]);
   return (
-    <article className="f-pn f-ccard" data-state={card.state}>
-      <Link className="f-ccard-link" to={`/characters/${card.id}`}>
+    <article
+      className="f-pn f-ccard"
+      data-state={card.state}
+      data-picked={pick ? String(pick.selected) : undefined}
+    >
+      <CardOpen id={card.id} pick={pick}>
         <span className="f-ccard-who">
           <HpRing
             hp={card.hp.current}
@@ -253,7 +324,7 @@ function CharacterCard({
             </span>
           )}
         </span>
-      </Link>
+      </CardOpen>
       <div className="f-ccard-menu" ref={menuRef}>
         <button
           type="button"
@@ -298,6 +369,13 @@ function CharacterCard({
               <Icon name="u-export" />
               {t("roster.exportFile")}
             </button>
+            <RetireItem
+              state={card.state}
+              onPick={(retire) => {
+                setMenu(false);
+                void (retire ? actions.retire() : actions.restore());
+              }}
+            />
             <hr />
             <button
               type="button"
