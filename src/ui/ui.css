@@ -2374,6 +2374,45 @@
 .fui .f-char-id .f-hero-sub {
   margin: 0;
 }
+/* The XP line inside the identity line's cell (D&D Beyond's XP bar): the total against
+   the next level, a thin bar; a button that opens «Experience points» on an own sheet. */
+.fui .f-xp {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  min-height: 28px;
+  margin: 2px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: start;
+}
+.fui button.f-xp {
+  cursor: pointer;
+}
+.fui button.f-xp:hover .f-xp-num {
+  color: var(--strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.fui .f-xp-bar {
+  position: relative;
+  width: 96px;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--line);
+}
+.fui .f-xp-bar > span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: inherit;
+  background: var(--c-res);
+}
 .fui .f-abilities {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));

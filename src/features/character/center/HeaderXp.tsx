@@ -12,7 +12,7 @@
 import { useTranslation } from "react-i18next";
 import { InlineEditable } from "@/components/shared/InlineEditable";
 import { useLocale } from "@/hooks/useLocale";
-import { xpProgress } from "@/lib/experience";
+import { withExperience, xpProgress } from "@/lib/experience";
 import { fmtXp } from "@/lib/utils";
 import { useCharacterStore } from "@/stores/characterStore";
 import { patchCharacter } from "../patch-character";
@@ -57,9 +57,10 @@ export function HeaderXpStart() {
 function clearXp(): void {
   const state = useCharacterStore.getState();
   if (state.readonly || !state.character) return;
-  const { experience: _experience, ...character } = state.character.character;
-  void _experience;
-  state.setCharacter({ ...state.character, character });
+  state.setCharacter({
+    ...state.character,
+    character: withExperience(state.character.character, undefined),
+  });
 }
 
 /** The XP line once a total is set: the same row in play and edit mode. */
