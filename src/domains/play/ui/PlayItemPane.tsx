@@ -14,9 +14,14 @@
  *
  * Both write through the shared inventory moves, the same ones the classic sheet uses.
  */
-import { useState } from "react";
+import { Fragment, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
+import { highlightRulesText } from "@/components/shared/highlightRulesText";
+import { InlineMarkdown } from "@/components/shared/InlineMarkdown";
+import { RuleWord } from "@/components/shared/RuleWord";
+import { weaponChipTerm } from "@/components/shared/weapon-chip-term";
+import { signed } from "@/domains/creation/creation-view";
 import type { PlayInventoryView, PlayItem } from "@/domains/play/play-inventory-view";
 import {
   adjustCoins,
@@ -25,6 +30,7 @@ import {
   toggleEquipped,
 } from "@/features/character/inventory-commands";
 import type { Locale } from "@/lib/locale";
+import type { WeaponChipVM } from "@/lib/views/weapon-facts-view";
 import { formatWeight } from "@/lib/utils";
 import { Button, Chip, Dialog, Field, Stepper } from "@/ui";
 
@@ -37,34 +43,111 @@ const IN_GP: Record<Coin, number> = { pp: 10, gp: 1, ep: 0.5, sp: 0.1, cp: 0.01 
 
 export function PlayItemPane({
   item,
-  line,
   locale,
   readonly,
   onClose,
 }: {
   item: PlayItem;
-  /** The item's one line at the table (damage, Armor Class, healing, charges). */
-  line: string | null;
   locale: Locale;
   readonly: boolean;
   onClose: () => void;
 }) {
   const { t } = useTranslation();
   const { list, idx } = item.source;
-  const facts = [
-    line,
-    item.weight > 0
-      ? t("play.inv.weightEach", { weight: formatWeight(item.weight, locale) })
-      : null,
-    item.cost
-      ? t("play.inv.costEach", {
-          cost: t(`equipment.coinAmount.${item.cost.unit}`, {
-            amount: item.cost.amount,
-          }),
-        })
-      : null,
-    item.stealthDisadvantage ? t("play.inv.stealth") : null,
-  ].filter(Boolean);
+  const { attack, line } = item;
+  // D&D Beyond's subtitle under the name: «Wondrous item, uncommon (requires
+  // attunement)»
+  const subtitle = item.magic
+    ? [
+        t(`magicItems.type_${item.magic.type}`),
+        item.magic.rarity ? t(`magicItems.rarity_${item.magic.rarity}`) : null,
+        item.attune ? t("magicItems.attunementRequired") : null,
+      ]
+        .filter(Boolean)
+        .join(" · ")
+    : null;
+  // «l'uno» only when there are several
+  const several = item.quantity > 1;
+  const damageOf = (dice: string) =>
+    attack ? `${dice} ${t(`srd.damage_${attack.damageType}`)}` : dice;
+  // each property and mastery opens its rule (the classic sheet's glossed chips)
+  const glossed = (chips: WeaponChipVM[]) =>
+    chips.map((chip, i) => {
+      const term = weaponChipTerm(chip);
+      return (
+        <Fragment key={`${chip.kind}:${chip.label}`}>
+          {i > 0 && ", "}
+          {term ? (
+            <RuleWord term={term} title={chip.label}>
+              {chip.label}
+            </RuleWord>
+          ) : (
+            chip.label
+          )}
+        </Fragment>
+      );
+    });
+  const facts: [label: string, value: ReactNode][] = [];
+  if (attack) {
+    facts.push([
+      t("play.inv.toHit"),
+      [signed(attack.toHit), attack.proficient ? null : t("play.inv.untrained")]
+        .filter(Boolean)
+        .join(" · "),
+    ]);
+    if (attack.range) facts.push([t("spells.range"), attack.range]);
+    if (attack.twoHanded) {
+      facts.push(
+        [t("equipment.damageOneHanded"), damageOf(attack.damage)],
+        [t("equipment.damageTwoHanded"), damageOf(attack.twoHanded)]
+      );
+    } else {
+      facts.push([t("equipment.damage"), damageOf(attack.damage)]);
+    }
+    const properties = [
+      ...(attack.category ? [attack.category] : []),
+      ...attack.properties,
+    ];
+    if (properties.length > 0) {
+      facts.push([t("equipment.properties"), glossed(properties)]);
+    }
+    if (attack.mastery.length > 0) {
+      facts.push([t("play.hit.mastery"), glossed(attack.mastery)]);
+    }
+  }
+  // anything else names its one number at the table
+  if (line?.kind === "ac") facts.push([t("character.armorClass"), String(line.base)]);
+  if (line?.kind === "ac-bonus") {
+    facts.push([t("character.armorClass"), signed(line.bonus)]);
+  }
+  if (line?.kind === "heal") facts.push([t("combat.heal"), line.dice]);
+  if (line?.kind === "charges") {
+    facts.push([t("equipment.charges"), `${String(line.current)}/${String(line.max)}`]);
+  }
+  if (item.stealthDisadvantage) {
+    facts.push([t("equipment.stealth"), t("common.disadvantage")]);
+  }
+  if (item.weight > 0) {
+    const weight = formatWeight(item.weight, locale);
+    facts.push([
+      t("equipment.weight"),
+      several ? t("play.inv.weightEach", { weight }) : weight,
+    ]);
+  }
+  if (item.cost) {
+    const cost = t(`equipment.coinAmount.${item.cost.unit}`, {
+      amount: item.cost.amount,
+    });
+    facts.push([t("equipment.cost"), several ? t("play.inv.costEach", { cost }) : cost]);
+  }
+  const equipChip = item.equip ? (
+    <Chip
+      pressed={item.equip.equipped}
+      onClick={() => toggleEquipped(idx, t, { name: item.name })}
+    >
+      {t(item.equip.equipped ? "equipment.equipped" : "equipment.equip")}
+    </Chip>
+  ) : null;
   return (
     <Dialog
       open
@@ -75,7 +158,8 @@ export function PlayItemPane({
       actions={
         readonly ? undefined : (
           <Button
-            kind="ghost"
+            kind="quiet"
+            icon="u-delete"
             onClick={() => {
               deleteItem(list, idx, item.name, t);
               onClose();
@@ -87,8 +171,17 @@ export function PlayItemPane({
       }
     >
       <div className="f-stack">
-        {facts.length > 0 && <p className="f-help">{facts.join(" · ")}</p>}
-        {item.notes && <p className="f-item-notes">{item.notes}</p>}
+        {subtitle && <p className="f-help">{subtitle}</p>}
+        {facts.length > 0 && (
+          <dl className="f-facts">
+            {facts.map(([label, value]) => (
+              <div key={label}>
+                <dt className="f-lbl">{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
         <div className="f-field">
           <span className="f-lbl">{t("common.quantity")}</span>
           {readonly ? (
@@ -105,19 +198,25 @@ export function PlayItemPane({
             />
           )}
         </div>
-        {item.equip && !readonly && (
-          <div className="f-chips">
-            <Chip
-              pressed={item.equip.equipped}
-              onClick={() => toggleEquipped(idx, t, { name: item.name })}
-            >
-              {t(item.equip.equipped ? "equipment.equipped" : "equipment.equip")}
-            </Chip>
-          </div>
+        {!readonly &&
+          (item.attune ? (
+            // wearing it and attuning to it are one row of choices
+            <PlayAttuneRow attune={item.attune} name={item.name} locale={locale}>
+              {equipChip}
+            </PlayAttuneRow>
+          ) : (
+            equipChip && <div className="f-chips">{equipChip}</div>
+          ))}
+        {/* the rules text last, under the controls: a long magic item never pushes
+            them off a phone */}
+        {item.description && (
+          <InlineMarkdown
+            text={item.description}
+            className="f-cmp-prose"
+            highlight={highlightRulesText(locale, { tappable: true })}
+          />
         )}
-        {item.attune && !readonly && (
-          <PlayAttuneRow attune={item.attune} name={item.name} locale={locale} />
-        )}
+        {item.notes && <p className="f-item-notes">{item.notes}</p>}
       </div>
     </Dialog>
   );

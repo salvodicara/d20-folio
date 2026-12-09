@@ -3,6 +3,7 @@
  * undoable. When the rules say no (the limit, another copy, an item only some can
  * attune to), the reason in words, and «Sintonizza comunque»: the player may force it.
  */
+import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
 import type { AttuneRefusalView, PlayAttune } from "@/domains/play/play-inventory-view";
@@ -15,10 +16,13 @@ export function PlayAttuneRow({
   attune,
   name,
   locale,
+  children,
 }: {
   attune: PlayAttune;
   name: string;
   locale: Locale;
+  /** Chips that share the row, before attunement's own (the item pane's Equip). */
+  children?: ReactNode;
 }) {
   const { t } = useTranslation();
   const run = (attuned: boolean, force?: boolean) =>
@@ -43,6 +47,7 @@ export function PlayAttuneRow({
   if (attune.attuned) {
     return (
       <div className="f-chips">
+        {children}
         <Chip onClick={() => run(false)}>{t("play.inv.unattune")}</Chip>
       </div>
     );
@@ -56,6 +61,7 @@ export function PlayAttuneRow({
         <p className="f-help f-attune-why">{t("play.inv.refusedLimitHint")}</p>
       )}
       <div className="f-chips">
+        {children}
         <Chip onClick={() => run(true, Boolean(attune.refusal))}>
           {t(attune.refusal ? "play.inv.attuneAnyway" : "equipment.attune")}
         </Chip>

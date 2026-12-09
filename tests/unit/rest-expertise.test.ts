@@ -88,10 +88,9 @@ describe("rest-expertise", () => {
       proficiency: "expertise",
       untilLongRest: true,
     });
+    // the doubled bonus is labelled Expertise (not «Proficiency Bonus +6»)
     expect(
-      parts.find(
-        (p) => "term" in p.label && p.label.term === "character.proficiencyBonus"
-      )
+      parts.find((p) => "term" in p.label && p.label.term === "abilities.legendExpertise")
     ).toMatchObject({ value: 6, note: { term: "breakdown.untilLongRest" } });
   });
 });

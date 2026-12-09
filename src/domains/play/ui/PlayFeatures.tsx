@@ -22,7 +22,9 @@ import { useSheetReadonly } from "@/hooks/useSheetReadonly";
 import type { Locale } from "@/lib/locale";
 import type { FeatureGroup } from "@/lib/views/feature-list";
 import type { CharacterDoc } from "@/types/character";
-import { Icon, Panel, TextArea } from "@/ui";
+import { Button, Icon, Panel, TextArea } from "@/ui";
+
+import { PlayManageProficiencies } from "./PlayManageProficiencies";
 
 const MAX_PIPS = 8;
 
@@ -197,7 +199,8 @@ function FeatureNoteBox({
   );
 }
 
-/** D&D Beyond's Proficiencies & Training: four labelled comma lists. */
+/** D&D Beyond's Proficiencies & Training: four labelled comma lists, and for the
+ *  owner «Gestisci competenze» (add or take away). */
 export function PlayProficiencies({
   doc,
   locale,
@@ -206,6 +209,8 @@ export function PlayProficiencies({
   locale: Locale;
 }) {
   const { t } = useTranslation();
+  const readonly = useSheetReadonly();
+  const [managing, setManaging] = useState(false);
   const view = playProficienciesView(doc, locale);
   const weapons =
     view.weapons && view.weaponMastery
@@ -230,6 +235,18 @@ export function PlayProficiencies({
             </div>
           ))}
       </dl>
+      {!readonly && (
+        <Button kind="quiet" aria-haspopup="dialog" onClick={() => setManaging(true)}>
+          {t("play.prof.manage")}
+        </Button>
+      )}
+      {managing && (
+        <PlayManageProficiencies
+          doc={doc}
+          locale={locale}
+          onClose={() => setManaging(false)}
+        />
+      )}
     </Panel>
   );
 }

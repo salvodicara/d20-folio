@@ -3,8 +3,9 @@
  * Points panel carries its Defenses. One group per kind the character has; the build's
  * own defenses are plain chips, a chosen resistance (Fiendish Resilience) is a chip that
  * opens its options in place, and a temporary one (a potion, a spell) reads
- * «· temporanea» with × to take it off. «+ Aggiungi» asks the kind, then the type
- * (D&D Beyond's kind + type pair); one already held is offered disabled.
+ * «· temporanea» with × to take it off. «+ Difesa temporanea» asks the kind, then the type
+ * (D&D Beyond's kind + type pair); one already held is offered disabled. «Gestisci
+ * difese» at the foot edits the permanent ones (`PlayManageDefenses`).
  */
 import { useState } from "react";
 import type { TFunction } from "i18next";
@@ -28,6 +29,8 @@ import { useCharacterStore } from "@/stores/characterStore";
 import type { CharacterDoc, SessionDefenseKind } from "@/types/character";
 import { Button, Chip, Icon } from "@/ui";
 
+import { PlayManageDefenses } from "./PlayManageDefenses";
+
 /** The kind chips reuse the app's one word for each defense. */
 const KIND_LABEL = {
   resistance: "common.resistance",
@@ -50,12 +53,21 @@ const GROUP_KEY: Record<SessionDefenseKind, string> = {
   conditionImmunity: "abilities.conditionImmunitiesLabel",
 };
 
+/** The build's override map of each kind (a `true` pin = added by hand). */
+const OVERRIDE = {
+  resistance: "damageResistanceOverrides",
+  immunity: "damageImmunityOverrides",
+  vulnerability: "damageVulnerabilityOverrides",
+  conditionImmunity: "conditionImmunityOverrides",
+} as const satisfies Record<SessionDefenseKind, keyof CharacterDoc["character"]>;
+
 export function PlayDefenses({ doc, locale }: { doc: CharacterDoc; locale: Locale }) {
   const { t } = useTranslation();
   const readonly = useSheetReadonly();
   const views = defenseKindViews(doc);
   const slots = choiceResistanceView(doc);
   const [adding, setAdding] = useState(false);
+  const [managing, setManaging] = useState(false);
   const label = (kind: SessionDefenseKind, id: string) =>
     kind === "conditionImmunity" ? conditionLabel(id, locale) : t(`srd.damage_${id}`);
   const chosen = new Set<string>(slots.flatMap((s) => s.picked));
@@ -69,9 +81,12 @@ export function PlayDefenses({ doc, locale }: { doc: CharacterDoc; locale: Local
       <span className="f-lbl">{t("character.hud.defenses")}</span>
       {groups.map((kind) => {
         const { permanent, session } = views[kind];
-        const fixed = permanent.filter(
-          (id) => !(kind === "resistance" && chosen.has(id))
-        );
+        // the order «Gestisci difese» shows: what a grant gives, then what was added
+        // by hand (a `true` pin in the build's override map)
+        const manual = doc.character[OVERRIDE[kind]] ?? {};
+        const fixed = permanent
+          .filter((id) => !(kind === "resistance" && chosen.has(id)))
+          .sort((a, b) => Number(manual[a] === true) - Number(manual[b] === true));
         return (
           <div key={kind} role="group" aria-label={t(GROUP_KEY[kind])} className="f-ask">
             <p className="f-help">{t(GROUP_KEY[kind])}</p>
@@ -115,17 +130,31 @@ export function PlayDefenses({ doc, locale }: { doc: CharacterDoc; locale: Local
           </div>
         );
       })}
-      {!readonly &&
-        (adding ? (
-          <AddDefense doc={doc} locale={locale} onDone={() => setAdding(false)} />
-        ) : (
-          <div className="f-chips">
+      {!readonly && adding && (
+        <AddDefense doc={doc} locale={locale} onDone={() => setAdding(false)} />
+      )}
+      {/* the foot: a temporary defense, and «Gestisci difese» where «Gestisci
+          competenze» sits on its panel */}
+      {!readonly && (
+        <div className="f-acts">
+          {!adding && (
             <Chip pressed={false} onClick={() => setAdding(true)}>
               <Icon name="u-add" />
-              {t("common.add")}
+              {t("play.defense.addTitle")}
             </Chip>
-          </div>
-        ))}
+          )}
+          <Button kind="quiet" aria-haspopup="dialog" onClick={() => setManaging(true)}>
+            {t("play.defense.manage")}
+          </Button>
+        </div>
+      )}
+      {managing && (
+        <PlayManageDefenses
+          doc={doc}
+          locale={locale}
+          onClose={() => setManaging(false)}
+        />
+      )}
     </div>
   );
 }
