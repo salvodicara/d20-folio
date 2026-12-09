@@ -3200,6 +3200,10 @@
 .fui .f-feat-n[data-edit] {
   cursor: pointer;
 }
+/* a choice the feature still owes (a feat's missing spells): in view under the row */
+.fui .f-feat-ask {
+  margin: 0 0 12px;
+}
 .fui .f-feat-d textarea.f-area {
   min-height: 96px;
 }
@@ -5973,6 +5977,26 @@
 /* the Scelte step: its lead line set apart from the first group */
 .fui .f-create-lead {
   margin-bottom: 16px;
+}
+/* «Livello iniziale» under the class cards, set apart from the class's pitch */
+.fui .f-create-start {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+/* «Livelli»: each level a group under its own heading, «fatto» once answered */
+.fui .f-create-level + .f-create-level {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.fui .f-create-level > h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.fui .f-create-level-done {
+  color: var(--ok-text);
+  text-transform: none;
 }
 /* a question already answered: its picks in a line, «Modifica» beside the title */
 .fui .f-lvl-sec > h4 > .f-btn {

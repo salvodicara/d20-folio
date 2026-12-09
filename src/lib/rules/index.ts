@@ -513,6 +513,7 @@ export function compileGrant(grant: Grant): Rule[] | null {
     case "component-waiver":
     case "form-casting":
     case "zero-hp-floor":
+    case "ac-formula":
     case "defense-note":
     case "copy-to-2nd-target":
     case "unarmed-strike-die":

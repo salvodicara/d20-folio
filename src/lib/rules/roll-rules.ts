@@ -210,6 +210,16 @@ export interface ZeroHpFloorClauseRule {
   hitPoints: number;
 }
 
+/** A candidate AC formula: the AC reader takes the highest one whose condition holds. */
+export interface AcFormulaClauseRule {
+  op: "clause";
+  target: "ac:formula";
+  base: number;
+  bonuses: readonly AbilityCode[];
+  condition: GrantOf<"ac-formula">["condition"];
+  shieldBonus: number;
+}
+
 /** A line on the character's defenses: prose only, the engine computes nothing. */
 export interface DefenseNoteClauseRule {
   op: "clause";
@@ -336,6 +346,7 @@ export type RollClauseRule =
   | ComponentWaiverClauseRule
   | FormCastingClauseRule
   | ZeroHpFloorClauseRule
+  | AcFormulaClauseRule
   | DefenseNoteClauseRule
   | CopyToTargetClauseRule
   | UnarmedStrikeDieClauseRule
@@ -388,6 +399,7 @@ type RollGrant = GrantOf<
   | "component-waiver"
   | "form-casting"
   | "zero-hp-floor"
+  | "ac-formula"
   | "defense-note"
   | "copy-to-2nd-target"
   | "unarmed-strike-die"
@@ -611,6 +623,17 @@ export function compileRollGrant(
           ...(grant.attackAbility ? { attackAbility: grant.attackAbility } : {}),
           ...(grant.damageAbility ? { damageAbility: grant.damageAbility } : {}),
           damageType: grant.damageType,
+        },
+      ];
+    case "ac-formula":
+      return [
+        {
+          op: "clause",
+          target: "ac:formula",
+          base: grant.base,
+          bonuses: grant.bonuses,
+          condition: grant.condition,
+          shieldBonus: grant.shieldBonus ?? 0,
         },
       ];
     case "zero-hp-floor":
@@ -880,6 +903,8 @@ export interface RollRows<Text> {
   formCasting: FormCastingRow[];
   /** One row per lit toggle: a floor outside a toggle gives no row. */
   zeroHpFloors: ZeroHpFloorRow[];
+  /** The AC formula candidates in grant order, each with its source and its toggle. */
+  acFormulas: (Fields<AcFormulaClauseRule> & { sourceId: string; activeKey?: string })[];
   /** The defense notes, with their source and state. */
   defenseNotes: IncomingAttackRow<Text>[];
   /** One row per source; `effect` is the clause's text. */
@@ -956,6 +981,7 @@ export function rollRows<Text>(
     componentWaivers: [],
     formCasting: [],
     zeroHpFloors: [],
+    acFormulas: [],
     defenseNotes: [],
     copyToTargets: [],
     unarmedStrikeDice: [],
@@ -1011,6 +1037,14 @@ export function rollRows<Text>(
       rows.weaponAttackAbilities.push({
         ...fieldsOf(clause as WeaponAttackAbilityClauseRule),
         sourceId,
+      });
+      return;
+    }
+    if (key === "ac:formula") {
+      rows.acFormulas.push({
+        sourceId,
+        ...fieldsOf(clause as AcFormulaClauseRule),
+        ...(whileActiveKey ? { activeKey: whileActiveKey } : {}),
       });
       return;
     }

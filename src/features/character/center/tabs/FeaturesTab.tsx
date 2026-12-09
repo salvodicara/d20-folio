@@ -29,7 +29,7 @@ import { useCharacterStore } from "@/stores/characterStore";
 import { useUIStore } from "@/stores/uiStore";
 import { registerUndoableToast } from "@/stores/undoStore";
 import { useLocale } from "@/hooks/useLocale";
-import { primaryClassId, primaryClassEntry, classEntryLevel } from "@/lib/classes";
+import { primaryClassId } from "@/lib/classes";
 import { matchesSearch } from "@/lib/search";
 // (PageHeader removed — the tab bar labels this domain; toolbar is inline below)
 import type { CustomFeature } from "@/types/character";
@@ -49,9 +49,7 @@ import {
   type CompanionCardView,
 } from "@/lib/views/companion-row-view";
 import { CompanionStatBlockCard } from "@/components/shared/CompanionStatBlockCard";
-import { localizeText, localizeWeaponMastery } from "@/lib/views/srd-i18n";
-import { localizeSrd, hasSrd } from "@/i18n/resolver";
-import { srdOptionParts } from "@/components/shared/srd-option";
+import { localizeText } from "@/lib/views/srd-i18n";
 import type { ActionType, Recovery } from "@/data/types";
 import { Tracker, type TrackerColor } from "@/components/shared/Tracker";
 import { CollapsibleSearch } from "@/components/shared/CollapsibleSearch";
@@ -70,27 +68,15 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { ChoiceRePicker } from "@/features/character/ChoiceRePicker";
+import { listManeuvers } from "@/lib/maneuver-pick";
+import { listMetamagicOptions } from "@/lib/metamagic-pick";
+import { listMasterableWeapons } from "@/lib/weapon-mastery-pick";
 import {
-  isManeuverPlaceholder,
-  listManeuvers,
-  maneuversKnownAt,
-} from "@/lib/maneuver-pick";
-import {
-  isMetamagicPlaceholder,
-  listMetamagicOptions,
-  metamagicKnownAt,
-} from "@/lib/metamagic-pick";
-import {
-  isInvocationPlaceholder,
-  invocationsKnownAt,
-  eligibleInvocations,
-} from "@/lib/invocation-pick";
-import {
-  isWeaponMasteryPlaceholder,
-  weaponMasteryCount,
-  listMasterableWeapons,
-} from "@/lib/weapon-mastery-pick";
-import { SRD_INVOCATIONS, type SrdEldritchInvocation } from "@/data/invocations";
+  applyRePick,
+  rePickGroups as sharedRePickGroups,
+  type RePickField,
+} from "@/lib/views/re-pick-view";
+import { SRD_INVOCATIONS } from "@/data/invocations";
 import { InlineMarkdown } from "@/components/shared/InlineMarkdown";
 import { highlightRulesText } from "@/components/shared/highlightRulesText";
 import { SectionHeader } from "@/components/shared/SectionHeader";
@@ -210,181 +196,74 @@ export function FeaturesTab() {
 
   // RAW-swappable subclass choice groups (Fighter maneuvers, Sorcerer
   // metamagic, …): each surfaces a review section + a re-pick modal, but ONLY for a
-  // character who actually has that track (the placeholder feature). One generic
-  // shape feeds the shared ChoiceRePicker; add a track = push a group here.
+  // character who actually has that track (the placeholder feature). The groups come
+  // from the shared `rePickGroups` (the new sheet's «Privilegi» reads the same); this
+  // tab layers on its titles, seals and the compendium "More" detail.
   const rePickGroups = useMemo(() => {
     if (!character) return [];
-    const cd = character.character;
-    // R4 — the headline class; each class-scoped re-pick group reads the level IN
-    // its own class (`classEntryLevel`) so a multiclass count is correct.
-    const cls = primaryClassId(cd);
-    const groups: Array<{
-      key: string;
-      eyebrow: string;
-      title: string;
-      label: string;
-      max: number;
-      current: string[];
-      options: { id: string; label: string; searchText?: string; note?: string }[];
-      /** "More" detail renderers (spec-driven groups); omitted for weapon mastery. */
-      detailFor?: (id: string) => React.ReactNode;
-      detailTitleFor?: (id: string) => string;
-      field:
-        | "maneuverChoices"
-        | "metamagicChoices"
-        | "invocationChoices"
-        | "weaponMasteries";
-    }> = [];
     // Shared picker context for the spec-driven "More" detail views.
     const pickerCtx: PickerCtx = { t, locale, character, mode: "add" };
-    if (cd.features.some((f) => "srdId" in f && isManeuverPlaceholder(f.srdId))) {
-      const lvl = classEntryLevel(cd, "fighter");
-      const max = maneuversKnownAt(lvl);
-      if (max > 0) {
-        const entries = listManeuvers();
-        groups.push({
-          key: "maneuvers",
-          eyebrow: t("maneuvers.eyebrow"),
-          title: t("maneuvers.section"),
-          label: t("maneuvers.pickLabel"),
-          max,
-          current: primaryClassEntry(cd).maneuverChoices ?? [],
-          options: entries.map((m) => ({
-            id: m.id,
-            ...srdOptionParts("maneuver", m.id, locale),
-          })),
-          ...specDetailRenderers(maneuverSpec, entries, pickerCtx),
-          field: "maneuverChoices",
-        });
-      }
-    }
-    if (cd.features.some((f) => "srdId" in f && isMetamagicPlaceholder(f.srdId))) {
-      const lvl = classEntryLevel(cd, "sorcerer");
-      const max = metamagicKnownAt(lvl);
-      if (max > 0) {
-        const entries = listMetamagicOptions();
-        groups.push({
-          key: "metamagic",
-          eyebrow: t("metamagic.eyebrow"),
-          title: t("metamagic.section"),
-          label: t("metamagic.pickLabel"),
-          max,
-          current: primaryClassEntry(cd).metamagicChoices ?? [],
-          options: entries.map((m) => ({
-            id: m.id,
-            ...srdOptionParts("metamagic", m.id, locale),
-          })),
-          ...specDetailRenderers(metamagicSpec, entries, pickerCtx),
-          field: "metamagicChoices",
-        });
-      }
-    }
-    // U4 — Eldritch Invocations re-picker (Warlock). Like maneuvers/metamagic it's a
-    // RAW-swappable "pick N from a set" group; the options are the currently-known
-    // (so they show as selected + swappable) UNION the still-eligible (prereq +
-    // level gated via eligibleInvocations).
-    if (cd.features.some((f) => "srdId" in f && isInvocationPlaceholder(f.srdId))) {
-      const lvl = classEntryLevel(cd, "warlock");
-      const max = invocationsKnownAt(lvl);
-      if (max > 0) {
-        const known = primaryClassEntry(cd).invocationChoices ?? [];
-        const knownInvs = known
-          .map((id) => SRD_INVOCATIONS.find((i) => i.id === id))
-          .filter((i): i is SrdEldritchInvocation => !!i);
-        const entries = [...knownInvs, ...eligibleInvocations(lvl, known)];
-        groups.push({
-          key: "invocations",
-          eyebrow: t("invocations.eyebrow"),
-          title: t("invocations.section"),
-          label: t("invocations.pickLabel"),
-          max,
-          current: known,
-          options: entries.map((inv) => ({
-            id: inv.id,
-            ...srdOptionParts("invocation", inv.id, locale),
-            note: hasSrd("invocation", inv.id, "prerequisite", locale)
-              ? localizeSrd("invocation", inv.id, "prerequisite", locale)
-              : undefined,
-          })),
-          ...specDetailRenderers(invocationSpec, entries, pickerCtx),
-          field: "invocationChoices",
-        });
-      }
-    }
-    // U4 — Weapon Mastery re-picker (Fighter/Barbarian/Paladin/Ranger/Rogue, plus
-    // the Weapon Master FEAT's +1 slot). The 2024 rule lets you change ONE mastered
-    // weapon when you finish a Long Rest, so it's a swappable "pick N proficient
-    // mastery-weapons" group like the others.
-    if (cd.features.some((f) => "srdId" in f && isWeaponMasteryPlaceholder(f.srdId))) {
-      // Fighter's mastery count scales 3/4/5/6 at L1/4/10/16; the Weapon Master feat
-      // adds one more on top (folded onto the primary entry the re-pick writes to).
-      const max = weaponMasteryCount(cd, cls, classEntryLevel(cd, cls));
-      if (max > 0) {
-        const weapons = listMasterableWeapons(cls);
-        groups.push({
-          key: "weapon-mastery",
-          eyebrow: t("character.weaponMastery"),
-          title: t("character.weaponMastery"),
-          label: t("abilities.weaponMasteryPick", {
-            count: max,
-          }),
-          max,
-          current: primaryClassEntry(cd).weaponMasteries ?? [],
-          // The masterable SRD weapons; the note is the weapon's Mastery property,
-          // resolved through the shared `weapon-mastery` catalogue so it reads in the
-          // active locale ("Topple" / "Rovesciamento") — identical to the Compendium facet
-          // and the level-up picker by construction, never the raw English token.
-          options: weapons.map((w) => ({
-            id: w.id,
-            ...srdOptionParts("equipment", w.id, locale),
-            note: w.mastery ? localizeWeaponMastery(w.mastery, locale) : undefined,
+    return sharedRePickGroups(character, locale).map((g) => {
+      const ids = new Set(g.options.map((o) => o.id));
+      switch (g.key) {
+        case "maneuvers":
+          return {
+            ...g,
+            eyebrow: t("maneuvers.eyebrow"),
+            title: t("maneuvers.section"),
+            label: t("maneuvers.pickLabel"),
+            ...specDetailRenderers(maneuverSpec, listManeuvers(), pickerCtx),
+          };
+        case "metamagic":
+          return {
+            ...g,
+            eyebrow: t("metamagic.eyebrow"),
+            title: t("metamagic.section"),
+            label: t("metamagic.pickLabel"),
+            ...specDetailRenderers(metamagicSpec, listMetamagicOptions(), pickerCtx),
+          };
+        case "invocations":
+          return {
+            ...g,
+            eyebrow: t("invocations.eyebrow"),
+            title: t("invocations.section"),
+            label: t("invocations.pickLabel"),
+            ...specDetailRenderers(
+              invocationSpec,
+              SRD_INVOCATIONS.filter((i) => ids.has(i.id)),
+              pickerCtx
+            ),
+          };
+        case "weapon-mastery":
+          return {
+            ...g,
+            eyebrow: t("character.weaponMastery"),
+            title: t("character.weaponMastery"),
+            label: t("abilities.weaponMasteryPick", { count: g.max }),
             // D35 — per-weapon-type glyph (shared resolver), so the re-pick reads
             // like the inventory/combat rows instead of one generic sword.
-            chip: <KindSeal kind="weapon" icon={weaponSealIcon(w.id)} />,
-          })),
-          // N-B / OWN-9 — "More" opens the weapon's FULL compendium page (damage,
-          // properties, mastery, cost, weight) by reusing the equipment compendium spec
-          // + read view, so a player can inspect a weapon before mastering it. No new
-          // component — the same `detailFor` path the maneuver / metamagic re-picks use.
-          ...specDetailRenderers(equipmentSpec, weapons, pickerCtx),
-          field: "weaponMasteries",
-        });
+            options: g.options.map((o) => ({
+              ...o,
+              chip: <KindSeal kind="weapon" icon={weaponSealIcon(o.id)} />,
+            })),
+            // N-B / OWN-9 — "More" opens the weapon's FULL compendium page by reusing
+            // the equipment compendium spec + read view.
+            ...specDetailRenderers(
+              equipmentSpec,
+              listMasterableWeapons(primaryClassId(character.character)),
+              pickerCtx
+            ),
+          };
       }
-    }
-    return groups;
+    });
   }, [character, locale, t]);
 
-  function commitRePick(
-    field:
-      | "maneuverChoices"
-      | "metamagicChoices"
-      | "invocationChoices"
-      | "weaponMasteries",
-    ids: string[]
-  ): void {
+  function commitRePick(field: RePickField, ids: string[]): void {
     const store = useCharacterStore.getState();
     const char = store.character;
     if (!char) return;
-    // R4 — class-scoped picks live ON the owning class entry. Each re-pick group is
-    // gated by a single class (maneuvers→the Fighter maneuver subclass, metamagic→Sorcerer,
-    // invocations→Warlock, weapon-mastery→the martial class), so write the picks onto
-    // the PRIMARY entry of `classes[]` (the headline class these picks belong to).
-    const classes = char.character.classes.map((e) => ({ ...e }));
-    const primary = primaryClassEntry(char.character);
-    const idx = classes.findIndex(
-      (e) => e.classId === primary.classId && e.level === primary.level
-    );
-    const target = idx >= 0 ? idx : 0;
-    classes[target] = {
-      ...(classes[target] ?? primary),
-      [field]: ids.length ? ids : undefined,
-    };
-    store.setCharacter({
-      ...char,
-      character: { ...char.character, classes },
-    });
+    store.setCharacter(applyRePick(char, field, ids));
   }
-
   const trackers = useMemo(
     () => (character ? localizeTrackers(character, locale) : []),
     [character, locale]
