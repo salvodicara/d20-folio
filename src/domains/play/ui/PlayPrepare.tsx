@@ -28,6 +28,7 @@ import type { CharacterDoc } from "@/types/character";
 import { Button, Chip, Choice, Dialog, Tabs } from "@/ui";
 
 import { PlayAddSpell } from "./PlayAddSpell";
+import { PlayCustomSpell } from "./PlayCustomSpell";
 
 export function PlayPrepare({
   doc,
@@ -63,6 +64,9 @@ export function PlayPrepare({
   );
   // the homebrew spell form is open: its own add and back are the only way on
   const [customOpen, setCustomOpen] = useState(false);
+  // «Modifica» on a homebrew spell: the custom form opens on it, in the list's place
+  const [editing, setEditing] = useState<number | null>(null);
+  const editingSpell = editing === null ? undefined : doc.character.spells[editing];
   // each spell's level line and effect tag, as the spell picks show them
   const pick = new Map(
     spellPickRows(
@@ -141,7 +145,7 @@ export function PlayPrepare({
       title={t(title)}
       closeLabel={t("common.close")}
       actions={
-        tab === "add" && customOpen ? undefined : (
+        (tab === "add" && customOpen) || editingSpell ? undefined : (
           <>
             {longRest && (
               <Button kind="quiet" onClick={keep}>
@@ -169,11 +173,19 @@ export function PlayPrepare({
           onChange={(next) => {
             setTab(next);
             setCustomOpen(false);
+            setEditing(null);
           }}
         />
       )}
       {tab === "add" ? (
         <PlayAddSpell locale={locale} onCustomChange={setCustomOpen} />
+      ) : tab === "mine" && editingSpell && "custom" in editingSpell ? (
+        <PlayCustomSpell
+          key={editingSpell.instanceId}
+          locale={locale}
+          spell={editingSpell}
+          onDone={() => setEditing(null)}
+        />
       ) : tab === "mine" ? (
         mineList()
       ) : (
@@ -220,15 +232,26 @@ export function PlayPrepare({
                       .join(" · ")}
                   </span>
                 </span>
-                {!s.kept && (
-                  <Button
-                    kind="quiet"
-                    aria-label={`${t("common.remove")}: ${s.name}`}
-                    onClick={() => remove(s.idx, s.name)}
-                  >
-                    {t("common.remove")}
-                  </Button>
-                )}
+                <span className="f-acts">
+                  {s.custom && (
+                    <Button
+                      kind="quiet"
+                      aria-label={`${t("common.edit")}: ${s.name}`}
+                      onClick={() => setEditing(s.idx)}
+                    >
+                      {t("common.edit")}
+                    </Button>
+                  )}
+                  {!s.kept && (
+                    <Button
+                      kind="quiet"
+                      aria-label={`${t("common.remove")}: ${s.name}`}
+                      onClick={() => remove(s.idx, s.name)}
+                    >
+                      {t("common.remove")}
+                    </Button>
+                  )}
+                </span>
               </div>
             ))}
           </div>

@@ -165,6 +165,8 @@ export interface KnownSpell {
   /** Why it has no remove: a subclass or a grant always prepares it (the sheet
    *  puts it back), or a feature's spell choice picked it (no repair here yet). */
   kept: "always" | "feature" | null;
+  /** A homebrew spell, editable in place (the classic card's inline edit, #1610). */
+  custom: boolean;
 }
 
 /** «I tuoi incantesimi»: every spell on the sheet, cantrips first, by level, each by
@@ -189,6 +191,7 @@ export function knownSpells(
             : refGrantedBy(doc, card.idx)
               ? ("feature" as const)
               : null,
+          custom: "custom" in (doc.character.spells[card.idx] ?? {}),
         }))
         .sort((x, y) => collator.compare(x.name, y.name)),
     }))
