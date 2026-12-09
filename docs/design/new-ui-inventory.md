@@ -109,15 +109,15 @@ Which build: rows assume a player who turned the new UI on in Settings. Two thin
 
 ## Creation
 
-| Capability                                                            | Status  | Gap                                       |
-| --------------------------------------------------------------------- | ------- | ----------------------------------------- |
-| Class, background, species and lineage, abilities, equipment, name    | present |                                           |
-| Level-1 class picks (Fighting Style, Mastery, invocations, Expertise) | present | Classic leaves these for later            |
-| Exit confirmation                                                     | present |                                           |
-| Class skills, cantrips and spells, languages, tools, feat spells      | missing | Auto-filled from the ready-made template  |
-| Start above level 1, subclass, rolled HP                              | present | Quick create stays at level 1             |
-| Alignment                                                             | present | «Non allineato» only from the Bio tab     |
-| Quick create                                                          | partial | No Randomize, no editable one-page preset |
+| Capability                                                            | Status  | Gap                                                                                                                                                |
+| --------------------------------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Class, background, species and lineage, abilities, equipment, name    | present |                                                                                                                                                    |
+| Level-1 class picks (Fighting Style, Mastery, invocations, Expertise) | present | Classic leaves these for later                                                                                                                     |
+| Exit confirmation                                                     | present |                                                                                                                                                    |
+| Class skills, cantrips and spells, languages, tools, feat spells      | missing | Auto-filled from the ready-made template                                                                                                           |
+| Start above level 1, subclass, rolled HP                              | present | Quick create stays at level 1; the starting level and level answers are lost on a page reload (accepted, 12-09); single-class only, as the classic |
+| Alignment                                                             | present | «Non allineato» only from the Bio tab                                                                                                              |
+| Quick create                                                          | partial | No Randomize, no editable one-page preset                                                                                                          |
 
 ## Level-up
 
