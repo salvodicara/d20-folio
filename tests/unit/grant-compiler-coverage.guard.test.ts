@@ -31,8 +31,8 @@ type GrantKind = Grant["type"];
 type Piece = "rule" | "activity" | "status" | "resource" | "choice";
 
 /**
- * Kinds without a compiler case today (2026-12-08: 76 of 161), each with its piece and
- * why. Each one is still read by bespoke code (`AggregatedGrants` fields, choice
+ * Kinds without a compiler case today, each with its piece and why (the test below
+ * asserts the exact set). Each one is still read by bespoke code (`AggregatedGrants` fields, choice
  * collectors, actions, resources, statuses). This list may only shrink: never add a kind
  * here, give it a case in `compileGrant` instead.
  */
@@ -102,10 +102,6 @@ const NOT_COMPILED_YET = {
     "rule",
     "context: passive upgrades to a familiar, not the character",
   ],
-  "flat-damage-reduction": [
-    "rule",
-    "grammar: an amount equal to the proficiency bonus on a list of damage types",
-  ],
   "form-attack": ["activity", "a natural-weapon attack row offered while a form is lit"],
   "free-cast-from-list": [
     "activity",
@@ -116,7 +112,6 @@ const NOT_COMPILED_YET = {
     "a named spell cast without a slot, paid by a charge per rest",
   ],
   "granted-action": ["activity", "a usable action, Bonus Action or Reaction"],
-  "hit-die-floor": ["rule", "grammar: a paired floor-below and floor-to"],
   "hp-flat": ["rule", "context: the cast level or the world's exact delta"],
   "incoming-damage-scale": ["activity", "halves the next hit and spends the lit state"],
   "initiative-tracker-topup": [
@@ -132,7 +127,6 @@ const NOT_COMPILED_YET = {
     "context: a per-item target, a damage clause on its own weapon",
   ],
   "manifested-weapon": ["activity", "a conjured weapon attack row"],
-  "medium-armor-dex-cap": ["rule", "grammar: a paired cap and minimum DEX"],
   "on-crit-movement-rider": [
     "activity",
     "on a crit, an optional move the player decides",

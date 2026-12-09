@@ -24,20 +24,30 @@ export interface FightFootActions {
   end: () => void;
 }
 
+export interface FightFootItem {
+  key: string;
+  label: string;
+  run: () => void;
+}
+
 export function FightFoot({
   controls,
   actions,
   phone = false,
+  more: extra = [],
 }: {
   controls: FightControls;
   actions: FightFootActions;
   phone?: boolean;
+  /** Rarer actions of the viewer's own (their hero sits out or comes back in). */
+  more?: readonly FightFootItem[];
 }) {
   const { t } = useTranslation();
   const [more, setMore] = useState(false);
   // The one lit action: the turn when it can pass, else the roll still owed.
   const lit = controls.pass ? "pass" : controls.roll ? "roll" : null;
-  const items: { key: string; label: string; run: () => void }[] = [
+  const items: FightFootItem[] = [
+    ...extra,
     ...(controls.roll && lit !== "roll"
       ? [
           {
