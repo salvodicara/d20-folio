@@ -216,7 +216,13 @@
       "customAdd": "Add to inventory",
       "costEach": "{{cost}} each",
       "toHit": "To hit",
-      "untrained": "untrained"
+      "untrained": "untrained",
+      "searchInventory": "Search the inventory",
+      "noItemMatch": "No item matches.",
+      "payWithCoins": "Pay with coins",
+      "notes": "Your notes",
+      "damageDie": "Damage die",
+      "attackAbility": "Attack ability"
     },
     "tray": {
       "ifAtOrBelow": "With {{max}} Hit Points or fewer: {{then}}.",
@@ -613,6 +619,14 @@
         "languages": "Add a language"
       },
       "toast": "Proficiencies updated: {{name}}"
+    },
+    "xp": {
+      "total": "Total XP",
+      "nextHelp": "The next level at {{next}} XP",
+      "milestone": "Level by milestone",
+      "savedToast": "XP: {{xp}}",
+      "milestoneToast": "Levelling by milestone",
+      "invalid": "A whole number from 0"
     }
   }
 }

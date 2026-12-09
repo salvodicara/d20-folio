@@ -35,3 +35,18 @@ export function xpProgress(xp: number, level: number): XpProgress {
 export function isExperiencePoints(value: unknown): value is number {
   return typeof value === "number" && Number.isSafeInteger(value) && value >= 0;
 }
+
+/**
+ * The build with `xp` as its total, or with no `experience` key at all when `xp` is
+ * undefined (milestone levelling): the key is removed, never stored as undefined, so
+ * the codec omits it and the sheet shows no XP line.
+ */
+export function withExperience<T extends { experience?: number }>(
+  build: T,
+  xp: number | undefined
+): T {
+  if (xp !== undefined) return { ...build, experience: xp };
+  const { experience: _experience, ...rest } = build;
+  void _experience;
+  return rest as T;
+}

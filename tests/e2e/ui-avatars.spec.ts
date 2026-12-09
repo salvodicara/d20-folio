@@ -27,45 +27,51 @@ async function spills(page: Page, scope: string) {
     { timeout: 90_000 }
   );
   // A decoded image still waits invisible at 1×1 px until React's `onLoad` swaps it in
-  // (`Art`'s `data-loading`); measure only once every decoded one has been swapped in,
-  // or a slow CI frame reads the placeholder as a spill (Verify 48190318096).
-  await page.waitForFunction(
-    (s) =>
-      [...document.querySelectorAll<HTMLImageElement>(`${s} .f-act-slot img`)].every(
-        (i) => !(i.complete && i.naturalWidth > 0) || !i.hasAttribute("data-loading")
-      ),
+  // (`Art`'s `data-loading`). The check and the measurement run in ONE poll: a separate
+  // wait let an image decode between the two and be measured as the placeholder
+  // (Verify 48190318096, 48316763930). The poll returns null, and so polls again, while
+  // any decoded image is still waiting; otherwise it returns the spills it measured.
+  const measured = await page.waitForFunction(
+    (s) => {
+      const imgs = [
+        ...document.querySelectorAll<HTMLImageElement>(`${s} .f-act-slot img`),
+      ];
+      if (
+        imgs.some(
+          (i) => i.complete && i.naturalWidth > 0 && i.hasAttribute("data-loading")
+        )
+      )
+        return null;
+      const out: string[] = [];
+      for (const img of imgs) {
+        const slot = img.closest(".f-act-slot");
+        if (!slot || !img.complete || img.naturalWidth === 0) continue;
+        const cs = getComputedStyle(slot);
+        const r = slot.getBoundingClientRect();
+        const inner = {
+          left: r.left + parseFloat(cs.borderLeftWidth),
+          top: r.top + parseFloat(cs.borderTopWidth),
+          right: r.right - parseFloat(cs.borderRightWidth),
+          bottom: r.bottom - parseFloat(cs.borderBottomWidth),
+        };
+        const i = img.getBoundingClientRect();
+        const off = Math.max(
+          Math.abs(i.left - inner.left),
+          Math.abs(i.top - inner.top),
+          Math.abs(i.right - inner.right),
+          Math.abs(i.bottom - inner.bottom)
+        );
+        if (off > 1.5 || Math.abs(r.width - r.height) > 1.5)
+          out.push(
+            `${img.src.split("/").at(-1)}: img ${Math.round(i.width)}×${Math.round(i.height)} in slot ${Math.round(r.width)}×${Math.round(r.height)}`
+          );
+      }
+      return out;
+    },
     scope,
     { timeout: 30_000 }
   );
-  return page.evaluate((s) => {
-    const out: string[] = [];
-    for (const img of document.querySelectorAll<HTMLImageElement>(
-      `${s} .f-act-slot img`
-    )) {
-      const slot = img.closest(".f-act-slot");
-      if (!slot || !img.complete || img.naturalWidth === 0) continue;
-      const cs = getComputedStyle(slot);
-      const r = slot.getBoundingClientRect();
-      const inner = {
-        left: r.left + parseFloat(cs.borderLeftWidth),
-        top: r.top + parseFloat(cs.borderTopWidth),
-        right: r.right - parseFloat(cs.borderRightWidth),
-        bottom: r.bottom - parseFloat(cs.borderBottomWidth),
-      };
-      const i = img.getBoundingClientRect();
-      const off = Math.max(
-        Math.abs(i.left - inner.left),
-        Math.abs(i.top - inner.top),
-        Math.abs(i.right - inner.right),
-        Math.abs(i.bottom - inner.bottom)
-      );
-      if (off > 1.5 || Math.abs(r.width - r.height) > 1.5)
-        out.push(
-          `${img.src.split("/").at(-1)}: img ${Math.round(i.width)}×${Math.round(i.height)} in slot ${Math.round(r.width)}×${Math.round(r.height)}`
-        );
-    }
-    return out;
-  }, scope);
+  return (await measured.jsonValue()) as string[];
 }
 
 for (const vp of VIEWPORTS) {

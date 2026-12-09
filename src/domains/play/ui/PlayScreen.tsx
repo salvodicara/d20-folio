@@ -41,6 +41,7 @@ import { PlayRest } from "@/domains/play/ui/PlayRest";
 import { PlayShare } from "@/domains/play/ui/PlayShare";
 import { PlaySnapshots } from "@/domains/play/ui/PlaySnapshots";
 import { PlayTime } from "@/domains/play/ui/PlayTime";
+import { PlayXpDialog, PlayXpLine } from "@/domains/play/ui/PlayXp";
 import { PlayRight } from "@/domains/play/ui/PlayRight";
 import { useAttachedCampaign } from "@/domains/play/use-attached-campaign";
 import { ItemResourceCommandProvider } from "@/features/character/center/ItemResourceCommandProvider";
@@ -225,6 +226,7 @@ export function PlaySheet({
   const uid = useAuthStore((st) => st.user?.uid);
   const [snapshotsOpen, setSnapshotsOpen] = useState(false);
   const [sharing, setSharing] = useState(false);
+  const [xpOpen, setXpOpen] = useState(false);
   const sheetExport = useSheetExport();
   const owner = !!doc && doc.id === characterId && !readonly && !!uid;
   // undo and redo past the toast (every editor's Edit menu, and ⌘Z / ⌘⇧Z), naming
@@ -273,6 +275,17 @@ export function PlaySheet({
             label: t("levelUp.screen.levelUp"),
             icon: "g-create" as const,
             onSelect: levelUp,
+          },
+        ]
+      : []),
+    // a milestone table starts tracking XP here (D&D Beyond: the advancement setting);
+    // once set, the header's XP line opens the same window
+    ...(doc && !readonly && doc.character.experience === undefined
+      ? [
+          {
+            label: t("character.xpAria"),
+            icon: "u-edit" as const,
+            onSelect: () => setXpOpen(true),
           },
         ]
       : []),
@@ -427,6 +440,7 @@ export function PlaySheet({
         campaign={campaign}
         rests={rests}
         actions={sheetActions}
+        onXp={() => setXpOpen(true)}
       />
       {/* an XP table that reached the next level: the note, its one action */}
       {levelUp && view.levelUpCue === "xp-ready" && (
@@ -461,6 +475,9 @@ export function PlaySheet({
             <PlayTime doc={doc} locale={locale} onClose={() => setPassing(false)} />
           )}
           {uid && !readonly && sharing && <PlayShare onClose={() => setSharing(false)} />}
+          {!readonly && xpOpen && (
+            <PlayXpDialog doc={doc} locale={locale} onClose={() => setXpOpen(false)} />
+          )}
           {uid && !readonly && snapshotsOpen && (
             <PlaySnapshots
               uid={uid}
@@ -529,6 +546,7 @@ function PlayHeader({
   campaign,
   rests,
   actions,
+  onXp,
 }: {
   doc: CharacterDoc;
   view: PlayHeaderView;
@@ -537,6 +555,8 @@ function PlayHeader({
   rests: ReactNode;
   /** the character's other actions (the same list the phone's shell menu shows) */
   actions: PageMenuAction[];
+  /** opens «Experience points» from the XP line */
+  onXp: () => void;
 }) {
   const { t } = useTranslation();
   const readonly = useSheetReadonly();
@@ -599,6 +619,8 @@ function PlayHeader({
           {/* the phone keeps the prototype's short line (x-play-m): classes and species */}
           <p className="f-hero-sub">
             {(tiny ? view.identityShort : view.identity).join(" · ")}
+            {/* the XP line rides the identity line's cell, so no header grid changes */}
+            <PlayXpLine doc={doc} locale={locale} readonly={readonly} onOpen={onXp} />
           </p>
           {/* D&D Beyond's header buttons: the rests, the campaign. */}
           {((!readonly && rests) || campaign) && (
@@ -687,15 +709,13 @@ function PlayHeader({
             label={t("character.speed")}
             onOpen={() => setNumberOpen({ kind: "speed" })}
           />
-          {/* The phone's band keeps D&D Beyond's three: CA, Initiative, Speed. */}
-          {!narrow && (
-            <StatBadge
-              shape="hex"
-              value={signed(view.numbers.proficiency)}
-              label={t("play.proficiency")}
-              onOpen={() => setNumberOpen({ kind: "proficiency" })}
-            />
-          )}
+          {/* D&D Beyond's mobile sheet keeps the Proficiency Bonus in its top strip too. */}
+          <StatBadge
+            shape="hex"
+            value={signed(view.numbers.proficiency)}
+            label={t("play.proficiency")}
+            onOpen={() => setNumberOpen({ kind: "proficiency" })}
+          />
         </div>
         {/* The Hit Points open «Danni e cure» (a read-only sheet only shows them). */}
         {readonly ? (

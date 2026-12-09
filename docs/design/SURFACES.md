@@ -181,6 +181,7 @@ Kinds: `route` page · `panel` sheet tab / creation step · `tabs` tab bar · `d
 | `menu:components/shared/CardOverflowMenu`                          | Shell      | todo   |
 | `menu:domains/campaign/ui/CampaignsScreen`                         | Shell      | todo   |
 | `menu:domains/roster/ui/RosterScreen`                              | Shell      | todo   |
+| `notice:domains/roster/ui/RosterBulkBar`                           | Shell      | todo   |
 | `menu:components/shared/PortraitEditMenu`                          | Shell      | todo   |
 | `notice:components/shared/PWABanner`                               | Shell      | todo   |
 | `notice:components/shared/SaveIndicator`                           | Shell      | todo   |

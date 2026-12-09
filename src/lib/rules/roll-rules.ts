@@ -115,6 +115,16 @@ export interface DieReductionClauseRule {
   oncePerTurn: boolean;
 }
 
+/** A flat amount (or the proficiency bonus) off the damage of a hit of these types. */
+export interface FlatReductionClauseRule {
+  op: "clause";
+  target: "roll:incoming-damage:flat-reduction";
+  damageTypes: readonly DamageType[];
+  amount: number | "PB";
+  trigger: "attack";
+  condition?: "wearing-heavy-armor";
+}
+
 /** A round-1 save-gated damage doubler note (shown, never applied). */
 export interface Round1DoubleClauseRule {
   op: "clause";
@@ -131,6 +141,14 @@ export interface SaveDamageClauseRule {
   requiresDamageOnSuccess: "half";
   onSuccess: "none";
   onFailure: "half";
+}
+
+/** A Hit Die rolled below `floorBelow` counts as `floorTo` (the highest floor wins). */
+export interface HitDieFloorClauseRule {
+  op: "clause";
+  target: "roll:hit-die:floor";
+  floorBelow: number;
+  floorTo: number;
 }
 
 type SpellScope = NonNullable<GrantOf<"spell-damage-bonus">["scope"]>;
@@ -215,6 +233,14 @@ export interface UnarmedStrikeDieClauseRule {
   attackAbility?: GrantOf<"unarmed-strike-die">["attackAbility"];
   damageAbility?: GrantOf<"unarmed-strike-die">["damageAbility"];
   damageType: DamageType;
+}
+
+/** Medium armor lets more DEX into AC: up to `cap`, at a DEX score of `minDex` or more. */
+export interface MediumArmorDexCapClauseRule {
+  op: "clause";
+  target: "armor:medium-dex-cap";
+  cap: number;
+  minDex: number;
 }
 
 /** One spell's damage die grows (the largest `toDie` wins per spell). */
@@ -313,6 +339,7 @@ export type RollClauseRule =
   | DefenseNoteClauseRule
   | CopyToTargetClauseRule
   | UnarmedStrikeDieClauseRule
+  | MediumArmorDexCapClauseRule
   | SpellDieAugmentClauseRule
   | WeaponReachBonusClauseRule
   | CantripDamageClauseRule
@@ -329,8 +356,10 @@ export type RollClauseRule =
   | ConcentrationProofClauseRule
   | DieModifierClauseRule
   | DieReductionClauseRule
+  | FlatReductionClauseRule
   | Round1DoubleClauseRule
-  | SaveDamageClauseRule;
+  | SaveDamageClauseRule
+  | HitDieFloorClauseRule;
 
 /** Damage of this type ignores Resistance: from spells only, or from any roll. */
 export type IgnoreResistanceTarget =
@@ -348,9 +377,11 @@ type RollGrant = GrantOf<
   | "concentration-damage-proof"
   | "damage-die-modifier"
   | "damage-die-reduction"
+  | "flat-damage-reduction"
   | "damage-penetration"
   | "round1-damage-double"
   | "save-damage-rule"
+  | "hit-die-floor"
   | "spell-damage-bonus"
   | "spell-damage-type-override"
   | "spell-damage-outcome"
@@ -360,6 +391,7 @@ type RollGrant = GrantOf<
   | "defense-note"
   | "copy-to-2nd-target"
   | "unarmed-strike-die"
+  | "medium-armor-dex-cap"
   | "spell-die-augment"
   | "weapon-reach-bonus"
   | "cantrip-damage-bonus"
@@ -474,6 +506,17 @@ export function compileRollGrant(
           oncePerTurn: grant.oncePerTurn ?? false,
         },
       ];
+    case "flat-damage-reduction":
+      return [
+        {
+          op: "clause",
+          target: "roll:incoming-damage:flat-reduction",
+          damageTypes: grant.damageTypes,
+          amount: grant.amount,
+          trigger: grant.trigger,
+          ...(grant.condition ? { condition: grant.condition } : {}),
+        },
+      ];
     case "damage-penetration":
       // A roll of any kind includes spells. (A bare stub has no types: no flags.)
       return ((grant.damageTypes as readonly DamageType[] | undefined) ?? []).flatMap(
@@ -576,6 +619,16 @@ export function compileRollGrant(
           op: "clause",
           target: "damage-taken:zero-hp-floor",
           hitPoints: grant.hitPoints,
+        },
+      ];
+    case "medium-armor-dex-cap":
+      // The minimum DEX score defaults to 16.
+      return [
+        {
+          op: "clause",
+          target: "armor:medium-dex-cap",
+          cap: grant.cap,
+          minDex: grant.minDex ?? 16,
         },
       ];
     case "spell-die-augment":
@@ -695,6 +748,15 @@ export function compileRollGrant(
           onFailure: grant.onFailure,
         },
       ];
+    case "hit-die-floor":
+      return [
+        {
+          op: "clause",
+          target: "roll:hit-die:floor",
+          floorBelow: grant.floorBelow,
+          floorTo: grant.floorTo,
+        },
+      ];
   }
 }
 
@@ -804,8 +866,12 @@ export interface RollRows<Text> {
   concentrationDamageProof: ConcentrationProofRow[];
   damageDieModifiers: DieModifierRow[];
   damageDieReductions: DieReductionRow[];
+  /** The flat reductions of attack damage, each with its source, in grant order. */
+  flatDamageReductions: (Fields<FlatReductionClauseRule> & { sourceId: string })[];
   round1DamageDoubles: Round1DoubleRow[];
   saveDamageRules: SaveDamageRow[];
+  /** The highest Hit Die floor (the first one on a tie); absent without one. */
+  hitDieFloor?: Fields<HitDieFloorClauseRule>;
   spellDamageBonuses: Fields<SpellDamageBonusClauseRule>[];
   spellDamageTypeOverrides: Fields<SpellDamageTypeClauseRule>[];
   spellDamageOutcomes: Fields<SpellDamageOutcomeClauseRule>[];
@@ -820,6 +886,8 @@ export interface RollRows<Text> {
   copyToTargets: CopyToTargetRow<Text>[];
   /** One row per source, in grant order: the die and the source it came from. */
   unarmedStrikeDice: UnarmedStrikeDieRow[];
+  /** The Medium armor DEX cap: the larger cap wins, then the lower DEX score. */
+  mediumArmorDexCap: Fields<MediumArmorDexCapClauseRule> | null;
   /** One row per spell: the largest die wins, in the place the spell first appeared. */
   spellDieAugments: Fields<SpellDieAugmentClauseRule>[];
   /** The melee reach bonuses, in grant order. */
@@ -879,6 +947,7 @@ export function rollRows<Text>(
     concentrationDamageProof: [],
     damageDieModifiers: [],
     damageDieReductions: [],
+    flatDamageReductions: [],
     round1DamageDoubles: [],
     saveDamageRules: [],
     spellDamageBonuses: [],
@@ -890,6 +959,7 @@ export function rollRows<Text>(
     defenseNotes: [],
     copyToTargets: [],
     unarmedStrikeDice: [],
+    mediumArmorDexCap: null,
     spellDieAugments: [],
     weaponReachBonuses: [],
     cantripDamageBonuses: [],
@@ -905,9 +975,22 @@ export function rollRows<Text>(
     const clause = rule as RollClauseRule;
     const [, roll, what] = ROLL_TARGET.exec(clause.target) ?? [];
     if (!roll || !what) return;
+    if (clause.target === "armor:medium-dex-cap") {
+      const { cap, minDex } = clause;
+      const best = rows.mediumArmorDexCap;
+      if (!best || cap > best.cap || (cap === best.cap && minDex < best.minDex))
+        rows.mediumArmorDexCap = { cap, minDex };
+      return;
+    }
     const { sourceId, description, whileActiveKey } = contextOf(index);
     const active = whileActiveKey ? { whileActiveKey } : {};
     const key = `${roll}:${what}`;
+    if (key === "hit-die:floor") {
+      const floor = fieldsOf(clause as HitDieFloorClauseRule);
+      if (!rows.hitDieFloor || floor.floorTo > rows.hitDieFloor.floorTo)
+        rows.hitDieFloor = floor;
+      return;
+    }
     if (key in SPELL_ROWS) {
       const spellRow = SPELL_ROWS[key as keyof typeof SPELL_ROWS];
       (rows[spellRow] as unknown[]).push(fieldsOf(clause));
@@ -964,6 +1047,11 @@ export function rollRows<Text>(
       rows.damageDieReductions.push({
         sourceId,
         ...fieldsOf(clause as DieReductionClauseRule),
+      });
+    else if (what === "flat-reduction")
+      rows.flatDamageReductions.push({
+        ...fieldsOf(clause as FlatReductionClauseRule),
+        sourceId,
       });
     else if (what === "round1-double")
       rows.round1DamageDoubles.push({

@@ -102,10 +102,6 @@ const NOT_COMPILED_YET = {
     "rule",
     "context: passive upgrades to a familiar, not the character",
   ],
-  "flat-damage-reduction": [
-    "rule",
-    "grammar: an amount equal to the proficiency bonus on a list of damage types",
-  ],
   "form-attack": ["activity", "a natural-weapon attack row offered while a form is lit"],
   "free-cast-from-list": [
     "activity",
@@ -116,7 +112,6 @@ const NOT_COMPILED_YET = {
     "a named spell cast without a slot, paid by a charge per rest",
   ],
   "granted-action": ["activity", "a usable action, Bonus Action or Reaction"],
-  "hit-die-floor": ["rule", "grammar: a paired floor-below and floor-to"],
   "hp-flat": ["rule", "context: the cast level or the world's exact delta"],
   "incoming-damage-scale": ["activity", "halves the next hit and spends the lit state"],
   "initiative-tracker-topup": [
@@ -132,7 +127,6 @@ const NOT_COMPILED_YET = {
     "context: a per-item target, a damage clause on its own weapon",
   ],
   "manifested-weapon": ["activity", "a conjured weapon attack row"],
-  "medium-armor-dex-cap": ["rule", "grammar: a paired cap and minimum DEX"],
   "on-crit-movement-rider": [
     "activity",
     "on a crit, an optional move the player decides",
