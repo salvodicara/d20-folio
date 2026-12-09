@@ -47,6 +47,7 @@ import { useSheetReadonly } from "@/hooks/useSheetReadonly";
 import { localeDistance } from "@/lib/utils";
 import { withConScore } from "@/lib/aggregate-character";
 import { RailSection } from "../RailSection";
+import { rangeOverridePatch } from "@/features/character/range-overrides";
 import { patchCharacter } from "../patch-character";
 import type { AbilityCode } from "@/data/types";
 import type { CharacterData } from "@/types/character";
@@ -560,21 +561,19 @@ export function LeftHud() {
                     max={600}
                     format={(n) => localeDistance(n, locale)}
                     onChange={(v) =>
-                      patchCharacter({
-                        senseRangeOverrides: {
-                          ...(charData.senseRangeOverrides ?? {}),
-                          [sense.kind]: v,
-                        },
-                      })
+                      patchCharacter(
+                        rangeOverridePatch(charData, "senseRangeOverrides", sense.kind, v)
+                      )
                     }
                     onReset={() =>
-                      patchCharacter({
-                        senseRangeOverrides: Object.fromEntries(
-                          Object.entries(charData.senseRangeOverrides ?? {}).filter(
-                            ([k]) => k !== sense.kind
-                          )
-                        ),
-                      })
+                      patchCharacter(
+                        rangeOverridePatch(
+                          charData,
+                          "senseRangeOverrides",
+                          sense.kind,
+                          null
+                        )
+                      )
                     }
                     ariaLabel={t(`character.sense_${sense.kind}`)}
                   />
@@ -613,21 +612,14 @@ export function LeftHud() {
                     max={600}
                     format={(n) => localeDistance(n, locale)}
                     onChange={(v) =>
-                      patchCharacter({
-                        speedOverrides: {
-                          ...(charData.speedOverrides ?? {}),
-                          [speed.kind]: v,
-                        },
-                      })
+                      patchCharacter(
+                        rangeOverridePatch(charData, "speedOverrides", speed.kind, v)
+                      )
                     }
                     onReset={() =>
-                      patchCharacter({
-                        speedOverrides: Object.fromEntries(
-                          Object.entries(charData.speedOverrides ?? {}).filter(
-                            ([k]) => k !== speed.kind
-                          )
-                        ),
-                      })
+                      patchCharacter(
+                        rangeOverridePatch(charData, "speedOverrides", speed.kind, null)
+                      )
                     }
                     ariaLabel={t(`character.speed_${speed.kind}`)}
                   />
