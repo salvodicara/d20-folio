@@ -57,6 +57,15 @@ export interface PlayItem {
   /** What selling ONE brings, in copper (half the list price, the classic's rule);
    *  0 when it is not for sale (homebrew, a magic item, less than a copper). */
   saleCp: number;
+  /** What the item pane's «Personalizza» edits, as stored (the classic card's edit
+   *  fields): the row's own notes; a homebrew row also its name, and a homebrew
+   *  weapon its damage die and attack ability. A catalogue row has no stored field
+   *  for those three. */
+  own: {
+    notes: string;
+    homebrew: boolean;
+    weapon?: { damageDie: string; attackStat: "STR" | "DEX" };
+  };
   /** A homebrew item's own notes, as written. */
   notes?: string;
   /** A catalogue item's own rules text (Markdown), for the item pane (#1479). */
@@ -187,6 +196,19 @@ export function playInventoryView(doc: CharacterDoc, locale: Locale): PlayInvent
     weight: w.weight,
     cost: w.cost,
     saleCp: w.saleCp,
+    own: {
+      notes: w.notes,
+      homebrew: w.isCustom,
+      ...(w.isCustom
+        ? {
+            weapon: {
+              // the classic editor's defaults for a row missing them
+              damageDie: w.rawDamageDie ?? "1d8",
+              attackStat: w.rawAttackStat ?? "STR",
+            },
+          }
+        : {}),
+    },
     line: {
       kind: "damage",
       dice: signedDice(w.damageDie, w.damageMod),
@@ -229,6 +251,7 @@ export function playInventoryView(doc: CharacterDoc, locale: Locale): PlayInvent
     weight: i.weight,
     cost: i.cost,
     saleCp: i.saleCp,
+    own: { notes: i.notes, homebrew: i.isCustom },
     ...prose(i),
     ...(i.magicItemType
       ? { magic: { type: i.magicItemType, rarity: getMagicItem(i.id)?.rarity ?? null } }

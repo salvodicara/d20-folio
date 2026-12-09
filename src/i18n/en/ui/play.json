@@ -219,7 +219,10 @@
       "untrained": "untrained",
       "searchInventory": "Search the inventory",
       "noItemMatch": "No item matches.",
-      "payWithCoins": "Pay with coins"
+      "payWithCoins": "Pay with coins",
+      "notes": "Your notes",
+      "damageDie": "Damage die",
+      "attackAbility": "Attack ability"
     },
     "tray": {
       "ifAtOrBelow": "With {{max}} Hit Points or fewer: {{then}}.",

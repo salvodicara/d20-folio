@@ -219,7 +219,10 @@
       "untrained": "non competente",
       "searchInventory": "Cerca nell'inventario",
       "noItemMatch": "Nessun oggetto corrisponde.",
-      "payWithCoins": "Paga con le monete"
+      "payWithCoins": "Paga con le monete",
+      "notes": "Le tue note",
+      "damageDie": "Dado del danno",
+      "attackAbility": "Caratteristica per l'attacco"
     },
     "tray": {
       "ifAtOrBelow": "Se ha {{max}} punti ferita o meno: {{then}}.",

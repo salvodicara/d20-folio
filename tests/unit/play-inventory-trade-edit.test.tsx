@@ -213,3 +213,105 @@ describe("buy on add (D&D Beyond's «Buy» when adding an item)", () => {
     expect(screen.getByRole("button", { name: "Compra per 1 mr: Torcia" })).toBeTruthy();
   });
 });
+
+describe("row edits in the item pane's «Customize» (the classic card's edit fields)", () => {
+  const STONE = "4b7e1c62-3f0a-4c7e-9d11-2a6f5b8e9c01";
+  const BLADE = "9c2d4e6f-1a3b-4c5d-8e7f-0a1b2c3d4e5f";
+  beforeEach(() =>
+    load((doc) => {
+      doc.character.equipment.push({
+        custom: true,
+        name: "Lucky stone",
+        quantity: 1,
+        mechanics: { weight: 0.5, price: "25 GP" },
+        instanceId: STONE,
+      });
+      doc.character.weapons.push({
+        custom: true,
+        name: "Glass blade",
+        quantity: 1,
+        damageDie: "1d6",
+        damageType: "slashing",
+        attackStat: "STR",
+        properties: "",
+        instanceId: BLADE,
+      });
+    })
+  );
+  const customize = (pane: HTMLElement) =>
+    fireEvent.click(within(pane).getByRole("button", { name: "Customize" }));
+  const edit = (pane: HTMLElement, name: string, value: string) => {
+    const box = within(pane).getByRole("textbox", { name });
+    fireEvent.change(box, { target: { value } });
+    fireEvent.blur(box);
+  };
+  const stone = () => live().character.equipment.find((r) => r.instanceId === STONE);
+  const blade = () => live().character.weapons.find((r) => "custom" in r);
+
+  it("renames a homebrew item, and its row shows the new name", () => {
+    mount();
+    const pane = open(/^Lucky stone/);
+    customize(pane);
+    edit(pane, "Name", "Moon stone");
+    expect(stone()).toMatchObject({ name: "Moon stone" });
+    fireEvent.click(within(pane).getByRole("button", { name: "Close" }));
+    expect(screen.getByRole("button", { name: /^Moon stone/ })).toBeTruthy();
+  });
+
+  it("an emptied name keeps the old one", () => {
+    mount();
+    const pane = open(/^Lucky stone/);
+    customize(pane);
+    edit(pane, "Name", "  ");
+    expect(stone()).toMatchObject({ name: "Lucky stone" });
+  });
+
+  it("sets a homebrew weapon's damage die and attack ability; the row shows the die", () => {
+    mount();
+    const pane = open(/^Glass blade/);
+    customize(pane);
+    edit(pane, "Damage die", "1d10");
+    fireEvent.click(within(pane).getByRole("button", { name: "Dexterity" }));
+    expect(blade()).toMatchObject({ damageDie: "1d10", attackStat: "DEX" });
+    fireEvent.click(within(pane).getByRole("button", { name: "Close" }));
+    const row = screen.getByRole("button", { name: /^Glass blade/ })
+      .parentElement as HTMLElement;
+    expect(within(row).getByText(/^1d10/)).toBeTruthy();
+  });
+
+  it("writes notes on a catalogue item, shown in its pane; a catalogue item keeps its name", () => {
+    mount();
+    let pane = open(/^Dagger/);
+    customize(pane);
+    expect(within(pane).queryByRole("textbox", { name: "Name" })).toBeNull();
+    expect(within(pane).queryByRole("textbox", { name: "Damage die" })).toBeNull();
+    edit(pane, "Your notes", "Silvered");
+    expect(live().character.weapons[0]?.notes).toBe("Silvered");
+    fireEvent.click(within(pane).getByRole("button", { name: "Close" }));
+    pane = open(/^Dagger/);
+    expect(within(pane).getByText("Silvered")).toBeTruthy();
+  });
+
+  it("a read-only sheet shows the notes but offers no edits", () => {
+    load((doc) => {
+      doc.character.weapons[0] = { srdId: "dagger", quantity: 2, notes: "Silvered" };
+    });
+    useCharacterStore.setState({ readonly: true });
+    mount();
+    const pane = open(/^Dagger/);
+    expect(within(pane).getByText("Silvered")).toBeTruthy();
+    expect(within(pane).queryByRole("button", { name: "Customize" })).toBeNull();
+    useCharacterStore.setState({ readonly: false });
+  });
+
+  it("speaks Italian", async () => {
+    await i18n.changeLanguage("it");
+    mount("it");
+    const pane = open(/^Glass blade/);
+    fireEvent.click(within(pane).getByRole("button", { name: "Personalizza" }));
+    expect(within(pane).getByRole("textbox", { name: "Nome" })).toBeTruthy();
+    expect(within(pane).getByRole("textbox", { name: "Dado del danno" })).toBeTruthy();
+    expect(within(pane).getByRole("button", { name: "Destrezza" })).toBeTruthy();
+    expect(within(pane).getByRole("textbox", { name: "Le tue note" })).toBeTruthy();
+  });
+});
