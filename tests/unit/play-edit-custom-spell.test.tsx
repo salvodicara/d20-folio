@@ -76,7 +76,7 @@ describe("editing a homebrew spell from «Manage spells»", () => {
   it("opens on the spell, saves only the change, and undo puts it back", () => {
     openMine();
     fireEvent.click(screen.getByRole("button", { name: "Edit: Ember Ward" }));
-    const name = screen.getByRole("textbox", { name: "Name" });
+    const name = screen.getByRole<HTMLInputElement>("textbox", { name: "Name" });
     expect(name.value).toBe("Ember Ward");
     expect(screen.queryByRole("button", { name: "Done" })).toBeNull();
     fireEvent.change(name, { target: { value: "Ember Shield" } });
