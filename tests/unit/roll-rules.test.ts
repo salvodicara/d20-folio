@@ -592,6 +592,22 @@ describe("roll rules: damage riders on the character's own rolls and on incoming
     ]);
   });
 
+  it("a Hit Die floor is a clause on Hit Die rolls; the highest floor wins, the first on a tie", () => {
+    expect(compileGrant({ type: "hit-die-floor", floorBelow: 2, floorTo: 2 })).toEqual([
+      { op: "clause", target: "roll:hit-die:floor", floorBelow: 2, floorTo: 2 },
+    ]);
+    const floors = (...pairs: [number, number][]) =>
+      evaluateGrants(
+        pairs.map(([floorBelow, floorTo], i) =>
+          source(`floor-${i}`, [{ type: "hit-die-floor", floorBelow, floorTo }])
+        )
+      ).hitDieFloor;
+    expect(floors()).toBeUndefined();
+    expect(floors([2, 2], [3, 3], [1, 2])).toEqual({ floorBelow: 3, floorTo: 3 });
+    expect(floors([2, 2], [1, 2])).toEqual({ floorBelow: 2, floorTo: 2 });
+    expect("hitDieFloor" in evaluateGrants([])).toBe(false);
+  });
+
   it("a save-damage rule its condition suppresses is not compiled", () => {
     const out = evaluateGrants(
       [
@@ -1054,6 +1070,55 @@ describe("roll rules: spell and cantrip damage and healing compile to clauses", 
     expect(out.spellDieAugments).toEqual([
       { spellId: "fire-bolt", fromDie: 8, toDie: 20 },
       { spellId: "ray", fromDie: 8, toDie: 10 },
+    ]);
+  });
+
+  it("a cantrip's forced movement is a clause on that cantrip, once its cantrip is known", () => {
+    const rider = {
+      type: "cantrip-effect-rider",
+      effect: "forced-movement",
+      direction: "push",
+      distanceFt: 10,
+      maxTargetSize: "Large",
+    } as const;
+    expect(compileGrant({ ...rider, defaultSpellId: "eldritch-blast" })).toEqual([
+      {
+        op: "clause",
+        target: "roll:cantrip:effect-rider",
+        spellId: "eldritch-blast",
+        effect: "forced-movement",
+        direction: "push",
+        distanceFt: 10,
+        maxTargetSize: "Large",
+      },
+    ]);
+    expect(compileGrant(rider)).toEqual([]);
+    const out = evaluateGrants(
+      [
+        source("repelling", [{ ...rider, choiceKey: "blast-pick", defaultSpellId: "x" }]),
+        source("grasp", [
+          { ...rider, direction: "pull", spellId: "ray", choiceKey: "blast-pick" },
+        ]),
+        source("no-target", [rider]),
+      ],
+      new Set(),
+      new Map([["blast-pick", "eldritch-blast"]])
+    );
+    expect(out.cantripEffectRiders).toEqual([
+      {
+        spellId: "eldritch-blast",
+        effect: "forced-movement",
+        direction: "push",
+        distanceFt: 10,
+        maxTargetSize: "Large",
+      },
+      {
+        spellId: "ray",
+        effect: "forced-movement",
+        direction: "pull",
+        distanceFt: 10,
+        maxTargetSize: "Large",
+      },
     ]);
   });
 });

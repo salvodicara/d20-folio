@@ -68,7 +68,7 @@ export interface CombatPatch {
 /** What a move reads: the campaign's fight fields and the kept fight, when there is one. */
 export type CombatFields = Pick<
   CampaignDoc,
-  "encounter" | "encounterInit" | "memberDetails"
+  "encounter" | "encounterInit" | "memberDetails" | "encounterSkipped"
 > & {
   endedEncounter?: EncounterState | null;
 };
@@ -249,15 +249,18 @@ export interface MissingRollPlan {
 }
 
 /** Whose initiative is missing: every PC in the fight without a roll, or, with no fight
- *  running, every member with an attached character. The rolls an ended fight leaves
+ *  running, every member with an attached character (in a fight, not one who sat it
+ *  out). The rolls an ended fight leaves
  *  behind are kept for its reopen; they are not rolls for the next fight (a roll that
  *  starts one also ignores them). */
 export function missingRollers(campaign: CombatFields): string[] {
   if (!campaign.encounter) return attached(campaign).uids;
   const rolled = campaign.encounterInit ?? {};
+  // a hero who sat the fight out owes no roll
+  const out = campaign.encounterSkipped ?? {};
   return campaign.encounter.combatants
     .flatMap((c) => (c.kind === "pc" ? [c.memberUid] : []))
-    .filter((uid) => rolled[uid] === undefined);
+    .filter((uid) => rolled[uid] === undefined && !out[uid]);
 }
 
 /**

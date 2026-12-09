@@ -505,6 +505,7 @@ export function compileGrant(grant: Grant): Rule[] | null {
     case "damage-penetration":
     case "round1-damage-double":
     case "save-damage-rule":
+    case "hit-die-floor":
     case "spell-damage-bonus":
     case "spell-damage-type-override":
     case "spell-damage-outcome":
@@ -522,6 +523,7 @@ export function compileGrant(grant: Grant): Rule[] | null {
     case "heal-bonus":
     case "self-heal-on-other":
     case "maximize-spell-healing":
+    case "cantrip-effect-rider":
       return compileRollGrant(grant);
     case "ability-check-bonus":
     case "skill-ability-option":

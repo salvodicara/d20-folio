@@ -2657,7 +2657,6 @@ export function evaluateGrants(
   // Save, concentration, initiative and spell DC/attack bonuses fold through `lib/rules`.
   const damageRiders: AggregatedGrants["damageRiders"][number][] = [];
   const weaponDamageBonuses: AggregatedGrants["weaponDamageBonuses"][number][] = [];
-  const cantripEffectRiders: CantripEffectRiderEntry[] = [];
   const weaponAttackCantrips: WeaponAttackCantripEntry[] = [];
 
   // Proficiencies
@@ -2686,7 +2685,6 @@ export function evaluateGrants(
   // Roll-time clauses compile to rules (`lib/rules/roll-rules`); the evaluator keeps
   // what only it knows about each one, by rule index.
   const clauseContexts: Array<{ description: LocText; whileActiveKey?: string }> = [];
-  let hitDieFloor: { floorBelow: number; floorTo: number } | undefined;
   const concentrationSaveSchoolBonuses: Array<
     AggregatedGrants["concentrationSaveSchoolBonuses"][number]
   > = [];
@@ -3151,7 +3149,8 @@ export function evaluateGrants(
         pushClauses(g, gref, activeKey);
         break;
       case "cantrip-damage-bonus":
-      case "cantrip-range-bonus": {
+      case "cantrip-range-bonus":
+      case "cantrip-effect-rider": {
         // The player's pick (`grantBundleChoices[choiceKey]`) is the evaluator's to
         // resolve; an explicit `spellId` wins, the compiler falls back to the default.
         const picked =
@@ -3166,26 +3165,6 @@ export function evaluateGrants(
       case "unarmed-strike-damage-type-option":
         rules.push(...(compileGrant(g) ?? []));
         break;
-      case "cantrip-effect-rider": {
-        // Resolve the targeted cantrip exactly like `cantrip-damage-bonus`: an
-        // explicit `spellId` wins; else the player's pick
-        // (`grantBundleChoices[choiceKey]`); else the `defaultSpellId` fallback
-        // (Eldritch Blast for Repelling Blast). No target → contributes nothing.
-        const chosen =
-          g.spellId ??
-          (g.choiceKey ? bundleChoices.get(g.choiceKey) : undefined) ??
-          g.defaultSpellId;
-        if (chosen) {
-          cantripEffectRiders.push({
-            spellId: chosen,
-            effect: g.effect,
-            direction: g.direction,
-            distanceFt: g.distanceFt,
-            maxTargetSize: g.maxTargetSize,
-          });
-        }
-        break;
-      }
       case "weapon-attack-cantrip":
         // Dedupe by spellId — the same weapon-attack cantrip granted by two
         // sources resolves identically; first source wins (keeps attribution).
@@ -3395,8 +3374,7 @@ export function evaluateGrants(
         pushClauses(g, gref, activeKey);
         break;
       case "hit-die-floor":
-        if (!hitDieFloor || g.floorTo > hitDieFloor.floorTo)
-          hitDieFloor = { floorBelow: g.floorBelow, floorTo: g.floorTo };
+        pushClauses(g, gref, activeKey);
         break;
       case "defense-note":
         // SELF-side defensive reminder line (Warding Bond's shared-damage /
@@ -4102,7 +4080,7 @@ export function evaluateGrants(
     spellDamageTypeOverrides: clauses.spellDamageTypeOverrides,
     componentWaivers: clauses.componentWaivers,
     cantripDamageBonuses: clauses.cantripDamageBonuses,
-    cantripEffectRiders,
+    cantripEffectRiders: clauses.cantripEffectRiders,
     cantripRangeBonuses: clauses.cantripRangeBonuses,
     weaponAttackCantrips,
     saveProficiencies: new Set(ruleFlagIds(values, "prof:save:") as AbilityCode[]),
@@ -4140,7 +4118,7 @@ export function evaluateGrants(
     rollFloors: clauses.rollFloors,
     d20Rerolls: clauses.d20Rerolls,
     concentrationDamageProof: clauses.concentrationDamageProof,
-    ...(hitDieFloor ? { hitDieFloor } : {}),
+    ...(clauses.hitDieFloor ? { hitDieFloor: clauses.hitDieFloor } : {}),
     rollDieAdjustments: clauses.rollDieAdjustments,
     incomingAttackAdvantages: clauses.incomingAttackAdvantages,
     incomingAttackDisadvantages: clauses.incomingAttackDisadvantages,

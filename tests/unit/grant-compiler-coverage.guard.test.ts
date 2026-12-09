@@ -31,8 +31,8 @@ type GrantKind = Grant["type"];
 type Piece = "rule" | "activity" | "status" | "resource" | "choice";
 
 /**
- * Kinds without a compiler case today (2026-12-08: 76 of 161), each with its piece and
- * why. Each one is still read by bespoke code (`AggregatedGrants` fields, choice
+ * Kinds without a compiler case today, each with its piece and why (the test below
+ * asserts the exact set). Each one is still read by bespoke code (`AggregatedGrants` fields, choice
  * collectors, actions, resources, statuses). This list may only shrink: never add a kind
  * here, give it a case in `compileGrant` instead.
  */
@@ -57,10 +57,6 @@ const NOT_COMPILED_YET = {
   aura: [
     "status",
     "an emanation that applies effects to creatures in a radius while it holds",
-  ],
-  "cantrip-effect-rider": [
-    "rule",
-    "grammar: a fixed rider on a cantrip hit, a new roll clause",
   ],
   "choice-ability-score": ["choice", "ability scores picked at creation or level-up"],
   "choice-cantrip": ["choice", "cantrips picked from a class list"],
@@ -120,7 +116,6 @@ const NOT_COMPILED_YET = {
     "a named spell cast without a slot, paid by a charge per rest",
   ],
   "granted-action": ["activity", "a usable action, Bonus Action or Reaction"],
-  "hit-die-floor": ["rule", "grammar: a paired floor-below and floor-to"],
   "hp-flat": ["rule", "context: the cast level or the world's exact delta"],
   "incoming-damage-scale": ["activity", "halves the next hit and spends the lit state"],
   "initiative-tracker-topup": [
