@@ -106,7 +106,8 @@ describe("the owed-choices sentence", () => {
           },
         ],
         t,
-        locale
+        locale,
+        character
       );
       expect(line).toMatch(says);
     }
