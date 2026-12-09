@@ -18,6 +18,7 @@ import {
 } from "@/lib/attunement-guard";
 import { gearKey, selfFormRule } from "@/lib/polymorph";
 import type { Locale } from "@/lib/locale";
+import { matchesSearch } from "@/lib/search";
 import { localizeActions } from "@/lib/views/combat-action-view";
 import {
   buildInventoryViewModel,
@@ -45,6 +46,8 @@ export interface PlayItem {
    *  at hand and a torch is never worn, so neither has it. */
   equip?: { equipped: boolean };
   name: string;
+  /** The English name, so a search in either language finds it. */
+  searchEn: string;
   quantity: number;
   /** Pounds, for one. */
   weight: number;
@@ -176,6 +179,7 @@ export function playInventoryView(doc: CharacterDoc, locale: Locale): PlayInvent
     key: `w-${w.id}-${String(w.idx)}`,
     source: { list: "weapons", idx: w.idx },
     name: w.name,
+    searchEn: w.searchEn,
     quantity: w.quantity,
     weight: w.weight,
     cost: w.cost,
@@ -216,6 +220,7 @@ export function playInventoryView(doc: CharacterDoc, locale: Locale): PlayInvent
     source: { list: "equipment", idx: i.idx },
     ...(i.armorAc || i.wearable ? { equip: { equipped: i.equipped } } : {}),
     name: i.name,
+    searchEn: i.searchEn,
     quantity: i.quantity,
     weight: i.weight,
     cost: i.cost,
@@ -263,6 +268,21 @@ export function playInventoryView(doc: CharacterDoc, locale: Locale): PlayInvent
       { kind: "pack" as const, items: pack },
     ].filter((g) => g.items.length > 0),
   };
+}
+
+/** The groups with only the items whose name (localized or English) matches the
+ *  search; a group left empty goes (D&D Beyond's filter box over the inventory). */
+export function filterInventoryGroups(
+  groups: PlayInventoryView["groups"],
+  query: string
+): PlayInventoryView["groups"] {
+  if (!query.trim()) return groups;
+  return groups
+    .map((g) => ({
+      ...g,
+      items: g.items.filter((i) => matchesSearch(query, i.name, i.searchEn)),
+    }))
+    .filter((g) => g.items.length > 0);
 }
 
 /** A homebrew item's text is its notes, as written; a catalogue item's is rules text. */

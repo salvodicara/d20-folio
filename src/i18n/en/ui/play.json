@@ -216,7 +216,9 @@
       "customAdd": "Add to inventory",
       "costEach": "{{cost}} each",
       "toHit": "To hit",
-      "untrained": "untrained"
+      "untrained": "untrained",
+      "searchInventory": "Search the inventory",
+      "noItemMatch": "No item matches."
     },
     "tray": {
       "ifAtOrBelow": "With {{max}} Hit Points or fewer: {{then}}.",

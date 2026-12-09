@@ -216,7 +216,9 @@
       "customAdd": "Aggiungi all'inventario",
       "costEach": "{{cost}} l'uno",
       "toHit": "Per colpire",
-      "untrained": "non competente"
+      "untrained": "non competente",
+      "searchInventory": "Cerca nell'inventario",
+      "noItemMatch": "Nessun oggetto corrisponde."
     },
     "tray": {
       "ifAtOrBelow": "Se ha {{max}} punti ferita o meno: {{then}}.",
