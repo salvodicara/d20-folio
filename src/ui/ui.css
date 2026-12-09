@@ -8875,7 +8875,7 @@
   /* stops in lines, not percent: a short text stays whole, only a long one fades */
   mask-image: linear-gradient(
     to bottom,
-    #000 calc(var(--line) * 3.5),
+    var(--shade) calc(var(--line) * 3.5),
     transparent calc(var(--line) * 5)
   );
 }
