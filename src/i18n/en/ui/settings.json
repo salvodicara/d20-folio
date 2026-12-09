@@ -34,6 +34,7 @@
       "deleteBody": "This erases your characters, your library and your place in every campaign, on every device. It can't be undone. Download your data first if you want a copy.",
       "typeEmail": "Type your email to confirm",
       "deleteFailed": "The account was not deleted. Try again."
-    }
+    },
+    "helpHelp": "Tell us what went wrong, or look up the keys Folio answers."
   }
 }

@@ -38,6 +38,10 @@ import { IconPicker } from "@/components/shared/icon-picker";
 import { DEFAULT_ALGO_ICON } from "@/components/shared/icon-registry";
 import { createItemInstanceId } from "@/lib/item-resources";
 import {
+  buildCustomFeature,
+  type CustomFeatureRecovery,
+} from "@/lib/views/custom-feature";
+import {
   readItemEffects,
   writeItemEffects,
   type HomebrewItemKind,
@@ -685,38 +689,29 @@ export function CustomFeatureForm({
     const parsedMaximum = Number.parseInt(rollMaximum, 10);
     const firstBound = Number.isFinite(parsedMinimum) ? parsedMinimum : 1;
     const secondBound = Number.isFinite(parsedMaximum) ? parsedMaximum : 20;
-    const instanceId = seed?.instanceId ?? createItemInstanceId();
-
-    const built: CustomFeature = {
-      // Preserve any fields the form doesn't edit (e.g. custom actions) on edit.
-      ...seed,
-      custom: true,
-      // An edit writes the viewer's language; the other authored ones are kept.
-      title: editHomebrewText(seed?.title, locale, title.trim()),
-      emoji: emoji || "✨",
-      source,
-      tags: seed?.tags ?? [],
-      contentBlocks: [{ text: description, type: "text" }],
-      trackers: hasTracker
-        ? [
-            {
-              // Keep the existing tracker id on edit so its spent-uses survive.
-              id: initTracker?.id ?? `custom-${instanceId}`,
-              label: title.trim(),
+    const built = buildCustomFeature(
+      {
+        title,
+        description,
+        source,
+        emoji,
+        tracker: hasTracker
+          ? {
               total: trackerTotal,
-              recovery: trackerRecovery as "long-rest" | "short-rest" | "manual",
+              recovery: trackerRecovery as CustomFeatureRecovery,
               recordedRolls: recordsRolls
                 ? {
                     min: Math.min(firstBound, secondBound),
                     max: Math.max(firstBound, secondBound),
                   }
                 : undefined,
-            },
-          ]
-        : [],
-      actions: seed?.actions ?? [],
-      instanceId,
-    };
+            }
+          : null,
+      },
+      locale,
+      seed
+    );
+    if (!built) return;
 
     if (libraryEdit) {
       libraryEdit.onSave({ kind: "feature", item: built });

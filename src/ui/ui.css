@@ -1748,7 +1748,8 @@
   flex: 1;
   white-space: nowrap;
 }
-.fui .f-srch-k {
+.fui .f-srch-k,
+.fui .f-kbd {
   padding: 0 8px;
   border: 1px solid var(--line);
   border-radius: var(--r-sm);
@@ -2727,6 +2728,34 @@
   font-size: var(--fs-sm);
   font-variant-numeric: tabular-nums;
 }
+/* a maximum set by hand («Gestisci slot»): the count in full ink with a pencil, as
+   D&D Beyond marks an overridden number */
+.fui .f-res-n[data-override] {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--strong);
+}
+.fui .f-res-n[data-override] > svg {
+  width: 12px;
+  height: 12px;
+}
+/* «Gestisci slot»: a level's name and its stepper on one line, the fixed-value note
+   and «Usa il calcolo» under them */
+.fui .f-slot-max {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 12px;
+}
+.fui .f-slot-max > .f-help {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  grid-column: 1 / -1;
+  margin: 0;
+}
 .fui .f-pips {
   display: flex;
   gap: 4px;
@@ -3170,6 +3199,10 @@
 /* a tap on an editable note opens its row */
 .fui .f-feat-n[data-edit] {
   cursor: pointer;
+}
+/* a choice the feature still owes (a feat's missing spells): in view under the row */
+.fui .f-feat-ask {
+  margin: 0 0 12px;
 }
 .fui .f-feat-d textarea.f-area {
   min-height: 96px;
@@ -5945,6 +5978,26 @@
 .fui .f-create-lead {
   margin-bottom: 16px;
 }
+/* «Livello iniziale» under the class cards, set apart from the class's pitch */
+.fui .f-create-start {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+/* «Livelli»: each level a group under its own heading, «fatto» once answered */
+.fui .f-create-level + .f-create-level {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.fui .f-create-level > h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.fui .f-create-level-done {
+  color: var(--ok-text);
+  text-transform: none;
+}
 /* a question already answered: its picks in a line, «Modifica» beside the title */
 .fui .f-lvl-sec > h4 > .f-btn {
   flex-shrink: 0;
@@ -8055,6 +8108,28 @@
   display: grid;
   gap: 24px;
   max-width: 720px;
+}
+/* the «?» sheet: one row per key, the label left and its key cap right (GitHub, Linear) */
+.fui .f-keys {
+  margin: 8px 0 0;
+}
+.fui .f-keys-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 40px;
+  border-bottom: 1px solid var(--divider);
+}
+.fui .f-keys-row:last-child {
+  border-bottom: 0;
+}
+.fui .f-keys-row > dt {
+  color: var(--strong);
+}
+.fui .f-keys-row > dd {
+  margin: 0;
+  white-space: nowrap;
 }
 .fui .f-settings .f-pnb {
   display: grid;
