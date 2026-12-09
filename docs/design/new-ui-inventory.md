@@ -39,7 +39,7 @@ Which build: rows assume a player who turned the new UI on in Settings. Two thin
 | 19  | Roster: no retire or restore (characters retired on classic cannot come back), no search, no multi-select                                                        | Roster   | existing    |
 | 20  | A player or the DMPC cannot sit out a fight or come back in                                                                                                      | Campaign | existing    |
 | 21  | Features: no homebrew add, no re-pick of maneuvers, metamagic or invocations, no feat spell-choice repair                                                        | Sheet    | existing    |
-| 22  | An admin cannot manage a campaign they do not run (DM tools, hidden notes, rules)                                                                                | Campaign | existing    |
+| 22  | Closed by branch `ui/new-ui-admin-campaign`: an admin manages a campaign they do not run (DM tools, hidden notes, rules, «Gestisci»), as on the classic          | Campaign | existing    |
 | 23  | Combat header tools: cover, initiative advantage override, max-HP reduction, falling                                                                             | Sheet    | existing    |
 | 24  | Free-plan cap (20 characters) is neither enforced nor explained in the new UI                                                                                    | Roster   | existing    |
 | 25  | ~~On a phone the proficiency bonus is not shown and its pane cannot be opened~~ closed 12-09                                                                     | Sheet    | existing    |
@@ -152,17 +152,17 @@ Which build: rows assume a player who turned the new UI on in Settings. Two thin
 
 ## Campaign: DM
 
-| Capability                                                      | Status  | Gap                              |
-| --------------------------------------------------------------- | ------- | -------------------------------- |
-| Create, delete (from the list), copy the invite                 | present |                                  |
-| Fight: rows 1–21 of `new-ui-dm-gap-map.md` (S1–S8)              | present |                                  |
-| Own monsters: new, edit, delete                                 | present | No portrait upload               |
-| Party table, next session, the DM's own character (S9, S10)     | present |                                  |
-| Open a member's sheet                                           | present |                                  |
-| Rename, lock the invite, hand over the DM role, remove a member | missing | PR #1455                         |
-| Banner and its crop                                             | missing | PR #1456                         |
-| Roster creatures (gap map row 22)                               | missing | No UI in either version          |
-| An admin managing a campaign they do not run                    | partial | Delete and the member sheet only |
+| Capability                                                      | Status  | Gap                                                       |
+| --------------------------------------------------------------- | ------- | --------------------------------------------------------- |
+| Create, delete (from the list), copy the invite                 | present |                                                           |
+| Fight: rows 1–21 of `new-ui-dm-gap-map.md` (S1–S8)              | present |                                                           |
+| Own monsters: new, edit, delete                                 | present | No portrait upload                                        |
+| Party table, next session, the DM's own character (S9, S10)     | present |                                                           |
+| Open a member's sheet                                           | present |                                                           |
+| Rename, lock the invite, hand over the DM role, remove a member | missing | PR #1455                                                  |
+| Banner and its crop                                             | missing | PR #1456                                                  |
+| Roster creatures (gap map row 22)                               | missing | No UI in either version                                   |
+| An admin managing a campaign they do not run                    | present | One helper, `actsAsDm`; branch `ui/new-ui-admin-campaign` |
 
 ## Settings, login, admin, other screens
 
