@@ -75,6 +75,7 @@ export function RosterScreen() {
   const [pickedShelf, setShelf] = useState<RosterShelf>("play");
   const retiredCount = cards.filter((c) => c.state === "retired").length;
   const shelf = retiredCount > 0 ? pickedShelf : "play";
+  const otherShelf: RosterShelf = shelf === "play" ? "retired" : "play";
   const [query, setQuery] = useState("");
   const shown = useMemo(
     () => searchCards(shelfCards(cards, shelf), query),
@@ -114,7 +115,13 @@ export function RosterScreen() {
               onSelect={!pick.selecting && shown.length > 1 ? pick.enter : undefined}
             />
             {shown.length === 0 && (
-              <RosterNothing query={query} onClear={() => setQuery("")} />
+              <RosterNothing
+                query={query}
+                onClear={() => setQuery("")}
+                shelf={shelf}
+                otherHits={searchCards(shelfCards(cards, otherShelf), query).length}
+                onOther={() => setShelf(otherShelf)}
+              />
             )}
           </>
         )}

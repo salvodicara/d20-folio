@@ -99,6 +99,12 @@
     "inPlay": "In play",
     "retiredShelf": "Retired",
     "clearSearch": "Clear search",
+    "otherShelfRetired_one": "{{count}} retired character matches.",
+    "otherShelfRetired_other": "{{count}} retired characters match.",
+    "otherShelfInPlay_one": "{{count}} character in play matches.",
+    "otherShelfInPlay_other": "{{count}} characters in play match.",
+    "showRetired": "Show retired",
+    "showInPlay": "Show those in play",
     "noneInPlayTitle": "No character in play",
     "noneInPlayBlurb": "Every character here is retired. Find them under «Retired» and bring one back into play."
   }

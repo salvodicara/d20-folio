@@ -5141,6 +5141,11 @@
 .fui .f-roster-nothing {
   margin-bottom: 24px;
 }
+.fui .f-roster-nothing-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
 .fui .f-roster-select {
   margin-left: auto;
 }

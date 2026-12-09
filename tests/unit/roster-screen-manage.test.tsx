@@ -13,12 +13,17 @@ import { assertNonEmptyString } from "@/lib/non-empty-string";
 import { MOCK_CHARACTER } from "@/lib/mock";
 import type { CharacterDoc } from "@/types/character";
 
-const { useCharactersMock, updateCharacterMock } = vi.hoisted(() => ({
-  useCharactersMock: vi.fn<() => { characters: CharacterDoc[]; loading: boolean }>(),
-  updateCharacterMock: vi.fn<(...args: unknown[]) => Promise<void>>(() =>
-    Promise.resolve()
-  ),
-}));
+const { useCharactersMock, updateCharacterMock, deleteCharactersMock } = vi.hoisted(
+  () => ({
+    useCharactersMock: vi.fn<() => { characters: CharacterDoc[]; loading: boolean }>(),
+    updateCharacterMock: vi.fn<(...args: unknown[]) => Promise<void>>(() =>
+      Promise.resolve()
+    ),
+    deleteCharactersMock: vi.fn((_uid: string, ids: readonly string[]) =>
+      Promise.resolve({ deleted: ids.length, failed: 0 })
+    ),
+  })
+);
 vi.mock("@/lib/firebase", () => ({ db: {} }));
 vi.mock("@/hooks/useCharacters", () => ({ useCharacters: () => useCharactersMock() }));
 vi.mock("@/lib/firestore", () => ({
@@ -37,11 +42,12 @@ vi.mock("@/features/roster/ImportCharacterHost", () => ({
   ImportCharacterHost: () => null,
 }));
 vi.mock("@/features/roster/delete-character", () => ({
-  deleteCharactersAndDetach: vi.fn(() => Promise.resolve({ deleted: 0, failed: 0 })),
+  deleteCharactersAndDetach: deleteCharactersMock,
   deleteCharacterAndDetach: vi.fn(() => Promise.resolve()),
 }));
 
 import { RosterScreen } from "@/domains/roster/ui/RosterScreen";
+import { useConfirmStore } from "@/stores/confirmStore";
 
 function doc(id: string, name: string, status: CharacterDoc["status"] = "active") {
   return {
@@ -68,6 +74,8 @@ const card = (name: string) => screen.queryByRole("link", { name: new RegExp(nam
 
 beforeEach(() => {
   updateCharacterMock.mockClear();
+  deleteCharactersMock.mockClear();
+  useConfirmStore.setState({ open: false, options: null, _resolve: null });
 });
 
 describe("RosterScreen, retire and bring back", () => {
@@ -124,6 +132,28 @@ describe("RosterScreen, search", () => {
     expect(card("Wren Hollow")).not.toBeNull();
     expect(card("Oskar Fenn")).not.toBeNull();
   });
+
+  it("names a match on the other shelf and opens it, never a false «no match»", () => {
+    roster(doc("a", "Wren Hollow"), doc("b", "Oskar Fenn", "retired"));
+    renderRoster();
+
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "osk" } });
+    expect(screen.getByText("1 retired character matches.")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Show retired" }));
+    expect(card("Oskar Fenn")).not.toBeNull();
+  });
+});
+
+describe("RosterScreen, an archived character", () => {
+  it("sits with the retired, and its menu brings it back as the bulk bar does", () => {
+    roster(doc("a", "Wren Hollow"), doc("b", "Oskar Fenn", "archived"));
+    renderRoster();
+    expect(card("Oskar Fenn")).toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: /^Retired/ }));
+    fireEvent.click(screen.getByRole("button", { name: "More actions: Oskar Fenn" }));
+    expect(screen.getByRole("menuitem", { name: "Bring back into play" })).toBeTruthy();
+  });
 });
 
 describe("RosterScreen, multi-select", () => {
@@ -148,5 +178,26 @@ describe("RosterScreen, multi-select", () => {
     await waitFor(() =>
       expect(screen.queryByRole("region", { name: "Selection actions" })).toBeNull()
     );
+  });
+
+  it("deletes after the confirm only the selected cards still on screen", async () => {
+    roster(doc("a", "Wren Hollow"), doc("b", "Oskar Fenn"), doc("c", "Ida Marsh"));
+    renderRoster();
+
+    fireEvent.click(screen.getByRole("button", { name: "Select" }));
+    fireEvent.click(screen.getByRole("button", { name: /Wren Hollow/, pressed: false }));
+    fireEvent.click(screen.getByRole("button", { name: /Oskar Fenn/, pressed: false }));
+    // the search hides one of the two picked
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "wren" } });
+    const bar = screen.getByRole("region", { name: "Selection actions" });
+    expect(within(bar).getByText("1 selected")).toBeTruthy();
+
+    fireEvent.click(within(bar).getByRole("button", { name: "Delete" }));
+    await waitFor(() => expect(useConfirmStore.getState().open).toBe(true));
+    await act(async () => {
+      useConfirmStore.getState().respond(true);
+      await Promise.resolve();
+    });
+    await waitFor(() => expect(deleteCharactersMock).toHaveBeenCalledWith("u1", ["a"]));
   });
 });

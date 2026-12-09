@@ -57,8 +57,10 @@ export function rosterCards(
         doc.updatedAt instanceof Date && !Number.isNaN(doc.updatedAt.getTime())
           ? formatRelativeTime(doc.updatedAt, locale, now)
           : null;
+      // An archived character (an older status) is set aside like a retired one, as the
+      // classic card tags it; both come back into play the same way.
       const state: RosterCard["state"] =
-        doc.status === "retired"
+        doc.status === "retired" || doc.status === "archived"
           ? "retired"
           : isCharacterDead(doc.status, doc.session)
             ? "fallen"
