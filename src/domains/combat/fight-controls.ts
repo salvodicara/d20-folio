@@ -28,6 +28,8 @@ export function fightControls(
     isDm: boolean;
     hasCharacter: boolean;
     rolled: boolean;
+    /** The member's hero sat the fight out: they come back in before they roll. */
+    satOut?: boolean;
     /** How many of the fight's (or, before one, the party's) characters haven't rolled. */
     missing: number;
   },
@@ -46,7 +48,7 @@ export function fightControls(
     };
   const turns = mayStepTurn(fight, me);
   return {
-    roll: me.hasCharacter && !me.rolled,
+    roll: me.hasCharacter && !me.rolled && !me.satOut,
     rollMissing,
     pass: turns,
     back: turns,

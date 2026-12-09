@@ -36,6 +36,11 @@
       "idle": "Nobody has touched the fight for an hour. End it?"
     },
     "mustRoll": "Must roll",
+    "sitOut": "Sit out",
+    "satOut": "Out of the fight",
+    "rejoin": "Rejoin",
+    "sitOutDone": "{{name}} is out of the fight: the turn passes them by.",
+    "rejoinDone": "{{name}} is back in the fight.",
     "rollMissing": "Roll for the missing",
     "rollMissingDone": "Rolled for everyone missing: they're all in the order now.",
     "zone": {

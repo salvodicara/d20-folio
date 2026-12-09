@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 
 import type { FightArt, FightRow } from "@/domains/combat/fight-rows-view";
 import { monsterPortraitUrl } from "@/data/monster-art";
-import { Art, Chip, CropImg } from "@/ui";
+import { Art, Button, Chip, CropImg } from "@/ui";
 
 /** The DM's hands on a line: its creatures' HP (a monster's numbers are the DM's own),
  *  and a tap on the HP for «Danni e cure» (D&D Beyond's tracker). */
@@ -26,11 +26,14 @@ export function FightLine({
   row,
   dm,
   action,
+  onRejoin,
 }: {
   row: FightRow;
   dm?: FightLineDm;
   /** The line's own action (the DM's area spell for the monster whose turn it is). */
   action?: ReactNode;
+  /** A hero who sat out comes back in (their player's or the DM's «Rientra»). */
+  onRejoin?: () => void;
 }) {
   const { t } = useTranslation();
   const hp = dm?.hp ?? row.hp;
@@ -62,7 +65,11 @@ export function FightLine({
     </>
   );
   return (
-    <div className="f-row f-fight" data-current={row.current || undefined}>
+    <div
+      className="f-row f-fight"
+      data-current={row.current || undefined}
+      data-out={row.satOut || undefined}
+    >
       {dm?.onInit ? (
         <button
           type="button"
@@ -87,11 +94,16 @@ export function FightLine({
         </div>
         {/* whose turn it is, or who must roll: one tag under the name on every screen
             (D&D Beyond's and Foundry's trackers mark the active line the same way) */}
-        {(row.current || row.mustRoll) && (
+        {(row.current || row.mustRoll || row.satOut) && (
           <div className="f-fight-tag">
-            <span className={row.current ? "f-now" : "f-must"}>
-              {row.current ? t("fight.now") : t("fight.mustRoll")}
-            </span>
+            {row.current && <span className="f-now">{t("fight.now")}</span>}
+            {/* a hero who sat out: the line stays, dimmed (Foundry's defeated line) */}
+            {row.satOut ? (
+              <span className="f-out">{t("fight.satOut")}</span>
+            ) : (
+              row.mustRoll &&
+              !row.current && <span className="f-must">{t("fight.mustRoll")}</span>
+            )}
           </div>
         )}
         {worst && (
@@ -117,7 +129,16 @@ export function FightLine({
             ))}
           </div>
         )}
-        {action && <div className="f-fight-act">{action}</div>}
+        {(action || (row.satOut && onRejoin)) && (
+          <div className="f-fight-act">
+            {row.satOut && onRejoin && (
+              <Button kind="ghost" onClick={onRejoin}>
+                {t("fight.rejoin")}
+              </Button>
+            )}
+            {action}
+          </div>
+        )}
       </div>
       <span className="f-fight-hpcol">
         {ac !== null && (

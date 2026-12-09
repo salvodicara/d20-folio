@@ -138,7 +138,7 @@ Which build: rows assume a player who turned the new UI on in Settings. Two thin
 | Attach, swap or detach my character                                                                | missing | No picker on Gruppo, the sheet or the roster                                      |
 | Gruppo shows members with no character                                                             | missing | They are skipped                                                                  |
 | Roll initiative, pass or step back a turn; reactions, peer effects, repeat saves, the fight banner | present |                                                                                   |
-| Sit out a fight, come back in                                                                      | missing |                                                                                   |
+| Sit out a fight, come back in                                                                      | present |                                                                                   |
 | Treasury                                                                                           | partial | Undo only from the toast, not from a history row                                  |
 | Shared notes                                                                                       | present | Pin and delete inside the dialog                                                  |
 | Write an evening's text; read and copy the report                                                  | present |                                                                                   |
@@ -183,6 +183,6 @@ Which build: rows assume a player who turned the new UI on in Settings. Two thin
 
 - `tests/unit/play-parity.guard.test.ts` CAMPAIGN ledger: «Hide a creature, reveal its HP, ally
   or enemy, reorder the turns» is still `pending` but is mounted (the entry names no model, so the
-  guard cannot see it); «A DM-run character in the fight; join or skip» is half done; the comment
-  «No campaign row is covered yet» is out of date.
+  guard cannot see it); «A DM-run character in the fight; join or skip» is now covered (gap 20);
+  the comment «No campaign row is covered yet» is out of date.
 - `tests/unit/new-ui-routes.test.tsx` pins `/characters` but not `/characters/new`.
