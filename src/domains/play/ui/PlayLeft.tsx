@@ -23,6 +23,7 @@ import { registerUndoableToast } from "@/stores/undoStore";
 import type { CharacterDoc } from "@/types/character";
 import { Button, Panel } from "@/ui";
 
+import { PlayConversions } from "./PlayConversions";
 import { PlayProficiencies } from "./PlayFeatures";
 import { PlayNumberPane } from "./PlayNumberPane";
 import { PlaySenses } from "./PlaySenses";
@@ -228,6 +229,8 @@ export function PlayLeft({ doc, locale }: { doc: CharacterDoc; locale: Locale })
             );
             return refill ? [line, refill] : line;
           })}
+          {/* Font of Magic's trades, under the pools they move */}
+          {!readonly && <PlayConversions doc={doc} locale={locale} />}
         </Panel>
       )}
       <Panel color="abi" title={t("character.skills")}>

@@ -64,10 +64,7 @@ const SELECTORS: Record<string, Answer> = {
   // and the Time Stop count are solo-only on the classic sheet too (the DM's turn
   // order steps an extra turn in a shared fight).
   maintenancePrompts: { covered: "src/domains/play/ui/PlaySoloTurn.tsx" },
-  pendingWish: {
-    partial: "src/domains/play/ui/PlaySoloTurn.tsx",
-    missing: "the duplicate and Wish Stress buttons (the note shows)",
-  },
+  pendingWish: { covered: "src/domains/play/ui/PlaySoloTurn.tsx" },
   timeStopTurns: { covered: "src/domains/play/ui/PlaySoloTurn.tsx" },
   extraTurnOffer: { covered: "src/domains/play/ui/PlaySoloTurn.tsx" },
   standUp: { covered: "src/domains/play/ui/PlaySoloTurn.tsx" },
@@ -159,10 +156,9 @@ const CAMPAIGN: Record<string, { classic: string; answer: Answer }> = {
   },
   "A DM-run character in the fight; join or skip a fight": {
     classic: "src/features/campaigns/Party.tsx",
-    answer: {
-      model: "src/domains/combat/fight-participation.ts",
-      pending: "direction: the control on screen",
-    },
+    // The Scontro tab: a hero (the DMPC too) sits out and comes back in, «Rientra» on the
+    // dimmed line (inventory gap 20); the DMPC itself from the Gruppo panel.
+    answer: { covered: "src/domains/combat/ui/FightTab.tsx" },
   },
 };
 

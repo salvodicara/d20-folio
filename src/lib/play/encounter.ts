@@ -1138,6 +1138,19 @@ export function applyInitiativeSwaps(
 /** The ids of defeated MONSTERS (0 HP) — the combatants `advanceTurn`
  *  skips. A PC is NEVER included (a downed PC still takes turns for death saves), so the
  *  skip can never pass over a player. */
+/** The heroes who sat the fight out (the campaign's `encounterSkipped`, by member uid),
+ *  as combatant ids: the turn passes them by. */
+export function satOutIds(
+  state: Pick<EncounterState, "combatants">,
+  skipped: Readonly<Record<string, boolean>> | undefined
+): Set<string> {
+  return new Set(
+    state.combatants.flatMap((c) =>
+      c.kind === "pc" && skipped?.[c.memberUid] ? [c.id] : []
+    )
+  );
+}
+
 function deadMonsterIds(state: EncounterState): ReadonlySet<string> {
   const dead = new Set<string>();
   for (const c of state.combatants) {
@@ -1158,11 +1171,17 @@ function deadMonsterIds(state: EncounterState): ReadonlySet<string> {
  * monsters), so a downed player still takes their turn to roll death saves. The scan is
  * bounded by `order.length`, so an all-dead-monster table (no live target) self-limits to
  * a tolerant no-op instead of looping forever.
+ *
+ * SAT OUT: a hero in `satOut` (combatant ids from the campaign's `encounterSkipped`, see
+ * `satOutIds`) sat the fight out, so the turn passes them by as well.
  */
-export function advanceTurn(state: EncounterState): EncounterState {
+export function advanceTurn(
+  state: EncounterState,
+  satOut: ReadonlySet<string> = new Set()
+): EncounterState {
   const order = state.order ?? [];
   if (order.length === 0) return state;
-  const dead = deadMonsterIds(state);
+  const dead = new Set([...deadMonsterIds(state), ...satOut]);
   // Round 1 may carry second turns (Thief's Reflexes) slotted into the frozen order.
   let slots = firstRoundSlots(order, state.extraTurns, state.round);
   let idx = currentSlotIndex(slots, state);
@@ -1200,9 +1219,24 @@ export function advanceTurn(state: EncounterState): EncounterState {
  * doc), round 1's second turns included. From the first id it wraps to the last and
  * decrements the round (floored at 1).
  * No-op when the order is empty. The DM's correction tool — unlike {@link advanceTurn} it
- * does NOT auto-skip dead monsters (stepping back is a deliberate manual rewind).
+ * does NOT auto-skip dead monsters (stepping back is a deliberate manual rewind), but it
+ * passes a hero in `satOut` by (they sat the fight out), as {@link advanceTurn} does.
  */
-export function prevTurn(state: EncounterState): EncounterState {
+export function prevTurn(
+  state: EncounterState,
+  satOut: ReadonlySet<string> = new Set()
+): EncounterState {
+  let moved = prevTurnOnce(state);
+  // bounded: round 1 may hold a second turn for each combatant
+  for (let i = 0; i < 2 * (state.order?.length ?? 0); i++) {
+    if (moved.currentCombatantId === null || !satOut.has(moved.currentCombatantId))
+      return moved;
+    moved = prevTurnOnce(moved);
+  }
+  return state; // every other turn sat out: nowhere to step back to
+}
+
+function prevTurnOnce(state: EncounterState): EncounterState {
   const order = state.order ?? [];
   if (order.length === 0) return state;
   const slots = firstRoundSlots(order, state.extraTurns, state.round);

@@ -810,7 +810,8 @@
    gold-line tag; «must roll» is the same tag in the bloodied yellow */
 .fui .f-now,
 .fui .f-ir-now,
-.fui .f-must {
+.fui .f-must,
+.fui .f-out {
   display: inline-flex;
   flex: none;
   align-items: center;
@@ -822,6 +823,18 @@
   font: 600 var(--fs-xs) / 1.2 var(--font-label);
   letter-spacing: 0.03em;
   text-transform: uppercase;
+}
+/* a hero who sat the fight out: a quiet tag (Foundry's defeated line), the line dimmed
+   but its «Rientra» at full strength */
+.fui .f-out {
+  border-color: var(--line-strong);
+  color: var(--muted);
+}
+.fui .f-fight[data-out] > :not(.f-row-main),
+.fui .f-fight[data-out] .f-row-t,
+.fui .f-fight[data-out] .f-row-s,
+.fui .f-fight[data-out] .f-chips {
+  opacity: 0.5;
 }
 .fui .f-must {
   border-color: var(--hp-y);

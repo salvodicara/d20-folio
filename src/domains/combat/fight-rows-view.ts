@@ -26,6 +26,8 @@ export interface FightRow {
   current: boolean;
   /** A character who hasn't rolled initiative yet. */
   mustRoll: boolean;
+  /** A hero who sat the fight out: the line stays, dimmed, and the turn passes it by. */
+  satOut?: boolean;
   hp: { current: number; max: number; temp: number } | null;
   /** Armor Class (D&D Beyond's tracker): a hero's; a monster's only when its numbers are
    *  shown, and a group's only when every creature shares it. */
@@ -82,7 +84,9 @@ export function fightRows(
   currentId: string | null,
   /** Extra chips per combatant id, shown first (a character's Concentration). */
   extraChips: Readonly<Record<string, PartyChip[]>>,
-  locale: Locale
+  locale: Locale,
+  /** The heroes who sat the fight out, by combatant id. */
+  satOut: ReadonlySet<string> = new Set()
 ): FightRow[] {
   const out: FightRow[] = [];
   const waiting: FightRow[] = [];
@@ -96,8 +100,9 @@ export function fightRows(
       })),
     ];
     if (c.kind === "pc") {
-      const mustRoll = c.initiative === null;
-      (mustRoll ? waiting : out).push({
+      const away = satOut.has(c.id);
+      const mustRoll = c.initiative === null && !away;
+      (c.initiative === null ? waiting : out).push({
         ids: [c.id],
         kind: "pc",
         name: c.name,
@@ -105,6 +110,7 @@ export function fightRows(
         initiative: c.initiative,
         current,
         mustRoll,
+        satOut: away,
         hp: { current: c.currentHp, max: c.maxHp, temp: c.tempHp },
         ac: c.ac > 0 ? c.ac : null,
         bands: [],

@@ -13,6 +13,8 @@ import { useTranslation } from "react-i18next";
 import type { PartyChip } from "@/domains/campaign/party-rows-view";
 import { fightControls, type FightControls } from "@/domains/combat/fight-controls";
 import { fightRows } from "@/domains/combat/fight-rows-view";
+import { satOutIds, sitOutControl } from "@/domains/combat/fight-participation";
+import { useCampaignStore } from "@/features/campaigns/campaignStore";
 import { pastFights } from "@/domains/combat/past-fights-view";
 import { ActionRepeatSaves } from "@/domains/combat/ui/ActionRepeatSaves";
 import { monsterSpellDc } from "@/domains/combat/monster-zones-view";
@@ -97,6 +99,7 @@ export function FightTab({
       isDm,
       hasCharacter: isAttached(campaign.memberDetails[uid]),
       rolled: campaign.encounterInit?.[uid] != null,
+      satOut: !!campaign.encounterSkipped?.[uid],
       missing: missingRollers({ ...campaign, encounter }).length,
     },
     now
@@ -206,8 +209,26 @@ function LiveFight({
     withSwappedInitiatives(view.rows, encounter.initiativeSwaps),
     view.currentId,
     party.concentration,
-    locale
+    locale,
+    satOutIds(encounter, campaign.encounterSkipped)
   );
+  // A hero sits out or comes back in (the classic's own write), with its undo: the
+  // player for their own hero, the DM for any (Foundry's tracker, BG3's party).
+  const me = { uid, isDm };
+  const sitOut = (row: FightRow) => {
+    const id = row.ids[0] ?? "";
+    const control = sitOutControl(campaign, id, me);
+    if (!control) return;
+    control.toggle();
+    onToast(
+      t(control.satOut ? "fight.rejoinDone" : "fight.sitOutDone", { name: row.name }),
+      () => {
+        const live = useCampaignStore.getState().campaign;
+        if (live) sitOutControl(live, id, me)?.toggle();
+      }
+    );
+  };
+  const mine = rows.find((row) => row.ids[0] === `pc-${uid}`);
   const suggest = controls.suggestEnd;
   // a phone keeps the turn's actions in one sticky bar at the thumb (#1501)
   const phone = useMediaQuery("(max-width: 640px)");
@@ -229,7 +250,8 @@ function LiveFight({
     onToast,
     // every hero's bonus: a typed d20 re-sorts them all before turns begin
     partyBonuses(party.pcs),
-    party.alert
+    party.alert,
+    sitOut
   );
   // The DM's limited uses (Recharge, N/Day, legendary) under each monster line.
   const uses = useMonsterUses(campaign.id, encounter, uid, locale, onToast);
@@ -286,6 +308,18 @@ function LiveFight({
                 rollMissing: actions.rollMissing,
                 end: () => endFight(),
               }}
+              // the player's own hero (the DM's DMPC too) sits out or comes back in
+              {...(mine
+                ? {
+                    more: [
+                      {
+                        key: "sitOut",
+                        label: t(mine.satOut ? "fight.rejoin" : "fight.sitOut"),
+                        run: () => sitOut(mine),
+                      },
+                    ],
+                  }
+                : {})}
             />
           }
         >
@@ -294,6 +328,9 @@ function LiveFight({
               <FightLine
                 row={row}
                 dm={dm.line(row)}
+                {...(row.satOut && sitOutControl(campaign, row.ids[0] ?? "", me)
+                  ? { onRejoin: () => sitOut(row) }
+                  : {})}
                 // the line's own tools, under its name (Foundry's and D&D Beyond's
                 // encounter rows): the DM's printed actions and the limited uses, then the
                 // area spell on the monster's turn
@@ -396,7 +433,9 @@ function useDmTools(
   /** Every hero's initiative bonus (the planner re-sorts them all on a roll). */
   bonuses: Readonly<Record<string, number>>,
   /** The heroes with the Alert feat. */
-  alert: ReadonlySet<string>
+  alert: ReadonlySet<string>,
+  /** A hero sits the fight out (the DM may, for any hero). */
+  sitOut: (row: FightRow) => void
 ) {
   const { t } = useTranslation();
   const move = useFightMove(onToast);
@@ -552,6 +591,9 @@ function useDmTools(
           value={hero ? (hero.initiativeRoll ?? null) : initFor.initiative}
           {...(hero ? { hero: { bonus: hero.initiativeBonus ?? 0 } } : {})}
           {...(up ? { onUp: () => reorder(up) } : {})}
+          {...(initFor.kind === "pc" && !initFor.satOut
+            ? { onSitOut: () => sitOut(initFor) }
+            : {})}
           {...(down ? { onDown: () => reorder(down) } : {})}
           {...(swapAllies.length > 0 && hero
             ? {
