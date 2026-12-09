@@ -8,6 +8,11 @@
  * as D&D Beyond's HP manager holds the max HP modifier and override. «Caduta» is the fall
  * preset (SRD «Falling», the classic HP popover's): the distance names the d6 to roll,
  * the rolled total goes in «how many» and lands as Bludgeoning, Prone when it hurts.
+ *
+ * A hit in several parts (8 slashing + 7 fire, #1613) is entered as the classic HP
+ * popover stages it: «Aggiungi altro» keeps the part typed so far and empties the field
+ * for the next; each part has its type and, when the character resists a source
+ * (damage from spells), that source. Danni commits every part together.
  */
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -18,7 +23,10 @@ import { PlayDefenses } from "@/domains/play/ui/PlayDefenses";
 import { useHpControls } from "@/features/character/molecules/use-hp-controls";
 import { usesMetric, type Locale } from "@/lib/locale";
 import { FALL_DAMAGE_TYPE, fallDamageDice } from "@/lib/play/fall";
+import type { DamageInstance } from "@/lib/damage-intake";
 import { concentrationLabel } from "@/lib/views/concentration-label";
+import { partMath } from "@/lib/views/damage-part-math";
+import type { DamageSource } from "@/data/types";
 import type { CharacterDoc } from "@/types/character";
 import { DAMAGE_TYPES, type DamageType } from "@/types/damage";
 import { Button, Chip, Dialog, Field } from "@/ui";
@@ -46,6 +54,9 @@ export function PlayHp({
   const hp = useHpControls();
   const [text, setText] = useState("");
   const [type, setType] = useState<DamageType | undefined>(undefined);
+  const [source, setSource] = useState<DamageSource | undefined>(undefined);
+  // the parts of a hit already entered, before the one in the field
+  const [staged, setStaged] = useState<DamageInstance[]>([]);
   // At 0 HP a Critical Hit is two death-save failures (the classic HP popover's toggle).
   const [crit, setCrit] = useState(false);
   const [allTypes, setAllTypes] = useState(false);
@@ -61,11 +72,32 @@ export function PlayHp({
   // A fall's total is what its d6 can roll: from one per die to six per die.
   const fallTotalOk =
     amount !== null && fallDice > 0 && amount >= fallDice && amount <= fallDice * 6;
-  const damageType = fall ? FALL_DAMAGE_TYPE : type;
+  const current: DamageInstance | null = amount
+    ? { amount, ...(type ? { type } : {}), ...(source ? { source } : {}) }
+    : null;
+  // what Danni commits: a fall's total, else every part entered
+  const entered: DamageInstance[] = fall
+    ? amount
+      ? [{ amount, type: FALL_DAMAGE_TYPE }]
+      : []
+    : [...staged, ...(current ? [current] : [])];
+  const stage = () => {
+    if (!current) return;
+    setStaged((parts) => [...parts, current]);
+    setText("");
+    setType(undefined);
+    setSource(undefined);
+  };
   const shown = allTypes
     ? DAMAGE_TYPES
     : [...COMMON, ...hp.defendedTypes.filter((d) => !COMMON.includes(d))];
-  const note = amount ? hpEntryNote(doc, amount, damageType, hp.defenses) : null;
+  const note = hpEntryNote(doc, entered, hp.defenses);
+  const partLabel = (p: DamageInstance) =>
+    p.type
+      ? t(`srd.damage_${p.type}`)
+      : p.source
+        ? t(`character.damageSource_${p.source}`)
+        : t("combat.damageUntyped");
   const tempValue = /^\d+$/.test(tempText.trim()) ? Number(tempText.trim()) : null;
   const lines = note
     ? [
@@ -157,6 +189,49 @@ export function PlayHp({
             </Chip>
           )}
         </div>
+        {/* the sources the character resists (damage from spells): a part's other fact */}
+        {hp.resistedSources.length > 0 && (
+          <div className="f-chips">
+            {hp.resistedSources.map((src) => (
+              <Chip
+                key={src}
+                pressed={source === src}
+                onClick={() => setSource(source === src ? undefined : src)}
+              >
+                {t(`character.damageSource_${src}`)}
+              </Chip>
+            ))}
+          </div>
+        )}
+        {staged.length > 0 && note && (
+          <ul className="f-hp-parts">
+            {staged.map((part, i) => (
+              <li key={i}>
+                <span>
+                  {partLabel(part)} ·{" "}
+                  {note.parts[i] ? partMath(note.parts[i], t) : part.amount}
+                </span>
+                <Button
+                  kind="quiet"
+                  aria-label={t("combat.removeDamagePart", { label: partLabel(part) })}
+                  onClick={() => setStaged((parts) => parts.filter((_, at) => at !== i))}
+                >
+                  ✕
+                </Button>
+              </li>
+            ))}
+          </ul>
+        )}
+        {staged.length > 0 && note && (
+          <p className="f-quiet">
+            {t("combat.damageTotalPreview", { raw: note.raw, net: note.net })}
+          </p>
+        )}
+        {current && !hp.dead && (
+          <Button kind="quiet" icon="u-add" onClick={stage}>
+            {t("combat.addDamagePart")}
+          </Button>
+        )}
       </div>
       {hp.atZero && !hp.dead && !fall && (
         <div className="f-ask">
@@ -173,14 +248,12 @@ export function PlayHp({
           kind="danger"
           icon="g-hp-damage"
           wide
-          disabled={!amount || hp.dead || (fall && !fallTotalOk)}
+          disabled={entered.length === 0 || hp.dead || (fall && !fallTotalOk)}
           onClick={() => {
-            if (!amount) return;
-            if (fall) hp.applyFall(amount, { prone: fallProne });
-            else
-              hp.handleApplyDamage([{ amount, ...(type ? { type } : {}) }], {
-                crit: hp.atZero && crit,
-              });
+            if (entered.length === 0) return;
+            if (fall) {
+              if (amount) hp.applyFall(amount, { prone: fallProne });
+            } else hp.handleApplyDamage(entered, { crit: hp.atZero && crit });
             onClose();
           }}
         >

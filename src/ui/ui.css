@@ -1078,6 +1078,22 @@
 .fui .f-hp-acts > .f-btn {
   flex: 1;
 }
+/* «Danni e cure»: the parts of a hit already entered, each with its math (#1613) */
+.fui .f-hp-parts {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  font-variant-numeric: tabular-nums;
+}
+.fui .f-hp-parts li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
 /* the header's Hit Points open «Danni e cure» */
 .fui button.f-char-hp-open {
   border: 0;
