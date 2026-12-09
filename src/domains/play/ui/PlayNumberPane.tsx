@@ -13,6 +13,9 @@
  * - A skill or a save sets its proficiency above «Personalizza», always in view for
  *   the owner (D&D Beyond's top-level toggle): Nessuna · Competente (· Maestria), never
  *   below what a class, feat or species grants, which the pane says.
+ * - Speed lists the character's other movement below its lines (gap #15; D&D Beyond's
+ *   Speed pane lists Walking, Fly, Swim, Climb, Burrow): each other speed it has, then
+ *   the Long and High Jump, running and from a standstill, and a grant's leap.
  * - «Personalizza»: a fixed value replaces the computed one, «Usa il calcolo» puts
  *   the computed one back. Both undoable. Speed is typed in the player's units (metres
  *   in Italian) and stored in feet. A read-only sheet shows the number alone.
@@ -22,6 +25,7 @@ import { useTranslation } from "react-i18next";
 
 import {
   PASSIVE_LABEL,
+  playMovementView,
   playNumberView,
   playProficiencyView,
   type ProficiencyLevel,
@@ -171,6 +175,7 @@ export function PlayNumberPane({
             )}
           </ul>
         )}
+        {speed && <MovementList doc={doc} locale={locale} />}
         {/* proficiency is a top-level choice for the owner (D&D Beyond's skill and save
             panes): set without opening «Personalizza», which keeps the fixed value */}
         {!readonly && prof && profKey && (
@@ -262,6 +267,50 @@ export function PlayNumberPane({
         )}
       </div>
     </Dialog>
+  );
+}
+
+/** The other speeds the character has and its jumps, read-only (gap #15). */
+function MovementList({ doc, locale }: { doc: CharacterDoc; locale: Locale }) {
+  const { t } = useTranslation();
+  const id = useId();
+  const { speeds, jump } = playMovementView(doc);
+  const ft = (n: number) => localeDistance(n, locale);
+  const jumpValue = (running: number, standing: number) =>
+    t("play.number.jumpValue", { running: ft(running), standing: ft(standing) });
+  return (
+    <div className="f-stack f-num-move">
+      <span className="f-lbl" id={id}>
+        {t("play.number.movement")}
+      </span>
+      <ul className="f-ab-parts" aria-labelledby={id}>
+        {speeds.map((s) => (
+          <li key={s.kind}>
+            <span>{t(`character.speed_${s.kind}`)}</span>
+            <b>{ft(s.ft)}</b>
+          </li>
+        ))}
+        <li>
+          <span>{t("abilities.longJump")}</span>
+          <b>{jumpValue(jump.long, jump.standingLong)}</b>
+        </li>
+        <li>
+          <span>{t("abilities.highJump")}</span>
+          <b>{jumpValue(jump.high, jump.standingHigh)}</b>
+        </li>
+        {jump.leap && (
+          <li>
+            <span>{t("abilities.leap")}</span>
+            <b>
+              {t("abilities.leapValue", {
+                distance: ft(jump.leap.distanceFt),
+                cost: ft(jump.leap.movementCostFt),
+              })}
+            </b>
+          </li>
+        )}
+      </ul>
+    </div>
   );
 }
 
