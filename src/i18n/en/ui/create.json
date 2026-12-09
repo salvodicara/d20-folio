@@ -91,6 +91,7 @@
     "searchBackgrounds": "Search backgrounds…",
     "leaveTitle": "Discard this character?",
     "leaveMessage": "You haven't finished creating this character. If you leave now, your progress is lost.",
+    "stepLevels": "Levels",
     "stepEquipment": "Equipment",
     "hintEquipment": "Your class and background each grant a starting-equipment package. For each, choose the gear option or take the gold-only alternative; you can edit everything after creation.",
     "noEquipment": "No starting equipment to choose. You can add gear after creation.",
@@ -131,6 +132,7 @@
     "screen": {
       "title": "New character",
       "subtitle": "Seven guided steps, every choice explained.",
+      "subtitleLevels": "Eight guided steps, every choice explained.",
       "steps": "Creation steps",
       "of": "of {{total}}",
       "featLine": "{{feat}} feat",
@@ -193,6 +195,17 @@
       "rapidGo": "A character in a minute",
       "rapidNote": "Folio picks the background, scores, skills, spells and gear the way the class recommends. You can change all of it from the sheet.",
       "guided": "Guided creation",
+      "levels": {
+        "intro": "Your character starts at level 1 and climbs to the starting level: each level asks what the level-up asks.",
+        "hp": "Hit Points after level 1",
+        "hpFixed": "fixed per level (recommended)",
+        "hpRolled": "rolled: enter each die",
+        "done": "done",
+        "nothing": "This level asks nothing: its features come on their own.",
+        "pending": "Answer each level to continue."
+      },
+      "startLevel": "Starting level",
+      "startLevelHelp": "Your group starts higher? Pick its level: the next steps ask what each level brings.",
       "choices": {
         "intro": "Folio has picked what your class recommends. Change anything you like: each choice says what it does.",
         "pending": "Finish the choices to continue.",

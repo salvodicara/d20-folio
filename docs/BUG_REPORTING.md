@@ -68,6 +68,8 @@ quiet ways in. Every entry calls the same `openReport(prefill?)` seam
    bug/report/segnala/…; one of the curated quick actions on an empty palette).
 2. **Account menu** — the avatar menu on every page carries "Report a bug" /
    "Segnala un problema" (the conventional, discoverable-when-needed home).
+   The new UI (`NewAppShell`) carries it in its account menu too, and its Settings
+   screen offers it in the «Aiuto» / "Help" panel.
 3. **Crash screens** — both error fallbacks (the in-shell route `errorElement` and
    the fullscreen app-root boundary) offer "Report this problem" / "Segnala il
    problema", which opens the reporter **pre-filled** (`crash-report.ts`: type bug,
