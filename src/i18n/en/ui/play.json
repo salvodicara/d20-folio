@@ -604,7 +604,10 @@
       "customAdd": "Add feature",
       "customAdded": "{{name}} added",
       "customLimited": "Limited uses",
-      "customTotalHelp": "A number, or PB, CHA…"
+      "customTotalHelp": "A number, or PB, CHA…",
+      "changeFor": "Change {{name}}",
+      "chooseFor": "Choose {{name}}",
+      "rePicked": "{{name}} updated"
     },
     "notes": {
       "label": "Personal notes",

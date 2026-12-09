@@ -604,7 +604,10 @@
       "customAdd": "Aggiungi privilegio",
       "customAdded": "{{name}} aggiunto",
       "customLimited": "Usi limitati",
-      "customTotalHelp": "Un numero, oppure PB (bonus di competenza), CHA…"
+      "customTotalHelp": "Un numero, oppure PB (bonus di competenza), CHA…",
+      "changeFor": "Modifica {{name}}",
+      "chooseFor": "Scegli {{name}}",
+      "rePicked": "{{name}}: scelte aggiornate"
     },
     "notes": {
       "label": "Note personali",

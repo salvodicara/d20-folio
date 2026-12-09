@@ -1,11 +1,13 @@
 /**
- * «Privilegi e tratti» and «Competenze e addestramento» on the Play screen, read-only
- * (D&D Beyond's Features & Traits and Proficiencies & Training). Features come grouped
+ * «Privilegi e tratti» and «Competenze e addestramento» on the Play screen (D&D
+ * Beyond's Features & Traits and Proficiencies & Training). Features come grouped
  * by origin; each row says its name, where it comes from and the uses left, and a tap
  * opens its rules text, where rule words open the glossary. The player's own note on a
  * feature (the classic sheet's) shows under its row and is edited in the opened row, as
- * D&D Beyond's feature pane keeps its notes. Proficiencies are D&D Beyond's four comma
- * lists: armor, weapons, tools, languages.
+ * D&D Beyond's feature pane keeps its notes. The owner also adds a homebrew feature
+ * after the list (D&D Beyond's «Add custom feature») and changes a feature's "pick N"
+ * choices from its opened row (D&D Beyond's «Manage»). Proficiencies are D&D Beyond's
+ * four comma lists: armor, weapons, tools, languages.
  */
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -18,14 +20,17 @@ import {
   type PlayFeatureRow,
 } from "@/domains/play/play-features-view";
 import { saveFeatureNote } from "@/domains/play/feature-note";
+import { RE_PICK_TITLE } from "@/domains/play/re-pick";
 import { useSheetReadonly } from "@/hooks/useSheetReadonly";
 import type { Locale } from "@/lib/locale";
 import type { FeatureGroup } from "@/lib/views/feature-list";
+import { rePickGroups, rePickKeyOf, type RePickGroup } from "@/lib/views/re-pick-view";
 import type { CharacterDoc } from "@/types/character";
 import { Button, Icon, Panel, TextArea } from "@/ui";
 
 import { PlayCustomFeature } from "./PlayCustomFeature";
 import { PlayManageProficiencies } from "./PlayManageProficiencies";
+import { PlayRePick } from "./PlayRePick";
 
 const MAX_PIPS = 8;
 
@@ -53,6 +58,24 @@ export function PlayFeatures({ doc, locale }: { doc: CharacterDoc; locale: Local
       {adding && <PlayCustomFeature locale={locale} onClose={() => setAdding(false)} />}
     </>
   );
+  // the "pick N" choices the owner can change here (D&D Beyond's «Manage»)
+  const rePicks = new Map(
+    readonly ? [] : rePickGroups(doc, locale).map((g) => [g.key, g] as const)
+  );
+  const [rePicking, setRePicking] = useState<RePickGroup | null>(null);
+  const rePickButton = (row: PlayFeatureRow) => {
+    const key = rePickKeyOf(row.id);
+    const group = key ? rePicks.get(key) : undefined;
+    if (!group) return undefined;
+    const name = t(RE_PICK_TITLE[group.key]);
+    return (
+      <Button kind="quiet" aria-haspopup="dialog" onClick={() => setRePicking(group)}>
+        {group.current.length > 0
+          ? t("play.features.changeFor", { name })
+          : t("play.features.chooseFor", { name })}
+      </Button>
+    );
+  };
   if (view.groups.length === 0)
     return (
       <>
@@ -78,11 +101,20 @@ export function PlayFeatures({ doc, locale }: { doc: CharacterDoc; locale: Local
                   ? undefined
                   : (value) => saveFeatureNote(doc.id, row.noteIdx ?? -1, row.id, value)
               }
+              tools={rePickButton(row)}
             />
           ))}
         </section>
       ))}
       {add}
+      {rePicking && (
+        <PlayRePick
+          docId={doc.id}
+          group={rePicking}
+          locale={locale}
+          onClose={() => setRePicking(null)}
+        />
+      )}
     </div>
   );
 }
@@ -93,11 +125,14 @@ function FeatureRow({
   onToggle,
   highlight,
   onNote,
+  tools,
 }: {
   row: PlayFeatureRow;
   open: boolean;
   onToggle: () => void;
   highlight: (plain: string) => React.ReactNode;
+  /** The owner's controls in the opened row (change the feature's picks). */
+  tools?: React.ReactNode;
   /** Saves the player's note; absent when the note cannot be edited here. */
   onNote?: (value: string) => void;
 }) {
@@ -151,8 +186,9 @@ function FeatureRow({
       {row.notes}
     </p>
   );
-  // A feature with no rules text and no note to write has nothing to open.
-  if (!row.description && !onNote)
+  // A feature with no rules text, no note to write and no picks to change has
+  // nothing to open.
+  if (!row.description && !onNote && !tools)
     return note ? (
       <div className="f-feat">
         <div className="f-feat-h">{head}</div>
@@ -177,6 +213,7 @@ function FeatureRow({
               highlight={highlight}
             />
           )}
+          {tools}
           {onNote && <FeatureNoteBox row={row} onNote={onNote} />}
         </div>
       )}
