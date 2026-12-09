@@ -11,6 +11,7 @@ import { useTranslation } from "react-i18next";
 
 import {
   rosterCards,
+  searchCards,
   shelfCards,
   type RosterCard,
   type RosterShelf,
@@ -71,7 +72,11 @@ export function RosterScreen() {
   const [pickedShelf, setShelf] = useState<RosterShelf>("play");
   const retiredCount = cards.filter((c) => c.state === "retired").length;
   const shelf = retiredCount > 0 ? pickedShelf : "play";
-  const shown = useMemo(() => shelfCards(cards, shelf), [cards, shelf]);
+  const [query, setQuery] = useState("");
+  const shown = useMemo(
+    () => searchCards(shelfCards(cards, shelf), query),
+    [cards, shelf, query]
+  );
   const create = () => void navigate("/characters/new");
   const [deleting, setDeleting] = useState<{ id: string; name: string } | null>(null);
   return (
@@ -96,8 +101,16 @@ export function RosterScreen() {
         </header>
         {!loading && !error && cards.length > 0 && (
           <>
-            <RosterTools shelf={shelf} onShelf={setShelf} retiredCount={retiredCount} />
-            {shown.length === 0 && <RosterNothing />}
+            <RosterTools
+              query={query}
+              onQuery={setQuery}
+              shelf={shelf}
+              onShelf={setShelf}
+              retiredCount={retiredCount}
+            />
+            {shown.length === 0 && (
+              <RosterNothing query={query} onClear={() => setQuery("")} />
+            )}
           </>
         )}
         {!loading && error ? (

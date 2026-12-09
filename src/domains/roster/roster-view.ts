@@ -8,6 +8,7 @@ import { primaryClassId, totalLevel } from "@/lib/classes";
 import { isCharacterDead } from "@/lib/character-status";
 import type { RosterCharacterDoc } from "@/lib/character-cache";
 import type { Locale } from "@/lib/locale";
+import { matchesSearch } from "@/lib/search";
 import type { PortraitCrop } from "@/types/character";
 import { formatSpeed } from "@/lib/utils";
 import {
@@ -83,6 +84,15 @@ export function rosterCards(
       void touched;
       return card;
     });
+}
+
+/** The cards whose name, class line or species hold every word typed (accents and case
+ *  ignored, as the classic roster's filter); an empty search keeps them all. */
+export function searchCards(
+  cards: ReadonlyArray<RosterCard>,
+  query: string
+): RosterCard[] {
+  return cards.filter((c) => matchesSearch(query, c.name, c.classLine, c.species));
 }
 
 /** The two shelves of the list: the characters in play (the fallen too) and the retired. */
