@@ -218,7 +218,8 @@
       "toHit": "To hit",
       "untrained": "untrained",
       "searchInventory": "Search the inventory",
-      "noItemMatch": "No item matches."
+      "noItemMatch": "No item matches.",
+      "payWithCoins": "Pay with coins"
     },
     "tray": {
       "ifAtOrBelow": "With {{max}} Hit Points or fewer: {{then}}.",

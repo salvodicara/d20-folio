@@ -17,6 +17,7 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 
 import i18n from "@/i18n";
+import { PlayAddItem } from "@/domains/play/ui/PlayAddItem";
 import { PlayCentre } from "@/domains/play/ui/PlayCentre";
 import { TurnEconomyProvider } from "@/features/character/center/TurnEconomyProvider";
 import { MOCK_CHARACTER } from "@/lib/mock";
@@ -154,5 +155,61 @@ describe("sell from the item pane (the classic's half price, SRD «Selling Treas
     mount("it");
     const pane = open(/^Giaco di Maglia/);
     expect(within(pane).getByRole("button", { name: "Vendi per 25 mo" })).toBeTruthy();
+  });
+});
+
+describe("buy on add (D&D Beyond's «Buy» when adding an item)", () => {
+  function addDialog(locale: "en" | "it" = "en"): void {
+    render(<PlayAddItem locale={locale} onClose={() => undefined} />);
+  }
+  const search = (value: string, name = "Search items") =>
+    fireEvent.change(screen.getByRole("searchbox", { name }), { target: { value } });
+  const torches = () =>
+    live()
+      .character.equipment.filter((r) => !("custom" in r) && r.srdId === "torch")
+      .reduce((n, r) => n + (r.quantity ?? 1), 0);
+
+  it("pays a Torch's 1 cp from 10 gp, with change, and undo refunds it", () => {
+    addDialog();
+    search("torch");
+    fireEvent.click(screen.getByRole("button", { name: "Pay with coins" }));
+    fireEvent.click(screen.getByRole("button", { name: "Buy for 1 cp: Torch" }));
+    expect(torches()).toBe(5);
+    expect(live().session.currency).toEqual({ pp: 0, gp: 9, ep: 0, sp: 9, cp: 9 });
+    expect(useUndoStore.getState().undo()).toBe(true);
+    expect(torches()).toBe(4);
+    expect(live().session.currency).toEqual({ pp: 0, gp: 10, ep: 0, sp: 0, cp: 0 });
+  });
+
+  it("without «Pay with coins» it adds for free", () => {
+    addDialog();
+    search("torch");
+    fireEvent.click(screen.getByRole("button", { name: "Add: Torch" }));
+    expect(torches()).toBe(5);
+    expect(live().session.currency.gp).toBe(10);
+  });
+
+  it("an empty purse cannot buy, and says why", () => {
+    load((doc) => {
+      doc.session.currency = { pp: 0, gp: 0, ep: 0, sp: 0, cp: 0 };
+    });
+    addDialog();
+    search("torch");
+    fireEvent.click(screen.getByRole("button", { name: "Pay with coins" }));
+    const buy = screen.getByRole("button", { name: "Buy for 1 cp: Torch" });
+    expect(buy).toHaveAttribute("aria-disabled", "true");
+    // the reason sits on the row, under the name
+    const row = buy.parentElement as HTMLElement;
+    expect(within(row).getByText("Your coins come to 0: not enough")).toBeTruthy();
+    fireEvent.click(buy);
+    expect(torches()).toBe(4);
+  });
+
+  it("speaks Italian", async () => {
+    await i18n.changeLanguage("it");
+    addDialog("it");
+    search("torcia", "Cerca un oggetto");
+    fireEvent.click(screen.getByRole("button", { name: "Paga con le monete" }));
+    expect(screen.getByRole("button", { name: "Compra per 1 mr: Torcia" })).toBeTruthy();
   });
 });
