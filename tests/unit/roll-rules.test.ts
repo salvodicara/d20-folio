@@ -1056,4 +1056,53 @@ describe("roll rules: spell and cantrip damage and healing compile to clauses", 
       { spellId: "ray", fromDie: 8, toDie: 10 },
     ]);
   });
+
+  it("a cantrip's forced movement is a clause on that cantrip, once its cantrip is known", () => {
+    const rider = {
+      type: "cantrip-effect-rider",
+      effect: "forced-movement",
+      direction: "push",
+      distanceFt: 10,
+      maxTargetSize: "Large",
+    } as const;
+    expect(compileGrant({ ...rider, defaultSpellId: "eldritch-blast" })).toEqual([
+      {
+        op: "clause",
+        target: "roll:cantrip:effect-rider",
+        spellId: "eldritch-blast",
+        effect: "forced-movement",
+        direction: "push",
+        distanceFt: 10,
+        maxTargetSize: "Large",
+      },
+    ]);
+    expect(compileGrant(rider)).toEqual([]);
+    const out = evaluateGrants(
+      [
+        source("repelling", [{ ...rider, choiceKey: "blast-pick", defaultSpellId: "x" }]),
+        source("grasp", [
+          { ...rider, direction: "pull", spellId: "ray", choiceKey: "blast-pick" },
+        ]),
+        source("no-target", [rider]),
+      ],
+      new Set(),
+      new Map([["blast-pick", "eldritch-blast"]])
+    );
+    expect(out.cantripEffectRiders).toEqual([
+      {
+        spellId: "eldritch-blast",
+        effect: "forced-movement",
+        direction: "push",
+        distanceFt: 10,
+        maxTargetSize: "Large",
+      },
+      {
+        spellId: "ray",
+        effect: "forced-movement",
+        direction: "pull",
+        distanceFt: 10,
+        maxTargetSize: "Large",
+      },
+    ]);
+  });
 });

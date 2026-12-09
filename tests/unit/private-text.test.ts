@@ -3,6 +3,8 @@
  * (`scripts/private-text.ts`): a licensed-setting term or a private identity value is
  * refused, and the refusal names where it is, never the term itself.
  */
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { PI_TERMS, privateTextHits } from "../../scripts/private-text";
@@ -51,7 +53,42 @@ describe("the private-text scan", () => {
     expect(scan({ body: "Pattern source: Baldur's Gate 3 inventory" })).toEqual([]);
   });
 
+  it("names the place of an absolute home path, never the path", () => {
+    const hits = scan({
+      title: "see /Users/someone/shots",
+      body: "ok\nfile: `/home/someone/x.png`\nrun (~/Workspace/app) first",
+    });
+    expect(hits).toEqual([
+      "title:1: home path",
+      "body:2: home path",
+      "body:3: home path",
+    ]);
+    expect(hits.join(" ")).not.toContain("someone");
+  });
+
+  it("refuses a home path even on the sanctioned design line", () => {
+    expect(scan({ body: "Baldur's Gate 3 shot at ~/shots/a.png" })).toEqual([
+      "body:1: home path",
+    ]);
+  });
+
+  it("lets repo-relative paths and a bare tilde through", () => {
+    expect(
+      scan({ body: "src/ui/Users.tsx, .x-walk/a.png, /api/users/1 and ~5 minutes" })
+    ).toEqual([]);
+  });
+
   it("carries the guard's lexicon", () => {
     expect(PI_TERMS.length).toBeGreaterThan(60);
+  });
+
+  it("no committed changeset carries a home path", () => {
+    const dir = join(import.meta.dirname, "..", "..", ".changeset");
+    const parts = Object.fromEntries(
+      readdirSync(dir)
+        .filter((f) => f.endsWith(".md"))
+        .map((f) => [f, readFileSync(join(dir, f), "utf8")])
+    );
+    expect(scan(parts).filter((h) => h.endsWith("home path"))).toEqual([]);
   });
 });
