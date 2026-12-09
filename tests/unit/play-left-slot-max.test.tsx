@@ -5,6 +5,7 @@
  * computed value» brings the class table's count back and drops the stored map; a
  * read-only sheet offers no control.
  */
+import { act } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 vi.mock("@/lib/firebase", () => ({}));
 import { fireEvent, render, screen, within } from "@testing-library/react";
@@ -80,6 +81,10 @@ describe("PlayLeft: a spell slot level's maximum set by hand", () => {
     // one undoable change puts the computed count back
     const undo = useToastStore.getState().toasts.at(-1)?.onUndo;
     expect(undo).toBeTypeOf("function");
+    act(() => undo?.());
+    expect(stored()?.spellcasting).not.toHaveProperty("slotMaxOverrides");
+    expect(stored()?.spellSlots.find((s) => s.level === 1)?.total).toBe(4);
+    expect(l1Row()).toHaveAccessibleName(/^Level 1 slots: 4 of 4/);
   });
 
   it("«Use the computed value» brings back 4 and drops the stored map", () => {
