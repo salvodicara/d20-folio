@@ -1748,7 +1748,8 @@
   flex: 1;
   white-space: nowrap;
 }
-.fui .f-srch-k {
+.fui .f-srch-k,
+.fui .f-kbd {
   padding: 0 8px;
   border: 1px solid var(--line);
   border-radius: var(--r-sm);
@@ -7893,6 +7894,28 @@
   display: grid;
   gap: 24px;
   max-width: 720px;
+}
+/* the «?» sheet: one row per key, the label left and its key cap right (GitHub, Linear) */
+.fui .f-keys {
+  margin: 8px 0 0;
+}
+.fui .f-keys-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 40px;
+  border-bottom: 1px solid var(--divider);
+}
+.fui .f-keys-row:last-child {
+  border-bottom: 0;
+}
+.fui .f-keys-row > dt {
+  color: var(--strong);
+}
+.fui .f-keys-row > dd {
+  margin: 0;
+  white-space: nowrap;
 }
 .fui .f-settings .f-pnb {
   display: grid;

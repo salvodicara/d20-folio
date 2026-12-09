@@ -148,3 +148,69 @@ export const SHORTCUTS: ShortcutSection[] = [
     ],
   },
 ];
+
+/**
+ * The keys the NEW UI's frame answers (VITE_NEW_UI), for its own shortcuts sheet. The
+ * new frame binds only ⌘K (search, no `/` alias), `?` and Esc (every native dialog and
+ * menu); the new sheet binds ⌘Z / ⌘⇧Z (`PlayScreen`), the new fight the DM's ←/→
+ * (`FightTab`), the new search ↑↓ and ↵ (`SearchPalette`). No `g` sequences, no ⌘E,
+ * no tab arrows: a row appears here only once the new UI really fires it.
+ */
+export const NEW_UI_SHORTCUTS: ShortcutSection[] = [
+  {
+    group: "global",
+    titleKey: "shortcuts.groups.global",
+    rows: [
+      {
+        id: "search",
+        keys: { kind: "combo", mod: true, key: "K" },
+        labelKey: "shortcuts.rows.search",
+      },
+      { id: "help", keys: { kind: "key", key: "?" }, labelKey: "shortcuts.rows.help" },
+      {
+        id: "dismiss",
+        keys: { kind: "key", key: "Esc" },
+        labelKey: "shortcuts.rows.dismiss",
+      },
+    ],
+  },
+  {
+    group: "sheet",
+    titleKey: "report.screens.characterCockpit",
+    rows: [
+      {
+        id: "undo",
+        keys: { kind: "combo", mod: true, key: "Z" },
+        labelKey: "shortcuts.rows.undo",
+      },
+      {
+        id: "redo",
+        keys: { kind: "combo", mod: true, shift: true, key: "Z" },
+        labelKey: "shortcuts.rows.redo",
+      },
+    ],
+  },
+  {
+    group: "encounter",
+    titleKey: "shortcuts.groups.encounter",
+    rows: [
+      { id: "turn", keys: { kind: "key", key: "←/→" }, labelKey: "shortcuts.rows.turn" },
+    ],
+  },
+  {
+    group: "search",
+    titleKey: "shortcuts.groups.search",
+    rows: [
+      {
+        id: "search-move",
+        keys: { kind: "key", key: "↑↓" },
+        labelKey: "shortcuts.rows.paletteMove",
+      },
+      {
+        id: "search-go",
+        keys: { kind: "key", key: "↵" },
+        labelKey: "shortcuts.rows.paletteGo",
+      },
+    ],
+  },
+];

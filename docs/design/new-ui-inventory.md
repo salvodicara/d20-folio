@@ -43,7 +43,7 @@ Which build: rows assume a player who turned the new UI on in Settings. Two thin
 | 23  | Combat header tools: cover, initiative advantage override, max-HP reduction, falling                                                                             | Sheet    | existing    |
 | 24  | Free-plan cap (20 characters) is neither enforced nor explained in the new UI                                                                                    | Roster   | existing    |
 | 25  | ~~On a phone the proficiency bonus is not shown and its pane cannot be opened~~ closed 12-09                                                                     | Sheet    | existing    |
-| 26  | Settings: no theme choice, no «Segnala un problema» outside crash screens, no shortcuts sheet                                                                    | Settings | existing    |
+| 26  | Settings: closed (gap 26) — «Segnala un problema» and the «?» shortcuts sheet in Settings and the account menu; theme: dark only, by design (owner)              | Settings | existing    |
 | 27  | Smaller: treasury undo only from the toast; DM's own-monster portrait; roster creatures (gap map row 22); death-save pips by hand; versatile damage; action pins | various  | existing    |
 
 ## Character sheet (Play)
@@ -165,19 +165,19 @@ Which build: rows assume a player who turned the new UI on in Settings. Two thin
 
 ## Settings, login, admin, other screens
 
-| Capability                               | Status  | Gap                                                     |
-| ---------------------------------------- | ------- | ------------------------------------------------------- |
-| Language, classic/new switch, admin link | present |                                                         |
-| Account and sign out                     | partial | No Google profile photo                                 |
-| Download my data, delete account         | present | New only; classic has neither                           |
-| Theme (light/dark)                       | missing | Dark only, by design                                    |
-| Report a bug, keyboard shortcuts sheet   | missing | Bug report only from crash screens                      |
-| Login                                    | classic | Outside both shells                                     |
-| Admin console and admin sheet view       | classic | Opens in the classic shell                              |
-| Shared sheet view                        | present | A signed-out friend gets the classic view in production |
-| PDF export                               | present | From the sheet's ⋯ menu                                 |
-| Compendium, Legal, 404                   | present |                                                         |
-| Join                                     | partial | The opt-in gets the classic join; see the top gap       |
+| Capability                               | Status  | Gap                                                                            |
+| ---------------------------------------- | ------- | ------------------------------------------------------------------------------ |
+| Language, classic/new switch, admin link | present |                                                                                |
+| Account and sign out                     | partial | No Google profile photo                                                        |
+| Download my data, delete account         | present | New only; classic has neither                                                  |
+| Theme (light/dark)                       | n/a     | Dark only, by design (owner); no theme control in the new UI                   |
+| Report a bug, keyboard shortcuts sheet   | present | Settings «Aiuto», account menu and «?»; touch screens hide the shortcuts entry |
+| Login                                    | classic | Outside both shells                                                            |
+| Admin console and admin sheet view       | classic | Opens in the classic shell                                                     |
+| Shared sheet view                        | present | A signed-out friend gets the classic view in production                        |
+| PDF export                               | present | From the sheet's ⋯ menu                                                        |
+| Compendium, Legal, 404                   | present |                                                                                |
+| Join                                     | partial | The opt-in gets the classic join; see the top gap                              |
 
 ## Stale guards found
 
