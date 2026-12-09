@@ -34,7 +34,12 @@ import {
 import { renderBreakdownLineLabel } from "@/components/shared/breakdown-line";
 import type { GlossaryTermId } from "@/components/shared/GlossaryTip";
 import { highlightRulesText } from "@/components/shared/highlightRulesText";
-import { setNumberOverride, setProficiency } from "@/features/character/number-overrides";
+import {
+  setBaseScore,
+  setNumberOverride,
+  setProficiency,
+} from "@/features/character/number-overrides";
+import type { AbilityCode } from "@/data/types";
 import { maxHpWithoutBonus } from "@/lib/aggregate-character";
 import type { Locale } from "@/lib/locale";
 import { localeDistance, speedFromLocaleValue, speedToLocaleValue } from "@/lib/utils";
@@ -176,6 +181,16 @@ export function PlayNumberPane({
           </ul>
         )}
         {speed && <MovementList doc={doc} locale={locale} />}
+        {/* the stored base score, which the total follows (D&D Beyond's «Manage ability
+            scores»: base, bonuses and override as separate rows; #1607) */}
+        {!readonly && numberKey.kind === "ability" && (
+          <BaseScoreField
+            key={doc.character.abilityScores[numberKey.ability]}
+            ability={numberKey.ability}
+            base={doc.character.abilityScores[numberKey.ability]}
+            name={name}
+          />
+        )}
         {/* proficiency is a top-level choice for the owner (D&D Beyond's skill and save
             panes): set without opening «Personalizza», which keeps the fixed value */}
         {!readonly && prof && profKey && (
@@ -267,6 +282,52 @@ export function PlayNumberPane({
         )}
       </div>
     </Dialog>
+  );
+}
+
+/** An ability's base score, 1 to 30, set with the 5 s undo (#1607). */
+function BaseScoreField({
+  ability,
+  base,
+  name,
+}: {
+  ability: AbilityCode;
+  base: number;
+  name: string;
+}) {
+  const { t } = useTranslation();
+  const [draft, setDraft] = useState(String(base));
+  const typed = /^\d+$/.test(draft.trim()) ? Number(draft.trim()) : null;
+  const valid = typed !== null && typed >= 1 && typed <= 30;
+  return (
+    <div className="f-num-field">
+      <Field
+        label={t("play.number.baseScore")}
+        help={t("play.number.baseScoreHelp")}
+        type="text"
+        inputMode="numeric"
+        autoComplete="off"
+        value={draft}
+        onChange={(e) => setDraft(e.target.value)}
+      />
+      <div className="f-num-acts">
+        <Button
+          kind="primary"
+          disabled={!valid || typed === base}
+          aria-label={`${t("common.save")}: ${t("play.number.baseScore")}`}
+          onClick={() =>
+            valid &&
+            setBaseScore(
+              ability,
+              typed,
+              t("play.number.baseScoreToast", { name, score: typed })
+            )
+          }
+        >
+          {t("common.save")}
+        </Button>
+      </div>
+    </div>
   );
 }
 

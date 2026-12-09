@@ -574,6 +574,9 @@
       "back": "Torna indietro di {{step}}"
     },
     "number": {
+      "baseScore": "Punteggio base",
+      "baseScoreHelp": "Il punteggio prima dei bonus di specie, talenti e oggetti, da 1 a 30. Il totale lo segue.",
+      "baseScoreToast": "{{name}}: punteggio base {{score}}",
       "jumpValue": "{{running}} · {{standing}} da fermo",
       "abilityMod": "Modificatore {{mod}} = ({{score}} − 10) ÷ 2, arrotondato per difetto",
       "override": "Valore fisso",
