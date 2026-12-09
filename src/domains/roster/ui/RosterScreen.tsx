@@ -31,6 +31,7 @@ import { useCharacters } from "@/hooks/useCharacters";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import { useLocale } from "@/hooks/useLocale";
 import type { RosterCharacterDoc } from "@/lib/character-cache";
+import { characterCap } from "@/lib/limits";
 import { useAuthStore } from "@/stores/authStore";
 import { useToastStore } from "@/stores/toastStore";
 import { Button, Dialog, Field, HpRing, Icon, Room } from "@/ui";
@@ -83,6 +84,9 @@ export function RosterScreen() {
   );
   const pick = useRosterPick(shown, docs);
   const create = () => void navigate("/characters/new");
+  // the free-plan cap, as on the classic roster: every way to add one says why it is off
+  const cap = characterCap(characters.length);
+  const capReason = cap.atCap ? t("roster.atCharCap", { max: cap.max }) : undefined;
   const [deleting, setDeleting] = useState<{ id: string; name: string } | null>(null);
   return (
     <>
@@ -93,17 +97,35 @@ export function RosterScreen() {
         <header className="f-ph">
           <div>
             <h1>{t("roster.screenTitle")}</h1>
-            {!loading && !error && <p>{t("roster.count", { count: cards.length })}</p>}
+            {!loading && !error && (
+              <p>{t("roster.countOfMax", { count: cards.length, max: cap.max })}</p>
+            )}
           </div>
           <div className="f-ph-acts">
-            <Button icon="u-download" onClick={triggerCharacterImport}>
+            <Button
+              icon="u-download"
+              onClick={triggerCharacterImport}
+              disabled={cap.atCap}
+              title={capReason}
+            >
               {t("roster.importJson")}
             </Button>
-            <Button kind="primary" icon="u-add" onClick={create}>
+            <Button
+              kind="primary"
+              icon="u-add"
+              onClick={create}
+              disabled={cap.atCap}
+              title={capReason}
+            >
               {t("roster.create")}
             </Button>
           </div>
         </header>
+        {capReason && (
+          <p className="f-note" role="status">
+            {capReason}
+          </p>
+        )}
         {!loading && !error && cards.length > 0 && (
           <>
             <RosterTools
@@ -150,10 +172,11 @@ export function RosterScreen() {
                         },
                       }
                     : {})}
+                  capReason={capReason}
                 />
               ) : null;
             })}
-            {!loading && <NewTile />}
+            {!loading && <NewTile capReason={capReason} />}
           </div>
         )}
         {pick.selecting && (
@@ -219,8 +242,16 @@ function EmptyTiles({
   );
 }
 
-function NewTile() {
+function NewTile({ capReason }: { capReason?: string | undefined }) {
   const { t } = useTranslation();
+  if (capReason)
+    return (
+      <div className="f-tile" aria-disabled="true">
+        <Icon name="g-create" size={48} />
+        <b>{t("palette.actionNewCharacter")}</b>
+        <span>{capReason}</span>
+      </div>
+    );
   return (
     <Link className="f-tile" to="/characters/new">
       <Icon name="g-create" size={48} />
@@ -235,12 +266,14 @@ function CharacterCard({
   doc,
   onDelete,
   pick,
+  capReason,
 }: {
   card: RosterCard;
   doc: RosterCharacterDoc;
   onDelete: () => void;
   /** While selecting: the card is a toggle and its ⋮ menu steps aside. */
   pick?: CardPick;
+  capReason?: string | undefined;
 }) {
   const { t } = useTranslation();
   const actions = useRosterActions(doc);
@@ -350,7 +383,10 @@ function CharacterCard({
             <button
               type="button"
               role="menuitem"
+              aria-disabled={capReason ? true : undefined}
+              title={capReason}
               onClick={() => {
+                if (capReason) return;
                 setMenu(false);
                 void actions.clone();
               }}

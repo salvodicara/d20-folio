@@ -5421,6 +5421,14 @@
 .fui .f-cmenu > button:hover {
   background: var(--hover);
 }
+/* an item that cannot run now (the character cap): dimmed, its reason in the title */
+.fui .f-cmenu > button[aria-disabled="true"] {
+  color: var(--disabled-text);
+  cursor: not-allowed;
+}
+.fui .f-cmenu > button[aria-disabled="true"]:hover {
+  background: none;
+}
 .fui .f-cmenu > hr {
   margin: 8px 0;
   border: 0;
@@ -5484,6 +5492,16 @@
 }
 .fui .f-tile:hover {
   border-color: var(--line-strong);
+}
+/* the «Crea un personaggio» tile at the character cap: no way in, the reason below */
+.fui .f-tile[aria-disabled="true"] {
+  cursor: default;
+}
+.fui .f-tile[aria-disabled="true"]:hover {
+  border-color: var(--orn-line);
+}
+.fui .f-tile[aria-disabled="true"] > .f-ic {
+  color: var(--disabled-text);
 }
 .fui .f-tile > .f-ic {
   width: 48px;

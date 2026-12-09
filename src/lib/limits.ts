@@ -24,3 +24,14 @@ export const FREE_TIER_LIMITS = {
    *  doc size as well as the collection — `firestore.rules` mirrors it. */
   libraryEntries: 100,
 } as const;
+
+/**
+ * The free-plan character cap for a roster of `owned` characters (retired and fallen
+ * included: every stored character counts). At the cap every way to add a character
+ * (create, import, duplicate) is disabled with `roster.atCharCap` as the reason. No one
+ * is exempt. The cap is client-side only: `firestore.rules` holds no character count.
+ */
+export function characterCap(owned: number): { atCap: boolean; max: number } {
+  const max = FREE_TIER_LIMITS.characters;
+  return { atCap: owned >= max, max };
+}
