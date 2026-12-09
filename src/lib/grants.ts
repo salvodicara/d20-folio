@@ -2629,8 +2629,6 @@ export function evaluateGrants(
     sources.flatMap((src) => (src.label ? [[src.id, src.label] as const] : []))
   );
 
-  const flatDamageReductions: AggregatedGrants["flatDamageReductions"][number][] = [];
-
   // Movement (speeds fold through `lib/rules`)
 
   // Derived stats (AC bonus, HP per level, crit ranges, extra attack, attunement,
@@ -2685,7 +2683,6 @@ export function evaluateGrants(
   // Roll-time clauses compile to rules (`lib/rules/roll-rules`); the evaluator keeps
   // what only it knows about each one, by rule index.
   const clauseContexts: Array<{ description: LocText; whileActiveKey?: string }> = [];
-  let hitDieFloor: { floorBelow: number; floorTo: number } | undefined;
   const concentrationSaveSchoolBonuses: Array<
     AggregatedGrants["concentrationSaveSchoolBonuses"][number]
   > = [];
@@ -2854,17 +2851,11 @@ export function evaluateGrants(
         break;
 
       case "flat-damage-reduction":
-        // FLAT incoming-damage reduction (Heavy Armor Master's −PB on B/P/S
-        // while in Heavy armor). Recorded verbatim; the consumer resolves the
-        // "PB" sentinel + the wearing-state gate before the defenses rail
-        // renders it and before the RA-05 damage-intake math subtracts it.
-        flatDamageReductions.push({
-          damageTypes: g.damageTypes,
-          amount: g.amount,
-          trigger: g.trigger,
-          ...(g.condition ? { condition: g.condition } : {}),
-          sourceId,
-        });
+        // FLAT incoming-damage reduction (−PB on B/P/S while in Heavy armor), a
+        // clause in grant order with its source. The consumer resolves the "PB"
+        // sentinel + the wearing-state gate before the defenses rail renders it
+        // and before the RA-05 damage-intake math subtracts it.
+        pushClauses(g, gref, activeKey);
         break;
       // Damage clauses on rolls compile to roll rules (`lib/rules/roll-rules`).
       case "damage-die-reduction":
@@ -3375,8 +3366,7 @@ export function evaluateGrants(
         pushClauses(g, gref, activeKey);
         break;
       case "hit-die-floor":
-        if (!hitDieFloor || g.floorTo > hitDieFloor.floorTo)
-          hitDieFloor = { floorBelow: g.floorBelow, floorTo: g.floorTo };
+        pushClauses(g, gref, activeKey);
         break;
       case "defense-note":
         // SELF-side defensive reminder line (Warding Bond's shared-damage /
@@ -3977,7 +3967,7 @@ export function evaluateGrants(
     damageSourceResistances: new Set(
       ruleFlagIds(values, "defense:resist-source:") as DamageSource[]
     ),
-    flatDamageReductions,
+    flatDamageReductions: clauses.flatDamageReductions,
     damageDieReductions: clauses.damageDieReductions,
     saveDamageRules: clauses.saveDamageRules,
     // Projections of the folded rules, kept until their readers move to `values`.
@@ -4120,7 +4110,7 @@ export function evaluateGrants(
     rollFloors: clauses.rollFloors,
     d20Rerolls: clauses.d20Rerolls,
     concentrationDamageProof: clauses.concentrationDamageProof,
-    ...(hitDieFloor ? { hitDieFloor } : {}),
+    ...(clauses.hitDieFloor ? { hitDieFloor: clauses.hitDieFloor } : {}),
     rollDieAdjustments: clauses.rollDieAdjustments,
     incomingAttackAdvantages: clauses.incomingAttackAdvantages,
     incomingAttackDisadvantages: clauses.incomingAttackDisadvantages,

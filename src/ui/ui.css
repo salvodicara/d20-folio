@@ -2630,7 +2630,10 @@
   }
   .fui .f-char-stats {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    /* four numbers sized to their labels, spread edge to edge: «Proficiency» is the
+       longest and still fits a 320px phone */
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
     justify-items: center;
   }
   .fui .f-char-id h1 {
@@ -4038,7 +4041,8 @@
   .fui .f-sheet .f-char-stats {
     grid-area: stats;
     margin-top: 12px;
-    gap: 8px;
+    /* the four columns spread edge to edge, so no fixed gap between them */
+    gap: 8px 0;
   }
   /* the three numbers plain: value, then its small label */
   .fui .f-sheet .f-char-stats .f-badge {

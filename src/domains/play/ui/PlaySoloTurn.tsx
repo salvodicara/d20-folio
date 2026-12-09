@@ -34,14 +34,17 @@ import {
 } from "@/domains/play/turn-model";
 import { useExtendMaintained } from "@/domains/play/ui/use-extend-maintained";
 import { sheetInEncounter } from "@/features/character/center/sheet-in-encounter";
+import { useTurnEconomy } from "@/features/character/center/useTurnEconomy";
 import { TIME_STOP_ID } from "@/lib/play/extra-turns";
 import { WISH_DUPLICATE_MAX_LEVEL } from "@/lib/play/wish";
+import { WISH_STRESS_STATE, isWishStressed } from "@/lib/wish-state";
 import { grantSourceLabel } from "@/lib/views/tracker-view";
 import type { Locale } from "@/lib/locale";
 import { localeDistance } from "@/lib/utils";
 import { isCharacterAlive } from "@/lib/character-status";
 import { useCharacterStore } from "@/stores/characterStore";
 import { useCombatStore } from "@/stores/combatStore";
+import { registerUndoableToast } from "@/stores/undoStore";
 import { Button, Dialog, Field } from "@/ui";
 
 /** The sheet is in a campaign: its fight's End Turn is the classic one that passes the
@@ -72,6 +75,27 @@ export function useSoloTurn(locale: Locale, campaign?: PassTurn) {
   const [confirmEnd, setConfirmEnd] = useState(false);
   const [turns, setTurns] = useState("");
   const extend = useExtendMaintained(locale);
+  const { duplicateWithWish } = useTurnEconomy();
+  // The Wish cast whose follow-up was answered (Duplicate or Wish Stress).
+  const [wishHandled, setWishHandled] = useState<string | null>(null);
+  const wishStressed = isWishStressed({
+    activeFeatures: doc?.session.activeFeatures ?? [],
+  });
+  const lightWishStress = (wishId: string) => {
+    setWishHandled(wishId);
+    registerUndoableToast(
+      { message: t("combat.wishStressOnToast") },
+      () => {
+        const store = useCharacterStore.getState();
+        if (!store.dispatch({ kind: "set-wish-stress", stressed: true })) return null;
+        return () =>
+          useCharacterStore
+            .getState()
+            .dispatch({ kind: "set-wish-stress", stressed: false });
+      },
+      { turnScoped: false }
+    );
+  };
   const solo = view.mode === "solo" && !campaign?.inCampaign;
   // A campaign fight, my turn: the turn's prompts, never the fight's start or end.
   const myTurn = view.mode === "encounter" && view.phase === "my-turn" && view.canEndTurn;
@@ -262,9 +286,32 @@ export function useSoloTurn(locale: Locale, campaign?: PassTurn) {
           </div>
         </div>
       )}
-      {view.pendingWish && (
-        <div className="f-note f-save-due" data-c="res" role="status">
+      {/* Wish's two follow-ups, as the classic tracker's banner: duplicate a spell
+          (the free-cast picker), or Wish Stress for any other use */}
+      {view.pendingWish && view.pendingWish !== wishHandled && (
+        <div className="f-note f-save-due" data-c="res" role="group">
           <p>{t("combat.wishNote", { level: WISH_DUPLICATE_MAX_LEVEL })}</p>
+          <div className="f-acts">
+            <Button
+              kind="primary"
+              title={t("combat.wishDuplicateHint", { level: WISH_DUPLICATE_MAX_LEVEL })}
+              onClick={() => {
+                setWishHandled(view.pendingWish);
+                duplicateWithWish();
+              }}
+            >
+              {t("combat.wishDuplicate")}
+            </Button>
+            {!wishStressed && (
+              <Button
+                kind="ghost"
+                title={t("combat.wishStressHint")}
+                onClick={() => view.pendingWish && lightWishStress(view.pendingWish)}
+              >
+                {grantSourceLabel(WISH_STRESS_STATE.activeKey, locale)}
+              </Button>
+            )}
+          </div>
         </div>
       )}
       {ammo > 0 && (

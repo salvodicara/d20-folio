@@ -522,6 +522,56 @@ describe("roll rules: damage riders on the character's own rolls and on incoming
     ]);
   });
 
+  it("a flat reduction of attack damage is a clause on incoming damage, with its source", () => {
+    expect(
+      compileGrant({
+        type: "flat-damage-reduction",
+        damageTypes: ["slashing"],
+        amount: "PB",
+        trigger: "attack",
+        condition: "wearing-heavy-armor",
+      })
+    ).toEqual([
+      {
+        op: "clause",
+        target: "roll:incoming-damage:flat-reduction",
+        damageTypes: ["slashing"],
+        amount: "PB",
+        trigger: "attack",
+        condition: "wearing-heavy-armor",
+      },
+    ]);
+    const out = evaluateGrants([
+      source("heavy-training", [
+        {
+          type: "flat-damage-reduction",
+          damageTypes: ["bludgeoning", "piercing"],
+          amount: "PB",
+          trigger: "attack",
+          condition: "wearing-heavy-armor",
+        },
+      ]),
+      source("hardy", [
+        {
+          type: "flat-damage-reduction",
+          damageTypes: ["fire"],
+          amount: 2,
+          trigger: "attack",
+        },
+      ]),
+    ]);
+    expect(out.flatDamageReductions).toEqual([
+      {
+        damageTypes: ["bludgeoning", "piercing"],
+        amount: "PB",
+        trigger: "attack",
+        condition: "wearing-heavy-armor",
+        sourceId: "heavy-training",
+      },
+      { damageTypes: ["fire"], amount: 2, trigger: "attack", sourceId: "hardy" },
+    ]);
+  });
+
   it("the evaluator's damage rows come from the compiled rules", () => {
     const out = evaluateGrants(
       [
@@ -590,6 +640,22 @@ describe("roll rules: damage riders on the character's own rolls and on incoming
         onFailure: "half",
       },
     ]);
+  });
+
+  it("a Hit Die floor is a clause on Hit Die rolls; the highest floor wins, the first on a tie", () => {
+    expect(compileGrant({ type: "hit-die-floor", floorBelow: 2, floorTo: 2 })).toEqual([
+      { op: "clause", target: "roll:hit-die:floor", floorBelow: 2, floorTo: 2 },
+    ]);
+    const floors = (...pairs: [number, number][]) =>
+      evaluateGrants(
+        pairs.map(([floorBelow, floorTo], i) =>
+          source(`floor-${i}`, [{ type: "hit-die-floor", floorBelow, floorTo }])
+        )
+      ).hitDieFloor;
+    expect(floors()).toBeUndefined();
+    expect(floors([2, 2], [3, 3], [1, 2])).toEqual({ floorBelow: 3, floorTo: 3 });
+    expect(floors([2, 2], [1, 2])).toEqual({ floorBelow: 2, floorTo: 2 });
+    expect("hitDieFloor" in evaluateGrants([])).toBe(false);
   });
 
   it("a save-damage rule its condition suppresses is not compiled", () => {
