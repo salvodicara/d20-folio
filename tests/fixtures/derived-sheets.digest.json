@@ -11,7 +11,7 @@
         "breakdowns": "f55bbcd8e01e60b9",
         "conditions": "d4bcf287f9044942",
         "defenses": "fd2bbeeee0260a19",
-        "grants": "fdda0a86b6cf672a",
+        "grants": "4f524a72c3bdd39e",
         "hp": "20053c16f5e25284",
         "initiative": "7187f5caa3350daa",
         "languages": "9ee12b34bcf7cf0f",
@@ -28,7 +28,7 @@
         "spellcasting": "e785468329fb4d21",
         "spells": "78d7cd45aaf997c7"
       },
-      "sheet": "8bc83d08b520042b"
+      "sheet": "f8ab5723be9a2ab5"
     },
     "users/fixtures/characters/bard-9-mid-fight": {
       "sections": {
@@ -39,7 +39,7 @@
         "breakdowns": "2a0bad79d1add68c",
         "conditions": "b6794d24ec17c510",
         "defenses": "9b46f1e6aad7f70d",
-        "grants": "671933e4a2e8cefb",
+        "grants": "83a80cd54eb9abac",
         "hp": "40aa9c8fc4dcdfe2",
         "initiative": "28091e4cc7559ced",
         "languages": "8ee6ec0af89a767c",
@@ -56,7 +56,35 @@
         "spellcasting": "8d3be01dbb3e0c38",
         "spells": "142ff99db1cd0fc5"
       },
-      "sheet": "96da64c22f3b6477"
+      "sheet": "6075e666e5134110"
+    },
+    "users/fixtures/characters/cleric-5-aid": {
+      "sections": {
+        "abilities": "b27c9b0e5661a2eb",
+        "ac": "14a81026f5fec130",
+        "actions": "010eb571bfcb1991",
+        "attacks": "89bbf0d7eda9dc44",
+        "breakdowns": "91f42bfc51525ad5",
+        "conditions": "d4bcf287f9044942",
+        "defenses": "8f700b1086fa73d3",
+        "grants": "6d30b8106ab5daf0",
+        "hp": "4cbeeb1bf3a991ec",
+        "initiative": "13af8f0a919029de",
+        "languages": "9ee12b34bcf7cf0f",
+        "level": "3dba933aefc728c4",
+        "other": "44136fa355b3678a",
+        "passives": "1e7b4839d7f83ddf",
+        "proficiencies": "9b5b78c35319b037",
+        "resources": "7a373ad17a07051f",
+        "rolls": "93c9152e4351f4da",
+        "saves": "353d3562cd0d4628",
+        "senses": "7c2fb77c40db3bd5",
+        "skills": "a1b3f03c1e2c2467",
+        "speed": "7c6c82c7d53a255b",
+        "spellcasting": "093d4ce7cba3f7be",
+        "spells": "6eea5941410ea30d"
+      },
+      "sheet": "37e373bf5c7bbe94"
     },
     "users/fixtures/characters/fighter-4-medium-armor": {
       "sections": {
@@ -67,7 +95,7 @@
         "breakdowns": "cf7e9a1c9f773bb4",
         "conditions": "d4bcf287f9044942",
         "defenses": "8f700b1086fa73d3",
-        "grants": "6b05bd073dd11585",
+        "grants": "fae234b11f421a93",
         "hp": "de6f02fac53bf10f",
         "initiative": "313b5e7cea99b811",
         "languages": "9ee12b34bcf7cf0f",
@@ -84,7 +112,7 @@
         "spellcasting": "e785468329fb4d21",
         "spells": "24cacacb705f3f05"
       },
-      "sheet": "e83c3c031c98ce7f"
+      "sheet": "839e1b6572607d01"
     },
     "users/fixtures/characters/fighter-4-scaled-hide": {
       "sections": {
@@ -95,7 +123,7 @@
         "breakdowns": "b333180a504cdd4e",
         "conditions": "d4bcf287f9044942",
         "defenses": "f88bd33b3f624957",
-        "grants": "9f578e3ab146634c",
+        "grants": "d0e3eaef0a6000a4",
         "hp": "de6f02fac53bf10f",
         "initiative": "7187f5caa3350daa",
         "languages": "9ee12b34bcf7cf0f",
@@ -112,7 +140,7 @@
         "spellcasting": "e785468329fb4d21",
         "spells": "24cacacb705f3f05"
       },
-      "sheet": "e3d95d193a313354"
+      "sheet": "4b52204db6f3233a"
     },
     "users/fixtures/characters/fighter-5-armoured": {
       "sections": {
@@ -123,7 +151,7 @@
         "breakdowns": "1ffb5e81b731670d",
         "conditions": "6100b09776534a00",
         "defenses": "8f700b1086fa73d3",
-        "grants": "671933e4a2e8cefb",
+        "grants": "3ca617992e3bd843",
         "hp": "80cf04ab2edab57b",
         "initiative": "a6810f94bd22d497",
         "languages": "9ee12b34bcf7cf0f",
@@ -140,7 +168,7 @@
         "spellcasting": "e785468329fb4d21",
         "spells": "24cacacb705f3f05"
       },
-      "sheet": "609a3514445dd891"
+      "sheet": "82a9d62663bb420f"
     },
     "users/fixtures/characters/monk-3-unarmored": {
       "sections": {
@@ -151,7 +179,7 @@
         "breakdowns": "a826d0bf2b3fc34d",
         "conditions": "d4bcf287f9044942",
         "defenses": "8f700b1086fa73d3",
-        "grants": "cf1254b7321ecb79",
+        "grants": "466ede6bdfcc6894",
         "hp": "5c46d5b909d58907",
         "initiative": "313b5e7cea99b811",
         "languages": "9ee12b34bcf7cf0f",
@@ -168,7 +196,7 @@
         "spellcasting": "e785468329fb4d21",
         "spells": "b72b0bbc5d9c517b"
       },
-      "sheet": "59c12ca53fadc1d7"
+      "sheet": "cd505aa5f839db84"
     },
     "users/fixtures/characters/multiclass": {
       "sections": {
@@ -179,7 +207,7 @@
         "breakdowns": "33fcc01d298d8368",
         "conditions": "b6794d24ec17c510",
         "defenses": "9b46f1e6aad7f70d",
-        "grants": "db34c9e4732a1594",
+        "grants": "5f73fc280448b113",
         "hp": "edb875d6051315c8",
         "initiative": "28091e4cc7559ced",
         "languages": "8ee6ec0af89a767c",
@@ -196,7 +224,7 @@
         "spellcasting": "8d3be01dbb3e0c38",
         "spells": "3a7439c6febd587b"
       },
-      "sheet": "1fb306fd346e51ac"
+      "sheet": "f42081a568cc48a1"
     },
     "users/fixtures/characters/rogue-7-halfling-rolls": {
       "sections": {
@@ -207,7 +235,7 @@
         "breakdowns": "b4189abc4efef2cf",
         "conditions": "d4bcf287f9044942",
         "defenses": "dc500d34cb1431e5",
-        "grants": "671933e4a2e8cefb",
+        "grants": "3ca617992e3bd843",
         "hp": "9967996745c0f585",
         "initiative": "313b5e7cea99b811",
         "languages": "91b34a6c04b6273b",
@@ -224,7 +252,7 @@
         "spellcasting": "e785468329fb4d21",
         "spells": "4c28fb4b7883c4af"
       },
-      "sheet": "e53e65c10bee1e80"
+      "sheet": "0ab4f74a45414b66"
     },
     "users/fixtures/characters/wizard-3-mage-armor": {
       "sections": {
@@ -235,7 +263,7 @@
         "breakdowns": "7da3ff556d9a83e8",
         "conditions": "d4bcf287f9044942",
         "defenses": "9b46f1e6aad7f70d",
-        "grants": "24e1263b484c7de0",
+        "grants": "657be98d6e8f7118",
         "hp": "b3af57043435b1d6",
         "initiative": "313b5e7cea99b811",
         "languages": "9ee12b34bcf7cf0f",
@@ -252,7 +280,7 @@
         "spellcasting": "296e46adcb554e10",
         "spells": "56566b55876266aa"
       },
-      "sheet": "5777fb4834117b86"
+      "sheet": "1061c32c456d6583"
     },
     "users/fixtures/characters/wizard-5-homebrew": {
       "sections": {
@@ -263,7 +291,7 @@
         "breakdowns": "3dd13ded0eb7c8d2",
         "conditions": "d4bcf287f9044942",
         "defenses": "9b46f1e6aad7f70d",
-        "grants": "f76087d31392c8d8",
+        "grants": "2789031b64f2ac5b",
         "hp": "30ece12e65a2d63a",
         "initiative": "929813fef15c061d",
         "languages": "9ee12b34bcf7cf0f",
@@ -280,7 +308,7 @@
         "spellcasting": "1feb736fd32fbbf8",
         "spells": "89b497e6f3f0aab0"
       },
-      "sheet": "98720a3b9db118db"
+      "sheet": "d516e28034a70661"
     }
   }
 }
