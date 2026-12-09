@@ -2404,7 +2404,7 @@
   width: 96px;
   height: 4px;
   overflow: hidden;
-  border-radius: 2px;
+  border-radius: var(--r-sm);
   background: var(--line);
 }
 .fui .f-xp-bar > span {
