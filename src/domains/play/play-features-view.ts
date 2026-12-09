@@ -1,6 +1,6 @@
 /**
  * The Play screen's «Privilegi e tratti» and «Competenze e addestramento» (D&D Beyond's
- * Features & Traits and Proficiencies & Training), read-only.
+ * Features & Traits and Proficiencies & Training).
  *
  * Features: the classic Features tab's own list (`characterFeatureList`), grouped by
  * origin (class, subclass, species, feats, homebrew), each with its source, rules text
@@ -14,6 +14,7 @@ import type { SrdKind } from "@/i18n/srd-en";
 import { aggregateCharacterGrants } from "@/lib/aggregate-character";
 import { primaryClassEntry, primaryClassId } from "@/lib/classes";
 import { hasWeaponMastery } from "@/lib/compute";
+import { incompleteFreeCastChoiceFeatIds } from "@/lib/feature-choice-repair";
 import { isInvocationPlaceholder } from "@/lib/invocation-pick";
 import type { Locale } from "@/lib/locale";
 import { isManeuverPlaceholder } from "@/lib/maneuver-pick";
@@ -55,6 +56,8 @@ export interface PlayFeatureRow {
   /** Where the note is stored (`features[idx]`), or null when the feature has no
    *  stored row to hold one: a homebrew feature, or one only the build computes. */
   noteIdx: number | null;
+  /** A feat whose spell choice never reached the sheet: the classic's repair ask. */
+  spellChoiceMissing?: true;
 }
 
 export interface PlayFeaturesView {
@@ -85,6 +88,7 @@ function picksOf(featureId: string, cd: CharacterData, locale: Locale): string[]
 export function playFeaturesView(doc: CharacterDoc, locale: Locale): PlayFeaturesView {
   const trackers = new Map(localizeTrackers(doc, locale).map((t) => [t.id, t]));
   const groups: PlayFeaturesView["groups"] = [];
+  const missing = new Set(incompleteFreeCastChoiceFeatIds(doc.character));
   for (const f of characterFeatureList(doc.character, locale)) {
     const tracker = trackers.get(f.id);
     const picks = f.isCustom ? [] : picksOf(f.id, doc.character, locale);
@@ -104,6 +108,7 @@ export function playFeaturesView(doc: CharacterDoc, locale: Locale): PlayFeature
         : null,
       notes: f.notes,
       noteIdx: !f.isCustom && f.idx >= 0 ? f.idx : null,
+      ...(!f.isCustom && missing.has(f.id) ? { spellChoiceMissing: true as const } : {}),
     };
     const last = groups.at(-1);
     if (last?.group === f.group) last.rows.push(row);

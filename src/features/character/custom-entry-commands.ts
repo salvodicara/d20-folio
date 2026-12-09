@@ -18,7 +18,7 @@ import { useCharacterStore } from "@/stores/characterStore";
 import { useLibraryStore } from "@/stores/libraryStore";
 import { useToastStore } from "@/stores/toastStore";
 import { registerUndoableToast } from "@/stores/undoStore";
-import type { CustomEquipment, CustomSpell } from "@/types/character";
+import type { CustomEquipment, CustomFeature, CustomSpell } from "@/types/character";
 
 /** Keep a freshly created homebrew in the account library, and say so when the
  *  free-tier cap refused it (the item still lands on the sheet). */
@@ -106,6 +106,51 @@ export function addCustomSpellUndoable(
             ...now.character,
             spells: now.character.spells.filter(
               (row) => !("custom" in row) || row.instanceId !== spell.instanceId
+            ),
+          },
+        });
+      };
+    },
+    { turnScoped: false }
+  );
+}
+
+/** Put a homebrew feature on the sheet (`features[]`, as the classic «Create Custom
+ *  Feature» form does) and keep it in the library. */
+export function addCustomFeature(feature: CustomFeature, t: TFunction): void {
+  const store = useCharacterStore.getState();
+  const doc = store.character;
+  // `setCharacter` does not check the read-only flag, so the write does.
+  if (!doc || store.readonly) return;
+  store.setCharacter({
+    ...doc,
+    character: { ...doc.character, features: [...doc.character.features, feature] },
+  });
+  keepInLibrary({ kind: "feature", item: feature }, t);
+}
+
+/** The Play screen's add: {@link addCustomFeature} with the 5 s undo, which takes the
+ *  feature back off the sheet (the library keeps its template). */
+export function addCustomFeatureUndoable(
+  feature: CustomFeature,
+  message: string,
+  t: TFunction
+): void {
+  registerUndoableToast(
+    { message },
+    () => {
+      const store = useCharacterStore.getState();
+      if (!store.character || store.readonly) return null;
+      addCustomFeature(feature, t);
+      return () => {
+        const now = useCharacterStore.getState().character;
+        if (!now) return;
+        useCharacterStore.getState().setCharacter({
+          ...now,
+          character: {
+            ...now.character,
+            features: now.character.features.filter(
+              (row) => !("custom" in row) || row.instanceId !== feature.instanceId
             ),
           },
         });

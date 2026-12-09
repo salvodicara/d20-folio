@@ -91,6 +91,7 @@
     "coins": "Coins",
     "customize": "Customize",
     "reload": "Reload",
-    "nameRequired": "Give it a name."
+    "nameRequired": "Give it a name.",
+    "none": "None"
   }
 }

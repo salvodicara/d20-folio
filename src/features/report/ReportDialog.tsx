@@ -2,7 +2,8 @@
  * ReportDialog — the in-app bug / feature reporter (OWN-37).
  *
  * Reachable from "Search the Folio" (⌘K → "bug" / "report" / "feature" / "segnala"),
- * the account menu ("Report a bug"), and the crash screens ("Report this
+ * the account menu ("Report a bug", classic and new UI), the new UI's Settings
+ * «Help» panel, and the crash screens ("Report this
  * problem", pre-filled via `crash-report.ts`) — the entry-point list lives in
  * docs/BUG_REPORTING.md. It puts the user ON RAILS: pick a Type and Severity from carved
  * segmented controls, confirm the auto-detected Screen (overridable), write a
