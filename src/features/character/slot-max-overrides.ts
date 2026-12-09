@@ -42,7 +42,21 @@ export function slotMaxPatch(
     }
     const overrides = Object.fromEntries(next);
     const has = next.size > 0;
-    const spellcasting: SpellcastingConfig = { ...sc };
+    // A reset writes the config the classic reset always wrote: its known fields,
+    // with a null prepared override left out, so a stored document comes out of
+    // either sheet exactly as it did before this write was shared.
+    const spellcasting: SpellcastingConfig = changes.some((ch) => ch.total === null)
+      ? {
+          ability: sc.ability,
+          preparedCaster: sc.preparedCaster,
+          preparedMax: sc.preparedMax,
+          saveDCOverride: sc.saveDCOverride,
+          attackBonusOverride: sc.attackBonusOverride,
+          ...(sc.preparedMaxOverride != null
+            ? { preparedMaxOverride: sc.preparedMaxOverride }
+            : {}),
+        }
+      : { ...sc };
     if (has) spellcasting.slotMaxOverrides = overrides;
     else delete spellcasting.slotMaxOverrides;
     return {
