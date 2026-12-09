@@ -196,7 +196,6 @@ const NOT_COMPILED_YET = {
   ],
   "weapon-bonus-attack": ["activity", "an extra Bonus Action weapon attack row"],
   "weapon-damage-bonus": ["rule", "context: the toggle marker and a scaling amount"],
-  "weapon-reach-bonus": ["rule", "grammar: a record (which weapons, extra masteries)"],
   "while-active": [
     "status",
     "a toggled state; its inner grants apply only while it is lit",

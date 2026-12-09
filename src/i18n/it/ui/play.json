@@ -214,7 +214,9 @@
       "optional": "Facoltativo",
       "customNumber": "Scrivi un numero, come 2 o 0,5.",
       "customAdd": "Aggiungi all'inventario",
-      "costEach": "{{cost}} l'uno"
+      "costEach": "{{cost}} l'uno",
+      "toHit": "Per colpire",
+      "untrained": "non competente"
     },
     "tray": {
       "ifAtOrBelow": "Se ha {{max}} punti ferita o meno: {{then}}.",
@@ -462,6 +464,20 @@
       "remove": "Togli {{name}}",
       "addTitle": "Difesa temporanea",
       "addHelp": "Da una pozione o un incantesimo: finisce quando la togli, senza toccare il personaggio.",
+      "manage": "Gestisci difese",
+      "lockedHint": "Quelle con «da …» vengono da una regola e non si tolgono qui.",
+      "from": "da {{source}}",
+      "toastAdd": "Aggiunta {{kind}}: {{name}}",
+      "toastRemove": "Tolta {{kind}}: {{name}}",
+      "addKind": "Aggiungi {{kind}}",
+      "alsoHeld": "già {{kinds}}",
+      "pickHint": "Tocca un tipo per aggiungerlo a questo elenco.",
+      "kind": {
+        "resistance": "resistenza",
+        "immunity": "immunità",
+        "vulnerability": "vulnerabilità",
+        "conditionImmunity": "immunità a condizione"
+      },
       "repick": {
         "short-or-long-rest": "{{source}}, scegli di nuovo il tipo dopo ogni Riposo Breve o Lungo.",
         "long-rest": "{{source}}, scegli di nuovo il tipo dopo ogni Riposo Lungo.",
@@ -549,7 +565,10 @@
       "maxHpField": "Massimo attuale",
       "maxHpHelp": "Salviamo la differenza come correzione ({{bonus}}): il massimo continua a crescere con livello e COS. «Usa il calcolo» la toglie.",
       "maxHpHelpPlain": "Salviamo la differenza come correzione: il massimo continua a crescere con livello e COS. «Usa il calcolo» la toglie.",
-      "maxHpSetToast": "{{name}}: correzione salvata"
+      "maxHpSetToast": "{{name}}: correzione salvata",
+      "grantedFloor": "Data dalla classe, dalla specie o da un talento: qui puoi solo aumentarla.",
+      "proficiencyToast": "Competenza aggiornata: {{name}}",
+      "grantedLocked": "Data dalla classe, dalla specie o da un talento: non si può togliere."
     },
     "features": {
       "species": "Tratti della specie",
@@ -562,6 +581,18 @@
       "none": "Ancora nessuna nota.",
       "feature": "La tua nota",
       "featureFor": "La tua nota su {{name}}"
+    },
+    "prof": {
+      "manage": "Gestisci competenze",
+      "addCustom": "Aggiungi «{{name}}»",
+      "lockedHint": "Armi, strumenti e lingue senza × vengono da una regola e non si tolgono qui.",
+      "found": "Risultati: {{count}}",
+      "add": {
+        "weapons": "Aggiungi un'arma",
+        "tools": "Aggiungi uno strumento",
+        "languages": "Aggiungi una lingua"
+      },
+      "toast": "Competenze aggiornate: {{name}}"
     }
   }
 }

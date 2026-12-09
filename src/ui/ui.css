@@ -3129,6 +3129,18 @@
   margin: 2px 0 0;
   color: var(--text);
 }
+/* «Gestisci competenze»: one list, its label, what is had, then the search to add */
+.fui .f-prof-set {
+  display: grid;
+  gap: 8px;
+}
+.fui .f-prof-set > h3 {
+  margin: 0;
+}
+/* the search starts apart from the chips above it */
+.fui .f-prof-set > .f-chips + .f-field {
+  margin-top: 8px;
+}
 @media (max-width: 640px) {
   .fui .f-act {
     grid-template-columns: minmax(0, 1fr) 96px;
@@ -4723,6 +4735,12 @@
 .fui .f-num-acts {
   display: flex;
   flex-wrap: wrap;
+  gap: 8px;
+}
+/* one control of «Personalizza» with its label above and its own button under it:
+   the proficiency chips, then the fixed value with «Salva» */
+.fui .f-num-field {
+  display: grid;
   gap: 8px;
 }
 /* the coin pane: one coin a row, what it is worth beside it */
@@ -7104,15 +7122,19 @@
   margin: 0;
   color: var(--c-cmp);
 }
-.fui .f-cmp-facts {
+.fui :is(.f-cmp-facts, .f-facts) {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px 16px;
   margin: 0 0 16px;
 }
-.fui .f-cmp-facts dd {
+.fui :is(.f-cmp-facts, .f-facts) dd {
   margin: 0;
   color: var(--white);
+}
+/* in a stack the stack's gap spaces it */
+.fui .f-stack > .f-facts {
+  margin: 0;
 }
 .fui .f-cmp-prose {
   color: var(--text);

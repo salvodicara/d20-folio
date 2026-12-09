@@ -20,7 +20,7 @@
         "passives": "cf5967de84139556",
         "proficiencies": "18bf804941fe3bfe",
         "resources": "09cf747127208edf",
-        "rolls": "5b560d8e309cc5fc",
+        "rolls": "9d4403734d9d9fde",
         "saves": "e2ffadc9c2bc626c",
         "senses": "1d0e316ea53e9d7b",
         "skills": "0289bd92d423945f",
@@ -28,7 +28,7 @@
         "spellcasting": "e785468329fb4d21",
         "spells": "78d7cd45aaf997c7"
       },
-      "sheet": "5cec5916f1b0cd95"
+      "sheet": "fc2752fb73b5afdf"
     },
     "users/fixtures/characters/bard-9-mid-fight": {
       "sections": {
@@ -48,7 +48,7 @@
         "passives": "44b1a9f86f4edb3d",
         "proficiencies": "fcd2935e191b6b6a",
         "resources": "8a87715a7a3e547d",
-        "rolls": "07a2ae52e9169d4b",
+        "rolls": "e12dbfc77683bfc0",
         "saves": "a7b7011e46e77137",
         "senses": "c18cff2317124dd9",
         "skills": "7f0036e210a8fb3a",
@@ -56,7 +56,7 @@
         "spellcasting": "8d3be01dbb3e0c38",
         "spells": "142ff99db1cd0fc5"
       },
-      "sheet": "8c4135ba3b5130a0"
+      "sheet": "ac25950f4fbc17e2"
     },
     "users/fixtures/characters/fighter-5-armoured": {
       "sections": {
@@ -76,7 +76,7 @@
         "passives": "83429d27b81ab061",
         "proficiencies": "c7c1196c17cc0dfd",
         "resources": "467023682e11bc73",
-        "rolls": "7ffe9abd80ef80f7",
+        "rolls": "b63b9ac077873880",
         "saves": "b31c2412d052416a",
         "senses": "7c2fb77c40db3bd5",
         "skills": "c305fbb299d3b2a4",
@@ -84,7 +84,7 @@
         "spellcasting": "e785468329fb4d21",
         "spells": "24cacacb705f3f05"
       },
-      "sheet": "eaceb347f3955204"
+      "sheet": "baf5661a2f4bdb41"
     },
     "users/fixtures/characters/multiclass": {
       "sections": {
@@ -104,7 +104,7 @@
         "passives": "44b1a9f86f4edb3d",
         "proficiencies": "fcd2935e191b6b6a",
         "resources": "a435d99e8b066021",
-        "rolls": "07a2ae52e9169d4b",
+        "rolls": "e12dbfc77683bfc0",
         "saves": "a7b7011e46e77137",
         "senses": "c18cff2317124dd9",
         "skills": "7f0036e210a8fb3a",
@@ -112,7 +112,7 @@
         "spellcasting": "8d3be01dbb3e0c38",
         "spells": "3a7439c6febd587b"
       },
-      "sheet": "2887120cf14ac558"
+      "sheet": "72cddc45d97c7519"
     },
     "users/fixtures/characters/rogue-7-halfling-rolls": {
       "sections": {
@@ -132,7 +132,7 @@
         "passives": "ef96e5549cedeed8",
         "proficiencies": "6831ccdb23508492",
         "resources": "03cb9dba13ab790d",
-        "rolls": "a8d1a4f2bd0d3968",
+        "rolls": "00edc94160fea7f9",
         "saves": "6f4344652ca7cd52",
         "senses": "7c2fb77c40db3bd5",
         "skills": "743656a4e875b051",
@@ -140,14 +140,14 @@
         "spellcasting": "e785468329fb4d21",
         "spells": "4c28fb4b7883c4af"
       },
-      "sheet": "16ff310bb9ae1591"
+      "sheet": "46c55ff9a3199667"
     },
     "users/fixtures/characters/wizard-5-homebrew": {
       "sections": {
         "abilities": "f50e6f0732d0915f",
         "ac": "328db7ec96779994",
         "actions": "755ca2454e73bda4",
-        "attacks": "0dd31ed5902a69db",
+        "attacks": "c2d94bc8d97ab749",
         "breakdowns": "d79cb6c9d0d581c3",
         "conditions": "d4bcf287f9044942",
         "defenses": "9b46f1e6aad7f70d",
@@ -160,7 +160,7 @@
         "passives": "d09489f46fdab7d3",
         "proficiencies": "3246c713d5d1a5cf",
         "resources": "197a1b9624787ee7",
-        "rolls": "bba87b90c33971bb",
+        "rolls": "cc48123c269cc5ca",
         "saves": "7fa0081c8ea9e980",
         "senses": "046488f6dc4c2f7c",
         "skills": "5c64c5e6ac0a2ab4",
@@ -168,7 +168,7 @@
         "spellcasting": "1feb736fd32fbbf8",
         "spells": "89b497e6f3f0aab0"
       },
-      "sheet": "c96eac9deaf720bb"
+      "sheet": "f8b40a1cef14add8"
     }
   }
 }

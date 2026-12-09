@@ -3,6 +3,7 @@ import { useId, type ReactNode } from "react";
 /** A chip: a single choice (pressed) or a state with its colour (concentration, condition, effect, a form, inspiration held). */
 export function Chip({
   pressed,
+  expanded,
   kind,
   disabled,
   title,
@@ -12,6 +13,8 @@ export function Chip({
   children,
 }: {
   pressed?: boolean;
+  /** A chip that shows or hides a list below it (a disclosure): `aria-expanded`. */
+  expanded?: boolean;
   kind?: "conc" | "cond" | "buff" | "form" | "insp";
   /** A choice that cannot be taken now (it stays visible, with `title` saying why). */
   disabled?: boolean;
@@ -27,7 +30,7 @@ export function Chip({
   // «+7 → +11»: the number after the pick stands apart from the one before it
   const arrow = description?.indexOf("→ ") ?? -1;
   // A chip that only shows a state is not a control (it may sit inside a link row).
-  if (!onClick && pressed === undefined) {
+  if (!onClick && pressed === undefined && expanded === undefined) {
     return (
       <span className="f-chip" data-kind={kind}>
         {children}
@@ -40,6 +43,7 @@ export function Chip({
       className="f-chip"
       data-kind={kind}
       aria-pressed={pressed}
+      aria-expanded={expanded}
       aria-label={ariaLabel}
       aria-describedby={description ? noteId : undefined}
       aria-disabled={disabled || undefined}

@@ -54,7 +54,6 @@ describe("the item pane", () => {
     render(
       <PlayItemPane
         item={itemNamed(/torch/i)}
-        line={null}
         locale="en"
         readonly={false}
         onClose={() => undefined}
@@ -75,7 +74,6 @@ describe("the item pane", () => {
     const { unmount } = render(
       <PlayItemPane
         item={itemNamed(/chain shirt/i)}
-        line={null}
         locale="en"
         readonly={false}
         onClose={() => undefined}
@@ -87,7 +85,6 @@ describe("the item pane", () => {
     render(
       <PlayItemPane
         item={itemNamed(/torch/i)}
-        line={null}
         locale="en"
         readonly={false}
         onClose={() => undefined}
@@ -96,12 +93,186 @@ describe("the item pane", () => {
     expect(screen.queryByRole("button", { name: /^Equip/ })).toBeNull();
   });
 
+  it("a weapon shows its attack: to hit, damage, range and properties (#1479)", () => {
+    render(
+      <PlayItemPane
+        item={itemNamed(/rapier/i)}
+        locale="en"
+        readonly
+        onClose={() => undefined}
+      />
+    );
+    const fact = (label: string) =>
+      screen.getByText(label, { selector: "dt" }).nextElementSibling?.textContent;
+    // reach next to the bonus, so a versatile weapon's two damages share a row
+    expect(screen.getAllByRole("term").map((dt) => dt.textContent)).toEqual([
+      "To hit",
+      "Range",
+      "Damage",
+      "Properties",
+      "Weight",
+      "Cost",
+    ]);
+    expect(fact("To hit")).toBe("+3 · untrained");
+    expect(fact("Damage")).toBe("1d8+3 Piercing");
+    expect(fact("Range")).toBe("5 ft");
+    expect(fact("Properties")).toBe("Martial, Finesse");
+    expect(fact("Weight")).toBe("2 lb");
+    expect(fact("Cost")).toBe("25 gp");
+    expect(screen.getByText(/^A slender thrusting sword/)).toBeTruthy();
+  });
+
+  it("a versatile weapon names both damages", () => {
+    render(
+      <PlayItemPane
+        item={itemNamed(/quarterstaff/i)}
+        locale="en"
+        readonly
+        onClose={() => undefined}
+      />
+    );
+    const fact = (label: string) =>
+      screen.getByText(label, { selector: "dt" }).nextElementSibling?.textContent;
+    expect(fact("Damage (one-handed)")).toBe("1d6−1 Bludgeoning");
+    expect(fact("Damage (two-handed)")).toBe("1d8−1 Bludgeoning");
+    // the two-handed die is already a row of its own
+    expect(fact("Properties")).toBe("Simple, Versatile");
+    // each property opens its rule, as the classic sheet's chips do
+    for (const term of ["Simple", "Versatile"]) {
+      expect(
+        screen.getByRole("button", { name: term }).getAttribute("aria-haspopup")
+      ).toBe("dialog");
+    }
+  });
+
+  it("armor that hampers Stealth says so; a charged item counts its charges", () => {
+    const fact = (label: string) =>
+      screen.getByText(label, { selector: "dt" }).nextElementSibling?.textContent;
+    const base = itemNamed(/torch/i);
+    const { unmount } = render(
+      <PlayItemPane
+        item={{ ...base, stealthDisadvantage: true }}
+        locale="en"
+        readonly
+        onClose={() => undefined}
+      />
+    );
+    expect(fact("Stealth")).toBe("Disadvantage");
+    unmount();
+    render(
+      <PlayItemPane
+        item={{ ...base, line: { kind: "charges", current: 3, max: 7 } }}
+        locale="en"
+        readonly
+        onClose={() => undefined}
+      />
+    );
+    expect(fact("Charges")).toBe("3/7");
+  });
+
+  it("armor and a potion name their number: Armor Class, healing", () => {
+    const doc = live();
+    useCharacterStore.setState({
+      character: {
+        ...doc,
+        character: {
+          ...doc.character,
+          equipment: [
+            ...doc.character.equipment,
+            { srdId: "potion-of-healing", instanceId: "potion", quantity: 2 },
+          ],
+        },
+      },
+    });
+    const fact = (label: string) =>
+      screen.getByText(label, { selector: "dt" }).nextElementSibling?.textContent;
+    const { unmount } = render(
+      <PlayItemPane
+        item={itemNamed(/chain shirt/i)}
+        locale="en"
+        readonly
+        onClose={() => undefined}
+      />
+    );
+    expect(fact("Armor Class")).toBe("13");
+    unmount();
+    render(
+      <PlayItemPane
+        item={itemNamed(/potion of healing/i)}
+        locale="en"
+        readonly
+        onClose={() => undefined}
+      />
+    );
+    expect(fact("Heal")).toBe("2d4+2");
+  });
+
+  it("a catalogue item shows its rules text, a read-only sheet too", () => {
+    render(
+      <PlayItemPane
+        item={itemNamed(/torch/i)}
+        locale="en"
+        readonly
+        onClose={() => undefined}
+      />
+    );
+    // its rules terms are tappable, so the sentence spans several nodes
+    expect(
+      screen.getByText(
+        (_, el) => el?.tagName === "P" && /^Burns for 1 hour/.test(el.textContent)
+      )
+    ).toBeTruthy();
+  });
+
+  it("a magic item says its type, rarity and that it takes attunement", () => {
+    const doc = live();
+    useCharacterStore.setState({
+      character: {
+        ...doc,
+        character: {
+          ...doc.character,
+          equipment: [
+            { srdId: "brooch-of-shielding", instanceId: "brooch", quantity: 1 },
+          ],
+        },
+      },
+    });
+    render(
+      <PlayItemPane
+        item={itemNamed(/brooch/i)}
+        locale="en"
+        readonly={false}
+        onClose={() => undefined}
+      />
+    );
+    // D&D Beyond's subtitle under the name
+    expect(screen.getByText("Wondrous · Uncommon · Requires attunement")).toBeTruthy();
+    // wearing it and attuning to it are one row of choices
+    expect(screen.getByRole("button", { name: "Equip" }).parentElement).toBe(
+      screen.getByRole("button", { name: "Attune" }).parentElement
+    );
+  });
+
+  it("removing is the quiet red action, last", () => {
+    render(
+      <PlayItemPane
+        item={itemNamed(/torch/i)}
+        locale="en"
+        readonly={false}
+        onClose={() => undefined}
+      />
+    );
+    const remove = screen.getByRole("button", { name: "Remove from inventory" });
+    // DESIGN.md's button table: a quiet action reads red when it carries the trash icon
+    expect(remove.dataset.kind).toBe("quiet");
+    expect(remove.querySelector('use[href$="#u-delete"]')).toBeTruthy();
+  });
+
   it("removes the item and closes; undo brings it back", () => {
     const onClose = vi.fn();
     render(
       <PlayItemPane
         item={itemNamed(/torch/i)}
-        line={null}
         locale="en"
         readonly={false}
         onClose={onClose}
@@ -121,7 +292,6 @@ describe("the item pane", () => {
     render(
       <PlayItemPane
         item={itemNamed(/torch/i)}
-        line={null}
         locale="en"
         readonly
         onClose={() => undefined}
@@ -144,7 +314,7 @@ describe("the item pane", () => {
               custom: true,
               name: "Lucky stone",
               description: "Warm to the touch.",
-              quantity: 1,
+              quantity: 2,
               mechanics: { weight: 0.5, price: "25 GP" },
               instanceId: "4b7e1c62-3f0a-4c7e-9d11-2a6f5b8e9c01",
             },
@@ -155,13 +325,16 @@ describe("the item pane", () => {
     render(
       <PlayItemPane
         item={itemNamed(/lucky stone/i)}
-        line={null}
         locale="en"
         readonly={false}
         onClose={() => undefined}
       />
     );
-    expect(screen.getByText("0.5 lb each · 25 gp each")).toBeTruthy();
+    // two of them: the weight and the cost are each one's
+    const fact = (label: string) =>
+      screen.getByText(label, { selector: "dt" }).nextElementSibling?.textContent;
+    expect(fact("Weight")).toBe("0.5 lb each");
+    expect(fact("Cost")).toBe("25 gp each");
     expect(screen.getByText("Warm to the touch.")).toBeTruthy();
   });
 });

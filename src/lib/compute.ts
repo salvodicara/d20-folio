@@ -1954,7 +1954,13 @@ export function buildSkillBreakdown(args: {
   if (profPart !== 0)
     parts.push(
       termPart(
-        "character.proficiencyBonus",
+        // Expertise doubles the bonus and Jack of All Trades halves it: the line says
+        // which, never a bare «Proficiency Bonus» beside a skill marked «None»
+        args.proficiency === "expertise"
+          ? "abilities.legendExpertise"
+          : args.proficiency === "halfProficiency"
+            ? "breakdown.halfProficiency"
+            : "character.proficiencyBonus",
         profPart,
         args.untilLongRest ? { term: "breakdown.untilLongRest" } : undefined
       )

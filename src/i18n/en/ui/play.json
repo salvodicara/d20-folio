@@ -214,7 +214,9 @@
       "optional": "Optional",
       "customNumber": "Write a number, such as 2 or 0.5.",
       "customAdd": "Add to inventory",
-      "costEach": "{{cost}} each"
+      "costEach": "{{cost}} each",
+      "toHit": "To hit",
+      "untrained": "untrained"
     },
     "tray": {
       "ifAtOrBelow": "With {{max}} Hit Points or fewer: {{then}}.",
@@ -462,6 +464,20 @@
       "remove": "Remove {{name}}",
       "addTitle": "Temporary defense",
       "addHelp": "From a potion or a spell: it ends when you remove it, without touching the character.",
+      "manage": "Manage defenses",
+      "lockedHint": "Those marked “from …” come from a rule and can’t be removed here.",
+      "from": "from {{source}}",
+      "toastAdd": "Added {{kind}}: {{name}}",
+      "toastRemove": "Removed {{kind}}: {{name}}",
+      "addKind": "Add {{kind}}",
+      "alsoHeld": "already {{kinds}}",
+      "pickHint": "Tap a type to add it to this list.",
+      "kind": {
+        "resistance": "resistance",
+        "immunity": "immunity",
+        "vulnerability": "vulnerability",
+        "conditionImmunity": "condition immunity"
+      },
       "repick": {
         "short-or-long-rest": "{{source}}, choose the type again after every Short or Long Rest.",
         "long-rest": "{{source}}, choose the type again after every Long Rest.",
@@ -549,7 +565,10 @@
       "maxHpField": "Current maximum",
       "maxHpHelp": "We save the difference as a correction ({{bonus}}): the maximum still grows with level and CON. «Use the computed value» removes it.",
       "maxHpHelpPlain": "We save the difference as a correction: the maximum still grows with level and CON. «Use the computed value» removes it.",
-      "maxHpSetToast": "{{name}}: correction saved"
+      "maxHpSetToast": "{{name}}: correction saved",
+      "grantedFloor": "Given by your class, species or a feat: here you can only raise it.",
+      "proficiencyToast": "Proficiency updated: {{name}}",
+      "grantedLocked": "Given by your class, species or a feat: it cannot be removed."
     },
     "features": {
       "species": "Species traits",
@@ -562,6 +581,18 @@
       "none": "No notes yet.",
       "feature": "Your note",
       "featureFor": "Your note on {{name}}"
+    },
+    "prof": {
+      "manage": "Manage proficiencies",
+      "addCustom": "Add “{{name}}”",
+      "lockedHint": "Weapons, tools and languages without × come from a rule and can’t be removed here.",
+      "found": "Results: {{count}}",
+      "add": {
+        "weapons": "Add a weapon",
+        "tools": "Add a tool",
+        "languages": "Add a language"
+      },
+      "toast": "Proficiencies updated: {{name}}"
     }
   }
 }
