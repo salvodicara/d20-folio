@@ -507,6 +507,10 @@
       "addsDamage": "+1{{die}} damage",
       "addsAttack": "+1{{die}} to the attack roll"
     },
+    "armed": {
+      "onToast": "{{name}} on",
+      "offToast": "{{name}} off"
+    },
     "aura": {
       "source": "{{name}}'s Aura",
       "chip": "{{name}}'s Aura +{{bonus}}",
@@ -569,6 +573,22 @@
       "grantedFloor": "Given by your class, species or a feat: here you can only raise it.",
       "proficiencyToast": "Proficiency updated: {{name}}",
       "grantedLocked": "Given by your class, species or a feat: it cannot be removed."
+    },
+    "bio": {
+      "empty": "Nothing written yet.",
+      "saved": "Saved: {{part}}",
+      "unsaved": "You have unsaved changes. Discard them?",
+      "keepWriting": "Keep editing"
+    },
+    "share": {
+      "title": "Share · {{name}}",
+      "off": "The sheet is private. With a link, whoever gets it sees the sheet read-only, never your account.",
+      "on": "The sheet is shared: whoever has the link sees it read-only, never your account.",
+      "copied": "Copied",
+      "create": "Create the link",
+      "link": "Link",
+      "revoke": "Revoke the link",
+      "revokeHelp": "Revoke it and the link stops working for everyone who has it. Turn it back on and the same link works again."
     },
     "features": {
       "species": "Species traits",

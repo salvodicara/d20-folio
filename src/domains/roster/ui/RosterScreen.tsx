@@ -10,6 +10,7 @@ import { Link, useNavigate } from "react-router";
 import { useTranslation } from "react-i18next";
 
 import { rosterCards, type RosterCard } from "@/domains/roster/roster-view";
+import { RosterLoadError } from "@/domains/roster/ui/RosterLoadError";
 import { deleteCharacterAndDetach } from "@/features/roster/delete-character";
 import { ImportCharacterHost } from "@/features/roster/ImportCharacterHost";
 import { triggerCharacterImport } from "@/features/roster/import-trigger";
@@ -28,7 +29,7 @@ export function RosterScreen() {
   useDocumentTitle(t("nav.characters"));
   const navigate = useNavigate();
   const uid = useAuthStore((s) => s.user?.uid);
-  const { characters, loading } = useCharacters();
+  const { characters, loading, error } = useCharacters();
   const [campaignOf, setCampaignOf] = useState<Record<string, string>>({});
   useEffect(() => {
     if (!uid) return;
@@ -68,7 +69,7 @@ export function RosterScreen() {
         <header className="f-ph">
           <div>
             <h1>{t("roster.screenTitle")}</h1>
-            {!loading && <p>{t("roster.count", { count: cards.length })}</p>}
+            {!loading && !error && <p>{t("roster.count", { count: cards.length })}</p>}
           </div>
           <div className="f-ph-acts">
             <Button icon="u-download" onClick={triggerCharacterImport}>
@@ -79,7 +80,10 @@ export function RosterScreen() {
             </Button>
           </div>
         </header>
-        {!loading && cards.length === 0 ? (
+        {!loading && error ? (
+          // a reload gives a fresh Firestore instance, as on the classic roster
+          <RosterLoadError onRetry={() => window.location.reload()} />
+        ) : !loading && cards.length === 0 ? (
           <section className="f-roster-empty">
             <EmptyTiles onCreate={create} onImport={triggerCharacterImport} />
           </section>
@@ -202,6 +206,7 @@ function CharacterCard({
             size={56}
             name={card.name}
             {...(card.portrait ? { portrait: card.portrait } : {})}
+            crop={card.portraitCrop}
           />
           <span className="f-ccard-id">
             <span className="f-ccard-name">{card.name}</span>

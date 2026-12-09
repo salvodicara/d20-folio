@@ -821,6 +821,35 @@ describe("roll rules: spell and cantrip damage and healing compile to clauses", 
     expect(compileGrant({ type: "cantrip-damage-bonus", choiceKey: "pick" })).toEqual([]);
   });
 
+  it("half damage on a miss or a save is a clause on spell damage, with its defaults", () => {
+    expect(compileGrant({ type: "spell-damage-outcome", damageOnMiss: "half" })).toEqual([
+      {
+        op: "clause",
+        target: "roll:spell-damage:outcome",
+        scope: "all",
+        cantripOnly: false,
+        damageOnMiss: "half",
+      },
+    ]);
+    const out = evaluateGrants([
+      source("potent-cantrip", [
+        {
+          type: "spell-damage-outcome",
+          damageOnSave: "half",
+          cantripOnly: true,
+          scope: "wizard",
+        },
+      ]),
+      source("homebrew-sure-strike", [
+        { type: "spell-damage-outcome", damageOnMiss: "half" },
+      ]),
+    ]);
+    expect(out.spellDamageOutcomes).toEqual([
+      { scope: "wizard", cantripOnly: true, damageOnSave: "half" },
+      { scope: "all", cantripOnly: false, damageOnMiss: "half" },
+    ]);
+  });
+
   it("a component waiver is a clause on spell casting, with its defaults", () => {
     expect(compileGrant({ type: "component-waiver", waive: ["v", "s"] })).toEqual([
       {

@@ -86,7 +86,12 @@ export function Dialog({
       // a screen reader names the pane by its title
       aria-label={typeof title === "string" ? title : undefined}
       onClose={onClose}
-      onCancel={onClose}
+      // Esc asks the owner to close (it closes through `open`): a pane with unsaved
+      // writing can ask first instead of losing it
+      onCancel={(e) => {
+        e.preventDefault();
+        onClose();
+      }}
     >
       <PanelHeader
         title={title}

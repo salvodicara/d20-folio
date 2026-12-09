@@ -10,7 +10,7 @@ import { fightRows } from "@/domains/combat/fight-rows-view";
 import type { GlobalCombat } from "@/features/campaigns/global-combat-context";
 import { useLocale } from "@/hooks/useLocale";
 import { monsterPortraitUrl } from "@/data/monster-art";
-import { Art } from "@/ui";
+import { Art, CropImg } from "@/ui";
 
 export function CombatPipBody({ status }: { status: GlobalCombat }) {
   const { t } = useTranslation();
@@ -32,7 +32,7 @@ export function CombatPipBody({ status }: { status: GlobalCombat }) {
     >
       <span className="f-act-slot" data-painted="" aria-hidden="true">
         {art && "url" in art ? (
-          <img className="f-art" src={art.url} alt="" />
+          <CropImg className="f-art" src={art.url} crop={art.crop} />
         ) : art?.kind === "monster" && monsterPortraitUrl(art.id) ? (
           <img
             className="f-art f-dm-face"

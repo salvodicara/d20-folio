@@ -12,6 +12,7 @@ import type { SpellSchool } from "@/data/types";
 import { hasSrd, localizeSrd } from "@/i18n/resolver";
 import type { Locale } from "@/lib/locale";
 import { effectGroupsView, type EffectChip } from "@/lib/views/effect-chips-view";
+import { grantSourceLabel } from "@/lib/views/tracker-view";
 import type { ActiveCombatEffect } from "@/types/combat-effect";
 import type { CharacterDoc } from "@/types/character";
 
@@ -69,6 +70,12 @@ const sourceName = (e: ActiveCombatEffect, locale: Locale) =>
     locale
   );
 
+function ownSource(source: string | null, name: string, locale: Locale): string | null {
+  if (!source) return null;
+  const label = grantSourceLabel(source, locale);
+  return label === name ? null : label;
+}
+
 /** `nameOf` names a combatant id (`pc-<uid>`, a monster) as the fight shows it. */
 export function playEffectsView(
   doc: CharacterDoc,
@@ -80,7 +87,8 @@ export function playEffectsView(
       id: chip.id,
       name: chip.name,
       from: null,
-      source: chip.source,
+      // the source by its name, left out when it only repeats the effect's own
+      source: ownSource(chip.source, chip.name, locale),
       remaining: chip.remaining,
       concentration: false,
       spell: null,
