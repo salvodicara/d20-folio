@@ -1,9 +1,13 @@
 /**
  * Who acts as the DM on a campaign page: its DM, or an app admin (the classic hub's
- * D29 rule, «the admin overrides every campaign», kept on the new page). Every DM tool,
- * hidden note, table-rule edit and «Manage» on the new campaign page asks this one
- * question. Who the DM *is* (the session-log writer, the «Master:» line, the DM's own
- * character) still reads `campaign.dmUid` alone, as on the classic.
+ * D29 rule, «the admin overrides every campaign», kept on the new page). «Manage», the
+ * next session, the whole-party table, hidden notes and table-rule edits on the new
+ * campaign page ask this one question. Who the DM *is* (the session-log writer, the
+ * «Master:» line, the DM's own character) still reads `campaign.dmUid` alone, as on the
+ * classic.
+ *
+ * The Scontro tab does not ask it yet: the new fight's moves (`combat-lifecycle.ts`)
+ * refuse every uid but `dmUid`, so an admin's DM tools there would do nothing.
  *
  * Firestore rules make the same decision server-side (`isDm() || isAdmin()`).
  */

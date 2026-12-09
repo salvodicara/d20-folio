@@ -50,12 +50,7 @@ export function FightFeed({
   const { t } = useTranslation();
   const names = useReportNames(campaign, locale, usePartyNames(campaign));
   const log = useSessionLog(campaign.id, uid, campaign.dmUid, encounter.epoch);
-  // A note or a correction is the real DM's only when they write it (the classic's feed
-  // viewer); an admin who does not run the campaign writes as themselves.
-  const viewer = useMemo(
-    () => ({ uid, isDm: uid !== undefined && uid === campaign.dmUid }),
-    [uid, campaign.dmUid]
-  );
+  const viewer = useMemo(() => ({ uid, isDm }), [uid, isDm]);
   const encounterId = String(encounter.epoch);
   const lines = useMemo(() => {
     const all = encounterFeed(log.entries, encounterId);

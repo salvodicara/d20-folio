@@ -25,7 +25,6 @@ import { NextAttackNotes } from "@/domains/combat/ui/NextAttackNote";
 import { FightFoot } from "@/domains/combat/ui/FightFoot";
 import { FightLine, type FightLineDm } from "@/domains/combat/ui/FightLine";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
-import { useActsAsDm } from "@/domains/campaign/dm-access";
 import { DmHitDialog } from "@/domains/combat/ui/DmHitDialog";
 import { useMonsterUses } from "@/domains/combat/ui/use-monster-uses";
 import { useMonsterActions } from "@/domains/combat/ui/use-monster-actions";
@@ -83,7 +82,7 @@ export function FightTab({
 }) {
   const { t } = useTranslation();
   const uid = useAuthStore((s) => s.user?.uid);
-  const isDm = useActsAsDm(campaign);
+  const isDm = uid === campaign.dmUid;
   const encounter = campaign.encounter ?? null;
   const now = useMinute();
   const ended = useEndedCombat(campaign.id);

@@ -1,8 +1,9 @@
 /**
  * An app admin manages a campaign they do not run, as on the classic hub (D29: the
  * admin overrides every campaign): the new campaign page asks one helper «does this
- * person act as the DM here?», and the DM's tools, hidden notes, table rules and
- * «Manage» follow it. A player still sees none of them.
+ * person act as the DM here?», and «Manage», the next session, hidden notes and table
+ * rules follow it. A player still sees none of them. (The fight stays the real DM's: the
+ * new fight's write core refuses anyone else, see dm-access.ts.)
  */
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
@@ -19,27 +20,10 @@ vi.mock("@/lib/firebase", () => ({
 vi.mock("@/features/campaigns/useCampaignNotesSubscription", () => ({
   useCampaignNotesSubscription: () => undefined,
 }));
-vi.mock("@/features/campaigns/useMemberCharacterDocs", () => ({
-  useMemberCharacterDocs: () => ({}),
-}));
-vi.mock("@/features/campaigns/usePartyCombatStates", () => ({
-  usePartyCombatStates: () => ({}),
-}));
-vi.mock("@/features/campaigns/effects-on-party", () => ({
-  useEffectsOnParty: () => () => [],
-}));
-vi.mock("@/features/campaigns/useSessionReports", () => ({
-  useSessionReports: () => ({ logs: [] }),
-}));
-vi.mock("@/domains/combat/ui/fight-moves", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@/domains/combat/ui/fight-moves")>()),
-  useEndedCombat: () => null,
-}));
 
 import { actsAsDm } from "@/domains/campaign/dm-access";
 import { Header } from "@/domains/campaign/ui/CampaignScreen";
 import { RulesTab } from "@/domains/campaign/ui/RulesTab";
-import { FightTab } from "@/domains/combat/ui/FightTab";
 import { NotesTab } from "@/domains/notes/ui/NotesTab";
 import { useCampaignStore } from "@/features/campaigns/campaignStore";
 import { useAuthStore } from "@/stores/authStore";
@@ -141,17 +125,5 @@ describe("an admin on a campaign they do not run", () => {
     signIn("player");
     render(<NotesTab campaign={campaign} onToast={vi.fn()} />);
     expect(screen.queryByText("The traitor")).toBeNull();
-  });
-
-  it("the DM's «Roll for the missing» is in the fight; a player does not get it", () => {
-    signIn("outsider", true);
-    const { unmount } = render(
-      <FightTab campaign={campaign} locale="en" onToast={vi.fn()} />
-    );
-    expect(screen.getByRole("button", { name: "Roll for the missing" })).toBeTruthy();
-    unmount();
-    signIn("player");
-    render(<FightTab campaign={campaign} locale="en" onToast={vi.fn()} />);
-    expect(screen.queryByRole("button", { name: "Roll for the missing" })).toBeNull();
   });
 });
