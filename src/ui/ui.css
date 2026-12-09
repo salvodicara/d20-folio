@@ -2219,6 +2219,11 @@
 .fui .f-tl-by {
   color: var(--muted);
 }
+/* a coin line's undo (the classic ledger's ✕): a 40 px target that keeps the line's height */
+.fui .f-tl > .f-tl-x {
+  flex: none;
+  margin: -8px -8px -8px -4px;
+}
 .fui .f-acts {
   display: flex;
   flex-wrap: wrap;
