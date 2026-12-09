@@ -2629,14 +2629,11 @@ export function evaluateGrants(
     sources.flatMap((src) => (src.label ? [[src.id, src.label] as const] : []))
   );
 
-  const flatDamageReductions: AggregatedGrants["flatDamageReductions"][number][] = [];
-
   // Movement (speeds fold through `lib/rules`)
 
   // Derived stats (AC bonus, HP per level, crit ranges, extra attack, attunement,
   // exhaustion recovery and ability floors/item bonuses fold through `lib/rules`)
   const acFormulas: AcFormula[] = [];
-  let mediumArmorDexCap: { cap: number; minDex: number } | null = null;
   let hpFlat = 0;
   const hpFlatParts: AggregatedGrants["hpFlatParts"][number][] = [];
   const startOfTurnRegen: AggregatedGrants["startOfTurnRegen"][number][] = [];
@@ -2853,17 +2850,11 @@ export function evaluateGrants(
         break;
 
       case "flat-damage-reduction":
-        // FLAT incoming-damage reduction (Heavy Armor Master's −PB on B/P/S
-        // while in Heavy armor). Recorded verbatim; the consumer resolves the
-        // "PB" sentinel + the wearing-state gate before the defenses rail
-        // renders it and before the RA-05 damage-intake math subtracts it.
-        flatDamageReductions.push({
-          damageTypes: g.damageTypes,
-          amount: g.amount,
-          trigger: g.trigger,
-          ...(g.condition ? { condition: g.condition } : {}),
-          sourceId,
-        });
+        // FLAT incoming-damage reduction (−PB on B/P/S while in Heavy armor), a
+        // clause in grant order with its source. The consumer resolves the "PB"
+        // sentinel + the wearing-state gate before the defenses rail renders it
+        // and before the RA-05 damage-intake math subtracts it.
+        pushClauses(g, gref, activeKey);
         break;
       // Damage clauses on rolls compile to roll rules (`lib/rules/roll-rules`).
       case "damage-die-reduction":
@@ -2927,17 +2918,10 @@ export function evaluateGrants(
           ...(activeKey === undefined ? {} : { activeKey }),
         });
         break;
-      case "medium-armor-dex-cap": {
-        // MAX cap wins; the lowest minDex among the winning caps gates it
-        // (most generous benefit). Default minDex 16 per Medium Armor Master.
-        const minDex = g.minDex ?? 16;
-        if (mediumArmorDexCap === null || g.cap > mediumArmorDexCap.cap) {
-          mediumArmorDexCap = { cap: g.cap, minDex };
-        } else if (g.cap === mediumArmorDexCap.cap && minDex < mediumArmorDexCap.minDex) {
-          mediumArmorDexCap = { cap: g.cap, minDex };
-        }
+      case "medium-armor-dex-cap":
+        // The MAX cap wins; the lowest minDex among the winning caps gates it.
+        pushClauses(g, gref, activeKey);
         break;
-      }
       case "hp-flat": {
         // Stays bespoke: the amount needs the activation's cast level or the engine
         // world's exact delta, and each contribution is attributed to its source.
@@ -3975,7 +3959,7 @@ export function evaluateGrants(
     damageSourceResistances: new Set(
       ruleFlagIds(values, "defense:resist-source:") as DamageSource[]
     ),
-    flatDamageReductions,
+    flatDamageReductions: clauses.flatDamageReductions,
     damageDieReductions: clauses.damageDieReductions,
     saveDamageRules: clauses.saveDamageRules,
     // Projections of the folded rules, kept until their readers move to `values`.
@@ -4008,7 +3992,7 @@ export function evaluateGrants(
     ),
     acBonusAbilities: abilityTerms(values, "ac:bonus"),
     acFormulas,
-    mediumArmorDexCap,
+    mediumArmorDexCap: clauses.mediumArmorDexCap,
     hpPerLevel: ruleNumber(values, "hp:per-level"),
     hpFlat,
     hpFlatParts,
