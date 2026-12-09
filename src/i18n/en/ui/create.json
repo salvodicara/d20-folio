@@ -206,8 +206,6 @@
       },
       "startLevel": "Starting level",
       "startLevelHelp": "Your group starts higher? Pick its level: the next steps ask what each level brings.",
-      "hpTitle": "Hit points",
-      "subclassTitle": "Subclass",
       "choices": {
         "intro": "Folio has picked what your class recommends. Change anything you like: each choice says what it does.",
         "pending": "Finish the choices to continue.",

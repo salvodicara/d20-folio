@@ -137,6 +137,6 @@ export function alignmentChoices(locale: Locale): { id: string; label: string }[
       id,
       label: t(`lore.alignments.${id}`),
     })),
-    { id: "", label: t("lore.alignmentNone") },
+    { id: "", label: t("common.none") },
   ];
 }

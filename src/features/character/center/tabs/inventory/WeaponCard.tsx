@@ -297,7 +297,7 @@ export const WeaponCard = memo(function WeaponCard({
                       onUpdateField(vm.idx, "enchantItemId", e.target.value || null)
                     }
                   >
-                    <option value="">{t("equipment.enchantNone")}</option>
+                    <option value="">{t("common.none")}</option>
                     {enchantOptions.map((o) => (
                       <option key={o.id} value={o.id}>
                         {o.label} ({formatModifier(o.bonus)})

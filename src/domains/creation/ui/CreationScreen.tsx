@@ -608,12 +608,12 @@ export function CreationScreen() {
                   {step >= LEVELS && LEVELS > 0 && levelled?.reached && (
                     <>
                       <div>
-                        <dt className="f-lbl">{t("create.screen.hpTitle")}</dt>
+                        <dt className="f-lbl">{t("play.hpTitle")}</dt>
                         <dd>{levelled.reached.character.hp.max}</dd>
                       </div>
                       {getClasses(levelled.reached.character)[0]?.subclassId && (
                         <div>
-                          <dt className="f-lbl">{t("create.screen.subclassTitle")}</dt>
+                          <dt className="f-lbl">{t("character.subclass")}</dt>
                           <dd>
                             {subclassName(
                               getClasses(levelled.reached.character)[0]?.subclassId ?? "",

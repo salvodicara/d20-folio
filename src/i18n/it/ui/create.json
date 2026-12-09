@@ -206,8 +206,6 @@
       },
       "startLevel": "Livello iniziale",
       "startLevelHelp": "Il tuo gruppo parte più in alto? Scegli il livello: i passi seguenti chiedono ciò che porta ogni livello.",
-      "hpTitle": "Punti ferita",
-      "subclassTitle": "Sottoclasse",
       "choices": {
         "intro": "Folio ha già scelto come consiglia la tua classe. Cambia ciò che vuoi: ogni scelta dice a cosa serve.",
         "pending": "Completa le scelte per continuare.",
