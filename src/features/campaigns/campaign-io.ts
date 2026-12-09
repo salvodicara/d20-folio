@@ -54,7 +54,7 @@ import { db } from "@/lib/firebase";
 // builds see a literal false there and drop the branch with its fixtures (a helper
 // function hid the literal from the optimizer). Tests keep the live, mockable binding.
 import { DEV_BYPASS_AUTH as DEV_BYPASS } from "@/lib/dev-bypass";
-import { removeCombatant, parseEncounterState } from "@/lib/play/encounter";
+import { removeCombatant, parseEncounterState, satOutIds } from "@/lib/play/encounter";
 import { replayEdits, type EncounterEdit } from "./encounter-edit-log";
 import { mayStepTurn, passTurn, turnBack } from "@/lib/play/encounter-lifecycle";
 import { diagnosticsLog } from "@/lib/diagnostics";
@@ -644,7 +644,12 @@ export async function advanceEncounterTurn(
     if (!mayStepTurn(encounter, caller)) return;
     // ENGINE-FIRST stepping: advancing off a rolled adversary fires the kernel's
     // complete-turn boundary and mirrors the expiries in the same value.
-    const stepped = stepEncounterTurn(encounter, campaignId, dir);
+    // A hero who sat the fight out is passed by (the classic's `encounterSkipped`).
+    const satOut = satOutIds(
+      encounter,
+      useCampaignStore.getState().campaign?.encounterSkipped
+    );
+    const stepped = stepEncounterTurn(encounter, campaignId, dir, satOut);
     const clock = steppedClock(encounter, dir, Date.now());
     const next = clock ? { ...stepped, clock } : stepped;
     useCampaignStore.getState().setEncounter(next);
@@ -690,7 +695,10 @@ export async function advanceEncounterTurn(
     // fields the `turnFieldsOnlyChanged` rules grant allows; only DM advances
     // (off a monster) carry the wider engine fields, on the unconstrained DM
     // branch.
-    const next = stepEncounterTurn(encounter, campaignId, dir);
+    // A hero who sat the fight out (the classic's `encounterSkipped`) is passed by.
+    const stored = snap.data() as Partial<CampaignDoc> | undefined;
+    const satOut = satOutIds(encounter, stored?.encounterSkipped);
+    const next = stepEncounterTurn(encounter, campaignId, dir, satOut);
     const clock = steppedClock(encounter, dir, Date.now());
     const engineFields: Record<string, unknown> = {
       // A lifecycle fight's clock: this turn starts now, and a pass begins the turns.

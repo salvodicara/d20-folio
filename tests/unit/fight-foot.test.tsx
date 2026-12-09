@@ -81,4 +81,28 @@ describe("the fight foot", () => {
       expect(kind("Roll initiative")).toBe("primary");
     }
   );
+
+  it.each([false, true])(
+    "the player's own «Sit out» is a rarer action: in the row, or behind «⋮» (phone: %s)",
+    (phone) => {
+      HTMLDialogElement.prototype.showModal = function (this: HTMLDialogElement) {
+        this.open = true;
+      };
+      const run = vi.fn();
+      render(
+        <FightFoot
+          phone={phone}
+          controls={{ ...none, pass: true, end: true }}
+          actions={actions()}
+          more={[{ key: "sitOut", label: "Sit out", run }]}
+        />
+      );
+      if (phone) {
+        expect(screen.queryByRole("button", { name: "Sit out" })).toBeNull();
+        fireEvent.click(screen.getByRole("button", { name: "More fight actions" }));
+      }
+      fireEvent.click(screen.getByRole("button", { name: "Sit out" }));
+      expect(run).toHaveBeenCalledOnce();
+    }
+  );
 });

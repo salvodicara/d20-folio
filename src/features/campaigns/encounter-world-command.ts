@@ -522,10 +522,12 @@ export function applyAdversaryHeal(
 export function stepEncounterTurn(
   encounter: EncounterState,
   campaignId: string,
-  dir: "next" | "prev"
+  dir: "next" | "prev",
+  /** The heroes who sat the fight out: the turn passes them by. */
+  satOut: ReadonlySet<string> = new Set()
 ): EncounterState {
-  if (dir === "prev") return prevTurn(encounter);
-  const stepped = advanceTurn(encounter);
+  if (dir === "prev") return prevTurn(encounter, satOut);
+  const stepped = advanceTurn(encounter, satOut);
   if (stepped === encounter) return encounter;
   const world = encounterWorldState(encounter, campaignId);
   if (!world || world.encounter?.phase !== "turns") return stepped;
