@@ -4,7 +4,13 @@
  * declarative choice through the normal picker. */
 import { FEATS_BY_ID } from "@/data/feats";
 import { deriveOriginFeats } from "@/lib/character-build";
-import { pendingSpellChoicesForFeat } from "@/lib/feat-spell-choices";
+import {
+  applySpellChoicePicks,
+  isSpellChoicesComplete,
+  pendingSpellChoicesForFeat,
+  type SpellChoicePicks,
+  type SpellChoiceSlot,
+} from "@/lib/feat-spell-choices";
 import type { CharacterData } from "@/types/character";
 
 export function incompleteFreeCastChoiceFeatIds(character: CharacterData): string[] {
@@ -46,4 +52,53 @@ export function incompleteFreeCastChoiceFeatIds(character: CharacterData): strin
       return present < required;
     });
   });
+}
+
+/** The spell choices a feat asks, for the repair prompt. */
+export function featSpellRepairSlots(featId: string): ReadonlyArray<SpellChoiceSlot> {
+  return pendingSpellChoicesForFeat(FEATS_BY_ID.get(featId) ?? {});
+}
+
+/**
+ * The spells the repair prompt cannot offer: the free-cast spells another source
+ * already gave. The feat's own ones (its source id, or one under it) stay offerable,
+ * so a half-made choice can be completed.
+ */
+export function featSpellRepairUnavailable(
+  spells: CharacterData["spells"],
+  slots: ReadonlyArray<SpellChoiceSlot>
+): Set<string> {
+  const ownSources = new Set(
+    slots.flatMap((slot) => (slot.freeCastSource ? [slot.freeCastSource.sourceId] : []))
+  );
+  return new Set(
+    spells.flatMap((spell) => {
+      if ("custom" in spell || !spell.freeCastSource) return [];
+      const sourceId = spell.freeCastSource.sourceId;
+      const belongsHere = [...ownSources].some(
+        (own) => sourceId === own || sourceId.startsWith(`${own}:`)
+      );
+      return belongsHere ? [] : [spell.srdId];
+    })
+  );
+}
+
+/**
+ * The character with the feat's spell choices made, each new spell naming the feat
+ * that granted it; null while a slot still lacks its picks.
+ */
+export function applyFeatSpellRepair<T extends { character: CharacterData }>(
+  doc: T,
+  featId: string,
+  picks: SpellChoicePicks
+): T | null {
+  const slots = featSpellRepairSlots(featId);
+  if (!isSpellChoicesComplete(slots, picks)) return null;
+  const spells = applySpellChoicePicks(
+    doc.character.spells,
+    picks,
+    slots.map((slot) => ({ ...slot, sourceId: featId })),
+    doc.character.abilityScores
+  );
+  return { ...doc, character: { ...doc.character, spells } };
 }
