@@ -14,6 +14,7 @@ import {
   skillFaceFloorFor,
   type CheckEntry,
 } from "@/domains/play/check-entry";
+import { PlayMovementDialog, PlayMovementSlot } from "@/domains/play/ui/PlayMovement";
 import { PlayCheck } from "@/domains/play/ui/PlayCheck";
 import { AfterHitNote } from "@/domains/play/ui/PlayAfterHit";
 import { useAfterHitStore } from "@/domains/play/after-hit-store";
@@ -810,6 +811,8 @@ function TurnStrip({
   const readonly = useSheetReadonly();
   const uid = useAuthStore((st) => st.user?.uid) ?? "";
   const [rolling, setRolling] = useState(false);
+  // «Movimento»: the movement spent by hand, from the strip's movement slot
+  const [moving, setMoving] = useState(false);
   const move = useFightMove((message, undo) =>
     useToastStore
       .getState()
@@ -863,8 +866,9 @@ function TurnStrip({
     const one = resolveConditionEffects([id], conditionFacts);
     return one.blockedSlots.size > 0 || one.speedZero;
   });
+  const mode = fight || (solo.active && !campaign) ? "combat" : "exploration";
   const slots = turnBarView({
-    mode: fight || (solo.active && !campaign) ? "combat" : "exploration",
+    mode,
     selected,
     budget,
     reaction: { used: reactionUsed },
@@ -902,8 +906,19 @@ function TurnStrip({
               data-spent={s.state === "spent" || undefined}
               data-blocked={s.state === "blocked" || undefined}
             >
-              <i aria-hidden="true" />
-              {slotLabel(s)}
+              {/* in a fight the movement is spent by hand, as the classic slider does */}
+              {s.kind === "move" && mode === "combat" && !readonly ? (
+                <PlayMovementSlot
+                  budgetFt={s.budget}
+                  locale={locale}
+                  onOpen={() => setMoving(true)}
+                />
+              ) : (
+                <>
+                  <i aria-hidden="true" />
+                  {slotLabel(s)}
+                </>
+              )}
             </li>
           ))}
         </ul>
@@ -920,6 +935,14 @@ function TurnStrip({
           </Button>
         )}
       </div>
+      {moving && mode === "combat" && !readonly && (
+        <PlayMovementDialog
+          budgetFt={speedFt}
+          speedZero={effects.speedZero}
+          locale={locale}
+          onClose={() => setMoving(false)}
+        />
+      )}
       {rolling && rollOffer && campaign && (
         <RollDialog
           bonus={rollOffer.bonus}
