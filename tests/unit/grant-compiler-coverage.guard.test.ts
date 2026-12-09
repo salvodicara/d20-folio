@@ -168,10 +168,6 @@ const NOT_COMPILED_YET = {
     "resource",
     "an extra one-use spell slot for a scope, with its own recovery",
   ],
-  "spell-damage-outcome": [
-    "rule",
-    "grammar: half damage on a miss or a save, a new spell-damage clause",
-  ],
   "spell-slot-tracker-recovery": [
     "resource",
     "spends a spell slot to regain uses of a tracker",

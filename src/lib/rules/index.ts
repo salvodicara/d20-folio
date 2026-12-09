@@ -507,6 +507,7 @@ export function compileGrant(grant: Grant): Rule[] | null {
     case "save-damage-rule":
     case "spell-damage-bonus":
     case "spell-damage-type-override":
+    case "spell-damage-outcome":
     case "component-waiver":
     case "form-casting":
     case "zero-hp-floor":

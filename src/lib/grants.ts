@@ -2657,7 +2657,6 @@ export function evaluateGrants(
   // Save, concentration, initiative and spell DC/attack bonuses fold through `lib/rules`.
   const damageRiders: AggregatedGrants["damageRiders"][number][] = [];
   const weaponDamageBonuses: AggregatedGrants["weaponDamageBonuses"][number][] = [];
-  const spellDamageOutcomes: SpellDamageOutcomeEntry[] = [];
   const cantripEffectRiders: CantripEffectRiderEntry[] = [];
   const weaponAttackCantrips: WeaponAttackCantripEntry[] = [];
 
@@ -3161,12 +3160,7 @@ export function evaluateGrants(
         break;
       }
       case "spell-damage-outcome":
-        spellDamageOutcomes.push({
-          scope: g.scope ?? "all",
-          cantripOnly: g.cantripOnly ?? false,
-          ...(g.damageOnMiss ? { damageOnMiss: g.damageOnMiss } : {}),
-          ...(g.damageOnSave ? { damageOnSave: g.damageOnSave } : {}),
-        });
+        pushClauses(g, gref, activeKey);
         break;
       // Migrated to the generic rules grammar (`rules/sheet-number-kinds`).
       case "unarmed-strike-damage-type-option":
@@ -4101,7 +4095,7 @@ export function evaluateGrants(
     damageRiders,
     weaponDamageBonuses,
     spellDamageBonuses: clauses.spellDamageBonuses,
-    spellDamageOutcomes,
+    spellDamageOutcomes: clauses.spellDamageOutcomes,
     healBonuses: clauses.healBonuses,
     selfHealOnOther: clauses.selfHealOnOther,
     maximizeSpellHealing: clauses.maximizeSpellHealing,
