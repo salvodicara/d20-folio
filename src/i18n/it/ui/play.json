@@ -151,7 +151,12 @@
       "spendLabel": "{{name}}: {{left}} su {{max}}. Tocca per spenderne uno",
       "spent": "{{name}}: {{left}} su {{max}}",
       "restoreLabel": "Recupera: {{name}}",
-      "restored": "{{name}}: {{left}} su {{max}} (+1)"
+      "restored": "{{name}}: {{left}} su {{max}} (+1)",
+      "manageSlots": "Gestisci slot",
+      "manageSlotsHelp": "Scegli quanti slot hai per ogni livello, se il master ne concede un numero diverso. Il valore calcolato segue i tuoi livelli di classe.",
+      "byHand": "impostato a mano",
+      "computedSlots": "Calcolato: {{value}}",
+      "slotsSaved": "Slot incantesimo aggiornati"
     },
     "unprepared": "non preparato",
     "spells": {

@@ -2728,6 +2728,34 @@
   font-size: var(--fs-sm);
   font-variant-numeric: tabular-nums;
 }
+/* a maximum set by hand («Gestisci slot»): the count in full ink with a pencil, as
+   D&D Beyond marks an overridden number */
+.fui .f-res-n[data-override] {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--strong);
+}
+.fui .f-res-n[data-override] > svg {
+  width: 12px;
+  height: 12px;
+}
+/* «Gestisci slot»: a level's name and its stepper on one line, the fixed-value note
+   and «Usa il calcolo» under them */
+.fui .f-slot-max {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 12px;
+}
+.fui .f-slot-max > .f-help {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  grid-column: 1 / -1;
+  margin: 0;
+}
 .fui .f-pips {
   display: flex;
   gap: 4px;

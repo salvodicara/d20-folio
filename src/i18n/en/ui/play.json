@@ -151,7 +151,12 @@
       "spendLabel": "{{name}}: {{left}} of {{max}}. Tap to spend one",
       "spent": "{{name}}: {{left}} of {{max}}",
       "restoreLabel": "Restore: {{name}}",
-      "restored": "{{name}}: {{left}} of {{max}} (+1)"
+      "restored": "{{name}}: {{left}} of {{max}} (+1)",
+      "manageSlots": "Manage slots",
+      "manageSlotsHelp": "Set how many slots of each level you have, if your DM allows a different number. The computed value follows your class levels.",
+      "byHand": "set by hand",
+      "computedSlots": "Computed: {{value}}",
+      "slotsSaved": "Spell slots updated"
     },
     "unprepared": "not prepared",
     "spells": {
