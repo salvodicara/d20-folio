@@ -518,6 +518,7 @@ export function compileGrant(grant: Grant): Rule[] | null {
     case "weapon-reach-bonus":
     case "cantrip-damage-bonus":
     case "cantrip-range-bonus":
+    case "weapon-attack-ability":
     case "heal-bonus":
     case "self-heal-on-other":
     case "maximize-spell-healing":
