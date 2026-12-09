@@ -21,10 +21,11 @@ import { buildItemResourceViewModels } from "@/lib/views/item-resource-view";
 import { useCharacterStore } from "@/stores/characterStore";
 import { registerUndoableToast } from "@/stores/undoStore";
 import type { CharacterDoc } from "@/types/character";
-import { Button, Panel } from "@/ui";
+import { Button, Icon, Panel } from "@/ui";
 
 import { PlayConversions } from "./PlayConversions";
 import { PlayProficiencies } from "./PlayFeatures";
+import { PlayManageSlots } from "./PlayManageSlots";
 import { PlayNumberPane } from "./PlayNumberPane";
 import { PlaySenses } from "./PlaySenses";
 
@@ -36,6 +37,8 @@ export function PlayLeft({ doc, locale }: { doc: CharacterDoc; locale: Locale })
   const view = playLeftView(doc, locale);
   const readonly = useSheetReadonly();
   const [skillOpen, setSkillOpen] = useState<string | null>(null);
+  const [slotsOpen, setSlotsOpen] = useState(false);
+  const hasSlots = view.resources.some((r) => r.row.kind === "spell-slot");
   const itemSpend = useItemResourceSpend();
   // in the reader's alphabet, as D&D Beyond lists them in each language
   const skills = view.skills
@@ -56,7 +59,22 @@ export function PlayLeft({ doc, locale }: { doc: CharacterDoc; locale: Locale })
   return (
     <div className="f-stack">
       {view.resources.length > 0 && (
-        <Panel color="res" title={t("character.hud.resources")}>
+        <Panel
+          color="res"
+          title={t("character.hud.resources")}
+          // D&D Beyond's spell-slot «Manage»: each level's maximum, set by hand
+          foot={
+            !readonly && hasSlots ? (
+              <Button
+                kind="quiet"
+                aria-haspopup="dialog"
+                onClick={() => setSlotsOpen(true)}
+              >
+                {t("play.res.manageSlots")}
+              </Button>
+            ) : undefined
+          }
+        >
           {view.resources.map((r) => {
             const body = (
               <>
@@ -68,7 +86,16 @@ export function PlayLeft({ doc, locale }: { doc: CharacterDoc; locale: Locale })
                     ))}
                   </span>
                 )}
-                <span className="f-res-n">{`${String(r.left)}/${String(r.max)}`}</span>
+                <span className="f-res-n" data-override={r.slotOverridden || undefined}>
+                  {`${String(r.left)}/${String(r.max)}`}
+                  {/* a maximum set by hand («Gestisci slot»), D&D Beyond's mark */}
+                  {r.slotOverridden && (
+                    <>
+                      <Icon name="u-edit" />
+                      <span className="f-sr">{t("play.res.byHand")}</span>
+                    </>
+                  )}
+                </span>
               </>
             );
             // A pool with something left spends one on a tap (prototype «Tocca per
@@ -278,6 +305,7 @@ export function PlayLeft({ doc, locale }: { doc: CharacterDoc; locale: Locale })
       <PlaySenses doc={doc} locale={locale} readonly={readonly} />
       {/* D&D Beyond's box under the skills; on a phone its own «Sezioni» tile */}
       <PlayProficiencies doc={doc} locale={locale} />
+      {slotsOpen && <PlayManageSlots doc={doc} onClose={() => setSlotsOpen(false)} />}
       {skillOpen && (
         <PlayNumberPane
           key={skillOpen}

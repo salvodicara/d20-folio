@@ -3,7 +3,9 @@
  * the engine's order (`resourcesView`) with what is left of it, and «Abilità», all 18
  * skills in the book's order with the proficient ones marked (D&D Beyond's skills box).
  */
+import { slotUsageKey } from "@/lib/cast-options";
 import type { Locale } from "@/lib/locale";
+import { deriveSpellSlots } from "@/lib/multiclass-slots";
 import { resourcesView, type ResourceRow } from "@/lib/views/resources-view";
 import {
   deriveSavesAndChecks,
@@ -20,6 +22,8 @@ export interface PlayResource {
   max: number;
   /** A spell slot can refill one spent use now (Font of Inspiration). */
   slotRecover?: boolean;
+  /** A spell slot level whose maximum the player set by hand («Manage slots»). */
+  slotOverridden?: boolean;
 }
 
 export interface PlaySkill {
@@ -54,13 +58,18 @@ export function playLeftView(doc: CharacterDoc, locale: Locale): PlayLeftView {
     })
   );
   const refillable = getSpellSlotTrackerRecovery(doc);
+  const overrides = doc.character.spellcasting?.slotMaxOverrides;
   return {
     resources: resourcesView(doc, locale)
       .map(pool)
       .map((r) =>
         r.row.kind === "class-resource" && refillable.has(r.id)
           ? { ...r, slotRecover: true }
-          : r
+          : r.row.kind === "spell-slot" &&
+              overrides?.[slotUsageKey({ level: r.row.level, pactMagic: r.row.pact })] !=
+                null
+            ? { ...r, slotOverridden: true }
+            : r
       ),
     skills,
   };
@@ -91,4 +100,44 @@ export function resourceRestore(
   if (r.row.kind === "class-resource")
     return { kind: "restore-tracker", trackerId: r.row.id, amount: 1 };
   return null;
+}
+
+/** One spell slot level in «Manage slots»: its maximum now, the class table's count
+ *  (null with no spellcasting config: homebrew slots have nothing to compute), and
+ *  whether the player set it by hand. */
+export interface SlotMaxRow {
+  level: number;
+  pact: boolean;
+  total: number;
+  computed: number | null;
+  overridden: boolean;
+}
+
+/** The slot levels whose maximum the player can set (D&D Beyond's spell-slot
+ *  «Manage»): every level the class table grants, so one set by hand can always come
+ *  back; a character with no spellcasting config lists its stored slots. */
+export function slotMaxRows(doc: CharacterDoc): SlotMaxRow[] {
+  const c = doc.character;
+  const sc = c.spellcasting;
+  const current = (level: number, pact: boolean) =>
+    c.spellSlots.find((s) => s.level === level && (s.pactMagic ?? false) === pact)?.total;
+  if (!sc)
+    return c.spellSlots.map((s) => ({
+      level: s.level,
+      pact: s.pactMagic === true,
+      total: s.total,
+      computed: null,
+      overridden: false,
+    }));
+  return deriveSpellSlots(c.classes).map((s) => {
+    const pact = s.pactMagic === true;
+    const own = sc.slotMaxOverrides?.[slotUsageKey(s)];
+    return {
+      level: s.level,
+      pact,
+      total: current(s.level, pact) ?? own ?? s.total,
+      computed: s.total,
+      overridden: own != null,
+    };
+  });
 }

@@ -74,7 +74,8 @@ Which build: rows assume a player who turned the new UI on in Settings. Two thin
 | Coins                                                                               | present |                                                                          |
 | Spells: add, custom, Wizard spellbook copy                                          | partial | Only for a prepared class caster; others cannot add any spell            |
 | Spells: prepare                                                                     | present |                                                                          |
-| Spells: remove, edit a custom spell, slot max override                              | missing |                                                                          |
+| Spells: slot max override                                                           | present |                                                                          |
+| Spells: remove, edit a custom spell                                                 | missing |                                                                          |
 | Spells: search                                                                      | partial | Filters only, no text search                                             |
 | Features: read, uses left, rules text; companions and summons                       | present |                                                                          |
 | Features: notes, homebrew add, re-pick, feat spell repair, search                   | missing |                                                                          |
