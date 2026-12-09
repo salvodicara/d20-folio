@@ -640,6 +640,37 @@ describe("roll rules: resistance penetration never makes a source count for stac
 });
 
 describe("roll rules: spell and cantrip damage and healing compile to clauses", () => {
+  it("a weapon reach bonus is a clause on the character's melee weapons", () => {
+    expect(
+      compileGrant({ type: "weapon-reach-bonus", appliesTo: "all-melee", bonusFt: 5 })
+    ).toEqual([
+      {
+        op: "clause",
+        target: "weapon:reach-bonus",
+        bonusFt: 5,
+        appliesTo: "all-melee",
+        extraMasteries: [],
+      },
+    ]);
+    const out = evaluateGrants([
+      source("giant-stature", [
+        {
+          type: "weapon-reach-bonus",
+          appliesTo: "heavy-or-versatile",
+          bonusFt: 5,
+          extraMasteries: ["push"],
+        },
+      ]),
+      source("homebrew", [
+        { type: "weapon-reach-bonus", appliesTo: "all-melee", bonusFt: 10 },
+      ]),
+    ]);
+    expect(out.weaponReachBonuses).toEqual([
+      { bonusFt: 5, appliesTo: "heavy-or-versatile", extraMasteries: ["push"] },
+      { bonusFt: 10, appliesTo: "all-melee", extraMasteries: [] },
+    ]);
+  });
+
   it("each spell modifier is a clause with the grant's defaults filled in", () => {
     expect(compileGrant({ type: "spell-damage-bonus", damageTypes: ["fire"] })).toEqual([
       {
