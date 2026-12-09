@@ -216,7 +216,13 @@
       "customAdd": "Add to inventory",
       "costEach": "{{cost}} each",
       "toHit": "To hit",
-      "untrained": "untrained"
+      "untrained": "untrained",
+      "searchInventory": "Search the inventory",
+      "noItemMatch": "No item matches.",
+      "payWithCoins": "Pay with coins",
+      "notes": "Your notes",
+      "damageDie": "Damage die",
+      "attackAbility": "Attack ability"
     },
     "tray": {
       "ifAtOrBelow": "With {{max}} Hit Points or fewer: {{then}}.",

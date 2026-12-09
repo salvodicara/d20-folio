@@ -115,6 +115,16 @@ export interface DieReductionClauseRule {
   oncePerTurn: boolean;
 }
 
+/** A flat amount (or the proficiency bonus) off the damage of a hit of these types. */
+export interface FlatReductionClauseRule {
+  op: "clause";
+  target: "roll:incoming-damage:flat-reduction";
+  damageTypes: readonly DamageType[];
+  amount: number | "PB";
+  trigger: "attack";
+  condition?: "wearing-heavy-armor";
+}
+
 /** A round-1 save-gated damage doubler note (shown, never applied). */
 export interface Round1DoubleClauseRule {
   op: "clause";
@@ -346,6 +356,7 @@ export type RollClauseRule =
   | ConcentrationProofClauseRule
   | DieModifierClauseRule
   | DieReductionClauseRule
+  | FlatReductionClauseRule
   | Round1DoubleClauseRule
   | SaveDamageClauseRule
   | HitDieFloorClauseRule;
@@ -366,6 +377,7 @@ type RollGrant = GrantOf<
   | "concentration-damage-proof"
   | "damage-die-modifier"
   | "damage-die-reduction"
+  | "flat-damage-reduction"
   | "damage-penetration"
   | "round1-damage-double"
   | "save-damage-rule"
@@ -492,6 +504,17 @@ export function compileRollGrant(
           dice: grant.dice,
           damageTypes: grant.damageTypes,
           oncePerTurn: grant.oncePerTurn ?? false,
+        },
+      ];
+    case "flat-damage-reduction":
+      return [
+        {
+          op: "clause",
+          target: "roll:incoming-damage:flat-reduction",
+          damageTypes: grant.damageTypes,
+          amount: grant.amount,
+          trigger: grant.trigger,
+          ...(grant.condition ? { condition: grant.condition } : {}),
         },
       ];
     case "damage-penetration":
@@ -843,6 +866,8 @@ export interface RollRows<Text> {
   concentrationDamageProof: ConcentrationProofRow[];
   damageDieModifiers: DieModifierRow[];
   damageDieReductions: DieReductionRow[];
+  /** The flat reductions of attack damage, each with its source, in grant order. */
+  flatDamageReductions: (Fields<FlatReductionClauseRule> & { sourceId: string })[];
   round1DamageDoubles: Round1DoubleRow[];
   saveDamageRules: SaveDamageRow[];
   /** The highest Hit Die floor (the first one on a tie); absent without one. */
@@ -922,6 +947,7 @@ export function rollRows<Text>(
     concentrationDamageProof: [],
     damageDieModifiers: [],
     damageDieReductions: [],
+    flatDamageReductions: [],
     round1DamageDoubles: [],
     saveDamageRules: [],
     spellDamageBonuses: [],
@@ -1021,6 +1047,11 @@ export function rollRows<Text>(
       rows.damageDieReductions.push({
         sourceId,
         ...fieldsOf(clause as DieReductionClauseRule),
+      });
+    else if (what === "flat-reduction")
+      rows.flatDamageReductions.push({
+        ...fieldsOf(clause as FlatReductionClauseRule),
+        sourceId,
       });
     else if (what === "round1-double")
       rows.round1DamageDoubles.push({

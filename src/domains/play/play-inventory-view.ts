@@ -18,6 +18,7 @@ import {
 } from "@/lib/attunement-guard";
 import { gearKey, selfFormRule } from "@/lib/polymorph";
 import type { Locale } from "@/lib/locale";
+import { matchesSearch } from "@/lib/search";
 import { localizeActions } from "@/lib/views/combat-action-view";
 import {
   buildInventoryViewModel,
@@ -45,12 +46,26 @@ export interface PlayItem {
    *  at hand and a torch is never worn, so neither has it. */
   equip?: { equipped: boolean };
   name: string;
+  /** The English name, so a search in either language finds it. */
+  searchEn: string;
   quantity: number;
   /** Pounds, for one. */
   weight: number;
   /** What one costs, in its own coin (the catalogue's list price, or a homebrew
    *  item's own); null when it has none. */
   cost: CostVM | null;
+  /** What selling ONE brings, in copper (half the list price, the classic's rule);
+   *  0 when it is not for sale (homebrew, a magic item, less than a copper). */
+  saleCp: number;
+  /** What the item pane's «Personalizza» edits, as stored (the classic card's edit
+   *  fields): the row's own notes; a homebrew row also its name, and a homebrew
+   *  weapon its damage die and attack ability. A catalogue row has no stored field
+   *  for those three. */
+  own: {
+    notes: string;
+    homebrew: boolean;
+    weapon?: { damageDie: string; attackStat: "STR" | "DEX" };
+  };
   /** A homebrew item's own notes, as written. */
   notes?: string;
   /** A catalogue item's own rules text (Markdown), for the item pane (#1479). */
@@ -176,9 +191,24 @@ export function playInventoryView(doc: CharacterDoc, locale: Locale): PlayInvent
     key: `w-${w.id}-${String(w.idx)}`,
     source: { list: "weapons", idx: w.idx },
     name: w.name,
+    searchEn: w.searchEn,
     quantity: w.quantity,
     weight: w.weight,
     cost: w.cost,
+    saleCp: w.saleCp,
+    own: {
+      notes: w.notes,
+      homebrew: w.isCustom,
+      ...(w.isCustom
+        ? {
+            weapon: {
+              // the classic editor's defaults for a row missing them
+              damageDie: w.rawDamageDie ?? "1d8",
+              attackStat: w.rawAttackStat ?? "STR",
+            },
+          }
+        : {}),
+    },
     line: {
       kind: "damage",
       dice: signedDice(w.damageDie, w.damageMod),
@@ -216,9 +246,12 @@ export function playInventoryView(doc: CharacterDoc, locale: Locale): PlayInvent
     source: { list: "equipment", idx: i.idx },
     ...(i.armorAc || i.wearable ? { equip: { equipped: i.equipped } } : {}),
     name: i.name,
+    searchEn: i.searchEn,
     quantity: i.quantity,
     weight: i.weight,
     cost: i.cost,
+    saleCp: i.saleCp,
+    own: { notes: i.notes, homebrew: i.isCustom },
     ...prose(i),
     ...(i.magicItemType
       ? { magic: { type: i.magicItemType, rarity: getMagicItem(i.id)?.rarity ?? null } }
@@ -263,6 +296,21 @@ export function playInventoryView(doc: CharacterDoc, locale: Locale): PlayInvent
       { kind: "pack" as const, items: pack },
     ].filter((g) => g.items.length > 0),
   };
+}
+
+/** The groups with only the items whose name (localized or English) matches the
+ *  search; a group left empty goes (D&D Beyond's filter box over the inventory). */
+export function filterInventoryGroups(
+  groups: PlayInventoryView["groups"],
+  query: string
+): PlayInventoryView["groups"] {
+  if (!query.trim()) return groups;
+  return groups
+    .map((g) => ({
+      ...g,
+      items: g.items.filter((i) => matchesSearch(query, i.name, i.searchEn)),
+    }))
+    .filter((g) => g.items.length > 0);
 }
 
 /** A homebrew item's text is its notes, as written; a catalogue item's is rules text. */
