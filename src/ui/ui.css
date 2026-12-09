@@ -4669,6 +4669,26 @@
   text-transform: none;
   color: var(--muted);
 }
+/* a companion's vitals are a button: tap them for damage, healing, the count (#1614) */
+.fui button.f-gh-hp {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  text-decoration: underline dotted;
+  text-underline-offset: 4px;
+}
+.fui button.f-gh-hp:hover {
+  color: var(--strong);
+  text-decoration-style: solid;
+}
+/* the number between a count's − and + */
+.fui .f-count {
+  min-width: 2ch;
+  font-size: var(--fs-lg);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
 .fui .f-spell-head {
   display: flex;
   flex-wrap: wrap;

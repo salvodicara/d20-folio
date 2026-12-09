@@ -13,6 +13,7 @@ import { useToastStore } from "@/stores/toastStore";
 
 const beast: PlayCompanion = {
   key: "primal-companion",
+  groupId: "primal-companion",
   name: "Bestia della Terra",
   spellId: null,
   hp: { current: 0, max: 20 },
