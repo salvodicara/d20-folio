@@ -14,7 +14,9 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 type Answer =
-  | { covered: string } // the new-UI module that covers it
+  // the new-UI module that covers it; `ownWay` names each engine module the classic
+  // prompt uses that the new UI deliberately replaces, and why
+  | { covered: string; ownWay?: Record<string, string> }
   | { partial: string; missing: string } // a mounted new-UI module covers part; what is not
   | { model: string; pending: string } // the headless model is ready; the control is not
   | { pending: string } // the owner of the new control still to build
@@ -23,8 +25,13 @@ type Answer =
 /** Component-level classic prompts, by function name. */
 const COMPONENTS: Record<string, Answer> = {
   AddDefensePicker: { covered: "src/domains/play/ui/PlayDefenses.tsx" },
-  BestiaryFormPicker: { covered: "src/domains/play/ui/PlayFormPicker.tsx" },
-  BestiarySummonPicker: { covered: "src/domains/play/ui/PlayCompanions.tsx" },
+  // a bestiary-pool form (Shapechange) opens the classic picker, lazily, from here
+  BestiaryFormPicker: { covered: "src/domains/play/ui/PlayPrompts.tsx" },
+  BestiarySummonPicker: {
+    partial: "src/domains/play/ui/PlayCompanions.tsx",
+    missing:
+      "choosing the bestiary creature of a bestiary-pick summon (Planar Ally, Planar Binding, Gate, Awaken)",
+  },
   ChoiceRePicker: {
     partial: "src/domains/play/ui/PlayRestSummary.tsx",
     missing:
@@ -40,7 +47,13 @@ const COMPONENTS: Record<string, Answer> = {
   HitReactionBanner: { covered: "src/domains/play/ui/PlayHitReaction.tsx" },
   HpEditPopover: { covered: "src/domains/play/ui/PlayHp.tsx" },
   ItemResourceRailRow: { covered: "src/domains/play/ui/PlayLeft.tsx" },
-  LogEntryRow: { covered: "src/domains/play/ui/PlayRight.tsx" },
+  LogEntryRow: {
+    covered: "src/domains/play/ui/PlayRight.tsx",
+    ownWay: {
+      "src/lib/action-log-style.ts":
+        "the new log draws its lines with the new UI's own type marks and time",
+    },
+  },
   OffListReactionRow: { covered: "src/domains/play/ui/PlayReactionExtras.tsx" },
   PipRow: { na: "the death-save gems, a display of the track" },
   PromptedBanner: {
@@ -211,19 +224,50 @@ function usersOnScreen(model: string, screen: string): string[] {
   );
 }
 
-function classicPromptNames(dir: string): Set<string> {
-  const names = new Set<string>();
+/** Every classic prompt component, by name, with the file that defines it. */
+function classicPrompts(dir: string): Map<string, string> {
+  const found = new Map<string, string>();
   for (const entry of readdirSync(dir)) {
     const path = join(dir, entry);
     if (statSync(path).isDirectory()) {
-      for (const n of classicPromptNames(path)) names.add(n);
+      for (const [n, f] of classicPrompts(path)) if (!found.has(n)) found.set(n, f);
     } else if (/\.tsx$/.test(entry) && !/\.(test|stories)\.tsx$/.test(entry)) {
       for (const m of readFileSync(path, "utf8").matchAll(PROMPT_FUNCTION)) {
-        if (m[1]) names.add(m[1]);
+        if (m[1] && !found.has(m[1])) found.set(m[1], path);
       }
     }
   }
-  return names;
+  return found;
+}
+
+function classicPromptNames(dir: string): Set<string> {
+  return new Set(classicPrompts(dir).keys());
+}
+
+const NAMED_IMPORT = /^import\s+(type\s+)?\{([^}]*)\}\s*from\s*["']([^"']+)["']/gm;
+const TOP_LEVEL = /^(?:export )?(?:async )?(?:function|const|class) /gm;
+
+/** The engine modules (src/lib, a domain's non-UI files) whose values the body of
+ *  component `name` in `file` uses: what it does, beyond how it looks. */
+function engineUsedBy(name: string, file: string): string[] {
+  const src = readFileSync(file, "utf8");
+  const start = src.search(new RegExp(`^(?:export )?function ${name}\\b`, "m"));
+  TOP_LEVEL.lastIndex = start + 1;
+  const next = TOP_LEVEL.exec(src);
+  const body = src.slice(start, next ? next.index : src.length);
+  const used = new Set<string>();
+  for (const m of src.matchAll(NAMED_IMPORT)) {
+    const mod = resolveImport(file, m[3] ?? "");
+    if (m[1] || !mod) continue;
+    if (!/^src\/lib\//.test(mod) && !/^src\/domains\/[^/]+\/(?!ui\/)/.test(mod)) continue;
+    const names = (m[2] ?? "")
+      .split(",")
+      .map((n) => n.trim())
+      .filter((n) => n && !n.startsWith("type "))
+      .map((n) => n.split(/\s+as\s+/).at(-1) ?? n);
+    if (names.some((n) => new RegExp(`\\b${n}\\b`).test(body))) used.add(mod);
+  }
+  return [...used];
 }
 
 describe("Play parity: every classic prompt has an answer on the new Play screen", () => {
@@ -265,6 +309,27 @@ describe("Play parity: every classic prompt has an answer on the new Play screen
           : []
     );
     expect(offScreen).toEqual([]);
+  });
+
+  // «Covered» means the new UI does what the prompt does, not just that some module
+  // is on screen (BestiarySummonPicker was listed as covered by the companions list,
+  // which could not pick a creature): the covering module reaches every engine
+  // module the classic prompt's body uses, or says which one it replaces and why.
+  it("each covering module reaches the engine its classic prompt uses", () => {
+    const where = classicPrompts("src/features/character");
+    const short = Object.entries(COMPONENTS).flatMap(([name, a]) => {
+      const file = where.get(name);
+      if (!("covered" in a) || !file) return [];
+      const reached = reachableFrom(a.covered);
+      const missing = engineUsedBy(name, file).filter(
+        (mod) => !reached.has(mod) && !(a.ownWay && mod in a.ownWay)
+      );
+      return missing.length > 0 ? [`${name}: ${missing.join(", ")}`] : [];
+    });
+    expect(
+      short,
+      "cover it for real, mark it partial with what is missing, or name it in ownWay"
+    ).toEqual([]);
   });
 
   // A «pending» row goes stale when a mounted control starts using its model: the
