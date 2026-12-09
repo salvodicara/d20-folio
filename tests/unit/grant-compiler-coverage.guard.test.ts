@@ -58,10 +58,6 @@ const NOT_COMPILED_YET = {
     "status",
     "an emanation that applies effects to creatures in a radius while it holds",
   ],
-  "cantrip-effect-rider": [
-    "rule",
-    "grammar: a fixed rider on a cantrip hit, a new roll clause",
-  ],
   "choice-ability-score": ["choice", "ability scores picked at creation or level-up"],
   "choice-cantrip": ["choice", "cantrips picked from a class list"],
   "choice-expertise": ["choice", "skills picked for Expertise"],
