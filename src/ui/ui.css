@@ -5128,6 +5128,129 @@
     gap: 16px;
   }
 }
+/* the row above the cards: search, the In play / Retired shelf, «Seleziona» */
+.fui .f-roster-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-bottom: 24px;
+}
+.fui .f-roster-tools:empty {
+  display: none;
+}
+.fui .f-roster-tools > .f-filters {
+  min-width: 0;
+}
+.fui .f-roster-nothing {
+  margin-bottom: 24px;
+}
+.fui .f-roster-nothing-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.fui .f-roster-select {
+  margin-left: auto;
+}
+/* selecting several (Google Drive): a card is a toggle with its check, the ⋮ steps aside */
+.fui .f-ccard[data-picked] .f-ccard-menu {
+  display: none;
+}
+.fui .f-ccard[data-picked="true"] {
+  border-color: var(--gold-line);
+  box-shadow: inset 0 0 0 1px var(--gold-line);
+}
+.fui .f-ccard-pick {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.fui .f-ccard-check {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  color: var(--panel);
+}
+.fui .f-ccard[data-picked="true"] .f-ccard-check {
+  border-color: var(--gold);
+  background: var(--gold);
+}
+.fui .f-roster:has(.f-roster-bar) {
+  padding-bottom: 120px;
+}
+.fui .f-roster-bar {
+  position: fixed;
+  z-index: 20;
+  left: 50%;
+  bottom: calc(24px + var(--pwa-banner-h, 0px) + var(--rescue-dock-h, 0px));
+  transform: translateX(-50%);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: 8px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r);
+  background: var(--panel);
+  box-shadow: 0 20px 60px var(--shade);
+}
+.fui .f-roster-bar-lead,
+.fui .f-roster-bar-acts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.fui .f-roster-bar-count {
+  min-width: 10ch;
+  font-weight: 600;
+  color: var(--strong);
+}
+/* phone: the full width at the bottom, the actions on their own row of equal buttons */
+@media (max-width: 640px) {
+  .fui .f-roster-bar {
+    inset: auto 0 calc(var(--pwa-banner-h, 0px) + var(--rescue-dock-h, 0px)) 0;
+    transform: none;
+    width: auto;
+    max-width: none;
+    padding: 8px 16px calc(12px + env(safe-area-inset-bottom));
+    border-width: 1px 0 0;
+    border-radius: var(--r-lg) var(--r-lg) 0 0;
+  }
+  .fui .f-roster-bar-lead,
+  .fui .f-roster-bar-acts {
+    width: 100%;
+  }
+  .fui .f-roster-bar-lead > .f-btn {
+    margin-left: auto;
+  }
+  .fui .f-roster-bar-acts {
+    flex-wrap: wrap;
+  }
+  /* equal shares of the row; four actions wrap onto two rows rather than overlap */
+  .fui .f-roster-bar-acts > .f-btn {
+    flex: 1 1 auto;
+    white-space: nowrap;
+  }
+  .fui .f-roster-tools > .f-srch {
+    width: 100%;
+  }
+  .fui .f-roster:has(.f-roster-bar) {
+    padding-bottom: 160px;
+  }
+}
 .fui .f-ccard {
   position: relative;
   /* its ⋮ menu hangs past the card's edge; the card has no band to clip */
