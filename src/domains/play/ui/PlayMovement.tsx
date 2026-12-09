@@ -1,6 +1,6 @@
 /**
  * The turn strip's movement, spent by hand (#1612). Pattern source: Foundry's and
- * Roll20's movement counters and Baldur's Gate 3's movement bar (what is left, spent a
+ * Roll20's movement counters and BG3's movement bar (what is left, spent a
  * square at a time), and our classic sheet's movement slider with its Difficult
  * Terrain ×2. The slot shows the feet left; a tap opens «Movimento»: what is left of
  * the turn's movement, a 5-ft step forward and back, and Difficult Terrain (each step
