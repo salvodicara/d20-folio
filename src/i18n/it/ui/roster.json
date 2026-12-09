@@ -93,6 +93,19 @@
     "deleteForever": "Elimina per sempre",
     "typeName": "Scrivi il nome per confermare",
     "emptyImportTitle": "Hai già una scheda?",
-    "emptyImportSub": "Importa un personaggio da un file di Folio."
+    "emptyImportSub": "Importa un personaggio da un file di Folio.",
+    "bringBack": "Riporta in gioco",
+    "shelfLabel": "Quali personaggi",
+    "inPlay": "In gioco",
+    "retiredShelf": "Ritirati",
+    "clearSearch": "Cancella la ricerca",
+    "otherShelfRetired_one": "Corrisponde {{count}} personaggio ritirato.",
+    "otherShelfRetired_other": "Corrispondono {{count}} personaggi ritirati.",
+    "otherShelfInPlay_one": "Corrisponde {{count}} personaggio in gioco.",
+    "otherShelfInPlay_other": "Corrispondono {{count}} personaggi in gioco.",
+    "showRetired": "Mostra i ritirati",
+    "showInPlay": "Mostra quelli in gioco",
+    "noneInPlayTitle": "Nessun personaggio in gioco",
+    "noneInPlayBlurb": "Tutti i personaggi qui sono ritirati. Li trovi in «Ritirati»: riportane uno in gioco."
   }
 }

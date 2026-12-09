@@ -6,8 +6,10 @@
  * - The item pane: what it is (its line, the weight, the cost, a homebrew item's
  *   notes), how many (a stepper that never
  *   goes below 1), on or off for armor and wearable items, attunement, and «Rimuovi»
- *   with its undo. A read-only sheet (a shared link, the DM's view) shows the details
- *   alone.
+ *   with its undo; a priced catalogue item also sells, one at a time, for half its
+ *   price (the classic's `sellItem`; BG3's trade shows the price on the button). A
+ *   read-only sheet (a shared link, the DM's view) shows the details alone.
+ * - «Personalizza» (D&D Beyond's Customize), on request: the classic card's edits.
  * - The coin pane: the total in gold, each coin with what it is worth, and one adjust
  *   row (a field per coin) that adds or takes in one move, undoable. A coin never
  *   goes below 0.
@@ -28,11 +30,14 @@ import {
   deleteItem,
   setItemQuantity,
   toggleEquipped,
+  updateItemField,
 } from "@/features/character/inventory-commands";
+import { sellItem } from "@/features/character/center/purchase-offer";
 import type { Locale } from "@/lib/locale";
+import { coinsText } from "@/lib/play/purchase";
 import type { WeaponChipVM } from "@/lib/views/weapon-facts-view";
 import { formatWeight } from "@/lib/utils";
-import { Button, Chip, Dialog, Field, Stepper } from "@/ui";
+import { Button, Chip, Dialog, Field, Stepper, TextArea } from "@/ui";
 
 import { PlayAttuneRow } from "./PlayAttune";
 
@@ -53,6 +58,7 @@ export function PlayItemPane({
   onClose: () => void;
 }) {
   const { t } = useTranslation();
+  const [customizing, setCustomizing] = useState(false);
   const { list, idx } = item.source;
   const { attack, line } = item;
   // D&D Beyond's subtitle under the name: «Wondrous item, uncommon (requires
@@ -157,16 +163,32 @@ export function PlayItemPane({
       closeLabel={t("common.close")}
       actions={
         readonly ? undefined : (
-          <Button
-            kind="quiet"
-            icon="u-delete"
-            onClick={() => {
-              deleteItem(list, idx, item.name, t);
-              onClose();
-            }}
-          >
-            {t("play.inv.removeItem")}
-          </Button>
+          <>
+            <Button
+              kind="quiet"
+              icon="u-delete"
+              onClick={() => {
+                deleteItem(list, idx, item.name, t);
+                onClose();
+              }}
+            >
+              {t("play.inv.removeItem")}
+            </Button>
+            {/* BG3's trade: the price on the button; one of a stack at a time */}
+            {item.saleCp > 0 && (
+              <Button
+                kind="ghost"
+                title={t("equipment.sellHint")}
+                onClick={() => {
+                  sellItem(list, idx, item.name, t);
+                  // the last one left the sheet: its row index is gone
+                  if (item.quantity <= 1) onClose();
+                }}
+              >
+                {t("equipment.sell", { price: coinsText(item.saleCp, t) })}
+              </Button>
+            )}
+          </>
         )
       }
     >
@@ -207,6 +229,18 @@ export function PlayItemPane({
           ) : (
             equipChip && <div className="f-chips">{equipChip}</div>
           ))}
+        {item.own.notes && !customizing && (
+          <p className="f-item-notes">{item.own.notes}</p>
+        )}
+        {/* D&D Beyond's «Customize»: the row's own name, numbers and notes, on request */}
+        {!readonly && (
+          <div className="f-chips">
+            <Chip expanded={customizing} onClick={() => setCustomizing(!customizing)}>
+              {t("common.customize")}
+            </Chip>
+          </div>
+        )}
+        {!readonly && customizing && <ItemCustomize item={item} />}
         {/* the rules text last, under the controls: a long magic item never pushes
             them off a phone */}
         {item.description && (
@@ -219,6 +253,63 @@ export function PlayItemPane({
         {item.notes && <p className="f-item-notes">{item.notes}</p>}
       </div>
     </Dialog>
+  );
+}
+
+/**
+ * The classic card's edit fields, written through the same `updateItemField` when a
+ * box loses focus: a homebrew row's name (emptied, it keeps the old one) and a
+ * homebrew weapon's damage die (emptied, 1d8) and attack ability; every row's notes.
+ */
+function ItemCustomize({ item }: { item: PlayItem }) {
+  const { t } = useTranslation();
+  const { list, idx } = item.source;
+  const { homebrew, weapon, notes } = item.own;
+  const write = (field: string, value: string) =>
+    updateItemField(list, idx, field, value);
+  return (
+    <div className="f-stack">
+      {homebrew && (
+        <Field
+          label={t("common.name")}
+          defaultValue={item.name}
+          autoComplete="off"
+          onBlur={(e) => write("name", e.target.value.trim() || item.name)}
+        />
+      )}
+      {weapon && (
+        <>
+          <Field
+            label={t("play.inv.damageDie")}
+            defaultValue={weapon.damageDie}
+            autoComplete="off"
+            placeholder="1d8"
+            onBlur={(e) => write("damageDie", e.target.value.trim() || "1d8")}
+          />
+          <div className="f-field">
+            <span className="f-lbl">{t("play.inv.attackAbility")}</span>
+            <div className="f-chips">
+              {(["STR", "DEX"] as const).map((ability) => (
+                <Chip
+                  key={ability}
+                  pressed={weapon.attackStat === ability}
+                  onClick={() => write("attackStat", ability)}
+                >
+                  {t(`abilities.${ability}`)}
+                </Chip>
+              ))}
+            </div>
+          </div>
+        </>
+      )}
+      <TextArea
+        label={t("play.inv.notes")}
+        defaultValue={notes}
+        placeholder={t("common.notesPlaceholder")}
+        rows={2}
+        onBlur={(e) => write("notes", e.target.value)}
+      />
+    </div>
   );
 }
 

@@ -7,7 +7,8 @@
     "groups": {
       "global": "Globali",
       "encounter": "Scontro (DM)",
-      "palette": "Riquadro comandi"
+      "palette": "Riquadro comandi",
+      "search": "Ricerca"
     },
     "rows": {
       "palette": "Apri o chiudi il riquadro comandi",
@@ -29,7 +30,8 @@
       "paletteEnds": "Vai al primo / ultimo",
       "paletteGo": "Apri il risultato selezionato",
       "paletteClose": "Chiudi il riquadro",
-      "compendiumClose": "Chiudi la voce aperta"
+      "compendiumClose": "Chiudi la voce aperta",
+      "search": "Apri la ricerca"
     }
   }
 }

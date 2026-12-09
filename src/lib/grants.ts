@@ -2634,7 +2634,6 @@ export function evaluateGrants(
   // Derived stats (AC bonus, HP per level, crit ranges, extra attack, attunement,
   // exhaustion recovery and ability floors/item bonuses fold through `lib/rules`)
   const acFormulas: AcFormula[] = [];
-  let mediumArmorDexCap: { cap: number; minDex: number } | null = null;
   let hpFlat = 0;
   const hpFlatParts: AggregatedGrants["hpFlatParts"][number][] = [];
   const startOfTurnRegen: AggregatedGrants["startOfTurnRegen"][number][] = [];
@@ -2919,17 +2918,10 @@ export function evaluateGrants(
           ...(activeKey === undefined ? {} : { activeKey }),
         });
         break;
-      case "medium-armor-dex-cap": {
-        // MAX cap wins; the lowest minDex among the winning caps gates it
-        // (most generous benefit). Default minDex 16 per Medium Armor Master.
-        const minDex = g.minDex ?? 16;
-        if (mediumArmorDexCap === null || g.cap > mediumArmorDexCap.cap) {
-          mediumArmorDexCap = { cap: g.cap, minDex };
-        } else if (g.cap === mediumArmorDexCap.cap && minDex < mediumArmorDexCap.minDex) {
-          mediumArmorDexCap = { cap: g.cap, minDex };
-        }
+      case "medium-armor-dex-cap":
+        // The MAX cap wins; the lowest minDex among the winning caps gates it.
+        pushClauses(g, gref, activeKey);
         break;
-      }
       case "hp-flat": {
         // Stays bespoke: the amount needs the activation's cast level or the engine
         // world's exact delta, and each contribution is attributed to its source.
@@ -4000,7 +3992,7 @@ export function evaluateGrants(
     ),
     acBonusAbilities: abilityTerms(values, "ac:bonus"),
     acFormulas,
-    mediumArmorDexCap,
+    mediumArmorDexCap: clauses.mediumArmorDexCap,
     hpPerLevel: ruleNumber(values, "hp:per-level"),
     hpFlat,
     hpFlatParts,

@@ -571,23 +571,29 @@ function Gains({
   );
 }
 
-/** One question: its options as an icon grid; spells carry an inspect card. */
-function Question({
+/**
+ * One question: its options as an icon grid; spells carry an inspect card. Creation
+ * above level 1 asks each level's questions with it too (`anchor` keeps one page's
+ * ids apart).
+ */
+export function Question({
   row,
   step,
   classId,
   locale,
   onToggle,
+  anchor = `lvl-${row.key}`,
 }: {
   row: AskRow;
   classId: string;
   step: LevelUpStep | undefined;
   locale: Locale;
   onToggle: (id: string) => void;
+  anchor?: string;
 }) {
   const { t } = useTranslation();
   return (
-    <section id={`lvl-${row.key}`} className="f-lvl-sec">
+    <section id={anchor} className="f-lvl-sec">
       <h2>
         {createElement(row.spell ? FolioBookIcon : FolioFeatIcon, {
           "aria-hidden": true,
