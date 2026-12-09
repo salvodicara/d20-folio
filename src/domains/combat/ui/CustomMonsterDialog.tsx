@@ -2,7 +2,8 @@
  * The DM's own monster on the new fight screen (the classic custom-monster form, in
  * short; D&D Beyond's encounter builder has a manual entry for the same): a name,
  * Armor Class, maximum HP, an optional Challenge Rating and notes, kept in the DM's
- * library so «Aggiungi mostri» lists it first. One «Salva».
+ * library so «Aggiungi mostri» lists it first. One «Salva». Its portrait is chosen and
+ * framed here too (the classic form's portrait, D&D Beyond's homebrew «Avatar»).
  */
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -15,21 +16,35 @@ import {
   customMonsterToForm,
   type CustomMonsterForm,
 } from "@/domains/combat/custom-monster-form";
+import {
+  NewMonsterPortrait,
+  SavedMonsterPortrait,
+  type DraftMonsterPortrait,
+} from "@/domains/combat/ui/MonsterPortraitField";
 import type { CustomMonster } from "@/types/campaign";
+import type { PortraitCrop } from "@/types/character";
 import { Button, Dialog, Field, TextArea } from "@/ui";
 
 export function CustomMonsterDialog({
   initial,
+  entryId,
   onSave,
   onClose,
 }: {
   /** The template being edited; absent for a new one. */
   initial?: CustomMonster;
-  onSave: (monster: CustomMonster) => void;
+  /** The edited template's library id: its portrait is written there at once. */
+  entryId?: string;
+  /** A new monster's chosen portrait comes along, to upload once it has an id. */
+  onSave: (
+    monster: CustomMonster,
+    portrait: { blob: Blob; crop: PortraitCrop } | null
+  ) => void;
   onClose: () => void;
 }) {
   const { t } = useTranslation();
   const [form, setForm] = useState<CustomMonsterForm>(() => customMonsterToForm(initial));
+  const [portrait, setPortrait] = useState<DraftMonsterPortrait | null>(null);
   const monster = customMonsterFromForm(form, initial);
   // «Salva» stays off until the form is whole; a wrong number says why under its field.
   const wrong = customMonsterFormErrors(form);
@@ -49,7 +64,7 @@ export function CustomMonsterDialog({
           disabled={!monster}
           onClick={() => {
             if (!monster) return;
-            onSave(monster);
+            onSave(monster, portrait);
             onClose();
           }}
         >
@@ -67,6 +82,11 @@ export function CustomMonsterDialog({
           onChange={(e) => set("name")(e.target.value)}
         />
       </div>
+      {initial && entryId ? (
+        <SavedMonsterPortrait entryId={entryId} monster={initial} />
+      ) : (
+        <NewMonsterPortrait name={form.name} value={portrait} onChange={setPortrait} />
+      )}
       <div className="f-ask f-two-fields">
         <Field
           label={t("stats.ac")}

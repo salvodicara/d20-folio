@@ -3,7 +3,8 @@
  * over the picture, the shape the classic flow stores (`bannerCrop`, a % rectangle), so
  * both screens read the same crop. The view is a zoom (1 to 3) and the frame's centre
  * in % of the picture; dragging moves the centre the other way. The round crest shows
- * the crop's focal point at its zoom.
+ * the crop's focal point at its zoom. A square frame (`aspect` 1) crops a portrait,
+ * the shape the classic portrait cropper stores.
  */
 import type { CSSProperties } from "react";
 
@@ -29,21 +30,25 @@ export interface CropView {
 export const clampZoom = (zoom: number): number =>
   Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, Number.isFinite(zoom) ? zoom : MIN_ZOOM));
 
-/** The frame's size in % of the picture at zoom 1: the largest 16:9 rectangle. */
-function fullFrame(image: ImageSize): { width: number; height: number } {
+/** The frame's size in % of the picture at zoom 1: the largest rectangle of the shape. */
+function fullFrame(image: ImageSize, aspect: number): { width: number; height: number } {
   const ratio = image.width / image.height;
-  return ratio > BANNER_ASPECT
-    ? { width: (BANNER_ASPECT / ratio) * 100, height: 100 }
-    : { width: 100, height: (ratio / BANNER_ASPECT) * 100 };
+  return ratio > aspect
+    ? { width: (aspect / ratio) * 100, height: 100 }
+    : { width: 100, height: (ratio / aspect) * 100 };
 }
 
 const clamp = (value: number, min: number, max: number): number =>
   Math.min(max, Math.max(min, value));
 
 /** The % rectangle the view frames, kept inside the picture. */
-export function cropFromView(image: ImageSize, view: CropView): PortraitCrop {
+export function cropFromView(
+  image: ImageSize,
+  view: CropView,
+  aspect = BANNER_ASPECT
+): PortraitCrop {
   const zoom = clampZoom(view.zoom);
-  const full = fullFrame(image);
+  const full = fullFrame(image, aspect);
   const width = full.width / zoom;
   const height = full.height / zoom;
   const x = clamp(view.centerX - width / 2, 0, 100 - width);
@@ -52,10 +57,14 @@ export function cropFromView(image: ImageSize, view: CropView): PortraitCrop {
 }
 
 /** The view a saved crop opens at (centred and un-zoomed without one). */
-export function viewFromCrop(image: ImageSize, crop: PortraitCrop | null): CropView {
+export function viewFromCrop(
+  image: ImageSize,
+  crop: PortraitCrop | null,
+  aspect = BANNER_ASPECT
+): CropView {
   const safe = normalizePortraitCrop(crop);
   if (!safe) return { zoom: 1, centerX: 50, centerY: 50 };
-  const full = fullFrame(image);
+  const full = fullFrame(image, aspect);
   return {
     zoom: clampZoom(full.width / safe.width),
     centerX: safe.x + safe.width / 2,
@@ -68,17 +77,22 @@ export function viewFromCrop(image: ImageSize, crop: PortraitCrop | null): CropV
 export function panView(
   image: ImageSize,
   view: CropView,
-  drag: { dx: number; dy: number; frameWidth: number }
+  drag: { dx: number; dy: number; frameWidth: number },
+  aspect = BANNER_ASPECT
 ): CropView {
-  const crop = cropFromView(image, view);
+  const crop = cropFromView(image, view, aspect);
   if (drag.frameWidth <= 0) return view;
   const perPxX = crop.width / drag.frameWidth;
-  const perPxY = crop.height / (drag.frameWidth / BANNER_ASPECT);
-  const next = cropFromView(image, {
-    ...view,
-    centerX: crop.x + crop.width / 2 - drag.dx * perPxX,
-    centerY: crop.y + crop.height / 2 - drag.dy * perPxY,
-  });
+  const perPxY = crop.height / (drag.frameWidth / aspect);
+  const next = cropFromView(
+    image,
+    {
+      ...view,
+      centerX: crop.x + crop.width / 2 - drag.dx * perPxX,
+      centerY: crop.y + crop.height / 2 - drag.dy * perPxY,
+    },
+    aspect
+  );
   return {
     zoom: view.zoom,
     centerX: next.x + next.width / 2,

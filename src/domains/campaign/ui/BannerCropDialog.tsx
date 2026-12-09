@@ -4,11 +4,14 @@
  * finger or the mouse), pinch or a wheel to zoom, a zoom slider, and a live preview of
  * the header's round crest. «Salva» hands back the % rectangle the classic flow stores;
  * «Annulla» keeps the picture as it was; a picture already set can be removed.
+ * `shape="portrait"` frames a square instead (a monster's portrait, the classic
+ * portrait cropper's shape), with no crest preview: the square is the result.
  */
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import {
+  BANNER_ASPECT,
   MAX_ZOOM,
   MIN_ZOOM,
   clampZoom,
@@ -30,6 +33,7 @@ export function BannerCropDialog({
   onSave,
   onCancel,
   onRemove,
+  shape = "banner",
 }: {
   src: string;
   initialCrop: PortraitCrop | null;
@@ -39,17 +43,21 @@ export function BannerCropDialog({
   onCancel: () => void;
   /** A picture already set: it can be removed. */
   onRemove?: () => void;
+  /** The frame: the campaign banner's 16:9, or a square portrait. */
+  shape?: "banner" | "portrait";
 }) {
   const { t } = useTranslation();
+  const banner = shape === "banner";
+  const aspect = banner ? BANNER_ASPECT : 1;
   const [size, setSize] = useState<ImageSize | null>(imageSize ?? null);
   const [view, setView] = useState<CropView | null>(
-    imageSize ? viewFromCrop(imageSize, initialCrop) : null
+    imageSize ? viewFromCrop(imageSize, initialCrop, aspect) : null
   );
   const frame = useRef<HTMLDivElement>(null);
   // The pointers on the frame: one drags, two pinch.
   const pointers = useRef(new Map<number, { x: number; y: number }>());
   const pinch = useRef<{ distance: number; zoom: number } | null>(null);
-  const crop = size && view ? cropFromView(size, view) : null;
+  const crop = size && view ? cropFromView(size, view, aspect) : null;
 
   const distance = () => {
     const [a, b] = [...pointers.current.values()];
@@ -62,7 +70,7 @@ export function BannerCropDialog({
       open
       onClose={onCancel}
       color="grp"
-      title={t("portrait.crop.banner.title")}
+      title={t(banner ? "portrait.crop.banner.title" : "portrait.crop.title")}
       closeLabel={t("common.close")}
       actions={
         <>
@@ -76,7 +84,7 @@ export function BannerCropDialog({
       <p className="f-quiet f-ask">{t("portrait.crop.subtitle")}</p>
       <div
         ref={frame}
-        className="f-bcrop"
+        className={banner ? "f-bcrop" : "f-bcrop f-bcrop-square"}
         onPointerDown={(e) => {
           e.currentTarget.setPointerCapture(e.pointerId);
           pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -96,11 +104,12 @@ export function BannerCropDialog({
           setView(
             (v) =>
               v &&
-              panView(size, v, {
-                dx: e.clientX - last.x,
-                dy: e.clientY - last.y,
-                frameWidth,
-              })
+              panView(
+                size,
+                v,
+                { dx: e.clientX - last.x, dy: e.clientY - last.y, frameWidth },
+                aspect
+              )
           );
         }}
         onPointerUp={(e) => {
@@ -123,7 +132,7 @@ export function BannerCropDialog({
             const img = e.currentTarget;
             const read = { width: img.naturalWidth, height: img.naturalHeight };
             setSize(read);
-            setView(viewFromCrop(read, initialCrop));
+            setView(viewFromCrop(read, initialCrop, aspect));
           }}
         />
       </div>
@@ -140,18 +149,20 @@ export function BannerCropDialog({
             onChange={(e) => zoomTo(Number(e.target.value))}
           />
         </label>
-        <div className="f-bcrop-prev">
-          <span
-            className="f-bcrop-preview"
-            role="img"
-            aria-label={t("campaignScreen.crestPreview")}
-          >
-            <img src={src} alt="" style={crestImageStyle(crop)} />
-          </span>
-          <span className="f-lbl" aria-hidden="true">
-            {t("campaignScreen.crestPreviewShort")}
-          </span>
-        </div>
+        {banner && (
+          <div className="f-bcrop-prev">
+            <span
+              className="f-bcrop-preview"
+              role="img"
+              aria-label={t("campaignScreen.crestPreview")}
+            >
+              <img src={src} alt="" style={crestImageStyle(crop)} />
+            </span>
+            <span className="f-lbl" aria-hidden="true">
+              {t("campaignScreen.crestPreviewShort")}
+            </span>
+          </div>
+        )}
       </div>
       {onRemove && (
         <div className="f-ask">

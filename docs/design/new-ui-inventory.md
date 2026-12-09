@@ -156,7 +156,7 @@ Which build: rows assume a player who turned the new UI on in Settings. Two thin
 | --------------------------------------------------------------- | ------- | -------------------------------- |
 | Create, delete (from the list), copy the invite                 | present |                                  |
 | Fight: rows 1–21 of `new-ui-dm-gap-map.md` (S1–S8)              | present |                                  |
-| Own monsters: new, edit, delete                                 | present | No portrait upload               |
+| Own monsters: new, edit, delete                                 | present | Portrait upload and crop (27b)   |
 | Party table, next session, the DM's own character (S9, S10)     | present |                                  |
 | Open a member's sheet                                           | present |                                  |
 | Rename, lock the invite, hand over the DM role, remove a member | missing | PR #1455                         |
