@@ -117,7 +117,12 @@ describe("playInitiativeRows — the face on a row", () => {
   it("a character's portrait from the fight rides on its row; art that is not a picture does not", () => {
     const out = playInitiativeRows(
       [
-        row({ ids: ["pc-a"], kind: "pc", name: "Lyra Voss", art: { url: "/p.webp" } }),
+        row({
+          ids: ["pc-a"],
+          kind: "pc",
+          name: "Lyra Voss",
+          art: { url: "/p.webp", crop: null },
+        }),
         row({
           ids: ["pc-b"],
           kind: "pc",

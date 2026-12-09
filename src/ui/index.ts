@@ -6,6 +6,7 @@ export { AppShell, PhoneBar, type ShellAction, type ShellLink } from "./AppShell
 export { usePageMenuActions, useShellMenu, type PageMenuAction } from "./shell-bar";
 export { Button } from "./Button";
 export { Chip } from "./Chip";
+export { CropImg } from "./CropImg";
 export { Choice } from "./Choice";
 export { Dialog } from "./Dialog";
 export { useTopDialog } from "./dialog-stack";

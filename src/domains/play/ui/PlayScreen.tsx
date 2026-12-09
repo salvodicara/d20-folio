@@ -38,6 +38,7 @@ import { NextAttackNotes } from "@/domains/combat/ui/NextAttackNote";
 import { PlaySpeciesChoices } from "@/domains/play/ui/PlaySpeciesChoices";
 import { playSpellsView } from "@/domains/play/play-spells-view";
 import { PlayRest } from "@/domains/play/ui/PlayRest";
+import { PlayShare } from "@/domains/play/ui/PlayShare";
 import { PlaySnapshots } from "@/domains/play/ui/PlaySnapshots";
 import { PlayTime } from "@/domains/play/ui/PlayTime";
 import { PlayRight } from "@/domains/play/ui/PlayRight";
@@ -98,10 +99,18 @@ type Section =
   | "resources"
   | "features"
   | "proficiencies"
+  | "bio"
   | "notes"
   | "fight";
 /** The sections the centre panel shows, each on its own tab. */
-const CENTRE_SECTIONS = ["actions", "spells", "inventory", "features", "notes"] as const;
+const CENTRE_SECTIONS = [
+  "actions",
+  "spells",
+  "inventory",
+  "features",
+  "bio",
+  "notes",
+] as const;
 type CentreSection = (typeof CENTRE_SECTIONS)[number];
 const isCentre = (id: Section): id is CentreSection =>
   (CENTRE_SECTIONS as readonly string[]).includes(id);
@@ -112,6 +121,7 @@ const SECTION_KEY: Record<Section, string> = {
   resources: "play.sections.resources",
   features: "play.sections.features",
   proficiencies: "play.sections.proficiencies",
+  bio: "character.tabs.bio",
   notes: "notes.combatRubric",
   fight: "play.sections.fight",
 };
@@ -123,6 +133,7 @@ const SECTION_ICON: Record<Section, IconName> = {
   // the character's own class crest when there is one (sectionIcon)
   features: "g-create",
   proficiencies: "g-combat",
+  bio: "g-compass",
   notes: "u-edit",
   fight: "g-journal",
 };
@@ -213,6 +224,7 @@ export function PlaySheet({
   // export): its saved copies, and the sheet as a PDF or a file
   const uid = useAuthStore((st) => st.user?.uid);
   const [snapshotsOpen, setSnapshotsOpen] = useState(false);
+  const [sharing, setSharing] = useState(false);
   const sheetExport = useSheetExport();
   const owner = !!doc && doc.id === characterId && !readonly && !!uid;
   // undo and redo past the toast (every editor's Edit menu, and ⌘Z / ⌘⇧Z), naming
@@ -279,6 +291,12 @@ export function PlaySheet({
             label: t("snapshots.title"),
             icon: "u-time" as const,
             onSelect: () => setSnapshotsOpen(true),
+          },
+          // D&D Beyond's sheet menu: share, beside the exports
+          {
+            label: t("common.share"),
+            icon: "u-link" as const,
+            onSelect: () => setSharing(true),
           },
           {
             label: t("roster.exportPdf"),
@@ -355,7 +373,8 @@ export function PlaySheet({
   const hasSpells = playSpellsView(doc, locale).groups.length > 0;
   // D&D Beyond's phone sections, in its order (#1472): actions, spells (a caster's),
   // inventory, resources and skills, features and traits, proficiencies and training,
-  // notes, then the fight and the session report (always there: a solo hero's report).
+  // the background (bio), notes, then the fight and the session report (always there:
+  // a solo hero's report).
   const sections: Section[] = [
     "actions",
     ...(hasSpells ? (["spells"] as const) : []),
@@ -363,6 +382,7 @@ export function PlaySheet({
     "resources",
     "features",
     "proficiencies",
+    "bio",
     "notes",
     "fight",
   ];
@@ -440,6 +460,7 @@ export function PlaySheet({
           {passing && (
             <PlayTime doc={doc} locale={locale} onClose={() => setPassing(false)} />
           )}
+          {uid && !readonly && sharing && <PlayShare onClose={() => setSharing(false)} />}
           {uid && !readonly && snapshotsOpen && (
             <PlaySnapshots
               uid={uid}
@@ -568,6 +589,7 @@ function PlayHeader({
             temp={view.hp.temp}
             size={tiny ? 86 : narrow ? 88 : 120}
             portrait={view.portraitUrl ?? undefined}
+            crop={view.portraitCrop}
             name={view.name}
             ornate
           />
