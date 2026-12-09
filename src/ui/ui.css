@@ -9573,3 +9573,10 @@
 .fui .f-portrait-ask {
   text-wrap: pretty;
 }
+
+/* Rules Reference (the situations row's dialog): each topic under the play list's
+   group heading, its rows close beneath it */
+.fui .f-rules-ref {
+  display: grid;
+  gap: 8px;
+}

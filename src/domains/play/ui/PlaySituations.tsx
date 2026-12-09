@@ -14,7 +14,8 @@
  *
  * After them, a state the player switches on by hand that no action lights (Studied
  * Attacks after a miss, Shadowy Form in dim light), as the classic rail's «Active
- * features» toggles; it stays until switched off or its own timer ends.
+ * features» toggles; it stays until switched off or its own timer ends. The row ends
+ * on the «Rules Reference» dialog (cover, mounted, underwater, travel pace).
  */
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -35,6 +36,7 @@ import { coverText, lightChipsView, situationChipsView } from "@/lib/views/track
 import { useCharacterStore } from "@/stores/characterStore";
 import { registerUndoableToast } from "@/stores/undoStore";
 import { Chip, Icon } from "@/ui";
+import { PlayRulesReference } from "./PlayRulesReference";
 
 export function PlaySituations() {
   const { t } = useTranslation();
@@ -194,6 +196,7 @@ export function PlaySituations() {
             {toggle.label}
           </Chip>
         ))}
+        <PlayRulesReference />
       </div>
       {litNotes.map((note) => (
         <p key={note} className="f-help">
