@@ -93,6 +93,13 @@
     "deleteForever": "Delete forever",
     "typeName": "Type the name to confirm",
     "emptyImportTitle": "Already have a sheet?",
-    "emptyImportSub": "Import a character from a Folio file."
+    "emptyImportSub": "Import a character from a Folio file.",
+    "bringBack": "Bring back into play",
+    "shelfLabel": "Which characters",
+    "inPlay": "In play",
+    "retiredShelf": "Retired",
+    "clearSearch": "Clear search",
+    "noneInPlayTitle": "No character in play",
+    "noneInPlayBlurb": "Every character here is retired. Find them under «Retired» and bring one back into play."
   }
 }

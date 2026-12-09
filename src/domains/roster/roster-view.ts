@@ -84,3 +84,14 @@ export function rosterCards(
       return card;
     });
 }
+
+/** The two shelves of the list: the characters in play (the fallen too) and the retired. */
+export type RosterShelf = "play" | "retired";
+
+/** The cards on one shelf: the retired show only when the player asks for them. */
+export function shelfCards(
+  cards: ReadonlyArray<RosterCard>,
+  shelf: RosterShelf
+): RosterCard[] {
+  return cards.filter((c) => (c.state === "retired") === (shelf === "retired"));
+}

@@ -9,8 +9,16 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { useTranslation } from "react-i18next";
 
-import { rosterCards, type RosterCard } from "@/domains/roster/roster-view";
+import {
+  rosterCards,
+  shelfCards,
+  type RosterCard,
+  type RosterShelf,
+} from "@/domains/roster/roster-view";
+import { RetireItem } from "@/domains/roster/ui/RetireItem";
 import { RosterLoadError } from "@/domains/roster/ui/RosterLoadError";
+import { RosterNothing } from "@/domains/roster/ui/RosterNothing";
+import { RosterTools } from "@/domains/roster/ui/RosterTools";
 import { deleteCharacterAndDetach } from "@/features/roster/delete-character";
 import { ImportCharacterHost } from "@/features/roster/ImportCharacterHost";
 import { triggerCharacterImport } from "@/features/roster/import-trigger";
@@ -58,6 +66,12 @@ export function RosterScreen() {
     [characters, campaignOf, locale, now]
   );
   const docs = useMemo(() => new Map(characters.map((c) => [c.id, c])), [characters]);
+  // The retired wait on their own shelf; the last one brought back returns the player
+  // to the characters in play.
+  const [pickedShelf, setShelf] = useState<RosterShelf>("play");
+  const retiredCount = cards.filter((c) => c.state === "retired").length;
+  const shelf = retiredCount > 0 ? pickedShelf : "play";
+  const shown = useMemo(() => shelfCards(cards, shelf), [cards, shelf]);
   const create = () => void navigate("/characters/new");
   const [deleting, setDeleting] = useState<{ id: string; name: string } | null>(null);
   return (
@@ -80,6 +94,12 @@ export function RosterScreen() {
             </Button>
           </div>
         </header>
+        {!loading && !error && cards.length > 0 && (
+          <>
+            <RosterTools shelf={shelf} onShelf={setShelf} retiredCount={retiredCount} />
+            {shown.length === 0 && <RosterNothing />}
+          </>
+        )}
         {!loading && error ? (
           // a reload gives a fresh Firestore instance, as on the classic roster
           <RosterLoadError onRetry={() => window.location.reload()} />
@@ -89,7 +109,7 @@ export function RosterScreen() {
           </section>
         ) : (
           <div className="f-roster-grid">
-            {cards.map((card) => {
+            {shown.map((card) => {
               const doc = docs.get(card.id);
               return doc ? (
                 <CharacterCard
@@ -298,6 +318,13 @@ function CharacterCard({
               <Icon name="u-export" />
               {t("roster.exportFile")}
             </button>
+            <RetireItem
+              state={card.state}
+              onPick={(retire) => {
+                setMenu(false);
+                void (retire ? actions.retire() : actions.restore());
+              }}
+            />
             <hr />
             <button
               type="button"

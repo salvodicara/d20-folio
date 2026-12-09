@@ -5124,6 +5124,23 @@
     gap: 16px;
   }
 }
+/* the row above the cards: search, the In play / Retired shelf, «Seleziona» */
+.fui .f-roster-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-bottom: 24px;
+}
+.fui .f-roster-tools:empty {
+  display: none;
+}
+.fui .f-roster-tools > .f-filters {
+  min-width: 0;
+}
+.fui .f-roster-nothing {
+  margin-bottom: 24px;
+}
 .fui .f-ccard {
   position: relative;
   /* its ⋮ menu hangs past the card's edge; the card has no band to clip */
