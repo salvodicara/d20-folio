@@ -26,6 +26,17 @@ async function spills(page: Page, scope: string) {
     scope,
     { timeout: 90_000 }
   );
+  // A decoded image still waits invisible at 1×1 px until React's `onLoad` swaps it in
+  // (`Art`'s `data-loading`); measure only once every decoded one has been swapped in,
+  // or a slow CI frame reads the placeholder as a spill (Verify 48190318096).
+  await page.waitForFunction(
+    (s) =>
+      [...document.querySelectorAll<HTMLImageElement>(`${s} .f-act-slot img`)].every(
+        (i) => !(i.complete && i.naturalWidth > 0) || !i.hasAttribute("data-loading")
+      ),
+    scope,
+    { timeout: 30_000 }
+  );
   return page.evaluate((s) => {
     const out: string[] = [];
     for (const img of document.querySelectorAll<HTMLImageElement>(
