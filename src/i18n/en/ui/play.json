@@ -619,6 +619,14 @@
         "languages": "Add a language"
       },
       "toast": "Proficiencies updated: {{name}}"
+    },
+    "xp": {
+      "total": "Total XP",
+      "nextHelp": "The next level at {{next}} XP",
+      "milestone": "Level by milestone",
+      "savedToast": "XP: {{xp}}",
+      "milestoneToast": "Levelling by milestone",
+      "invalid": "A whole number from 0"
     }
   }
 }

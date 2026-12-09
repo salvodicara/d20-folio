@@ -84,7 +84,7 @@ Which build: rows assume a player who turned the new UI on in Settings. Two thin
 | Bio: portrait, story, personality, appearance, alignment, player name, quote        | missing |                                                                          |
 | Build edits (species, class, subclass, background) outside level-up                 | missing |                                                                          |
 | Character name                                                                      | missing | Cannot rename                                                            |
-| XP                                                                                  | missing | Read only for the «level up ready» cue                                   |
+| XP                                                                                  | present |                                                                          |
 | Level-up entry                                                                      | present |                                                                          |
 | Personal notes post-it                                                              | missing |                                                                          |
 | Undo                                                                                | partial | Toast undo only; no redo, no ⌘Z / ⌘⇧Z                                    |
