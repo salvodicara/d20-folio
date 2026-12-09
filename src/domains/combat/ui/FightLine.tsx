@@ -132,7 +132,7 @@ export function FightLine({
         {(action || (row.satOut && onRejoin)) && (
           <div className="f-fight-act">
             {row.satOut && onRejoin && (
-              <Button kind="ghost" onClick={onRejoin}>
+              <Button kind="quiet" icon="u-back" onClick={onRejoin}>
                 {t("fight.rejoin")}
               </Button>
             )}
