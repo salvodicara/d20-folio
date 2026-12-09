@@ -159,3 +159,60 @@ export function addCustomFeatureUndoable(
     { turnScoped: false }
   );
 }
+
+/** Save an edited homebrew feature over its stored row, found by its stable
+ *  `instanceId`, and mirror it into its library entry: the classic «Edit feature»
+ *  write, shared by both sheets. False when the row is gone or the sheet is read-only. */
+export function editCustomFeature(feature: CustomFeature): boolean {
+  const store = useCharacterStore.getState();
+  const doc = store.character;
+  if (!doc || store.readonly) return false;
+  const idx = doc.character.features.findIndex(
+    (f) => "custom" in f && f.instanceId === feature.instanceId
+  );
+  if (idx < 0) return false;
+  const nextData = {
+    ...doc.character,
+    features: doc.character.features.map((f, i) => (i === idx ? feature : f)),
+  };
+  store.setCharacter({ ...doc, character: nextData });
+  useLibraryStore.getState().syncFromCharacter(nextData, "feature", feature.instanceId);
+  return true;
+}
+
+/** The Play screen's remove of a homebrew feature, with the 5 s undo that puts it
+ *  back where it stood: the classic Features tab's bin. The library keeps its
+ *  template, as the classic's delete does. */
+export function removeCustomFeatureUndoable(instanceId: string, message: string): void {
+  registerUndoableToast(
+    { message },
+    () => {
+      const store = useCharacterStore.getState();
+      const cur = store.character;
+      if (!cur || store.readonly) return null;
+      const idx = cur.character.features.findIndex(
+        (f) => "custom" in f && f.instanceId === instanceId
+      );
+      const removed = cur.character.features[idx];
+      if (idx < 0 || !removed) return null;
+      store.setCharacter({
+        ...cur,
+        character: {
+          ...cur.character,
+          features: cur.character.features.filter((_, i) => i !== idx),
+        },
+      });
+      return () => {
+        const now = useCharacterStore.getState().character;
+        if (!now) return;
+        const restored = [...now.character.features];
+        restored.splice(idx, 0, removed);
+        useCharacterStore.getState().setCharacter({
+          ...now,
+          character: { ...now.character, features: restored },
+        });
+      };
+    },
+    { turnScoped: false }
+  );
+}
