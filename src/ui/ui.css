@@ -5517,6 +5517,16 @@
 .fui .f-tile:hover {
   border-color: var(--line-strong);
 }
+/* the «Crea un personaggio» tile at the character cap: no way in, the reason below */
+.fui .f-tile[aria-disabled="true"] {
+  cursor: default;
+}
+.fui .f-tile[aria-disabled="true"]:hover {
+  border-color: var(--orn-line);
+}
+.fui .f-tile[aria-disabled="true"] > .f-ic {
+  color: var(--disabled-text);
+}
 .fui .f-tile > .f-ic {
   width: 48px;
   height: 48px;
