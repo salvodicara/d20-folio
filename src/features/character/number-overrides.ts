@@ -19,6 +19,7 @@ import {
   aggregateCharacterGrants,
   computeCharacterAC,
   deriveMaxHp,
+  withConScore,
   withMaxHpEdit,
   withoutMaxHpBonus,
 } from "@/lib/aggregate-character";
@@ -153,12 +154,45 @@ export function setNumberOverride(
   value: number | null,
   message: string
 ): void {
-  const state = useCharacterStore.getState();
-  const doc = state.character;
-  if (!doc || state.readonly) return;
-  const patch = overridePatch(doc, key, value);
+  const doc = useCharacterStore.getState().character;
+  if (!doc) return;
+  patchUndoable(doc.character, overridePatch(doc, key, value), message);
+}
+
+/**
+ * An ability's BASE score (#1607): the stored score before species, feat and item
+ * bonuses, which the total then follows. A CON change re-derives the max HP across
+ * every level (RA-22, 2024 RAW). The classic sheet's edit-mode score field writes
+ * this same patch.
+ */
+export function baseScorePatch(
+  c: CharacterData,
+  ability: AbilityCode,
+  score: number
+): Partial<CharacterData> {
+  if (ability === "CON") {
+    const next = withConScore(c, score);
+    return { abilityScores: next.abilityScores, hp: next.hp };
+  }
+  return { abilityScores: { ...c.abilityScores, [ability]: score } };
+}
+
+/** Set an ability's base score, with the 5 s undo. Inert on a read-only sheet. */
+export function setBaseScore(ability: AbilityCode, score: number, message: string): void {
+  const doc = useCharacterStore.getState().character;
+  if (!doc) return;
+  patchUndoable(doc.character, baseScorePatch(doc.character, ability, score), message);
+}
+
+/** Write `patch` with an undo toast that puts back exactly the fields it changed. */
+function patchUndoable(
+  c: CharacterData,
+  patch: Partial<CharacterData>,
+  message: string
+): void {
+  if (useCharacterStore.getState().readonly) return;
   const before = Object.fromEntries(
-    Object.keys(patch).map((k) => [k, doc.character[k as keyof CharacterData]])
+    Object.keys(patch).map((k) => [k, c[k as keyof CharacterData]])
   ) as Partial<CharacterData>;
   registerUndoableToast(
     { message },

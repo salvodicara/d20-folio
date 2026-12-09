@@ -45,11 +45,10 @@ import { GlossaryTip } from "@/components/shared/GlossaryTip";
 import { useLocale } from "@/hooks/useLocale";
 import { useSheetReadonly } from "@/hooks/useSheetReadonly";
 import { localeDistance } from "@/lib/utils";
-import { withConScore } from "@/lib/aggregate-character";
+import { baseScorePatch } from "@/features/character/number-overrides";
 import { RailSection } from "../RailSection";
 import { patchCharacter } from "../patch-character";
 import type { AbilityCode } from "@/data/types";
-import type { CharacterData } from "@/types/character";
 import { vitalExhaustion } from "@/lib/character-vitals";
 
 type SkillProficiency = "proficient" | "expertise" | "halfProficiency";
@@ -385,19 +384,10 @@ export function LeftHud() {
                   value={charData.abilityScores[code]}
                   min={1}
                   max={30}
-                  onChange={(v) => {
-                    // RA-22 — a CON change re-derives max HP across every level (2024
-                    // RAW, both ways); the max-HP inputs carry over (#1315).
-                    if (code === "CON") {
-                      const next = withConScore(charData, v);
-                      patchCharacter({ abilityScores: next.abilityScores, hp: next.hp });
-                      return;
-                    }
-                    const patch: Partial<CharacterData> = {
-                      abilityScores: { ...charData.abilityScores, [code]: v },
-                    };
-                    patchCharacter(patch);
-                  }}
+                  // RA-22 — a CON change re-derives max HP across every level (2024
+                  // RAW, both ways); the max-HP inputs carry over (#1315). The new
+                  // sheet's ability pane writes the same patch (`baseScorePatch`).
+                  onChange={(v) => patchCharacter(baseScorePatch(charData, code, v))}
                   ariaLabel={t(`abilities.${code}`)}
                 />
               </li>
