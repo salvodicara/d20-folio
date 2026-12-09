@@ -687,15 +687,13 @@ function PlayHeader({
             label={t("character.speed")}
             onOpen={() => setNumberOpen({ kind: "speed" })}
           />
-          {/* The phone's band keeps D&D Beyond's three: CA, Initiative, Speed. */}
-          {!narrow && (
-            <StatBadge
-              shape="hex"
-              value={signed(view.numbers.proficiency)}
-              label={t("play.proficiency")}
-              onOpen={() => setNumberOpen({ kind: "proficiency" })}
-            />
-          )}
+          {/* D&D Beyond's mobile sheet keeps the Proficiency Bonus in its top strip too. */}
+          <StatBadge
+            shape="hex"
+            value={signed(view.numbers.proficiency)}
+            label={t("play.proficiency")}
+            onOpen={() => setNumberOpen({ kind: "proficiency" })}
+          />
         </div>
         {/* The Hit Points open «Danni e cure» (a read-only sheet only shows them). */}
         {readonly ? (

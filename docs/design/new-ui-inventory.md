@@ -42,7 +42,7 @@ Which build: rows assume a player who turned the new UI on in Settings. Two thin
 | 22  | An admin cannot manage a campaign they do not run (DM tools, hidden notes, rules)                                                                                | Campaign | existing    |
 | 23  | Combat header tools: cover, initiative advantage override, max-HP reduction, falling                                                                             | Sheet    | existing    |
 | 24  | Free-plan cap (20 characters) is neither enforced nor explained in the new UI                                                                                    | Roster   | existing    |
-| 25  | On a phone the proficiency bonus is not shown and its pane cannot be opened                                                                                      | Sheet    | existing    |
+| 25  | ~~On a phone the proficiency bonus is not shown and its pane cannot be opened~~ closed 12-09                                                                     | Sheet    | existing    |
 | 26  | Settings: no theme choice, no «Segnala un problema» outside crash screens, no shortcuts sheet                                                                    | Settings | existing    |
 | 27  | Smaller: treasury undo only from the toast; DM's own-monster portrait; roster creatures (gap map row 22); death-save pips by hand; versatile damage; action pins | various  | existing    |
 
@@ -59,7 +59,7 @@ Which build: rows assume a player who turned the new UI on in Settings. Two thin
 | Cover; initiative advantage override                                                | partial | Cover is a situation chip; no initiative advantage override              |
 | Wish follow-up                                                                      | present |                                                                          |
 | Number panes: AC, initiative, speed, HP max, saves, skills, passives                | present |                                                                          |
-| Proficiency bonus pane                                                              | partial | Not shown on a phone (≤800 px)                                           |
+| Proficiency bonus pane                                                              | present |                                                                          |
 | Abilities                                                                           | partial | A fixed override only; the base score cannot be edited                   |
 | Skill and save proficiency dots                                                     | missing |                                                                          |
 | Senses                                                                              | partial | Shown; ranges cannot be edited                                           |
