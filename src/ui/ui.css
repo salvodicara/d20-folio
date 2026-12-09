@@ -2517,6 +2517,22 @@
 .fui .f-ab-parts b {
   color: var(--strong);
 }
+/* recorded rolls (#1615): one field per use left, its «Use» beside it */
+.fui .f-rolls {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.fui .f-rolls > li {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+.fui .f-rolls > li > .f-field {
+  flex: 1;
+}
 /* on a phone the label sits under the number, the save under the label */
 @media (max-width: 800px) {
   .fui .f-sheet .f-ab-save {

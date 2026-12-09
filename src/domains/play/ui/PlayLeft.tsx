@@ -28,6 +28,7 @@ import { PlayProficiencies } from "./PlayFeatures";
 import { PlayManageSlots } from "./PlayManageSlots";
 import { PlayNumberPane } from "./PlayNumberPane";
 import { PlaySenses } from "./PlaySenses";
+import { PlayTrackerRolls } from "./PlayTrackerRolls";
 
 const MAX_PIPS = 8;
 const signed = (n: number) => (n >= 0 ? `+${String(n)}` : `−${String(Math.abs(n))}`);
@@ -38,6 +39,8 @@ export function PlayLeft({ doc, locale }: { doc: CharacterDoc; locale: Locale })
   const readonly = useSheetReadonly();
   const [skillOpen, setSkillOpen] = useState<string | null>(null);
   const [slotsOpen, setSlotsOpen] = useState(false);
+  /** The recorded-roll pool whose rolls are open. */
+  const [rollsOpen, setRollsOpen] = useState<string | null>(null);
   const hasSlots = view.resources.some((r) => r.row.kind === "spell-slot");
   const itemSpend = useItemResourceSpend();
   // in the reader's alphabet, as D&D Beyond lists them in each language
@@ -76,10 +79,12 @@ export function PlayLeft({ doc, locale }: { doc: CharacterDoc; locale: Locale })
           }
         >
           {view.resources.map((r) => {
+            // an item's charges not rolled yet: the first tap asks for the roll
+            const needsRoll = r.row.kind === "item-charges" && r.row.current === null;
             const body = (
               <>
                 <span className="f-res-t">{label(r)}</span>
-                {r.max <= MAX_PIPS && (
+                {!needsRoll && r.max <= MAX_PIPS && (
                   <span className="f-pips" aria-hidden="true">
                     {Array.from({ length: r.max }, (_, i) => (
                       <i key={i} data-on={i < r.left || undefined} />
@@ -87,7 +92,9 @@ export function PlayLeft({ doc, locale }: { doc: CharacterDoc; locale: Locale })
                   </span>
                 )}
                 <span className="f-res-n" data-override={r.slotOverridden || undefined}>
-                  {`${String(r.left)}/${String(r.max)}`}
+                  {needsRoll
+                    ? t("magicItems.resourceNeedsRoll")
+                    : `${String(r.left)}/${String(r.max)}`}
                   {/* a maximum set by hand («Gestisci slot»), D&D Beyond's mark */}
                   {r.slotOverridden && (
                     <>
@@ -102,20 +109,72 @@ export function PlayLeft({ doc, locale }: { doc: CharacterDoc; locale: Locale })
             // spendere»), with its undo toast.
             const spend = readonly ? null : resourceSpend(r);
             // An item's charge spends through the item-resource commands, as the
-            // classic rail's item row (charges not rolled yet stay a display).
+            // classic rail's item row; one not rolled yet asks for its first roll
+            // there (the same command, its question drawn by PlayPrompts).
             const charge =
               !readonly &&
               itemSpend.available &&
               r.row.kind === "item-charges" &&
               r.row.canSpend &&
-              r.row.current !== null &&
-              r.left > 0
+              (needsRoll || r.left > 0)
                 ? buildItemResourceViewModels(doc).resources.find(
                     (vm) => vm.identity.key === r.id
                   )
                 : undefined;
             // A spell slot refills one spent use (Font of Inspiration), as the classic
             // rail's «Spend a slot →».
+            // The classic rail's other ways back for a spent-out use: another pool
+            // pays (Sorcery Incarnate), or a spell slot of a minimum level does.
+            const altRecover =
+              r.altRecover && !readonly ? (
+                <Button
+                  key={`${r.id}-alt`}
+                  kind="quiet"
+                  onClick={() => {
+                    const alt = r.altRecover;
+                    if (!alt) return;
+                    registerUndoableToast(
+                      { message: t("combat.altRecoverToast", { name: label(r) }) },
+                      () =>
+                        useCharacterStore
+                          .getState()
+                          .recoverTrackerByAltCost(r.id, alt.fromTracker, alt.amount),
+                      { turnScoped: false }
+                    );
+                  }}
+                >
+                  {t("combat.altRecover", {
+                    name: label(r),
+                    count: r.altRecover.amount,
+                  })}
+                </Button>
+              ) : null;
+            const minSlotRecover =
+              r.minSlotRecover !== undefined && !readonly ? (
+                <Button
+                  key={`${r.id}-minslot`}
+                  kind="quiet"
+                  onClick={() => {
+                    const level = r.minSlotRecover;
+                    if (level === undefined) return;
+                    registerUndoableToast(
+                      {
+                        message: t("combat.slotToTrackerRecoverToast", {
+                          name: label(r),
+                        }),
+                      },
+                      () =>
+                        useCharacterStore.getState().recoverTrackerByMinSlot(r.id, level),
+                      { turnScoped: false }
+                    );
+                  }}
+                >
+                  {t("combat.slotMinToTrackerRecover", {
+                    name: label(r),
+                    level: r.minSlotRecover,
+                  })}
+                </Button>
+              ) : null;
             const refill =
               r.slotRecover && !readonly ? (
                 <Button
@@ -173,17 +232,33 @@ export function PlayLeft({ doc, locale }: { doc: CharacterDoc; locale: Locale })
               >
                 {body}
               </button>
+            ) : r.recordedRolls && !readonly ? (
+              <button
+                key={r.id}
+                type="button"
+                className="f-res"
+                data-kind={r.row.kind}
+                aria-haspopup="dialog"
+                aria-label={`${t("combat.recordedRolls", { name: label(r) })}: ${String(r.left)}/${String(r.max)}`}
+                onClick={() => setRollsOpen(r.id)}
+              >
+                {body}
+              </button>
             ) : charge ? (
               <button
                 key={r.id}
                 type="button"
                 className="f-res"
                 data-kind={r.row.kind}
-                aria-label={t("play.res.spendLabel", {
-                  name: label(r),
-                  left: r.left,
-                  max: r.max,
-                })}
+                aria-label={
+                  needsRoll
+                    ? `${label(r)}: ${t("magicItems.resourceNeedsRoll")}`
+                    : t("play.res.spendLabel", {
+                        name: label(r),
+                        left: r.left,
+                        max: r.max,
+                      })
+                }
                 onClick={() => void itemSpend.spend(charge, label(r))}
               >
                 {body}
@@ -254,7 +329,7 @@ export function PlayLeft({ doc, locale }: { doc: CharacterDoc; locale: Locale })
                 )}
               </div>
             );
-            return refill ? [line, refill] : line;
+            return [line, refill, altRecover, minSlotRecover].filter(Boolean);
           })}
           {/* Font of Magic's trades, under the pools they move */}
           {!readonly && <PlayConversions doc={doc} locale={locale} />}
@@ -306,6 +381,20 @@ export function PlayLeft({ doc, locale }: { doc: CharacterDoc; locale: Locale })
       {/* D&D Beyond's box under the skills; on a phone its own «Sezioni» tile */}
       <PlayProficiencies doc={doc} locale={locale} />
       {slotsOpen && <PlayManageSlots doc={doc} onClose={() => setSlotsOpen(false)} />}
+      {(() => {
+        const open = view.resources.find((r) => r.id === rollsOpen);
+        return open?.recordedRolls ? (
+          <PlayTrackerRolls
+            trackerId={open.id}
+            name={label(open)}
+            left={open.left}
+            min={open.recordedRolls.min}
+            max={open.recordedRolls.max}
+            rolls={open.recordedRolls.rolls}
+            onClose={() => setRollsOpen(null)}
+          />
+        ) : null;
+      })()}
       {skillOpen && (
         <PlayNumberPane
           key={skillOpen}

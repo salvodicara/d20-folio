@@ -157,7 +157,9 @@
       "manageSlotsHelp": "Set how many slots of each level you have, if your DM allows a different number. The computed value follows your class levels.",
       "byHand": "set by hand",
       "computedSlots": "Computed: {{value}}",
-      "slotsSaved": "Spell slots updated"
+      "slotsSaved": "Spell slots updated",
+      "rollRecorded": "{{name}}: roll {{slot}} is {{value}}",
+      "rollsHelp": "Type each roll you made at the table, one per use left. Use one when a feature replaces a roll with it."
     },
     "unprepared": "not prepared",
     "spells": {
@@ -332,6 +334,8 @@
       "exhaustionLevel": "Level {{level}}: −{{d20}} to D20 Tests · Speed −{{speed}}",
       "exhaustionDeath": "Level {{level}}: the character dies",
       "withSource": "{{name}} · by {{source}}",
+      "penaltyNote": "−{{n}} to attack rolls, saving throws and ability checks; drops by 1 each Long Rest",
+      "penalties": "Fading penalties",
       "fromWhom": "{{name}}: by whom?",
       "fromWhat": "{{name}}: from what?"
     },

@@ -157,7 +157,9 @@
       "manageSlotsHelp": "Scegli quanti slot hai per ogni livello, se il master ne concede un numero diverso. Il valore calcolato segue i tuoi livelli di classe.",
       "byHand": "impostato a mano",
       "computedSlots": "Calcolato: {{value}}",
-      "slotsSaved": "Slot incantesimo aggiornati"
+      "slotsSaved": "Slot incantesimo aggiornati",
+      "rollRecorded": "{{name}}: tiro {{slot}} = {{value}}",
+      "rollsHelp": "Scrivi ogni tiro fatto al tavolo, uno per uso rimasto. Usane uno quando un tratto sostituisce un tiro con quello."
     },
     "unprepared": "non preparato",
     "spells": {
@@ -332,6 +334,8 @@
       "exhaustionLevel": "Livello {{level}}: −{{d20}} ai Test con d20 · Velocità −{{speed}}",
       "exhaustionDeath": "Livello {{level}}: il personaggio muore",
       "withSource": "{{name}} · da {{source}}",
+      "penaltyNote": "−{{n}} a tiri per colpire, tiri salvezza e prove; cala di 1 a ogni riposo lungo",
+      "penalties": "Penalità che calano",
       "fromWhom": "{{name}}: da chi?",
       "fromWhat": "{{name}}: da cosa?"
     },

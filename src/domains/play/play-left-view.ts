@@ -12,7 +12,14 @@ import {
   type SaveCheckSkillRow,
 } from "@/lib/views/saves-checks-view";
 import type { SheetEvent } from "@/lib/play/sheet-events";
-import { getSpellSlotTrackerRecovery } from "@/lib/smart-tracker";
+import { vitalSlotUsed } from "@/lib/character-vitals";
+import {
+  getSpellSlotTrackerRecovery,
+  resolveAltRecovery,
+  resolveSlotAltRecovery,
+  resolveTrackers,
+  type ResolvedTracker,
+} from "@/lib/smart-tracker";
 import type { CharacterDoc } from "@/types/character";
 
 export interface PlayResource {
@@ -24,6 +31,14 @@ export interface PlayResource {
   slotRecover?: boolean;
   /** A spell slot level whose maximum the player set by hand («Manage slots»). */
   slotOverridden?: boolean;
+  /** A spent-out use another pool buys back now (Sorcery Incarnate: 2 Sorcery
+   *  Points for a use of Innate Sorcery). */
+  altRecover?: { fromTracker: string; amount: number };
+  /** A spent-out use a spell slot of at least this level buys back now. */
+  minSlotRecover?: number;
+  /** A pool whose uses hold numbers rolled at the table (homebrew): one per use
+   *  left, typed in and spent one by one. */
+  recordedRolls?: { min: number; max: number; rolls: readonly (number | null)[] };
 }
 
 export interface PlaySkill {
@@ -47,6 +62,31 @@ function pool(row: ResourceRow): PlayResource {
   return { id: row.id, row, left: Math.max(0, row.max - row.used), max: row.max };
 }
 
+/** The classic rail's extra recoveries and recorded rolls for one tracker
+ *  (`RailTracker`): the same engine answers, fed the same live pools and slots. */
+export function trackerExtras(
+  tracker: Pick<
+    ResolvedTracker,
+    "total" | "used" | "altRecoveryCost" | "recordedRolls" | "rolls"
+  >,
+  poolLeft: (trackerId: string) => number | null,
+  openSlotLevels: readonly number[]
+): Pick<PlayResource, "altRecover" | "minSlotRecover" | "recordedRolls"> {
+  const cost = tracker.altRecoveryCost;
+  const left = cost && "fromTracker" in cost ? poolLeft(cost.fromTracker) : null;
+  const alt = left === null ? null : resolveAltRecovery(tracker, left);
+  const slot = resolveSlotAltRecovery(tracker, openSlotLevels);
+  return {
+    ...(alt?.canRestore && {
+      altRecover: { fromTracker: alt.fromTracker, amount: alt.amount },
+    }),
+    ...(slot?.canRestore && { minSlotRecover: slot.minSlotLevel }),
+    ...(tracker.recordedRolls && {
+      recordedRolls: { ...tracker.recordedRolls, rolls: tracker.rolls ?? [] },
+    }),
+  };
+}
+
 export function playLeftView(doc: CharacterDoc, locale: Locale): PlayLeftView {
   const skills = deriveSavesAndChecks(doc.character, doc.session).skills.map(
     (s): PlaySkill => ({
@@ -59,9 +99,22 @@ export function playLeftView(doc: CharacterDoc, locale: Locale): PlayLeftView {
   );
   const refillable = getSpellSlotTrackerRecovery(doc);
   const overrides = doc.character.spellcasting?.slotMaxOverrides;
+  const trackers = new Map(resolveTrackers(doc).map((tr) => [tr.id, tr]));
+  const poolLeft = (id: string) => {
+    const tr = trackers.get(id);
+    return tr ? Math.max(0, tr.total - tr.used) : null;
+  };
+  const openSlotLevels = doc.character.spellSlots
+    .filter((s) => s.total - vitalSlotUsed(doc.session, s) > 0)
+    .map((s) => s.level);
+  const extras = (r: PlayResource): PlayResource => {
+    const tr = r.row.kind === "class-resource" ? trackers.get(r.id) : undefined;
+    return tr ? { ...r, ...trackerExtras(tr, poolLeft, openSlotLevels) } : r;
+  };
   return {
     resources: resourcesView(doc, locale)
       .map(pool)
+      .map(extras)
       .map((r) =>
         r.row.kind === "class-resource" && refillable.has(r.id)
           ? { ...r, slotRecover: true }
@@ -84,7 +137,8 @@ export function resourceSpend(
   if (r.left <= 0) return null;
   if (r.row.kind === "spell-slot")
     return { kind: "spend-slot", level: r.row.level, pactMagic: r.row.pact };
-  if (r.row.kind === "class-resource")
+  // a pool of recorded rolls spends one exact roll, from its own dialog
+  if (r.row.kind === "class-resource" && !r.recordedRolls)
     return { kind: "spend-tracker", trackerId: r.row.id, amount: 1 };
   return null;
 }
