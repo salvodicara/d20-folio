@@ -642,6 +642,22 @@ describe("roll rules: damage riders on the character's own rolls and on incoming
     ]);
   });
 
+  it("a Hit Die floor is a clause on Hit Die rolls; the highest floor wins, the first on a tie", () => {
+    expect(compileGrant({ type: "hit-die-floor", floorBelow: 2, floorTo: 2 })).toEqual([
+      { op: "clause", target: "roll:hit-die:floor", floorBelow: 2, floorTo: 2 },
+    ]);
+    const floors = (...pairs: [number, number][]) =>
+      evaluateGrants(
+        pairs.map(([floorBelow, floorTo], i) =>
+          source(`floor-${i}`, [{ type: "hit-die-floor", floorBelow, floorTo }])
+        )
+      ).hitDieFloor;
+    expect(floors()).toBeUndefined();
+    expect(floors([2, 2], [3, 3], [1, 2])).toEqual({ floorBelow: 3, floorTo: 3 });
+    expect(floors([2, 2], [1, 2])).toEqual({ floorBelow: 2, floorTo: 2 });
+    expect("hitDieFloor" in evaluateGrants([])).toBe(false);
+  });
+
   it("a save-damage rule its condition suppresses is not compiled", () => {
     const out = evaluateGrants(
       [
