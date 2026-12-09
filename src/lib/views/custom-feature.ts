@@ -5,7 +5,6 @@
  * form and the new Play screen's «Privilegi» add both use, so a homebrew feature
  * reads the same whichever sheet made it.
  */
-import { DEFAULT_ALGO_ICON } from "@/components/shared/icon-registry";
 import { createItemInstanceId } from "@/lib/item-resources";
 import type { Locale } from "@/lib/locale";
 import { editHomebrewText } from "@/lib/views/homebrew-text-view";
@@ -31,17 +30,6 @@ export interface CustomFeatureDraft {
     /** The roll range recorded on each use, when the form asks for it. */
     recordedRolls?: { min: number; max: number };
   } | null;
-}
-
-/** A blank draft with the classic form's defaults. */
-export function customFeatureDraft(): CustomFeatureDraft {
-  return {
-    title: "",
-    description: "",
-    source: "Homebrew",
-    emoji: DEFAULT_ALGO_ICON.id,
-    tracker: null,
-  };
 }
 
 /**

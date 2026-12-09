@@ -603,10 +603,8 @@
       "addCustom": "Aggiungi privilegio personalizzato",
       "customAdd": "Aggiungi privilegio",
       "customAdded": "{{name}} aggiunto",
-      "customLimited": "Usi limitati",
       "customTotalHelp": "Un numero, oppure PB (bonus di competenza), CHA…",
       "changeFor": "Modifica {{name}}",
-      "chooseFor": "Scegli {{name}}",
       "rePicked": "{{name}}: scelte aggiornate",
       "choicesSaved": "{{name}}: incantesimi aggiunti"
     },

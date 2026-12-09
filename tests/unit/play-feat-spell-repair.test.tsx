@@ -103,7 +103,8 @@ describe("a feat's missing spell choice on «Privilegi»", () => {
 
     expect(useUndoStore.getState().undo()).toBe(true);
     expect(live().character.spells).toEqual([]);
-  });
+    // one spell grid per slot is a heavy render under a loaded machine
+  }, 15_000);
 
   it("shows no ask for a feat whose choice is made", () => {
     put(

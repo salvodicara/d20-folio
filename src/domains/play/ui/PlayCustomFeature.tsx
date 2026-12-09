@@ -13,9 +13,9 @@ import { addCustomFeatureUndoable } from "@/features/character/custom-entry-comm
 import {
   buildCustomFeature,
   CUSTOM_FEATURE_RECOVERIES,
-  customFeatureDraft,
   type CustomFeatureRecovery,
-} from "@/lib/custom-feature";
+} from "@/lib/views/custom-feature";
+import { DEFAULT_ALGO_ICON } from "@/components/shared/icon-registry";
 import type { Locale } from "@/lib/locale";
 import { Button, Chip, Dialog, Field, TextArea } from "@/ui";
 
@@ -44,7 +44,9 @@ export function PlayCustomFeature({
     setTried(true);
     const feature = buildCustomFeature(
       {
-        ...customFeatureDraft(),
+        // the classic form's defaults for the fields this dialog does not ask
+        source: "Homebrew",
+        emoji: DEFAULT_ALGO_ICON.id,
         title: name,
         description,
         tracker: limited ? { total: total.trim() || "1", recovery } : null,
@@ -112,7 +114,7 @@ export function PlayCustomFeature({
         />
         <div className="f-chips">
           <Chip pressed={limited} onClick={() => setLimited(!limited)}>
-            {t("play.features.customLimited")}
+            {t("fight.uses.title")}
           </Chip>
         </div>
         {limited && (

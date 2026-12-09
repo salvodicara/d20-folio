@@ -603,10 +603,8 @@
       "addCustom": "Add a homebrew feature",
       "customAdd": "Add feature",
       "customAdded": "{{name}} added",
-      "customLimited": "Limited uses",
       "customTotalHelp": "A number, or PB, CHA…",
       "changeFor": "Change {{name}}",
-      "chooseFor": "Choose {{name}}",
       "rePicked": "{{name}} updated",
       "choicesSaved": "{{name}}: spells added"
     },

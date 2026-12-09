@@ -74,7 +74,7 @@ export function PlayFeatures({ doc, locale }: { doc: CharacterDoc; locale: Local
       <Button kind="quiet" aria-haspopup="dialog" onClick={() => setRePicking(group)}>
         {group.current.length > 0
           ? t("play.features.changeFor", { name })
-          : t("play.features.chooseFor", { name })}
+          : t("wizard.choose", { name })}
       </Button>
     );
   };

@@ -37,7 +37,10 @@ import { Select } from "@/components/shared/Select";
 import { IconPicker } from "@/components/shared/icon-picker";
 import { DEFAULT_ALGO_ICON } from "@/components/shared/icon-registry";
 import { createItemInstanceId } from "@/lib/item-resources";
-import { buildCustomFeature, type CustomFeatureRecovery } from "@/lib/custom-feature";
+import {
+  buildCustomFeature,
+  type CustomFeatureRecovery,
+} from "@/lib/views/custom-feature";
 import {
   readItemEffects,
   writeItemEffects,
