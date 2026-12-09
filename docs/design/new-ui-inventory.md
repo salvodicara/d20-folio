@@ -48,52 +48,52 @@ Which build: rows assume a player who turned the new UI on in Settings. Two thin
 
 ## Character sheet (Play)
 
-| Capability                                                                          | Status  | Gap                                                                           |
-| ----------------------------------------------------------------------------------- | ------- | ----------------------------------------------------------------------------- |
-| Play prompts: turn, fight, 0 HP, cast, pay, pools, targets                          | present |                                                                               |
-| Short and long rest, rest re-pick of grant bundles, pass time                       | present |                                                                               |
-| Damage, heal, temp HP, hit dice, inspiration, conditions, exhaustion, concentration | present |                                                                               |
-| Death saves                                                                         | partial | Rolled only; pips cannot be set or cleared by hand                            |
-| Max-HP reduction and restore; falling preset                                        | present |                                                                               |
-| Activatable features (Rage, Bladesong…)                                             | partial | Switched on only from their action row; one with no action may be unreachable |
-| Cover; initiative advantage override                                                | missing |                                                                               |
-| Wish follow-up                                                                      | partial | The note only; no duplicate-a-spell or Wish Stress buttons                    |
-| Number panes: AC, initiative, speed, HP max, saves, skills, passives                | present |                                                                               |
-| Proficiency bonus pane                                                              | partial | Not shown on a phone (≤800 px)                                                |
-| Abilities                                                                           | partial | A fixed override only; the base score cannot be edited                        |
-| Skill and save proficiency dots                                                     | missing |                                                                               |
-| Senses                                                                              | partial | Shown; ranges cannot be edited                                                |
-| Other speeds (fly, swim, climb), jumps                                              | missing |                                                                               |
-| Spend a slot or use; slot→tracker refill                                            | present |                                                                               |
-| Restore a slot or use by hand; Font of Magic conversions                            | missing |                                                                               |
-| Item charges on the Resources rail                                                  | present | A charge not rolled yet stays a display                                       |
-| Items: quantity, equip, remove, attune, Wild Shape gear, scrolls                    | present |                                                                               |
-| Items: add from the catalogue                                                       | partial | Free only; cannot buy and pay gold                                            |
-| Items: custom item                                                                  | partial | Created, then cannot be edited                                                |
-| Items: edit a row, sell, search                                                     | missing |                                                                               |
-| Coins                                                                               | present |                                                                               |
-| Spells: add, custom, Wizard spellbook copy                                          | partial | Only for a prepared class caster; others cannot add any spell                 |
-| Spells: prepare                                                                     | present |                                                                               |
-| Spells: remove, edit a custom spell, slot max override                              | missing |                                                                               |
-| Spells: search                                                                      | partial | Filters only, no text search                                                  |
-| Features: read, uses left, rules text; companions and summons                       | present |                                                                               |
-| Features: notes, homebrew add, re-pick, feat spell repair, search                   | missing |                                                                               |
-| Defenses: show, temporary add, chosen resistance                                    | present |                                                                               |
-| Defenses: permanent edits                                                           | missing |                                                                               |
-| Proficiencies: armor, weapons, tools, languages                                     | partial | Read-only                                                                     |
-| Bio: portrait, story, personality, appearance, alignment, player name, quote        | missing |                                                                               |
-| Build edits (species, class, subclass, background) outside level-up                 | missing |                                                                               |
-| Character name                                                                      | missing | Cannot rename                                                                 |
-| XP                                                                                  | missing | Read only for the «level up ready» cue                                        |
-| Level-up entry                                                                      | present |                                                                               |
-| Personal notes post-it                                                              | missing |                                                                               |
-| Undo                                                                                | partial | Toast undo only; no redo, no ⌘Z / ⌘⇧Z                                         |
-| Playbook                                                                            | partial | Read-only; no edit, reorder or JSON import                                    |
-| Situational rules reference (cover, mounted, underwater, pace)                      | missing |                                                                               |
-| Session log and report                                                              | present |                                                                               |
-| PDF and JSON export, snapshots                                                      | present | From the sheet's ⋯ menu                                                       |
-| Share link: create, copy, revoke                                                    | missing | A shared sheet can be viewed, not shared                                      |
-| Versatile two-handed damage; action pins and search                                 | missing |                                                                               |
+| Capability                                                                          | Status  | Gap                                                                      |
+| ----------------------------------------------------------------------------------- | ------- | ------------------------------------------------------------------------ |
+| Play prompts: turn, fight, 0 HP, cast, pay, pools, targets                          | present |                                                                          |
+| Short and long rest, rest re-pick of grant bundles, pass time                       | present |                                                                          |
+| Damage, heal, temp HP, hit dice, inspiration, conditions, exhaustion, concentration | present |                                                                          |
+| Death saves                                                                         | partial | Rolled only; pips cannot be set or cleared by hand                       |
+| Max-HP reduction and restore; falling preset                                        | present |                                                                          |
+| Activatable features (Rage, Bladesong…)                                             | present | An action row lights its own state; a hand-armed one is a situation chip |
+| Cover; initiative advantage override                                                | missing |                                                                          |
+| Wish follow-up                                                                      | partial | The note only; no duplicate-a-spell or Wish Stress buttons               |
+| Number panes: AC, initiative, speed, HP max, saves, skills, passives                | present |                                                                          |
+| Proficiency bonus pane                                                              | partial | Not shown on a phone (≤800 px)                                           |
+| Abilities                                                                           | partial | A fixed override only; the base score cannot be edited                   |
+| Skill and save proficiency dots                                                     | missing |                                                                          |
+| Senses                                                                              | partial | Shown; ranges cannot be edited                                           |
+| Other speeds (fly, swim, climb), jumps                                              | missing |                                                                          |
+| Spend a slot or use; slot→tracker refill                                            | present |                                                                          |
+| Restore a slot or use by hand; Font of Magic conversions                            | missing |                                                                          |
+| Item charges on the Resources rail                                                  | present | A charge not rolled yet stays a display                                  |
+| Items: quantity, equip, remove, attune, Wild Shape gear, scrolls                    | present |                                                                          |
+| Items: add from the catalogue                                                       | partial | Free only; cannot buy and pay gold                                       |
+| Items: custom item                                                                  | partial | Created, then cannot be edited                                           |
+| Items: edit a row, sell, search                                                     | missing |                                                                          |
+| Coins                                                                               | present |                                                                          |
+| Spells: add, custom, Wizard spellbook copy                                          | partial | Only for a prepared class caster; others cannot add any spell            |
+| Spells: prepare                                                                     | present |                                                                          |
+| Spells: remove, edit a custom spell, slot max override                              | missing |                                                                          |
+| Spells: search                                                                      | partial | Filters only, no text search                                             |
+| Features: read, uses left, rules text; companions and summons                       | present |                                                                          |
+| Features: notes, homebrew add, re-pick, feat spell repair, search                   | missing |                                                                          |
+| Defenses: show, temporary add, chosen resistance                                    | present |                                                                          |
+| Defenses: permanent edits                                                           | missing |                                                                          |
+| Proficiencies: armor, weapons, tools, languages                                     | partial | Read-only                                                                |
+| Bio: portrait, story, personality, appearance, alignment, player name, quote        | missing |                                                                          |
+| Build edits (species, class, subclass, background) outside level-up                 | missing |                                                                          |
+| Character name                                                                      | missing | Cannot rename                                                            |
+| XP                                                                                  | missing | Read only for the «level up ready» cue                                   |
+| Level-up entry                                                                      | present |                                                                          |
+| Personal notes post-it                                                              | missing |                                                                          |
+| Undo                                                                                | partial | Toast undo only; no redo, no ⌘Z / ⌘⇧Z                                    |
+| Playbook                                                                            | partial | Read-only; no edit, reorder or JSON import                               |
+| Situational rules reference (cover, mounted, underwater, pace)                      | missing |                                                                          |
+| Session log and report                                                              | present |                                                                          |
+| PDF and JSON export, snapshots                                                      | present | From the sheet's ⋯ menu                                                  |
+| Share link: create, copy, revoke                                                    | missing | A shared sheet can be viewed, not shared                                 |
+| Versatile two-handed damage; action pins and search                                 | missing |                                                                          |
 
 ## Roster
 

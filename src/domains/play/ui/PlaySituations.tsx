@@ -11,10 +11,15 @@
  * On a phone the row is one line: only the lit chips, after a «Situation ▾» disclosure
  * that opens the full set (Foundry's collapsed status-effect tray); the desktop has the
  * width for all of them and shows the label alone.
+ *
+ * After them, a state the player switches on by hand that no action lights (Studied
+ * Attacks after a miss, Shadowy Form in dim light), as the classic rail's «Active
+ * features» toggles; it stays until switched off or its own timer ends.
  */
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import { armedToggles } from "@/domains/play/armed-toggles";
 import {
   commitCover,
   commitLight,
@@ -40,6 +45,7 @@ export function PlaySituations() {
   const flanking = doc?.session.tableRules?.flanking;
   const darkvisionFt = useMemo(() => (doc ? sheetDarkvisionFt(doc) : 0), [doc]);
   const [open, setOpen] = useState(false);
+  const armed = useMemo(() => (doc ? armedToggles(doc, locale) : []), [doc, locale]);
   if (!doc) return null;
   const chips = situationChipsView(locale, flanking).map((chip) => ({
     ...chip,
@@ -153,6 +159,41 @@ export function PlaySituations() {
             </Chip>
           );
         })}
+        {armed.map((toggle) => (
+          <Chip
+            key={toggle.key}
+            pressed={toggle.active}
+            disabled={readonly}
+            title={
+              toggle.bloodiedGateUnmet
+                ? t("character.health.bloodiedRequired")
+                : undefined
+            }
+            onClick={() =>
+              registerUndoableToast(
+                {
+                  message: t(
+                    toggle.active ? "play.armed.offToast" : "play.armed.onToast",
+                    {
+                      name: toggle.label,
+                    }
+                  ),
+                },
+                () => {
+                  const store = useCharacterStore.getState();
+                  store.setActiveFeature(toggle.key, !toggle.active);
+                  return () =>
+                    useCharacterStore
+                      .getState()
+                      .setActiveFeature(toggle.key, toggle.active);
+                },
+                { turnScoped: false }
+              )
+            }
+          >
+            {toggle.label}
+          </Chip>
+        ))}
       </div>
       {litNotes.map((note) => (
         <p key={note} className="f-help">

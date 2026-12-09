@@ -507,6 +507,10 @@
       "addsDamage": "+1{{die}} damage",
       "addsAttack": "+1{{die}} to the attack roll"
     },
+    "armed": {
+      "onToast": "{{name}} on",
+      "offToast": "{{name}} off"
+    },
     "aura": {
       "source": "{{name}}'s Aura",
       "chip": "{{name}}'s Aura +{{bonus}}",

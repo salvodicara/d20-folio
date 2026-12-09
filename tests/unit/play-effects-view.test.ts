@@ -81,6 +81,17 @@ describe("playEffectsView", () => {
     expect(weakRow?.gist).toMatch(/Forza/);
   });
 
+  it("an own state never shows its raw id as its source", () => {
+    const doc = makeCharacterDoc(
+      { classId: "fighter", level: 13, features: [{ srdId: "fighter-studied-attacks" }] },
+      { activeFeatures: ["fighter-studied-attacks"] }
+    );
+    const [row] = playEffectsView(doc, "en", () => "").rows;
+    expect(row?.name).toBe("Studied Attacks");
+    // the source only repeats the name here, so the line leaves it out
+    expect(row?.source).toBeNull();
+  });
+
   it("with nothing on the character, the list is empty", () => {
     expect(playEffectsView(withEffects([]), "it", () => "").count).toBe(0);
   });
