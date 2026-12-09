@@ -281,7 +281,7 @@ function MovementList({ doc, locale }: { doc: CharacterDoc; locale: Locale }) {
   return (
     <div className="f-stack f-num-move">
       <span className="f-lbl" id={id}>
-        {t("play.number.movement")}
+        {t("combat.movement")}
       </span>
       <ul className="f-ab-parts" aria-labelledby={id}>
         {speeds.map((s) => (

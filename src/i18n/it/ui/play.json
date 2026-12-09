@@ -557,7 +557,6 @@
       }
     },
     "number": {
-      "movement": "Movimento",
       "jumpValue": "{{running}} · {{standing}} da fermo",
       "abilityMod": "Modificatore {{mod}} = ({{score}} − 10) ÷ 2, arrotondato per difetto",
       "override": "Valore fisso",
