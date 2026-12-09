@@ -46,6 +46,6 @@ export function sheetNumbersView(
       Object.entries(n.abilities).map(([ability, value]) => [ability, lines(value)])
     ) as SheetNumbers<BreakdownLine>["abilities"],
     carryingCapacity: lines(n.carryingCapacity),
-    jump: { long: lines(n.jump.long), high: lines(n.jump.high) },
+    jump: { ...n.jump, long: lines(n.jump.long), high: lines(n.jump.high) },
   };
 }

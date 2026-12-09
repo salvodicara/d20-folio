@@ -63,7 +63,7 @@ Which build: rows assume a player who turned the new UI on in Settings. Two thin
 | Abilities                                                                           | partial | A fixed override only; the base score cannot be edited                   |
 | Skill and save proficiency dots                                                     | missing |                                                                          |
 | Senses                                                                              | partial | Shown; ranges cannot be edited                                           |
-| Other speeds (fly, swim, climb), jumps                                              | missing |                                                                          |
+| Other speeds (fly, swim, climb), jumps                                              | partial | Shown in the Speed pane; ranges cannot be edited                         |
 | Spend a slot or use; slot→tracker refill                                            | present |                                                                          |
 | Restore a slot or use by hand; Font of Magic conversions                            | present |                                                                          |
 | Item charges on the Resources rail                                                  | present | A charge not rolled yet stays a display                                  |
