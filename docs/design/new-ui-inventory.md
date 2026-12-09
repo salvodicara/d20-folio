@@ -33,7 +33,7 @@ Which build: rows assume a player who turned the new UI on in Settings. Two thin
 | 13  | Evenings: create, rename, delete; classic session pages with no play log that day are hidden                                                                     | Campaign | after 12-09 |
 | 14  | Creation cannot start above level 1 (so no subclass, rolled HP or multi-level build at creation), nor set alignment                                              | Creation | existing    |
 | 15  | Fly, swim and climb speeds and jump distances are not shown                                                                                                      | Sheet    | existing    |
-| 16  | «L'ultima volta» is missing from the campaign landing tab                                                                                                        | Campaign | existing    |
+| 16  | ~~«L'ultima volta» is missing from the campaign landing tab~~ closed: a card on Gruppo                                                                           | Campaign | existing    |
 | 17  | Inventory: no buy-on-add (gold), no sell, no row edits (rename, damage die, attack stat, notes), no search                                                       | Sheet    | existing    |
 | 18  | Roster: a failed load looks like an empty account (no error, no Retry)                                                                                           | Roster   | existing    |
 | 19  | Roster: no retire or restore (characters retired on classic cannot come back), no search, no multi-select                                                        | Roster   | existing    |
@@ -143,7 +143,7 @@ Which build: rows assume a player who turned the new UI on in Settings. Two thin
 | Shared notes                                                                                       | present | Pin and delete inside the dialog                                                  |
 | Write an evening's text; read and copy the report                                                  | present |                                                                                   |
 | Chronicle                                                                                          | partial | Read and copy only: no edit, versions, restore, chapter navigator, `.md` download |
-| «L'ultima volta»                                                                                   | missing |                                                                                   |
+| «L'ultima volta»                                                                                   | present | The newest evening only; old session pages with no evening are not shown          |
 | Evenings: create                                                                                   | missing | after 12-09 (or a new `sessionLogs` doc)                                          |
 | Evenings: rename                                                                                   | missing | after 12-09 (`SessionLog` has no `label`)                                         |
 | Evenings: delete; classic pages with no play log that day                                          | missing |                                                                                   |
