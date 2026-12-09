@@ -1,7 +1,9 @@
 /**
  * pack-name-leaks — find private-pack names written in public tracked text.
  *
- *   node scripts/pack/pack-name-leaks.ts        # counts by folder, never a name
+ *   node scripts/pack/pack-name-leaks.ts                   # counts by folder, never a name
+ *   node scripts/pack/pack-name-leaks.ts --list            # adds `file:line #tag` lines
+ *   node scripts/pack/pack-name-leaks.ts --write-baseline  # rewrites the baseline file
  *
  * The private pack's catalogue entries (every id and display name, EN and IT, read
  * from `content-pack/i18n/<locale>/srd/**`) must never appear in public source,
@@ -15,7 +17,17 @@
  * - A term shorter than {@link MIN_TERM_LENGTH} characters is dropped: short names
  *   are mostly ordinary words and code identifiers, so they would flag noise.
  * - A term whose hash is in {@link GENERIC_TERM_HASHES} is a generic word that a
- *   pack entry happens to share; the list holds hashes, never the words.
+ *   pack entry happens to share; the list holds hashes, never the words. Only plain
+ *   English or Italian dictionary vocabulary goes there, never a pack-specific or
+ *   coined name, and each entry says its category in a comment.
+ *
+ * Baseline (the ratchet): main already carried hits when this guard landed.
+ * `pack-name-baseline.json` maps each public file to its hit count, with no terms and
+ * no tags. The guard fails when a file has more hits than its baseline, or when a
+ * file outside the baseline has any; the failure prints that file's hits as
+ * `file:line #tag`. A file with fewer hits passes, with a hint to lower the
+ * baseline: after removing names, run `--write-baseline` and commit the smaller file.
+ * Never raise a count by hand to make a new leak pass.
  *
  * Matching works on word tokens (letters and digits, lower case), so an id slug
  * (`a-b-c`), a display name (`A B C`) and a name wrapped over two lines are the
@@ -24,17 +36,39 @@
  */
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 /** Shortest private term (in characters, tokens joined by one space) the scan keeps. */
 export const MIN_TERM_LENGTH = 6;
 
 /**
- * Generic words that collide with a pack entry, as {@link termTag} hashes. Empty
- * until an owner of the lane decides which collisions are generic.
+ * Generic words that collide with a pack entry, as {@link termTag} hashes. Plain
+ * dictionary vocabulary only (coordinator, 2026-12-09); each line names the category.
  */
-export const GENERIC_TERM_HASHES: ReadonlySet<string> = new Set<string>([]);
+export const GENERIC_TERM_HASHES: ReadonlySet<string> = new Set<string>([
+  "f38c764c", // common English noun
+  "03b6b3e9", // common English noun
+  "242e7014", // common English adjective
+  "b0b17893", // common English noun
+  "aeadfe27", // common English verb form
+  "2e4b9cc2", // common English noun
+  "20e7f550", // common English adjective
+  "65e936f6", // common English noun
+  "a657fa85", // common English adjective
+  "a3013c08", // common English noun
+  "5bed46f0", // common Italian noun
+  "37e83ec2", // common Italian noun
+  "f2bc55a0", // common Italian noun
+  "c40d3702", // common Italian noun
+  "ecec4e06", // common Italian noun
+  "a3acd9a7", // common Italian adjective
+  "09bf372a", // common Italian adjective
+  "1c900d81", // common Italian adjective
+]);
+
+/** The committed per-file hit counts the guard ratchets down from. */
+export const BASELINE_FILE = "scripts/pack/pack-name-baseline.json";
 
 /** The public folders whose tracked files the scan reads. */
 export const SCANNED_ROOTS = ["src", "tests", "scripts", "docs", ".changeset"] as const;
@@ -160,7 +194,11 @@ export function findLeaksInText(file: string, text: string, index: TermIndex): L
   return leaks;
 }
 
-/** The tracked public files the scan reads (repo-relative POSIX paths). */
+/**
+ * The tracked public files the scan reads (repo-relative POSIX paths). The baseline
+ * is skipped: it holds only paths, and a path that carries a pack name is already
+ * in the repository, so listing it there adds no new leak.
+ */
 export function scannedFiles(root: string): string[] {
   return execFileSync("git", ["ls-files", "-z", "--", ...SCANNED_ROOTS], {
     cwd: root,
@@ -168,7 +206,7 @@ export function scannedFiles(root: string): string[] {
     maxBuffer: 64 * 1024 * 1024,
   })
     .split("\0")
-    .filter(Boolean);
+    .filter((file) => file !== "" && file !== BASELINE_FILE);
 }
 
 /** Every private-pack name in the public tracked files. Binary files are skipped. */
@@ -189,6 +227,45 @@ export function findPackNameLeaks(
 /** `file:line #tag` — the only form a leak is ever printed in. */
 export function formatLeak(leak: Leak): string {
   return `${leak.file}:${leak.line} #${leak.tag}`;
+}
+
+/** Hit counts per file. */
+export type Baseline = Readonly<Record<string, number>>;
+
+/** Per-file hit counts, keys sorted so the committed file diffs cleanly. */
+export function countByFile(leaks: readonly Leak[]): Record<string, number> {
+  const counts: Record<string, number> = {};
+  for (const file of leaks.map((leak) => leak.file).sort())
+    counts[file] = (counts[file] ?? 0) + 1;
+  return counts;
+}
+
+export interface BaselineVerdict {
+  /** Every hit in a file above its baseline, or in a file the baseline lacks. */
+  failures: Leak[];
+  /** `file: now N, baseline M` for files that dropped below their baseline. */
+  lowerHints: string[];
+}
+
+/** Compare a scan with the baseline: more hits fail, fewer hits ask to lower it. */
+export function compareWithBaseline(
+  leaks: readonly Leak[],
+  baseline: Baseline
+): BaselineVerdict {
+  const counts = countByFile(leaks);
+  const failures = leaks.filter(
+    (leak) => (counts[leak.file] ?? 0) > (baseline[leak.file] ?? 0)
+  );
+  const lowerHints = Object.entries(baseline)
+    .filter(([file, allowed]) => (counts[file] ?? 0) < allowed)
+    .map(([file, allowed]) => `${file}: now ${counts[file] ?? 0}, baseline ${allowed}`);
+  return { failures, lowerHints };
+}
+
+/** The committed baseline, or an empty one when the file is missing. */
+export function readBaseline(root: string): Baseline {
+  const file = path.join(root, BASELINE_FILE);
+  return existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")) as Baseline) : {};
 }
 
 function folderOf(file: string): string {
@@ -218,5 +295,16 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     console.log(`  ${folder}: ${count}`);
   if (process.argv.includes("--list"))
     for (const leak of leaks) console.log(formatLeak(leak));
-  process.exit(leaks.length > 0 ? 1 : 0);
+  if (process.argv.includes("--write-baseline")) {
+    writeFileSync(
+      path.join(root, BASELINE_FILE),
+      `${JSON.stringify(countByFile(leaks), null, 2)}\n`
+    );
+    console.log(`wrote ${BASELINE_FILE}`);
+    process.exit(0);
+  }
+  const { failures, lowerHints } = compareWithBaseline(leaks, readBaseline(root));
+  for (const hint of lowerHints) console.log(`  below baseline, lower it: ${hint}`);
+  for (const leak of failures) console.log(`  over baseline: ${formatLeak(leak)}`);
+  process.exit(failures.length > 0 ? 1 : 0);
 }

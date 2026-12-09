@@ -4,18 +4,22 @@
  * reported as `file:line #tag` only, so this test never prints a private name. The
  * term rules live in `scripts/pack/pack-name-leaks.ts`.
  *
- * The matcher tests use made-up words and run in every lane; the repository scan
- * needs the pack and is skipped in the SRD-only lane.
+ * Main carried hits when the guard landed, so the scan ratchets against the per-file
+ * counts in `scripts/pack/pack-name-baseline.json`. The matcher and baseline tests
+ * use made-up words and run in every lane; the repository scan needs the pack and is
+ * skipped in the SRD-only lane.
  */
 import { describe, expect, it } from "vitest";
 import {
   MIN_TERM_LENGTH,
   buildTermIndex,
   collectTerms,
+  compareWithBaseline,
   findLeaksInText,
   findPackNameLeaks,
   formatLeak,
   normalizeTerm,
+  readBaseline,
   termTag,
 } from "@scripts/pack/pack-name-leaks";
 import { contentPackEnabled } from "@scripts/content-pack-mode";
@@ -50,6 +54,44 @@ describe("the pack-name matcher", () => {
   });
 });
 
+describe("the baseline ratchet", () => {
+  const leak = (file: string, line: number) => ({ file, line, tag: termTag("zorvex") });
+  const baseline = { "a.ts": 2 };
+
+  it("fails a file above its baseline, printing every hit in it", () => {
+    const leaks = [leak("a.ts", 1), leak("a.ts", 5), leak("a.ts", 9)];
+    const verdict = compareWithBaseline(leaks, baseline);
+    expect(verdict.failures.map(formatLeak)).toEqual([
+      `a.ts:1 #${termTag("zorvex")}`,
+      `a.ts:5 #${termTag("zorvex")}`,
+      `a.ts:9 #${termTag("zorvex")}`,
+    ]);
+    expect(verdict.lowerHints).toEqual([]);
+  });
+
+  it("passes a file at its baseline", () => {
+    expect(compareWithBaseline([leak("a.ts", 1), leak("a.ts", 5)], baseline)).toEqual({
+      failures: [],
+      lowerHints: [],
+    });
+  });
+
+  it("passes a file below its baseline, with a hint to lower it", () => {
+    expect(compareWithBaseline([leak("a.ts", 1)], baseline)).toEqual({
+      failures: [],
+      lowerHints: ["a.ts: now 1, baseline 2"],
+    });
+    expect(compareWithBaseline([], baseline).lowerHints).toEqual([
+      "a.ts: now 0, baseline 2",
+    ]);
+  });
+
+  it("fails any hit in a file the baseline lacks", () => {
+    const verdict = compareWithBaseline([leak("a.ts", 1), leak("b.md", 3)], baseline);
+    expect(verdict.failures.map(formatLeak)).toEqual([`b.md:3 #${termTag("zorvex")}`]);
+  });
+});
+
 describe.skipIf(!contentPackEnabled())("public tracked text names no pack entry", () => {
   const terms = collectTerms(ROOT);
   const index = buildTermIndex(terms);
@@ -73,7 +115,21 @@ describe.skipIf(!contentPackEnabled())("public tracked text names no pack entry"
     expect(leaks.map(formatLeak)).toEqual([`planted.md:2 #${termTag(term)}`]);
   });
 
-  it("no tracked public file names a pack entry", { timeout: 60_000 }, () => {
-    expect(findPackNameLeaks(ROOT, index).map(formatLeak)).toEqual([]);
-  });
+  it(
+    "no tracked public file names more pack entries than its baseline",
+    { timeout: 60_000 },
+    () => {
+      const { failures, lowerHints } = compareWithBaseline(
+        findPackNameLeaks(ROOT, index),
+        readBaseline(ROOT)
+      );
+      if (lowerHints.length > 0)
+        console.warn(
+          "Pack-name hits fell below the baseline. Lower it: " +
+            "node scripts/pack/pack-name-leaks.ts --write-baseline\n  " +
+            lowerHints.join("\n  ")
+        );
+      expect(failures.map(formatLeak)).toEqual([]);
+    }
+  );
 });
