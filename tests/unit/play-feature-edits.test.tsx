@@ -105,13 +105,15 @@ describe("editing a homebrew feature on «Privilegi»", () => {
     fireEvent.click(screen.getByRole("button", { name: "Edit Sea Legs" }));
     const dialog = screen.getByRole("dialog", { name: "Edit feature" });
     const name = within(dialog).getByRole("textbox", { name: /^Name/ });
-    expect((name as HTMLInputElement).value).toBe("Sea Legs");
-    expect(
-      within(dialog).getByRole("textbox", {
-        name: "Description",
-      }).value
-    ).toBe("You never lose your footing on deck.");
-    expect(within(dialog).getByRole("textbox", { name: "Total uses" }).value).toBe("2");
+    expect(name).toHaveProperty("value", "Sea Legs");
+    expect(within(dialog).getByRole("textbox", { name: "Description" })).toHaveProperty(
+      "value",
+      "You never lose your footing on deck."
+    );
+    expect(within(dialog).getByRole("textbox", { name: "Total uses" })).toHaveProperty(
+      "value",
+      "2"
+    );
     fireEvent.change(name, { target: { value: "Storm Legs" } });
     fireEvent.click(within(dialog).getByRole("button", { name: "Save changes" }));
 

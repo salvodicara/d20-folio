@@ -161,8 +161,10 @@ export function addCustomFeatureUndoable(
 }
 
 /** Save an edited homebrew feature over its stored row, found by its stable
- *  `instanceId`, and mirror it into its library entry: the classic «Edit feature»
- *  write, shared by both sheets. False when the row is gone or the sheet is read-only. */
+ *  `instanceId` (unique on a sheet: a second copy from the library gets a fresh one),
+ *  and mirror it into its library entry, as the classic «Edit feature» form does. The
+ *  new sheet's write; the classic form keeps its own. False when the row is gone or
+ *  the sheet is read-only. */
 export function editCustomFeature(feature: CustomFeature): boolean {
   const store = useCharacterStore.getState();
   const doc = store.character;
