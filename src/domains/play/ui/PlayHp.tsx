@@ -29,7 +29,7 @@ import { partMath } from "@/lib/views/damage-part-math";
 import type { DamageSource } from "@/data/types";
 import type { CharacterDoc } from "@/types/character";
 import { DAMAGE_TYPES, type DamageType } from "@/types/damage";
-import { Button, Chip, Dialog, Field } from "@/ui";
+import { Button, Chip, Dialog, Field, Icon } from "@/ui";
 
 /** The types a hit at the table most often has, offered first. */
 const COMMON: readonly DamageType[] = ["slashing", "piercing", "bludgeoning"];
@@ -216,7 +216,7 @@ export function PlayHp({
                   aria-label={t("combat.removeDamagePart", { label: partLabel(part) })}
                   onClick={() => setStaged((parts) => parts.filter((_, at) => at !== i))}
                 >
-                  ✕
+                  <Icon name="u-close" />
                 </Button>
               </li>
             ))}
