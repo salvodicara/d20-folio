@@ -13,7 +13,7 @@ vi.mock("@/lib/firebase", () => ({
   functions: {},
   storage: {},
 }));
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 
 import i18n from "@/i18n";
@@ -38,14 +38,26 @@ function load(edit?: (doc: CharacterDoc) => void): void {
   useCharacterStore.setState({ character: doc, loading: false, error: null });
 }
 
-function mount(): void {
+/** The inventory tab over the live store, as the Play screen mounts it. */
+function LiveCentre({ locale }: { locale: "en" | "it" }) {
+  const doc = useCharacterStore((s) => s.character);
+  return doc ? <PlayCentre doc={doc} locale={locale} tab="inventory" /> : null;
+}
+
+function mount(locale: "en" | "it" = "en"): void {
   render(
     <MemoryRouter>
       <TurnEconomyProvider>
-        <PlayCentre doc={live()} locale="en" tab="inventory" />
+        <LiveCentre locale={locale} />
       </TurnEconomyProvider>
     </MemoryRouter>
   );
+}
+
+/** Open an item's pane from its row. */
+function open(name: RegExp): HTMLElement {
+  fireEvent.click(screen.getByRole("button", { name }));
+  return screen.getByRole("dialog");
 }
 
 beforeEach(async () => {
@@ -84,17 +96,63 @@ describe("search the inventory", () => {
 
   it("finds an Italian item by its English name too", async () => {
     await i18n.changeLanguage("it");
-    render(
-      <MemoryRouter>
-        <TurnEconomyProvider>
-          <PlayCentre doc={live()} locale="it" tab="inventory" />
-        </TurnEconomyProvider>
-      </MemoryRouter>
-    );
+    mount("it");
     fireEvent.change(screen.getByRole("searchbox", { name: "Cerca nell'inventario" }), {
       target: { value: "torch" },
     });
     expect(screen.getByRole("button", { name: /^Torcia/ })).toBeTruthy();
     expect(screen.queryByRole("button", { name: /^Pugnale/ })).toBeNull();
+  });
+});
+
+describe("sell from the item pane (the classic's half price, SRD «Selling Treasure»)", () => {
+  it("a Chain Shirt (50 gp) leaves the sheet and brings 25 gp; undo puts both back", () => {
+    mount();
+    const pane = open(/^Chain Shirt/);
+    fireEvent.click(within(pane).getByRole("button", { name: "Sell for 25 gp" }));
+    expect(live().character.equipment.map((r) => r.instanceId)).toEqual(["torch"]);
+    expect(live().session.currency.gp).toBe(35);
+    // the last one is gone: its pane closes
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(useUndoStore.getState().undo()).toBe(true);
+    expect(live().character.equipment.map((r) => r.instanceId)).toEqual([
+      "torch",
+      "shirt",
+    ]);
+    expect(live().session.currency.gp).toBe(10);
+  });
+
+  it("sells one of a stack: two Daggers (2 gp) become one, and 1 gp comes in", () => {
+    mount();
+    const pane = open(/^Dagger/);
+    fireEvent.click(within(pane).getByRole("button", { name: "Sell for 1 gp" }));
+    expect(live().character.weapons[0]?.quantity).toBe(1);
+    expect(live().session.currency.gp).toBe(11);
+    expect(screen.getByRole("dialog")).toBeTruthy();
+  });
+
+  it("offers no sale for what is worth less than a copper, or for homebrew", () => {
+    load((doc) => {
+      doc.character.equipment.push({
+        custom: true,
+        name: "Lucky stone",
+        quantity: 1,
+        mechanics: { weight: 0.5, price: "25 GP" },
+        instanceId: "4b7e1c62-3f0a-4c7e-9d11-2a6f5b8e9c01",
+      });
+    });
+    mount();
+    let pane = open(/^Torch/);
+    expect(within(pane).queryByRole("button", { name: /^Sell/ })).toBeNull();
+    fireEvent.click(within(pane).getByRole("button", { name: "Close" }));
+    pane = open(/^Lucky stone/);
+    expect(within(pane).queryByRole("button", { name: /^Sell/ })).toBeNull();
+  });
+
+  it("speaks Italian", async () => {
+    await i18n.changeLanguage("it");
+    mount("it");
+    const pane = open(/^Giaco di Maglia/);
+    expect(within(pane).getByRole("button", { name: "Vendi per 25 mo" })).toBeTruthy();
   });
 });

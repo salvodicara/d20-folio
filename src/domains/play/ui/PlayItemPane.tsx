@@ -6,8 +6,9 @@
  * - The item pane: what it is (its line, the weight, the cost, a homebrew item's
  *   notes), how many (a stepper that never
  *   goes below 1), on or off for armor and wearable items, attunement, and «Rimuovi»
- *   with its undo. A read-only sheet (a shared link, the DM's view) shows the details
- *   alone.
+ *   with its undo; a priced catalogue item also sells, one at a time, for half its
+ *   price (the classic's `sellItem`; BG3's trade shows the price on the button). A
+ *   read-only sheet (a shared link, the DM's view) shows the details alone.
  * - The coin pane: the total in gold, each coin with what it is worth, and one adjust
  *   row (a field per coin) that adds or takes in one move, undoable. A coin never
  *   goes below 0.
@@ -29,7 +30,9 @@ import {
   setItemQuantity,
   toggleEquipped,
 } from "@/features/character/inventory-commands";
+import { sellItem } from "@/features/character/center/purchase-offer";
 import type { Locale } from "@/lib/locale";
+import { coinsText } from "@/lib/play/purchase";
 import type { WeaponChipVM } from "@/lib/views/weapon-facts-view";
 import { formatWeight } from "@/lib/utils";
 import { Button, Chip, Dialog, Field, Stepper } from "@/ui";
@@ -157,16 +160,32 @@ export function PlayItemPane({
       closeLabel={t("common.close")}
       actions={
         readonly ? undefined : (
-          <Button
-            kind="quiet"
-            icon="u-delete"
-            onClick={() => {
-              deleteItem(list, idx, item.name, t);
-              onClose();
-            }}
-          >
-            {t("play.inv.removeItem")}
-          </Button>
+          <>
+            <Button
+              kind="quiet"
+              icon="u-delete"
+              onClick={() => {
+                deleteItem(list, idx, item.name, t);
+                onClose();
+              }}
+            >
+              {t("play.inv.removeItem")}
+            </Button>
+            {/* BG3's trade: the price on the button; one of a stack at a time */}
+            {item.saleCp > 0 && (
+              <Button
+                kind="ghost"
+                title={t("equipment.sellHint")}
+                onClick={() => {
+                  sellItem(list, idx, item.name, t);
+                  // the last one left the sheet: its row index is gone
+                  if (item.quantity <= 1) onClose();
+                }}
+              >
+                {t("equipment.sell", { price: coinsText(item.saleCp, t) })}
+              </Button>
+            )}
+          </>
         )
       }
     >

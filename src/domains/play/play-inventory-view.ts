@@ -54,6 +54,9 @@ export interface PlayItem {
   /** What one costs, in its own coin (the catalogue's list price, or a homebrew
    *  item's own); null when it has none. */
   cost: CostVM | null;
+  /** What selling ONE brings, in copper (half the list price, the classic's rule);
+   *  0 when it is not for sale (homebrew, a magic item, less than a copper). */
+  saleCp: number;
   /** A homebrew item's own notes, as written. */
   notes?: string;
   /** A catalogue item's own rules text (Markdown), for the item pane (#1479). */
@@ -183,6 +186,7 @@ export function playInventoryView(doc: CharacterDoc, locale: Locale): PlayInvent
     quantity: w.quantity,
     weight: w.weight,
     cost: w.cost,
+    saleCp: w.saleCp,
     line: {
       kind: "damage",
       dice: signedDice(w.damageDie, w.damageMod),
@@ -224,6 +228,7 @@ export function playInventoryView(doc: CharacterDoc, locale: Locale): PlayInvent
     quantity: i.quantity,
     weight: i.weight,
     cost: i.cost,
+    saleCp: i.saleCp,
     ...prose(i),
     ...(i.magicItemType
       ? { magic: { type: i.magicItemType, rarity: getMagicItem(i.id)?.rarity ?? null } }
