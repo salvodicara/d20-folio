@@ -1,0 +1,103 @@
+[
+  {
+    "path": "users/fixtures/characters/fighter-4-scaled-hide",
+    "data": {
+      "schema": 3,
+      "build": {
+        "name": "Fixture Scaled Fighter",
+        "race": "human",
+        "classes": [
+          {
+            "classId": "fighter",
+            "level": 4
+          }
+        ],
+        "background": "soldier",
+        "alignment": "neutral-good",
+        "abilities": {
+          "STR": 16,
+          "DEX": 14,
+          "CON": 14,
+          "INT": 10,
+          "WIS": 12,
+          "CHA": 8
+        },
+        "speed": "30 ft",
+        "weapons": [
+          {
+            "srdId": "longsword",
+            "quantity": 1
+          }
+        ],
+        "customs": {
+          "features": [
+            {
+              "custom": true,
+              "title": "Scaled Hide",
+              "emoji": "*",
+              "source": "Homebrew",
+              "tags": [],
+              "contentBlocks": [],
+              "grants": [
+                {
+                  "type": "ac-formula",
+                  "base": 13,
+                  "bonuses": ["DEX"],
+                  "condition": "no-armor"
+                }
+              ],
+              "instanceId": "custom-scaled-hide"
+            },
+            {
+              "custom": true,
+              "title": "Hardy",
+              "emoji": "*",
+              "source": "Homebrew",
+              "tags": [],
+              "contentBlocks": [],
+              "grants": [
+                {
+                  "type": "hit-die-floor",
+                  "floorBelow": 2,
+                  "floorTo": 2
+                },
+                {
+                  "type": "flat-damage-reduction",
+                  "damageTypes": ["bludgeoning", "piercing", "slashing"],
+                  "amount": "PB",
+                  "trigger": "attack"
+                }
+              ],
+              "instanceId": "custom-hardy"
+            }
+          ]
+        }
+      },
+      "state": {},
+      "revision": 0,
+      "playStateVersion": 1
+    }
+  },
+  {
+    "path": "users/fixtures/characters/fighter-4-scaled-hide/combat/state",
+    "data": {
+      "hp": {
+        "current": 36,
+        "temp": 0
+      },
+      "conditions": [],
+      "initiativeRoll": null,
+      "deathSaves": {
+        "successes": 0,
+        "failures": 0
+      },
+      "bardicInspirationDie": "",
+      "heroicInspiration": false,
+      "round": 1,
+      "playState": {
+        "version": 1,
+        "state": {}
+      }
+    }
+  }
+]

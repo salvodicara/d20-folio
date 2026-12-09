@@ -77,7 +77,7 @@ describe("the digest of the fixture sheets", () => {
   it("covers every fixture, readable, with every section", async () => {
     const digest = await digestDocuments(await fixtures(), false);
     const sheets = Object.values(digest.sheets);
-    expect(sheets).toHaveLength(6);
+    expect(sheets).toHaveLength(10);
     for (const sheet of sheets) {
       if ("unreadable" in sheet) throw new Error(`unreadable: ${sheet.unreadable}`);
       expect(Object.keys(sheet.sections)).toEqual([...SECTIONS]);
@@ -285,7 +285,7 @@ describe("the counts-only report for live sheets", () => {
       false
     );
     const report = countsReport(compareDigests(before, after));
-    expect(report).toMatchObject({ sheets: 6, compared: 6, unchanged: 5, changed: 1 });
+    expect(report).toMatchObject({ sheets: 10, compared: 10, unchanged: 9, changed: 1 });
     expect(report.bySection.ac).toBe(1);
     expect(report.bySection.spells).toBe(0);
     expect(Object.keys(report.bySection)).toEqual([...SECTIONS]);

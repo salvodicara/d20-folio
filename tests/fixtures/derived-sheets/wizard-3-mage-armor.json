@@ -1,0 +1,95 @@
+[
+  {
+    "path": "users/fixtures/characters/wizard-3-mage-armor",
+    "data": {
+      "schema": 3,
+      "build": {
+        "name": "Fixture Abjurer",
+        "race": "elf",
+        "classes": [
+          {
+            "classId": "wizard",
+            "level": 3
+          }
+        ],
+        "background": "soldier",
+        "alignment": "neutral-good",
+        "abilities": {
+          "STR": 8,
+          "DEX": 16,
+          "CON": 14,
+          "INT": 16,
+          "WIS": 12,
+          "CHA": 10
+        },
+        "speed": "30 ft",
+        "spellcasting": {
+          "ability": "INT",
+          "preparedCaster": true,
+          "preparedMax": 6,
+          "saveDCOverride": null,
+          "attackBonusOverride": null
+        },
+        "spellSlots": [],
+        "spells": [
+          {
+            "srdId": "mage-armor",
+            "prepared": true
+          },
+          {
+            "srdId": "shield",
+            "prepared": true
+          }
+        ],
+        "customs": {
+          "features": [
+            {
+              "custom": true,
+              "title": "Thick Hide",
+              "emoji": "*",
+              "source": "Homebrew",
+              "tags": [],
+              "contentBlocks": [],
+              "grants": [
+                {
+                  "type": "ac-formula",
+                  "base": 14,
+                  "bonuses": [],
+                  "condition": "no-armor"
+                }
+              ],
+              "instanceId": "custom-thick-hide"
+            }
+          ]
+        }
+      },
+      "state": {},
+      "revision": 0,
+      "playStateVersion": 1
+    }
+  },
+  {
+    "path": "users/fixtures/characters/wizard-3-mage-armor/combat/state",
+    "data": {
+      "hp": {
+        "current": 18,
+        "temp": 0
+      },
+      "conditions": [],
+      "initiativeRoll": null,
+      "deathSaves": {
+        "successes": 0,
+        "failures": 0
+      },
+      "bardicInspirationDie": "",
+      "heroicInspiration": false,
+      "round": 1,
+      "playState": {
+        "version": 1,
+        "state": {
+          "activeFeatures": ["spell-mage-armor"]
+        }
+      }
+    }
+  }
+]
