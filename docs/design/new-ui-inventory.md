@@ -41,7 +41,7 @@ Which build: rows assume a player who turned the new UI on in Settings. Two thin
 | 21  | Features: no homebrew add, no re-pick of maneuvers, metamagic or invocations, no feat spell-choice repair                                                        | Sheet    | existing    |
 | 22  | An admin cannot manage a campaign they do not run (DM tools, hidden notes, rules)                                                                                | Campaign | existing    |
 | 23  | Combat header tools: cover, initiative advantage override, max-HP reduction, falling                                                                             | Sheet    | existing    |
-| 24  | Free-plan cap (20 characters): closed on `ui/new-ui-character-cap` (create off at 20 and says why; import and clone open, as classic)                            | Roster   | existing    |
+| 24  | Free-plan cap (20 characters) is neither enforced nor explained in the new UI                                                                                    | Roster   | existing    |
 | 25  | ~~On a phone the proficiency bonus is not shown and its pane cannot be opened~~ closed 12-09                                                                     | Sheet    | existing    |
 | 26  | Settings: closed (gap 26) — «Segnala un problema» and the «?» shortcuts sheet in Settings and the account menu; theme: dark only, by design (owner)              | Settings | existing    |
 | 27  | Smaller: treasury undo only from the toast; DM's own-monster portrait; roster creatures (gap map row 22); death-save pips by hand; versatile damage; action pins | various  | existing    |
@@ -74,7 +74,8 @@ Which build: rows assume a player who turned the new UI on in Settings. Two thin
 | Coins                                                                               | present |                                                                          |
 | Spells: add, custom, Wizard spellbook copy                                          | partial | Only for a prepared class caster; others cannot add any spell            |
 | Spells: prepare                                                                     | present |                                                                          |
-| Spells: remove, edit a custom spell, slot max override                              | missing |                                                                          |
+| Spells: slot max override                                                           | present |                                                                          |
+| Spells: remove, edit a custom spell                                                 | missing |                                                                          |
 | Spells: search                                                                      | partial | Filters only, no text search                                             |
 | Features: read, uses left, rules text; companions and summons                       | present |                                                                          |
 | Features: notes, homebrew add, re-pick, feat spell repair, search                   | missing |                                                                          |
@@ -105,7 +106,7 @@ Which build: rows assume a player who turned the new UI on in Settings. Two thin
 | Search; multi-select and bulk actions    | missing |                                                         |
 | Retire and restore                       | missing | Retired characters show the tag but cannot come back    |
 | PDF from the card                        | partial | Only from the sheet                                     |
-| Free-plan cap (20)                       | present | At 20 Create is off and says why; import, clone stay on |
+| Free-plan cap (20)                       | missing | Not enforced or explained (the cap is client-side only) |
 
 ## Creation
 
