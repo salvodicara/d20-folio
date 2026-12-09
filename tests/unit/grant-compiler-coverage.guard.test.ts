@@ -37,7 +37,6 @@ type Piece = "rule" | "activity" | "status" | "resource" | "choice";
  * here, give it a case in `compileGrant` instead.
  */
 const NOT_COMPILED_YET = {
-  "ac-formula": ["rule", "grammar: a candidate AC formula record, highest wins"],
   "action-outcome-rider": [
     "activity",
     "adds effects to another feature's action outcome, only when that action is used",
