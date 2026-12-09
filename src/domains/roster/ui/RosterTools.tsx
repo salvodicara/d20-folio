@@ -1,12 +1,12 @@
 /**
  * The row above the cards (D&D Beyond's "My Characters" toolbar): a search by name or
- * class, and which shelf is shown, «In gioco» or «Ritirati» (the retired stay out of
- * sight until asked for).
+ * class, which shelf is shown, «In gioco» or «Ritirati» (the retired stay out of sight
+ * until asked for), and «Seleziona» for several characters at once.
  */
 import { useTranslation } from "react-i18next";
 
 import type { RosterShelf } from "@/domains/roster/roster-view";
-import { Chip, Filters, Icon } from "@/ui";
+import { Button, Chip, Filters, Icon } from "@/ui";
 
 export function RosterTools({
   query,
@@ -14,7 +14,10 @@ export function RosterTools({
   shelf,
   onShelf,
   retiredCount,
+  onSelect,
 }: {
+  /** Enter the selection; absent while selecting or with fewer than two cards. */
+  onSelect?: (() => void) | undefined;
   query: string;
   onQuery: (query: string) => void;
   shelf: RosterShelf;
@@ -46,6 +49,14 @@ export function RosterTools({
             {`${t("roster.retiredShelf")} · ${String(retiredCount)}`}
           </Chip>
         </Filters>
+      )}
+      {/* several characters at once, as the classic roster: worth it from two cards */}
+      {onSelect && (
+        <span className="f-roster-select">
+          <Button id="roster-select" icon="u-check" onClick={onSelect}>
+            {t("roster.select")}
+          </Button>
+        </span>
       )}
     </div>
   );

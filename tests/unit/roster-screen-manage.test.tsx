@@ -132,8 +132,8 @@ describe("RosterScreen, multi-select", () => {
     renderRoster();
 
     fireEvent.click(screen.getByRole("button", { name: "Select" }));
-    fireEvent.click(screen.getByRole("button", { name: /Wren Hollow/ }));
-    fireEvent.click(screen.getByRole("button", { name: /Ida Marsh/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Wren Hollow/, pressed: false }));
+    fireEvent.click(screen.getByRole("button", { name: /Ida Marsh/, pressed: false }));
     const bar = screen.getByRole("region", { name: "Selection actions" });
     expect(within(bar).getByText("2 selected")).toBeTruthy();
 

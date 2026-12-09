@@ -16,7 +16,10 @@ import {
   type RosterCard,
   type RosterShelf,
 } from "@/domains/roster/roster-view";
+import { CardOpen, type CardPick } from "@/domains/roster/ui/CardOpen";
 import { RetireItem } from "@/domains/roster/ui/RetireItem";
+import { RosterBulkBar } from "@/domains/roster/ui/RosterBulkBar";
+import { useRosterPick } from "@/domains/roster/ui/use-roster-pick";
 import { RosterLoadError } from "@/domains/roster/ui/RosterLoadError";
 import { RosterNothing } from "@/domains/roster/ui/RosterNothing";
 import { RosterTools } from "@/domains/roster/ui/RosterTools";
@@ -77,6 +80,7 @@ export function RosterScreen() {
     () => searchCards(shelfCards(cards, shelf), query),
     [cards, shelf, query]
   );
+  const pick = useRosterPick(shown, docs);
   const create = () => void navigate("/characters/new");
   const [deleting, setDeleting] = useState<{ id: string; name: string } | null>(null);
   return (
@@ -107,6 +111,7 @@ export function RosterScreen() {
               shelf={shelf}
               onShelf={setShelf}
               retiredCount={retiredCount}
+              onSelect={!pick.selecting && shown.length > 1 ? pick.enter : undefined}
             />
             {shown.length === 0 && (
               <RosterNothing query={query} onClear={() => setQuery("")} />
@@ -130,11 +135,30 @@ export function RosterScreen() {
                   card={card}
                   doc={doc}
                   onDelete={() => setDeleting({ id: card.id, name: card.name })}
+                  {...(pick.selecting
+                    ? {
+                        pick: {
+                          selected: pick.isSelected(card.id),
+                          onToggle: () => pick.toggle(card.id),
+                        },
+                      }
+                    : {})}
                 />
               ) : null;
             })}
             {!loading && <NewTile />}
           </div>
+        )}
+        {pick.selecting && (
+          <RosterBulkBar
+            count={pick.count}
+            allSelected={pick.allSelected}
+            canSelectAll={pick.canSelectAll}
+            onToggleAll={pick.toggleAll}
+            onCancel={pick.cancel}
+            actions={pick.actions}
+            busyKey={pick.busyKey}
+          />
         )}
       </main>
       {deleting && (
@@ -203,10 +227,13 @@ function CharacterCard({
   card,
   doc,
   onDelete,
+  pick,
 }: {
   card: RosterCard;
   doc: RosterCharacterDoc;
   onDelete: () => void;
+  /** While selecting: the card is a toggle and its ⋮ menu steps aside. */
+  pick?: CardPick;
 }) {
   const { t } = useTranslation();
   const actions = useRosterActions(doc);
@@ -230,8 +257,12 @@ function CharacterCard({
     };
   }, [menu]);
   return (
-    <article className="f-pn f-ccard" data-state={card.state}>
-      <Link className="f-ccard-link" to={`/characters/${card.id}`}>
+    <article
+      className="f-pn f-ccard"
+      data-state={card.state}
+      data-picked={pick ? String(pick.selected) : undefined}
+    >
+      <CardOpen id={card.id} pick={pick}>
         <span className="f-ccard-who">
           <HpRing
             hp={card.hp.current}
@@ -286,7 +317,7 @@ function CharacterCard({
             </span>
           )}
         </span>
-      </Link>
+      </CardOpen>
       <div className="f-ccard-menu" ref={menuRef}>
         <button
           type="button"
