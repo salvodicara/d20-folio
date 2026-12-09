@@ -1,0 +1,81 @@
+[
+  {
+    "path": "users/fixtures/characters/monk-3-unarmored",
+    "data": {
+      "schema": 3,
+      "build": {
+        "name": "Fixture Monk",
+        "race": "human",
+        "classes": [
+          {
+            "classId": "monk",
+            "level": 3
+          }
+        ],
+        "background": "soldier",
+        "alignment": "neutral-good",
+        "abilities": {
+          "STR": 10,
+          "DEX": 16,
+          "CON": 14,
+          "INT": 8,
+          "WIS": 16,
+          "CHA": 10
+        },
+        "speed": "30 ft",
+        "weapons": [
+          {
+            "srdId": "quarterstaff",
+            "quantity": 1
+          }
+        ],
+        "customs": {
+          "features": [
+            {
+              "custom": true,
+              "title": "Stone Skin",
+              "emoji": "*",
+              "source": "Homebrew",
+              "tags": [],
+              "contentBlocks": [],
+              "grants": [
+                {
+                  "type": "ac-formula",
+                  "base": 12,
+                  "bonuses": ["DEX"],
+                  "condition": "no-armor"
+                }
+              ],
+              "instanceId": "custom-stone-skin"
+            }
+          ]
+        }
+      },
+      "state": {},
+      "revision": 0,
+      "playStateVersion": 1
+    }
+  },
+  {
+    "path": "users/fixtures/characters/monk-3-unarmored/combat/state",
+    "data": {
+      "hp": {
+        "current": 22,
+        "temp": 0
+      },
+      "conditions": [],
+      "initiativeRoll": null,
+      "deathSaves": {
+        "successes": 0,
+        "failures": 0
+      },
+      "bardicInspirationDie": "",
+      "heroicInspiration": false,
+      "round": 1,
+      "playState": {
+        "version": 1,
+        "state": {}
+      }
+    }
+  }
+]

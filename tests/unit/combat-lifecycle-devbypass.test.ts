@@ -10,7 +10,11 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 vi.mock("@/lib/dev-bypass", () => ({ DEV_BYPASS_AUTH: true }));
 vi.mock("@/lib/firebase", () => ({ db: {} }));
 
-import { rollForMissing } from "@/features/campaigns/combat-lifecycle-io";
+import {
+  passCombatTurn,
+  rollForMissing,
+  stepCombatTurnBack,
+} from "@/features/campaigns/combat-lifecycle-io";
 import { useCampaignStore } from "@/features/campaigns/campaignStore";
 import { readDevDocument } from "@/lib/dev-document-store";
 import type { CampaignDoc } from "@/types/campaign";
@@ -53,6 +57,43 @@ describe("lifecycle moves under dev bypass", () => {
     expect(shown).toEqual({ ana: 10, ben: 10 });
     expect(readDevDocument<CampaignDoc>("campaign", "camp")?.encounterInit).toEqual(
       shown
+    );
+  });
+});
+
+describe("a hero who sat the fight out (encounterSkipped)", () => {
+  it("is passed by when the turn is passed and when it steps back", async () => {
+    const pc = (uid: string) => ({
+      id: `pc-${uid}`,
+      kind: "pc" as const,
+      memberUid: uid,
+      characterId: `c-${uid}`,
+    });
+    const campaign = useCampaignStore.getState().campaign as CampaignDoc;
+    useCampaignStore.setState({
+      campaign: {
+        ...campaign,
+        encounterSkipped: { ben: true },
+        encounterInit: { ana: 15, ben: 12, dm: 8 },
+        encounter: {
+          status: "active",
+          round: 1,
+          epoch: 1,
+          nextMonsterOrdinal: 1,
+          combatants: [pc("ana"), pc("ben"), pc("dm")],
+          order: ["pc-ana", "pc-ben", "pc-dm"],
+          currentCombatantId: "pc-ana",
+        },
+      } as unknown as CampaignDoc,
+    });
+    const caller = { uid: "dm", isDm: true };
+    await passCombatTurn("camp", { ...caller, expectedCurrentId: "pc-ana" });
+    expect(useCampaignStore.getState().campaign?.encounter?.currentCombatantId).toBe(
+      "pc-dm"
+    );
+    await stepCombatTurnBack("camp", { ...caller, expectedCurrentId: "pc-dm" });
+    expect(useCampaignStore.getState().campaign?.encounter?.currentCombatantId).toBe(
+      "pc-ana"
     );
   });
 });
