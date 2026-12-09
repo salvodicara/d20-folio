@@ -14,7 +14,7 @@
  * speak up (a toast), and the switch stays where it was.
  */
 
-import { useCallback, useRef } from "react";
+import { useCallback, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { appLink } from "@/lib/app-link";
 import { setCharacterSharing } from "@/lib/firestore";
@@ -34,6 +34,8 @@ export interface ShareCharacterActions {
   link: string;
   /** Turn sharing on or off. Persists first; a failed write toasts and changes nothing. */
   setShared: (next: boolean) => void;
+  /** True while that write is on its way (a button shows it is working). */
+  pending: boolean;
 }
 
 export function useShareCharacter(): ShareCharacterActions {
@@ -43,6 +45,7 @@ export function useShareCharacter(): ShareCharacterActions {
   const setCharacter = useCharacterStore((s) => s.setCharacter);
   const shared = character?.shared === true;
   const pendingRef = useRef(false);
+  const [pending, setPending] = useState(false);
 
   /** Persist the flag, then reflect it — and say so plainly if the write failed. */
   const setShared = useCallback(
@@ -51,6 +54,7 @@ export function useShareCharacter(): ShareCharacterActions {
         return false;
       }
       pendingRef.current = true;
+      setPending(true);
       try {
         await setCharacterSharing(uid, character, next);
       } catch {
@@ -61,6 +65,7 @@ export function useShareCharacter(): ShareCharacterActions {
         return false;
       } finally {
         pendingRef.current = false;
+        setPending(false);
       }
       setCharacter({ ...character, shared: next });
       return true;
@@ -72,5 +77,6 @@ export function useShareCharacter(): ShareCharacterActions {
     shared,
     link: uid && character ? shareLinkFor(uid, character.id) : "",
     setShared: (next: boolean) => void setShared(next),
+    pending,
   };
 }

@@ -42,13 +42,21 @@ async function chipTotal(chip: ReturnType<Page["locator"]>): Promise<number | nu
   return total === undefined ? null : Number(total);
 }
 
-/** Roll from the classic sheet's own initiative chip; returns the total it then reads. */
+/** Roll from the classic sheet's own initiative chip; returns the total it then reads.
+ *  The player rolls once the sheet shows the DM's fight (the top bar's «Round N · roll
+ *  your initiative» pip), as at the table: a roll typed before the fight reaches the
+ *  sheet goes solo, and the DM never sees it (#1523, the same race #1524 closed in the
+ *  session-report rehearsal). */
 async function rollFromSheet(
   page: Page,
   characterId: string,
   d20: number
 ): Promise<number> {
   await page.goto(`/characters/${characterId}`);
+  await expect(
+    page.getByRole("button", { name: /^Round \d+ · roll your initiative$/ }),
+    "the sheet shows the DM's fight"
+  ).toBeVisible({ timeout: 30_000 });
   const chip = page.locator("button.vital-init").first();
   await expect(chip).toHaveAttribute("aria-label", "Roll initiative", {
     timeout: 60_000,

@@ -206,6 +206,7 @@ function CharacterCard({
             size={56}
             name={card.name}
             {...(card.portrait ? { portrait: card.portrait } : {})}
+            crop={card.portraitCrop}
           />
           <span className="f-ccard-id">
             <span className="f-ccard-name">{card.name}</span>

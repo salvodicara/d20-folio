@@ -393,6 +393,7 @@ function PartyLine({
         temp={hp?.temp}
         size={48}
         portrait={row.portraitUrl ?? undefined}
+        crop={row.portraitCrop}
         name={row.name}
       />
       <div className="f-row-main">

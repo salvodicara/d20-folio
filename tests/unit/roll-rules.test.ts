@@ -726,6 +726,69 @@ describe("roll rules: spell and cantrip damage and healing compile to clauses", 
     ]);
   });
 
+  it("a weapon attack ability is a clause on the character's weapons, read back with its source", () => {
+    expect(
+      compileGrant({
+        type: "weapon-attack-ability",
+        ability: "DEX",
+        weaponScope: "monk-melee",
+        dieUpgrade: "1d8",
+      })
+    ).toEqual([
+      {
+        op: "clause",
+        target: "weapon:attack-ability",
+        ability: "DEX",
+        magicOnly: false,
+        weaponScope: "monk-melee",
+        dieUpgrade: "1d8",
+      },
+    ]);
+    const pact = (id: string, attackAbility: "CHA" | "INT"): GrantSource =>
+      source(id, [
+        {
+          type: "pact-weapon",
+          id: "pact-blade",
+          attackAbility,
+          conjureSlot: "bonus",
+          damageTypeChoices: ["slashing"],
+          defaultDamageDie: "1d8",
+          defaultDamageType: "slashing",
+          isFocus: true,
+        },
+      ]);
+    const out = evaluateGrants([
+      source("magic-weapon-swap", [
+        { type: "weapon-attack-ability", ability: "INT", magicOnly: true },
+      ]),
+      // A magic-only swap does not stop the pact weapon's own INT.
+      pact("pact-of-the-blade", "INT"),
+      source("insightful-strikes", [{ type: "weapon-attack-ability", ability: "CHA" }]),
+      source("martial-arts", [
+        {
+          type: "weapon-attack-ability",
+          ability: "DEX",
+          weaponScope: "monk-melee",
+          dieUpgrade: "1d8",
+        },
+      ]),
+      // A pact weapon adds its ability only when no plain swap already gives it.
+      pact("second-pact", "CHA"),
+    ]);
+    expect(out.weaponAttackAbilities).toEqual([
+      { ability: "INT", magicOnly: true, sourceId: "magic-weapon-swap" },
+      { ability: "INT", magicOnly: false, sourceId: "pact-of-the-blade" },
+      { ability: "CHA", magicOnly: false, sourceId: "insightful-strikes" },
+      {
+        ability: "DEX",
+        magicOnly: false,
+        weaponScope: "monk-melee",
+        dieUpgrade: "1d8",
+        sourceId: "martial-arts",
+      },
+    ]);
+  });
+
   it("a cantrip modifier compiles only once its cantrip is known", () => {
     expect(
       compileGrant({ type: "cantrip-damage-bonus", spellId: "eldritch-blast", value: 2 })
@@ -756,6 +819,35 @@ describe("roll rules: spell and cantrip damage and healing compile to clauses", 
     ]);
     // A pick the evaluator could not resolve contributes nothing.
     expect(compileGrant({ type: "cantrip-damage-bonus", choiceKey: "pick" })).toEqual([]);
+  });
+
+  it("half damage on a miss or a save is a clause on spell damage, with its defaults", () => {
+    expect(compileGrant({ type: "spell-damage-outcome", damageOnMiss: "half" })).toEqual([
+      {
+        op: "clause",
+        target: "roll:spell-damage:outcome",
+        scope: "all",
+        cantripOnly: false,
+        damageOnMiss: "half",
+      },
+    ]);
+    const out = evaluateGrants([
+      source("potent-cantrip", [
+        {
+          type: "spell-damage-outcome",
+          damageOnSave: "half",
+          cantripOnly: true,
+          scope: "wizard",
+        },
+      ]),
+      source("homebrew-sure-strike", [
+        { type: "spell-damage-outcome", damageOnMiss: "half" },
+      ]),
+    ]);
+    expect(out.spellDamageOutcomes).toEqual([
+      { scope: "wizard", cantripOnly: true, damageOnSave: "half" },
+      { scope: "all", cantripOnly: false, damageOnMiss: "half" },
+    ]);
   });
 
   it("a component waiver is a clause on spell casting, with its defaults", () => {

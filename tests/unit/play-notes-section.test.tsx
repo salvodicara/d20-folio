@@ -68,10 +68,11 @@ describe("«Note» on the Play screen", () => {
     vi.unstubAllGlobals();
   });
 
-  it("is the centre's tab after «Privilegi», and opens the notes", () => {
+  it("is the centre's last tab, after «Privilegi» and «Bio», and opens the notes", () => {
     renderSheet();
     const tabs = screen.getAllByRole("tab").map((t) => t.textContent);
-    expect(tabs.slice(-2)).toEqual(["Features", "Notes"]);
+    // D&D Beyond's order: Features & Traits, Background, Notes
+    expect(tabs.slice(-3)).toEqual(["Features", "Bio", "Notes"]);
     fireEvent.click(screen.getByRole("tab", { name: "Notes" }));
     expect(screen.getByRole("textbox", { name: "Personal notes" })).toHaveProperty(
       "value",

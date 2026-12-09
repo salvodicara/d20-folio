@@ -34,7 +34,7 @@ import { useCharacterStore } from "@/stores/characterStore";
 import { useCombatStore } from "@/stores/combatStore";
 import { useToastStore } from "@/stores/toastStore";
 import type { CampaignDoc } from "@/types/campaign";
-import { Button, Chip, Icon, initialOf, Panel } from "@/ui";
+import { Button, Chip, CropImg, Icon, initialOf, Panel } from "@/ui";
 import type { HpBandValue } from "@/lib/hp-band";
 
 /** The character itself, in its own report (no campaign, no party). */
@@ -99,9 +99,13 @@ function Initiative({
     fightRows(fight.view.rows, fight.view.currentId, {}, locale),
     fight.myId
   );
+  // the member's portrait and the crop they set on it, from the campaign's card
   const portraitOf = (id: string) => {
     const uid = fight.view.rows.find((r) => r.id === id)?.memberUid;
-    return uid ? campaign?.memberDetails[uid]?.character?.portraitUrl : undefined;
+    const card = uid ? campaign?.memberDetails[uid]?.character : undefined;
+    return card?.portraitUrl
+      ? { url: card.portraitUrl, crop: card.portraitCrop ?? null }
+      : undefined;
   };
   // Every area on the field, whoever cast it (not only those on this character).
   const liveEffects = foldCombatEffectOps(fight.encounter.effectOps, {
@@ -130,7 +134,10 @@ function Initiative({
     <Panel color="ini" title={t("fight.listTitle", { round: fight.round })}>
       {rows.map((row) => {
         const portrait =
-          row.kind === "pc" ? (portraitOf(row.ids[0] ?? "") ?? row.portrait) : undefined;
+          row.kind === "pc"
+            ? (portraitOf(row.ids[0] ?? "") ??
+              (row.portrait ? { url: row.portrait, crop: row.portraitCrop } : undefined))
+            : undefined;
         return (
           <div
             key={row.key}
@@ -141,7 +148,7 @@ function Initiative({
             <span className="f-ir-i">{row.initiative ?? ""}</span>
             <span className="f-ir-tok" aria-hidden="true">
               {portrait ? (
-                <img src={portrait} alt="" />
+                <CropImg src={portrait.url} crop={portrait.crop} />
               ) : row.kind === "monster" ? (
                 <Icon name="g-combat" />
               ) : (
