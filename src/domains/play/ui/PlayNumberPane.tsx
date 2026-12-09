@@ -42,6 +42,10 @@ import { usesMetric } from "@/lib/locale";
 import type { CharacterDoc } from "@/types/character";
 import { Button, Chip, Dialog, Field, Icon } from "@/ui";
 
+import { computedRanges } from "@/features/character/range-overrides";
+
+import { PlayRangeField } from "./PlayRangeField";
+
 const PROF_RANK: Record<ProficiencyLevel, number> = {
   none: 0,
   proficient: 1,
@@ -175,7 +179,7 @@ export function PlayNumberPane({
             )}
           </ul>
         )}
-        {speed && <MovementList doc={doc} locale={locale} />}
+        {speed && <MovementList doc={doc} locale={locale} readonly={readonly} />}
         {/* proficiency is a top-level choice for the owner (D&D Beyond's skill and save
             panes): set without opening «Personalizza», which keeps the fixed value */}
         {!readonly && prof && profKey && (
@@ -271,9 +275,19 @@ export function PlayNumberPane({
 }
 
 /** The other speeds the character has and its jumps, read-only (gap #15). */
-function MovementList({ doc, locale }: { doc: CharacterDoc; locale: Locale }) {
+function MovementList({
+  doc,
+  locale,
+  readonly,
+}: {
+  doc: CharacterDoc;
+  locale: Locale;
+  readonly: boolean;
+}) {
   const { t } = useTranslation();
   const id = useId();
+  // the speed whose hand-set range is open under its row (#1608)
+  const [editing, setEditing] = useState<string | null>(null);
   const { speeds, jump } = playMovementView(doc);
   const ft = (n: number) => localeDistance(n, locale);
   const jumpValue = (running: number, standing: number) =>
@@ -284,12 +298,38 @@ function MovementList({ doc, locale }: { doc: CharacterDoc; locale: Locale }) {
         {t("combat.movement")}
       </span>
       <ul className="f-ab-parts" aria-labelledby={id}>
-        {speeds.map((s) => (
-          <li key={s.kind}>
-            <span>{t(`character.speed_${s.kind}`)}</span>
-            <b>{ft(s.ft)}</b>
-          </li>
-        ))}
+        {speeds.map((s) => {
+          const name = t(`character.speed_${s.kind}`);
+          return (
+            <li key={s.kind} className="f-range-row">
+              <span>{name}</span>
+              {readonly ? (
+                <b>{ft(s.ft)}</b>
+              ) : (
+                <button
+                  type="button"
+                  className="f-range-open"
+                  aria-expanded={editing === s.kind}
+                  aria-label={`${name}: ${ft(s.ft)}`}
+                  onClick={() => setEditing(editing === s.kind ? null : s.kind)}
+                >
+                  {ft(s.ft)}
+                </button>
+              )}
+              {editing === s.kind && (
+                <PlayRangeField
+                  doc={doc}
+                  field="speedOverrides"
+                  kind={s.kind}
+                  name={name}
+                  computedFt={computedRanges(doc).speeds[s.kind] ?? s.ft}
+                  locale={locale}
+                  onDone={() => setEditing(null)}
+                />
+              )}
+            </li>
+          );
+        })}
         <li>
           <span>{t("abilities.longJump")}</span>
           <b>{jumpValue(jump.long, jump.standingLong)}</b>
