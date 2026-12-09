@@ -59,6 +59,7 @@ import {
   type WeaponPick,
 } from "@/domains/play/weapon-pick-view";
 import {
+  filterInventoryGroups,
   playInventoryView,
   type PlayInventoryView,
   type PlayItem,
@@ -97,7 +98,7 @@ import { useToastStore } from "@/stores/toastStore";
 import { registerUndoableToast } from "@/stores/undoStore";
 import { useCombatStore } from "@/stores/combatStore";
 import type { CharacterDoc } from "@/types/character";
-import { Art, Button, Chip, Filters, Icon, Tabs } from "@/ui";
+import { Art, Button, Chip, Field, Filters, Icon, Tabs } from "@/ui";
 import { PlayBio } from "./PlayBio";
 import { PlayFeatures } from "./PlayFeatures";
 import { PlayNotes } from "./PlayNotes";
@@ -409,6 +410,8 @@ function InventoryPane({
   const [opened, setOpened] = useState<string | null>(null);
   const [coinsOpen, setCoinsOpen] = useState(false);
   const [adding, setAdding] = useState(false);
+  const [query, setQuery] = useState("");
+  const shown = filterInventoryGroups(view.groups, query);
   const openItem = view.groups.flatMap((g) => g.items).find((i) => i.key === opened);
   const actions = new Map(
     playActionsView(doc, locale, turn)
@@ -484,7 +487,20 @@ function InventoryPane({
           {t("play.form.gearHint")}
         </p>
       )}
-      {view.groups.map(({ kind, items }) => (
+      {/* D&D Beyond's filter box over the inventory: the name, in either language */}
+      {view.groups.length > 0 && (
+        <Field
+          label={t("play.inv.searchInventory")}
+          type="search"
+          autoComplete="off"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+        />
+      )}
+      {view.groups.length > 0 && shown.length === 0 && (
+        <p className="f-quiet">{t("play.inv.noItemMatch")}</p>
+      )}
+      {shown.map(({ kind, items }) => (
         <section key={kind} className="f-act-group" data-group="items">
           <h3 className="f-act-gh">
             {groupTitle(kind)}

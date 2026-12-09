@@ -151,7 +151,12 @@
       "spendLabel": "{{name}}: {{left}} of {{max}}. Tap to spend one",
       "spent": "{{name}}: {{left}} of {{max}}",
       "restoreLabel": "Restore: {{name}}",
-      "restored": "{{name}}: {{left}} of {{max}} (+1)"
+      "restored": "{{name}}: {{left}} of {{max}} (+1)",
+      "manageSlots": "Manage slots",
+      "manageSlotsHelp": "Set how many slots of each level you have, if your DM allows a different number. The computed value follows your class levels.",
+      "byHand": "set by hand",
+      "computedSlots": "Computed: {{value}}",
+      "slotsSaved": "Spell slots updated"
     },
     "unprepared": "not prepared",
     "spells": {
@@ -216,7 +221,13 @@
       "customAdd": "Add to inventory",
       "costEach": "{{cost}} each",
       "toHit": "To hit",
-      "untrained": "untrained"
+      "untrained": "untrained",
+      "searchInventory": "Search the inventory",
+      "noItemMatch": "No item matches.",
+      "payWithCoins": "Pay with coins",
+      "notes": "Your notes",
+      "damageDie": "Damage die",
+      "attackAbility": "Attack ability"
     },
     "tray": {
       "ifAtOrBelow": "With {{max}} Hit Points or fewer: {{then}}.",
@@ -557,6 +568,7 @@
       }
     },
     "number": {
+      "jumpValue": "{{running}} · {{standing}} standing",
       "abilityMod": "Modifier {{mod}} = ({{score}} − 10) ÷ 2, rounded down",
       "override": "Fixed value",
       "overrideHelp": "Replaces the computed value. «Use the computed value» brings it back.",
@@ -613,6 +625,14 @@
         "languages": "Add a language"
       },
       "toast": "Proficiencies updated: {{name}}"
+    },
+    "xp": {
+      "total": "Total XP",
+      "nextHelp": "The next level at {{next}} XP",
+      "milestone": "Level by milestone",
+      "savedToast": "XP: {{xp}}",
+      "milestoneToast": "Levelling by milestone",
+      "invalid": "A whole number from 0"
     }
   }
 }

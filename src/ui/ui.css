@@ -1748,7 +1748,8 @@
   flex: 1;
   white-space: nowrap;
 }
-.fui .f-srch-k {
+.fui .f-srch-k,
+.fui .f-kbd {
   padding: 0 8px;
   border: 1px solid var(--line);
   border-radius: var(--r-sm);
@@ -2387,6 +2388,45 @@
 .fui .f-char-id .f-hero-sub {
   margin: 0;
 }
+/* The XP line inside the identity line's cell (D&D Beyond's XP bar): the total against
+   the next level, a thin bar; a button that opens «Experience points» on an own sheet. */
+.fui .f-xp {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  min-height: 28px;
+  margin: 2px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: start;
+}
+.fui button.f-xp {
+  cursor: pointer;
+}
+.fui button.f-xp:hover .f-xp-num {
+  color: var(--strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.fui .f-xp-bar {
+  position: relative;
+  width: 96px;
+  height: 4px;
+  overflow: hidden;
+  border-radius: var(--r-sm);
+  background: var(--line);
+}
+.fui .f-xp-bar > span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: inherit;
+  background: var(--c-res);
+}
 .fui .f-abilities {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
@@ -2687,6 +2727,34 @@
   color: var(--muted);
   font-size: var(--fs-sm);
   font-variant-numeric: tabular-nums;
+}
+/* a maximum set by hand («Gestisci slot»): the count in full ink with a pencil, as
+   D&D Beyond marks an overridden number */
+.fui .f-res-n[data-override] {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--strong);
+}
+.fui .f-res-n[data-override] > svg {
+  width: 12px;
+  height: 12px;
+}
+/* «Gestisci slot»: a level's name and its stepper on one line, the fixed-value note
+   and «Usa il calcolo» under them */
+.fui .f-slot-max {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 12px;
+}
+.fui .f-slot-max > .f-help {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  grid-column: 1 / -1;
+  margin: 0;
 }
 .fui .f-pips {
   display: flex;
@@ -8037,6 +8105,28 @@
   gap: 24px;
   max-width: 720px;
 }
+/* the «?» sheet: one row per key, the label left and its key cap right (GitHub, Linear) */
+.fui .f-keys {
+  margin: 8px 0 0;
+}
+.fui .f-keys-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 40px;
+  border-bottom: 1px solid var(--divider);
+}
+.fui .f-keys-row:last-child {
+  border-bottom: 0;
+}
+.fui .f-keys-row > dt {
+  color: var(--strong);
+}
+.fui .f-keys-row > dd {
+  margin: 0;
+  white-space: nowrap;
+}
 .fui .f-settings .f-pnb {
   display: grid;
   gap: 12px;
@@ -9000,10 +9090,36 @@
 .fui .f-camp-live > p {
   margin: 0;
 }
+/* the side column (fight, «L'ultima volta»): on a phone its cards join the page's one
+   column, so a running fight can still lead it */
 @media (max-width: 640px) {
-  .fui .f-split > .f-pn:has(.f-camp-live) {
+  .fui .f-camp-side {
+    display: contents;
+  }
+  .fui .f-camp-side > .f-pn:has(.f-camp-live) {
     order: -1;
   }
+}
+/* «L'ultima volta»: the evening, then a few lines of its text faded out; «Read all» opens
+   the rest in the Diario */
+.fui .f-last-meta {
+  margin: 0 0 8px;
+}
+.fui .f-last-text {
+  --line: calc(var(--fs-prose) * 1.75);
+  max-height: calc(var(--line) * 5);
+  overflow: hidden;
+  /* stops in lines, not percent: a short text stays whole, only a long one fades */
+  mask-image: linear-gradient(
+    to bottom,
+    var(--shade) calc(var(--line) * 3.5),
+    transparent calc(var(--line) * 5)
+  );
+}
+/* an excerpt's headings read as its lines, not as the card's titles */
+.fui .f-last-text .f-prose :is(h1, h2, h3, h4) {
+  margin-bottom: 4px;
+  font: 600 var(--fs-prose) / 1.75 var(--font-text);
 }
 
 /* #1499: whose turn it is and who must roll, as one tag under the name on every screen */

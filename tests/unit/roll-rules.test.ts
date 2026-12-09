@@ -916,6 +916,21 @@ describe("roll rules: spell and cantrip damage and healing compile to clauses", 
     ]);
   });
 
+  it("a Medium armor DEX cap is a clause on armor; the larger cap wins, then the lower DEX", () => {
+    expect(compileGrant({ type: "medium-armor-dex-cap", cap: 3 })).toEqual([
+      { op: "clause", target: "armor:medium-dex-cap", cap: 3, minDex: 16 },
+    ]);
+    const caps = (...pairs: [number, number][]) =>
+      evaluateGrants(
+        pairs.map(([cap, minDex], i) =>
+          source(`cap-${i}`, [{ type: "medium-armor-dex-cap", cap, minDex }])
+        )
+      ).mediumArmorDexCap;
+    expect(caps()).toBeNull();
+    expect(caps([2, 10], [3, 16], [3, 18])).toEqual({ cap: 3, minDex: 16 });
+    expect(caps([3, 16], [3, 14], [2, 10])).toEqual({ cap: 3, minDex: 14 });
+  });
+
   it("a component waiver is a clause on spell casting, with its defaults", () => {
     expect(compileGrant({ type: "component-waiver", waive: ["v", "s"] })).toEqual([
       {

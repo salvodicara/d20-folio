@@ -7,7 +7,8 @@
     "groups": {
       "global": "Global",
       "encounter": "Encounter (DM)",
-      "palette": "Command palette"
+      "palette": "Command palette",
+      "search": "Search"
     },
     "rows": {
       "palette": "Toggle the command palette",
@@ -29,7 +30,8 @@
       "paletteEnds": "Jump to first / last",
       "paletteGo": "Open the selected result",
       "paletteClose": "Close the palette",
-      "compendiumClose": "Close the open entry"
+      "compendiumClose": "Close the open entry",
+      "search": "Open search"
     }
   }
 }
