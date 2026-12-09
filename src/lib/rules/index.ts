@@ -502,6 +502,7 @@ export function compileGrant(grant: Grant): Rule[] | null {
     case "concentration-damage-proof":
     case "damage-die-modifier":
     case "damage-die-reduction":
+    case "flat-damage-reduction":
     case "damage-penetration":
     case "round1-damage-double":
     case "save-damage-rule":
@@ -515,6 +516,7 @@ export function compileGrant(grant: Grant): Rule[] | null {
     case "defense-note":
     case "copy-to-2nd-target":
     case "unarmed-strike-die":
+    case "medium-armor-dex-cap":
     case "spell-die-augment":
     case "weapon-reach-bonus":
     case "cantrip-damage-bonus":

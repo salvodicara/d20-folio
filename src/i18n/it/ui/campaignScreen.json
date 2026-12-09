@@ -12,6 +12,7 @@
     "fightIdle": "Nessuno scontro in corso. Parte da solo quando qualcuno tira l’iniziativa.",
     "fightRunning": "Scontro in corso · round {{round}}",
     "openFight": "Apri scontro",
+    "readAll": "Leggi tutto",
     "loading": "Carico la campagna",
     "notFound": "Campagna non trovata. Forse non ne fai più parte.",
     "tableRules": {
