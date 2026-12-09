@@ -16,13 +16,18 @@ vi.mock("@/features/campaigns/campaign-io", () => ({
 }));
 
 import { fightControls } from "@/domains/combat/fight-controls";
-import { satOutIds, sitOutControl } from "@/domains/combat/fight-participation";
+import {
+  participatingIds,
+  satOutIds,
+  sitOutControl,
+  skippedAtBegin,
+} from "@/domains/combat/fight-participation";
 import { fightRows, type FightRow } from "@/domains/combat/fight-rows-view";
 import { FightLine } from "@/domains/combat/ui/FightLine";
 import { useCampaignStore } from "@/features/campaigns/campaignStore";
 import { missingRollers } from "@/features/campaigns/combat-lifecycle";
 import type { EncounterCombatantView } from "@/features/campaigns/encounter-view";
-import { advanceTurn, prevTurn } from "@/lib/play/encounter";
+import { advanceTurn, beginEncounterTurns, prevTurn } from "@/lib/play/encounter";
 import type { CampaignDoc, EncounterState } from "@/types/campaign";
 
 const pc = (memberUid: string) => ({
@@ -83,6 +88,45 @@ describe("the turn passes a hero who sat out by", () => {
       currentCombatantId: "monster-1",
       round: 2,
     });
+  });
+});
+
+describe("the classic's own fights are unchanged by the skip", () => {
+  // The classic offers «Salta scontro» only while gathering (no current turn), and its
+  // «Inizia i turni» freezes the order from `participatingIds` (sat-out heroes left out)
+  // and `skippedAtBegin` (the unrolled ones marked out). So a classic order never holds
+  // a hero who sat out, and the new skip changes no classic pass. Only a hero sat out
+  // later from the new screen is skipped, and on every client: the intended rule.
+  const gathering = {
+    ...fight,
+    order: [],
+    currentCombatantId: null,
+  } as unknown as EncounterState;
+  const before = { ana: true }; // Ana sat out while gathering
+  const rolled = participatingIds(gathering, fight.order ?? [], before).filter(
+    (id) => id !== "pc-bo" // Bo has not rolled
+  );
+  const skipped = skippedAtBegin(gathering, before, rolled);
+  const begun = beginEncounterTurns(gathering, rolled);
+
+  it("the begun order holds nobody who sat out", () => {
+    const out = satOutIds(begun, skipped);
+    expect(out.size).toBeGreaterThan(0);
+    expect((begun.order ?? []).filter((id) => out.has(id))).toEqual([]);
+  });
+
+  it("a whole round passes the same with and without the skip", () => {
+    const out = satOutIds(begun, skipped);
+    let withSkip = begun;
+    let without = begun;
+    for (let i = 0; i < 2 * (begun.order?.length ?? 0); i++) {
+      withSkip = advanceTurn(withSkip, out);
+      without = advanceTurn(without);
+      expect(withSkip.currentCombatantId).toBe(without.currentCombatantId);
+      expect(prevTurn(withSkip, out).currentCombatantId).toBe(
+        prevTurn(without).currentCombatantId
+      );
+    }
   });
 });
 
