@@ -507,6 +507,7 @@ export function compileGrant(grant: Grant): Rule[] | null {
     case "save-damage-rule":
     case "spell-damage-bonus":
     case "spell-damage-type-override":
+    case "spell-damage-outcome":
     case "component-waiver":
     case "form-casting":
     case "zero-hp-floor":
@@ -517,6 +518,7 @@ export function compileGrant(grant: Grant): Rule[] | null {
     case "weapon-reach-bonus":
     case "cantrip-damage-bonus":
     case "cantrip-range-bonus":
+    case "weapon-attack-ability":
     case "heal-bonus":
     case "self-heal-on-other":
     case "maximize-spell-healing":

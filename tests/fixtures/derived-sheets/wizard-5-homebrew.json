@@ -77,6 +77,10 @@
                 {
                   "type": "darkvision",
                   "range": 90
+                },
+                {
+                  "type": "weapon-attack-ability",
+                  "ability": "INT"
                 }
               ],
               "instanceId": "custom-owl-sight"
