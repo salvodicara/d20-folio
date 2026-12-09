@@ -34,6 +34,7 @@
       "chaotic-evil": "Chaotic Evil",
       "unaligned": "Unaligned"
     },
+    "alignmentNone": "None",
     "alignmentPlaceholder": "Select alignment…",
     "lineageNotChosen": "No lineage chosen. Switch to Edit to pick one."
   }

@@ -91,6 +91,7 @@
     "searchBackgrounds": "Cerca background…",
     "leaveTitle": "Scartare questo personaggio?",
     "leaveMessage": "Non hai finito di creare questo personaggio. Se esci ora, perderai i progressi.",
+    "stepLevels": "Livelli",
     "stepEquipment": "Equipaggiamento",
     "hintEquipment": "La tua classe e il tuo background concedono ciascuno un pacchetto di equipaggiamento iniziale. Per ognuno, scegli l'opzione con gli oggetti o prendi l'alternativa in sole monete; puoi modificare tutto dopo la creazione.",
     "noEquipment": "Nessun equipaggiamento iniziale da scegliere. Puoi aggiungere oggetti dopo la creazione.",
@@ -131,6 +132,7 @@
     "screen": {
       "title": "Nuovo personaggio",
       "subtitle": "Sette passi guidati, ogni scelta spiegata.",
+      "subtitleLevels": "Otto passi guidati, ogni scelta spiegata.",
       "steps": "Passi della creazione",
       "of": "di {{total}}",
       "featLine": "talento {{feat}}",
@@ -193,6 +195,19 @@
       "rapidGo": "Personaggio in 1 minuto",
       "rapidNote": "Background, caratteristiche, competenze, incantesimi ed equipaggiamento li sceglie Folio, come consiglia la classe. Puoi cambiare tutto dalla scheda.",
       "guided": "Creazione guidata",
+      "levels": {
+        "intro": "Il personaggio parte dal livello 1 e sale fino al livello iniziale: ogni livello chiede ciò che chiede il passaggio di livello.",
+        "hp": "Punti ferita dopo il livello 1",
+        "hpFixed": "fissi per livello (consigliato)",
+        "hpRolled": "tirati: inserisci ogni dado",
+        "done": "fatto",
+        "nothing": "Questo livello non chiede nulla: i suoi privilegi arrivano da soli.",
+        "pending": "Rispondi a ogni livello per continuare."
+      },
+      "startLevel": "Livello iniziale",
+      "startLevelHelp": "Il tuo gruppo parte più in alto? Scegli il livello: i passi seguenti chiedono ciò che porta ogni livello.",
+      "hpTitle": "Punti ferita",
+      "subclassTitle": "Sottoclasse",
       "choices": {
         "intro": "Folio ha già scelto come consiglia la tua classe. Cambia ciò che vuoi: ogni scelta dice a cosa serve.",
         "pending": "Completa le scelte per continuare.",

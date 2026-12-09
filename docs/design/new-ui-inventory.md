@@ -31,7 +31,7 @@ Which build: rows assume a player who turned the new UI on in Settings. Two thin
 | 11  | No XP display or entry                                                                                                                                           | Sheet    | existing    |
 | 12  | Campaign management: rename, lock the invite, hand over the DM role, remove a member (PR #1455); banner and crop (PR #1456)                                      | Campaign | existing    |
 | 13  | Evenings: create, rename, delete; classic session pages with no play log that day are hidden                                                                     | Campaign | after 12-09 |
-| 14  | Creation cannot start above level 1 (so no subclass, rolled HP or multi-level build at creation), nor set alignment                                              | Creation | existing    |
+| 14  | Closed: starting level 1–20, each level asked through the level-up engine; alignment with «Nessuno». Quick create stays at level 1                               | Creation | existing    |
 | 15  | Fly, swim and climb speeds and jump distances are not shown                                                                                                      | Sheet    | existing    |
 | 16  | «L'ultima volta» is missing from the campaign landing tab                                                                                                        | Campaign | existing    |
 | 17  | Inventory: no buy-on-add (gold), no sell, no row edits (rename, damage die, attack stat, notes), no search                                                       | Sheet    | existing    |
@@ -115,8 +115,8 @@ Which build: rows assume a player who turned the new UI on in Settings. Two thin
 | Level-1 class picks (Fighting Style, Mastery, invocations, Expertise) | present | Classic leaves these for later            |
 | Exit confirmation                                                     | present |                                           |
 | Class skills, cantrips and spells, languages, tools, feat spells      | missing | Auto-filled from the ready-made template  |
-| Start above level 1, subclass, rolled HP                              | missing |                                           |
-| Alignment                                                             | missing |                                           |
+| Start above level 1, subclass, rolled HP                              | present | Quick create stays at level 1             |
+| Alignment                                                             | present | «Non allineato» only from the Bio tab     |
 | Quick create                                                          | partial | No Randomize, no editable one-page preset |
 
 ## Level-up
