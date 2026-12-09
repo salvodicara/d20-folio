@@ -84,7 +84,8 @@ export function RosterScreen() {
   );
   const pick = useRosterPick(shown, docs);
   const create = () => void navigate("/characters/new");
-  // the free-plan cap, as on the classic roster: every way to add one says why it is off
+  // the free-plan cap, as on the classic roster: create is off and says why (import and
+  // clone stay open, as there)
   const cap = characterCap(characters.length);
   const capReason = cap.atCap ? t("roster.atCharCap", { max: cap.max }) : undefined;
   const [deleting, setDeleting] = useState<{ id: string; name: string } | null>(null);
@@ -102,12 +103,7 @@ export function RosterScreen() {
             )}
           </div>
           <div className="f-ph-acts">
-            <Button
-              icon="u-download"
-              onClick={triggerCharacterImport}
-              disabled={cap.atCap}
-              title={capReason}
-            >
+            <Button icon="u-download" onClick={triggerCharacterImport}>
               {t("roster.importJson")}
             </Button>
             <Button
@@ -172,7 +168,6 @@ export function RosterScreen() {
                         },
                       }
                     : {})}
-                  capReason={capReason}
                 />
               ) : null;
             })}
@@ -266,14 +261,12 @@ function CharacterCard({
   doc,
   onDelete,
   pick,
-  capReason,
 }: {
   card: RosterCard;
   doc: RosterCharacterDoc;
   onDelete: () => void;
   /** While selecting: the card is a toggle and its ⋮ menu steps aside. */
   pick?: CardPick;
-  capReason?: string | undefined;
 }) {
   const { t } = useTranslation();
   const actions = useRosterActions(doc);
@@ -383,10 +376,7 @@ function CharacterCard({
             <button
               type="button"
               role="menuitem"
-              aria-disabled={capReason ? true : undefined}
-              title={capReason}
               onClick={() => {
-                if (capReason) return;
                 setMenu(false);
                 void actions.clone();
               }}

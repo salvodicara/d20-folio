@@ -1,10 +1,10 @@
 /**
  * The free-plan character cap on the new roster (new-UI inventory gap 24). The
  * classic roster disables «Crea» at `FREE_TIER_LIMITS.characters` and says why
- * (`roster.atCharCap`); no one is exempt. The new roster does the same through the
- * same helper, and blocks every way it offers to add a character: the header
- * «Crea», the «Nuovo personaggio» tile, «Importa» and «Duplica». The header count
- * reads against the cap ("20 of 20 characters").
+ * (`roster.atCharCap`); no one is exempt; import and clone stay open. The new roster
+ * does exactly the same through the same helper: the header «Crea personaggio» and the
+ * «Crea un personaggio» tile are off with the reason, «Importa» and «Clona» still work.
+ * The header count reads against the cap ("20 of 20 characters").
  */
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
@@ -113,7 +113,7 @@ describe("RosterScreen, free-plan cap", () => {
     expect(cloneMock).toHaveBeenCalledTimes(1);
   });
 
-  it("at the cap, every way to add a character is blocked and says why", () => {
+  it("at the cap, the create entries are blocked and say why", () => {
     renderWith(MAX);
     // the reason, visible on the page (a phone has no hover for a tooltip)
     expect(screen.getAllByText(REASON).length).toBeGreaterThan(0);
@@ -125,21 +125,21 @@ describe("RosterScreen, free-plan cap", () => {
     fireEvent.click(create);
     expect(navigateMock).not.toHaveBeenCalled();
 
-    const importBtn = screen.getByRole("button", { name: "Import" });
-    expect(importBtn.getAttribute("aria-disabled")).toBe("true");
-    expect(importBtn.getAttribute("title")).toBe(REASON);
-    fireEvent.click(importBtn);
-    expect(importMock).not.toHaveBeenCalled();
-
-    // the «New character» tile no longer leads to creation
+    // the «Create a character» tile no longer leads to creation
     expect(screen.queryByRole("link", { name: /Create a character/ })).toBeNull();
+  });
 
+  it("at the cap, import and clone still work, as on the classic", () => {
+    renderWith(MAX);
+    const importBtn = screen.getByRole("button", { name: "Import" });
+    expect(importBtn.getAttribute("aria-disabled")).toBeNull();
+    fireEvent.click(importBtn);
+    expect(importMock).toHaveBeenCalledTimes(1);
     openFirstMenu();
-    const dup = screen.getByRole("menuitem", { name: "Clone" });
-    expect(dup.getAttribute("aria-disabled")).toBe("true");
-    expect(dup.getAttribute("title")).toBe(REASON);
-    fireEvent.click(dup);
-    expect(cloneMock).not.toHaveBeenCalled();
+    const clone = screen.getByRole("menuitem", { name: "Clone" });
+    expect(clone.getAttribute("aria-disabled")).toBeNull();
+    fireEvent.click(clone);
+    expect(cloneMock).toHaveBeenCalledTimes(1);
   });
 
   it("retired and fallen characters count toward the cap, as on the classic", () => {

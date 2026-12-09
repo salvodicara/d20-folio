@@ -5421,14 +5421,6 @@
 .fui .f-cmenu > button:hover {
   background: var(--hover);
 }
-/* an item that cannot run now (the character cap): dimmed, its reason in the title */
-.fui .f-cmenu > button[aria-disabled="true"] {
-  color: var(--disabled-text);
-  cursor: not-allowed;
-}
-.fui .f-cmenu > button[aria-disabled="true"]:hover {
-  background: none;
-}
 .fui .f-cmenu > hr {
   margin: 8px 0;
   border: 0;

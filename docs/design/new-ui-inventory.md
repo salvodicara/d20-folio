@@ -41,7 +41,7 @@ Which build: rows assume a player who turned the new UI on in Settings. Two thin
 | 21  | Features: no homebrew add, no re-pick of maneuvers, metamagic or invocations, no feat spell-choice repair                                                        | Sheet    | existing    |
 | 22  | An admin cannot manage a campaign they do not run (DM tools, hidden notes, rules)                                                                                | Campaign | existing    |
 | 23  | Combat header tools: cover, initiative advantage override, max-HP reduction, falling                                                                             | Sheet    | existing    |
-| 24  | Free-plan cap (20 characters): closed on branch `ui/new-ui-character-cap` (the new roster blocks create, import and clone at 20, says why, and counts «N di 20») | Roster   | existing    |
+| 24  | Free-plan cap (20 characters): closed on `ui/new-ui-character-cap` (create off at 20 and says why; import and clone open, as classic)                            | Roster   | existing    |
 | 25  | ~~On a phone the proficiency bonus is not shown and its pane cannot be opened~~ closed 12-09                                                                     | Sheet    | existing    |
 | 26  | Settings: closed (gap 26) — «Segnala un problema» and the «?» shortcuts sheet in Settings and the account menu; theme: dark only, by design (owner)              | Settings | existing    |
 | 27  | Smaller: treasury undo only from the toast; DM's own-monster portrait; roster creatures (gap map row 22); death-save pips by hand; versatile damage; action pins | various  | existing    |
@@ -97,15 +97,15 @@ Which build: rows assume a player who turned the new UI on in Settings. Two thin
 
 ## Roster
 
-| Capability                               | Status  | Gap                                                                                                                                                                                                |
-| ---------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Open, clone, JSON export, import, delete | present | Delete asks to type the name                                                                                                                                                                       |
-| Sorting, empty state                     | present |                                                                                                                                                                                                    |
-| Load error and Retry                     | missing | A failed load shows the first-run tiles                                                                                                                                                            |
-| Search; multi-select and bulk actions    | missing |                                                                                                                                                                                                    |
-| Retire and restore                       | missing | Retired characters show the tag but cannot come back                                                                                                                                               |
-| PDF from the card                        | partial | Only from the sheet                                                                                                                                                                                |
-| Free-plan cap (20)                       | present | At 20, Create, the new tile, Import and Clone are off with the classic reason; the count reads «N di 20». Stricter than the classic, which blocks only Create. Client-side only, as on the classic |
+| Capability                               | Status  | Gap                                                     |
+| ---------------------------------------- | ------- | ------------------------------------------------------- |
+| Open, clone, JSON export, import, delete | present | Delete asks to type the name                            |
+| Sorting, empty state                     | present |                                                         |
+| Load error and Retry                     | missing | A failed load shows the first-run tiles                 |
+| Search; multi-select and bulk actions    | missing |                                                         |
+| Retire and restore                       | missing | Retired characters show the tag but cannot come back    |
+| PDF from the card                        | partial | Only from the sheet                                     |
+| Free-plan cap (20)                       | present | At 20 Create is off and says why; import, clone stay on |
 
 ## Creation
 
