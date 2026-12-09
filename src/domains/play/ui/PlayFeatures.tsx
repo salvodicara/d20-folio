@@ -29,6 +29,7 @@ import type { CharacterDoc } from "@/types/character";
 import { Button, Icon, Panel, TextArea } from "@/ui";
 
 import { PlayCustomFeature } from "./PlayCustomFeature";
+import { PlayFeatSpellRepair } from "./PlayFeatSpellRepair";
 import { PlayManageProficiencies } from "./PlayManageProficiencies";
 import { PlayRePick } from "./PlayRePick";
 
@@ -63,6 +64,7 @@ export function PlayFeatures({ doc, locale }: { doc: CharacterDoc; locale: Local
     readonly ? [] : rePickGroups(doc, locale).map((g) => [g.key, g] as const)
   );
   const [rePicking, setRePicking] = useState<RePickGroup | null>(null);
+  const [repairing, setRepairing] = useState<{ id: string; name: string } | null>(null);
   const rePickButton = (row: PlayFeatureRow) => {
     const key = rePickKeyOf(row.id);
     const group = key ? rePicks.get(key) : undefined;
@@ -102,11 +104,32 @@ export function PlayFeatures({ doc, locale }: { doc: CharacterDoc; locale: Local
                   : (value) => saveFeatureNote(doc.id, row.noteIdx ?? -1, row.id, value)
               }
               tools={rePickButton(row)}
+              // a feat whose spell choice never reached the sheet asks for it in
+              // plain sight, as the classic card's «Completa le scelte»
+              ask={
+                !readonly && row.spellChoiceMissing ? (
+                  <Button
+                    aria-haspopup="dialog"
+                    onClick={() => setRepairing({ id: row.id, name: row.name })}
+                  >
+                    {t("featChoices.complete")}
+                  </Button>
+                ) : undefined
+              }
             />
           ))}
         </section>
       ))}
       {add}
+      {repairing && (
+        <PlayFeatSpellRepair
+          doc={doc}
+          featId={repairing.id}
+          name={repairing.name}
+          locale={locale}
+          onClose={() => setRepairing(null)}
+        />
+      )}
       {rePicking && (
         <PlayRePick
           docId={doc.id}
@@ -126,6 +149,7 @@ function FeatureRow({
   highlight,
   onNote,
   tools,
+  ask,
 }: {
   row: PlayFeatureRow;
   open: boolean;
@@ -133,6 +157,8 @@ function FeatureRow({
   highlight: (plain: string) => React.ReactNode;
   /** The owner's controls in the opened row (change the feature's picks). */
   tools?: React.ReactNode;
+  /** A choice the feature still owes, always in view under the row. */
+  ask?: React.ReactNode;
   /** Saves the player's note; absent when the note cannot be edited here. */
   onNote?: (value: string) => void;
 }) {
@@ -188,11 +214,13 @@ function FeatureRow({
   );
   // A feature with no rules text, no note to write and no picks to change has
   // nothing to open.
+  const owed = ask && <div className="f-feat-ask">{ask}</div>;
   if (!row.description && !onNote && !tools)
-    return note ? (
+    return note || owed ? (
       <div className="f-feat">
         <div className="f-feat-h">{head}</div>
         {note}
+        {owed}
       </div>
     ) : (
       <div className="f-feat">{head}</div>
@@ -204,6 +232,7 @@ function FeatureRow({
         <Icon name="u-expand" />
       </button>
       {note}
+      {owed}
       {open && (
         <div className="f-feat-d">
           {row.description && (

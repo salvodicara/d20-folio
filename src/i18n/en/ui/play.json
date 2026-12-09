@@ -607,7 +607,8 @@
       "customTotalHelp": "A number, or PB, CHA…",
       "changeFor": "Change {{name}}",
       "chooseFor": "Choose {{name}}",
-      "rePicked": "{{name}} updated"
+      "rePicked": "{{name}} updated",
+      "choicesSaved": "{{name}}: spells added"
     },
     "notes": {
       "label": "Personal notes",

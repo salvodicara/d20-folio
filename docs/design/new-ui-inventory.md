@@ -38,7 +38,7 @@ Which build: rows assume a player who turned the new UI on in Settings. Two thin
 | 18  | Roster: a failed load looks like an empty account (no error, no Retry)                                                                                           | Roster   | existing    |
 | 19  | Roster: no retire or restore (characters retired on classic cannot come back), no search, no multi-select                                                        | Roster   | existing    |
 | 20  | A player or the DMPC cannot sit out a fight or come back in                                                                                                      | Campaign | existing    |
-| 21  | Features: no homebrew add, no re-pick of maneuvers, metamagic or invocations, no feat spell-choice repair                                                        | Sheet    | existing    |
+| 21  | Closed (`ui/new-ui-feature-edits`): homebrew add, re-pick of maneuvers, metamagic, invocations and mastered weapons, feat spell-choice repair                    | Sheet    | existing    |
 | 22  | An admin cannot manage a campaign they do not run (DM tools, hidden notes, rules)                                                                                | Campaign | existing    |
 | 23  | Combat header tools: cover, initiative advantage override, max-HP reduction, falling                                                                             | Sheet    | existing    |
 | 24  | Free-plan cap (20 characters) is neither enforced nor explained in the new UI                                                                                    | Roster   | existing    |
@@ -77,7 +77,7 @@ Which build: rows assume a player who turned the new UI on in Settings. Two thin
 | Spells: remove, edit a custom spell, slot max override                              | missing |                                                                          |
 | Spells: search                                                                      | partial | Filters only, no text search                                             |
 | Features: read, uses left, rules text; companions and summons                       | present |                                                                          |
-| Features: notes, homebrew add, re-pick, feat spell repair, search                   | missing |                                                                          |
+| Features: notes, homebrew add, re-pick, feat spell repair, search                   | partial | No search; a homebrew feature cannot be edited or removed yet            |
 | Defenses: show, temporary add, chosen resistance                                    | present |                                                                          |
 | Defenses: permanent edits                                                           | missing |                                                                          |
 | Proficiencies: armor, weapons, tools, languages                                     | partial | Read-only                                                                |
