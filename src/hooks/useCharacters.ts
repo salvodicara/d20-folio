@@ -79,6 +79,11 @@ function devEmptyRoster(): boolean {
   return window.localStorage.getItem("d20-dev-empty-roster") === "1";
 }
 
+/** Dev bypass: `d20-dev-roster-error=1` settles the roster as a failed load. */
+function devRosterError(): boolean {
+  return DEV_BYPASS_AUTH && window.localStorage.getItem("d20-dev-roster-error") === "1";
+}
+
 export function useCharacters(): UseCharactersResult {
   const user = useAuthStore((s) => s.user);
   const [characters, setCharacters] = useState<RosterCharacterDoc[]>([]);
@@ -86,9 +91,11 @@ export function useCharacters(): UseCharactersResult {
   // without calling setState synchronously inside the effect. Dev bypass settles as
   // "bypass" once its mock roster is projected (below).
   const [loadedUid, setLoadedUid] = useState<string | null>(() =>
-    DEV_BYPASS_AUTH && devEmptyRoster() ? "bypass" : null
+    DEV_BYPASS_AUTH && (devEmptyRoster() || devRosterError()) ? "bypass" : null
   );
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(() =>
+    devRosterError() ? "dev-roster-error" : null
+  );
 
   // loading = the first answer hasn't arrived: the user's first snapshot, or under
   // dev bypass the projected mock roster.
@@ -102,6 +109,7 @@ export function useCharacters(): UseCharactersResult {
   // loaded with `import()`: the engine stays off first paint in every build.
   //  - `d20-dev-empty-roster=1` renders the EMPTY roster (the first-run onboarding
   //    state, otherwise unreachable in the preview);
+  //  - `d20-dev-roster-error=1` renders the FAILED load (the error card and Retry);
   //  - `d20-dev-roster=1` swaps the lone mock for the FULL roster gallery (many
   //    classes/levels, portraits vs monograms, a long name, HP bands, retired +
   //    fallen tiles), through the same lazy seam every scenario consumer uses;
@@ -110,7 +118,7 @@ export function useCharacters(): UseCharactersResult {
   //    `useRosterCombatStates` below) visibly folds in.
   // Compile-time dead in prod.
   useEffect(() => {
-    if (!DEV_BYPASS_AUTH || devEmptyRoster()) return;
+    if (!DEV_BYPASS_AUTH || devEmptyRoster() || devRosterError()) return;
     let alive = true;
     const settle = (docs: RosterCharacterDoc[]): void => {
       if (!alive) return;
