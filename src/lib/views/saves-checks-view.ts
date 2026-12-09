@@ -80,6 +80,8 @@ export interface SaveCheckSaveRow {
   id: AbilityCode;
   /** Whether the character is proficient in this save (own + granted). */
   proficient: boolean;
+  /** A class, feat or species grants it: the floor a hand edit cannot go below. */
+  granted: boolean;
   /** The DISPLAYED bonus: the override (or `auto`), with Exhaustion on top. */
   bonus: number;
   /** The engine-computed bonus IGNORING any override (drives the override chip + reset). */
@@ -102,6 +104,8 @@ export interface SaveCheckSkillRow {
   ability: AbilityCode;
   /** Merged proficiency tier (own + granted + expertise + JoaT half). */
   proficiency: ProficiencyTier;
+  /** The tier the grants alone give (the floor a hand edit cannot go below). */
+  granted: ProficiencyTier;
   /** The DISPLAYED bonus: the override (or `auto`), with Exhaustion on top. */
   bonus: number;
   auto: number;
@@ -238,6 +242,13 @@ export function deriveSavesAndChecks(
     fullAggregate.expertiseSkills,
     fullAggregate.halfProficiencyAllSkills
   );
+  // the grants alone: what a hand edit of the stored dots cannot take away
+  const grantedSkills = mergeSkillProficiencies(
+    {},
+    aggregate.skillProficiencies,
+    fullAggregate.expertiseSkills,
+    fullAggregate.halfProficiencyAllSkills
+  );
   // The skills a Long Rest pick gives Expertise until the next (Versatile Merc).
   const restPicked = restExpertiseSkills(
     fullAggregate.restExpertise,
@@ -286,6 +297,7 @@ export function deriveSavesAndChecks(
     return {
       id: code,
       proficient,
+      granted: aggregate.saveProficiencies.has(code),
       bonus,
       auto,
       override,
@@ -340,6 +352,7 @@ export function deriveSavesAndChecks(
       id: skill.id,
       ability,
       proficiency,
+      granted: grantedSkills[skill.id] ?? null,
       bonus,
       auto,
       override,

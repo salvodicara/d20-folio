@@ -87,3 +87,22 @@ export const ARMOR_PROFICIENCY_POOL: ReadonlyArray<ProficiencyToken> = [
   "heavy-armor",
   "shields",
 ].map(asProficiencyToken);
+
+/**
+ * A class's list in the rules' order (D&D Beyond's too): Light · Medium · Heavy ·
+ * Shields, Simple · Martial. An id outside `pool` keeps its place after the pool's.
+ * One order for the Proficiencies panel and its «Gestisci competenze» window.
+ */
+export function inPoolOrder<T extends string>(
+  ids: readonly T[],
+  pool: readonly string[]
+): T[] {
+  const rank = (id: string) => {
+    const i = pool.indexOf(id);
+    return i === -1 ? pool.length : i;
+  };
+  return ids
+    .map((id, i) => ({ id, i }))
+    .sort((a, b) => rank(a.id) - rank(b.id) || a.i - b.i)
+    .map((x) => x.id);
+}

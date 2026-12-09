@@ -1,0 +1,5 @@
+---
+"d20-folio": minor
+---
+
+The new Play screen: «Manage defenses», at the foot of Defenses, adds or takes away permanent resistances, immunities, vulnerabilities and condition immunities; «+ Add» opens the missing types, and what a grant gives stays, named by its source. The panel's own chip now reads «Temporary defense». The Italian «Immunità a condizioni» drops its capital C.

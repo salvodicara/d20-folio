@@ -114,6 +114,12 @@
                   "die": "1d8",
                   "damageType": "bludgeoning",
                   "attackAbility": "DEX"
+                },
+                {
+                  "type": "weapon-reach-bonus",
+                  "appliesTo": "all-melee",
+                  "bonusFt": 5,
+                  "extraMasteries": ["push"]
                 }
               ],
               "instanceId": "custom-field-training"

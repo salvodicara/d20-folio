@@ -216,6 +216,15 @@ export interface SpellDieAugmentClauseRule {
   toDie: number;
 }
 
+/** The character's melee weapons reach farther; some also gain Weapon Masteries. */
+export interface WeaponReachBonusClauseRule {
+  op: "clause";
+  target: "weapon:reach-bonus";
+  bonusFt: number;
+  appliesTo: GrantOf<"weapon-reach-bonus">["appliesTo"];
+  extraMasteries: readonly string[];
+}
+
 /** Extra damage on one cantrip (the picked one, resolved before compiling). */
 export interface CantripDamageClauseRule {
   op: "clause";
@@ -273,6 +282,7 @@ export type RollClauseRule =
   | CopyToTargetClauseRule
   | UnarmedStrikeDieClauseRule
   | SpellDieAugmentClauseRule
+  | WeaponReachBonusClauseRule
   | CantripDamageClauseRule
   | CantripRangeClauseRule
   | HealBonusClauseRule
@@ -316,6 +326,7 @@ type RollGrant = GrantOf<
   | "copy-to-2nd-target"
   | "unarmed-strike-die"
   | "spell-die-augment"
+  | "weapon-reach-bonus"
   | "cantrip-damage-bonus"
   | "cantrip-range-bonus"
   | "heal-bonus"
@@ -529,6 +540,16 @@ export function compileRollGrant(
           toDie: grant.toDie,
         },
       ];
+    case "weapon-reach-bonus":
+      return [
+        {
+          op: "clause",
+          target: "weapon:reach-bonus",
+          bonusFt: grant.bonusFt,
+          appliesTo: grant.appliesTo,
+          extraMasteries: grant.extraMasteries ?? [],
+        },
+      ];
     case "cantrip-damage-bonus": {
       // The evaluator puts the player's pick in `spellId`; else the default.
       const spellId = grant.spellId ?? grant.defaultSpellId;
@@ -726,6 +747,8 @@ export interface RollRows<Text> {
   unarmedStrikeDice: UnarmedStrikeDieRow[];
   /** One row per spell: the largest die wins, in the place the spell first appeared. */
   spellDieAugments: Fields<SpellDieAugmentClauseRule>[];
+  /** The melee reach bonuses, in grant order. */
+  weaponReachBonuses: Fields<WeaponReachBonusClauseRule>[];
   cantripDamageBonuses: Fields<CantripDamageClauseRule>[];
   cantripRangeBonuses: Fields<CantripRangeClauseRule>[];
   healBonuses: Fields<HealBonusClauseRule>[];
@@ -787,6 +810,7 @@ export function rollRows<Text>(
     copyToTargets: [],
     unarmedStrikeDice: [],
     spellDieAugments: [],
+    weaponReachBonuses: [],
     cantripDamageBonuses: [],
     cantripRangeBonuses: [],
     healBonuses: [],
@@ -804,6 +828,10 @@ export function rollRows<Text>(
     if (key in SPELL_ROWS) {
       const spellRow = SPELL_ROWS[key as keyof typeof SPELL_ROWS];
       (rows[spellRow] as unknown[]).push(fieldsOf(clause));
+      return;
+    }
+    if (key === "weapon:reach-bonus") {
+      rows.weaponReachBonuses.push(fieldsOf(clause as WeaponReachBonusClauseRule));
       return;
     }
     if (what === "die-augment") {

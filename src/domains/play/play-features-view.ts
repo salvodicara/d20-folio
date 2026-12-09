@@ -19,6 +19,11 @@ import type { Locale } from "@/lib/locale";
 import { isManeuverPlaceholder } from "@/lib/maneuver-pick";
 import { isMetamagicPlaceholder } from "@/lib/metamagic-pick";
 import { isWeaponMasteryPlaceholder } from "@/lib/weapon-mastery-pick";
+import {
+  ARMOR_PROFICIENCY_POOL,
+  WEAPON_PROFICIENCY_CATEGORIES,
+  inPoolOrder,
+} from "@/lib/proficiency-tokens";
 import { characterFeatureList, type FeatureGroup } from "@/lib/views/feature-list";
 import {
   applySetOverride,
@@ -125,12 +130,17 @@ export function playProficienciesView(
   const label = (p: string) => localizeSrd("proficiency", p, "name", locale);
   const aggregate = aggregateCharacterGrants(cd, doc.session);
   return {
-    armor: applySetOverride(table?.armorProficiencies ?? [], cd.armorProficiencyOverrides)
+    // the rules' order, as «Gestisci competenze» lists them (Light · Medium · Heavy ·
+    // Shields; Simple · Martial)
+    armor: inPoolOrder(
+      applySetOverride(table?.armorProficiencies ?? [], cd.armorProficiencyOverrides),
+      ARMOR_PROFICIENCY_POOL
+    )
       .map(label)
       .join(", "),
-    weapons: applySetOverride(
-      table?.weaponProficiencies ?? [],
-      cd.weaponProficiencyOverrides
+    weapons: inPoolOrder(
+      applySetOverride(table?.weaponProficiencies ?? [], cd.weaponProficiencyOverrides),
+      WEAPON_PROFICIENCY_CATEGORIES
     )
       .map(label)
       .join(", "),
