@@ -2662,13 +2662,6 @@ export function evaluateGrants(
   const weaponAttackCantrips: WeaponAttackCantripEntry[] = [];
 
   // Proficiencies
-  const weaponAttackAbilities: {
-    ability: AbilityCode;
-    magicOnly: boolean;
-    weaponScope?: "monk-melee";
-    dieUpgrade?: string;
-    sourceId: string;
-  }[] = [];
   const weaponAttackBonuses: WeaponAttackBonusEntry[] = [];
   const companionMods: CompanionMod[] = [];
   const actionOutcomeRiders: ActionOutcomeRider[] = [];
@@ -3226,15 +3219,9 @@ export function evaluateGrants(
         rules.push(...(compileGrant(g) ?? []));
         break;
       case "weapon-attack-ability":
-        weaponAttackAbilities.push({
-          ability: g.ability,
-          magicOnly: g.magicOnly ?? false,
-          ...(g.weaponScope ? { weaponScope: g.weaponScope } : {}),
-          ...(g.dieUpgrade ? { dieUpgrade: g.dieUpgrade } : {}),
-          // Carried unconditionally (not only for a die upgrade): a swap that
-          // WINS the attack roll names its rule in the breakdown why layer.
-          sourceId,
-        });
+        // Its row carries the source unconditionally (not only for a die upgrade):
+        // a swap that WINS the attack roll names its rule in the breakdown why layer.
+        pushClauses(g, gref, activeKey);
         break;
       case "companion-mod":
         companionMods.push({ sourceId, ...g });
@@ -3807,15 +3794,19 @@ export function evaluateGrants(
           // The `pact-weapon` TOKEN localizes from the catalogue (no EN leak).
           rules.push({ op: "flag", target: "prof:weapon:pact-weapon" });
           if (
-            !weaponAttackAbilities.some(
-              (wa) => wa.ability === g.attackAbility && !wa.magicOnly
+            !rules.some(
+              (rule) =>
+                rule.op === "clause" &&
+                rule.target === "weapon:attack-ability" &&
+                rule.ability === g.attackAbility &&
+                !rule.magicOnly
             )
           ) {
-            weaponAttackAbilities.push({
-              ability: g.attackAbility,
-              magicOnly: false,
-              sourceId,
-            });
+            pushClauses(
+              { type: "weapon-attack-ability", ability: g.attackAbility },
+              gref,
+              activeKey
+            );
           }
         }
         break;
@@ -4132,7 +4123,7 @@ export function evaluateGrants(
     armorProficiencies: new Set(
       ruleFlagIds(values, "prof:armor:").map(asProficiencyToken)
     ),
-    weaponAttackAbilities,
+    weaponAttackAbilities: clauses.weaponAttackAbilities,
     weaponAttackBonuses,
     companionMods,
     actionOutcomeRiders,
