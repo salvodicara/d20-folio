@@ -24,7 +24,9 @@ const data = vi.hoisted(() => ({
 }));
 
 vi.mock("@/features/campaigns/session-log-source", () => ({
-  sessionLogStoreFor: () => ({ recent: () => Promise.resolve(data.evenings) }),
+  sessionLogStoreFor: () => ({
+    recent: (count: number) => Promise.resolve(data.evenings.slice(0, count)),
+  }),
 }));
 vi.mock("@/features/campaigns/campaign-io", () => ({
   listSessions: () =>
@@ -52,14 +54,13 @@ afterEach(() => {
 });
 
 describe("Gruppo's last-time card", () => {
-  it("shows the newest evening's number, date and text", async () => {
+  it("shows the newest evening's date and text", async () => {
     data.evenings = [
       played("2026-11-20", "The party **reached** the gate."),
       played("2026-11-13"),
     ];
     render(<LastTimeCard campaignId="c1" locale="en" onOpen={() => undefined} />);
     expect(await screen.findByRole("heading", { name: "Last time…" })).toBeTruthy();
-    expect(screen.getByText(/Session 2/)).toBeTruthy();
     expect(screen.getByText(/November 20|20 November/)).toBeTruthy();
     expect(screen.getByText("reached")).toBeTruthy();
   });

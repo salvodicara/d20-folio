@@ -6,12 +6,6 @@
  */
 import { isInferredFight } from "@/lib/session-log/infer-fights";
 import type { ReportSection, SessionEntry } from "@/lib/session-log";
-import {
-  dayKey,
-  dayOfLog,
-  type SessionLog,
-} from "@/features/campaigns/useSessionReports";
-import type { SessionLogDoc } from "@/types/campaign";
 
 export type DiaryBlock =
   | { kind: "explore"; at: number; entries: SessionEntry[] }
@@ -101,37 +95,4 @@ export function sessionNumbers(logIds: readonly string[]): Record<string, number
 export function oldPageTitle(label: string): string | undefined {
   const title = label.trim();
   return title && !/^sessione?\s*\d+$/i.test(title) ? title : undefined;
-}
-
-/** Gruppo's «L'ultima volta»: the evening the Diario opens first (the newest), told as
- *  the Diario tells it. */
-export interface LastTimeRecap {
-  /** The evening's play log id: «Read all» opens it in the Diario. */
-  id: string;
-  /** Its number, as the Diario counts evenings. */
-  n: number;
-  day: Date;
-  /** The old session page's own name for that day, when the table gave it one. */
-  title?: string;
-  /** The evening's text, else its old page's; empty when nobody wrote one. */
-  text: string;
-}
-
-/** `evenings` newest first, as the session log lists them; `legacy` the old pages. */
-export function lastTimeRecap(
-  evenings: readonly SessionLog[],
-  legacy: readonly SessionLogDoc[]
-): LastTimeRecap | null {
-  const latest = evenings[0];
-  if (!latest) return null;
-  const day = dayOfLog(latest.id) ?? new Date(latest.lastAt);
-  const page = legacy.find((s) => dayKey(s.date) === dayKey(day));
-  const title = oldPageTitle(page?.label ?? "");
-  return {
-    id: latest.id,
-    n: sessionNumbers(evenings.map((e) => e.id))[latest.id] ?? evenings.length,
-    day,
-    ...(title ? { title } : {}),
-    text: (latest.notes ?? page?.notes ?? "").trim(),
-  };
 }

@@ -8869,9 +8869,15 @@
   margin: 0 0 8px;
 }
 .fui .f-last-text {
-  max-height: calc(var(--fs-prose) * 1.75 * 5);
+  --line: calc(var(--fs-prose) * 1.75);
+  max-height: calc(var(--line) * 5);
   overflow: hidden;
-  mask-image: linear-gradient(to bottom, #000 60%, transparent);
+  /* stops in lines, not percent: a short text stays whole, only a long one fades */
+  mask-image: linear-gradient(
+    to bottom,
+    #000 calc(var(--line) * 3.5),
+    transparent calc(var(--line) * 5)
+  );
 }
 /* an excerpt's headings read as its lines, not as the card's titles */
 .fui .f-last-text .f-prose :is(h1, h2, h3, h4) {

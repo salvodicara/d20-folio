@@ -3,16 +3,31 @@
  * first, with its text resolved as the Diario resolves it — the evening's own text, else
  * the old session page of the same day — so the card and «Read all» show the same entry.
  */
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
-import { lastTimeRecap } from "@/domains/chronicle/diary-view";
+vi.mock("@/lib/firebase", () => ({
+  app: {},
+  auth: {},
+  db: {},
+  functions: {},
+  storage: {},
+}));
+
+import { lastTimeRecap } from "@/domains/chronicle/last-time-view";
 import type { SessionLog } from "@/features/campaigns/useSessionReports";
 import type { SessionLogDoc } from "@/types/campaign";
 
-const evening = (id: string, notes?: string): SessionLog => ({
+const line = {
+  id: "i1",
+  by: "u",
+  at: 0,
+  type: "event",
+  event: { kind: "note", text: "x" },
+};
+const evening = (id: string, notes?: string, played = true): SessionLog => ({
   id,
   lastAt: 0,
-  items: [],
+  items: (played ? [line] : []) as SessionLog["items"],
   ...(notes === undefined ? {} : { notes }),
 });
 
@@ -30,17 +45,24 @@ const page = (date: Date, notes: string, label = "Session 3"): SessionLogDoc => 
 });
 
 describe("lastTimeRecap", () => {
-  it("is the newest evening, numbered and dated, with its own text", () => {
+  it("is the newest evening, dated, with its own text", () => {
     const recap = lastTimeRecap(
       [evening("2026-11-20", "  The party reached the gate.  "), evening("2026-11-13")],
       []
     );
     expect(recap).toEqual({
       id: "2026-11-20",
-      n: 2,
       day: new Date(2026, 10, 20),
       text: "The party reached the gate.",
     });
+  });
+
+  it("skips an evening with no line, as the Diario does", () => {
+    const recap = lastTimeRecap(
+      [evening("2026-11-27", undefined, false), evening("2026-11-20", "Played.")],
+      []
+    );
+    expect(recap?.id).toBe("2026-11-20");
   });
 
   it("falls back to the old session page of the same day, and keeps its named title", () => {
@@ -63,8 +85,9 @@ describe("lastTimeRecap", () => {
     expect(lastTimeRecap([evening("2026-11-20", "")], legacy)?.text).toBe("");
   });
 
-  it("an evening with no text has an empty excerpt", () => {
-    expect(lastTimeRecap([evening("2026-11-20")], [])?.text).toBe("");
+  it("an old page of another day lends nothing", () => {
+    const legacy = [page(new Date(2026, 10, 13, 20), "Older page.")];
+    expect(lastTimeRecap([evening("2026-11-20")], legacy)?.text).toBe("");
   });
 
   it("is null with no evening, even when old pages exist", () => {
