@@ -155,7 +155,7 @@
       "manageSlots": "Manage slots",
       "manageSlotsHelp": "Set how many slots of each level you have, if your DM allows a different number. The computed value follows your class levels.",
       "byHand": "set by hand",
-      "computedSlots": "Computed: {{count}}",
+      "computedSlots": "Computed: {{value}}",
       "slotsSaved": "Spell slots updated"
     },
     "unprepared": "not prepared",

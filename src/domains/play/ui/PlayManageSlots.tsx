@@ -89,7 +89,7 @@ export function PlayManageSlots({
               {byHand && (
                 <p className="f-help">
                   <span className="f-num-tag">{t("play.number.override")}</span>
-                  {` · ${t("play.res.computedSlots", { count: r.computed ?? 0 })} `}
+                  {` · ${t("play.res.computedSlots", { value: r.computed ?? 0 })} `}
                   <Button
                     kind="ghost"
                     onClick={() => setDraft((d) => ({ ...d, [rowKey(r)]: null }))}
