@@ -19,7 +19,7 @@ import type { Locale } from "@/lib/locale";
 import { conditionLabel } from "@/lib/views/tracker-view";
 import { concentrationLabel } from "@/lib/views/concentration-label";
 import type { CampaignDoc } from "@/types/campaign";
-import type { CharacterDoc } from "@/types/character";
+import type { CharacterDoc, PortraitCrop } from "@/types/character";
 
 export interface PartyChip {
   kind: "conc" | "cond";
@@ -32,6 +32,7 @@ export interface PartyRow {
   name: string;
   player: string;
   portraitUrl: string | null;
+  portraitCrop: PortraitCrop | null;
   classLine: string;
   hp: { current: number; max: number; temp: number } | null;
   ac: number | null;
@@ -62,6 +63,7 @@ export function partyRows(
       name: doc ? doc.character.name : card.name,
       player: member.displayName,
       portraitUrl: card.portraitUrl,
+      portraitCrop: card.portraitCrop,
       classLine: (doc ? getClasses(doc.character) : card.classes)
         .map((c) => `${localizeSrd("class", c.classId, "name", locale)} ${c.level}`)
         .join(" · "),
@@ -91,6 +93,7 @@ export function partyRows(
       name: member.displayName,
       player: member.displayName,
       portraitUrl: null,
+      portraitCrop: null,
       classLine: "",
       hp: null,
       ac: null,

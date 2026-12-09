@@ -1287,10 +1287,25 @@
   display: inline-block;
   flex: none;
 }
-.fui .f-ring img {
+.fui .f-ring > img {
   position: absolute;
   border-radius: 50%;
   object-fit: cover;
+}
+/* A cropped portrait: a round window; the photo inside is placed by its crop */
+.fui .f-ring .f-ring-pic {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 50%;
+}
+/* a portrait in a slot that sizes it (a fight line, an initiative token), drawn
+   through its crop: the box clips, the photo inside is placed by the crop */
+.fui .f-crop {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
 }
 /* No portrait: the initial in the panel's colour. */
 .fui .f-ring .f-ring-ini {
@@ -3891,6 +3906,7 @@
   .fui .f-play[data-section="spells"] > :not(:nth-child(2)),
   .fui .f-play[data-section="inventory"] > :not(:nth-child(2)),
   .fui .f-play[data-section="notes"] > :not(:nth-child(2)),
+  .fui .f-play[data-section="bio"] > :not(:nth-child(2)),
   .fui .f-play[data-section="resources"] > :not(:nth-child(1)),
   .fui .f-play[data-section="proficiencies"] > :not(:nth-child(1)),
   .fui .f-play[data-section="fight"] > :not(:nth-child(3)) {
@@ -4641,6 +4657,46 @@
   margin: 0;
   white-space: pre-line;
   overflow-wrap: anywhere;
+}
+/* «Bio»: four parts, each headed as the centre's groups (its «Modifica» at the end of
+   the rule), what is written below */
+.fui .f-bio {
+  display: grid;
+  gap: 24px;
+}
+.fui .f-bio-part {
+  display: grid;
+  gap: 12px;
+}
+.fui .f-bio-part > .f-act-gh {
+  margin: 0;
+}
+/* the heading inside the rule takes the rule's type; «Modifica» ends on the rule's end */
+.fui .f-bio-h {
+  flex: 1 1 auto;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}
+.fui .f-bio-part > .f-act-gh > .f-btn {
+  margin-inline-end: -12px;
+}
+/* three short fields in one row (age, height, weight) */
+.fui .f-form-pair[data-n="3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+/* short details side by side (D&D Beyond's characteristics): two on a phone, more wider */
+.fui .f-prof-l[data-grid] {
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+}
+/* the alignment grid: law across, good to evil down; «Non allineato» on its own row */
+.fui .f-align {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.fui .f-align > :last-child {
+  grid-column: 1 / -1;
 }
 /* two short fields side by side (a custom item's weight and cost) */
 .fui .f-form-pair {

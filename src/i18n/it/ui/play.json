@@ -574,6 +574,22 @@
       "proficiencyToast": "Competenza aggiornata: {{name}}",
       "grantedLocked": "Data dalla classe, dalla specie o da un talento: non si può togliere."
     },
+    "bio": {
+      "empty": "Ancora niente di scritto.",
+      "saved": "Salvato: {{part}}",
+      "unsaved": "Hai modifiche non salvate. Vuoi abbandonarle?",
+      "keepWriting": "Continua a modificare"
+    },
+    "share": {
+      "title": "Condividi · {{name}}",
+      "off": "La scheda è privata. Con un link, chi lo riceve la vede in sola lettura, mai il tuo account.",
+      "on": "La scheda è condivisa: chi ha il link la vede in sola lettura, mai il tuo account.",
+      "copied": "Copiato",
+      "create": "Crea il link",
+      "link": "Link",
+      "revoke": "Revoca il link",
+      "revokeHelp": "Se lo revochi, il link smette di funzionare per chiunque lo abbia. Se lo riattivi, torna a funzionare lo stesso link."
+    },
     "features": {
       "species": "Tratti della specie",
       "none": "Ancora nessun privilegio.",

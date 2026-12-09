@@ -157,6 +157,16 @@ export interface SpellDamageTypeClauseRule {
   scope: SpellScope;
 }
 
+/** The character's spells still deal half damage on a miss or a successful save. */
+export interface SpellDamageOutcomeClauseRule {
+  op: "clause";
+  target: "roll:spell-damage:outcome";
+  scope: SpellScope;
+  cantripOnly: boolean;
+  damageOnMiss?: "half";
+  damageOnSave?: "half";
+}
+
 /** The character casts these spells without the waived components. */
 export interface ComponentWaiverClauseRule {
   op: "clause";
@@ -235,6 +245,16 @@ export interface CantripDamageClauseRule {
   min: number;
 }
 
+/** An ability the character's weapons may use in place of STR or DEX. */
+export interface WeaponAttackAbilityClauseRule {
+  op: "clause";
+  target: "weapon:attack-ability";
+  ability: AbilityCode;
+  magicOnly: boolean;
+  weaponScope?: "monk-melee";
+  dieUpgrade?: string;
+}
+
 /** One cantrip's range grows with a class level. */
 export interface CantripRangeClauseRule {
   op: "clause";
@@ -275,6 +295,7 @@ export interface MaximizeHealingClauseRule {
 export type RollClauseRule =
   | SpellDamageBonusClauseRule
   | SpellDamageTypeClauseRule
+  | SpellDamageOutcomeClauseRule
   | ComponentWaiverClauseRule
   | FormCastingClauseRule
   | ZeroHpFloorClauseRule
@@ -285,6 +306,7 @@ export type RollClauseRule =
   | WeaponReachBonusClauseRule
   | CantripDamageClauseRule
   | CantripRangeClauseRule
+  | WeaponAttackAbilityClauseRule
   | HealBonusClauseRule
   | SelfHealOnOtherClauseRule
   | MaximizeHealingClauseRule
@@ -319,6 +341,7 @@ type RollGrant = GrantOf<
   | "save-damage-rule"
   | "spell-damage-bonus"
   | "spell-damage-type-override"
+  | "spell-damage-outcome"
   | "component-waiver"
   | "form-casting"
   | "zero-hp-floor"
@@ -329,6 +352,7 @@ type RollGrant = GrantOf<
   | "weapon-reach-bonus"
   | "cantrip-damage-bonus"
   | "cantrip-range-bonus"
+  | "weapon-attack-ability"
   | "heal-bonus"
   | "self-heal-on-other"
   | "maximize-spell-healing"
@@ -480,6 +504,17 @@ export function compileRollGrant(
           scope: grant.scope ?? "all",
         },
       ];
+    case "spell-damage-outcome":
+      return [
+        {
+          op: "clause",
+          target: "roll:spell-damage:outcome",
+          scope: grant.scope ?? "all",
+          cantripOnly: grant.cantripOnly ?? false,
+          ...(grant.damageOnMiss ? { damageOnMiss: grant.damageOnMiss } : {}),
+          ...(grant.damageOnSave ? { damageOnSave: grant.damageOnSave } : {}),
+        },
+      ];
     case "component-waiver":
       return [
         {
@@ -565,6 +600,17 @@ export function compileRollGrant(
         },
       ];
     }
+    case "weapon-attack-ability":
+      return [
+        {
+          op: "clause",
+          target: "weapon:attack-ability",
+          ability: grant.ability,
+          magicOnly: grant.magicOnly ?? false,
+          ...(grant.weaponScope ? { weaponScope: grant.weaponScope } : {}),
+          ...(grant.dieUpgrade ? { dieUpgrade: grant.dieUpgrade } : {}),
+        },
+      ];
     case "cantrip-range-bonus": {
       const spellId = grant.spellId ?? grant.defaultSpellId;
       if (!spellId) return [];
@@ -734,6 +780,7 @@ export interface RollRows<Text> {
   saveDamageRules: SaveDamageRow[];
   spellDamageBonuses: Fields<SpellDamageBonusClauseRule>[];
   spellDamageTypeOverrides: Fields<SpellDamageTypeClauseRule>[];
+  spellDamageOutcomes: Fields<SpellDamageOutcomeClauseRule>[];
   componentWaivers: Fields<ComponentWaiverClauseRule>[];
   /** One row per source: the form it lets the character cast in. */
   formCasting: FormCastingRow[];
@@ -751,6 +798,8 @@ export interface RollRows<Text> {
   weaponReachBonuses: Fields<WeaponReachBonusClauseRule>[];
   cantripDamageBonuses: Fields<CantripDamageClauseRule>[];
   cantripRangeBonuses: Fields<CantripRangeClauseRule>[];
+  /** The weapon attack abilities, each with its source, in grant order. */
+  weaponAttackAbilities: (Fields<WeaponAttackAbilityClauseRule> & { sourceId: string })[];
   healBonuses: Fields<HealBonusClauseRule>[];
   selfHealOnOther: Fields<SelfHealOnOtherClauseRule>[];
   maximizeSpellHealing: Fields<MaximizeHealingClauseRule>[];
@@ -760,6 +809,7 @@ export interface RollRows<Text> {
 const SPELL_ROWS = {
   "spell-damage:bonus": "spellDamageBonuses",
   "spell-damage:type-override": "spellDamageTypeOverrides",
+  "spell-damage:outcome": "spellDamageOutcomes",
   "spell-cast:component-waiver": "componentWaivers",
   "cantrip-damage:bonus": "cantripDamageBonuses",
   "cantrip:range-bonus": "cantripRangeBonuses",
@@ -803,6 +853,7 @@ export function rollRows<Text>(
     saveDamageRules: [],
     spellDamageBonuses: [],
     spellDamageTypeOverrides: [],
+    spellDamageOutcomes: [],
     componentWaivers: [],
     formCasting: [],
     zeroHpFloors: [],
@@ -813,6 +864,7 @@ export function rollRows<Text>(
     weaponReachBonuses: [],
     cantripDamageBonuses: [],
     cantripRangeBonuses: [],
+    weaponAttackAbilities: [],
     healBonuses: [],
     selfHealOnOther: [],
     maximizeSpellHealing: [],
@@ -839,6 +891,13 @@ export function rollRows<Text>(
       const existing = rows.spellDieAugments.find((e) => e.spellId === augment.spellId);
       if (!existing) rows.spellDieAugments.push(augment);
       else if (augment.toDie > existing.toDie) Object.assign(existing, augment);
+      return;
+    }
+    if (key === "weapon:attack-ability") {
+      rows.weaponAttackAbilities.push({
+        ...fieldsOf(clause as WeaponAttackAbilityClauseRule),
+        sourceId,
+      });
       return;
     }
     if (key === "defense:note") {

@@ -168,10 +168,6 @@ const NOT_COMPILED_YET = {
     "resource",
     "an extra one-use spell slot for a scope, with its own recovery",
   ],
-  "spell-damage-outcome": [
-    "rule",
-    "grammar: half damage on a miss or a save, a new spell-damage clause",
-  ],
   "spell-slot-tracker-recovery": [
     "resource",
     "spends a spell slot to regain uses of a tracker",
@@ -187,7 +183,6 @@ const NOT_COMPILED_YET = {
     "rule",
     "context: read from the lifecycle sources, not the aggregate; moves with the M2/M3 Status work",
   ],
-  "weapon-attack-ability": ["rule", "grammar: a record (scope, magic only, die upgrade)"],
   "weapon-attack-bonus": ["rule", "context: the toggle marker and an ability amount"],
   "weapon-attack-cantrip": ["activity", "a cantrip that makes a weapon attack"],
   "weapon-binding": [
