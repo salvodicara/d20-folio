@@ -8,6 +8,7 @@
 import type { TFunction } from "i18next";
 import { setEncounterParticipation } from "@/features/campaigns/campaign-io";
 import { useCampaignStore } from "@/features/campaigns/campaignStore";
+import { satOutIds } from "@/lib/play/encounter";
 import type { CampaignDoc, EncounterState } from "@/types/campaign";
 
 type Skipped = Readonly<Record<string, boolean>>;
@@ -69,6 +70,29 @@ export function setFightParticipation(
       setCampaign(campaign);
     }
   );
+}
+
+export { satOutIds };
+
+/**
+ * A hero's «Fuori dallo scontro» / «Rientra» on the Scontro tab: the player for their own
+ * hero, the DM for any hero (their own DMPC included), never a monster. Null when the
+ * caller may not; otherwise whether the hero is out now, and the toggle (the classic's
+ * own write, {@link setFightParticipation}).
+ */
+export function sitOutControl(
+  campaign: CampaignDoc,
+  combatantId: string,
+  me: { uid: string; isDm: boolean }
+): { satOut: boolean; toggle: () => void } | null {
+  const hero = campaign.encounter?.combatants.find((c) => c.id === combatantId);
+  if (hero?.kind !== "pc") return null;
+  if (!me.isDm && hero.memberUid !== me.uid) return null;
+  const satOut = !!campaign.encounterSkipped?.[hero.memberUid];
+  return {
+    satOut,
+    toggle: () => setFightParticipation(campaign, hero.memberUid, satOut),
+  };
 }
 
 export interface DmSeat {

@@ -7,6 +7,8 @@
  *   tests/unit/content-pack-partition.guard.test.ts.
  * - The identity values (uids, live players' names, the owner's email): pack-side only,
  *   in content-pack/private-terms.json, never written down here.
+ * - An absolute home path (`/Users/<account>/…`, `/home/<account>/…`, `~/…`): the
+ *   account name is the owner's, and a local path means nothing to a reader anyway.
  *
  * A hit names its place ("body:12: identity value"), never the term: the refusal is
  * printed to a terminal or a log. CLI: `node scripts/private-text.ts <label>=<file>...`
@@ -95,6 +97,9 @@ export const PI_TERMS = [
 
 const LEXICON = PI_TERMS.map((t) => new RegExp(`\\b${t.replace(/ /g, "\\s+")}\\b`, "i"));
 
+/** An absolute home path at the start of a word: macOS, Linux or a `~/` shorthand. */
+const HOME_PATH = /(?<![\w./-])(?:\/Users\/[^\s/]+|\/home\/[^\s/]+|~\/)/;
+
 /** Sanctioned lines: the nominative design reference (owner-ratified north star). */
 const sanctioned = (line: string) => line.includes("Baldur's Gate 3");
 
@@ -115,6 +120,8 @@ export function privateTextHits(
   const hits: string[] = [];
   for (const [label, text] of Object.entries(parts)) {
     text.split("\n").forEach((line, i) => {
+      // a home path is refused even on a sanctioned line
+      if (HOME_PATH.test(line)) hits.push(`${label}:${i + 1}: home path`);
       if (sanctioned(line)) return;
       if (LEXICON.some((re) => re.test(line)))
         hits.push(`${label}:${i + 1}: licensed-setting term`);

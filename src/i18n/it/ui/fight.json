@@ -36,6 +36,11 @@
       "idle": "Nessuno ha toccato lo scontro da un’ora. Chiudiamolo?"
     },
     "mustRoll": "Deve tirare",
+    "sitOut": "Esci dallo scontro",
+    "satOut": "Fuori dallo scontro",
+    "rejoin": "Rientra",
+    "sitOutDone": "{{name}} è fuori dallo scontro: il turno lo salta.",
+    "rejoinDone": "{{name}} rientra nello scontro.",
     "rollMissing": "Tira per chi manca",
     "rollMissingDone": "Tirato per chi mancava: ora sono tutti nell’ordine.",
     "zone": {

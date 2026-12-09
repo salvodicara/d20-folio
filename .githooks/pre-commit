@@ -20,6 +20,14 @@ if [ -z "$STAGED_CHANGESETS" ]; then
   exit 1
 fi
 
+# The changesets feed the public CHANGELOG: they pass the private-text scan too
+# (licensed-setting terms, home paths; identity values when the pack is linked).
+if [ -f scripts/private-text.ts ]; then
+  scan_args=()
+  for f in $STAGED_CHANGESETS; do scan_args+=("$f=$f"); done
+  node scripts/private-text.ts "${scan_args[@]}"
+fi
+
 # ── Lint + format staged files only (fast) ────────────────────────────────────
 pnpm lint-staged
 

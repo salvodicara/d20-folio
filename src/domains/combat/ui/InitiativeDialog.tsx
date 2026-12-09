@@ -29,6 +29,7 @@ export function InitiativeDialog({
   onUp,
   onDown,
   alertSwap,
+  onSitOut,
   onClose,
 }: {
   name: string;
@@ -47,6 +48,8 @@ export function InitiativeDialog({
     allies: ReadonlyArray<{ id: string; label: string }>;
     onSwap: (allyId: string) => void;
   };
+  /** A hero's line: the hero sits the fight out (Foundry's per-combatant menu). */
+  onSitOut?: () => void;
   onClose: () => void;
 }) {
   const { t } = useTranslation();
@@ -148,6 +151,19 @@ export function InitiativeDialog({
               </Chip>
             ))}
           </div>
+        </div>
+      )}
+      {onSitOut && (
+        <div className="f-ask">
+          <Button
+            kind="ghost"
+            onClick={() => {
+              onSitOut();
+              onClose();
+            }}
+          >
+            {t("fight.sitOut")}
+          </Button>
         </div>
       )}
     </Dialog>
