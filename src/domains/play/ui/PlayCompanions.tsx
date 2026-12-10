@@ -115,7 +115,7 @@ export function PlayCompanions({ doc, locale }: { doc: CharacterDoc; locale: Loc
             ) : (
               <button
                 type="button"
-                className="f-gh-slots f-gh-hp"
+                className="f-gh-slots f-link"
                 aria-haspopup="dialog"
                 aria-label={`${t("play.companions.hpAria", { name: c.name })}: ${vitals(c)}`}
                 onClick={() => setTending(c)}

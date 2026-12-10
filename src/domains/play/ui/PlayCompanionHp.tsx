@@ -16,7 +16,7 @@ import {
 import { MAX_SUMMONED } from "@/lib/summon-count";
 import { useCharacterStore } from "@/stores/characterStore";
 import { registerUndoableToast } from "@/stores/undoStore";
-import { Button, Dialog, Field } from "@/ui";
+import { Button, Dialog, Field, Stepper } from "@/ui";
 
 export function PlayCompanionHp({
   companion,
@@ -116,25 +116,15 @@ export function PlayCompanionHp({
       {count !== undefined && (
         <div className="f-ask">
           <span className="f-lbl">{t("features.countLabel")}</span>
-          <div className="f-acts">
-            <Button
-              disabled={count <= 1}
-              aria-label={t("features.countFewer", { name: groupName })}
-              onClick={() => changeCount(count - 1)}
-            >
-              −
-            </Button>
-            <b className="f-count" aria-live="polite">
-              {count}
-            </b>
-            <Button
-              disabled={count >= MAX_SUMMONED}
-              aria-label={t("features.countMore", { name: groupName })}
-              onClick={() => changeCount(count + 1)}
-            >
-              +
-            </Button>
-          </div>
+          <Stepper
+            value={count}
+            min={1}
+            max={MAX_SUMMONED}
+            label={t("features.countLabel")}
+            less={t("features.countFewer", { name: groupName })}
+            more={t("features.countMore", { name: groupName })}
+            onChange={(n) => n !== count && changeCount(n)}
+          />
         </div>
       )}
     </Dialog>
