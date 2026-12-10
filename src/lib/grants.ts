@@ -30,7 +30,6 @@ import type {
   ReactionTrigger,
   SpellSchool,
   WeaponCategory,
-  WeaponMastery,
   WeaponType,
 } from "@/data/types";
 import {
@@ -58,6 +57,7 @@ import {
   compileActivity,
   pushAttackRow,
   type AttackRows,
+  type ManifestedWeapon,
   type WeaponBonusAttack,
 } from "@/lib/rules/attack-activities";
 import { ABILITY_CODES } from "@/types/ability";
@@ -974,35 +974,6 @@ export interface GrantedAction {
   requiresActionThisTurn?: string;
   /** What using it does, as structured effects. */
   effects?: ReadonlyArray<CatalogueEffect>;
-}
-
-/**
- * A weapon a feature manifests (Soulknife's Psychic Blades). The normalised
- * aggregate view the attack-row consumer reads — `sourceId` is the originating
- * feature so the UI can attribute it. Fields mirror the grant; defaults are
- * already resolved (`masteryIsFree`/`proficient` are concrete booleans).
- */
-export interface ManifestedWeapon {
-  sourceId: string;
-  id: string;
-  name: LocText;
-  /** Canonical English name — a FACT used for the weapon-proficiency match. */
-  nameEn: string;
-  category: WeaponCategory;
-  weaponType: WeaponType;
-  damageDie: string;
-  damageType: DamageType;
-  properties: ReadonlyArray<string>;
-  mastery?: WeaponMastery;
-  /** True when the mastery use does NOT count against Weapon Mastery picks. */
-  masteryIsFree: boolean;
-  /** Whether the manifested weapon is wielded with proficiency (default true). */
-  proficient: boolean;
-  bonusAction?: {
-    name: LocText;
-    slot: ActionType;
-    damageDie: string;
-  };
 }
 
 /**
@@ -2690,8 +2661,7 @@ export function evaluateGrants(
   const grantedActions: GrantedAction[] = [];
 
   // Manifested weapons (Soulknife Psychic Blades) — deduped by id.
-  const manifestedWeapons: ManifestedWeapon[] = [];
-  const attackRows: AttackRows = { weaponBonusAttacks: [] };
+  const attackRows: AttackRows = { weaponBonusAttacks: [], manifestedWeapons: [] };
 
   // Form-swap attack rows (Wild Shape / Arcane Armor / Starry Form) — only the
   // rows from ACTIVE forms land here (collected inside the active `while-active`
@@ -3612,46 +3582,28 @@ export function evaluateGrants(
       case "weapon-bonus-attack": {
         const piece = compileActivity(g);
         if (piece)
-          pushAttackRow(attackRows, piece, sourceId, grantField(gref, "name", g.name));
+          pushAttackRow(attackRows, piece, sourceId, {
+            name: grantField(gref, "name", g.name),
+          });
         break;
       }
 
-      // ── Manifested weapon (Soulknife Psychic Blades) ──────────────────
-      case "manifested-weapon":
-        // Dedupe by id — the same feature can't usefully manifest the same
-        // weapon twice; first source wins (keeps its attribution).
-        if (!manifestedWeapons.some((w) => w.id === g.id)) {
-          manifestedWeapons.push({
-            sourceId,
-            id: g.id,
-            name: grantField(gref, "name", g.name),
-            nameEn: grantFieldEn(gref, "name", g.name),
-            category: g.category,
-            weaponType: g.weaponType,
-            damageDie: g.damageDie,
-            damageType: g.damageType,
-            properties: g.properties,
-            ...(g.mastery ? { mastery: g.mastery } : {}),
-            masteryIsFree: g.masteryIsFree ?? false,
-            proficient: g.proficient ?? true,
-            ...(g.bonusAction
-              ? {
-                  bonusAction: {
-                    name: grantField(
-                      gref
-                        ? { kind: gref.kind, key: srdKey(gref.key, "bonusAction") }
-                        : undefined,
-                      "name",
-                      g.bonusAction.name
-                    ),
-                    slot: g.bonusAction.slot,
-                    damageDie: g.bonusAction.damageDie,
-                  },
-                }
-              : {}),
-          });
-        }
+      // Migrated to the Activity half of the compiler (`rules/attack-activities`).
+      case "manifested-weapon": {
+        const piece = compileActivity(g);
+        if (!piece) break;
+        const bonusRef = gref
+          ? { kind: gref.kind, key: srdKey(gref.key, "bonusAction") }
+          : undefined;
+        pushAttackRow(attackRows, piece, sourceId, {
+          name: grantField(gref, "name", g.name),
+          nameEn: grantFieldEn(gref, "name", g.name),
+          ...(g.bonusAction
+            ? { bonusActionName: grantField(bonusRef, "name", g.bonusAction.name) }
+            : {}),
+        });
         break;
+      }
 
       // ── Form attack (Wild Shape / Arcane Armor / Starry Form) ──────────
       case "form-attack":
@@ -4086,7 +4038,7 @@ export function evaluateGrants(
     grantBundles,
     choiceResistances,
     grantedActions,
-    manifestedWeapons,
+    manifestedWeapons: attackRows.manifestedWeapons,
     weaponBonusAttacks: attackRows.weaponBonusAttacks,
     formAttacks,
     pactWeapons,
