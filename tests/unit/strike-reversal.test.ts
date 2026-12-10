@@ -1,0 +1,182 @@
+/**
+ * A damage line someone strikes from the record gives the hero back what that hit took
+ * (#1631): the Hit Points and Temporary Hit Points it removed, and the Unconscious it
+ * caused when it dropped them to 0. A later heal stays, capped at the maximum. A line
+ * written before the hit recorded what it removed is a record only.
+ */
+import { describe, expect, it, vi } from "vitest";
+
+import {
+  strikeRecord,
+  strikeReversal,
+  struckOwnEntries,
+  watchStruckLines,
+  type HeroVitals,
+} from "@/features/character/strike-reversal";
+import { createMemorySessionLogStore } from "@/lib/session-log/recorder";
+import type { CombatEvent } from "@/types/combat-log";
+
+const vitals = (over: Partial<HeroVitals> = {}): HeroVitals => ({
+  current: 0,
+  temp: 0,
+  max: 24,
+  deathSucc: 0,
+  deathFail: 0,
+  conditions: [],
+  ...over,
+});
+
+const hit = (over: Partial<Extract<CombatEvent, { kind: "hp-damage" }>> = {}) =>
+  ({
+    kind: "hp-damage",
+    amount: 30,
+    current: 0,
+    max: 24,
+    ...over,
+  }) as const;
+
+describe("striking a damage line (#1631)", () => {
+  it("a hit that dropped the hero gives back the HP it took and ends Unconscious", () => {
+    const after = vitals({ conditions: ["unconscious", "prone"], deathFail: 1 });
+    expect(strikeReversal(after, hit({ applied: 10, downed: true }))).toEqual({
+      current: 10,
+      temp: 0,
+      deathSucc: 0,
+      deathFail: 0,
+      conditions: ["prone"],
+    });
+  });
+
+  it("gives back the Temporary Hit Points the hit ate first", () => {
+    const after = vitals({ current: 17 });
+    expect(
+      strikeReversal(after, hit({ amount: 8, applied: 8, tempAbsorbed: 5 }))
+    ).toEqual({ current: 20, temp: 5, deathSucc: 0, deathFail: 0, conditions: [] });
+  });
+
+  it("keeps a later heal, capped at the maximum", () => {
+    const after = vitals({ current: 20 });
+    expect(strikeReversal(after, hit({ amount: 9, applied: 9 }))?.current).toBe(24);
+  });
+
+  it("leaves Unconscious alone when the hit did not cause it", () => {
+    const after = vitals({ current: 4, conditions: ["unconscious"] });
+    expect(strikeReversal(after, hit({ amount: 3, applied: 3 }))?.conditions).toEqual([
+      "unconscious",
+    ]);
+  });
+
+  it("a line from before the hit recorded what it took is a record only", () => {
+    expect(strikeReversal(vitals(), hit())).toBeNull();
+  });
+
+  it("only a damage line reverses here", () => {
+    expect(
+      strikeReversal(vitals(), { kind: "hp-heal", amount: 5, current: 5, max: 24 })
+    ).toBeNull();
+  });
+});
+
+describe("what a hit records for its strike (#1631)", () => {
+  const transition = (
+    events: Parameters<typeof strikeRecord>[0]["events"],
+    instantDeath = false
+  ) => ({ events, instantDeath });
+  const damage = {
+    kind: "hp-damage",
+    incoming: 30,
+    applied: 10,
+    current: 0,
+    max: 24,
+  } as const;
+
+  it("a hit that drops a standing hero records what it took and the fall", () => {
+    expect(
+      strikeRecord(
+        transition([damage, { kind: "condition-gain", conditionId: "unconscious" }]),
+        10
+      )
+    ).toEqual({ applied: 10, downed: true });
+  });
+
+  it("records the Temporary Hit Points it ate", () => {
+    expect(
+      strikeRecord(
+        transition([{ ...damage, applied: 8, tempAbsorbed: 5, current: 17 }]),
+        20
+      )
+    ).toEqual({ applied: 8, tempAbsorbed: 5 });
+  });
+
+  it.each([
+    ["a hit taken at 0 Hit Points", transition([damage]), 0],
+    ["a hit that kills outright", transition([damage], true), 10],
+  ])("%s records nothing to give back", (_, t, before) => {
+    expect(strikeRecord(t, before)).toEqual({});
+  });
+});
+
+describe("which of the sheet's lines were struck (#1631)", () => {
+  const retract = (target: string, id = `${target}:struck`) =>
+    ({ type: "retract", id, target, by: "dm", at: 1 }) as const;
+
+  it("a retraction of a line this sheet still holds, by anyone", () => {
+    expect(
+      struckOwnEntries(
+        [retract("pc:char-ana:e1"), retract("pc:char-ana:e2", "pc:char-ana:e2:x")],
+        "char-ana",
+        new Set(["e1", "e2"])
+      )
+    ).toEqual(["e1", "e2"]);
+  });
+
+  it("never another hero's line, a DM line, or one the sheet no longer holds", () => {
+    expect(
+      struckOwnEntries(
+        [retract("pc:char-bo:e1"), retract("enc:1:round:1"), retract("pc:char-ana:gone")],
+        "char-ana",
+        new Set(["e1"])
+      )
+    ).toEqual([]);
+  });
+});
+
+describe("the open sheet watching for its struck lines (#1631)", () => {
+  it("reverses a line the DM strikes, once, even when it was struck before the sheet opened", async () => {
+    const store = createMemorySessionLogStore();
+    const at = Date.now();
+    await store.append("s1", {
+      type: "event",
+      id: "pc:char-ana:e1",
+      by: "u",
+      at,
+      event: { kind: "note", text: "x" } as never,
+    });
+    await store.append("s1", {
+      type: "retract",
+      id: "pc:char-ana:e1:struck",
+      target: "pc:char-ana:e1",
+      by: "dm",
+      at,
+    });
+    const held = new Set(["e1", "e2"]);
+    const reversed: string[] = [];
+    const stop = watchStruckLines(store, "char-ana", {
+      held: () => held,
+      reverse: (id) => {
+        reversed.push(id);
+        held.delete(id);
+      },
+    });
+    await vi.waitFor(() => expect(reversed).toEqual(["e1"]));
+    await store.append("s1", {
+      type: "retract",
+      id: "pc:char-ana:e2:struck",
+      target: "pc:char-ana:e2",
+      by: "dm",
+      at,
+    });
+    await vi.waitFor(() => expect(reversed).toEqual(["e1", "e2"]));
+    stop();
+  });
+});

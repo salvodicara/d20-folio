@@ -56,6 +56,7 @@ import {
   removeLogEntry as removeLogEntryById,
 } from "@/lib/play/log";
 import { takeDamage } from "@/lib/play/damage";
+import { strikeRecord } from "@/features/character/strike-reversal";
 import { resourceLogEvents } from "@/lib/play/resource-log";
 import type { DamageTransfer } from "@/lib/combat-transition";
 import { spendZeroHpSaver, type ZeroHpSaveResult } from "@/lib/play/zero-hp-savers";
@@ -918,8 +919,10 @@ interface CharacterState {
    * cockpit commit loop both append through here; the presenter localizes at
    * render. */
   logEvent: (event: CombatEvent) => string | null;
-  /** Remove EXACTLY one log entry by its stable id (the inverse of one `logEvent`). */
-  removeLogEntry: (id: string | null) => void;
+  /** Remove EXACTLY one log entry by its stable id (the inverse of one `logEvent`).
+   *  `alreadyRetracted`: the session already took the line out (the DM struck it), so
+   *  no second retraction is written there. */
+  removeLogEntry: (id: string | null, opts?: { alreadyRetracted?: true }) => void;
   /** Complete or fix an own log line after the fact (e.g. the cast's target). Returns
    *  an inverse that restores the previous event. */
   amendLogEntry: (id: string, event: CombatEvent) => (() => void) | null;
@@ -1878,6 +1881,7 @@ const createCharacterState: StateCreator<CharacterState> = (set, get) => ({
             amount: event.incoming,
             current: event.current,
             max: event.max,
+            ...strikeRecord(transition, current),
           });
         } else if (event.kind === "condition-gain" || event.kind === "condition-loss") {
           get().logEvent(event);
@@ -4088,7 +4092,7 @@ const createCharacterState: StateCreator<CharacterState> = (set, get) => ({
     return id;
   },
 
-  removeLogEntry: (id) => {
+  removeLogEntry: (id, opts) => {
     if (!id) return;
     const { character } = get();
     if (!character) return;
@@ -4098,7 +4102,8 @@ const createCharacterState: StateCreator<CharacterState> = (set, get) => ({
       character: { ...character, session: { ...character.session, logEntries: next } },
     });
     void saveLogToIDB(character.id, next);
-    if (!get().readonly) notifyPlayLog((sink) => sink.removed(character.id, id));
+    if (!get().readonly && !opts?.alreadyRetracted)
+      notifyPlayLog((sink) => sink.removed(character.id, id));
   },
 
   amendLogEntry: (id, event) => {

@@ -4,7 +4,8 @@
  * sheet that is only looked at); a character attached nowhere records nothing. Every
  * failure goes to diagnostics and never touches the sheet. Each line carries the round of
  * the fight this sheet is in, so it lands in that round even while the DM's page is
- * closed and writes no round marker.
+ * closed and writes no round marker. The same sheet gives back a hit whose line someone
+ * struck from the session's record (`useStruckLineReversal`, #1631).
  */
 
 import { useEffect } from "react";
@@ -20,10 +21,13 @@ import { sessionLogStoreFor } from "@/features/campaigns/session-log-source";
 import { useAuthStore } from "@/stores/authStore";
 import { setPlayLogSink } from "@/stores/characterStore";
 
+import { useStruckLineReversal } from "./strike-reversal-apply";
+
 type Mirror = ReturnType<typeof createCharacterLogMirror>;
 
 export function useSessionLogPlayerRecorder(characterId: string | undefined): void {
   const uid = useAuthStore((s) => s.user?.uid);
+  useStruckLineReversal(uid, characterId);
 
   useEffect(() => {
     if (!uid || !characterId) return;
