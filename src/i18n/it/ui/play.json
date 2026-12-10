@@ -577,6 +577,38 @@
       "spend": "Muovi di {{step}}",
       "back": "Torna indietro di {{step}}"
     },
+    "tellDm": {
+      "rollToHit": "Di' al DM: tira 1d20 {{bonus}} per colpire",
+      "toHit": "Di' al DM: {{total}} per colpire",
+      "onHit": "Se colpisci: {{damage}}",
+      "save": "Di' al DM: TS {{ability}} CD {{dc}}",
+      "onFail": "Se fallisce il TS: {{damage}}",
+      "heals": "Cura {{dice}}",
+      "resistances": "Resistenze: {{types}}",
+      "noResistances": "Resistenze: nessuna",
+      "resistAll": "Resistenza a tutti i danni",
+      "immunities": "Immune a: {{types}}",
+      "vulnerabilities": "Vulnerabile a: {{types}}",
+      "saveAdvantage": "{{source}}: Vantaggio ai TS contro {{condition}}",
+      "reactionReady": "Reazione pronta: {{actions}}",
+      "concentrating": "Concentrato su {{spell}}",
+      "notConcentrating": "Non concentrato",
+      "damage": {
+        "acid": "{{dice}} danni da acido",
+        "bludgeoning": "{{dice}} danni contundenti",
+        "cold": "{{dice}} danni da freddo",
+        "fire": "{{dice}} danni da fuoco",
+        "force": "{{dice}} danni da forza",
+        "lightning": "{{dice}} danni da fulmine",
+        "necrotic": "{{dice}} danni necrotici",
+        "piercing": "{{dice}} danni perforanti",
+        "poison": "{{dice}} danni da veleno",
+        "psychic": "{{dice}} danni psichici",
+        "radiant": "{{dice}} danni radiosi",
+        "slashing": "{{dice}} danni taglienti",
+        "thunder": "{{dice}} danni da tuono"
+      }
+    },
     "number": {
       "jumpValue": "{{running}} · {{standing}} da fermo",
       "abilityMod": "Modificatore {{mod}} = ({{score}} − 10) ÷ 2, arrotondato per difetto",
