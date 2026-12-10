@@ -8,10 +8,11 @@ import { useTranslation } from "react-i18next";
 
 import type { CurrencyUnit } from "@/data/types";
 import { coinMove } from "@/domains/treasury/coin-move";
+import { undoCoinMove } from "@/domains/treasury/coin-undo";
 import { useCampaignStore } from "@/features/campaigns/campaignStore";
-import { applyTreasuryDelta, undoTreasuryEntry } from "@/features/campaigns/campaign-io";
+import { applyTreasuryDelta } from "@/features/campaigns/campaign-io";
 import { diagnosticsLog } from "@/lib/diagnostics";
-import type { CampaignDoc, TreasuryLogEntry } from "@/types/campaign";
+import type { CampaignDoc } from "@/types/campaign";
 import { Button, Chip, Dialog, Field } from "@/ui";
 
 const COINS: CurrencyUnit[] = ["pp", "gp", "ep", "sp", "cp"];
@@ -58,7 +59,7 @@ export function CoinDialog({
       String(entry.amount) + "\u00a0" + t(`equipment.currencyAbbr.${entry.currency}`);
     onDone(
       t(mode === "in" ? "treasury.putDone" : "treasury.takeDone", { amount: coins }),
-      () => undo(campaign.id, entry)
+      () => void undoCoinMove(campaign.id, entry)
     );
     onClose();
   };
@@ -109,18 +110,5 @@ export function CoinDialog({
         />
       </div>
     </Dialog>
-  );
-}
-
-/** Take the move back: on screen at once, then the atomic reversal. */
-function undo(campaignId: string, entry: TreasuryLogEntry): void {
-  const store = useCampaignStore.getState();
-  const index =
-    store.campaign?.treasuryLog.findIndex(
-      (e) => e.by === entry.by && e.at.getTime() === entry.at.getTime()
-    ) ?? -1;
-  if (index >= 0) store.cancelTreasuryLogEntry(index);
-  void undoTreasuryEntry(campaignId, entry).catch((error: unknown) =>
-    diagnosticsLog("warn", "treasury.undo-failed", { message: String(error) })
   );
 }

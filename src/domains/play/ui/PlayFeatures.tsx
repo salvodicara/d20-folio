@@ -6,7 +6,10 @@
  * feature (the classic sheet's) shows under its row and is edited in the opened row, as
  * D&D Beyond's feature pane keeps its notes. The owner also adds a homebrew feature
  * after the list (D&D Beyond's «Add custom feature») and changes a feature's "pick N"
- * choices from its opened row (D&D Beyond's «Manage»). Proficiencies are D&D Beyond's
+ * choices from its opened row (D&D Beyond's «Manage»). A homebrew feature's opened row
+ * edits and removes it (D&D Beyond's custom feature «Edit» and «Remove», the classic
+ * tab's pencil and bin), and a search box filters the list (D&D Beyond's filter box
+ * over Features & Traits, the classic tab's search). Proficiencies are D&D Beyond's
  * four comma lists: armor, weapons, tools, languages.
  */
 import { useState } from "react";
@@ -15,17 +18,19 @@ import { useTranslation } from "react-i18next";
 import { InlineMarkdown } from "@/components/shared/InlineMarkdown";
 import { highlightRulesText } from "@/components/shared/highlightRulesText";
 import {
+  filterFeatureGroups,
   playFeaturesView,
   playProficienciesView,
   type PlayFeatureRow,
 } from "@/domains/play/play-features-view";
 import { saveFeatureNote } from "@/domains/play/feature-note";
+import { removeCustomFeatureUndoable } from "@/features/character/custom-entry-commands";
 import { RE_PICK_TITLE } from "@/domains/play/re-pick";
 import { useSheetReadonly } from "@/hooks/useSheetReadonly";
 import type { Locale } from "@/lib/locale";
 import type { FeatureGroup } from "@/lib/views/feature-list";
 import { rePickGroups, rePickKeyOf, type RePickGroup } from "@/lib/views/re-pick-view";
-import type { CharacterDoc } from "@/types/character";
+import type { CharacterDoc, CustomFeature } from "@/types/character";
 import { Button, Icon, Panel, TextArea } from "@/ui";
 
 import { PlayCustomFeature } from "./PlayCustomFeature";
@@ -65,6 +70,40 @@ export function PlayFeatures({ doc, locale }: { doc: CharacterDoc; locale: Local
   );
   const [rePicking, setRePicking] = useState<RePickGroup | null>(null);
   const [repairing, setRepairing] = useState<{ id: string; name: string } | null>(null);
+  const [query, setQuery] = useState("");
+  const [editing, setEditing] = useState<CustomFeature | null>(null);
+  // a homebrew feature's own controls (the classic tab's pencil and bin), owner only
+  const customTools = (row: PlayFeatureRow) => {
+    const stored =
+      row.customIdx === undefined ? undefined : doc.character.features[row.customIdx];
+    if (readonly || !stored || !("custom" in stored)) return undefined;
+    return (
+      <div className="f-acts">
+        <Button
+          kind="quiet"
+          aria-haspopup="dialog"
+          icon="u-edit"
+          aria-label={t("common.editNamed", { name: row.name })}
+          onClick={() => setEditing(stored)}
+        >
+          {t("common.edit")}
+        </Button>
+        <Button
+          kind="quiet"
+          icon="u-delete"
+          aria-label={t("features.delete", { name: row.name })}
+          onClick={() =>
+            removeCustomFeatureUndoable(
+              stored.instanceId,
+              t("common.deleted", { name: row.name })
+            )
+          }
+        >
+          {t("common.delete")}
+        </Button>
+      </div>
+    );
+  };
   const rePickButton = (row: PlayFeatureRow) => {
     const key = rePickKeyOf(row.id);
     const group = key ? rePicks.get(key) : undefined;
@@ -85,9 +124,22 @@ export function PlayFeatures({ doc, locale }: { doc: CharacterDoc; locale: Local
         {add}
       </>
     );
+  const groups = filterFeatureGroups(view, query);
   return (
     <div className="f-feats">
-      {view.groups.map(({ group, rows }) => (
+      {/* D&D Beyond's filter box over Features & Traits */}
+      <label className="f-srch f-feat-srch">
+        <Icon name="u-search" />
+        <input
+          type="search"
+          value={query}
+          placeholder={t("features.searchPlaceholder")}
+          aria-label={t("features.searchPlaceholder")}
+          onChange={(e) => setQuery(e.target.value)}
+        />
+      </label>
+      {groups.length === 0 && <p className="f-quiet">{t("features.noMatch")}</p>}
+      {groups.map(({ group, rows }) => (
         <section key={group} className="f-act-group" data-group={group}>
           <h3 className="f-act-gh">{t(GROUP_KEY[group])}</h3>
           {rows.map((row) => (
@@ -103,7 +155,7 @@ export function PlayFeatures({ doc, locale }: { doc: CharacterDoc; locale: Local
                   ? undefined
                   : (value) => saveFeatureNote(doc.id, row.noteIdx ?? -1, row.id, value)
               }
-              tools={rePickButton(row)}
+              tools={rePickButton(row) ?? customTools(row)}
               // a feat whose spell choice never reached the sheet asks for it in
               // plain sight, as the classic card's «Completa le scelte»
               ask={
@@ -121,6 +173,13 @@ export function PlayFeatures({ doc, locale }: { doc: CharacterDoc; locale: Local
         </section>
       ))}
       {add}
+      {editing && (
+        <PlayCustomFeature
+          locale={locale}
+          edit={editing}
+          onClose={() => setEditing(null)}
+        />
+      )}
       {repairing && (
         <PlayFeatSpellRepair
           doc={doc}

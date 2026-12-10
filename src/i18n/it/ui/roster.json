@@ -75,6 +75,7 @@
     "bulkRestoreFailed": "Impossibile ripristinare i personaggi selezionati",
     "count_one": "{{count}} personaggio",
     "count_other": "{{count}} personaggi",
+    "countOfMax": "{{count}} di {{max}} personaggi",
     "fallen": "Caduto in battaglia",
     "retiredTag": "Ritirato",
     "updated": "Aggiornato {{date}}",
