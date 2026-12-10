@@ -172,7 +172,6 @@ const NOT_COMPILED_YET = {
     "rule",
     "context: read from the lifecycle sources, not the aggregate; moves with the M2/M3 Status work",
   ],
-  "weapon-attack-bonus": ["rule", "context: the toggle marker and an ability amount"],
   "weapon-attack-cantrip": ["activity", "a cantrip that makes a weapon attack"],
   "weapon-binding": [
     "rule",
