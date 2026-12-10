@@ -254,14 +254,14 @@ export function AddMonstersDialog({
       </div>
       {editing && (
         <CustomMonsterDialog
-          {...(editing.id ? { initial: ownOf(editing.id) } : {})}
+          {...(editing.id ? { initial: ownOf(editing.id), entryId: editing.id } : {})}
           onClose={() => setEditing(null)}
-          onSave={(monster) => {
+          onSave={(monster, portrait) => {
             if (editing.id)
               useLibraryStore
                 .getState()
                 .updateEntry(editing.id, { kind: "monster", item: monster });
-            else if (!saveCustomMonster(monster, null, uid, t)) return;
+            else if (!saveCustomMonster(monster, portrait, uid, t)) return;
             toast(t("fight.custom.savedDone", { name: monster.name }));
           }}
         />

@@ -9343,6 +9343,18 @@
 .fui .f-bcrop:active {
   cursor: grabbing;
 }
+/* a portrait's square frame: as wide as a phone allows, never taller than a laptop's */
+.fui .f-bcrop.f-bcrop-square {
+  aspect-ratio: 1;
+  width: min(100%, 320px);
+  margin-inline: auto;
+}
+/* a monster's portrait in its form: the square beside its actions */
+.fui .f-mon-art {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
 .fui .f-bcrop-row {
   display: flex;
   align-items: center;
