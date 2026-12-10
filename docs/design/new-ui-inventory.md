@@ -31,19 +31,19 @@ Which build: rows assume a player who turned the new UI on in Settings. Two thin
 | 11  | No XP display or entry                                                                                                                                           | Sheet    | existing    |
 | 12  | Campaign management: rename, lock the invite, hand over the DM role, remove a member (PR #1455); banner and crop (PR #1456)                                      | Campaign | existing    |
 | 13  | Evenings: create, rename, delete; classic session pages with no play log that day are hidden                                                                     | Campaign | after 12-09 |
-| 14  | Creation cannot start above level 1 (so no subclass, rolled HP or multi-level build at creation), nor set alignment                                              | Creation | existing    |
+| 14  | Closed: starting level 1–20, each level asked through the level-up engine; alignment with «Nessuno». Quick create stays at level 1                               | Creation | existing    |
 | 15  | Fly, swim and climb speeds and jump distances are not shown                                                                                                      | Sheet    | existing    |
 | 16  | ~~«L'ultima volta» is missing from the campaign landing tab~~ closed: a card on Gruppo                                                                           | Campaign | existing    |
 | 17  | Inventory: no buy-on-add (gold), no sell, no row edits (rename, damage die, attack stat, notes), no search                                                       | Sheet    | existing    |
 | 18  | Roster: a failed load looks like an empty account (no error, no Retry)                                                                                           | Roster   | existing    |
 | 19  | Roster: no retire or restore (characters retired on classic cannot come back), no search, no multi-select                                                        | Roster   | existing    |
 | 20  | A player or the DMPC cannot sit out a fight or come back in                                                                                                      | Campaign | existing    |
-| 21  | Features: no homebrew add, no re-pick of maneuvers, metamagic or invocations, no feat spell-choice repair                                                        | Sheet    | existing    |
+| 21  | Closed (`ui/new-ui-feature-edits`): homebrew add, re-pick of maneuvers, metamagic, invocations and mastered weapons, feat spell-choice repair                    | Sheet    | existing    |
 | 22  | An admin cannot manage a campaign they do not run (DM tools, hidden notes, rules)                                                                                | Campaign | existing    |
 | 23  | Combat header tools: cover, initiative advantage override, max-HP reduction, falling                                                                             | Sheet    | existing    |
 | 24  | Free-plan cap (20 characters) is neither enforced nor explained in the new UI                                                                                    | Roster   | existing    |
 | 25  | ~~On a phone the proficiency bonus is not shown and its pane cannot be opened~~ closed 12-09                                                                     | Sheet    | existing    |
-| 26  | Settings: no theme choice, no «Segnala un problema» outside crash screens, no shortcuts sheet                                                                    | Settings | existing    |
+| 26  | Settings: closed (gap 26) — «Segnala un problema» and the «?» shortcuts sheet in Settings and the account menu; theme: dark only, by design (owner)              | Settings | existing    |
 | 27  | Smaller: treasury undo only from the toast; DM's own-monster portrait; roster creatures (gap map row 22); death-save pips by hand; versatile damage; action pins | various  | existing    |
 
 ## Character sheet (Play)
@@ -61,38 +61,39 @@ Which build: rows assume a player who turned the new UI on in Settings. Two thin
 | Number panes: AC, initiative, speed, HP max, saves, skills, passives                | present |                                                                          |
 | Proficiency bonus pane                                                              | present |                                                                          |
 | Abilities                                                                           | partial | A fixed override only; the base score cannot be edited                   |
-| Skill and save proficiency dots                                                     | missing |                                                                          |
+| Skill and save proficiency dots                                                     | present | #1516                                                                    |
 | Senses                                                                              | partial | Shown; ranges cannot be edited                                           |
 | Other speeds (fly, swim, climb), jumps                                              | partial | Shown in the Speed pane; ranges cannot be edited                         |
 | Spend a slot or use; slot→tracker refill                                            | present |                                                                          |
 | Restore a slot or use by hand; Font of Magic conversions                            | present |                                                                          |
 | Item charges on the Resources rail                                                  | present | A charge not rolled yet stays a display                                  |
 | Items: quantity, equip, remove, attune, Wild Shape gear, scrolls                    | present |                                                                          |
-| Items: add from the catalogue                                                       | partial | Free only; cannot buy and pay gold                                       |
-| Items: custom item                                                                  | partial | Created, then cannot be edited                                           |
-| Items: edit a row, sell, search                                                     | missing |                                                                          |
+| Items: add from the catalogue                                                       | present | Buy and pay gold, or free (#1579)                                        |
+| Items: custom item                                                                  | present | Editable after creation (#1579)                                          |
+| Items: edit a row, sell, search                                                     | present | #1579                                                                    |
 | Coins                                                                               | present |                                                                          |
-| Spells: add, custom, Wizard spellbook copy                                          | partial | Only for a prepared class caster; others cannot add any spell            |
+| Spells: add, custom, Wizard spellbook copy                                          | present | Every caster adds and removes (#1511)                                    |
 | Spells: prepare                                                                     | present |                                                                          |
-| Spells: remove, edit a custom spell, slot max override                              | missing |                                                                          |
+| Spells: slot max override                                                           | present |                                                                          |
+| Spells: remove, edit a custom spell                                                 | missing |                                                                          |
 | Spells: search                                                                      | partial | Filters only, no text search                                             |
 | Features: read, uses left, rules text; companions and summons                       | present |                                                                          |
-| Features: notes, homebrew add, re-pick, feat spell repair, search                   | missing |                                                                          |
+| Features: notes, homebrew add, re-pick, feat spell repair, search                   | partial | No search; a homebrew feature cannot be edited or removed yet            |
 | Defenses: show, temporary add, chosen resistance                                    | present |                                                                          |
-| Defenses: permanent edits                                                           | missing |                                                                          |
-| Proficiencies: armor, weapons, tools, languages                                     | partial | Read-only                                                                |
+| Defenses: permanent edits                                                           | present | «Gestisci difese» (#1516)                                                |
+| Proficiencies: armor, weapons, tools, languages                                     | present | «Gestisci competenze» (#1516)                                            |
 | Bio: portrait, story, personality, appearance, alignment, player name, quote        | missing |                                                                          |
 | Build edits (species, class, subclass, background) outside level-up                 | missing |                                                                          |
 | Character name                                                                      | missing | Cannot rename                                                            |
 | XP                                                                                  | present |                                                                          |
 | Level-up entry                                                                      | present |                                                                          |
-| Personal notes post-it                                                              | missing |                                                                          |
-| Undo                                                                                | partial | Toast undo only; no redo, no ⌘Z / ⌘⇧Z                                    |
+| Personal notes post-it                                                              | present | #1529                                                                    |
+| Undo                                                                                | present | Restore by hand, redo, ⌘Z / ⌘⇧Z (#1528)                                  |
 | Playbook                                                                            | partial | Read-only; no edit, reorder or JSON import                               |
 | Situational rules reference (cover, mounted, underwater, pace)                      | missing |                                                                          |
 | Session log and report                                                              | present |                                                                          |
 | PDF and JSON export, snapshots                                                      | present | From the sheet's ⋯ menu                                                  |
-| Share link: create, copy, revoke                                                    | missing | A shared sheet can be viewed, not shared                                 |
+| Share link: create, copy, revoke                                                    | present | «Condividi» in the sheet menu (#1522)                                    |
 | Versatile two-handed damage; action pins and search                                 | partial | Versatile damage shown; no action pins or search                         |
 
 ## Roster
@@ -101,23 +102,23 @@ Which build: rows assume a player who turned the new UI on in Settings. Two thin
 | ---------------------------------------- | ------- | ------------------------------------------------------- |
 | Open, clone, JSON export, import, delete | present | Delete asks to type the name                            |
 | Sorting, empty state                     | present |                                                         |
-| Load error and Retry                     | missing | A failed load shows the first-run tiles                 |
-| Search; multi-select and bulk actions    | missing |                                                         |
-| Retire and restore                       | missing | Retired characters show the tag but cannot come back    |
+| Load error and Retry                     | present | «Riprova» (#1575)                                       |
+| Search; multi-select and bulk actions    | present | #1576                                                   |
+| Retire and restore                       | present | #1576                                                   |
 | PDF from the card                        | partial | Only from the sheet                                     |
 | Free-plan cap (20)                       | missing | Not enforced or explained (the cap is client-side only) |
 
 ## Creation
 
-| Capability                                                            | Status  | Gap                                       |
-| --------------------------------------------------------------------- | ------- | ----------------------------------------- |
-| Class, background, species and lineage, abilities, equipment, name    | present |                                           |
-| Level-1 class picks (Fighting Style, Mastery, invocations, Expertise) | present | Classic leaves these for later            |
-| Exit confirmation                                                     | present |                                           |
-| Class skills, cantrips and spells, languages, tools, feat spells      | missing | Auto-filled from the ready-made template  |
-| Start above level 1, subclass, rolled HP                              | missing |                                           |
-| Alignment                                                             | missing |                                           |
-| Quick create                                                          | partial | No Randomize, no editable one-page preset |
+| Capability                                                            | Status  | Gap                                                                                                                                                |
+| --------------------------------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Class, background, species and lineage, abilities, equipment, name    | present |                                                                                                                                                    |
+| Level-1 class picks (Fighting Style, Mastery, invocations, Expertise) | present | Classic leaves these for later                                                                                                                     |
+| Exit confirmation                                                     | present |                                                                                                                                                    |
+| Class skills, cantrips and spells, languages, tools, feat spells      | present | «Scelte» step (parity #3)                                                                                                                          |
+| Start above level 1, subclass, rolled HP                              | present | Quick create stays at level 1; the starting level and level answers are lost on a page reload (accepted, 12-09); single-class only, as the classic |
+| Alignment                                                             | present | «Non allineato» only from the Bio tab                                                                                                              |
+| Quick create                                                          | partial | No Randomize, no editable one-page preset                                                                                                          |
 
 ## Level-up
 
@@ -165,19 +166,19 @@ Which build: rows assume a player who turned the new UI on in Settings. Two thin
 
 ## Settings, login, admin, other screens
 
-| Capability                               | Status  | Gap                                                     |
-| ---------------------------------------- | ------- | ------------------------------------------------------- |
-| Language, classic/new switch, admin link | present |                                                         |
-| Account and sign out                     | partial | No Google profile photo                                 |
-| Download my data, delete account         | present | New only; classic has neither                           |
-| Theme (light/dark)                       | missing | Dark only, by design                                    |
-| Report a bug, keyboard shortcuts sheet   | missing | Bug report only from crash screens                      |
-| Login                                    | classic | Outside both shells                                     |
-| Admin console and admin sheet view       | classic | Opens in the classic shell                              |
-| Shared sheet view                        | present | A signed-out friend gets the classic view in production |
-| PDF export                               | present | From the sheet's ⋯ menu                                 |
-| Compendium, Legal, 404                   | present |                                                         |
-| Join                                     | partial | The opt-in gets the classic join; see the top gap       |
+| Capability                               | Status  | Gap                                                                            |
+| ---------------------------------------- | ------- | ------------------------------------------------------------------------------ |
+| Language, classic/new switch, admin link | present |                                                                                |
+| Account and sign out                     | partial | No Google profile photo                                                        |
+| Download my data, delete account         | present | New only; classic has neither                                                  |
+| Theme (light/dark)                       | n/a     | Dark only, by design (owner); no theme control in the new UI                   |
+| Report a bug, keyboard shortcuts sheet   | present | Settings «Aiuto», account menu and «?»; touch screens hide the shortcuts entry |
+| Login                                    | classic | Outside both shells                                                            |
+| Admin console and admin sheet view       | classic | Opens in the classic shell                                                     |
+| Shared sheet view                        | present | A signed-out friend gets the classic view in production                        |
+| PDF export                               | present | From the sheet's ⋯ menu                                                        |
+| Compendium, Legal, 404                   | present |                                                                                |
+| Join                                     | partial | The opt-in gets the classic join; see the top gap                              |
 
 ## Stale guards found
 

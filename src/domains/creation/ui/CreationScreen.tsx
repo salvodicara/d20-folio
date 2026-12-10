@@ -7,7 +7,7 @@
  * draft (`useCreationDraft`), its facts `creationFacts`: the screen keeps only
  * which step is open and what the player has picked so far.
  */
-import { Fragment, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useSearchParams } from "react-router";
 
@@ -33,6 +33,15 @@ import {
   type AbilityMethod,
 } from "@/domains/creation/ui/CreationSteps";
 import { ChoicesStep } from "@/domains/creation/ui/ChoicesStep";
+import { LevelsStep } from "@/domains/creation/ui/LevelsStep";
+import {
+  answersAfterChange,
+  MAX_START_LEVEL,
+  startLevelBuild,
+} from "@/domains/creation/start-level";
+import { NO_ANSWERS, type LevelUpAnswers } from "@/domains/leveling/level-up-asks";
+import { getClasses } from "@/lib/classes";
+import { subclassName } from "@/lib/views/level-up-view";
 import { choicesComplete, choicesSections } from "@/domains/creation/choices-view";
 import { ClassCrest } from "@/domains/leveling/ui/ClassCrest";
 import { useCreationDraft } from "@/features/creation/use-creation-draft";
@@ -52,7 +61,7 @@ import { createCharacterOffline } from "@/features/creation/create-offline";
 import { clearCreationDraft } from "@/lib/local-draft";
 import { BUILD_ERROR_KEYS, lineageBundleVMs } from "@/lib/views/creation-view";
 import { useAuthStore } from "@/stores/authStore";
-import { Button, Choice, Field, Panel, Room } from "@/ui";
+import { Button, Choice, Field, Panel, Room, Stepper } from "@/ui";
 
 const STEPS = [
   "create.stepClass",
@@ -63,9 +72,14 @@ const STEPS = [
   "create.stepEquipment",
   "levelUp.stepReview",
 ] as const;
+/** Above level 1, «Livelli» follows «Scelte». */
+const STEPS_LEVELLED = [
+  ...STEPS.slice(0, 5),
+  "create.stepLevels",
+  ...STEPS.slice(5),
+] as const;
 const ABILITIES = 3;
 const CHOICES = 4;
-const EQUIPMENT = 5;
 
 export function CreationScreen() {
   const { t } = useTranslation();
@@ -75,6 +89,41 @@ export function CreationScreen() {
   const facts = creationFacts(draft);
   const summary = creationSummary(draft, facts, locale);
   const [step, setStep] = useState(0);
+  // The starting level (D&D Beyond's «Starting level»): the draft stays at level 1,
+  // the levels above it are the level-up's own questions (`startLevelBuild`).
+  const [target, setTarget] = useState(1);
+  const steps = target > 1 ? STEPS_LEVELLED : STEPS;
+  const LEVELS = target > 1 ? CHOICES + 1 : -1;
+  const EQUIPMENT = target > 1 ? CHOICES + 2 : CHOICES + 1;
+  // A draft the classic wizard left above level 1 starts over at 1 here.
+  useEffect(() => {
+    if (draft.level !== 1) dispatch({ type: "setLevel", level: 1 });
+  }, [draft.level, dispatch]);
+  // Each level's answers hold for one level-1 build: when an earlier step changes it
+  // (the class, a score, a spell) the levels ask again. The name, the alignment and
+  // the equipment never change what a level asks.
+  const baseKey = JSON.stringify({
+    ...draft,
+    name: "",
+    alignment: "",
+    classEquipLabel: "",
+    bgEquipLabel: "",
+  });
+  const [levelState, setLevelState] = useState<{
+    key: string;
+    answers: LevelUpAnswers[];
+  }>({ key: "", answers: [] });
+  const levelAnswers = useMemo(
+    () => (levelState.key === baseKey ? levelState.answers : []),
+    [levelState, baseKey]
+  );
+  const setLevelAnswers = (answers: LevelUpAnswers[]) =>
+    setLevelState({ key: baseKey, answers });
+  const [hpRolled, setHpRolled] = useState(false);
+  const levelled = useMemo(
+    () => (target > 1 ? startLevelBuild(draft, target, levelAnswers, locale) : null),
+    [draft, target, levelAnswers, locale]
+  );
   // «Creazione rapida»: class, species and name; Folio picks the rest (`rapidDraft`).
   const [params, setParams] = useSearchParams();
   const rapid = params.get("rapid") === "1";
@@ -129,6 +178,7 @@ export function CreationScreen() {
   };
   const blocked =
     (step === CHOICES && !choicesComplete(facts)) ||
+    (step === LEVELS && levelled !== null && !levelled.complete) ||
     (step === 1 && !bgPicked) ||
     (step === 2 && !speciesReady) ||
     (step === ABILITIES && !abilitiesReady);
@@ -141,15 +191,26 @@ export function CreationScreen() {
     : undefined;
   // On «Scelte» the waiting «Avanti» names the first question still owed, as the species
   // step names its choice (D&D Beyond names every unmade choice where it sits)
+  const owedLevel = step === LEVELS ? levelled?.steps.at(-1) : undefined;
   const owedQuestion =
     step === CHOICES
       ? choicesSections(draft, facts, locale).find((s) => s.picked.length < s.count)
-      : undefined;
+      : owedLevel
+        ? owedLevel.asks.rows.find((r) => r.count > 0 && r.picked.length < r.count)
+        : undefined;
   const blockedHint =
-    step === CHOICES
+    step === CHOICES || step === LEVELS
       ? owedQuestion
-        ? t("create.screen.chooseNamed", { label: owedQuestion.title })
-        : t("create.screen.choices.pending")
+        ? t("create.screen.chooseNamed", {
+            label: owedLevel
+              ? `${t("spells.level", { level: owedLevel.level })} · ${owedQuestion.title}`
+              : owedQuestion.title,
+          })
+        : t(
+            step === LEVELS
+              ? "create.screen.levels.pending"
+              : "create.screen.choices.pending"
+          )
       : step === 1
         ? t("create.screen.pickBackground")
         : step === 2
@@ -172,15 +233,24 @@ export function CreationScreen() {
     draft.name.trim().length > 0 || step > 0 || bgPicked || speciesPicked,
     { title: t("create.leaveTitle"), message: t("create.leaveMessage") }
   );
-  const last = step === STEPS.length - 1;
-  const ready = missingCreationRequirements(draft, facts).length === 0;
-  const create = async (from = draft) => {
+  const last = step === steps.length - 1;
+  const ready =
+    missingCreationRequirements(draft, facts).length === 0 &&
+    (levelled === null || levelled.complete);
+  const create = async (from = draft, levels = 1) => {
     if (!user || saving) return;
-    const built = buildNewCharacter(from, { displayName: user.displayName });
+    const ctx = { displayName: user.displayName };
+    const built = buildNewCharacter(from, ctx);
     if (!built.ok) {
       setCreateError(t(BUILD_ERROR_KEYS[built.error]));
       return;
     }
+    // Above level 1: the same level-1 build, levelled through the level-up's engine.
+    const payload =
+      levels > 1
+        ? startLevelBuild(from, levels, levelAnswers, locale, ctx).payload
+        : built.payload;
+    if (!payload) return;
     setSaving(true);
     setCreateError(null);
     try {
@@ -193,7 +263,7 @@ export function CreationScreen() {
       };
       const id = await createCharacterOffline({
         uid: user.uid,
-        payload: built.payload,
+        payload,
         open,
         t,
       });
@@ -207,10 +277,13 @@ export function CreationScreen() {
   };
   // The open choice in sight and in hand: scrolled to, its first option focused.
   const goToOpen = () => {
+    // on «Livelli», the very question the hint names (its anchor in `LevelsStep`)
     const open =
-      step === CHOICES
-        ? document.querySelector<HTMLElement>(".f-create-step [data-owed]")
-        : document.getElementById("create-open");
+      step === LEVELS && owedLevel && owedQuestion
+        ? document.getElementById(`lvl-${String(owedLevel.level)}-${owedQuestion.key}`)
+        : step === CHOICES
+          ? document.querySelector<HTMLElement>(".f-create-step [data-owed]")
+          : document.getElementById("create-open");
     if (!open) return;
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     open.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" });
@@ -241,7 +314,7 @@ export function CreationScreen() {
         <Button
           kind="primary"
           disabled={!ready || saving}
-          onClick={() => void create(draft)}
+          onClick={() => void create(draft, target)}
         >
           {saving
             ? t("create.screen.creating")
@@ -271,7 +344,15 @@ export function CreationScreen() {
         <header className="f-ph" data-compact={(!rapid && step > 0) || undefined}>
           <div>
             <h1>{t(rapid ? "create.screen.rapid" : "create.screen.title")}</h1>
-            <p>{t(rapid ? "create.screen.rapidSub" : "create.screen.subtitle")}</p>
+            <p>
+              {t(
+                rapid
+                  ? "create.screen.rapidSub"
+                  : target > 1
+                    ? "create.screen.subtitleLevels"
+                    : "create.screen.subtitle"
+              )}
+            </p>
           </div>
           <div className="f-ph-acts">
             <Button
@@ -303,7 +384,7 @@ export function CreationScreen() {
         ) : (
           <>
             <ol className="f-steps stp" aria-label={t("create.screen.steps")}>
-              {STEPS.map((key, i) => (
+              {steps.map((key, i) => (
                 <li key={key} aria-current={i === step ? "step" : undefined}>
                   <button
                     type="button"
@@ -317,22 +398,38 @@ export function CreationScreen() {
                 </li>
               ))}
               <li className="f-step-of" aria-hidden="true">
-                {t("create.screen.of", { total: STEPS.length })}
+                {t("create.screen.of", { total: steps.length })}
               </li>
             </ol>
             <div className="f-create-grid">
               <Panel
                 color="res"
-                title={t(STEPS[step] ?? STEPS[0])}
+                title={t(steps[step] ?? STEPS[0])}
                 foot={nav}
                 className="f-create-step"
               >
                 {step === 0 ? (
-                  <ClassStep
-                    cards={cards}
-                    current={card}
-                    onPick={(classId) => dispatch({ type: "selectClass", classId })}
-                  />
+                  <>
+                    <ClassStep
+                      cards={cards}
+                      current={card}
+                      onPick={(classId) => dispatch({ type: "selectClass", classId })}
+                    />
+                    {/* D&D Beyond's «Starting level», under the class it applies to */}
+                    <div className="f-ask f-create-start">
+                      <span className="f-lbl">{t("create.screen.startLevel")}</span>
+                      <Stepper
+                        value={target}
+                        min={1}
+                        max={MAX_START_LEVEL}
+                        label={t("create.screen.startLevel")}
+                        less={t("levelUp.screen.less")}
+                        more={t("levelUp.screen.more")}
+                        onChange={setTarget}
+                      />
+                      <p className="f-help">{t("create.screen.startLevelHelp")}</p>
+                    </div>
+                  </>
                 ) : step === 1 ? (
                   <div className="f-ask">
                     <Field
@@ -413,6 +510,33 @@ export function CreationScreen() {
                     locale={locale}
                     dispatch={dispatch}
                   />
+                ) : step === LEVELS && levelled ? (
+                  <LevelsStep
+                    build={levelled}
+                    classId={draft.classId}
+                    rolled={hpRolled}
+                    answers={levelAnswers}
+                    locale={locale}
+                    onRolled={(rolled) => {
+                      setHpRolled(rolled);
+                      // fixed takes the average at every level; rolled starts from it
+                      if (!rolled)
+                        setLevelAnswers(
+                          levelAnswers.map((a) => ({ ...a, rolled: null }))
+                        );
+                    }}
+                    onAnswer={(i, next) =>
+                      setLevelAnswers(answersAfterChange(levelAnswers, i, next))
+                    }
+                    onRoll={(i, face) => {
+                      const next = Array.from(
+                        { length: Math.max(levelAnswers.length, i + 1) },
+                        (_, k) => levelAnswers[k] ?? NO_ANSWERS
+                      );
+                      next[i] = { ...(next[i] ?? NO_ANSWERS), rolled: face };
+                      setLevelAnswers(next);
+                    }}
+                  />
                 ) : step === EQUIPMENT ? (
                   <EquipmentStep
                     draft={draft}
@@ -426,8 +550,9 @@ export function CreationScreen() {
                     draft={draft}
                     facts={facts}
                     locale={locale}
+                    levelled={levelled?.payload ?? null}
                     identity={[
-                      `${summary.className} ${String(summary.level)}`,
+                      `${summary.className} ${String(target)}`,
                       summary.species,
                       summary.background ?? "",
                     ].join(" · ")}
@@ -446,7 +571,7 @@ export function CreationScreen() {
                   <b>
                     {t("create.screen.classLevel", {
                       name: summary.className,
-                      level: summary.level,
+                      level: target,
                     })}
                   </b>
                 </div>
@@ -479,6 +604,26 @@ export function CreationScreen() {
                       <dd>{previewArmorClass(draft, facts)}</dd>
                     </div>
                   )}
+                  {/* above level 1, what the levels answered so far have made */}
+                  {step >= LEVELS && LEVELS > 0 && levelled?.reached && (
+                    <>
+                      <div>
+                        <dt className="f-lbl">{t("play.hpTitle")}</dt>
+                        <dd>{levelled.reached.character.hp.max}</dd>
+                      </div>
+                      {getClasses(levelled.reached.character)[0]?.subclassId && (
+                        <div>
+                          <dt className="f-lbl">{t("character.subclass")}</dt>
+                          <dd>
+                            {subclassName(
+                              getClasses(levelled.reached.character)[0]?.subclassId ?? "",
+                              locale
+                            )}
+                          </dd>
+                        </div>
+                      )}
+                    </>
+                  )}
                 </dl>
                 {/* all six scores from the abilities step on, as the level-up's summary
                     shows them (never one score alone; audit #1492) */}
@@ -487,7 +632,12 @@ export function CreationScreen() {
                     {abilityTiles(draft, facts).map((a) => (
                       <div key={a.code}>
                         <dt>{t(`abilities.${a.code}_short`)}</dt>
-                        <dd>{a.score}</dd>
+                        {/* past «Livelli», with the increases its levels gave */}
+                        <dd>
+                          {step >= LEVELS && LEVELS > 0 && levelled?.reached
+                            ? levelled.reached.character.abilityScores[a.code]
+                            : a.score}
+                        </dd>
                       </div>
                     ))}
                   </dl>

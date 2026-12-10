@@ -17,6 +17,10 @@ import { useAfterLoad } from "./use-after-load";
 import { useCampaignReader } from "@/features/campaigns/campaign-reader";
 import { useAuthStore } from "@/stores/authStore";
 import { signOut } from "@/lib/auth";
+import { isTypingTarget } from "@/lib/shortcuts";
+import { openReportAfterPaint } from "@/features/report/open-report";
+import { useCoarsePointer } from "@/hooks/useCoarsePointer";
+import { useUIStore } from "@/stores/uiStore";
 
 const GlobalCombatMount = lazy(() =>
   import("@/features/campaigns/global-combat").then((m) => ({
@@ -25,6 +29,8 @@ const GlobalCombatMount = lazy(() =>
 );
 // ⌘K reads the roster and the compendium: it loads on first open, never at first paint.
 const SearchPalette = lazy(() => import("@/domains/search/ui/SearchPalette"));
+// The «?» sheet: its rows load with it, on first open.
+const NewShortcutsSheet = lazy(() => import("./NewShortcutsSheet"));
 const LibraryMount = lazy(() =>
   import("@/features/account/library-mount").then((m) => ({ default: m.LibraryMount }))
 );
@@ -47,16 +53,35 @@ export function NewAppShell() {
   const name = user?.displayName || user?.email || "";
   // ⌘K / Ctrl+K anywhere, or the header's search, opens the app's search.
   const [searching, setSearching] = useState(false);
+  // «?» opens the keyboard-shortcuts sheet (GitHub, Linear): matched by the character,
+  // so any keyboard layout works; never while typing or over an open window or menu.
+  const shortcutsOpen = useUIStore((s) => s.shortcutsOpen);
+  const setShortcutsOpen = useUIStore((s) => s.setShortcutsOpen);
+  // a touch screen has no keys to advertise (the classic's rule, `useCoarsePointer`)
+  const coarse = useCoarsePointer();
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         setSearching(true);
+        return;
+      }
+      if (
+        e.key === "?" &&
+        !e.metaKey &&
+        !e.ctrlKey &&
+        !e.altKey &&
+        !e.defaultPrevented &&
+        !isTypingTarget(e.target) &&
+        !document.querySelector("dialog[open], [role=dialog]")
+      ) {
+        e.preventDefault();
+        setShortcutsOpen(true);
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  }, [setShortcutsOpen]);
   return (
     <AppShell
       skipLabel={t("common.skipToMain")}
@@ -85,6 +110,21 @@ export function NewAppShell() {
                   label: t("nav.settings"),
                   icon: "u-settings",
                   onSelect: () => void navigate("/settings"),
+                },
+                ...(coarse
+                  ? []
+                  : [
+                      {
+                        label: t("shortcuts.title"),
+                        icon: "u-keyboard" as const,
+                        onSelect: () => setShortcutsOpen(true),
+                      },
+                    ]),
+                {
+                  // after the menu has closed, so the screenshot shows the screen
+                  label: t("nav.report"),
+                  icon: "u-bug",
+                  onSelect: () => openReportAfterPaint(),
                 },
                 {
                   label: t("nav.signOut"),
@@ -120,6 +160,11 @@ export function NewAppShell() {
       {searching && (
         <Suspense fallback={null}>
           <SearchPalette open onClose={() => setSearching(false)} />
+        </Suspense>
+      )}
+      {shortcutsOpen && (
+        <Suspense fallback={null}>
+          <NewShortcutsSheet />
         </Suspense>
       )}
     </AppShell>

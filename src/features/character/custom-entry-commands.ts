@@ -18,7 +18,7 @@ import { useCharacterStore } from "@/stores/characterStore";
 import { useLibraryStore } from "@/stores/libraryStore";
 import { useToastStore } from "@/stores/toastStore";
 import { registerUndoableToast } from "@/stores/undoStore";
-import type { CustomEquipment, CustomSpell } from "@/types/character";
+import type { CustomEquipment, CustomFeature, CustomSpell } from "@/types/character";
 
 /** Keep a freshly created homebrew in the account library, and say so when the
  *  free-tier cap refused it (the item still lands on the sheet). */
@@ -108,6 +108,110 @@ export function addCustomSpellUndoable(
               (row) => !("custom" in row) || row.instanceId !== spell.instanceId
             ),
           },
+        });
+      };
+    },
+    { turnScoped: false }
+  );
+}
+
+/** Put a homebrew feature on the sheet (`features[]`, as the classic «Create Custom
+ *  Feature» form does) and keep it in the library. */
+export function addCustomFeature(feature: CustomFeature, t: TFunction): void {
+  const store = useCharacterStore.getState();
+  const doc = store.character;
+  // `setCharacter` does not check the read-only flag, so the write does.
+  if (!doc || store.readonly) return;
+  store.setCharacter({
+    ...doc,
+    character: { ...doc.character, features: [...doc.character.features, feature] },
+  });
+  keepInLibrary({ kind: "feature", item: feature }, t);
+}
+
+/** The Play screen's add: {@link addCustomFeature} with the 5 s undo, which takes the
+ *  feature back off the sheet (the library keeps its template). */
+export function addCustomFeatureUndoable(
+  feature: CustomFeature,
+  message: string,
+  t: TFunction
+): void {
+  registerUndoableToast(
+    { message },
+    () => {
+      const store = useCharacterStore.getState();
+      if (!store.character || store.readonly) return null;
+      addCustomFeature(feature, t);
+      return () => {
+        const now = useCharacterStore.getState().character;
+        if (!now) return;
+        useCharacterStore.getState().setCharacter({
+          ...now,
+          character: {
+            ...now.character,
+            features: now.character.features.filter(
+              (row) => !("custom" in row) || row.instanceId !== feature.instanceId
+            ),
+          },
+        });
+      };
+    },
+    { turnScoped: false }
+  );
+}
+
+/** Save an edited homebrew feature over its stored row, found by its stable
+ *  `instanceId` (unique on a sheet: a second copy from the library gets a fresh one),
+ *  and mirror it into its library entry, as the classic «Edit feature» form does. The
+ *  new sheet's write; the classic form keeps its own. False when the row is gone or
+ *  the sheet is read-only. */
+export function editCustomFeature(feature: CustomFeature): boolean {
+  const store = useCharacterStore.getState();
+  const doc = store.character;
+  if (!doc || store.readonly) return false;
+  const idx = doc.character.features.findIndex(
+    (f) => "custom" in f && f.instanceId === feature.instanceId
+  );
+  if (idx < 0) return false;
+  const nextData = {
+    ...doc.character,
+    features: doc.character.features.map((f, i) => (i === idx ? feature : f)),
+  };
+  store.setCharacter({ ...doc, character: nextData });
+  useLibraryStore.getState().syncFromCharacter(nextData, "feature", feature.instanceId);
+  return true;
+}
+
+/** The Play screen's remove of a homebrew feature, with the 5 s undo that puts it
+ *  back where it stood: the classic Features tab's bin. The library keeps its
+ *  template, as the classic's delete does. */
+export function removeCustomFeatureUndoable(instanceId: string, message: string): void {
+  registerUndoableToast(
+    { message },
+    () => {
+      const store = useCharacterStore.getState();
+      const cur = store.character;
+      if (!cur || store.readonly) return null;
+      const idx = cur.character.features.findIndex(
+        (f) => "custom" in f && f.instanceId === instanceId
+      );
+      const removed = cur.character.features[idx];
+      if (idx < 0 || !removed) return null;
+      store.setCharacter({
+        ...cur,
+        character: {
+          ...cur.character,
+          features: cur.character.features.filter((_, i) => i !== idx),
+        },
+      });
+      return () => {
+        const now = useCharacterStore.getState().character;
+        if (!now) return;
+        const restored = [...now.character.features];
+        restored.splice(idx, 0, removed);
+        useCharacterStore.getState().setCharacter({
+          ...now,
+          character: { ...now.character, features: restored },
         });
       };
     },

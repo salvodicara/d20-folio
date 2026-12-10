@@ -91,6 +91,7 @@
     "coins": "Monete",
     "customize": "Personalizza",
     "reload": "Ricarica",
-    "nameRequired": "Dagli un nome."
+    "nameRequired": "Dagli un nome.",
+    "none": "Nessuno"
   }
 }

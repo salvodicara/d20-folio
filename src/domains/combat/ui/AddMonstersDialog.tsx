@@ -25,7 +25,8 @@ import type { Locale } from "@/lib/locale";
 import { matchesSearch } from "@/lib/search";
 import { fmtXp, formatCr } from "@/lib/utils";
 import type { CampaignDoc } from "@/types/campaign";
-import { Button, Chip, Dialog, Field, Icon } from "@/ui";
+import type { PortraitCrop } from "@/types/character";
+import { Button, Chip, CropImg, Dialog, Field, Icon } from "@/ui";
 import { CustomMonsterDialog } from "@/domains/combat/ui/CustomMonsterDialog";
 import { deleteCustomMonster, saveCustomMonster } from "@/domains/combat/custom-monsters";
 import type { CustomMonster } from "@/types/campaign";
@@ -49,7 +50,8 @@ interface Row {
   name: string;
   cr: number | null;
   sub: string;
-  art: string | null;
+  /** A bestiary painting (cropped to the head), or the DM's own portrait and crop. */
+  art: string | { url: string; crop: PortraitCrop | null } | null;
 }
 
 export function AddMonstersDialog({
@@ -89,7 +91,7 @@ export function AddMonstersDialog({
         name: m.name,
         cr: m.cr,
         sub: t("fight.dm.yours"),
-        art: null,
+        art: m.portrait ?? null,
       })),
       ...MONSTERS.map((m) => ({
         key: `s:${m.id}`,
@@ -252,14 +254,14 @@ export function AddMonstersDialog({
       </div>
       {editing && (
         <CustomMonsterDialog
-          {...(editing.id ? { initial: ownOf(editing.id) } : {})}
+          {...(editing.id ? { initial: ownOf(editing.id), entryId: editing.id } : {})}
           onClose={() => setEditing(null)}
-          onSave={(monster) => {
+          onSave={(monster, portrait) => {
             if (editing.id)
               useLibraryStore
                 .getState()
                 .updateEntry(editing.id, { kind: "monster", item: monster });
-            else if (!saveCustomMonster(monster, null, uid, t)) return;
+            else if (!saveCustomMonster(monster, portrait, uid, t)) return;
             toast(t("fight.custom.savedDone", { name: monster.name }));
           }}
         />
@@ -302,8 +304,11 @@ export function AddMonstersDialog({
 }
 
 /** The creature's face in the slot: its own painting cropped to the head, the same as
- *  the initiative rows; else its initial. */
+ *  the initiative rows, or the DM's own portrait with its crop (the fight line's
+ *  source); else its initial. */
 function Face({ row }: { row: Row }) {
+  if (row.art && typeof row.art === "object")
+    return <CropImg className="f-art" src={row.art.url} crop={row.art.crop} lazy />;
   return row.art ? (
     <MonsterFace src={row.art} />
   ) : (

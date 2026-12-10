@@ -37,7 +37,6 @@ type Piece = "rule" | "activity" | "status" | "resource" | "choice";
  * here, give it a case in `compileGrant` instead.
  */
 const NOT_COMPILED_YET = {
-  "ac-formula": ["rule", "grammar: a candidate AC formula record, highest wins"],
   "action-outcome-rider": [
     "activity",
     "adds effects to another feature's action outcome, only when that action is used",
@@ -173,7 +172,6 @@ const NOT_COMPILED_YET = {
     "rule",
     "context: read from the lifecycle sources, not the aggregate; moves with the M2/M3 Status work",
   ],
-  "weapon-attack-bonus": ["rule", "context: the toggle marker and an ability amount"],
   "weapon-attack-cantrip": ["activity", "a cantrip that makes a weapon attack"],
   "weapon-binding": [
     "rule",

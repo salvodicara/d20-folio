@@ -151,7 +151,12 @@
       "spendLabel": "{{name}}: {{left}} of {{max}}. Tap to spend one",
       "spent": "{{name}}: {{left}} of {{max}}",
       "restoreLabel": "Restore: {{name}}",
-      "restored": "{{name}}: {{left}} of {{max}} (+1)"
+      "restored": "{{name}}: {{left}} of {{max}} (+1)",
+      "manageSlots": "Manage slots",
+      "manageSlotsHelp": "Set how many slots of each level you have, if your DM allows a different number. The computed value follows your class levels.",
+      "byHand": "set by hand",
+      "computedSlots": "Computed: {{value}}",
+      "slotsSaved": "Spell slots updated"
     },
     "unprepared": "not prepared",
     "spells": {
@@ -359,6 +364,7 @@
       "waitSubclassChoices": "Finish the subclass choices to save",
       "waitPick": "Make a choice to save",
       "abilityNote": "Species spellcasting ability: it uses {{ability}} today. Choose the right one.",
+      "skillShortNote": "{{name}}: you have {{have}} skills, your build gives at least {{need}}. Choose the missing one.",
       "featAbilityNote": "{{feats}}: choose the ability (+1 not applied yet).",
       "featAbilityLabel": "Ability increased by {{feat}}",
       "classBody": "Missing: {{items}}.",
@@ -562,6 +568,10 @@
         "cp": "100 cp = 1 gp"
       }
     },
+    "move": {
+      "spend": "Move {{step}}",
+      "back": "Take back {{step}}"
+    },
     "number": {
       "jumpValue": "{{running}} · {{standing}} standing",
       "abilityMod": "Modifier {{mod}} = ({{score}} − 10) ÷ 2, rounded down",
@@ -600,7 +610,14 @@
     "features": {
       "species": "Species traits",
       "none": "No features yet.",
-      "uses": "{{left}} of {{max}} uses left"
+      "uses": "{{left}} of {{max}} uses left",
+      "addCustom": "Add a homebrew feature",
+      "customAdd": "Add feature",
+      "customAdded": "{{name}} added",
+      "customTotalHelp": "A number, or PB, CHA…",
+      "changeFor": "Change {{name}}",
+      "rePicked": "{{name}} updated",
+      "choicesSaved": "{{name}}: spells added"
     },
     "notes": {
       "label": "Personal notes",
