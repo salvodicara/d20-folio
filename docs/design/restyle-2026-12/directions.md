@@ -49,44 +49,50 @@ Challenger verdicts (audience identification, product clarity):
 The world of each direction lends type, palette, density and one signature move. It never
 supplies navigation or controls: those stay standard web components (impeccable, Operate rules).
 
+Every direction carries the 2026-12 requirements in the same places: a personal plan (two or
+three moves, each with two reasons, one-tap situations that reset each round, pin, hide, and a
+global off switch), «Il DM deve sapere», «Di' al DM: tira 1d20 + 4», typed damage, no hit
+chance, and a «Cosa tiro?» box. What differs is where the player lives and how a turn is taken.
+The sections below describe what was built, not what was planned.
+
 ## A · Diretta: the session is the home, told like a live broadcast
 
-- **IA.** The app opens on tonight's session, not on the sheet. A score strip stays on top:
-  portrait, HP, AC, conditions. The centre is one «Adesso» card: whose turn it is, the four
-  turn resources, and the engine's suggestions for this moment. Under it runs the play-by-play,
-  which becomes the session report. The full sheet is the second tab (Live · Sheet · Diary).
-- **First thing a beginner sees:** «Tocca a te» with three things they can do now.
-- **First tap:** a suggestion opens a caption: what it does, the dice to roll, and «Fatto».
-- **Hidden:** the full sheet, behind a tab.
-- **Veteran path:** the score strip holds every combat number; ⌘K on desktop.
-- **Look:** near-black ground with one committed class colour; a variable-width sans with
-  condensed numerals; Tabler icons; bars that wipe in and numbers that tick.
-- **Signature move:** the score strip and the lower-third caption.
+- **Where the player lives.** Three tabs: Live · Scheda · Diario. Live opens on tonight's
+  session. A score strip stays on top (portrait, HP, AC, initiative, speed, spell DC, slots,
+  conditions, concentration) with «Il DM deve sapere» under it.
+- **The turn.** One «Tocca a te · Round 1» card with the four turn resources, the plan and the
+  moves, and «Fine turno». A move opens a caption: what it does, «Di' al DM», how the number
+  is built. Out of a fight the same card becomes «Cosa tiro? · Esplorazione».
+- **Its own idea.** Everything marked in Live lands in the Diario, in order, as tonight's
+  report (phone: its own tab; desktop: the «Cronaca» column).
+- **Veteran path:** the strip holds every combat number; tips off; ⌘K search on desktop.
+- **Look:** near-black ground, one teal class colour, Mona Sans with condensed numerals,
+  Tabler icons.
 
 ## B · Mano: the turn is a hand of cards
 
-- **IA.** The character is a hero card with full art. The turn is a hand: each option is a card
-  with its art. What you can play now is lifted and lit in its resource colour; the rest stays
-  visible but dim, never hidden. Resource gems sit above the hand and are spent as you play.
-  Spells and items are decks; the full sheet is the hero card's back.
-- **First thing a beginner sees:** the hero and a hand of lit cards.
-- **First tap:** a card turns over: what it does, the dice to roll, and «Gioca».
-- **Hidden:** the stats, on the back of the hero card.
-- **Veteran path:** a list view of the same hand, and number keys 1–9 play a card on desktop.
-- **Look:** a night ground lit by the art; 2:3 cards; a display grotesque with a UI sans;
-  Phosphor fill icons with game-icons.net glyphs; spring lift and flip.
-- **Signature move:** playable cards rise and glow in their resource colour.
+- **Where the player lives.** Four tabs: Mano · Incantesimi · Zaino · Eroe. The hero card with
+  full art sits on top, the six ability scores under it.
+- **The turn.** The hand: each option is a card with its art. What you can play now is lit in
+  its resource colour (action, bonus, reaction); the rest stays visible but dim. A tap turns
+  the card over: what it does, «Di' al DM», how the number is built, and «Gioca».
+- **Its own idea.** The turn is physical: cards, resource gems, a filter by action type. The
+  same hand switches to a dense list for veterans (second frame on the board).
+- **Veteran path:** list view; number keys 1–9 play a card on desktop.
+- **Look:** a night ground lit by the art, 2:3 cards, Bricolage Grotesque with Geist, Phosphor
+  icons with game-icons.net glyphs, HP in green, amber or red by state.
 
-## C · Guida: the sheet is an illustrated guide with margin notes
+## C · Guida: the sheet is an illustrated guide with notes
 
-- **IA.** One calm board where every number is already computed and carries its plain label
-  (Starter Set board). A tap on a number or term opens a margin note on desktop and a half-height
-  sheet on phone. During a fight, a thin turn strip shows the four resources; the engine's
-  suggestions sit in a «Cosa posso fare» block that the player opens.
-- **First thing a beginner sees:** the whole character, every number labelled in plain words.
-- **First tap:** a number opens its margin note, with how this character's number is built.
-- **Hidden:** only long rules text.
+- **Where the player lives.** A light app with a sidebar on desktop (Personaggi · Campagne ·
+  Compendio · Cosa tiro?) and the same four items as a bottom bar on phone. The character page
+  is one calm board where every number carries a plain label («13 Classe Armatura: quanto è
+  difficile colpirti»).
+- **The turn.** In a fight the phone opens on «Il tuo turno»: the four resources, «Il DM deve
+  sapere», the plan with «Spegni il piano», then the moves. A tap on any number opens a note
+  (desktop: a right column «Il mio numero»; phone: a half-height sheet) with how it is built.
+- **Its own idea.** Learn by reading the sheet itself. Out of a fight the page becomes
+  «Esplorazione» (second frame on the board).
 - **Veteran path:** an «Esperto» switch folds the labels into a dense grid; ⌘K on desktop.
-- **Look:** light; a bright white ground with ink text and one cobalt colour for «you can do
-  this»; an optical-size serif for explanations with Inter for numbers; Lucide icons; quiet fades.
-- **Signature move:** labelled numbers with margin notes, as in an illustrated guide.
+- **Look:** light, white ground, ink text, one cobalt colour for «you can do this», Newsreader
+  for explanations with Inter for numbers, Lucide icons.

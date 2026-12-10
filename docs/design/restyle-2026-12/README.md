@@ -9,16 +9,17 @@ turn model first, then the look. They are built on the
 
 ## Open these first
 
-| Board                                                                                                                | What it compares                                       |
-| -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| [board-play-phone.jpg](boards/board-play-phone.jpg)                                                                  | A beginner's first combat turn on a phone (task 2 + 4) |
-| [board-play-desktop.jpg](boards/board-play-desktop.jpg)                                                              | The same turn on desktop                               |
-| [board-explain-phone.jpg](boards/board-explain-phone.jpg)                                                            | Tapping a term: the explanation and «Di' al DM»        |
-| [board-mynumber-phone.jpg](boards/board-mynumber-phone.jpg)                                                          | Task 1: the DM asks for a Dexterity save               |
-| [board-check-phone.jpg](boards/board-check-phone.jpg)                                                                | Task 10: «Cosa tiro?» for "climb the wall"             |
-| [board-roster-phone.jpg](boards/board-roster-phone.jpg), [board-roster-desktop.jpg](boards/board-roster-desktop.jpg) | The character list                                     |
+| Phone                                                       | Desktop                                                         | What it compares                                       |
+| ----------------------------------------------------------- | --------------------------------------------------------------- | ------------------------------------------------------ |
+| [board-play-phone.jpg](boards/board-play-phone.jpg)         | [board-play-desktop.jpg](boards/board-play-desktop.jpg)         | A beginner's first combat turn (task 2 + 4)            |
+| [board-model-phone.jpg](boards/board-model-phone.jpg)       | —                                                               | The second screen that shows each direction's own idea |
+| [board-explain-phone.jpg](boards/board-explain-phone.jpg)   | [board-explain-desktop.jpg](boards/board-explain-desktop.jpg)   | Tapping a move: the explanation and «Di' al DM»        |
+| [board-mynumber-phone.jpg](boards/board-mynumber-phone.jpg) | [board-mynumber-desktop.jpg](boards/board-mynumber-desktop.jpg) | Task 1: the DM asks for a Dexterity save               |
+| [board-check-phone.jpg](boards/board-check-phone.jpg)       | [board-check-desktop.jpg](boards/board-check-desktop.jpg)       | Task 10: «Cosa tiro?» for "climb the wall"             |
+| [board-roster-phone.jpg](boards/board-roster-phone.jpg)     | [board-roster-desktop.jpg](boards/board-roster-desktop.jpg)     | The character list                                     |
 
-"Oggi" is today's new UI with the same kind of fixture.
+"Oggi" is today's new UI. Its fixture is a different character (a level-9 bard, in English), so
+compare the layout, not the numbers.
 
 ## The three directions
 

@@ -192,7 +192,7 @@ window.STR = {
     dmResist: "Resistenze: nessuna",
     dmResistBody:
       "Non riduci nessun tipo di danno. Se il DM dice «8 danni da fuoco», togli 8 Punti Ferita.",
-    dmFey: "Ascendenza Fatata",
+    dmFey: "Retaggio Fatato",
     dmFeyShort: "Vantaggio ai TS contro Affascinato",
     dmFeyBody:
       "La tua stirpe fatata ti protegge: hai Vantaggio ai tiri salvezza per evitare o terminare la condizione Affascinato.",

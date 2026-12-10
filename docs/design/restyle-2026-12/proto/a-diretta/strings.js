@@ -685,7 +685,7 @@ Object.assign(window.STR.it, {
   doneLine: (n) => `${n}: fatto`,
   dmKnow: "Il DM deve sapere",
   dmResist: "Resistenze: nessuna",
-  dmFey: "Ascendenza Fatata: Vantaggio ai TS contro Affascinato",
+  dmFey: "Retaggio Fatato: Vantaggio ai TS contro Affascinato",
   dmReaction: "Reazione pronta",
   dmReactionUsed: "Reazione usata",
   dmConc: "Non concentrata",
@@ -770,7 +770,7 @@ window.STEP_COST = {
   },
 };
 window.TERMS.feyAncestry = {
-  name: { it: "Ascendenza Fatata", en: "Fey Ancestry" },
+  name: { it: "Retaggio Fatato", en: "Fey Ancestry" },
   big: "",
   text: {
     it: "Tratto degli elfi: hai Vantaggio ai tiri salvezza per evitare o terminare la condizione Affascinato.",
