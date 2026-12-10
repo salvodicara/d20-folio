@@ -1,10 +1,11 @@
 /**
  * The portrait edit's dialogs on the new sheet: the hidden file input, D&D Beyond's
- * portrait pane, and the question before a removal. The state lives in
+ * portrait pane, the square cropper, and the question before a removal. The state lives in
  * `useSheetPortrait`.
  */
 import { useTranslation } from "react-i18next";
 
+import { BannerCropDialog } from "@/domains/campaign/ui/BannerCropDialog";
 import type { usePortraitCrop } from "@/hooks/usePortraitCrop";
 import { cropToCssStyle, normalizePortraitCrop } from "@/lib/portrait-crop";
 import type { PortraitCrop } from "@/types/character";
@@ -131,5 +132,33 @@ export function RemovePortraitAsk({
     >
       <p className="f-ask f-portrait-ask">{t("portrait.sheet.removeBody")}</p>
     </Dialog>
+  );
+}
+
+/** The square cropper at the medal's shape; a re-frame says so in its title. */
+export function PortraitCropper({
+  src,
+  initialCrop,
+  reframing,
+  onSave,
+  onCancel,
+}: {
+  src: string;
+  initialCrop: PortraitCropControls["initialCropArea"];
+  reframing: boolean;
+  onSave: PortraitCropControls["onConfirm"];
+  onCancel: () => void;
+}) {
+  const { t } = useTranslation();
+  return (
+    <BannerCropDialog
+      shape="medal"
+      title={reframing ? t("portrait.sheet.reframeTitle") : undefined}
+      reframe={reframing}
+      src={src}
+      initialCrop={initialCrop}
+      onSave={(area) => void onSave(area)}
+      onCancel={onCancel}
+    />
   );
 }

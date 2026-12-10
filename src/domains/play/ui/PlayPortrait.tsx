@@ -11,11 +11,15 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
 
-import { BannerCropDialog } from "@/domains/campaign/ui/BannerCropDialog";
 import { usePortraitCrop } from "@/hooks/usePortraitCrop";
 import { useCharacterStore } from "@/stores/characterStore";
 import type { PageMenuAction } from "@/ui";
-import { PortraitFileInput, PortraitPane, RemovePortraitAsk } from "./PortraitDialogs";
+import {
+  PortraitCropper,
+  PortraitFileInput,
+  PortraitPane,
+  RemovePortraitAsk,
+} from "./PortraitDialogs";
 
 export interface SheetPortrait {
   /** The ⋯ entries (empty for anyone but the owner, and while a save runs). */
@@ -42,17 +46,15 @@ export function useSheetPortrait(owner: boolean): SheetPortrait {
 
   if (!owner) return { actions: [], has: !!photo, busy: false, ui: null };
 
-  const pickNew = () => {
-    setReframing(false);
-    crop.openFilePickerForNew();
+  const openCropper = (again: boolean) => {
+    setReframing(again);
+    if (again) crop.openRecrop();
+    else crop.openFilePickerForNew();
   };
-  const reframe = () => {
-    setReframing(true);
-    crop.openRecrop();
-  };
+  const pickNew = () => openCropper(false);
   const choices = portraitChoices(t, !!photo, {
     pickNew,
-    reframe,
+    reframe: () => openCropper(true),
     remove: () => setAsking(true),
   });
 
@@ -78,13 +80,11 @@ export function useSheetPortrait(owner: boolean): SheetPortrait {
           />
         )}
         {crop.cropSrc && (
-          <BannerCropDialog
-            shape="medal"
-            title={reframing ? t("portrait.sheet.reframeTitle") : undefined}
-            reframe={reframing}
+          <PortraitCropper
             src={crop.cropSrc}
             initialCrop={crop.initialCropArea}
-            onSave={(area) => void crop.onConfirm(area)}
+            reframing={reframing}
+            onSave={crop.onConfirm}
             onCancel={crop.onCancel}
           />
         )}
