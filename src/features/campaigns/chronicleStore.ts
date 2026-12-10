@@ -71,12 +71,16 @@ export const useChronicleStore = create<ChronicleState>()((set, get) => ({
   commitText: (text, editedBy, editedByName, at) => {
     const base = get().chronicle ?? EMPTY_CHRONICLE;
     // Snapshot the text we're REPLACING, so it can be restored later.
-    const versions = pushVersion(base.versions, {
-      timestamp: base.lastEditedAt,
-      editedBy: base.lastEditedBy,
-      editedByName,
-      textSnapshot: base.text,
-    });
+    const versions = pushVersion(
+      base.versions,
+      {
+        timestamp: base.lastEditedAt,
+        editedBy: base.lastEditedBy,
+        editedByName,
+        textSnapshot: base.text,
+      },
+      text
+    );
     set({
       chronicle: { ...base, text, lastEditedBy: editedBy, lastEditedAt: at, versions },
     });
@@ -86,12 +90,16 @@ export const useChronicleStore = create<ChronicleState>()((set, get) => ({
     const base = get().chronicle ?? EMPTY_CHRONICLE;
     const text = withoutChronicleChapter(base.text, chapter);
     if (text === null) return;
-    const versions = pushVersion(base.versions, {
-      timestamp: base.lastEditedAt,
-      editedBy: base.lastEditedBy,
-      editedByName: "",
-      textSnapshot: base.text,
-    });
+    const versions = pushVersion(
+      base.versions,
+      {
+        timestamp: base.lastEditedAt,
+        editedBy: base.lastEditedBy,
+        editedByName: "",
+        textSnapshot: base.text,
+      },
+      text
+    );
     set({
       chronicle: { ...base, text, lastEditedBy: editedBy, lastEditedAt: at, versions },
     });
@@ -99,15 +107,19 @@ export const useChronicleStore = create<ChronicleState>()((set, get) => ({
 
   appendChapter: (chapter, editedBy, at) => {
     const base = get().chronicle ?? EMPTY_CHRONICLE;
-    // Snapshot the pre-append text so it stays restorable (mirrors the server txn).
-    const versions = pushVersion(base.versions, {
-      timestamp: base.lastEditedAt,
-      editedBy: base.lastEditedBy,
-      editedByName: "",
-      textSnapshot: base.text,
-    });
     // Same blank-line join as `joinChronicleText` (campaign-io).
     const text = base.text.trim() ? `${base.text.trimEnd()}\n\n${chapter}` : chapter;
+    // Snapshot the pre-append text so it stays restorable (mirrors the server txn).
+    const versions = pushVersion(
+      base.versions,
+      {
+        timestamp: base.lastEditedAt,
+        editedBy: base.lastEditedBy,
+        editedByName: "",
+        textSnapshot: base.text,
+      },
+      text
+    );
     set({
       chronicle: { ...base, text, lastEditedBy: editedBy, lastEditedAt: at, versions },
     });

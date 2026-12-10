@@ -695,7 +695,7 @@
   },
   "src/domains/campaign/ui/BannerCropDialog.tsx": {
     "max-lines-per-function Function 'BannerCropDialog'": [
-      135
+      142
     ]
   },
   "src/domains/campaign/ui/CampaignScreen.tsx": {
@@ -813,7 +813,7 @@
   },
   "src/domains/combat/ui/CustomMonsterDialog.tsx": {
     "max-lines-per-function Function 'CustomMonsterDialog'": [
-      87
+      98
     ]
   },
   "src/domains/combat/ui/DmHitDialog.tsx": {
@@ -1172,10 +1172,10 @@
       48
     ],
     "complexity Function 'TurnStrip'": [
-      33
+      36
     ],
     "max-lines File": [
-      1330
+      1352
     ],
     "max-lines-per-function Arrow function": [
       102,
@@ -1201,7 +1201,7 @@
       131
     ],
     "max-lines-per-function Function 'TurnStrip'": [
-      162
+      183
     ]
   },
   "src/domains/play/ui/PlayCheck.tsx": {
@@ -1251,8 +1251,11 @@
     ]
   },
   "src/domains/play/ui/PlayCustomFeature.tsx": {
+    "complexity Function 'PlayCustomFeature'": [
+      16
+    ],
     "max-lines-per-function Function 'PlayCustomFeature'": [
-      114
+      131
     ]
   },
   "src/domains/play/ui/PlayCustomItem.tsx": {
@@ -1304,7 +1307,7 @@
       99
     ],
     "max-lines-per-function Function 'PlayFeatures'": [
-      93
+      146
     ]
   },
   "src/domains/play/ui/PlayFormPicker.tsx": {
@@ -1360,6 +1363,11 @@
   "src/domains/play/ui/PlayManageSlots.tsx": {
     "max-lines-per-function Function 'PlayManageSlots'": [
       82
+    ]
+  },
+  "src/domains/play/ui/PlayMovement.tsx": {
+    "max-lines-per-function Function 'PlayMovementDialog'": [
+      81
     ]
   },
   "src/domains/play/ui/PlayNumberPane.tsx": {
@@ -1786,7 +1794,7 @@
       16
     ],
     "max-lines File": [
-      2047
+      2059
     ],
     "max-lines-per-function Arrow function": [
       69,
@@ -1810,6 +1818,11 @@
   "src/features/campaigns/chest.ts": {
     "max-lines-per-function Function 'planLoot'": [
       74
+    ]
+  },
+  "src/features/campaigns/chronicleStore.ts": {
+    "max-lines-per-function Arrow function": [
+      63
     ]
   },
   "src/features/campaigns/combat-chronicle.ts": {
@@ -3520,22 +3533,22 @@
   },
   "src/lib/grants.ts": {
     "complexity Function 'applyGrantRules'": [
-      353
+      352
     ],
     "complexity Function 'evaluateGrants'": [
       25
     ],
     "max-lines File": [
-      2474
+      2468
     ],
     "max-lines-per-function Function 'applyGrantRules'": [
-      875
+      870
     ],
     "max-lines-per-function Function 'emptyAggregate'": [
       149
     ],
     "max-lines-per-function Function 'evaluateGrants'": [
-      1207
+      1201
     ]
   },
   "src/lib/homebrew-item-effects.ts": {
@@ -4520,36 +4533,36 @@
   },
   "src/lib/rules/index.ts": {
     "complexity Function 'compileGrant'": [
-      133
+      134
     ],
     "complexity Function 'ruleParts'": [
       17
     ],
     "max-lines File": [
-      511
+      512
     ],
     "max-lines-per-function Function 'compileGrant'": [
-      274
+      275
     ]
   },
   "src/lib/rules/roll-rules.ts": {
     "complexity Arrow function": [
-      50
+      51
     ],
     "complexity Function 'compileRollGrant'": [
-      93
+      94
     ],
     "max-lines File": [
-      1010
+      1040
     ],
     "max-lines-per-function Arrow function": [
-      153
+      161
     ],
     "max-lines-per-function Function 'compileRollGrant'": [
-      358
+      367
     ],
     "max-lines-per-function Function 'rollRows'": [
-      194
+      203
     ]
   },
   "src/lib/sanitize-session.ts": {

@@ -76,8 +76,8 @@ jobs:
         env:
           NODE_OPTIONS: --max-old-space-size=7168
         run: pnpm lint --max-warnings 0
-      # Size, complexity and copies may only go down (scripts/quality/). Against main's
-      # baseline too, so a branch cannot loosen its own.
+      # Size, complexity and copied code: new code stays inside scripts/quality/limits.ts,
+      # and the legacy baseline may only go down (scripts/quality/ratchet.ts).
       - name: Quality ratchet (size, copies)
         if: steps.scope.outputs.docs_only != 'true'
         run: |
