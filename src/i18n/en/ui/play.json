@@ -575,7 +575,7 @@
     },
     "number": {
       "baseScore": "Base score",
-      "baseScoreHelp": "The score before species, feat and item bonuses, from 1 to 30. The total follows it.",
+      "baseScoreHelp": "Before species, feat and item bonuses (1–30)",
       "baseScoreToast": "{{name}}: base score {{score}}",
       "jumpValue": "{{running}} · {{standing}} standing",
       "abilityMod": "Modifier {{mod}} = ({{score}} − 10) ÷ 2, rounded down",
