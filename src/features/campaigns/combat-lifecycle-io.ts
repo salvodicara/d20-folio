@@ -42,11 +42,6 @@ import {
 import { readRoster, writeRosterHp } from "./roster-io";
 import { sessionLogStoreFor } from "./session-log-source";
 import {
-  planPlayerHit,
-  planPlayerHitRetraction,
-  type PlayerHit,
-} from "./player-hit-apply";
-import {
   type MonsterEdit,
   planCancel,
   planEnd,
@@ -124,7 +119,7 @@ export class CombatMoveRefused extends Error {
 }
 
 /** Apply one planned move to the campaign: a transaction in the app, the store locally. */
-async function applyMove<T>(campaignId: string, plan: Planner<T>): Promise<T | null> {
+export async function applyMove<T>(campaignId: string, plan: Planner<T>) {
   if (import.meta.env.DEV && DEV_BYPASS) {
     // The campaign page holds the campaign in the store; a sheet does not, so its moves
     // (the sheet's «Tira l'iniziativa») read the local replica, else the seeded fixture.
@@ -546,33 +541,6 @@ export async function changeMonsterHp(
       const patch = planUndoBeats(campaign, { uid: input.uid, campaignId, eventIds });
       return patch && { patch, result: true };
     })) === true;
-}
-
-/** The DM's device lands a player's logged hit on a monster (#1628), once: the mark is
- *  read and written in the same transaction. True when it applied. */
-export async function applyPlayerHit(
-  campaignId: string,
-  input: { uid: string; hit: PlayerHit }
-): Promise<boolean> {
-  return (
-    (await applyMove(campaignId, (campaign) => {
-      const patch = planPlayerHit(campaign, { ...input, campaignId });
-      return patch && { patch, result: true };
-    })) === true
-  );
-}
-
-/** The player took an applied hit back: the DM's device reverses its beats, once. */
-export async function takeBackPlayerHit(
-  campaignId: string,
-  input: { uid: string; line: string }
-): Promise<boolean> {
-  return (
-    (await applyMove(campaignId, (campaign) => {
-      const patch = planPlayerHitRetraction(campaign, { ...input, campaignId });
-      return patch && { patch, result: true };
-    })) === true
-  );
 }
 
 /** The DM's undo on a monster's line in the fight's feed: the beat is reversed through

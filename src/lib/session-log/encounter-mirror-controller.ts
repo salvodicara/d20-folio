@@ -1,8 +1,30 @@
 import type { EncounterState } from "@/types/campaign";
 
-import { loggedIds, mirrorEncounter, retractedTargets } from "./encounter-mirror";
+import {
+  loggedIds,
+  mirrorEncounter,
+  retractedTargets,
+  type MirrorDraft,
+} from "./encounter-mirror";
 import { foldSession, type SessionEntry } from "./fold";
 import { nextSessionId, type SessionLogStore } from "./recorder";
+
+/** Told the fight and the session's lines on every change, before the mirror's own
+ *  writes: the DM's screen applies the players' logged hits there. */
+type SnapshotListener = (
+  encounter: EncounterState | null,
+  entries: readonly SessionEntry[],
+  retracted: ReadonlySet<string>
+) => void;
+
+function appendDraft(
+  deps: { store: SessionLogStore; uid: string },
+  target: string,
+  draft: MirrorDraft,
+  now: () => Date
+): Promise<void> {
+  return deps.store.append(target, { ...draft, by: deps.uid, at: now().getTime() });
+}
 
 /**
  * Keeps the session log in step with the DM's live encounter on the DM's device. It
@@ -19,13 +41,7 @@ export function createEncounterMirror(deps: {
   /** A player's device: the fight's markers only (start, rounds, end), each sent after
    *  the one before has landed, so a device joining mid-fight writes them in order. */
   markersOnly?: boolean;
-  /** Called with the fight and the session's lines on every change, after the
-   *  mirror's own writes: the DM's screen applies the players' logged hits there. */
-  onSnapshot?: (
-    encounter: EncounterState | null,
-    entries: readonly SessionEntry[],
-    retracted: ReadonlySet<string>
-  ) => void;
+  onSnapshot?: SnapshotListener;
 }): { update(encounter: EncounterState | null): void; stop(): void } {
   const now = deps.now ?? (() => new Date());
   let encounter: EncounterState | null = null;
@@ -36,6 +52,12 @@ export function createEncounterMirror(deps: {
   let unsubscribe: (() => void) | null = null;
   let stopped = false;
   const inFlight = new Set<string>();
+  // A failed write is forgotten, so the next change sends it again.
+  const send = (target: string, draft: MirrorDraft): Promise<void> =>
+    appendDraft(deps, target, draft, now).catch((error: unknown) => {
+      inFlight.delete(draft.id);
+      deps.onError?.(error);
+    });
 
   let chain: Promise<void> = Promise.resolve();
   const flush = (): void => {
@@ -50,28 +72,14 @@ export function createEncounterMirror(deps: {
       for (const draft of drafts) {
         if (inFlight.has(draft.id)) continue;
         inFlight.add(draft.id);
-        chain = chain.then(() =>
-          stopped
-            ? undefined
-            : deps.store
-                .append(target, { ...draft, by: deps.uid, at: now().getTime() })
-                .catch((error: unknown) => {
-                  inFlight.delete(draft.id);
-                  deps.onError?.(error);
-                })
-        );
+        chain = chain.then(() => (stopped ? undefined : send(target, draft)));
       }
       return;
     }
     for (const draft of drafts) {
       if (inFlight.has(draft.id)) continue;
       inFlight.add(draft.id);
-      deps.store
-        .append(target, { ...draft, by: deps.uid, at: now().getTime() })
-        .catch((error: unknown) => {
-          inFlight.delete(draft.id);
-          deps.onError?.(error);
-        });
+      void send(target, draft);
     }
   };
 

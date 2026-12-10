@@ -7,6 +7,7 @@
  * note into the log at the foot. History is never deleted: a struck line stays in the log
  * as struck.
  */
+import type { TFunction } from "i18next";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -15,7 +16,7 @@ import { usePartyNames } from "@/domains/campaign/ui/use-party";
 import { feedLineActions, strikerChoices } from "@/domains/combat/feed-line-actions";
 import type { Toaster } from "@/domains/combat/ui/fight-moves";
 import { undoFeedBeat } from "@/features/campaigns/combat-lifecycle-io";
-import { playerHitApplied } from "@/features/campaigns/player-hit-apply";
+import { playerHitApplied, withHitApplied } from "@/features/campaigns/player-hit-apply";
 import { useSessionLog, type SessionDraft } from "@/features/campaigns/useSessionLog";
 import type { Locale } from "@/lib/locale";
 import {
@@ -123,13 +124,7 @@ export function FightFeed({
         const text = localizePlayEvent(line.event, t, who, names);
         if (!text) return null;
         const acts = feedLineActions(line, viewer, encounter);
-        // To the DM only (a player never reads a hidden HP): a player's hit the DM's
-        // screen already landed says so, so it is never retyped.
-        const applied = viewer.isDm ? playerHitApplied(encounter, line.id) : null;
-        const told = applied ? `${text} · ${t("fight.hitApplied", applied)}` : text;
-        const said = line.round
-          ? t("fight.roundLine", { n: line.round, line: told })
-          : told;
+        const said = feedLineSaid(line, text, viewer.isDm ? encounter : null, t);
         return (
           <div
             key={line.id}
@@ -256,4 +251,21 @@ function MenuItem({
       {label}
     </button>
   );
+}
+
+/** A line as the feed says it: its round, and to the DM only (a player never reads a
+ *  hidden HP) what a player's hit already did on the DM's screen. `encounter` is null
+ *  for a player. */
+function feedLineSaid(
+  line: FeedLine,
+  text: string,
+  encounter: EncounterState | null,
+  t: TFunction
+): string {
+  const told = withHitApplied(
+    text,
+    encounter ? playerHitApplied(encounter, line.id) : null,
+    t
+  );
+  return line.round ? t("fight.roundLine", { n: line.round, line: told }) : told;
 }

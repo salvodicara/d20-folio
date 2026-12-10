@@ -25,7 +25,7 @@
 import { LineChip, LinePick, LineQuiet } from "@/components/shared/LinePick";
 import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ScrollText, ChevronDown, Trash2, HelpCircle, Undo2, X } from "lucide-react";
+import { ScrollText, Trash2, HelpCircle, Undo2, X } from "lucide-react";
 import { Icon } from "@/components/ui/icon";
 import { Button } from "@/components/ui/button";
 import { Input, Textarea } from "@/components/ui/input";
@@ -53,6 +53,8 @@ import {
   type FeedViewer,
 } from "@/lib/session-log";
 import { inferOutcome } from "@/features/campaigns/combat-chronicle";
+import { ChronicleToggle } from "@/features/campaigns/ChronicleToggle";
+import { withHitApplied } from "@/features/campaigns/player-hit-apply";
 import type { EncounterCombatantView } from "@/features/campaigns/encounter-view";
 import type { CampaignDoc, EncounterState } from "@/types/campaign";
 import type { EncounterOutcome } from "@/types/combat-chronicle";
@@ -162,30 +164,11 @@ export function ChronicleFeed({
     <section
       className={embedded ? "encounter-chronicle is-embedded" : "encounter-chronicle"}
     >
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        aria-expanded={open}
-        className="encounter-chronicle-toggle"
-      >
-        <span className="encounter-chronicle-sigil" aria-hidden>
-          <Icon as={ScrollText} size="sm" decorative />
-        </span>
-        <span className="encounter-chronicle-title">
-          {t("combatChronicle.feedTitle")}
-        </span>
-        {lines.length > 0 && (
-          <span className="encounter-chronicle-count">{lines.length}</span>
-        )}
-        <Icon
-          as={ChevronDown}
-          size="sm"
-          className={
-            open ? "encounter-chronicle-chevron is-open" : "encounter-chronicle-chevron"
-          }
-          decorative
-        />
-      </button>
+      <ChronicleToggle
+        open={open}
+        count={lines.length}
+        onToggle={() => setOpen((v) => !v)}
+      />
 
       {open && (
         <div className="encounter-chronicle-body">
@@ -265,6 +248,18 @@ function NoteComposer({ onNote }: { onNote: (text: string) => void }) {
  * attacker, the undo (DM, monster line) or the retraction (author or DM), and the
  * "Who struck?" picker while the question is open for this viewer.
  */
+/** Who may have struck a line, ranked: the derived attacker on an uncertain line is
+ *  pre-selected, else the current combatant. */
+function attackerChoices(
+  rows: ReadonlyArray<EncounterCombatantView>,
+  event: FeedLine["event"],
+  currentId: string | null
+) {
+  const targetId = event.kind === "damage" ? (event.target ?? null) : null;
+  const preselect = event.kind === "damage" && event.actor ? event.actor : currentId;
+  return { ...rankAttackers(rows, targetId, preselect), preselect };
+}
+
 function FeedRow({
   line,
   rows,
@@ -293,10 +288,7 @@ function FeedRow({
   const { event } = line;
   const text = localizeFeedEvent(event, t, names, hp);
   const showPicker = needsAttribution(line) && mayAttribute(line, viewer);
-  const targetId = event.kind === "damage" ? (event.target ?? null) : null;
-  // Pre-select the derived attacker on an uncertain line, else the current combatant.
-  const preselect = event.kind === "damage" && event.actor ? event.actor : currentId;
-  const { primary, more } = rankAttackers(rows, targetId, preselect);
+  const { primary, more, preselect } = attackerChoices(rows, event, currentId);
   const candidates = showMore ? [...primary, ...more] : primary;
   const retract = !undo && mayRetract(line, viewer);
 
@@ -313,9 +305,7 @@ function FeedRow({
             <Icon as={HelpCircle} size="xs" decorative />
           </span>
         )}
-        <span className="flex-1">
-          {applied ? `${text} · ${t("fight.hitApplied", applied)}` : text}
-        </span>
+        <span className="flex-1">{withHitApplied(text, applied, t)}</span>
         {undo && (
           <button
             type="button"

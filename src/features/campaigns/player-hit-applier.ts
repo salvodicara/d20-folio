@@ -8,8 +8,41 @@ import type { EncounterState } from "@/types/campaign";
 import type { SessionEntry } from "@/lib/session-log/fold";
 import { diagnosticsLog } from "@/lib/diagnostics";
 
-import { applyPlayerHit, takeBackPlayerHit } from "./combat-lifecycle-io";
-import { pendingPlayerHits, retractedPlayerHits } from "./player-hit-apply";
+import { applyMove } from "./combat-lifecycle-io";
+import {
+  pendingPlayerHits,
+  planPlayerHit,
+  planPlayerHitRetraction,
+  retractedPlayerHits,
+  type PlayerHit,
+} from "./player-hit-apply";
+
+/** The DM's device lands a player's logged hit on a monster (#1628), once: the mark is
+ *  read and written in the same transaction. True when it applied. */
+async function applyPlayerHit(
+  campaignId: string,
+  input: { uid: string; hit: PlayerHit }
+): Promise<boolean> {
+  return (
+    (await applyMove(campaignId, (campaign) => {
+      const patch = planPlayerHit(campaign, { ...input, campaignId });
+      return patch && { patch, result: true };
+    })) === true
+  );
+}
+
+/** The player took an applied hit back: the DM's device reverses its beats, once. */
+async function takeBackPlayerHit(
+  campaignId: string,
+  input: { uid: string; line: string }
+): Promise<boolean> {
+  return (
+    (await applyMove(campaignId, (campaign) => {
+      const patch = planPlayerHitRetraction(campaign, { ...input, campaignId });
+      return patch && { patch, result: true };
+    })) === true
+  );
+}
 
 export function playerHitApplier(
   campaignId: string,

@@ -32,6 +32,7 @@ import { useCharacterStore } from "@/stores/characterStore";
 import { useCombatStore } from "@/stores/combatStore";
 import { useToastStore } from "@/stores/toastStore";
 import { registerUndoableToast } from "@/stores/undoStore";
+import { hitForTheDm } from "@/lib/play/hit-for-the-dm";
 import type { CombatEvent, SaveResults } from "@/types/combat-log";
 import type {
   ActiveCombatEffect,
@@ -375,13 +376,7 @@ export function applyTray(
               effect,
               amount,
               ...given,
-              ...(outcome && effect === "damage" ? { outcome } : {}),
-              // «Non letale»: the DM's apply leaves it at 1 HP if it would drop to 0.
-              ...(knockOut && effect === "damage" ? { knockOut } : {}),
-              // Each type before the monster's defenses: the DM's screen applies them
-              // through its stat block (#1628).
-              ...(parts && effect === "damage" ? { parts: [...parts] } : {}),
-              ...(effect === "damage" ? { dmApplies: true as const } : {}),
+              ...(effect === "damage" ? hitForTheDm({ outcome, knockOut, parts }) : {}),
             });
           for (const conditionId of conditions)
             store.logEvent({

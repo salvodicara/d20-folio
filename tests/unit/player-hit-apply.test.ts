@@ -18,10 +18,7 @@ import {
 } from "@/features/campaigns/player-hit-apply";
 import { addMonster, beginEncounterTurns, startEncounter } from "@/lib/play/encounter";
 import { combatEventToPlayEvent } from "@/lib/session-log/character-events";
-import {
-  chronicleToPlayEvent,
-  retractedTargets,
-} from "@/lib/session-log/encounter-mirror";
+import { mirrorEncounter, retractedTargets } from "@/lib/session-log/encounter-mirror";
 import type { SessionEntry } from "@/lib/session-log/fold";
 import type { PlayEvent } from "@/lib/session-log/types";
 import type { CampaignDoc, EncounterState } from "@/types/campaign";
@@ -209,9 +206,11 @@ describe("the record of an applied hit (#1628)", () => {
 
   it("the session report keeps the player's line, not a second copy from the DM's beat", () => {
     const applied = applyAll(fight(), [line()]);
-    const beat = applied.events?.find((e) => e.kind === "hp-damage");
-    expect(beat).toBeDefined();
-    expect(beat && chronicleToPlayEvent(beat)).toBeNull();
+    expect(applied.events?.some((e) => e.kind === "hp-damage")).toBe(true);
+    const drafts = mirrorEncounter(applied, [], new Set(), { markersOnly: false });
+    expect(drafts.some((d) => d.type === "event" && d.event.kind === "damage")).toBe(
+      false
+    );
   });
 
   it("the sheet's line carries the typed parts and the non-lethal choice to the session", () => {

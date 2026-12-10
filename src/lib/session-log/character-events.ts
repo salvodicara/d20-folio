@@ -44,6 +44,17 @@ function upcastOf(
 
 /** Sheet line → play event, with the character as actor (or target of what it took);
  *  `null` for what the session already knows (turn ends) or cannot express yet. */
+/** What a player's hit tells the record beyond its amount: the outcome, and for the
+ *  DM's screen to apply it (#1628) each type, «Non letale» and the mark that it does. */
+function damageFacts(event: Extract<CombatEvent, { kind: "effect-given" }>) {
+  return {
+    ...(event.outcome ? { outcome: event.outcome } : {}),
+    ...(event.parts ? { parts: event.parts } : {}),
+    ...(event.knockOut ? { knockOut: true as const } : {}),
+    ...(event.dmApplies ? { dmApplies: true as const } : {}),
+  };
+}
+
 export function combatEventToPlayEvent(
   event: CombatEvent,
   me: CombatantId
@@ -126,12 +137,7 @@ export function combatEventToPlayEvent(
             actor: me,
             ...(event.source ? { source: event.source } : {}),
             provenance: "manual",
-            ...(event.effect === "damage" && event.outcome
-              ? { outcome: event.outcome }
-              : {}),
-            ...(event.effect === "damage" && event.parts ? { parts: event.parts } : {}),
-            ...(event.effect === "damage" && event.knockOut ? { knockOut: true } : {}),
-            ...(event.effect === "damage" && event.dmApplies ? { dmApplies: true } : {}),
+            ...(event.effect === "damage" ? damageFacts(event) : {}),
           };
     case "concentration-save":
       return {

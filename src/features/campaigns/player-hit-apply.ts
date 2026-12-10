@@ -18,6 +18,7 @@
  * Pure: the planners return the fight's patch; `combat-lifecycle-io` runs them in the
  * campaign transaction.
  */
+import type { TFunction } from "i18next";
 import type { CampaignDoc, EncounterState, PlayerHitMark } from "@/types/campaign";
 import type { DamageInstance } from "@/lib/damage-intake";
 import type { SessionEntry } from "@/lib/session-log/fold";
@@ -155,4 +156,14 @@ export function playerHitApplied(
     from: first.current + first.amount - (first.tempAbsorbed ?? 0),
     to: last.current,
   };
+}
+
+/** A feed line as the DM reads it: with «applied: 7 → 2 HP» when the DM's screen
+ *  already landed that player's hit, so it is never retyped. */
+export function withHitApplied(
+  text: string,
+  applied: { from: number; to: number } | null,
+  t: TFunction
+): string {
+  return applied ? `${text} · ${t("fight.hitApplied", applied)}` : text;
 }
