@@ -71,6 +71,7 @@ Abbreviazioni delle fonti. `GR#n @main` = `docs/GOLDEN_RULES.md` su `origin/main
     #18.) Il proprietario delega i dettagli di design alle migliori pratiche (impeccable,
     design-review, prodotti di riferimento), senza attendere approvazioni; l'asticella è il livello
     professionale su ogni schermata. — owner 2026-11-27
+    _Fino al 2026-12-10 qui stava lo stile «C · BG3 craft» (commit 081fa378d)._
 
 18. **Lo stile si rifà da zero, guidato dalla ricerca (sostituisce #1 per il combattimento, #10 e #17).**
     Un'app web moderna del 2026, bella e coerente su telefono e computer. Tre direzioni su schermate
