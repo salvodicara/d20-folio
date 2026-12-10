@@ -52,6 +52,30 @@ coordinator.
    merged and shortened. Stale documents are deleted or folded in, in both repositories, the
    public one and `d20-folio-content`.
 
+7. **Player first; the DM is a bonus.** Most tables have at least one person who will not use
+   the app. An old-school DM with pen and paper is the common case. Folio must be excellent for a
+   single player alone, and get better with each person who joins. This is D&D Beyond's model,
+   not Foundry's or Roll20's, which need everyone inside. There are three levels, and every one
+   works:
+   - **Player alone.** The app does all the maths and bookkeeping for your own character. When
+     you hit, it shows exactly what to tell the DM ("17 to hit, 12 slashing"). When the DM says
+     "you take 8 fire", you type 8 and the app applies resistances and temporary hit points.
+   - **Table helper.** Any member can run initiative and the monsters for a DM who does not use
+     the app. A name and a rough HP are enough, and most of the benefits return.
+   - **DM in the app.** Everything is on: a shared fight, monster stat blocks, and player damage
+     auto-applied to monster HP (owner's pick on 2026-12-10, with Undo, and the DM's edit wins).
+
+   Flexibility always: every number can be overridden, nothing is mandatory, and the table has
+   the last word. The app takes the tedious rules work, so people can focus on the game and on
+   role-play. Newcomers come first: everything is explained on request, and what you can do right
+   now is always clear and filtered to the situation.
+
+8. **A personal playbook for each character.** It is a basic algorithm for "what do I do in this
+   situation": for example, enemy adjacent, low HP, an ally down, or a caster at range. It is
+   built from the character's real options, its actions, spells and resources, by the engine,
+   deterministically. It is explained in plain language, so a newcomer always knows good moves.
+   It grows out of today's "What you should do" panel.
+
 ## Sessions
 
 The coordinator merges, runs the read-only live checks and talks to the owner. It works through
