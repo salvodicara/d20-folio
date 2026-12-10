@@ -15,10 +15,8 @@ vi.mock("@/lib/firebase", () => ({ db: { _type: "firestore" } }));
 vi.mock("@/lib/dev-bypass", () => ({ DEV_BYPASS_AUTH: false }));
 
 import { combatStateWriteData, parseCombatState } from "@/lib/combat-state-io";
-import {
-  parseLegacyCombatChild,
-  resetReportedTurnValues,
-} from "@/lib/combat-state-codec";
+import { parseLegacyCombatChild } from "@/lib/combat-state-codec";
+import { resetReportedTurnValues } from "@/lib/combat-state-unknown-report";
 import { breadcrumbSnapshot, resetDiagnostics } from "@/lib/diagnostics/logger";
 import { defaultCombatState, sessionToCombatState } from "@/lib/combat-state";
 import { economyClaimsForTurn } from "@/lib/combat-economy";
