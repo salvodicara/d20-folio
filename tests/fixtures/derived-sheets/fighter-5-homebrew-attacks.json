@@ -1,0 +1,166 @@
+[
+  {
+    "path": "users/fixtures/characters/fighter-5-homebrew-attacks",
+    "data": {
+      "schema": 3,
+      "build": {
+        "name": "Homebrew Attacks",
+        "race": "human",
+        "classes": [
+          {
+            "classId": "fighter",
+            "level": 5
+          }
+        ],
+        "background": "soldier",
+        "alignment": "neutral-good",
+        "abilities": {
+          "STR": 16,
+          "DEX": 14,
+          "CON": 14,
+          "INT": 10,
+          "WIS": 12,
+          "CHA": 8
+        },
+        "speed": "30 ft",
+        "skills": {
+          "athletics": "proficient",
+          "perception": "proficient"
+        },
+        "weapons": [
+          {
+            "srdId": "longsword",
+            "quantity": 1
+          },
+          {
+            "srdId": "light-crossbow",
+            "quantity": 1
+          }
+        ],
+        "equipment": [
+          {
+            "srdId": "chain-mail",
+            "quantity": 1,
+            "equipped": true
+          },
+          {
+            "srdId": "shield",
+            "quantity": 1,
+            "equipped": true
+          }
+        ],
+        "customs": {
+          "features": [
+            {
+              "custom": true,
+              "title": "Odd Arsenal",
+              "emoji": "*",
+              "source": "Homebrew",
+              "tags": [],
+              "contentBlocks": [],
+              "grants": [
+                {
+                  "type": "weapon-bonus-attack",
+                  "id": "homebrew-pommel-strike",
+                  "name": {
+                    "en": "Pommel Strike",
+                    "it": "Colpo di pomolo"
+                  },
+                  "weapons": [
+                    {
+                      "ids": ["longsword"]
+                    }
+                  ],
+                  "damageDie": "1d4",
+                  "damageType": "bludgeoning"
+                },
+                {
+                  "type": "manifested-weapon",
+                  "id": "homebrew-spirit-blade",
+                  "name": {
+                    "en": "Spirit Blade",
+                    "it": "Lama spirituale"
+                  },
+                  "category": "simple",
+                  "weaponType": "melee",
+                  "damageDie": "1d6",
+                  "damageType": "force",
+                  "properties": ["finesse", "light", "thrown"],
+                  "bonusAction": {
+                    "slot": "bonus",
+                    "damageDie": "1d4",
+                    "name": {
+                      "en": "Second Spirit Blade",
+                      "it": "Seconda lama spirituale"
+                    }
+                  }
+                },
+                {
+                  "type": "while-active",
+                  "activeKey": "homebrew-beast-shape",
+                  "grants": [
+                    {
+                      "type": "form-attack",
+                      "id": "homebrew-claw",
+                      "name": {
+                        "en": "Claw",
+                        "it": "Artiglio"
+                      },
+                      "category": "simple",
+                      "weaponType": "melee",
+                      "damageDie": "1d8",
+                      "damageType": "slashing",
+                      "properties": ["finesse"]
+                    }
+                  ]
+                },
+                {
+                  "type": "form-attack",
+                  "id": "homebrew-stray-claw",
+                  "name": {
+                    "en": "Stray Claw",
+                    "it": "Artiglio vagante"
+                  },
+                  "category": "simple",
+                  "weaponType": "melee",
+                  "damageDie": "1d10",
+                  "damageType": "slashing",
+                  "properties": []
+                }
+              ],
+              "instanceId": "custom-odd-arsenal"
+            }
+          ]
+        }
+      },
+      "state": {},
+      "revision": 0,
+      "playStateVersion": 1
+    }
+  },
+  {
+    "path": "users/fixtures/characters/fighter-5-homebrew-attacks/combat/state",
+    "data": {
+      "hp": {
+        "current": 30,
+        "temp": 5
+      },
+      "conditions": ["poisoned"],
+      "initiativeRoll": null,
+      "deathSaves": {
+        "successes": 0,
+        "failures": 0
+      },
+      "bardicInspirationDie": "",
+      "heroicInspiration": false,
+      "round": 1,
+      "playState": {
+        "version": 1,
+        "state": {
+          "exhaustion": 1,
+          "activeFeatures": ["homebrew-beast-shape"]
+        }
+      }
+    }
+  }
+]

@@ -3,6 +3,8 @@
 The goal (coordinator, 2026-12-07): the new UI goes on for every player only when every screen is
 complete, coherent and better than D&D Beyond. This checklist lists every classic capability with
 its new-UI status on `main` at e95ba4ec0, verified in code. It replaces the 2026-11-23 inventory.
+Updated 2026-12-10 for merged work: the initiative roll's Advantage and Disadvantage, and spending
+movement with Difficult Terrain.
 
 - **present**: a control that the screen the router mounts under the new UI actually renders
   (traced from `src/app/router.tsx`).
@@ -40,7 +42,7 @@ Which build: rows assume a player who turned the new UI on in Settings. Two thin
 | 20  | A player or the DMPC cannot sit out a fight or come back in                                                                                                      | Campaign | existing    |
 | 21  | Closed (`ui/new-ui-feature-edits`): homebrew add, re-pick of maneuvers, metamagic, invocations and mastered weapons, feat spell-choice repair                    | Sheet    | existing    |
 | 22  | An admin cannot manage a campaign they do not run (DM tools, hidden notes, rules)                                                                                | Campaign | existing    |
-| 23  | Combat header tools: cover, initiative advantage override, max-HP reduction, falling                                                                             | Sheet    | existing    |
+| 23  | Combat header tools: cover, max-HP reduction, falling                                                                                                            | Sheet    | existing    |
 | 24  | Free-plan cap (20 characters) is neither enforced nor explained in the new UI                                                                                    | Roster   | existing    |
 | 25  | ~~On a phone the proficiency bonus is not shown and its pane cannot be opened~~ closed 12-09                                                                     | Sheet    | existing    |
 | 26  | Settings: closed (gap 26) — «Segnala un problema» and the «?» shortcuts sheet in Settings and the account menu; theme: dark only, by design (owner)              | Settings | existing    |
@@ -56,7 +58,8 @@ Which build: rows assume a player who turned the new UI on in Settings. Two thin
 | Death saves                                                                         | present |                                                                          |
 | Max-HP reduction and restore; falling preset                                        | present |                                                                          |
 | Activatable features (Rage, Bladesong…)                                             | present | An action row lights its own state; a hand-armed one is a situation chip |
-| Cover; initiative advantage override                                                | partial | Cover is a situation chip; no initiative advantage override              |
+| Cover; initiative advantage override                                                | present | Cover is a situation chip; the initiative roll takes per-roll Adv/Dis    |
+| Spend movement; Difficult Terrain                                                   | present | From the turn strip                                                      |
 | Wish follow-up                                                                      | present |                                                                          |
 | Number panes: AC, initiative, speed, HP max, saves, skills, passives                | present |                                                                          |
 | Proficiency bonus pane                                                              | present |                                                                          |
