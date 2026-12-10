@@ -121,6 +121,8 @@ describe("the answer for one activity", () => {
     toolBonus: { "thieves-tools": 6 },
     castable: new Set(["spider-climb"]),
     speeds: { climb: 30 },
+    anyCheckDice: [],
+    rollStateFor: () => ({ state: "none", sources: [], situational: [] }),
   };
   const entry = (id: string) => {
     const found = ACTIVITY_CHECKS.find((candidate) => candidate.id === id);

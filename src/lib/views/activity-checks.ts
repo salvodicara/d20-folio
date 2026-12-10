@@ -16,6 +16,7 @@ import {
 import type { AbilityCode } from "@/data/types";
 import type { RollDieAdjustmentClause } from "@/lib/grants";
 import { ALL_SKILLS } from "@/lib/skills";
+import type { D20Test, D20TestRollState } from "./d20-test-roll-state";
 import type { SaveCheckSkillRow } from "./saves-checks-view";
 
 export type { ActivityCheck, ActivityEntry };
@@ -27,7 +28,9 @@ export type ActivityFind =
 
 /** The sheet facts an answer reads; the caller derives them once per sheet. */
 export interface ActivityFacts {
-  skills: ReadonlyArray<Pick<SaveCheckSkillRow, "id" | "bonus" | "dieAdjustments">>;
+  skills: ReadonlyArray<
+    Pick<SaveCheckSkillRow, "id" | "ability" | "bonus" | "dieAdjustments">
+  >;
   /** A plain ability check's bonus per ability (a check with no skill). */
   abilityCheckBonus: Readonly<Record<AbilityCode, number>>;
   /** A tool check's bonus per tool id, when the character has the tool's proficiency. */
@@ -35,12 +38,18 @@ export interface ActivityFacts {
   /** Spell ids the character can cast now (prepared, known or from an item). */
   castable: ReadonlySet<string>;
   speeds: Readonly<{ climb?: number; swim?: number }>;
+  /** Dice on every ability check (Guidance with no skill named): a tool check gets them. */
+  anyCheckDice: readonly RollDieAdjustmentClause[];
+  /** The Advantage or Disadvantage on one check, with its sources (`d20TestRollState`). */
+  rollStateFor: (test: D20Test) => D20TestRollState;
 }
 
 export interface ActivityCheckAnswer {
   check: ActivityCheck;
   bonus: number;
   dieAdjustments: readonly RollDieAdjustmentClause[];
+  /** Its Advantage or Disadvantage now; the labelled sources name the features that help. */
+  rollState: D20TestRollState;
 }
 
 export interface ActivityAnswer {
@@ -98,13 +107,22 @@ const SKILL_ABILITY = new Map(ALL_SKILLS.map((skill) => [skill.id, skill.ability
 /** One check's live numbers: the sheet's row, else the plain ability check. */
 function answerCheck(check: ActivityCheck, facts: ActivityFacts): ActivityCheckAnswer {
   if (check.kind === "tool") {
-    const bonus = facts.toolBonus[check.tool] ?? facts.abilityCheckBonus[check.ability];
-    return { check, bonus, dieAdjustments: [] };
+    return {
+      check,
+      bonus: facts.toolBonus[check.tool] ?? facts.abilityCheckBonus[check.ability],
+      dieAdjustments: facts.anyCheckDice,
+      rollState: facts.rollStateFor({ kind: "check", ability: check.ability }),
+    };
   }
   const row = facts.skills.find((candidate) => candidate.id === check.skill);
-  if (row) return { check, bonus: row.bonus, dieAdjustments: row.dieAdjustments };
-  const ability = SKILL_ABILITY.get(check.skill) ?? "STR";
-  return { check, bonus: facts.abilityCheckBonus[ability], dieAdjustments: [] };
+  // The row's ability, which a feature can change (a skill rolled with another ability).
+  const ability = row?.ability ?? SKILL_ABILITY.get(check.skill) ?? "STR";
+  return {
+    check,
+    bonus: row ? row.bonus : facts.abilityCheckBonus[ability],
+    dieAdjustments: row ? row.dieAdjustments : facts.anyCheckDice,
+    rollState: facts.rollStateFor({ kind: "check", ability, skill: check.skill }),
+  };
 }
 
 /** One activity's answer for this character: checks, helping spells and speed. */
