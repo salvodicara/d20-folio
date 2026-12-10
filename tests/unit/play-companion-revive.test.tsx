@@ -1,5 +1,5 @@
 /**
- * «Rianima» on a fallen companion (Beast Master, Steel Defender): a tap on a slot
+ * «Rianima» on a fallen companion (a class-feature beast or construct): a tap on a slot
  * spends it and brings the companion back, with one undo for both; a revive the
  * engine refuses gives the slot back. No slot left: it says so.
  */
@@ -12,9 +12,9 @@ import { useCharacterStore } from "@/stores/characterStore";
 import { useToastStore } from "@/stores/toastStore";
 
 const beast: PlayCompanion = {
-  key: "primal-companion",
-  groupId: "primal-companion",
-  name: "Bestia della Terra",
+  key: "test-beast",
+  groupId: "test-beast",
+  name: "Test Beast",
   spellId: null,
   hp: { current: 0, max: 20 },
   ac: 13,
@@ -47,10 +47,10 @@ describe("ReviveRow", () => {
     fireEvent.click(screen.getByRole("button", { name: "Level 2 slot" }));
     expect(dispatch.mock.calls.map((c) => c[0])).toEqual([
       { kind: "spend-slot", level: 2, pactMagic: false },
-      { kind: "revive-companion", sourceId: "primal-companion" },
+      { kind: "revive-companion", sourceId: "test-beast" },
     ]);
     const toast = useToastStore.getState().toasts[0];
-    expect(toast?.message).toBe("Bestia della Terra comes back to life");
+    expect(toast?.message).toBe("Test Beast comes back to life");
     toast?.onUndo?.();
     expect(unrevive).toHaveBeenCalledOnce();
     expect(refund).toHaveBeenCalledOnce();

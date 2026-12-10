@@ -412,7 +412,6 @@
   "tests/unit/party-world-lease.test.ts": 1,
   "tests/unit/peer-inspiration.test.ts": 1,
   "tests/unit/play-action-spent-spells.test.tsx": 1,
-  "tests/unit/play-companion-revive.test.tsx": 6,
   "tests/unit/play-forms-defenses.test.ts": 1,
   "tests/unit/play-save-outcome.test.tsx": 1,
   "tests/unit/potion-mixing-offer.test.tsx": 3,
