@@ -162,7 +162,20 @@ export type CombatEvent =
   /** The character took damage (HP reduced). `amount` is the total incoming hit.
    *  `source` (on these four kinds): the character's own action that caused it, when
    *  the damage tray after a use says so. */
-  | { kind: "hp-damage"; amount: number; current: number; max: number; source?: LocText }
+  | {
+      kind: "hp-damage";
+      amount: number;
+      current: number;
+      max: number;
+      source?: LocText;
+      /** Current + Temporary HP this hit removed, recorded when the hero stood above 0
+       *  (#1631): striking the line gives it back. Absent: a record only. */
+      applied?: number;
+      /** The part of `applied` the Temporary Hit Points took. */
+      tempAbsorbed?: number;
+      /** This hit dropped the hero to 0 and made them Unconscious. */
+      downed?: true;
+    }
   /** The character regained HP (a heal — NOT a rest, which has its own kind). */
   | { kind: "hp-heal"; amount: number; current: number; max: number; source?: LocText }
   /** Temporary HP were gained (pool set to `amount`; temp HP don't stack). */

@@ -68,7 +68,8 @@ import { tempHpRollFormula } from "@/lib/combat-resolution";
 import { CombatAlgorithm } from "./CombatAlgorithm";
 import { SituationalRules } from "./SituationalRules";
 import { useCharacterStore } from "@/stores/characterStore";
-import { useCombatStore, type EconomySlot } from "@/stores/combatStore";
+import { useCombatStore } from "@/stores/combatStore";
+import type { EconomySlot } from "@/types/selected-action";
 import { READIED_SPELL_REACTION_ID } from "@/lib/play/ready";
 import {
   carriesSneakAttack,
@@ -641,11 +642,10 @@ export function PlayTab() {
     const order: EconomySlot[] = ["action", "bonus", "free"];
     return order
       .map((slot) => {
-        const raw = filteredRegular.filter((a) => {
-          if (slot === "action") return a.type === "action";
-          if (slot === "bonus") return a.type === "bonus";
-          return a.type !== "action" && a.type !== "bonus";
-        });
+        // Action and Bonus keep their own type; Free gathers every other one.
+        const raw = filteredRegular.filter((a) =>
+          slot === "free" ? a.type !== "action" && a.type !== "bonus" : a.type === slot
+        );
         // D8 — sort within each group through the ONE shared comparator:
         // weapons → cantrips → leveled spells (asc by level) → features → other.
         return { slot, actions: sortActions(raw) };

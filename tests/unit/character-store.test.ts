@@ -139,6 +139,13 @@ function mockPlayState(): ReturnType<typeof sessionToPlayStateV1> {
   return sessionToPlayStateV1(mockCharacter().session);
 }
 
+// Every test starts with no toasts and no undo entries: several read "the last toast",
+// which would otherwise be whatever an earlier test left behind.
+beforeEach(() => {
+  useToastStore.setState(useToastStore.getInitialState(), true);
+  useUndoStore.setState(useUndoStore.getInitialState(), true);
+});
+
 describe("characterStore — campaign effect projection", () => {
   beforeEach(() => {
     useCharacterStore.setState({ encounterEffectProjection: null });

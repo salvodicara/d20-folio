@@ -5,8 +5,8 @@ depth, seam, adapter, leverage, locality). Target: [VISION.md](VISION.md) (five 
 one shared session log and a deterministic per-round report). Governing rule: GOLDEN_RULES "Modo #9"
 (optimal architecture, simplest way to reach it, one area at a time, the live app always working).
 
-Diagrams (archify, open in a browser): [today](architecture/today.html) ·
-[target](architecture/target.html). Sources: `docs/architecture/*.architecture.json`.
+Current diagrams (archify, 2026-12): see the README section "Architecture diagrams". The 2026-10
+today/target diagrams this map once linked are retired.
 
 ## Verdict
 

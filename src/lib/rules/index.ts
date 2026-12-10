@@ -502,6 +502,7 @@ export function compileGrant(grant: Grant): Rule[] | null {
     case "roll-floor":
     case "roll-die-adjustment":
     case "concentration-damage-proof":
+    case "hp-flat":
     case "damage-die-modifier":
     case "damage-die-reduction":
     case "flat-damage-reduction":
@@ -513,6 +514,7 @@ export function compileGrant(grant: Grant): Rule[] | null {
     case "spell-damage-type-override":
     case "spell-damage-outcome":
     case "component-waiver":
+    case "always-prepared-spell":
     case "form-casting":
     case "zero-hp-floor":
     case "ac-formula":

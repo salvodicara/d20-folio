@@ -47,12 +47,19 @@ import {
   ruleTerms,
   ruleValue,
   type AcBonusCondition,
+  type HpFlatClauseRule,
   type MoveMode,
   type Rule,
   type RuleOrigin,
   type RuleTarget,
   type RuleValues,
 } from "@/lib/rules";
+import {
+  compileActivity,
+  pushAttackRow,
+  type AttackRows,
+  type WeaponBonusAttack,
+} from "@/lib/rules/attack-activities";
 import { ABILITY_CODES } from "@/types/ability";
 import type { DamageType } from "@/types/damage";
 import {
@@ -996,20 +1003,6 @@ export interface ManifestedWeapon {
     slot: ActionType;
     damageDie: string;
   };
-}
-
-/** A Bonus Action attack a feature adds after an attack with a qualifying weapon
- *  (`weapon-bonus-attack`, Pole Strike). */
-export interface WeaponBonusAttack {
-  sourceId: string;
-  id: string;
-  name: LocText;
-  weapons: ReadonlyArray<{
-    ids?: ReadonlyArray<string>;
-    properties?: ReadonlyArray<string>;
-  }>;
-  damageDie: string;
-  damageType: DamageType;
 }
 
 /**
@@ -2633,8 +2626,6 @@ export function evaluateGrants(
 
   // Derived stats (AC bonus, HP per level, crit ranges, extra attack, attunement,
   // exhaustion recovery and ability floors/item bonuses fold through `lib/rules`)
-  let hpFlat = 0;
-  const hpFlatParts: AggregatedGrants["hpFlatParts"][number][] = [];
   const startOfTurnRegen: AggregatedGrants["startOfTurnRegen"][number][] = [];
   const onCritMovement: AggregatedGrants["onCritMovement"][number][] = [];
   const replaceAttackWithCast: AggregatedGrants["replaceAttackWithCast"][number][] = [];
@@ -2659,7 +2650,6 @@ export function evaluateGrants(
   const actionOutcomeRiders: ActionOutcomeRider[] = [];
 
   // Spell grants
-  const alwaysPrepared: string[] = [];
   const freeCasts: FreeCastEntry[] = [];
   const freeCastFromList: FreeCastFromListEntry[] = [];
   const atWillCasts: AtWillCastEntry[] = [];
@@ -2701,7 +2691,7 @@ export function evaluateGrants(
 
   // Manifested weapons (Soulknife Psychic Blades) — deduped by id.
   const manifestedWeapons: ManifestedWeapon[] = [];
-  const weaponBonusAttacks: WeaponBonusAttack[] = [];
+  const attackRows: AttackRows = { weaponBonusAttacks: [] };
 
   // Form-swap attack rows (Wild Shape / Arcane Armor / Starry Form) — only the
   // rows from ACTIVE forms land here (collected inside the active `while-active`
@@ -2913,21 +2903,14 @@ export function evaluateGrants(
         pushClauses(g, gref, activeKey);
         break;
       case "hp-flat": {
-        // Stays bespoke: the amount needs the activation's cast level or the engine
-        // world's exact delta, and each contribution is attributed to its source.
-        // The engine world's `max-hp-delta` standing carries the EXACT resolved
-        // amount (cast level included), so it is authoritative for its key;
+        // The amount is the evaluator's to resolve, then it compiles to an `hp:flat`
+        // clause. The engine world's `max-hp-delta` standing carries the EXACT
+        // resolved amount (cast level included), so it is authoritative for its key;
         // legacy activations fall back to the runtime cast-level arithmetic.
         const worldExact =
           activeKey !== undefined ? context.worldMaxHpDeltas?.get(activeKey) : undefined;
         const amount = worldExact ?? amountAtCastLevel(g.amount, runtime?.castLevel);
-        hpFlat += amount;
-        // Attribute at the source of truth: the breakdown tip MAPS these instead
-        // of re-walking sources, so it inherits the exact while-active descent
-        // `hpFlat` gets (Aid's `hp-flat:5` lands here only when its toggle is lit)
-        // and `sum(amount) === hpFlat` holds by construction (golden rule 6).
-        // `sourceRef` is the source NAME ref (the same the old top-level walk used).
-        if (sourceRef) hpFlatParts.push({ ref: sourceRef, amount });
+        pushClauses({ ...g, amount }, gref, activeKey);
         break;
       }
       case "resource":
@@ -3193,7 +3176,7 @@ export function evaluateGrants(
 
       // ── Spell grants ────────────────────────────────────────────────
       case "always-prepared-spell":
-        if (!alwaysPrepared.includes(g.spellId)) alwaysPrepared.push(g.spellId);
+        pushClauses(g, gref, activeKey);
         break;
       case "ritual-casting":
       case "ritual-casting-any":
@@ -3625,18 +3608,13 @@ export function evaluateGrants(
         });
         break;
 
-      case "weapon-bonus-attack":
-        if (!weaponBonusAttacks.some((w) => w.id === g.id)) {
-          weaponBonusAttacks.push({
-            sourceId,
-            id: g.id,
-            name: grantField(gref, "name", g.name),
-            weapons: g.weapons,
-            damageDie: g.damageDie,
-            damageType: g.damageType,
-          });
-        }
+      // Migrated to the Activity half of the compiler (`rules/attack-activities`).
+      case "weapon-bonus-attack": {
+        const piece = compileActivity(g);
+        if (piece)
+          pushAttackRow(attackRows, piece, sourceId, grantField(gref, "name", g.name));
         break;
+      }
 
       // ── Manifested weapon (Soulknife Psychic Blades) ──────────────────
       case "manifested-weapon":
@@ -3898,6 +3876,20 @@ export function evaluateGrants(
     });
   }
 
+  // Extra max HP and its attribution, from the compiled `hp:flat` clauses. The
+  // breakdown tip MAPS these parts instead of re-walking sources, so it inherits the
+  // exact while-active descent `hpFlat` gets (Aid's row lands here only when its
+  // toggle is lit), and each part names its source by the source's NAME ref.
+  let hpFlat = 0;
+  const hpFlatParts: AggregatedGrants["hpFlatParts"][number][] = [];
+  policed.forEach((rule, i) => {
+    if (rule.op !== "clause" || (rule as { target: string }).target !== "hp:flat") return;
+    const { amount } = rule as HpFlatClauseRule;
+    hpFlat += amount;
+    const ref = ruleSources[i];
+    if (ref) hpFlatParts.push({ ref, amount });
+  });
+
   const ruleOrigins: RuleOrigin[] = policed.map((rule, i) => {
     const source = ruleSources[i];
     return source ? { rule, source } : { rule };
@@ -4069,7 +4061,7 @@ export function evaluateGrants(
     resistancePenetration: new Set(
       ruleFlagIds(values, "damage:ignore-resistance:any:") as DamageType[]
     ),
-    alwaysPrepared,
+    alwaysPrepared: clauses.alwaysPrepared,
     ritualSpells: new Set(ruleFlagIds(values, "spell:ritual:")),
     ritualAnyClasses: new Set(ruleFlagIds(values, "spell:ritual-any:") as ClassId[]),
     freeCasts,
@@ -4095,7 +4087,7 @@ export function evaluateGrants(
     choiceResistances,
     grantedActions,
     manifestedWeapons,
-    weaponBonusAttacks,
+    weaponBonusAttacks: attackRows.weaponBonusAttacks,
     formAttacks,
     pactWeapons,
     pactWeaponRiders,
