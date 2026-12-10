@@ -23,6 +23,7 @@ import {
   TURN_TRIGGER_EVENTS as TRIGGER_EVENTS,
 } from "@/data/types";
 import { diagnosticsLog } from "@/lib/diagnostics/logger";
+import { isRecord } from "@/lib/is-record";
 
 /** The economy categories the saved turn's reader keeps (the type's own list). */
 export const TURN_ECONOMY_CATEGORIES: ReadonlyArray<
@@ -42,10 +43,6 @@ const STRICT_V1_FIELDS = [
 /** Whether a stored value is one of a closed list's members. */
 function isOneOf<T extends string>(list: ReadonlyArray<T>, value: unknown): value is T {
   return (list as ReadonlyArray<unknown>).includes(value);
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
 function isPlainJson(value: unknown, ancestors = new WeakSet<object>()): boolean {

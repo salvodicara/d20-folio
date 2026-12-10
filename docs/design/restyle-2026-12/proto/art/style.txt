@@ -1,0 +1,8 @@
+Shared style block (identical for every portrait):
+- original contemporary fantasy character portrait, refined painted digital illustration, confident clean shapes, believable anatomy, subtle painterly texture, high detail on the face and hands;
+- half-body, three-quarter view, character looking slightly off-camera, calm confident expression;
+- soft key light from upper left, cool rim light from behind;
+- plain seamless studio background, one muted colour that suits the character, gently darker at the edges, nothing else in the background;
+- the face sits in the upper third, centred horizontally, with generous headroom; nothing important within 8% of any edge so wide, square and tall crops all keep the face;
+- vertical 2:3 frame;
+- no text, no letters, no logos, no watermark, no frame or border, no UI.

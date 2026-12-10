@@ -2124,7 +2124,7 @@ export interface AggregatedGrants {
   concentrationDamageProof: ReadonlyArray<ConcentrationDamageProofClause>;
   /** The floor on a Hit Point Die's face, the most generous one (a feature that counts a low face higher). */
   hitDieFloor?: { floorBelow: number; floorTo: number };
-  /** Physical add/subtract dice attached to a roll (Mind Sliver: next save −1d4). */
+  /** Physical add/subtract dice attached to a roll (a pack cantrip whose target subtracts 1d4 from its next saving throw). */
   rollDieAdjustments: ReadonlyArray<RollDieAdjustmentClause>;
   /**
    * SELF-side downsides (Barbarian Reckless Attack): while in effect, attack

@@ -16,7 +16,8 @@
       "banner": {
         "eyebrow": "Campaign art",
         "title": "Set Art"
-      }
+      },
+      "frameLabel": "Picture position: the arrow keys move it, + and − zoom"
     },
     "menu": {
       "edit": "Edit portrait",
@@ -24,6 +25,21 @@
       "recrop": "Re-crop",
       "replace": "Upload new",
       "remove": "Remove photo"
+    },
+    "sheet": {
+      "title": "Frame the portrait",
+      "preview": "Preview of the portrait on the sheet",
+      "previewShort": "On the sheet",
+      "add": "Add a portrait",
+      "change": "Change portrait",
+      "reframe": "Reposition",
+      "remove": "Remove portrait",
+      "removeTitle": "Remove the portrait?",
+      "removeBody": "The photo is deleted. To get it back, upload it again.",
+      "hint": "Drag or use the arrow keys to move. Pinch or scroll to zoom.",
+      "reframeTitle": "Reposition the portrait",
+      "current": "Current portrait",
+      "saving": "Saving the portrait…"
     }
   }
 }
