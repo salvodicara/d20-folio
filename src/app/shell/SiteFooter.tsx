@@ -12,6 +12,7 @@
 
 import { Link, useLocation } from "react-router";
 import { useTranslation } from "react-i18next";
+import { BRAND_NAME } from "@/lib/brand";
 
 export function SiteFooter() {
   const { t } = useTranslation();
@@ -27,7 +28,7 @@ export function SiteFooter() {
             brand and the "you are here" link keep their own gold via the footer
             recipe, which is declared after `.on-art` and wins the tie. */}
         <p className="site-footer-colophon on-art">
-          <span className="site-footer-brand">d20 Folio</span>
+          <span className="site-footer-brand">{BRAND_NAME}</span>
           <span className="site-footer-sep" aria-hidden>
             ·
           </span>

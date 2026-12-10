@@ -33,6 +33,17 @@ describe("concentrationModel", () => {
     });
   });
 
+  it("counts down the Concentration's own clock (Detect Magic: 10 minutes) (#1633)", () => {
+    const wizard = makeCharacterDoc(
+      { classes: [{ classId: "wizard", level: 3 }] },
+      {
+        concentration: concentrationValue("detect-magic"),
+        effectTimers: { "concentration:detect-magic": { roundsLeft: 97 } },
+      }
+    );
+    expect(concentrationModel(wizard, "en").roundsLeft).toBe(97);
+  });
+
   it("Incapacitated breaks it: the model names the condition", () => {
     expect(
       concentrationModel(cleric({ conditions: ["incapacitated"] }), "en").blockedBy
