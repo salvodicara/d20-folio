@@ -23,9 +23,9 @@ export function FadingPenaltyRows({ p, readonly }: { p: Penalties; readonly: boo
   ));
 }
 
-export function FadingPenaltyStart({ p }: { p: Penalties }) {
+export function FadingPenaltyStart({ p, readonly }: { p: Penalties; readonly: boolean }) {
   const { t } = useTranslation();
-  if (p.startable.length === 0) return null;
+  if (readonly || p.startable.length === 0) return null;
   return (
     <div className="f-ask">
       <span className="f-lbl">{t("play.conditions.penalties")}</span>

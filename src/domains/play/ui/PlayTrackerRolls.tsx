@@ -8,6 +8,7 @@
  * toast, not one per keystroke); spending a roll has its own undo.
  */
 import { useState } from "react";
+import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 
 import { useCharacterStore } from "@/stores/characterStore";
@@ -32,43 +33,6 @@ export function PlayTrackerRolls({
   onClose: () => void;
 }) {
   const { t } = useTranslation();
-  // what the player is typing, per slot, until the field is left
-  const [drafts, setDrafts] = useState<Record<number, string>>({});
-  const store = () => useCharacterStore.getState();
-
-  const record = (index: number) => {
-    const text = drafts[index];
-    if (text === undefined) return;
-    setDrafts((d) =>
-      Object.fromEntries(Object.entries(d).filter(([k]) => k !== String(index)))
-    );
-    const prior = rolls[index] ?? null;
-    const value = text.trim() === "" ? null : Number(text);
-    if (value !== null && !Number.isFinite(value)) return;
-    if (value === prior) return;
-    registerUndoableToast(
-      {
-        message: t("play.res.rollRecorded", {
-          name,
-          slot: index + 1,
-          value: value ?? "—",
-        }),
-      },
-      () => {
-        store().setTrackerRoll(trackerId, index, value);
-        return () => store().setTrackerRoll(trackerId, index, prior);
-      },
-      { turnScoped: false }
-    );
-  };
-
-  const spend = (index: number, roll: number) =>
-    registerUndoableToast(
-      { message: t("combat.spendRecordedRoll", { name, roll }) },
-      () => store().spendTrackerRoll(trackerId, index),
-      { turnScoped: false }
-    );
-
   return (
     <Dialog
       open
@@ -79,38 +43,104 @@ export function PlayTrackerRolls({
     >
       <p className="f-help">{t("play.res.rollsHelp")}</p>
       <ul className="f-ab-parts" aria-label={t("combat.recordedRolls", { name })}>
-        {Array.from({ length: left }, (_, index) => {
-          const roll = rolls[index] ?? null;
-          return (
-            <li key={index}>
-              <Field
-                label={t("combat.recordedRollSlot", { name, slot: index + 1 })}
-                type="number"
-                inputMode="numeric"
-                min={min}
-                max={max}
-                placeholder="—"
-                value={drafts[index] ?? (roll === null ? "" : String(roll))}
-                onChange={(e) => {
-                  const text = e.target.value;
-                  setDrafts((d) => ({ ...d, [index]: text }));
-                }}
-                onBlur={() => record(index)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") record(index);
-                }}
-              />
-              <Button
-                disabled={roll === null || drafts[index] !== undefined}
-                aria-label={t("combat.spendRecordedRoll", { name, roll: roll ?? "" })}
-                onClick={() => roll !== null && spend(index, roll)}
-              >
-                {t("common.use")}
-              </Button>
-            </li>
-          );
-        })}
+        {Array.from({ length: left }, (_, index) => (
+          <RollSlot
+            key={index}
+            {...{ trackerId, name, index, min, max }}
+            roll={rolls[index] ?? null}
+          />
+        ))}
       </ul>
     </Dialog>
+  );
+}
+
+interface Roller {
+  trackerId: string;
+  name: string;
+  index: number;
+  t: TFunction;
+}
+
+const store = () => useCharacterStore.getState();
+
+/** Write a typed roll into its use, with one undo toast. */
+function recordRoll(r: Roller, value: number | null, prior: number | null): void {
+  registerUndoableToast(
+    {
+      message: r.t("play.res.rollRecorded", {
+        name: r.name,
+        slot: r.index + 1,
+        value: value ?? "—",
+      }),
+    },
+    () => {
+      store().setTrackerRoll(r.trackerId, r.index, value);
+      return () => store().setTrackerRoll(r.trackerId, r.index, prior);
+    },
+    { turnScoped: false }
+  );
+}
+
+/** Spend that exact roll, with its undo. */
+function spendRoll(r: Roller, value: number): void {
+  registerUndoableToast(
+    { message: r.t("combat.spendRecordedRoll", { name: r.name, roll: value }) },
+    () => store().spendTrackerRoll(r.trackerId, r.index),
+    { turnScoped: false }
+  );
+}
+
+/** One use's field and its «Use». What the player types stays a draft until the
+ *  field is left or Enter is pressed. */
+function RollSlot({
+  trackerId,
+  name,
+  index,
+  roll,
+  min,
+  max,
+}: {
+  trackerId: string;
+  name: string;
+  index: number;
+  roll: number | null;
+  min: number;
+  max: number;
+}) {
+  const { t } = useTranslation();
+  const [draft, setDraft] = useState<string | undefined>(undefined);
+  const roller = { trackerId, name, index, t };
+  const record = () => {
+    if (draft === undefined) return;
+    setDraft(undefined);
+    const value = draft.trim() === "" ? null : Number(draft);
+    if (value !== null && !Number.isFinite(value)) return;
+    if (value !== roll) recordRoll(roller, value, roll);
+  };
+  return (
+    <li>
+      <Field
+        label={t("combat.recordedRollSlot", { name, slot: index + 1 })}
+        type="number"
+        inputMode="numeric"
+        min={min}
+        max={max}
+        placeholder="—"
+        value={draft ?? (roll === null ? "" : String(roll))}
+        onChange={(e) => setDraft(e.target.value)}
+        onBlur={record}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") record();
+        }}
+      />
+      <Button
+        disabled={roll === null || draft !== undefined}
+        aria-label={t("combat.spendRecordedRoll", { name, roll: roll ?? "" })}
+        onClick={() => roll !== null && spendRoll(roller, roll)}
+      >
+        {t("common.use")}
+      </Button>
+    </li>
   );
 }

@@ -13,25 +13,27 @@ import {
   type PlayResource,
 } from "@/domains/play/play-left-view";
 import { useSheetReadonly } from "@/hooks/useSheetReadonly";
-import { hasSrd, localizeSrd } from "@/i18n/resolver";
 import type { Locale } from "@/lib/locale";
-import { hitDiceLabel, hitDicePool } from "@/lib/play/hit-dice";
 import { useItemResourceSpend } from "@/features/character/useItemResourceSpend";
-import { buildItemResourceViewModels } from "@/lib/views/item-resource-view";
 import { useCharacterStore } from "@/stores/characterStore";
 import { registerUndoableToast } from "@/stores/undoStore";
 import type { CharacterDoc } from "@/types/character";
-import { Button, Icon, Panel } from "@/ui";
+import { Button, Panel } from "@/ui";
 
+import {
+  itemChargeFor,
+  needsFirstRoll,
+  resourceLabel,
+} from "@/domains/play/play-resource-row";
 import { PlayConversions } from "./PlayConversions";
 import { PlayProficiencies } from "./PlayFeatures";
 import { PlayManageSlots } from "./PlayManageSlots";
 import { PlayNumberPane } from "./PlayNumberPane";
+import { ResourceBody } from "./PlayResourceBody";
 import { resourceRecovers } from "./PlayResourceRecovers";
 import { PlaySenses } from "./PlaySenses";
 import { PlayTrackerRolls } from "./PlayTrackerRolls";
 
-const MAX_PIPS = 8;
 const signed = (n: number) => (n >= 0 ? `+${String(n)}` : `−${String(Math.abs(n))}`);
 
 export function PlayLeft({ doc, locale }: { doc: CharacterDoc; locale: Locale }) {
@@ -48,18 +50,7 @@ export function PlayLeft({ doc, locale }: { doc: CharacterDoc; locale: Locale })
   const skills = view.skills
     .map((s) => ({ ...s, name: t(`skills.${s.id}`) }))
     .sort((a, b) => a.name.localeCompare(b.name, locale));
-  const label = (r: PlayResource) => {
-    const row = r.row;
-    if (row.kind === "spell-slot")
-      return t(row.pact ? "play.pactSlot" : "play.slot", { level: row.level });
-    if (row.kind === "class-resource") return row.name;
-    if (row.kind === "hit-dice")
-      return `${t("character.health.hitDice")} (${hitDiceLabel(hitDicePool(doc.character)).sizes})`;
-    const name = hasSrd("magic-item", row.itemId, "name", locale)
-      ? localizeSrd("magic-item", row.itemId, "name", locale)
-      : row.itemId;
-    return row.copyNumber ? `${name} ${String(row.copyNumber)}` : name;
-  };
+  const label = (r: PlayResource) => resourceLabel(r, doc, locale, t);
   return (
     <div className="f-stack">
       {view.resources.length > 0 && (
@@ -80,48 +71,12 @@ export function PlayLeft({ doc, locale }: { doc: CharacterDoc; locale: Locale })
           }
         >
           {view.resources.map((r) => {
-            // an item's charges not rolled yet: the first tap asks for the roll
-            const needsRoll = r.row.kind === "item-charges" && r.row.current === null;
-            const body = (
-              <>
-                <span className="f-res-t">{label(r)}</span>
-                {!needsRoll && r.max <= MAX_PIPS && (
-                  <span className="f-pips" aria-hidden="true">
-                    {Array.from({ length: r.max }, (_, i) => (
-                      <i key={i} data-on={i < r.left || undefined} />
-                    ))}
-                  </span>
-                )}
-                <span className="f-res-n" data-override={r.slotOverridden || undefined}>
-                  {needsRoll
-                    ? t("magicItems.resourceNeedsRoll")
-                    : `${String(r.left)}/${String(r.max)}`}
-                  {/* a maximum set by hand («Gestisci slot»), D&D Beyond's mark */}
-                  {r.slotOverridden && (
-                    <>
-                      <Icon name="u-edit" />
-                      <span className="f-sr">{t("play.res.byHand")}</span>
-                    </>
-                  )}
-                </span>
-              </>
-            );
+            const needsRoll = needsFirstRoll(r);
+            const body = <ResourceBody r={r} name={label(r)} />;
             // A pool with something left spends one on a tap (prototype «Tocca per
             // spendere»), with its undo toast.
             const spend = readonly ? null : resourceSpend(r);
-            // An item's charge spends through the item-resource commands, as the
-            // classic rail's item row; one not rolled yet asks for its first roll
-            // there (the same command, its question drawn by PlayPrompts).
-            const charge =
-              !readonly &&
-              itemSpend.available &&
-              r.row.kind === "item-charges" &&
-              r.row.canSpend &&
-              (needsRoll || r.left > 0)
-                ? buildItemResourceViewModels(doc).resources.find(
-                    (vm) => vm.identity.key === r.id
-                  )
-                : undefined;
+            const charge = itemChargeFor(r, doc, !readonly && itemSpend.available);
             // A spell slot refills one spent use (Font of Inspiration), as the classic
             // rail's «Spend a slot →».
             // The classic rail's other ways back for a spent-out use.

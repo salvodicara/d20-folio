@@ -25,6 +25,7 @@ import { Button, Chip, Icon, Panel, PanelClose, Stepper } from "@/ui";
 import { FadingPenaltyRows, FadingPenaltyStart } from "./PlayFadingPenalties";
 import { useFadingPenalties } from "./use-fading-penalties";
 import { usePopover } from "./use-popover";
+import { conditionsChip } from "@/domains/play/conditions-chip";
 
 export function PlayConditions({ doc, locale }: { doc: CharacterDoc; locale: Locale }) {
   const { t } = useTranslation();
@@ -36,9 +37,12 @@ export function PlayConditions({ doc, locale }: { doc: CharacterDoc; locale: Loc
   const encounter = useNamedConditionEncounter(doc.id);
   const view = conditionsPanelView(doc, locale, encounter);
   const penalties = useFadingPenalties(doc, locale);
-  const fading = penalties.running;
-  if (readonly && view.count === 0 && !doc.session.burning && fading.length === 0)
-    return null;
+  const { total, single } = conditionsChip(
+    view,
+    doc.session.burning ? t("play.fire.name") : null,
+    penalties.running.map(([id]) => penalties.name(id))
+  );
+  if (readonly && total === 0) return null;
   const store = () => useCharacterStore.getState();
   // Exhaustion changed by hand writes its report line («Indebolimento 1 → 2»).
   const setExhaustion = (level: number) => {
@@ -104,17 +108,6 @@ export function PlayConditions({ doc, locale }: { doc: CharacterDoc; locale: Loc
   const pick = (id: string) =>
     asksSource(id) && view.sources.length > 0 ? setPending(id) : add(id);
   const name = (id: string) => localizeSrd("condition", id, "name", locale);
-  const total = view.count + (doc.session.burning ? 1 : 0) + fading.length;
-  const single =
-    total !== 1
-      ? null
-      : doc.session.burning
-        ? t("play.fire.name")
-        : view.rows.length === 1
-          ? (view.rows[0]?.name ?? null)
-          : fading.length === 1 && fading[0]
-            ? penalties.name(fading[0][0])
-            : null;
   return (
     <div className="f-condwrap" ref={ref}>
       <Chip
@@ -279,7 +272,7 @@ export function PlayConditions({ doc, locale }: { doc: CharacterDoc; locale: Loc
                 )}
               </div>
             )}
-            {!readonly && <FadingPenaltyStart p={penalties} />}
+            <FadingPenaltyStart p={penalties} readonly={readonly} />
             {!readonly && (!burning || !breath) && (
               <div className="f-ask">
                 <span className="f-lbl">{t("play.fire.situations")}</span>
