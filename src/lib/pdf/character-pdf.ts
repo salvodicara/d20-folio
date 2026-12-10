@@ -30,6 +30,7 @@ import type { CharacterPdfViewModel, PdfTrackerVM } from "./character-pdf-view";
 import { SHEET_FONT_BYTES } from "./fonts";
 import { winAnsi } from "./pdf-text";
 import { TRACKER_PIP_MAX } from "@/lib/tracker-display";
+import { BRAND_NAME } from "@/lib/brand";
 import {
   PAGE,
   FRAME,
@@ -316,9 +317,9 @@ export async function renderCharacterPdf(
 ): Promise<Uint8Array> {
   const doc = await PDFDocument.create();
   doc.registerFontkit(fontkit);
-  doc.setTitle(`${vm.name} — d20 Folio`);
-  doc.setCreator("d20 Folio");
-  doc.setProducer("d20 Folio");
+  doc.setTitle(`${vm.name} — ${BRAND_NAME}`);
+  doc.setCreator(BRAND_NAME);
+  doc.setProducer(BRAND_NAME);
 
   const fonts: Fonts = {
     sans: await doc.embedFont(SHEET_FONT_BYTES.sansRegular, { subset: true }),
