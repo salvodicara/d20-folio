@@ -17,12 +17,13 @@ import { useSheetReadonly } from "@/hooks/useSheetReadonly";
 import { localizeSrd } from "@/i18n/resolver";
 import type { Locale } from "@/lib/locale";
 import { extinguish, setOnFire, type Extinguish } from "@/lib/play/environment";
-import { FADING_PENALTIES } from "@/lib/play/fading-penalties";
 import { localeDistance } from "@/lib/utils";
 import { useCharacterStore } from "@/stores/characterStore";
-import { registerUndoableResult, registerUndoableToast } from "@/stores/undoStore";
+import { registerUndoableResult } from "@/stores/undoStore";
 import type { CharacterDoc, SessionState } from "@/types/character";
 import { Button, Chip, Icon, Panel, PanelClose, Stepper } from "@/ui";
+import { FadingPenaltyRows, FadingPenaltyStart } from "./PlayFadingPenalties";
+import { useFadingPenalties } from "./use-fading-penalties";
 import { usePopover } from "./use-popover";
 
 export function PlayConditions({ doc, locale }: { doc: CharacterDoc; locale: Locale }) {
@@ -34,10 +35,8 @@ export function PlayConditions({ doc, locale }: { doc: CharacterDoc; locale: Loc
   const [pending, setPending] = useState<string | null>(null);
   const encounter = useNamedConditionEncounter(doc.id);
   const view = conditionsPanelView(doc, locale, encounter);
-  // the fading D20 Test penalties running now (Raise Dead: −4, −1 each Long Rest)
-  const fading = Object.entries(doc.session.fadingPenalties ?? {}).filter(
-    ([id, n]) => n > 0 && FADING_PENALTIES[id]
-  );
+  const penalties = useFadingPenalties(doc, locale);
+  const fading = penalties.running;
   if (readonly && view.count === 0 && !doc.session.burning && fading.length === 0)
     return null;
   const store = () => useCharacterStore.getState();
@@ -105,32 +104,7 @@ export function PlayConditions({ doc, locale }: { doc: CharacterDoc; locale: Loc
   const pick = (id: string) =>
     asksSource(id) && view.sources.length > 0 ? setPending(id) : add(id);
   const name = (id: string) => localizeSrd("condition", id, "name", locale);
-  const penaltyName = (id: string) => {
-    const ref = FADING_PENALTIES[id]?.ref;
-    return ref ? localizeSrd(ref.kind, ref.key, "name", locale) : id;
-  };
-  // Start or end a fading penalty: the classic sheet's write, with its toasts.
-  const togglePenalty = (id: string) => {
-    const running = store().character?.session.fadingPenalties?.[id] !== undefined;
-    const penalty = penaltyName(id);
-    registerUndoableToast(
-      {
-        message: running
-          ? t("combatLog.fadingPenaltyEnd", { name: penalty })
-          : t("character.fadingPenaltyStartToast", {
-              name: penalty,
-              n: FADING_PENALTIES[id]?.start ?? 0,
-            }),
-      },
-      () => (running ? store().endFadingPenalty(id) : store().startFadingPenalty(id)),
-      { turnScoped: false }
-    );
-  };
   const total = view.count + (doc.session.burning ? 1 : 0) + fading.length;
-  // the penalties not running yet, offered to start (as Burning, once)
-  const startable = Object.entries(FADING_PENALTIES).filter(
-    ([id]) => !fading.some(([running]) => running === id)
-  );
   const single =
     total !== 1
       ? null
@@ -139,7 +113,7 @@ export function PlayConditions({ doc, locale }: { doc: CharacterDoc; locale: Loc
         : view.rows.length === 1
           ? (view.rows[0]?.name ?? null)
           : fading.length === 1 && fading[0]
-            ? penaltyName(fading[0][0])
+            ? penalties.name(fading[0][0])
             : null;
   return (
     <div className="f-condwrap" ref={ref}>
@@ -281,19 +255,7 @@ export function PlayConditions({ doc, locale }: { doc: CharacterDoc; locale: Loc
                 </div>
               </div>
             )}
-            {fading.map(([id, n]) => (
-              <div key={id} className="f-cond-row">
-                <div className="f-cond-main">
-                  <span className="f-row-t">{penaltyName(id)}</span>
-                  <span className="f-row-s">
-                    {t("play.conditions.penaltyNote", { n })}
-                  </span>
-                </div>
-                {!readonly && (
-                  <Button onClick={() => togglePenalty(id)}>{t("common.remove")}</Button>
-                )}
-              </div>
-            ))}
+            <FadingPenaltyRows p={penalties} readonly={readonly} />
             {breath && (
               <div className="f-cond-row">
                 <div className="f-cond-main">
@@ -317,21 +279,7 @@ export function PlayConditions({ doc, locale }: { doc: CharacterDoc; locale: Loc
                 )}
               </div>
             )}
-            {!readonly && startable.length > 0 && (
-              <div className="f-ask">
-                <span className="f-lbl">{t("play.conditions.penalties")}</span>
-                <div className="f-chips">
-                  {startable.map(([id, def]) => (
-                    <Chip key={id} pressed={false} onClick={() => togglePenalty(id)}>
-                      {t("character.fadingPenaltyOption", {
-                        name: penaltyName(id),
-                        n: def.start,
-                      })}
-                    </Chip>
-                  ))}
-                </div>
-              </div>
-            )}
+            {!readonly && <FadingPenaltyStart p={penalties} />}
             {!readonly && (!burning || !breath) && (
               <div className="f-ask">
                 <span className="f-lbl">{t("play.fire.situations")}</span>

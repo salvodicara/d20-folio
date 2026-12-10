@@ -27,6 +27,7 @@ import { PlayConversions } from "./PlayConversions";
 import { PlayProficiencies } from "./PlayFeatures";
 import { PlayManageSlots } from "./PlayManageSlots";
 import { PlayNumberPane } from "./PlayNumberPane";
+import { resourceRecovers } from "./PlayResourceRecovers";
 import { PlaySenses } from "./PlaySenses";
 import { PlayTrackerRolls } from "./PlayTrackerRolls";
 
@@ -123,58 +124,8 @@ export function PlayLeft({ doc, locale }: { doc: CharacterDoc; locale: Locale })
                 : undefined;
             // A spell slot refills one spent use (Font of Inspiration), as the classic
             // rail's «Spend a slot →».
-            // The classic rail's other ways back for a spent-out use: another pool
-            // pays (Sorcery Incarnate), or a spell slot of a minimum level does.
-            const altRecover =
-              r.altRecover && !readonly ? (
-                <Button
-                  key={`${r.id}-alt`}
-                  kind="quiet"
-                  onClick={() => {
-                    const alt = r.altRecover;
-                    if (!alt) return;
-                    registerUndoableToast(
-                      { message: t("combat.altRecoverToast", { name: label(r) }) },
-                      () =>
-                        useCharacterStore
-                          .getState()
-                          .recoverTrackerByAltCost(r.id, alt.fromTracker, alt.amount),
-                      { turnScoped: false }
-                    );
-                  }}
-                >
-                  {t("combat.altRecover", {
-                    name: label(r),
-                    count: r.altRecover.amount,
-                  })}
-                </Button>
-              ) : null;
-            const minSlotRecover =
-              r.minSlotRecover !== undefined && !readonly ? (
-                <Button
-                  key={`${r.id}-minslot`}
-                  kind="quiet"
-                  onClick={() => {
-                    const level = r.minSlotRecover;
-                    if (level === undefined) return;
-                    registerUndoableToast(
-                      {
-                        message: t("combat.slotToTrackerRecoverToast", {
-                          name: label(r),
-                        }),
-                      },
-                      () =>
-                        useCharacterStore.getState().recoverTrackerByMinSlot(r.id, level),
-                      { turnScoped: false }
-                    );
-                  }}
-                >
-                  {t("combat.slotMinToTrackerRecover", {
-                    name: label(r),
-                    level: r.minSlotRecover,
-                  })}
-                </Button>
-              ) : null;
+            // The classic rail's other ways back for a spent-out use.
+            const recovers = readonly ? [] : resourceRecovers(r, label(r), t);
             const refill =
               r.slotRecover && !readonly ? (
                 <Button
@@ -329,7 +280,7 @@ export function PlayLeft({ doc, locale }: { doc: CharacterDoc; locale: Locale })
                 )}
               </div>
             );
-            return [line, refill, altRecover, minSlotRecover].filter(Boolean);
+            return [line, refill, ...recovers].filter(Boolean);
           })}
           {/* Font of Magic's trades, under the pools they move */}
           {!readonly && <PlayConversions doc={doc} locale={locale} />}
