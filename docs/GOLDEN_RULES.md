@@ -79,6 +79,15 @@ Abbreviazioni delle fonti. `GR#n @main` = `docs/GOLDEN_RULES.md` su `origin/main
     alle migliori pratiche (impeccable, design-review, prodotti di riferimento), senza attendere
     approvazioni; l'asticella è il livello professionale su ogni schermata. — owner 2026-11-27
 
+18. **Lo stile si rifà da zero, guidato dalla ricerca (sostituisce #1 per il combattimento, #10 e #17).**
+    Un'app web moderna del 2026, bella e coerente su telefono e computer. Tre direzioni su schermate
+    vere, il proprietario ne sceglie una. Immagini generate con GPT; icone da una libreria
+    professionale, mai generate. — owner 2026-12-10, `docs/strategy/2026-12-10-reset-plan.md`
+19. **Codice di qualità altissima, imposta dalla CI. Non si negozia.** Funzioni piccole, un modulo per
+    idea, niente ripetizioni, linter severi e zero avvisi, diagrammi archify, test snelli (si allarga
+    un test esistente prima di crearne uno nuovo; controlli sotto i 10 minuti). Chi apre il
+    repository per la prima volta deve capirlo subito. — owner 2026-12-10
+
 ## Modo di lavorare
 
 1. **Una sessione = un branch con un nome chiaro, nel checkout principale.** I worktree servono
