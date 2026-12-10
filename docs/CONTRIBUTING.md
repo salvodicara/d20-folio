@@ -330,7 +330,7 @@ runs it for a pair; run it by hand before merging a pack PR on its own.
 
 > **Rules coverage.** Every rule's state lives in `docs/RULES_COVERAGE.md`; a new feature lands
 > with its row. Catalogue counts are not typed there: `pnpm rules:coverage` writes them, from the
-> same rules the `rules-coverage-*` tests check, to a page that is never committed.
+> same rules `tests/unit/rules-coverage.test.ts` checks, to a page that is never committed.
 
 ### I'm fixing a bug
 

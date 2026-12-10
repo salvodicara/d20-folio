@@ -3136,7 +3136,7 @@
       25
     ],
     "max-lines File": [
-      1270
+      1269
     ],
     "max-lines-per-function Function 'buildToMin'": [
       80
@@ -3239,7 +3239,7 @@
       25
     ],
     "max-lines File": [
-      496
+      494
     ],
     "max-lines-per-function Function 'parseStoredCombatState'": [
       113
@@ -3623,7 +3623,7 @@
       41
     ],
     "max-lines File": [
-      592
+      590
     ],
     "max-lines-per-function Function 'migrateLegacyItemResources'": [
       288
@@ -4370,7 +4370,7 @@
       20
     ],
     "max-lines File": [
-      1188
+      1186
     ],
     "max-lines-per-function Function 'parseEncounterState'": [
       88
@@ -4659,7 +4659,7 @@
       69
     ],
     "max-lines File": [
-      1089
+      1087
     ],
     "max-lines-per-function Function 'sessionToState'": [
       132

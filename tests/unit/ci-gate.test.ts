@@ -31,6 +31,23 @@ function steps(jobId: string): Map<string, string> {
 const DOCS_SKIP = "steps.scope.outputs.docs_only != 'true'";
 
 describe("the CI gate", () => {
+  it("a job whose install a docs-only run skips caches pnpm only when it installs", () => {
+    // setup-node's own cache saves after every job. When the install was skipped on a
+    // cold cache, the store folder does not exist and that save fails the job.
+    const jobs = [...CI.matchAll(/^ {2}([\w-]+):$/gm)].map((m) => m[1] ?? "");
+    for (const job of jobs) {
+      const blocks = [...steps(job).values()];
+      const install = blocks.find((b) => b.includes("pnpm install"));
+      if (!install?.includes(DOCS_SKIP)) continue;
+      const setupNode = blocks.find((b) => b.includes("actions/setup-node"));
+      expect(setupNode, `${job}: setup-node`).not.toMatch(/cache:/);
+      const cache = blocks.find(
+        (b) => b.includes("actions/cache") && b.includes("pnpm-store")
+      );
+      expect(cache, `${job}: a pnpm-store cache step`).toContain(DOCS_SKIP);
+    }
+  });
+
   it("passes when every job succeeded, including jobs whose docs-only steps were skipped", () => {
     expect(gate("success", "success", "success", "success")).toBe(0);
   });
