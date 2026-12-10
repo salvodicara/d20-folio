@@ -41,7 +41,7 @@ import { playRollOffer } from "@/domains/play/play-roll-offer";
 import { useAuthStore } from "@/stores/authStore";
 import type { CampaignDoc } from "@/types/campaign";
 import { turnMovementBudgetFt } from "@/lib/play/self-move";
-import { Suspense, lazy, useMemo, useState } from "react";
+import { Suspense, lazy, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import {
@@ -49,10 +49,7 @@ import {
   playActionsView,
   type ActionFilter,
   type PlayActionRow,
-  type PlayContext,
 } from "@/domains/play/play-actions-view";
-import { attackRollWords } from "@/lib/views/attack-roll-state";
-import { useConditionEncounter } from "@/features/character/condition-encounter";
 import { helpView, type HelpView } from "@/domains/play/help-view";
 import {
   featureArtId,
@@ -83,13 +80,7 @@ import { useMarkCountered } from "@/features/character/center/use-mark-countered
 import { counterableCasts } from "@/lib/play/countered";
 import { compactRange, rangeCellText } from "@/lib/views/compact-range";
 import { localizeText } from "@/lib/views/srd-i18n";
-import { resolveReplaceAttackWithCast } from "@/lib/smart-tracker";
-import {
-  blockReasonLine,
-  type ActionCtaVerb,
-  type ActionTurnState,
-} from "@/lib/views/action-cta-view";
-import { maxReplaceAttackSpellLevel } from "@/lib/views/combat-action-view";
+import { blockReasonLine, type ActionCtaVerb } from "@/lib/views/action-cta-view";
 import { playbookView } from "@/domains/play/playbook/playbook-view";
 import { useTurnState, useSheetCombat } from "@/features/character/center/turn-state";
 import { useTurnEconomy } from "@/features/character/center/useTurnEconomy";
@@ -106,6 +97,8 @@ import { useCharacterStore } from "@/stores/characterStore";
 import { useToastStore } from "@/stores/toastStore";
 import { registerUndoableToast } from "@/stores/undoStore";
 import { useCombatStore } from "@/stores/combatStore";
+import { RowSubs } from "./PlayRowSubs";
+import { usePlayContext, usePlayTurn } from "./use-play-turn";
 import type { CharacterDoc } from "@/types/character";
 import { Art, Button, Chip, Field, Filters, Icon, Tabs } from "@/ui";
 import { PlayBio } from "./PlayBio";
@@ -169,58 +162,6 @@ const SHAPE: Partial<Record<Filter | ActionGroup, string>> = {
 };
 const signed = (n: number) => (n >= 0 ? `+${String(n)}` : `−${String(Math.abs(n))}`);
 
-/** This turn as the combat store holds it, in the shape the button view reads. */
-function usePlayTurn(doc: CharacterDoc): ActionTurnState {
-  const selected = useCombatStore((s) => s.selected);
-  const budget = useCombatStore((s) => s.budget);
-  const attackBudget = useCombatStore((s) => s.attackBudget);
-  const attacksUsed = useCombatStore((s) => s.attacksUsed);
-  const attackSwings = useCombatStore((s) => s.attackSwings);
-  const reactionUsed = useCombatStore((s) => s.reactionUsed);
-  const reactionUsedId = useCombatStore((s) => s.reactionUsedId);
-  const movementUsedFt = useCombatStore((s) => s.movementUsedFt);
-  const warMagicMax = useMemo(
-    () => maxReplaceAttackSpellLevel(resolveReplaceAttackWithCast(doc)),
-    [doc]
-  );
-  return useMemo(
-    () => ({
-      selected,
-      budget,
-      attackBudget,
-      attacksUsed,
-      attackSwingIds: attackSwings.map((s) => s.actionId),
-      reactionUsed,
-      reactionUsedId,
-      movementUsedFt,
-      warMagicMax,
-    }),
-    [
-      selected,
-      budget,
-      attackBudget,
-      attacksUsed,
-      attackSwings,
-      reactionUsed,
-      reactionUsedId,
-      movementUsedFt,
-      warMagicMax,
-    ]
-  );
-}
-
-/** The fight around the sheet, as the action rows' roll states read it: the round,
- *  the next-attack Advantage, and who is in sight (a Frightened source). */
-function usePlayContext(doc: CharacterDoc): PlayContext {
-  const { round } = useTurnState();
-  const nextAttackAdvantage = useCombatStore((s) => s.nextAttackAdvantage);
-  const encounter = useConditionEncounter(doc.id);
-  return useMemo(
-    () => ({ round, nextAttackAdvantage, ...(encounter ? { encounter } : {}) }),
-    [round, nextAttackAdvantage, encounter]
-  );
-}
-
 export type CentreTab = "actions" | "spells" | "inventory" | "features" | "bio" | "notes";
 
 export function PlayCentre({
@@ -246,8 +187,7 @@ export function PlayCentre({
   const tab = drivenTab ?? ownTab;
   const setTab = onTab ?? setOwnTab;
   const turn = usePlayTurn(doc);
-  const context = usePlayContext(doc);
-  const spells = playSpellsView(doc, locale, turn, context);
+  const spells = playSpellsView(doc, locale, turn, usePlayContext(doc));
   const readonly = useSheetReadonly();
   // A tab lands with its content: Spells for a character with spells, and for its
   // owner always (a feat or an item can give a Fighter a spell: added there).
@@ -337,8 +277,7 @@ function ActionsPane({
   const [commonOpen, setCommonOpen] = useState(false);
   const readonly = useSheetReadonly();
   const togglePin = useCharacterStore((st) => st.togglePinnedAction);
-  const context = usePlayContext(doc);
-  const actions = playActionsView(doc, locale, turn, "combat", context);
+  const actions = playActionsView(doc, locale, turn, "combat", usePlayContext(doc));
   // #1474: the whole list leads with the character's own actions; the ones every
   // creature has (Dash, Disengage…) close it in one «Azioni comuni» row (D&D Beyond's
   // «Actions in Combat» line). The opportunity attack stays a reaction. A pinned row
@@ -1223,9 +1162,6 @@ function ActionLine({
     }
     executeAction(row.action, { ritual: true });
   };
-  // The engine's netted Advantage / Disadvantage on this attack (D&D Beyond's ADV/DIS
-  // beside the roll), the words the classic card says.
-  const rollWords = row.attackRoll ? attackRollWords(row.attackRoll, t) : [];
   const sub = [
     // On the Spells tab the level is the group's header: not said again per row.
     spell
@@ -1295,8 +1231,7 @@ function ActionLine({
             </button>
           )}
         </div>
-        {sub.length > 0 && <div className="f-row-s">{sub.join(" · ")}</div>}
-        {rollWords.length > 0 && <div className="f-row-s">{rollWords.join(" · ")}</div>}
+        <RowSubs sub={sub} roll={row.attackRoll} />
         {/* the phone reads the numbers under the name (D&D Beyond's phone row) */}
         {(hit || effect) && (
           <div className="f-row-s f-act-m">

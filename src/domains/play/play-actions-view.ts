@@ -129,16 +129,10 @@ export function playActionsView(
   // Two-Weapon Fighting: an off-hand attack is not offered (nor counted) yet.
   const actions = all.filter((a) => !ctas.get(a.id)?.hidden);
   const facts = actions.map((a) => actionRowFacts(doc, a, blocked, effects.speedZero));
-  const attackChips = characterAttackChips(doc, {
-    conditionFacts,
-    ...(context.round !== undefined ? { round: context.round } : {}),
-    ...(context.nextAttackAdvantage ? { nextAttackAdvantage: true } : {}),
-  });
-  const attacker = attackerSituations(doc);
+  const rollOf = attackRollsFor(doc, conditionFacts, context);
   const rows = actions.map((a, i): { group: ActionGroup; row: PlayActionRow } => {
     const f = facts[i] ?? actionRowFacts(doc, a, blocked, effects.speedZero);
     const s = a.summary;
-    const attackBonus = a.weaponFacts?.attackBonus ?? s.attackBonus;
     // actionCtaView keys every action it was given.
     const cta = ctas.get(a.id);
     if (!cta) throw new Error(`no button state for action ${a.id}`);
@@ -152,10 +146,8 @@ export function playActionsView(
       concentration: a.concentration,
       ritual: f.ritual,
       range: a.weaponFacts?.range ?? s.range,
-      attackBonus,
-      ...(attackBonus !== undefined
-        ? { attackRoll: attackRollForCard(attackChips, attacker, a) }
-        : {}),
+      attackBonus: a.weaponFacts?.attackBonus ?? s.attackBonus,
+      ...rollOf(a),
       saveDc: f.saveDc?.total ?? s.saveDC,
       saveAbility: s.saveAbility,
       ...(s.saveAbilities ? { saveAbilities: s.saveAbilities } : {}),
@@ -173,15 +165,40 @@ export function playActionsView(
     };
     return { group: f.group, row };
   });
-  return {
-    groups: ORDER.flatMap((group) => {
-      const inGroup = rows.filter((r) => r.group === group).map((r) => r.row);
-      if (inGroup.length === 0) return [];
-      const note = groupNote(doc, group, inGroup, turn);
-      return [note ? { group, rows: inGroup, note } : { group, rows: inGroup }];
-    }),
-    counts: actionFilterCounts(facts),
-  };
+  return { groups: groupedRows(rows, doc, turn), counts: actionFilterCounts(facts) };
+}
+
+/** The rows filed under D&D Beyond's groups, in order, each with its note. */
+function groupedRows(
+  rows: ReadonlyArray<{ group: ActionGroup; row: PlayActionRow }>,
+  doc: CharacterDoc,
+  turn: ActionTurnState
+): PlayActionsView["groups"] {
+  return ORDER.flatMap((group) => {
+    const inGroup = rows.filter((r) => r.group === group).map((r) => r.row);
+    if (inGroup.length === 0) return [];
+    const note = groupNote(doc, group, inGroup, turn);
+    return [note ? { group, rows: inGroup, note } : { group, rows: inGroup }];
+  });
+}
+
+/** Each attack row's netted Advantage / Disadvantage, as the classic cards show it;
+ *  nothing on a row with no attack roll. */
+function attackRollsFor(
+  doc: CharacterDoc,
+  conditionFacts: ReturnType<typeof conditionFactsFor>,
+  context: PlayContext
+): (a: CombatAction) => { attackRoll?: AttackRollView } {
+  const chips = characterAttackChips(doc, {
+    conditionFacts,
+    ...(context.round !== undefined ? { round: context.round } : {}),
+    ...(context.nextAttackAdvantage ? { nextAttackAdvantage: true } : {}),
+  });
+  const attacker = attackerSituations(doc);
+  return (a) =>
+    (a.weaponFacts?.attackBonus ?? a.summary.attackBonus) === undefined
+      ? {}
+      : { attackRoll: attackRollForCard(chips, attacker, a) };
 }
 
 function groupNote(
