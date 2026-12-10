@@ -14,7 +14,7 @@
  * draws it. The frame also takes the keyboard: the arrows move the photo (Shift for
  * bigger steps), + and − zoom.
  */
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import {
@@ -22,10 +22,9 @@ import {
   MAX_ZOOM,
   MIN_ZOOM,
   SQUARE_ASPECT,
-  clampZoom,
   crestImageStyle,
   cropFromView,
-  panView,
+  keyedView,
   portraitOpeningView,
   viewFromCrop,
   type CropView,
@@ -34,14 +33,21 @@ import {
 import { cropToCssStyle, faceBiasedDefaultCrop } from "@/lib/portrait-crop";
 import type { PortraitCrop } from "@/types/character";
 import { Button, Dialog } from "@/ui";
+import { useCropGestures } from "./use-crop-gestures";
 
-/** One arrow press moves the photo by this share of the frame (Shift: five times). */
-const KEY_STEP = 0.02;
+type CropShape = "banner" | "portrait" | "medal";
+
+/** Each shape's own dialog title. */
+const TITLE_KEY: Record<CropShape, string> = {
+  banner: "portrait.crop.banner.title",
+  portrait: "portrait.crop.title",
+  medal: "portrait.sheet.title",
+};
 
 export function BannerCropDialog({
   shape = "banner",
   title,
-  reframe = false,
+  reframe,
   src,
   initialCrop,
   imageSize,
@@ -51,7 +57,7 @@ export function BannerCropDialog({
 }: {
   /** The campaign banner (16:9), a square portrait (a monster's), or the sheet's medal
    * (a square shown round). */
-  shape?: "banner" | "portrait" | "medal";
+  shape?: CropShape;
   /** The dialog's title, when it differs from the shape's own (a portrait's re-frame). */
   title?: string;
   /** Re-framing a portrait already on the sheet: with no saved crop it opens on what
@@ -70,6 +76,8 @@ export function BannerCropDialog({
   const banner = shape === "banner";
   const medal = shape === "medal";
   const aspect = banner ? BANNER_ASPECT : SQUARE_ASPECT;
+  // the medal's square frame and hint (the round window the medal shows)
+  const square = medal ? "square" : undefined;
   // A new portrait opens zoomed on the face; a re-frame opens where the medal is now.
   const opening = (image: ImageSize): CropView => {
     if (!medal || initialCrop) return viewFromCrop(image, initialCrop, aspect);
@@ -77,37 +85,19 @@ export function BannerCropDialog({
       ? viewFromCrop(image, faceBiasedDefaultCrop(image.width, image.height), aspect)
       : portraitOpeningView(image);
   };
-  const [size, setSize] = useState<ImageSize | null>(imageSize ?? null);
+  const [size, setSize] = useState<ImageSize | undefined>(imageSize);
   const [view, setView] = useState<CropView | null>(
     imageSize ? opening(imageSize) : null
   );
-  const frame = useRef<HTMLDivElement>(null);
-  // The pointers on the frame: one drags, two pinch.
-  const pointers = useRef(new Map<number, { x: number; y: number }>());
-  const pinch = useRef<{ distance: number; zoom: number } | null>(null);
+  const { frame, handlers, zoomTo } = useCropGestures(size, view, setView, aspect);
   const crop = size && view ? cropFromView(size, view, aspect) : null;
-
-  const distance = () => {
-    const [a, b] = [...pointers.current.values()];
-    return a && b ? Math.hypot(a.x - b.x, a.y - b.y) : 0;
-  };
-  const zoomTo = (zoom: number) => setView((v) => v && { ...v, zoom: clampZoom(zoom) });
 
   return (
     <Dialog
       open
       onClose={onCancel}
       color="grp"
-      title={
-        title ??
-        t(
-          medal
-            ? "portrait.sheet.title"
-            : banner
-              ? "portrait.crop.banner.title"
-              : "portrait.crop.title"
-        )
-      }
+      title={title ?? t(TITLE_KEY[shape])}
       closeLabel={t("common.close")}
       actions={
         <>
@@ -118,81 +108,23 @@ export function BannerCropDialog({
         </>
       }
     >
-      <p className="f-quiet f-ask f-bcrop-hint" data-shape={medal ? "square" : undefined}>
+      <p className="f-quiet f-ask f-bcrop-hint" data-shape={square}>
         {t(medal ? "portrait.sheet.hint" : "portrait.crop.subtitle")}
       </p>
       <div
         ref={frame}
         className={banner ? "f-bcrop" : "f-bcrop f-bcrop-square"}
-        data-shape={medal ? "square" : undefined}
+        data-shape={square}
         role="group"
         tabIndex={0}
         aria-label={t("portrait.crop.frameLabel")}
         onKeyDown={(e) => {
-          if (!size) return;
-          if (e.key === "+" || e.key === "=") {
-            e.preventDefault();
-            setView((v) => v && { ...v, zoom: clampZoom(v.zoom + 0.1) });
-            return;
-          }
-          if (e.key === "-" || e.key === "_") {
-            e.preventDefault();
-            setView((v) => v && { ...v, zoom: clampZoom(v.zoom - 0.1) });
-            return;
-          }
-          const arrow = {
-            ArrowLeft: [-1, 0],
-            ArrowRight: [1, 0],
-            ArrowUp: [0, -1],
-            ArrowDown: [0, 1],
-          }[e.key];
-          if (!arrow) return;
+          const next = size && view && keyedView(size, view, e.key, e.shiftKey, aspect);
+          if (!next) return;
           e.preventDefault();
-          // in units of a 100-wide frame, so a step is a share of the frame on any screen
-          const step = 100 * KEY_STEP * (e.shiftKey ? 5 : 1);
-          const [x = 0, y = 0] = arrow;
-          setView(
-            (v) =>
-              v &&
-              panView(size, v, { dx: x * step, dy: y * step, frameWidth: 100 }, aspect)
-          );
+          setView(next);
         }}
-        onPointerDown={(e) => {
-          e.currentTarget.setPointerCapture(e.pointerId);
-          pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
-          if (pointers.current.size === 2 && view)
-            pinch.current = { distance: distance(), zoom: view.zoom };
-        }}
-        onPointerMove={(e) => {
-          const last = pointers.current.get(e.pointerId);
-          if (!last || !size) return;
-          pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
-          if (pointers.current.size === 2 && pinch.current) {
-            const start = pinch.current;
-            if (start.distance > 0) zoomTo((start.zoom * distance()) / start.distance);
-            return;
-          }
-          const frameWidth = frame.current?.clientWidth ?? 0;
-          setView(
-            (v) =>
-              v &&
-              panView(
-                size,
-                v,
-                { dx: e.clientX - last.x, dy: e.clientY - last.y, frameWidth },
-                aspect
-              )
-          );
-        }}
-        onPointerUp={(e) => {
-          pointers.current.delete(e.pointerId);
-          if (pointers.current.size < 2) pinch.current = null;
-        }}
-        onPointerCancel={(e) => {
-          pointers.current.delete(e.pointerId);
-          pinch.current = null;
-        }}
-        onWheel={(e) => view && zoomTo(view.zoom - e.deltaY / 500)}
+        {...handlers}
       >
         <img
           src={src}
@@ -226,34 +158,7 @@ export function BannerCropDialog({
             <span aria-hidden="true">+</span>
           </span>
         </label>
-        {(banner || medal) && (
-          <div className="f-bcrop-prev">
-            {medal ? (
-              // the medal, drawn as the ring draws a crop: the photo over-sized and shifted
-              <span
-                className="f-bcrop-preview"
-                data-shape="medal"
-                role="img"
-                aria-label={t("portrait.sheet.preview")}
-              >
-                {crop && <img src={src} alt="" style={cropToCssStyle(crop)} />}
-              </span>
-            ) : (
-              <span
-                className="f-bcrop-preview"
-                role="img"
-                aria-label={t("campaignScreen.crestPreview")}
-              >
-                <img src={src} alt="" style={crestImageStyle(crop)} />
-              </span>
-            )}
-            <span className="f-lbl" aria-hidden="true">
-              {t(
-                medal ? "portrait.sheet.previewShort" : "campaignScreen.crestPreviewShort"
-              )}
-            </span>
-          </div>
-        )}
+        {shape !== "portrait" && <CropPreview medal={medal} src={src} crop={crop} />}
       </div>
       {onRemove && (
         <div className="f-ask">
@@ -263,5 +168,44 @@ export function BannerCropDialog({
         </div>
       )}
     </Dialog>
+  );
+}
+
+/** The live preview beside the zoom: the medal, or the header's round crest. */
+function CropPreview({
+  medal,
+  src,
+  crop,
+}: {
+  medal: boolean;
+  src: string;
+  crop: PortraitCrop | null;
+}) {
+  const { t } = useTranslation();
+  return (
+    <div className="f-bcrop-prev">
+      {medal ? (
+        // the medal, drawn as the ring draws a crop: the photo over-sized and shifted
+        <span
+          className="f-bcrop-preview"
+          data-shape="medal"
+          role="img"
+          aria-label={t("portrait.sheet.preview")}
+        >
+          {crop && <img src={src} alt="" style={cropToCssStyle(crop)} />}
+        </span>
+      ) : (
+        <span
+          className="f-bcrop-preview"
+          role="img"
+          aria-label={t("campaignScreen.crestPreview")}
+        >
+          <img src={src} alt="" style={crestImageStyle(crop)} />
+        </span>
+      )}
+      <span className="f-lbl" aria-hidden="true">
+        {t(medal ? "portrait.sheet.previewShort" : "campaignScreen.crestPreviewShort")}
+      </span>
+    </div>
   );
 }

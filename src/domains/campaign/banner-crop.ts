@@ -140,3 +140,34 @@ export function crestImageStyle(crop: PortraitCrop | null): CSSProperties {
     transform: `scale(${String(cropZoomFactor(safe))})`,
   };
 }
+
+/** One arrow press moves the photo by this share of the frame (Shift: five times). */
+export const KEY_STEP = 0.02;
+
+const ARROWS: Readonly<Record<string, readonly [number, number]>> = {
+  ArrowLeft: [-1, 0],
+  ArrowRight: [1, 0],
+  ArrowUp: [0, -1],
+  ArrowDown: [0, 1],
+};
+
+/**
+ * The frame's keyboard: + and − zoom by a tenth, an arrow moves the photo one step
+ * (Shift: five). `null` for any other key, which the frame leaves to the page.
+ */
+export function keyedView(
+  image: ImageSize,
+  view: CropView,
+  key: string,
+  shift: boolean,
+  aspect: number = BANNER_ASPECT
+): CropView | null {
+  if (key === "+" || key === "=") return { ...view, zoom: clampZoom(view.zoom + 0.1) };
+  if (key === "-" || key === "_") return { ...view, zoom: clampZoom(view.zoom - 0.1) };
+  const arrow = ARROWS[key];
+  if (!arrow) return null;
+  // in units of a 100-wide frame, so a step is a share of the frame on any screen
+  const step = 100 * KEY_STEP * (shift ? 5 : 1);
+  const drag = { dx: arrow[0] * step, dy: arrow[1] * step, frameWidth: 100 };
+  return panView(image, view, drag, aspect);
+}

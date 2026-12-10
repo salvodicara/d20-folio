@@ -9,13 +9,13 @@
 import type { ReactNode } from "react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import type { TFunction } from "i18next";
 
 import { BannerCropDialog } from "@/domains/campaign/ui/BannerCropDialog";
 import { usePortraitCrop } from "@/hooks/usePortraitCrop";
-import { cropToCssStyle, normalizePortraitCrop } from "@/lib/portrait-crop";
 import { useCharacterStore } from "@/stores/characterStore";
-import { Button, Dialog, type PageMenuAction } from "@/ui";
-import { FACE_POSITION } from "@/ui/face-position";
+import type { PageMenuAction } from "@/ui";
+import { PortraitFileInput, PortraitPane, RemovePortraitAsk } from "./PortraitDialogs";
 
 export interface SheetPortrait {
   /** The ⋯ entries (empty for anyone but the owner, and while a save runs). */
@@ -34,143 +34,83 @@ export function useSheetPortrait(owner: boolean): SheetPortrait {
   const { t } = useTranslation();
   const photo = useCharacterStore((s) => s.character?.portraitUrl ?? null);
   const savedCrop = useCharacterStore((s) => s.character?.portraitCrop ?? null);
-  const hasPortrait = !!photo;
-  const framed = normalizePortraitCrop(savedCrop);
-  const {
-    fileInputRef,
-    cropSrc,
-    uploading,
-    initialCropArea,
-    openFilePickerForNew,
-    onFileChange,
-    onConfirm,
-    onCancel,
-    openRecrop,
-    removePortrait,
-  } = usePortraitCrop();
+  const crop = usePortraitCrop();
   const [paneOpen, setPaneOpen] = useState(false);
   const [asking, setAsking] = useState(false);
   // a re-frame says so in the cropper's title; a new photo is framed for the first time
   const [reframing, setReframing] = useState(false);
 
-  if (!owner) return { actions: [], has: hasPortrait, busy: false, ui: null };
+  if (!owner) return { actions: [], has: !!photo, busy: false, ui: null };
 
   const pickNew = () => {
     setReframing(false);
-    openFilePickerForNew();
+    crop.openFilePickerForNew();
   };
   const reframe = () => {
     setReframing(true);
-    openRecrop();
+    crop.openRecrop();
   };
-  const choices: PageMenuAction[] = hasPortrait
-    ? [
-        { label: t("portrait.sheet.change"), icon: "u-image", onSelect: pickNew },
-        { label: t("portrait.sheet.reframe"), icon: "u-move", onSelect: reframe },
-        {
-          label: t("portrait.sheet.remove"),
-          icon: "u-delete",
-          onSelect: () => setAsking(true),
-        },
-      ]
-    : [{ label: t("portrait.sheet.add"), icon: "u-add", onSelect: pickNew }];
+  const choices = portraitChoices(t, !!photo, {
+    pickNew,
+    reframe,
+    remove: () => setAsking(true),
+  });
 
   return {
-    actions: uploading ? [] : choices,
-    has: hasPortrait,
-    busy: uploading,
-    onMedal: hasPortrait ? () => setPaneOpen(true) : pickNew,
+    actions: crop.uploading ? [] : choices,
+    has: !!photo,
+    busy: crop.uploading,
+    onMedal: photo ? () => setPaneOpen(true) : pickNew,
     ui: (
       <>
-        <input
-          ref={fileInputRef}
-          type="file"
-          accept="image/*"
-          hidden
-          onChange={(e) => void onFileChange(e)}
+        <PortraitFileInput
+          inputRef={crop.fileInputRef}
+          uploading={crop.uploading}
+          onFileChange={crop.onFileChange}
         />
-        {/* a save or a removal under way, said to a screen reader */}
-        <span className="f-sr" role="status">
-          {uploading ? t("portrait.sheet.saving") : ""}
-        </span>
-        {/* D&D Beyond's portrait pane: the portrait as the sheet shows it, its choices */}
         {paneOpen && photo && (
-          <Dialog
-            open
+          <PortraitPane
+            photo={photo}
+            savedCrop={savedCrop}
+            choices={choices}
+            busy={crop.uploading}
             onClose={() => setPaneOpen(false)}
-            title={t("portrait.crop.eyebrow")}
-            closeLabel={t("common.close")}
-          >
-            <div className="f-ask f-portrait-pane">
-              <span
-                className="f-bcrop-preview"
-                data-shape="medal"
-                data-size="lg"
-                role="img"
-                aria-label={t("portrait.sheet.current")}
-              >
-                <img
-                  src={photo}
-                  alt=""
-                  style={framed ? cropToCssStyle(framed) : FACE_POSITION}
-                />
-              </span>
-              <div className="f-portrait-acts">
-                {choices.map((a, i) => (
-                  <Button
-                    key={a.label}
-                    icon={a.icon}
-                    kind={i === choices.length - 1 ? "quiet" : undefined}
-                    disabled={uploading}
-                    onClick={() => {
-                      setPaneOpen(false);
-                      a.onSelect();
-                    }}
-                  >
-                    {a.label}
-                  </Button>
-                ))}
-              </div>
-            </div>
-          </Dialog>
+          />
         )}
-        {cropSrc && (
+        {crop.cropSrc && (
           <BannerCropDialog
             shape="medal"
             title={reframing ? t("portrait.sheet.reframeTitle") : undefined}
             reframe={reframing}
-            src={cropSrc}
-            initialCrop={initialCropArea}
-            onSave={(crop) => void onConfirm(crop)}
-            onCancel={onCancel}
+            src={crop.cropSrc}
+            initialCrop={crop.initialCropArea}
+            onSave={(area) => void crop.onConfirm(area)}
+            onCancel={crop.onCancel}
           />
         )}
         {asking && (
-          <Dialog
-            open
+          <RemovePortraitAsk
             onClose={() => setAsking(false)}
-            title={t("portrait.sheet.removeTitle")}
-            closeLabel={t("common.close")}
-            actions={
-              <>
-                <Button onClick={() => setAsking(false)}>{t("common.cancel")}</Button>
-                <Button
-                  kind="danger"
-                  icon="u-delete"
-                  onClick={() => {
-                    setAsking(false);
-                    void removePortrait();
-                  }}
-                >
-                  {t("portrait.sheet.remove")}
-                </Button>
-              </>
-            }
-          >
-            <p className="f-ask f-portrait-ask">{t("portrait.sheet.removeBody")}</p>
-          </Dialog>
+            onRemove={() => void crop.removePortrait()}
+          />
         )}
       </>
     ),
   };
+}
+
+/** The ⋯ entries and the pane's buttons: add a first portrait, or change, re-frame or
+ *  remove the one there is. */
+function portraitChoices(
+  t: TFunction,
+  has: boolean,
+  on: { pickNew: () => void; reframe: () => void; remove: () => void }
+): PageMenuAction[] {
+  if (!has)
+    return [{ label: t("portrait.sheet.add"), icon: "u-add", onSelect: on.pickNew }];
+  return [
+    { label: t("portrait.sheet.change"), icon: "u-image", onSelect: on.pickNew },
+    { label: t("portrait.sheet.reframe"), icon: "u-move", onSelect: on.reframe },
+    { label: t("portrait.sheet.remove"), icon: "u-delete", onSelect: on.remove },
+  ];
 }
