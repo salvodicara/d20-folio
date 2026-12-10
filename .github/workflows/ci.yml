@@ -319,11 +319,11 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 2
     steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          sparse-checkout: scripts/ci
       - name: Every job succeeded
         env:
           RESULTS: ${{ join(needs.*.result, ' ') }}
-        run: |
-          echo "job results: $RESULTS"
-          for result in $RESULTS; do
-            [ "$result" = success ] || { echo "✗ a CI job ended '$result'"; exit 1; }
-          done
+        # Unquoted on purpose: one argument per job result.
+        run: bash scripts/ci/gate.sh $RESULTS

@@ -104,7 +104,7 @@ newer merge).
 
 **A branch Verify only when it can find something** (coordinator, 2026-12-10). Each dispatched
 Verify takes about 8 runners and makes every other PR wait. Dispatch one on a PR branch with
-`just verify-branch`, which runs it only when the branch touches `src/`, `tests/e2e/`, a
+`just verify-branch`, which waits for a green `CI gate` on the head and runs it only when the branch touches `src/`, `tests/e2e/`, a
 Playwright config or the pack (`scripts/ci/change-scope.ts`) and says why otherwise. Verify on
 `main` always runs. `merge-pr.sh` never requires a branch Verify; it only waits for one that is
 running on the head.
