@@ -21,7 +21,8 @@ import type { ProficiencyToken } from "@/types/ids";
 
 /**
  * Mint a {@link ProficiencyToken} from a kebab token id. The ONE sanctioned cast
- * site for the brand (enforced by `branded-id-minters.guard.test.ts`): the data
+ * site for the brand (enforced by
+ * `branded-id-minters.guard` in `source-scan.guard.test.ts`): the data
  * authoring layer, the grant evaluator's `pact-weapon` union, the override pickers
  * and the codec override-conform boundary all obtain the brand through here, never an
  * `as ProficiencyToken` cast. The caller is responsible for passing a real token —

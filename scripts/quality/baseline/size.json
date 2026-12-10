@@ -2243,7 +2243,7 @@
       23
     ],
     "max-lines File": [
-      3223
+      3220
     ],
     "max-lines-per-function Arrow function": [
       80,
@@ -2403,7 +2403,7 @@
       31
     ],
     "max-lines File": [
-      1856
+      1855
     ],
     "max-lines-per-function Function 'ActionCheckEntry'": [
       128
@@ -2418,7 +2418,7 @@
       62
     ],
     "max-lines-per-function Function 'PlayTab'": [
-      631
+      629
     ],
     "max-lines-per-function Function 'ReactionCard'": [
       99
@@ -5166,7 +5166,7 @@
   },
   "src/stores/combatStore.ts": {
     "max-lines File": [
-      640
+      619
     ],
     "max-lines-per-function Arrow function": [
       444
