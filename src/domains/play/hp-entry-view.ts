@@ -1,13 +1,13 @@
 /**
  * What entered damage will do, for the note of «Danni e cure» (approved prototype
- * x-play-hp): the damage after the character's own defenses, what a pool (Arcane Ward)
+ * x-play-hp): the damage after the character's own defenses, what an absorbing pool
  * and the temporary HP take first, the HP before and after, and the concentration
  * save's DC. It runs the very path the Danni button commits (`resolveDamageIntake`,
  * then the engine's pure `takeDamage`), so the note and the result never disagree.
  *
  * A hit can have several parts (8 slashing + 7 fire, #1613), each with its type and the
  * source of the hit, as the classic HP popover stages them. They resolve together, so a
- * defense that the whole hit shares (Heavy Armor Master's reduction) applies once.
+ * defense that the whole hit shares (a feat's flat reduction) applies once.
  */
 import { concentrationSaveDc } from "@/lib/compute";
 import {
@@ -28,7 +28,7 @@ export interface HpEntryNote {
   parts: ResolvedDamagePart[];
   /** The defense that changed a one-part hit, if one did (several parts show their own). */
   defense: "immune" | "resisted" | "doubled" | "reduced" | null;
-  /** What absorbing pools (Arcane Ward) take first. */
+  /** What absorbing pools take first. */
   absorbed: number;
   /** Temporary HP it takes. */
   fromTemp: number;

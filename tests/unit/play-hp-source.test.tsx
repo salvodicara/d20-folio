@@ -1,6 +1,6 @@
 /**
  * «Damage and healing» on the new sheet names the source of a hit when the character
- * resists one (#1613; the classic HP popover's source chip, e.g. an Abjurer's
+ * resists one (#1613; the classic HP popover's source chip, e.g. a subclass's
  * resistance to damage from spells): the part carries the source to Damage, and the
  * note halves it. The hook is wrapped so the character resists spells; the real hook
  * does the rest.
