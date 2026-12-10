@@ -27,6 +27,7 @@
     />
     <link rel="stylesheet" href="style.css" />
     <script src="../engine.js"></script>
+    <script src="../details.js"></script>
     <script src="../roster.js"></script>
     <script src="strings.js"></script>
     <script src="cards.js"></script>
@@ -77,8 +78,17 @@
       id="checks"
       role="dialog"
       aria-modal="false"
-      aria-label="Cosa tiro?"
+      aria-label="Cerca"
     ></section>
+    <div class="sheet-scrim" id="sheetScrim"></div>
+    <aside
+      class="sheet"
+      id="sheet"
+      tabindex="-1"
+      role="dialog"
+      aria-modal="false"
+      aria-labelledby="sheetTitle"
+    ></aside>
     <div
       class="pop"
       id="pop"

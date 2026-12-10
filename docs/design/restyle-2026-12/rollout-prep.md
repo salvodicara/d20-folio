@@ -76,3 +76,50 @@ The rollout order follows the shared components:
 4. The move row or card, and the explain sheet.
 5. The HP block and resource pips.
 6. Screens, one batch at a time, each with before/after shots to the coordinator.
+
+## Newcomer gaps the components must close
+
+The Product-goal session checked every play moment with a newcomer's eyes (2026-12-10). Each
+gap below becomes a rule for one shared component:
+
+- **Turn economy strip:** show what the player can still do («Puoi ancora: azione bonus,
+  reazione, 6 m»), not only what is spent.
+- **Spell slots:** the slot picker says in one line what a slot is, then asks «Quale slot?».
+- **Number:** the modifier is big and the score small. Disadvantage from a condition shows under
+  the number («Svantaggio · Avvelenato»).
+- **Breakdown:** armour and shield by name («Armatura di cuoio 11 · DES +3 · Scudo +2»).
+- **Damage tray:** words, not multipliers («Dimezzato», «Resistente», «Immune», «Vulnerabile»).
+- **Reactions:** when a reaction is usable, the player gets a prompt instead of a static list.
+- Still to design: Hit Dice on a short rest, companions (a familiar has to be prepared first),
+  multiclass, homebrew.
+
+## Engine seams to build on
+
+These are on Product-goal branches. Check that they have landed on `main` before building on
+them:
+
+- **Plan:** `planFor(doc, declared, { round, locale })` in
+  `src/domains/play/playbook/plan-for.ts` (#1644).
+  - Situations: enemy-adjacent, ally-down, target-far, enemies-grouped, tough-foe, can-hide. A
+    tap holds only for the round it was made in.
+  - It returns at most 3 moves. Each move has `stepId`, `name`, 1–2 `reasons`,
+    `cost { economy, spend? }`, `check?` and `because`.
+  - It puts a proficient weapon first (#1650).
+- **Check and save state:** `d20TestRollState(doc, { kind, ability, skill? })` in
+  `src/lib/views/d20-test-roll-state.ts` (#1630). It returns `state`, `sources`, `situational`
+  and `autoFail`.
+- **AC breakdown:** the breakdown parts carry the armour and shield names as LocText (#1634).
+- **«Di' al DM» and «Il DM deve sapere» lines:** a sentence key plus its numbers (#1646). Next on
+  the Product-goal session's list.
+
+## Code shape (the quality ratchet, #1636)
+
+CI fails new code with a function over 60 lines, complexity over 15, a file over 400 lines, a
+copied block or an unused export. So each component gets its own small file:
+
+- a view function that turns an engine view into display props;
+- a presentational component;
+- its CSS tokens.
+
+Each direction's look lives in tokens, never in forked components. Every screen is composed
+from these components, so no layout block is copied from one screen to another.

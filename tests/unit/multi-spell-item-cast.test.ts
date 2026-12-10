@@ -64,9 +64,12 @@ function spellIdsNamedIn(table: string): string[] {
   return ids.sort();
 }
 
+/** The header row of an item's charge table (a Markdown pipe table in the prose). */
+const CHARGE_TABLE = "| Spell | Charge Cost |";
+
 describe("multi-spell magic-item casts are derived from their EN rules tables", () => {
   const tableItems = SRD_MAGIC_ITEMS.filter((item) => {
-    return optionalItemDescription(item.id)?.includes("Spell Charge Cost") === true;
+    return optionalItemDescription(item.id)?.includes(CHARGE_TABLE) === true;
   });
 
   it("finds the charged-spell-table family from prose", () => {
@@ -75,7 +78,7 @@ describe("multi-spell magic-item casts are derived from their EN rules tables", 
 
   it.each(tableItems)("$id declares every spell named by its charge table", (item) => {
     const description = itemDescription(item.id);
-    const table = description.slice(description.indexOf("Spell Charge Cost"));
+    const table = description.slice(description.indexOf(CHARGE_TABLE));
     expect(castSpellIds(item.grants ?? []), item.id).toEqual(spellIdsNamedIn(table));
 
     const charges = parseMagicItemCharges(item);
@@ -119,7 +122,7 @@ describe("multi-spell magic-item casts are derived from their EN rules tables", 
     );
     if (!item) throw new Error("missing ring-of-elemental-command");
     const description = itemDescription(item.id);
-    const table = description.slice(description.indexOf("Plane Spells (Charges)"));
+    const table = description.slice(description.indexOf("| Plane | Spells (Charges) |"));
     expect(castSpellIds(item.grants ?? [])).toEqual(spellIdsNamedIn(table));
     expect(castSpellIds(item.grants ?? [])).toContain("feather-fall");
     expect(parseMagicItemCharges(item)).toBe(5);
