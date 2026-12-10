@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0b0e0e" />
+    <meta name="color-scheme" content="dark" />
+    <title>Lyra Voss · Live · d20 Folio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3/dist/tabler-icons.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="../engine.js"></script>
+    <script src="../roster.js"></script>
+    <script src="strings.js"></script>
+  </head>
+  <body class="play">
+    <a class="skip" href="#main" data-s="tabs.live"></a>
+
+    <header class="appbar">
+      <a class="brand" href="roster.html" data-href-lang>
+        <i class="ti ti-arrow-back-up" aria-hidden="true"></i
+        ><span data-s="roster"></span>
+      </a>
+      <p class="session">
+        <i class="ti ti-broadcast" aria-hidden="true"></i><span data-s="session"></span>
+      </p>
+      <nav class="tabs" id="tabs" aria-label="" data-aria="tabsLabel"></nav>
+      <div class="appbar-end">
+        <button class="cmdk" type="button" aria-keyshortcuts="Meta+K">
+          <i class="ti ti-search" aria-hidden="true"></i><span data-s="search"></span
+          ><kbd>⌘K</kbd>
+        </button>
+        <a class="lang" data-lang-link
+          ><i class="ti ti-language" aria-hidden="true"></i
+          ><span data-s="langSwitch"></span
+        ></a>
+      </div>
+    </header>
+
+    <section class="strip" id="strip" aria-label="Lyra Voss"></section>
+
+    <main id="main">
+      <section class="dmknow" id="dmknow" aria-labelledby="dmk-title"></section>
+      <div class="view" data-view="live">
+        <div class="work">
+          <section class="now" id="now" aria-labelledby="now-title"></section>
+          <aside class="side">
+            <section
+              class="rolls panel"
+              id="rolls"
+              aria-labelledby="rolls-title"
+            ></section>
+            <section class="feed panel" id="feed" aria-labelledby="feed-title"></section>
+          </aside>
+        </div>
+      </div>
+      <div class="view" data-view="sheet" hidden></div>
+      <div class="view" data-view="diary" hidden></div>
+    </main>
+
+    <dialog class="palette" id="palette">
+      <form method="dialog" class="pal-form">
+        <i class="ti ti-search" aria-hidden="true"></i>
+        <input
+          id="palette-input"
+          name="q"
+          type="search"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <kbd>esc</kbd>
+      </form>
+      <ul id="palette-list" class="pal-list"></ul>
+    </dialog>
+
+    <aside class="caption" id="caption" aria-live="polite" hidden></aside>
+
+    <script src="play.js"></script>
+  </body>
+</html>

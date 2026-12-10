@@ -169,6 +169,7 @@
       "via": "tramite",
       "alreadyYours": "Già tra i tuoi",
       "addedToast": "Incantesimo aggiunto: {{name}}",
+      "editedToast": "Incantesimo modificato: {{name}}",
       "upToLevel": "Fino al livello {{level}}: gli incantesimi che puoi lanciare.",
       "customOpen": "Incantesimo personalizzato",
       "customBack": "Torna all'elenco",

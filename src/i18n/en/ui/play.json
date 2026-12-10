@@ -169,6 +169,7 @@
       "via": "through",
       "alreadyYours": "Already yours",
       "addedToast": "Spell added: {{name}}",
+      "editedToast": "Spell updated: {{name}}",
       "upToLevel": "Up to level {{level}}: the spells you can cast.",
       "customOpen": "Custom spell",
       "customBack": "Back to the list",
