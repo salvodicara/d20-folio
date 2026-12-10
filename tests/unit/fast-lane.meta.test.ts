@@ -14,7 +14,7 @@
 import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { resolve, join } from "node:path";
-import { JSDOM_TS_TESTS, PACK_JSDOM_TS_TESTS } from "../lanes";
+import { JSDOM_TS_TESTS, MODULE_MOCK_PATTERN, PACK_JSDOM_TS_TESTS } from "../lanes";
 
 const REPO_ROOT = resolve(__dirname, "../..");
 
@@ -103,6 +103,24 @@ describe("fast lane — jsdom/React-free", () => {
     expect(fastFiles.length).toBeGreaterThan(100);
     const offenders = findFastLaneDomImports();
     expect(offenders, formatFastLaneOffenders(offenders)).toEqual([]);
+  });
+
+  // A file that mocks a module must run isolated (`fast-mocks`): in the shared module
+  // graph its fake would leak into other files (tests/lanes.ts says why).
+  it("sends every way of replacing a module to the isolated fast-mocks project", () => {
+    const mocking = [
+      "mock",
+      "doMock",
+      "unmock",
+      "doUnmock",
+      "resetModules",
+      "stubGlobal",
+      "stubEnv",
+    ];
+    for (const call of mocking)
+      expect(MODULE_MOCK_PATTERN.test(`vi.${call}("x")`)).toBe(true);
+    expect(MODULE_MOCK_PATTERN.test("vi.mocked(fn)")).toBe(false);
+    expect(MODULE_MOCK_PATTERN.test("vi.fn()")).toBe(false);
   });
 
   it("every JSDOM_TS_TESTS entry exists and is a .test.ts", () => {
