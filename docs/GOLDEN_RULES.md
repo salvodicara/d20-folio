@@ -14,7 +14,7 @@ Abbreviazioni delle fonti. `GR#n @main` = `docs/GOLDEN_RULES.md` su `origin/main
 ## Gusto e prodotto
 
 1. **Prima copia i migliori, poi falli meglio. Non inventare.** Per scheda e libreria il modello è
-   D&D Beyond, per il combattimento BG3, per la campagna Kanka. Si copiano schemi e logiche, mai
+   D&D Beyond, per la campagna Kanka; per lo stile vale #18. Si copiano schemi e logiche, mai
    immagini o altri asset. _Perché:_ «ogni volta che fai a modo tuo, fai un casino». —
    GR#30 @2158b7f6, DEC 2026-09-03, DEC 2026-09-09, I-236, I-252
 2. **Solo il necessario, e tutto il necessario.** Ogni elemento deve guadagnarsi il posto; nel
@@ -46,11 +46,7 @@ Abbreviazioni delle fonti. `GR#n @main` = `docs/GOLDEN_RULES.md` su `origin/main
 9. **Scegliere è un momento importante.** Prima leggi, poi scegli: sfogliare non decide niente. Le
    opzioni non idonee vengono nascoste, non mostrate in grigio, e le scelte che ne derivano si
    aprono sotto la scelta che le ha causate. — COST §2.7
-10. **Premium e un po' magico.** Mai l'aspetto di una dashboard, di un SaaS, di una pratica alle
-    poste o di una pergamena ovunque. Lo sfarzo visivo va a ciò che il giocatore sta decidendo, non
-    alla decorazione. La direzione (BG3 come in d20-studio o «Tactical Codex» rifinito) il
-    proprietario la sceglie vedendo esempi su schermate vere di Folio. — I-253, I-255, PROD
-    Anti-references, COST §4.16, DEC 2026-09-09, owner 2026-10-08
+10. _Sostituita da #18._
 11. **Il diavolo sta nei dettagli.** Un solo sistema coerente: margini, spaziature, posizione e
     misura dei comandi. Il testo che identifica qualcosa non si tronca mai a metà. _Perché:_ sono
     i difetti che fanno sembrare l'app «AI slop» o poco professionale. — I-250, I-255, COST §4.17,
@@ -71,13 +67,10 @@ Abbreviazioni delle fonti. `GR#n @main` = `docs/GOLDEN_RULES.md` su `origin/main
     registro, senza che nessuno prenda appunti. Da quel registro l'app genera un resoconto
     deterministico (niente AI) di scontri e sessione, da copiare e dare a un'AI per il riassunto.
     _Perché:_ il DM oggi passa gli scontri a prendere note invece di divertirsi. — owner 2026-10-08
-17. **«C · BG3 craft»: lo stile di BG3, fatto bene.** Restano i colori, l'oro, l'atmosfera fantasy e
-    il pulsante blu acceso. Un solo carattere, Source Serif 4, per titoli, nomi, testo, pulsanti e
-    ogni numero (cifre piene e allineate, pesi 400 e 600, maiuscole solo nelle etichette corte). Una
-    sola famiglia di pulsanti come in BG3: blu acceso a vetro con bordo oro, cornice oro, testo oro,
-    rosso; stessa altezza e raggio, stati chiari. Da qui il proprietario delega i dettagli di design
-    alle migliori pratiche (impeccable, design-review, prodotti di riferimento), senza attendere
-    approvazioni; l'asticella è il livello professionale su ogni schermata. — owner 2026-11-27
+17. **Il design si decide con le migliori pratiche.** (Lo stile BG3 di questa regola è sostituito da
+    #18.) Il proprietario delega i dettagli di design alle migliori pratiche (impeccable,
+    design-review, prodotti di riferimento), senza attendere approvazioni; l'asticella è il livello
+    professionale su ogni schermata. — owner 2026-11-27
 
 18. **Lo stile si rifà da zero, guidato dalla ricerca (sostituisce #1 per il combattimento, #10 e #17).**
     Un'app web moderna del 2026, bella e coerente su telefono e computer. Tre direzioni su schermate
@@ -157,32 +150,4 @@ Abbreviazioni delle fonti. `GR#n @main` = `docs/GOLDEN_RULES.md` su `origin/main
 
 ## Scartate
 
-| Regola (fonte)                                                                                 | Motivo                                                    |
-| ---------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| Gerarchia delle fonti e riconciliazione fra documenti (GR @main «Authority»)                   | burocrazia                                                |
-| Le «quattro biforcazioni» per cui fermarsi (GR @pre)                                           | assorbita in Modo #2                                      |
-| Un worktree per ogni attività, push diretto `HEAD:main` (GR#11)                                | superata dalla direzione del 2026-10-08                   |
-| Revisione «avversaria» in più passaggi prima del merge (GR#12, @pre)                           | burocrazia; sostituita da Pocock                          |
-| Corsie dei controlli: pre-commit, pre-push, CI, promozione di uno SHA (GR#14)                  | dettaglio da runbook (si tiene solo «mai `--no-verify`»)  |
-| Documentazione con cinque ruoli (GR#16 @v2)                                                    | burocrazia                                                |
-| Release in lockstep con changeset e changelog curato (GR#17)                                   | procedura, non regola: va in RELEASE.md                   |
-| Elenco degli strumenti per ruolo; livelli Fable/Opus; due rifiuti → agente nuovo (GR#18, @pre) | superata da Pocock; costosa                               |
-| Impeccable decide le scelte di design contestate (GR#19, GR#26)                                | legata a uno strumento; resta il principio                |
-| Delega di consegna v2 senza approvazione degli screenshot (GR#25 @v2)                          | legata a v2                                               |
-| Dossier di riferimento obbligatorio in ogni spec, verificato da test (GR#30 @2158b7f6)         | burocrazia; il principio resta (Gusto #1)                 |
-| PRODUCT §Steering in cima a tutto (GR#31)                                                      | legata a v2                                               |
-| Dadi 3D in app, tre livelli di automazione, log di ogni tiro (GR#32, PRODUCT v2)               | legata alla piena automazione / v2                        |
-| Contratti solo in `docs/program/`, registro unico, handoff NEXT.md (GR#36, GR#37)              | burocrazia (catene di consegne)                           |
-| Grafo graphify sempre aggiornato dal pre-commit (GR#38)                                        | strumento; recuperabile se utile                          |
-| Diagrammi solo da sorgenti archify validate (GR#39)                                            | burocrazia                                                |
-| Annotare subito ogni richiesta in PROGRESS.md (GR#4 @pre)                                      | burocrazia                                                |
-| Copertura minima dei test 80/75% (GR#13 @pre)                                                  | soglia arbitraria; conta il test che blinda il fatto      |
-| Invarianti D1, D3, D7–D10 (persistenza, unità, mock, sync, React)                              | regole tecniche: vanno nella doc di architettura          |
-| «Il tool supremo»: autosufficiente, tutto Foundry/Owlbear/Beyond (PRODUCT v2, I-005, I-193)    | ambizione v2/Studio abbandonata                           |
-| Ambiente di staging obbligatorio; CI sotto 15 minuti (PRODUCT v2, DEC 2026-09-03)              | legata a v2                                               |
-| Astra fa la grafica, Claude il resto (DEC 2026-09-09 pomeriggio)                               | superata: le regole sono uguali per tutti gli agenti      |
-| Mai riproporre l'opzione per disattivare scorciatoie e animazioni (DEC 2026-09-07)             | dettaglio specifico                                       |
-| Contratto navigabile; scelte visive numerate con screenshot affiancati (I-218, I-248)          | processo di Studio; resta «mostra con esempi»             |
-| Controllo automatico dei valori calcolati contro i token (I-250)                               | strumento pesante; resta il principio (Gusto #11)         |
-| Massima automazione visibile (I-027)                                                           | legata alla piena automazione; resta «numeri trasparenti» |
-| Prompt per la sessione successiva solo a lavoro finito (DEC 2026-09-07)                        | legata alle catene di consegne                            |
+Le regole scartate, con il motivo, sono nella storia git (commit 081fa378d).
