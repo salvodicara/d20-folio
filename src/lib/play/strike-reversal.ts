@@ -68,9 +68,8 @@ export function strikeRecord(
   };
 }
 
-/** This sheet's lines someone took out of the session's record (the DM's strike, or
- *  the player's own take-back from another device) that the sheet still holds: the
- *  sheet removing its line is the mark that each is reversed once. */
+/** This sheet's lines someone struck from the session's record that the sheet still
+ *  holds: the sheet removing its line is the mark that each is reversed once. */
 export function struckOwnEntries(
   items: readonly LogItem[],
   characterId: string,
@@ -78,7 +77,11 @@ export function struckOwnEntries(
 ): string[] {
   const prefix = `pc:${characterId}:`;
   return items.flatMap((item) => {
+    // Only a strike from the record (`<line>:struck`): the player's own take-back
+    // (`<line>:x`) was already undone by their sheet, and reaches any other open
+    // sheet of the same hero with the character itself.
     if (item.type !== "retract" || !item.target.startsWith(prefix)) return [];
+    if (item.id !== `${item.target}:struck`) return [];
     const entryId = item.target.slice(prefix.length);
     return held.has(entryId) ? [entryId] : [];
   });

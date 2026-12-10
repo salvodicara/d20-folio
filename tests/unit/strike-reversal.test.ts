@@ -120,14 +120,22 @@ describe("which of the sheet's lines were struck (#1631)", () => {
   const retract = (target: string, id = `${target}:struck`) =>
     ({ type: "retract", id, target, by: "dm", at: 1 }) as const;
 
-  it("a retraction of a line this sheet still holds, by anyone", () => {
+  it("a line someone struck from the record, that this sheet still holds", () => {
+    expect(
+      struckOwnEntries([retract("pc:char-ana:e1")], "char-ana", new Set(["e1", "e2"]))
+    ).toEqual(["e1"]);
+  });
+
+  // Their sheet already undid it; a second open sheet of the same hero gets that undo
+  // with the character, so reversing it again would give the hit back twice.
+  it("never the player's own take-back", () => {
     expect(
       struckOwnEntries(
-        [retract("pc:char-ana:e1"), retract("pc:char-ana:e2", "pc:char-ana:e2:x")],
+        [retract("pc:char-ana:e2", "pc:char-ana:e2:x")],
         "char-ana",
-        new Set(["e1", "e2"])
+        new Set(["e2"])
       )
-    ).toEqual(["e1", "e2"]);
+    ).toEqual([]);
   });
 
   it("never another hero's line, a DM line, or one the sheet no longer holds", () => {
