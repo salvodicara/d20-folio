@@ -377,12 +377,17 @@ function defaultAttack(
   const value = (a: RawResolvedAction): number =>
     averageDamage(a.summary.damage) *
     (a.source === "weapon" ? attacks : (a.summary.instances ?? 1));
-  // Stable sort: higher value, then ranged on a tie, then resolve order.
+  // Stable sort: a weapon the character is proficient with before one they are not
+  // (it hits more often, and a beginner is never steered to the weapon they are bad
+  // with), then higher value, then ranged on a tie, then resolve order.
   const ranked = pool
-    .map((a, index) => ({ a, index, v: value(a) }))
+    .map((a, index) => ({ a, index, v: value(a), off: notProficient(a) }))
     .sort(
       (x, y) =>
-        y.v - x.v || Number(isRanged(y.a)) - Number(isRanged(x.a)) || x.index - y.index
+        Number(x.off) - Number(y.off) ||
+        y.v - x.v ||
+        Number(isRanged(y.a)) - Number(isRanged(x.a)) ||
+        x.index - y.index
     )
     .map((x) => x.a);
   const best = ranked[0];
@@ -778,6 +783,11 @@ function grantsExtraAction(a: RawResolvedAction): boolean {
 function reactionTriggerOf(a: RawResolvedAction): string | undefined {
   const all = reactionTriggersOf(a);
   return all.find((token) => DEFENSIVE_TRIGGERS.has(token)) ?? all[0];
+}
+
+/** A carried weapon the character lacks proficiency with (no Proficiency Bonus to hit). */
+function notProficient(a: RawResolvedAction): boolean {
+  return a.source === "weapon" && a.summary.weaponParts?.proficient === false;
 }
 
 function isRanged(a: RawResolvedAction): boolean {

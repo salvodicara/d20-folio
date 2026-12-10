@@ -426,6 +426,30 @@ describe("Rogue", () => {
   });
 });
 
+describe("Bard: a weapon they are not proficient with (#1650)", () => {
+  // A 2024 bard is proficient with simple weapons only: the rapier hits harder on
+  // average but misses more, and a beginner must not be steered to it.
+  const bard = buildScenario({
+    name: "Bard 3",
+    raceId: "human",
+    classId: "bard",
+    subclassId: "college-of-lore",
+    level: 3,
+    background: "entertainer",
+    abilityScores: { STR: 8, DEX: 16, CON: 14, INT: 10, WIS: 12, CHA: 16 },
+    weapons: [
+      { srdId: "rapier", quantity: 1 },
+      { srdId: "dagger", quantity: 1 },
+    ],
+  });
+
+  it("the Attack step offers the proficient dagger before the rapier", () => {
+    const ids = optionIds(step(buildCombatPlaybook(bard), "action:default-attack"));
+    expect(ids.indexOf("weapon-dagger")).toBeGreaterThanOrEqual(0);
+    expect(ids.indexOf("weapon-dagger")).toBeLessThan(ids.indexOf("weapon-rapier"));
+  });
+});
+
 describe("player overrides", () => {
   it("a hidden step leaves the steps and the plan but is listed to show again", () => {
     const pb = buildCombatPlaybook(
