@@ -2633,7 +2633,6 @@ export function evaluateGrants(
 
   // Derived stats (AC bonus, HP per level, crit ranges, extra attack, attunement,
   // exhaustion recovery and ability floors/item bonuses fold through `lib/rules`)
-  const acFormulas: AcFormula[] = [];
   let hpFlat = 0;
   const hpFlatParts: AggregatedGrants["hpFlatParts"][number][] = [];
   const startOfTurnRegen: AggregatedGrants["startOfTurnRegen"][number][] = [];
@@ -2907,16 +2906,9 @@ export function evaluateGrants(
         if (gref?.kind === "magic-item") rules.push(...(compileGrant(g) ?? []));
         break;
       case "ac-formula":
-        acFormulas.push({
-          sourceId,
-          base: g.base,
-          bonuses: g.bonuses,
-          condition: g.condition,
-          shieldBonus: g.shieldBonus ?? 0,
-          // Toggle-gated formulas (Circle of the Moon Circle Forms) carry the
-          // `while-active` key that produced them; always-on formulas don't.
-          ...(activeKey === undefined ? {} : { activeKey }),
-        });
+        // A toggle-gated formula (Circle of the Moon Circle Forms) carries the
+        // `while-active` key that produced it; an always-on formula does not.
+        pushClauses(g, gref, activeKey);
         break;
       case "medium-armor-dex-cap":
         // The MAX cap wins; the lowest minDex among the winning caps gates it.
@@ -3991,7 +3983,7 @@ export function evaluateGrants(
       )
     ),
     acBonusAbilities: abilityTerms(values, "ac:bonus"),
-    acFormulas,
+    acFormulas: clauses.acFormulas,
     mediumArmorDexCap: clauses.mediumArmorDexCap,
     hpPerLevel: ruleNumber(values, "hp:per-level"),
     hpFlat,

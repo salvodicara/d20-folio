@@ -2219,6 +2219,11 @@
 .fui .f-tl-by {
   color: var(--muted);
 }
+/* a coin line's undo (the classic ledger's ✕): a 40 px target that keeps the line's height */
+.fui .f-tl > .f-tl-x {
+  flex: none;
+  margin: -8px -8px -8px -4px;
+}
 .fui .f-acts {
   display: flex;
   flex-wrap: wrap;
@@ -3031,6 +3036,43 @@
   padding: 8px 0;
   border-bottom: 1px solid var(--divider);
 }
+/* an action's pin beside its name (the classic Play's «Fissa in cima»): muted until
+   pinned, then gold and filled; a 32 px target that keeps the name line's height */
+.fui .f-act-pin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin: -6px 0 -6px 4px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: none;
+  color: var(--muted);
+  vertical-align: middle;
+  cursor: pointer;
+}
+.fui .f-act-pin[aria-pressed="true"] {
+  --pin-fill: currentColor;
+  color: var(--gold);
+}
+.fui .f-act-pin:focus-visible {
+  outline: 2px solid var(--gold-hi);
+  outline-offset: 1px;
+}
+/* with a pointer, an unpinned row shows its pin on hover only (a phone always shows it) */
+@media (hover: hover) {
+  .fui .f-act:not(:hover, :focus-within) .f-act-pin[aria-pressed="false"] {
+    opacity: 0;
+  }
+}
+/* the action list's filter box, under its chips */
+.fui .f-srch.f-act-srch {
+  width: 100%;
+  max-width: 360px;
+  margin: 8px 0;
+}
 .fui .f-act-c {
   white-space: nowrap;
   text-align: center;
@@ -3199,6 +3241,10 @@
 /* a tap on an editable note opens its row */
 .fui .f-feat-n[data-edit] {
   cursor: pointer;
+}
+/* a choice the feature still owes (a feat's missing spells): in view under the row */
+.fui .f-feat-ask {
+  margin: 0 0 12px;
 }
 .fui .f-feat-d textarea.f-area {
   min-height: 96px;
@@ -5512,6 +5558,16 @@
 }
 .fui .f-tile:hover {
   border-color: var(--line-strong);
+}
+/* the «Crea un personaggio» tile at the character cap: no way in, the reason below */
+.fui .f-tile[aria-disabled="true"] {
+  cursor: default;
+}
+.fui .f-tile[aria-disabled="true"]:hover {
+  border-color: var(--orn-line);
+}
+.fui .f-tile[aria-disabled="true"] > .f-ic {
+  color: var(--disabled-text);
 }
 .fui .f-tile > .f-ic {
   width: 48px;

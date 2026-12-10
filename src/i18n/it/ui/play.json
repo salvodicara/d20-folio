@@ -606,7 +606,14 @@
     "features": {
       "species": "Tratti della specie",
       "none": "Ancora nessun privilegio.",
-      "uses": "{{left}} usi rimasti su {{max}}"
+      "uses": "{{left}} usi rimasti su {{max}}",
+      "addCustom": "Aggiungi privilegio personalizzato",
+      "customAdd": "Aggiungi privilegio",
+      "customAdded": "{{name}} aggiunto",
+      "customTotalHelp": "Un numero, oppure PB (bonus di competenza), CHA…",
+      "changeFor": "Modifica {{name}}",
+      "rePicked": "{{name}}: scelte aggiornate",
+      "choicesSaved": "{{name}}: incantesimi aggiunti"
     },
     "notes": {
       "label": "Note personali",

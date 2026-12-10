@@ -76,6 +76,15 @@ describe("the fight's portraits", () => {
     expect(art).toEqual({ url: "https://example.test/p.jpg", crop });
   });
 
+  it("the DM's own monster's line shows its portrait, with its crop", () => {
+    const art = fightArtOf({
+      kind: "monster",
+      portraitUrl: "https://example.test/mire-witch.png",
+      portraitCrop: crop,
+    } as never);
+    expect(art).toEqual({ url: "https://example.test/mire-witch.png", crop });
+  });
+
   it("CropImg draws a slot's portrait through its crop, else face in view", () => {
     const cropped = render(<CropImg src="https://example.test/p.jpg" crop={crop} />);
     expect(
