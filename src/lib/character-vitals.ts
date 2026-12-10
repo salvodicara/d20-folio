@@ -6,7 +6,7 @@
  * The stored session fields are the truth. This module once also read the persisted
  * mechanics world and arbitrated per fact, but the arbitration always returned the
  * session value (a world that disagreed lost, one that agreed held the same value), so
- * it now reads the session alone. Retiring the world (docs/ARCHITECTURE_MAP.md) removes
+ * it now reads the session alone. Retiring the world (ADR-0010, step M5) removes
  * these wrappers next; until then the surfaces keep calling them.
  */
 

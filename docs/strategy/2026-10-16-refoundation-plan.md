@@ -1,8 +1,8 @@
 # Re-foundation plan (2026-10-16)
 
 How to turn d20 Folio from the owner's group tool into a product that strangers use, without ever
-breaking live characters. Product decisions: [product brief](2026-10-16-product-brief.md). Target
-shape: [target architecture](2026-10-16-target-architecture.md).
+breaking live characters. Product decisions: [product brief](2026-10-16-product-brief.md). Today's
+shape: [ARCHITECTURE.md](../ARCHITECTURE.md) and the [2026-12 audit](../architecture/2026-12-audit.md).
 
 ## Rules for every phase
 

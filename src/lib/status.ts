@@ -1,6 +1,6 @@
 /**
- * Phase 2 — one Status model (docs/ARCHITECTURE_MAP.md, "Phase 2: states and
- * timers").
+ * One Status model (ADR-0010: Status is one of the five runtime pieces; step M3
+ * moves the stored statuses onto it).
  *
  * A Status is "something active on a creature for a while": Rage, Shield, a
  * Hunter's Mark, a drunk Potion of Speed. Today those facts are spread over
