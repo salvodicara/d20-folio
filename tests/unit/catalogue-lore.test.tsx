@@ -1,0 +1,65 @@
+/**
+ * Principle 7: a monster's detail ends with its lore, collapsed, after the stat block.
+ * The lore is our own short text (never copied), stored in the lazy monster catalogue
+ * as an optional `lore` field, EN and IT.
+ */
+import { render, screen } from "@testing-library/react";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+
+import { LoreSection } from "@/components/shared/LoreSection";
+import { MONSTERS } from "@/data/monsters";
+import { monsterSpec } from "@/features/compendium/picker/specs/monster";
+import i18n, { ensureLocale, ensureSrdKind } from "@/i18n";
+
+const monster = (id: string) => {
+  const m = MONSTERS.find((x) => x.id === id);
+  if (!m) throw new Error(`fixture monster ${id} missing`);
+  return m;
+};
+
+/** The monster's detail extras, drawn in `locale`. */
+async function drawDetail(id: string, locale: "en" | "it") {
+  await i18n.changeLanguage(locale);
+  const ctx = { t: i18n.getFixedT(locale), locale } as Parameters<
+    typeof monsterSpec.detail
+  >[1];
+  return render(<>{monsterSpec.detail(monster(id), ctx, { added: false }).extras}</>);
+}
+
+describe("a monster's lore", () => {
+  beforeAll(async () => {
+    await ensureLocale("it");
+    await ensureSrdKind("monster");
+  });
+  afterAll(async () => {
+    await i18n.changeLanguage("en");
+  });
+
+  it("closes the detail, in English", async () => {
+    const { container } = await drawDetail("troll", "en");
+    expect(container.querySelector("details.md-lore")?.textContent).toMatch(
+      /fire or acid/
+    );
+  });
+
+  it("closes the detail, in Italian", async () => {
+    const { container } = await drawDetail("troll", "it");
+    expect(container.querySelector("details.md-lore")?.textContent).toMatch(
+      /fuoco o l'acido/
+    );
+  });
+
+  it("is absent when the monster has none yet", async () => {
+    const { container } = await drawDetail("goat", "en");
+    expect(container.querySelector("details.md-lore")).toBeNull();
+  });
+});
+
+describe("LoreSection", () => {
+  it("starts collapsed, under a «Lore» heading", () => {
+    const { container } = render(<LoreSection text="An old horror." />);
+    expect(container.querySelector("details")?.open).toBe(false);
+    expect(screen.getByText("Lore")).toBeTruthy();
+    expect(screen.getByText("An old horror.")).toBeTruthy();
+  });
+});

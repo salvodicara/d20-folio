@@ -1,7 +1,8 @@
 {
   "aboleth": {
     "name": "Aboleth",
-    "gist": "Aberrazione acquatica telepatica: tentacoli che afferrano, Domina mente, Consuma ricordi"
+    "gist": "Aberrazione acquatica telepatica: tentacoli che afferrano, Domina mente, Consuma ricordi",
+    "lore": "Un antico orrore simile a un pesce, venuto dagli abissi e più vecchio del culto di molti dei. Ricorda tutto ciò che sapevano i suoi antenati e governa laghi senza luce e rovine sommerse attraverso menti asservite. Vuole che il mondo di superficie torni a inginocchiarsi, come crede che facesse un tempo."
   },
   "aboleth.traits.amphibious": {
     "name": "Anfibio",
@@ -1477,7 +1478,8 @@
   },
   "bulette": {
     "name": "Bulette",
-    "gist": "Squalo di terra scavatore: Balzo letale sulle prede, Morso feroce"
+    "gist": "Squalo di terra scavatore: Balzo letale sulle prede, Morso feroce",
+    "lore": "Uno scavatore pesantemente corazzato che nuota nella terra come uno squalo nell'acqua. Solo la cresta del dorso affiora in superficie prima che esploda da sotto la preda. I contadini lo temono: divora cavalli, bestiame e chiunque si trovi vicino."
   },
   "bulette.actions.multiattack": {
     "name": "Multiattacco",
@@ -2409,7 +2411,8 @@
   },
   "gelatinous-cube": {
     "name": "Cubo gelatinoso",
-    "gist": "Melma Trasparente: Avviluppare ingloba i nemici e li dissolve con l'Acido"
+    "gist": "Melma Trasparente: Avviluppare ingloba i nemici e li dissolve con l'Acido",
+    "lore": "Un blocco di gelatina silenzioso e quasi invisibile che scivola per i corridoi dei dungeon, riempiendoli da parete a parete. Assorbe tutto ciò su cui passa, digerisce la carne e lascia sospesi al suo interno monete, ossa e acciaio. Gli esploratori distratti di solito se ne accorgono solo quando ci sono già dentro."
   },
   "gelatinous-cube.traits.ooze-cube": {
     "name": "Cubo di melma",
@@ -4073,7 +4076,8 @@
   },
   "mummy": {
     "name": "Mummia",
-    "gist": "Non morto maledetto: maledizione del Pugno di putrefazione, Sguardo funesto"
+    "gist": "Non morto maledetto: maledizione del Pugno di putrefazione, Sguardo funesto",
+    "lore": "Un cadavere conservato da imbalsamazione e riti oscuri, vincolato a custodire una tomba o a servire il sacerdote che l'ha risvegliato. Si muove lentamente ma non si stanca mai, e il suo tocco diffonde una maledizione che fa marcire. Chi saccheggia ciò che custodisce raramente sfugge alla sua vendetta."
   },
   "mummy.actions.multiattack": {
     "name": "Multiattacco",
@@ -5749,7 +5753,8 @@
   },
   "troll": {
     "name": "Troll",
-    "gist": "Bruto lacerante: Rigenerazione fermata solo da Acido o Fuoco, Arti abominevoli"
+    "gist": "Bruto lacerante: Rigenerazione fermata solo da Acido o Fuoco, Arti abominevoli",
+    "lore": "Un predatore altissimo dalla pelle gommosa, con una fame che non finisce mai. Le sue ferite si chiudono a vista d'occhio e gli arti mozzati continuano a combattere da soli. Solo il fuoco o l'acido gli impediscono di rialzarsi."
   },
   "troll.traits.loathsome-limbs": {
     "name": "Arti abominevoli",

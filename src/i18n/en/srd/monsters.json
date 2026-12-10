@@ -1,7 +1,8 @@
 {
   "aboleth": {
     "name": "Aboleth",
-    "gist": "Telepathic aquatic aberration: grappling tentacles, Dominate Mind, Consume Memories"
+    "gist": "Telepathic aquatic aberration: grappling tentacles, Dominate Mind, Consume Memories",
+    "lore": "An ancient fish-like horror from the deep, older than most gods' worship. It remembers everything its ancestors knew and rules lightless lakes and sunken ruins through enslaved minds. It wants the surface world to kneel again, as it believes it once did."
   },
   "aboleth.traits.amphibious": {
     "name": "Amphibious",
@@ -1477,7 +1478,8 @@
   },
   "bulette": {
     "name": "Bulette",
-    "gist": "Burrowing land shark: Deadly Leap onto its prey, savage Bite"
+    "gist": "Burrowing land shark: Deadly Leap onto its prey, savage Bite",
+    "lore": "A heavily armoured burrower that swims through soil the way a shark swims through water. Only the fin of its back breaks the surface before it bursts out beneath its prey. Farmers dread it: it eats horses, cattle and anyone standing nearby."
   },
   "bulette.actions.multiattack": {
     "name": "Multiattack",
@@ -2409,7 +2411,8 @@
   },
   "gelatinous-cube": {
     "name": "Gelatinous Cube",
-    "gist": "Transparent ooze: Engulf swallows foes and dissolves them with Acid"
+    "gist": "Transparent ooze: Engulf swallows foes and dissolves them with Acid",
+    "lore": "A silent, nearly invisible block of jelly that glides through dungeon corridors, filling them wall to wall. It absorbs whatever it passes over, digesting flesh and leaving coins, bones and steel suspended inside it. Careless explorers usually notice it only once they are inside."
   },
   "gelatinous-cube.traits.ooze-cube": {
     "name": "Ooze Cube",
@@ -4073,7 +4076,8 @@
   },
   "mummy": {
     "name": "Mummy",
-    "gist": "Cursed undead: Rotting Fist curse, Dreadful Glare Frightens"
+    "gist": "Cursed undead: Rotting Fist curse, Dreadful Glare Frightens",
+    "lore": "A corpse preserved by embalming and dark rites, bound to guard a tomb or serve the priest who raised it. It moves slowly but never tires, and its touch spreads a rotting curse. Those who loot what it guards rarely escape its vengeance."
   },
   "mummy.actions.multiattack": {
     "name": "Multiattack",
@@ -5749,7 +5753,8 @@
   },
   "troll": {
     "name": "Troll",
-    "gist": "Rending brute: Regeneration stopped only by Acid or Fire, Loathsome Limbs"
+    "gist": "Rending brute: Regeneration stopped only by Acid or Fire, Loathsome Limbs",
+    "lore": "A towering, rubbery-skinned predator with a hunger that never ends. Its wounds close as you watch, and severed limbs keep fighting on their own. Only fire or acid stops it from rising again."
   },
   "troll.traits.loathsome-limbs": {
     "name": "Loathsome Limbs",
