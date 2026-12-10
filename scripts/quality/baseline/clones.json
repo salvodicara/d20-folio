@@ -1,0 +1,505 @@
+{
+  "scripts/backfill-role-claims.ts | scripts/survey-v026-compat.ts": {
+    "clone": [
+      15
+    ]
+  },
+  "scripts/backfill-role-claims.ts | scripts/survey-write-chain-keys.ts": {
+    "clone": [
+      11
+    ]
+  },
+  "scripts/count-wizard-spellbooks.ts | scripts/survey-played-content.ts": {
+    "clone": [
+      17
+    ]
+  },
+  "scripts/count-wizard-spellbooks.ts | scripts/survey-write-chain-keys.ts": {
+    "clone": [
+      20,
+      13
+    ]
+  },
+  "scripts/migrate-character-parents.ts | scripts/migrate-custom-identity.ts": {
+    "clone": [
+      20,
+      18
+    ]
+  },
+  "scripts/migrate-character-parents.ts | scripts/migrate-statuses.ts": {
+    "clone": [
+      15
+    ]
+  },
+  "scripts/migrate-character-parents.ts | scripts/survey-forward-compat.ts": {
+    "clone": [
+      14
+    ]
+  },
+  "scripts/migrate-custom-identity.ts | scripts/migrate-statuses.ts": {
+    "clone": [
+      15
+    ]
+  },
+  "scripts/migrate-custom-identity.ts | scripts/survey-write-chain-keys.ts": {
+    "clone": [
+      11
+    ]
+  },
+  "scripts/migrate-monk-base-speed.ts | scripts/migrate-statuses.ts": {
+    "clone": [
+      15
+    ]
+  },
+  "scripts/migrate-monk-base-speed.ts | scripts/survey-v026-derived-diff.ts": {
+    "clone": [
+      14
+    ]
+  },
+  "scripts/migrate-statuses.ts | scripts/survey-owed-class-picks.ts": {
+    "clone": [
+      23
+    ]
+  },
+  "scripts/migrate-statuses.ts | scripts/survey-v026-derived-diff.ts": {
+    "clone": [
+      13
+    ]
+  },
+  "scripts/migrate-statuses.ts | scripts/survey-write-chain-keys.ts": {
+    "clone": [
+      12
+    ]
+  },
+  "scripts/survey-attachment-pointer.ts | scripts/survey-new-ui-opt-in.ts": {
+    "clone": [
+      20
+    ]
+  },
+  "scripts/survey-attachment-pointer.ts | scripts/survey-v026-compat.ts": {
+    "clone": [
+      13
+    ]
+  },
+  "scripts/survey-character-clocks.ts | scripts/survey-owed-class-picks.ts": {
+    "clone": [
+      19
+    ]
+  },
+  "scripts/survey-character-clocks.ts | scripts/survey-scholar-expertise.ts": {
+    "clone": [
+      15
+    ]
+  },
+  "scripts/survey-character-clocks.ts | scripts/survey-write-chain-keys.ts": {
+    "clone": [
+      13
+    ]
+  },
+  "scripts/survey-diagnostics.ts | scripts/survey-write-chain-keys.ts": {
+    "clone": [
+      12,
+      11
+    ]
+  },
+  "scripts/survey-discovery-picks.ts | scripts/survey-scholar-expertise.ts": {
+    "clone": [
+      28,
+      22,
+      10
+    ]
+  },
+  "scripts/survey-discovery-picks.ts | scripts/survey-write-chain-keys.ts": {
+    "clone": [
+      13
+    ]
+  },
+  "scripts/survey-level-up-combos.ts | scripts/survey-write-chain-keys.ts": {
+    "clone": [
+      21,
+      12
+    ]
+  },
+  "scripts/survey-magical-discoveries.ts | scripts/survey-write-chain-keys.ts": {
+    "clone": [
+      22,
+      13
+    ]
+  },
+  "scripts/survey-max-hp-effective-con.ts | scripts/survey-max-hp-first-class.ts": {
+    "clone": [
+      30
+    ]
+  },
+  "scripts/survey-max-hp-effective-con.ts | scripts/survey-max-hp-reload.ts": {
+    "clone": [
+      17,
+      9
+    ]
+  },
+  "scripts/survey-max-hp-effective-con.ts | scripts/survey-write-chain-keys.ts": {
+    "clone": [
+      13
+    ]
+  },
+  "scripts/survey-max-hp-first-class.ts | scripts/survey-max-hp-reload.ts": {
+    "clone": [
+      29
+    ]
+  },
+  "scripts/survey-max-hp-first-class.ts | scripts/survey-write-chain-keys.ts": {
+    "clone": [
+      13
+    ]
+  },
+  "scripts/survey-max-hp-reload.ts | scripts/survey-paladin-auto-defense.ts": {
+    "clone": [
+      22
+    ]
+  },
+  "scripts/survey-max-hp-reload.ts | scripts/survey-v026-compat.ts": {
+    "clone": [
+      13
+    ]
+  },
+  "scripts/survey-missing-feat-abilities.ts | scripts/survey-missing-species-picks.ts": {
+    "clone": [
+      25,
+      23
+    ]
+  },
+  "scripts/survey-missing-feat-abilities.ts | scripts/survey-owed-class-picks.ts": {
+    "clone": [
+      42,
+      23,
+      10
+    ]
+  },
+  "scripts/survey-missing-feat-abilities.ts | scripts/survey-write-chain-keys.ts": {
+    "clone": [
+      12
+    ]
+  },
+  "scripts/survey-missing-species-picks.ts | scripts/survey-owed-class-picks.ts": {
+    "clone": [
+      42,
+      25,
+      23,
+      19,
+      10
+    ]
+  },
+  "scripts/survey-missing-species-picks.ts | scripts/survey-write-chain-keys.ts": {
+    "clone": [
+      12
+    ]
+  },
+  "scripts/survey-new-ui-opt-in.ts | scripts/survey-session-reports.ts": {
+    "clone": [
+      16
+    ]
+  },
+  "scripts/survey-new-ui-opt-in.ts | scripts/survey-v026-compat.ts": {
+    "clone": [
+      11
+    ]
+  },
+  "scripts/survey-new-ui-opt-in.ts | scripts/survey-write-chain-keys.ts": {
+    "clone": [
+      13
+    ]
+  },
+  "scripts/survey-orphan-class-features.ts | scripts/survey-played-content.ts": {
+    "clone": [
+      17
+    ]
+  },
+  "scripts/survey-orphan-class-features.ts | scripts/survey-write-chain-keys.ts": {
+    "clone": [
+      20,
+      13
+    ]
+  },
+  "scripts/survey-owed-class-picks.ts | scripts/survey-shape-numbers.ts": {
+    "clone": [
+      18
+    ]
+  },
+  "scripts/survey-owed-class-picks.ts | scripts/survey-weapon-mastery-picks.ts": {
+    "clone": [
+      19
+    ]
+  },
+  "scripts/survey-owed-class-picks.ts | scripts/survey-write-chain-keys.ts": {
+    "clone": [
+      13
+    ]
+  },
+  "scripts/survey-paladin-auto-defense.ts | scripts/survey-played-content.ts": {
+    "clone": [
+      22
+    ]
+  },
+  "scripts/survey-paladin-auto-defense.ts | scripts/survey-weapon-mastery-picks.ts": {
+    "clone": [
+      19,
+      14
+    ]
+  },
+  "scripts/survey-paladin-auto-defense.ts | scripts/survey-write-chain-keys.ts": {
+    "clone": [
+      13
+    ]
+  },
+  "scripts/survey-played-content.ts | scripts/survey-weapon-mastery-picks.ts": {
+    "clone": [
+      7
+    ]
+  },
+  "scripts/survey-played-content.ts | scripts/survey-write-chain-keys.ts": {
+    "clone": [
+      20,
+      12
+    ]
+  },
+  "scripts/survey-scholar-expertise.ts | scripts/survey-weapon-mastery-picks.ts": {
+    "clone": [
+      19,
+      13
+    ]
+  },
+  "scripts/survey-scholar-expertise.ts | scripts/survey-write-chain-keys.ts": {
+    "clone": [
+      22,
+      13
+    ]
+  },
+  "scripts/survey-session-reports.ts | scripts/survey-write-chain-keys.ts": {
+    "clone": [
+      17,
+      16
+    ]
+  },
+  "scripts/survey-shape-numbers.ts | scripts/survey-write-chain-keys.ts": {
+    "clone": [
+      16,
+      12
+    ]
+  },
+  "scripts/survey-v026-compat.ts | scripts/survey-write-chain-keys.ts": {
+    "clone": [
+      12
+    ]
+  },
+  "scripts/survey-v026-derived-diff.ts | scripts/survey-write-chain-keys.ts": {
+    "clone": [
+      11,
+      10
+    ]
+  },
+  "scripts/survey-weapon-mastery-picks.ts | scripts/survey-write-chain-keys.ts": {
+    "clone": [
+      22,
+      13
+    ]
+  },
+  "scripts/team-fixture.ts | scripts/team-fixture.ts": {
+    "clone": [
+      13
+    ]
+  },
+  "src/app/routes/legal.tsx | src/domains/legal/ui/LegalScreen.tsx": {
+    "clone": [
+      77
+    ]
+  },
+  "src/components/shared/InlineEditable.tsx | src/components/shared/InlineEditable.tsx": {
+    "clone": [
+      32,
+      18,
+      15
+    ]
+  },
+  "src/components/shared/OptionGrid.tsx | src/components/shared/OptionGrid.tsx": {
+    "clone": [
+      13
+    ]
+  },
+  "src/components/sheet/CustomTabBody.tsx | src/features/campaigns/encounter-custom-monsters.tsx": {
+    "clone": [
+      15
+    ]
+  },
+  "src/components/sheet/ExpertiseChoicePicker.tsx | src/components/sheet/LanguageChoicePicker.tsx": {
+    "clone": [
+      15
+    ]
+  },
+  "src/components/sheet/LanguageChoicePicker.tsx | src/components/sheet/ToolChoicePicker.tsx": {
+    "clone": [
+      26
+    ]
+  },
+  "src/components/sheet/SkillChoicePicker.tsx | src/components/sheet/SkillOrToolPicker.tsx": {
+    "clone": [
+      7
+    ]
+  },
+  "src/components/sheet/SkillChoicePicker.tsx | src/components/sheet/ToolChoicePicker.tsx": {
+    "clone": [
+      28
+    ]
+  },
+  "src/components/sheet/SkillOrToolPicker.tsx | src/components/sheet/ToolChoicePicker.tsx": {
+    "clone": [
+      26
+    ]
+  },
+  "src/domains/campaign/ui/CampaignsScreen.tsx | src/domains/campaign/ui/CampaignsScreen.tsx": {
+    "clone": [
+      7
+    ]
+  },
+  "src/domains/campaign/ui/CampaignsScreen.tsx | src/domains/roster/ui/RosterScreen.tsx": {
+    "clone": [
+      22,
+      22
+    ]
+  },
+  "src/domains/campaign/ui/CampaignsScreen.tsx | src/features/campaigns/JoinCampaignModal.tsx": {
+    "clone": [
+      8
+    ]
+  },
+  "src/domains/campaign/ui/MemberSheetScreen.tsx | src/features/campaigns/MemberSheetView.tsx": {
+    "clone": [
+      20,
+      13
+    ]
+  },
+  "src/domains/campaign/ui/PartyTable.tsx | src/features/campaigns/PartySummary.tsx": {
+    "clone": [
+      88,
+      30,
+      11
+    ]
+  },
+  "src/domains/combat/ui/DmHitDialog.tsx | src/domains/play/ui/PlayHp.tsx": {
+    "clone": [
+      19
+    ]
+  },
+  "src/domains/creation/ui/CreationSteps.tsx | src/domains/play/ui/PlaySpeciesChoices.tsx": {
+    "clone": [
+      23
+    ]
+  },
+  "src/domains/play/play-bio-edit.ts | src/features/character/slot-max-overrides.ts": {
+    "clone": [
+      13
+    ]
+  },
+  "src/domains/play/play-proficiency-edit.ts | src/features/character/slot-max-overrides.ts": {
+    "clone": [
+      13
+    ]
+  },
+  "src/domains/play/ui/PlayConcentrationSave.tsx | src/features/character/ConcentrationSaveBanner.tsx": {
+    "clone": [
+      14,
+      12
+    ]
+  },
+  "src/domains/play/ui/PlayCustomFeature.tsx | src/domains/play/ui/PlayCustomSpell.tsx": {
+    "clone": [
+      12
+    ]
+  },
+  "src/domains/play/ui/PlayEffects.tsx | src/features/character/hud/PartyAuraChips.tsx": {
+    "clone": [
+      10
+    ]
+  },
+  "src/domains/play/ui/PlayFamiliarPicker.tsx | src/domains/play/ui/PlayFormPicker.tsx": {
+    "clone": [
+      12
+    ]
+  },
+  "src/domains/play/ui/PlaySpeciesChoices.tsx | src/features/character/SpeciesChoicesBanner.tsx": {
+    "clone": [
+      49,
+      29,
+      18
+    ]
+  },
+  "src/features/campaigns/CreateCampaignModal.tsx | src/features/campaigns/JoinCampaignModal.tsx": {
+    "clone": [
+      15
+    ]
+  },
+  "src/features/campaigns/DmTools.tsx | src/features/campaigns/DmTools.tsx": {
+    "clone": [
+      17
+    ]
+  },
+  "src/features/campaigns/SessionDayReport.tsx | src/features/character/molecules/ActionLog.tsx": {
+    "clone": [
+      10
+    ]
+  },
+  "src/features/campaigns/combat-lifecycle.ts | src/features/campaigns/combat-lifecycle.ts": {
+    "clone": [
+      13
+    ]
+  },
+  "src/features/campaigns/party-world-lease.ts | src/features/character/center/solo-world-turn.ts": {
+    "clone": [
+      16
+    ]
+  },
+  "src/features/campaigns/useCampaignBannerCrop.ts | src/hooks/useMonsterPortrait.ts": {
+    "clone": [
+      13,
+      9
+    ]
+  },
+  "src/features/campaigns/useCampaignBannerCrop.ts | src/hooks/usePortraitCrop.ts": {
+    "clone": [
+      9
+    ]
+  },
+  "src/features/character/center/AttackOutcomeChips.tsx | src/features/character/center/SaveOutcomeChips.tsx": {
+    "clone": [
+      26
+    ]
+  },
+  "src/features/character/center/tabs/inventory/ArmorCard.tsx | src/features/character/center/tabs/inventory/GearCard.tsx": {
+    "clone": [
+      18,
+      13
+    ]
+  },
+  "src/features/character/number-overrides.ts | src/features/character/slot-max-overrides.ts": {
+    "clone": [
+      13,
+      13
+    ]
+  },
+  "src/features/compendium/picker/specs/items.tsx | src/features/compendium/picker/specs/magic-item.tsx": {
+    "clone": [
+      37,
+      35
+    ]
+  },
+  "src/stores/combatStore.ts | src/stores/combatStore.ts": {
+    "clone": [
+      23,
+      21
+    ]
+  },
+  "src/ui/HpRing.tsx | src/ui/HpRing.tsx": {
+    "clone": [
+      11
+    ]
+  }
+}
