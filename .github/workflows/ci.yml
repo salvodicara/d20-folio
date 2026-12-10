@@ -225,7 +225,13 @@ jobs:
       # matched value, since this log is public.
       - name: Partition guards (against the pack's private list)
         if: github.event_name == 'merge_group' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
-        run: pnpm exec vitest run --project fast tests/unit/content-pack-partition.guard.test.ts
+        # Plus the pack-name guard (tests/unit/pack-name-leak.guard.test.ts, from #1619): no
+        # private-pack name in public text, changesets included (they become the public
+        # CHANGELOG). A filter that matches no file yet is ignored by vitest.
+        run: >-
+          pnpm exec vitest run --project fast
+          tests/unit/content-pack-partition.guard.test.ts
+          tests/unit/pack-name-leak.guard.test.ts
       # The bundle budget on the COMPOSED build: the pack's English text rides the eager
       # closure, so an app PR that grows it passed SRD-only and only failed Verify after
       # the merge (#837/#839, 2026-11-05).
