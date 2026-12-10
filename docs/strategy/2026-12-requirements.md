@@ -11,8 +11,8 @@ The interface is designed from this list, not from today's screens. It builds on
 - **Quality:** designed to the quality of a public product. **Users:** for now, only the owner's
   groups. The public launch is decided later.
 - **Audience:** mostly people who have never played D&D, plus some veterans. A beginner always
-  knows what they can and cannot do, and why. Help is everywhere, pulled when wanted and never
-  pushed. An expert can hide it.
+  knows what they can and cannot do. Help is pulled when wanted, never pushed. An expert can hide
+  it (principles 2 and 5).
 - **Devices:** the phone first during play, because the computer is often busy with Discord and
   the map. But Folio is a website, and many people will play on the computer: both must be
   beautiful and complete. Creation, campaign prep and calm reading favour the computer.
@@ -29,8 +29,9 @@ The interface is designed from this list, not from today's screens. It builds on
    other options stay below, and the app never decides for the player.
 5. **Cast a spell:** which slot, what it does, the DC or attack bonus, and concentration.
 6. **Spend and restore resources:** slots, class uses, Hit Dice, short and long rest.
-7. **Look up a rule or term, in place.** Every number and term opens a plain explanation and its
-   breakdown.
+7. **Look up a rule, a term or an entry, in place.** Every number and term opens a plain
+   explanation and its breakdown. Every spell, item, monster and feature opens its full text
+   (principles 5 and 7). The group reads spell details often.
 8. **Conditions and effects on me:** add one, read what it does, and watch it run out.
 9. **Initiative and whose turn it is.**
 10. **"What do I roll for this?"** Outside combat, the player types "climb", "lie" or "search for
@@ -65,12 +66,32 @@ taken. Members who do not use the app are simply absent from it. From that recor
 deterministic summary. Fights matter most here: they are the tedious part to summarise. The
 storytelling is the pleasant part, and people write it themselves.
 
-## Always true
+## Design principles (owner, 2026-12-10)
 
-- Every number can be overridden and nothing is mandatory: the table has the last word.
-- The app handles the tedious rule work, so people can focus on the game and on role-play.
-- As little as possible on screen, but everything essential. The most common things are one glance
-  away; everything else is one tap away.
+Every screen is judged against these. Plans and reviews cite them by number.
+
+1. **Essentials at a glance.** The most common things are visible without a tap. Everything else
+   is one tap away (progressive disclosure). Minimal, never overloaded.
+2. **Newcomers and experts both.** The advice is one quiet line, for example "Tip: Dagger on the
+   nearest enemy". It is on by default for a new character. An expert turns it off with one tap,
+   and the choice is remembered. Nothing tells an expert how to play.
+3. **Ask the minimum, derive the rest.** The player types only what the app cannot know, such as a
+   die result or the damage the DM says. Everything else is computed.
+4. **The app never explains itself.** No captions about how the app works ("tap here", "this
+   resets each round", "this becomes the session record"). It never justifies what it did. It
+   does the work silently.
+5. **Rules explained on request.** A tap on a number or a term opens a small popover in place,
+   closed by tapping outside, with a plain explanation and the breakdown. Labels are not
+   permanently printed under every number.
+6. **Support, never constrain.** Every action stays reachable (the full list and search), not
+   only the suggested ones. Every number can be overridden. The table has the last word.
+7. **Everything explorable in full.** A tap on a spell, weapon, item, monster, feature or rule
+   opens its detail: the rules in short game terms first, then the full text, then the lore,
+   collapsed. Names inside the text link onward, with a way back. One search, reachable from every
+   screen, finds anything. For the owner's groups this includes all private-pack content.
+8. **Beautiful and stimulating.** A modern web app, equally good on phone and desktop.
+
+The app handles the tedious rule work, so people can focus on the game and on role-play.
 
 ## Open, for a later round
 

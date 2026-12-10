@@ -9,6 +9,7 @@ import { describe, expect, it } from "vitest";
 
 import { evaluateGrants, type GrantSource } from "@/lib/grants";
 import { compileGrant, foldRules } from "@/lib/rules";
+import { castScaled } from "@/lib/scalar";
 
 const source = (id: string, grants: GrantSource["grants"]): GrantSource => ({
   id,
@@ -443,6 +444,48 @@ describe("roll rules: rerolls, floors and dice on a roll compile to roll clauses
       { sourceId: "world-standing:spell-other", activeKey: "spell-other", hitPoints: 2 },
     ]);
     expect(evaluateGrants([ward(1)]).zeroHpFloors).toEqual([]);
+  });
+
+  it("an HP bonus is a clause on max HP once its amount is resolved, attributed to its source", () => {
+    expect(compileGrant({ type: "hp-flat", amount: 5 })).toEqual([
+      { op: "clause", target: "hp:flat", amount: 5 },
+    ]);
+    // A cast-level amount is the evaluator's to resolve: unresolved, nothing compiles.
+    expect(compileGrant({ type: "hp-flat", amount: castScaled(5, 2, 5) })).toEqual([]);
+    const aid = (castLevel?: number): GrantSource => ({
+      ...source("aid", [
+        {
+          type: "while-active",
+          activeKey: "spell-aid",
+          grants: [{ type: "hp-flat", amount: castScaled(5, 2, 5) }],
+        },
+      ]),
+      ref: { kind: "spell", key: "aid" },
+      ...(castLevel === undefined ? {} : { runtime: { castLevel } }),
+    });
+    const tough: GrantSource = {
+      ...source("tough-hide", [{ type: "hp-flat", amount: 3 }]),
+      ref: { kind: "feat", key: "tough-hide" },
+    };
+    const lit = new Set(["spell-aid"]);
+    const at3 = evaluateGrants(
+      [aid(3), tough, source("no-ref", [{ type: "hp-flat", amount: 2 }])],
+      lit
+    );
+    expect(at3.hpFlat).toBe(15);
+    expect(at3.hpFlatParts).toEqual([
+      { ref: { kind: "spell", key: "aid" }, amount: 10 },
+      { ref: { kind: "feat", key: "tough-hide" }, amount: 3 },
+    ]);
+    // The engine world's exact delta wins over the cast-level arithmetic.
+    const world = evaluateGrants([aid(3)], lit, undefined, {
+      worldMaxHpDeltas: new Map([["spell-aid", 7]]),
+    });
+    expect(world.hpFlat).toBe(7);
+    expect(world.hpFlatParts).toEqual([
+      { ref: { kind: "spell", key: "aid" }, amount: 7 },
+    ]);
+    expect(evaluateGrants([aid(3)]).hpFlat).toBe(0);
   });
 
   it("damage that cannot break concentration is a clause on the concentration save", () => {

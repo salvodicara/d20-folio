@@ -31,7 +31,8 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { planCommit, applyCommitOps, type CommitStore } from "@/lib/cost-engine";
 import { useCharacterStore } from "@/stores/characterStore";
-import { useCombatStore, type SelectedAction } from "@/stores/combatStore";
+import { useCombatStore } from "@/stores/combatStore";
+import type { SelectedAction } from "@/types/selected-action";
 import { MOCK_CHARACTER } from "@/lib/mock";
 import type { CharacterData } from "@/types/character";
 import type { StoredConcentration } from "@/types/ids";
