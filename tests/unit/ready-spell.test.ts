@@ -17,7 +17,7 @@ import {
 import { changeConcentration } from "@/lib/play/concentration";
 import { concentrationValue } from "@/lib/concentration";
 import type { ResolvedAction } from "@/lib/smart-tracker";
-import type { SelectedAction } from "@/stores/combatStore";
+import type { SelectedAction } from "@/types/selected-action";
 import type { SessionState } from "@/types/character";
 import { sanitizeSession } from "@/lib/sanitize-session";
 import { sessionToState, stateToSession } from "@/lib/session-state-codec";
