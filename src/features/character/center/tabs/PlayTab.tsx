@@ -68,7 +68,8 @@ import { tempHpRollFormula } from "@/lib/combat-resolution";
 import { CombatAlgorithm } from "./CombatAlgorithm";
 import { SituationalRules } from "./SituationalRules";
 import { useCharacterStore } from "@/stores/characterStore";
-import { useCombatStore, type EconomySlot } from "@/stores/combatStore";
+import { useCombatStore } from "@/stores/combatStore";
+import type { EconomySlot } from "@/types/selected-action";
 import { READIED_SPELL_REACTION_ID } from "@/lib/play/ready";
 import {
   carriesSneakAttack,
