@@ -25,7 +25,7 @@
 import { LineChip, LinePick, LineQuiet } from "@/components/shared/LinePick";
 import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ScrollText, ChevronDown, Trash2, HelpCircle, Undo2, X } from "lucide-react";
+import { ScrollText, Trash2, HelpCircle, Undo2, X } from "lucide-react";
 import { Icon } from "@/components/ui/icon";
 import { Button } from "@/components/ui/button";
 import { Input, Textarea } from "@/components/ui/input";
@@ -53,6 +53,8 @@ import {
   type FeedViewer,
 } from "@/lib/session-log";
 import { inferOutcome } from "@/features/campaigns/combat-chronicle";
+import { ChronicleToggle } from "@/features/campaigns/ChronicleToggle";
+import { withHitApplied } from "@/features/campaigns/player-hit-apply";
 import type { EncounterCombatantView } from "@/features/campaigns/encounter-view";
 import type { CampaignDoc, EncounterState } from "@/types/campaign";
 import type { EncounterOutcome } from "@/types/combat-chronicle";
@@ -124,6 +126,7 @@ export function ChronicleFeed({
   currentId,
   viewer,
   hpFor,
+  appliedFor,
   undoFor,
   onAttribute,
   onRetract,
@@ -140,6 +143,8 @@ export function ChronicleFeed({
   currentId: string | null;
   viewer: FeedViewer;
   hpFor: HpFor;
+  /** What a player's hit already did on the DM's screen («applied: 7 → 2»), or null. */
+  appliedFor?: (line: FeedLine) => { from: number; to: number } | null;
   /** The DM's engine undo for a monster HP/condition line, or `null`. */
   undoFor: (line: FeedLine) => (() => void) | null;
   /** Answer "Who struck?" (`null` = no one). */
@@ -159,30 +164,11 @@ export function ChronicleFeed({
     <section
       className={embedded ? "encounter-chronicle is-embedded" : "encounter-chronicle"}
     >
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        aria-expanded={open}
-        className="encounter-chronicle-toggle"
-      >
-        <span className="encounter-chronicle-sigil" aria-hidden>
-          <Icon as={ScrollText} size="sm" decorative />
-        </span>
-        <span className="encounter-chronicle-title">
-          {t("combatChronicle.feedTitle")}
-        </span>
-        {lines.length > 0 && (
-          <span className="encounter-chronicle-count">{lines.length}</span>
-        )}
-        <Icon
-          as={ChevronDown}
-          size="sm"
-          className={
-            open ? "encounter-chronicle-chevron is-open" : "encounter-chronicle-chevron"
-          }
-          decorative
-        />
-      </button>
+      <ChronicleToggle
+        open={open}
+        count={lines.length}
+        onToggle={() => setOpen((v) => !v)}
+      />
 
       {open && (
         <div className="encounter-chronicle-body">
@@ -211,6 +197,7 @@ export function ChronicleFeed({
                       currentId={currentId}
                       viewer={viewer}
                       hp={hpFor(line)}
+                      applied={appliedFor?.(line) ?? null}
                       undo={undoFor(line)}
                       onAttribute={onAttribute}
                       onRetract={onRetract}
@@ -261,6 +248,18 @@ function NoteComposer({ onNote }: { onNote: (text: string) => void }) {
  * attacker, the undo (DM, monster line) or the retraction (author or DM), and the
  * "Who struck?" picker while the question is open for this viewer.
  */
+/** Who may have struck a line, ranked: the derived attacker on an uncertain line is
+ *  pre-selected, else the current combatant. */
+function attackerChoices(
+  rows: ReadonlyArray<EncounterCombatantView>,
+  event: FeedLine["event"],
+  currentId: string | null
+) {
+  const targetId = event.kind === "damage" ? (event.target ?? null) : null;
+  const preselect = event.kind === "damage" && event.actor ? event.actor : currentId;
+  return { ...rankAttackers(rows, targetId, preselect), preselect };
+}
+
 function FeedRow({
   line,
   rows,
@@ -268,6 +267,7 @@ function FeedRow({
   currentId,
   viewer,
   hp,
+  applied,
   undo,
   onAttribute,
   onRetract,
@@ -278,6 +278,7 @@ function FeedRow({
   currentId: string | null;
   viewer: FeedViewer;
   hp: { current: number; max: number } | null;
+  applied: { from: number; to: number } | null;
   undo: (() => void) | null;
   onAttribute: (line: FeedLine, actor: CombatantId | null) => void;
   onRetract: (line: FeedLine) => void;
@@ -287,10 +288,7 @@ function FeedRow({
   const { event } = line;
   const text = localizeFeedEvent(event, t, names, hp);
   const showPicker = needsAttribution(line) && mayAttribute(line, viewer);
-  const targetId = event.kind === "damage" ? (event.target ?? null) : null;
-  // Pre-select the derived attacker on an uncertain line, else the current combatant.
-  const preselect = event.kind === "damage" && event.actor ? event.actor : currentId;
-  const { primary, more } = rankAttackers(rows, targetId, preselect);
+  const { primary, more, preselect } = attackerChoices(rows, event, currentId);
   const candidates = showMore ? [...primary, ...more] : primary;
   const retract = !undo && mayRetract(line, viewer);
 
@@ -307,7 +305,7 @@ function FeedRow({
             <Icon as={HelpCircle} size="xs" decorative />
           </span>
         )}
-        <span className="flex-1">{text}</span>
+        <span className="flex-1">{withHitApplied(text, applied, t)}</span>
         {undo && (
           <button
             type="button"

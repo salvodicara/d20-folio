@@ -9,6 +9,7 @@ import { describe, expect, it } from "vitest";
 
 import { evaluateGrants, type GrantSource } from "@/lib/grants";
 import { compileGrant, foldRules } from "@/lib/rules";
+import { castScaled } from "@/lib/scalar";
 
 const source = (id: string, grants: GrantSource["grants"]): GrantSource => ({
   id,
@@ -209,9 +210,78 @@ describe("roll rules: a clause never makes a source count for same-effect stacki
 });
 
 describe("roll rules: rerolls, floors and dice on a roll compile to roll clauses", () => {
+  it("an always-prepared spell is a clause on the spell list, each spell once", () => {
+    expect(compileGrant({ type: "always-prepared-spell", spellId: "bless" })).toEqual([
+      { op: "clause", target: "spell:always-prepared", spellId: "bless" },
+    ]);
+    const out = evaluateGrants([
+      source("domain", [
+        { type: "always-prepared-spell", spellId: "bless" },
+        { type: "always-prepared-spell", spellId: "cure-wounds" },
+      ]),
+      source("feat", [
+        { type: "always-prepared-spell", spellId: "bless", minLevel: 1 },
+        { type: "always-prepared-spell", spellId: "aid" },
+      ]),
+    ]);
+    expect(out.alwaysPrepared).toEqual(["bless", "cure-wounds", "aid"]);
+  });
+
   it("a face-triggered reroll is a clause on every d20 roll", () => {
     expect(compileGrant({ type: "d20-reroll", faces: [1] })).toEqual([
       { op: "clause", target: "roll:d20:reroll", faces: [1] },
+    ]);
+  });
+
+  it("a weapon damage bonus is a clause on the weapons, read back with its source and toggle", () => {
+    expect(
+      compileGrant({ type: "weapon-damage-bonus", amount: "PB", scope: "melee" })
+    ).toEqual([
+      { op: "clause", target: "weapon:damage-bonus", amount: "PB", scope: "melee" },
+    ]);
+    expect(
+      compileGrant({
+        type: "weapon-damage-bonus",
+        sourceKey: "rage-damage",
+        scope: "strength",
+      })
+    ).toEqual([
+      {
+        op: "clause",
+        target: "weapon:damage-bonus",
+        sourceKey: "rage-damage",
+        scope: "strength",
+      },
+    ]);
+    const out = evaluateGrants(
+      [
+        source("one-hand-focus", [
+          { type: "weapon-damage-bonus", amount: 2, scope: "melee" },
+        ]),
+        source("rage", [
+          {
+            type: "while-active",
+            activeKey: "rage-lit",
+            grants: [
+              {
+                type: "weapon-damage-bonus",
+                sourceKey: "rage-damage",
+                scope: "strength",
+              },
+            ],
+          },
+        ]),
+      ],
+      new Set(["rage-lit"])
+    );
+    expect(out.weaponDamageBonuses).toEqual([
+      { amount: 2, scope: "melee", sourceId: "one-hand-focus" },
+      {
+        sourceKey: "rage-damage",
+        scope: "strength",
+        sourceId: "rage",
+        whileActiveKey: "rage-lit",
+      },
     ]);
   });
 
@@ -233,6 +303,42 @@ describe("roll rules: rerolls, floors and dice on a roll compile to roll clauses
         appliesTo: "proficient",
         ability: "CHA",
         description: NOTE,
+      },
+    ]);
+  });
+
+  it("a weapon attack bonus is a clause on the weapons, read back with its source and toggle", () => {
+    expect(
+      compileGrant({ type: "weapon-attack-bonus", amount: 2, scope: "ranged" })
+    ).toEqual([
+      { op: "clause", target: "weapon:attack-bonus", amount: 2, scope: "ranged" },
+    ]);
+    const out = evaluateGrants(
+      [
+        source("archery", [{ type: "weapon-attack-bonus", amount: 2, scope: "ranged" }]),
+        source("sacred-weapon", [
+          {
+            type: "while-active",
+            activeKey: "sacred-weapon-lit",
+            grants: [
+              {
+                type: "weapon-attack-bonus",
+                amount: { ability: "CHA", min: 1 },
+                scope: "any",
+              },
+            ],
+          },
+        ]),
+      ],
+      new Set(["sacred-weapon-lit"])
+    );
+    expect(out.weaponAttackBonuses).toEqual([
+      { amount: 2, scope: "ranged", sourceId: "archery" },
+      {
+        amount: { ability: "CHA", min: 1 },
+        scope: "any",
+        sourceId: "sacred-weapon",
+        whileActiveKey: "sacred-weapon-lit",
       },
     ]);
   });
@@ -338,6 +444,48 @@ describe("roll rules: rerolls, floors and dice on a roll compile to roll clauses
       { sourceId: "world-standing:spell-other", activeKey: "spell-other", hitPoints: 2 },
     ]);
     expect(evaluateGrants([ward(1)]).zeroHpFloors).toEqual([]);
+  });
+
+  it("an HP bonus is a clause on max HP once its amount is resolved, attributed to its source", () => {
+    expect(compileGrant({ type: "hp-flat", amount: 5 })).toEqual([
+      { op: "clause", target: "hp:flat", amount: 5 },
+    ]);
+    // A cast-level amount is the evaluator's to resolve: unresolved, nothing compiles.
+    expect(compileGrant({ type: "hp-flat", amount: castScaled(5, 2, 5) })).toEqual([]);
+    const aid = (castLevel?: number): GrantSource => ({
+      ...source("aid", [
+        {
+          type: "while-active",
+          activeKey: "spell-aid",
+          grants: [{ type: "hp-flat", amount: castScaled(5, 2, 5) }],
+        },
+      ]),
+      ref: { kind: "spell", key: "aid" },
+      ...(castLevel === undefined ? {} : { runtime: { castLevel } }),
+    });
+    const tough: GrantSource = {
+      ...source("tough-hide", [{ type: "hp-flat", amount: 3 }]),
+      ref: { kind: "feat", key: "tough-hide" },
+    };
+    const lit = new Set(["spell-aid"]);
+    const at3 = evaluateGrants(
+      [aid(3), tough, source("no-ref", [{ type: "hp-flat", amount: 2 }])],
+      lit
+    );
+    expect(at3.hpFlat).toBe(15);
+    expect(at3.hpFlatParts).toEqual([
+      { ref: { kind: "spell", key: "aid" }, amount: 10 },
+      { ref: { kind: "feat", key: "tough-hide" }, amount: 3 },
+    ]);
+    // The engine world's exact delta wins over the cast-level arithmetic.
+    const world = evaluateGrants([aid(3)], lit, undefined, {
+      worldMaxHpDeltas: new Map([["spell-aid", 7]]),
+    });
+    expect(world.hpFlat).toBe(7);
+    expect(world.hpFlatParts).toEqual([
+      { ref: { kind: "spell", key: "aid" }, amount: 7 },
+    ]);
+    expect(evaluateGrants([aid(3)]).hpFlat).toBe(0);
   });
 
   it("damage that cannot break concentration is a clause on the concentration save", () => {

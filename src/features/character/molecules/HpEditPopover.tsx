@@ -61,8 +61,8 @@ import {
   resolveDamageIntake,
   type DamageDefenses,
   type DamageInstance,
-  type ResolvedDamagePart,
 } from "@/lib/damage-intake";
+import { partMath } from "@/lib/views/damage-part-math";
 import type { DamageSource } from "@/data/types";
 import type { DamageType } from "@/types/damage";
 import { cn } from "@/lib/utils";
@@ -190,21 +190,6 @@ interface HpEditPopoverProps {
    * Bludgeoning damage, landing Prone when offered. Omitted = no preset.
    */
   onFall?: (total: number, opts: { prone: boolean }) => void;
-}
-
-/** "12 → 6" plus the verdict words for one resolved part. */
-function partMath(
-  p: ResolvedDamagePart,
-  t: (key: string, opts?: Record<string, unknown>) => string
-): string {
-  const verdicts: string[] = [];
-  if (p.immune) verdicts.push(t("combat.damageMathImmune"));
-  if (p.flatReduction > 0)
-    verdicts.push(t("combat.damageMathReduced", { n: p.flatReduction }));
-  if (p.resisted) verdicts.push(t("common.resistance"));
-  if (p.doubled) verdicts.push(t("combat.damageMathVulnerable"));
-  const arrow = `${p.amount} → ${p.net}`;
-  return verdicts.length > 0 ? `${arrow} · ${verdicts.join(" · ")}` : arrow;
 }
 
 export function HpEditPopover({

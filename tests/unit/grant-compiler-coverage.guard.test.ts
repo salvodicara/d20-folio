@@ -41,10 +41,6 @@ const NOT_COMPILED_YET = {
     "activity",
     "adds effects to another feature's action outcome, only when that action is used",
   ],
-  "always-prepared-spell": [
-    "rule",
-    "context: a list entry gated by level and the spell-ability source",
-  ],
   "at-will-cast-spell": [
     "activity",
     "a spell cast without a slot, a cast option at play time",
@@ -111,7 +107,6 @@ const NOT_COMPILED_YET = {
     "a named spell cast without a slot, paid by a charge per rest",
   ],
   "granted-action": ["activity", "a usable action, Bonus Action or Reaction"],
-  "hp-flat": ["rule", "context: the cast level or the world's exact delta"],
   "incoming-damage-scale": ["activity", "halves the next hit and spends the lit state"],
   "initiative-tracker-topup": [
     "resource",
@@ -172,14 +167,12 @@ const NOT_COMPILED_YET = {
     "rule",
     "context: read from the lifecycle sources, not the aggregate; moves with the M2/M3 Status work",
   ],
-  "weapon-attack-bonus": ["rule", "context: the toggle marker and an ability amount"],
   "weapon-attack-cantrip": ["activity", "a cantrip that makes a weapon attack"],
   "weapon-binding": [
     "rule",
     "context: the picked weapon and the cast level of its lit state",
   ],
   "weapon-bonus-attack": ["activity", "an extra Bonus Action weapon attack row"],
-  "weapon-damage-bonus": ["rule", "context: the toggle marker and a scaling amount"],
   "while-active": [
     "status",
     "a toggled state; its inner grants apply only while it is lit",
