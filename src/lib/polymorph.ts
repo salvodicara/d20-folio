@@ -14,7 +14,7 @@
  *    caster's own body EXACTLY (undoable).
  *
  * PURE: ids + numbers only. No React, Zustand, Firebase, or active locale. The
- * store ({@link import("@/stores/characterStore")}) drives it; the Beast NAMES
+ * store (`src/stores/characterStore.ts`) drives it; the Beast NAMES
  * localize at the render edge through the `beasts` srd catalogue.
  */
 import {

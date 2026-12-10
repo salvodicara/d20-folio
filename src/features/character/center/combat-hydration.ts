@@ -29,7 +29,8 @@
  * (golden rule 24 — free-tier listener discipline). Pure of Firebase.
  */
 
-import { useCombatStore, type SelectedAction } from "@/stores/combatStore";
+import { useCombatStore } from "@/stores/combatStore";
+import type { SelectedAction } from "@/types/selected-action";
 import type { CombatState, PersistedTurnAction } from "@/types/combat-state";
 import type { GlobalCombat } from "@/features/campaigns/global-combat-context";
 import { canonicalJson } from "@/lib/canonical-fingerprint";
