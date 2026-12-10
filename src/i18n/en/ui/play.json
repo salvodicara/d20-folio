@@ -29,6 +29,7 @@
     "dc": "DC {{dc}}",
     "healing": "{{amount}} HP",
     "report": "Report",
+    "reportCleared": "Log cleared",
     "ask": {
       "whichSlot": "Which slot?",
       "onWhomMany": "On whom? (up to {{count}})",
@@ -168,6 +169,7 @@
       "via": "through",
       "alreadyYours": "Already yours",
       "addedToast": "Spell added: {{name}}",
+      "editedToast": "Spell updated: {{name}}",
       "upToLevel": "Up to level {{level}}: the spells you can cast.",
       "customOpen": "Custom spell",
       "customBack": "Back to the list",
@@ -298,6 +300,9 @@
       "set": "Scroll: {{spell}}"
     },
     "companions": {
+      "hpChanged": "{{name}}: {{current}}/{{max}} HP",
+      "countChanged": "{{name}}: {{count}} creatures",
+      "hpAria": "Hit points: {{name}}",
       "vitals": "{{current}}/{{max}} HP · AC {{ac}}",
       "fallen": "It has fallen: it comes back when its spell or feature calls it again.",
       "reviveHint": "Bring it back with a Magic action and a spell slot: it returns after {{minutes}} min with all its Hit Points.",
@@ -567,6 +572,10 @@
         "sp": "10 sp = 1 gp",
         "cp": "100 cp = 1 gp"
       }
+    },
+    "move": {
+      "spend": "Move {{step}}",
+      "back": "Take back {{step}}"
     },
     "number": {
       "jumpValue": "{{running}} · {{standing}} standing",

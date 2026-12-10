@@ -1,0 +1,23 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "src/main.tsx",
+    "content-pack/index.ts",
+    "content-pack/**/*.ts",
+    "scripts/**/*.{ts,mjs}",
+    "tests/**/*.{ts,tsx,js}",
+    "packages/folio-core/src/index.ts",
+    "*.config.ts"
+  ],
+  "project": ["src/**/*.{ts,tsx}", "scripts/**/*.{ts,mjs}"],
+  "ignore": [
+    "docs/**",
+    "functions/**",
+    "src/data/pack-empty.ts",
+    "src/data/pack-runtime.ts",
+    "src/data/pack-runtime-prose.ts"
+  ],
+  "ignoreDependencies": ["tailwindcss", "lint-staged", "jscpd"],
+  "ignoreExportsUsedInFile": true,
+  "ignoreBinaries": ["firebase"]
+}

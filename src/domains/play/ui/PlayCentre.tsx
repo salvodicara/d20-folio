@@ -14,6 +14,7 @@ import {
   skillFaceFloorFor,
   type CheckEntry,
 } from "@/domains/play/check-entry";
+import { PlayMovementDialog, PlayMovementSlot } from "@/domains/play/ui/PlayMovement";
 import { PlayCheck } from "@/domains/play/ui/PlayCheck";
 import { AfterHitNote } from "@/domains/play/ui/PlayAfterHit";
 import { useAfterHitStore } from "@/domains/play/after-hit-store";
@@ -40,7 +41,7 @@ import { playRollOffer } from "@/domains/play/play-roll-offer";
 import { useAuthStore } from "@/stores/authStore";
 import type { CampaignDoc } from "@/types/campaign";
 import { turnMovementBudgetFt } from "@/lib/play/self-move";
-import { Suspense, lazy, useMemo, useState } from "react";
+import { Suspense, lazy, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import {
@@ -79,13 +80,7 @@ import { useMarkCountered } from "@/features/character/center/use-mark-countered
 import { counterableCasts } from "@/lib/play/countered";
 import { compactRange, rangeCellText } from "@/lib/views/compact-range";
 import { localizeText } from "@/lib/views/srd-i18n";
-import { resolveReplaceAttackWithCast } from "@/lib/smart-tracker";
-import {
-  blockReasonLine,
-  type ActionCtaVerb,
-  type ActionTurnState,
-} from "@/lib/views/action-cta-view";
-import { maxReplaceAttackSpellLevel } from "@/lib/views/combat-action-view";
+import { blockReasonLine, type ActionCtaVerb } from "@/lib/views/action-cta-view";
 import { playbookView } from "@/domains/play/playbook/playbook-view";
 import { useTurnState, useSheetCombat } from "@/features/character/center/turn-state";
 import { useTurnEconomy } from "@/features/character/center/useTurnEconomy";
@@ -102,6 +97,8 @@ import { useCharacterStore } from "@/stores/characterStore";
 import { useToastStore } from "@/stores/toastStore";
 import { registerUndoableToast } from "@/stores/undoStore";
 import { useCombatStore } from "@/stores/combatStore";
+import { RowSubs } from "./PlayRowSubs";
+import { usePlayContext, usePlayTurn } from "./use-play-turn";
 import type { CharacterDoc } from "@/types/character";
 import { Art, Button, Chip, Field, Filters, Icon, Tabs } from "@/ui";
 import { PlayBio } from "./PlayBio";
@@ -165,46 +162,6 @@ const SHAPE: Partial<Record<Filter | ActionGroup, string>> = {
 };
 const signed = (n: number) => (n >= 0 ? `+${String(n)}` : `−${String(Math.abs(n))}`);
 
-/** This turn as the combat store holds it, in the shape the button view reads. */
-function usePlayTurn(doc: CharacterDoc): ActionTurnState {
-  const selected = useCombatStore((s) => s.selected);
-  const budget = useCombatStore((s) => s.budget);
-  const attackBudget = useCombatStore((s) => s.attackBudget);
-  const attacksUsed = useCombatStore((s) => s.attacksUsed);
-  const attackSwings = useCombatStore((s) => s.attackSwings);
-  const reactionUsed = useCombatStore((s) => s.reactionUsed);
-  const reactionUsedId = useCombatStore((s) => s.reactionUsedId);
-  const movementUsedFt = useCombatStore((s) => s.movementUsedFt);
-  const warMagicMax = useMemo(
-    () => maxReplaceAttackSpellLevel(resolveReplaceAttackWithCast(doc)),
-    [doc]
-  );
-  return useMemo(
-    () => ({
-      selected,
-      budget,
-      attackBudget,
-      attacksUsed,
-      attackSwingIds: attackSwings.map((s) => s.actionId),
-      reactionUsed,
-      reactionUsedId,
-      movementUsedFt,
-      warMagicMax,
-    }),
-    [
-      selected,
-      budget,
-      attackBudget,
-      attacksUsed,
-      attackSwings,
-      reactionUsed,
-      reactionUsedId,
-      movementUsedFt,
-      warMagicMax,
-    ]
-  );
-}
-
 export type CentreTab = "actions" | "spells" | "inventory" | "features" | "bio" | "notes";
 
 export function PlayCentre({
@@ -230,7 +187,7 @@ export function PlayCentre({
   const tab = drivenTab ?? ownTab;
   const setTab = onTab ?? setOwnTab;
   const turn = usePlayTurn(doc);
-  const spells = playSpellsView(doc, locale, turn);
+  const spells = playSpellsView(doc, locale, turn, usePlayContext(doc));
   const readonly = useSheetReadonly();
   // A tab lands with its content: Spells for a character with spells, and for its
   // owner always (a feat or an item can give a Fighter a spell: added there).
@@ -320,7 +277,7 @@ function ActionsPane({
   const [commonOpen, setCommonOpen] = useState(false);
   const readonly = useSheetReadonly();
   const togglePin = useCharacterStore((st) => st.togglePinnedAction);
-  const actions = playActionsView(doc, locale, turn);
+  const actions = playActionsView(doc, locale, turn, "combat", usePlayContext(doc));
   // #1474: the whole list leads with the character's own actions; the ones every
   // creature has (Dash, Disengage…) close it in one «Azioni comuni» row (D&D Beyond's
   // «Actions in Combat» line). The opportunity attack stays a reaction. A pinned row
@@ -846,6 +803,8 @@ function TurnStrip({
   const readonly = useSheetReadonly();
   const uid = useAuthStore((st) => st.user?.uid) ?? "";
   const [rolling, setRolling] = useState(false);
+  // «Movimento»: the movement spent by hand, from the strip's movement slot
+  const [moving, setMoving] = useState(false);
   const move = useFightMove((message, undo) =>
     useToastStore
       .getState()
@@ -899,8 +858,9 @@ function TurnStrip({
     const one = resolveConditionEffects([id], conditionFacts);
     return one.blockedSlots.size > 0 || one.speedZero;
   });
+  const mode = fight || (solo.active && !campaign) ? "combat" : "exploration";
   const slots = turnBarView({
-    mode: fight || (solo.active && !campaign) ? "combat" : "exploration",
+    mode,
     selected,
     budget,
     reaction: { used: reactionUsed },
@@ -938,8 +898,19 @@ function TurnStrip({
               data-spent={s.state === "spent" || undefined}
               data-blocked={s.state === "blocked" || undefined}
             >
-              <i aria-hidden="true" />
-              {slotLabel(s)}
+              {/* in a fight the movement is spent by hand, as the classic slider does */}
+              {s.kind === "move" && mode === "combat" && !readonly ? (
+                <PlayMovementSlot
+                  budgetFt={s.budget}
+                  locale={locale}
+                  onOpen={() => setMoving(true)}
+                />
+              ) : (
+                <>
+                  <i aria-hidden="true" />
+                  {slotLabel(s)}
+                </>
+              )}
             </li>
           ))}
         </ul>
@@ -956,6 +927,14 @@ function TurnStrip({
           </Button>
         )}
       </div>
+      {moving && mode === "combat" && !readonly && (
+        <PlayMovementDialog
+          budgetFt={speedFt}
+          speedZero={effects.speedZero}
+          locale={locale}
+          onClose={() => setMoving(false)}
+        />
+      )}
       {rolling && rollOffer && campaign && (
         <RollDialog
           bonus={rollOffer.bonus}
@@ -1252,7 +1231,7 @@ function ActionLine({
             </button>
           )}
         </div>
-        {sub.length > 0 && <div className="f-row-s">{sub.join(" · ")}</div>}
+        <RowSubs sub={sub} roll={row.attackRoll} />
         {/* the phone reads the numbers under the name (D&D Beyond's phone row) */}
         {(hit || effect) && (
           <div className="f-row-s f-act-m">

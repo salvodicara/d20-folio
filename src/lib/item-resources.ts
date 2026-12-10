@@ -22,6 +22,7 @@ import {
   type ItemResourceKey,
 } from "@/lib/resources";
 import { homebrewItemData, type ItemCopy } from "@/lib/homebrew-items";
+import { isRecord } from "@/lib/is-record";
 
 /** Runtime guard for the locale-free identity of one physical item copy. */
 export function isItemInstanceId(value: unknown): value is string {
@@ -42,10 +43,6 @@ export function createItemInstanceId(
     throw new TypeError("Item instance factory returned an invalid id");
   }
   return instanceId;
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
 function isWhole(value: unknown, minimum = 0): value is number {

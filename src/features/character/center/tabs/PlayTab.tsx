@@ -68,7 +68,8 @@ import { tempHpRollFormula } from "@/lib/combat-resolution";
 import { CombatAlgorithm } from "./CombatAlgorithm";
 import { SituationalRules } from "./SituationalRules";
 import { useCharacterStore } from "@/stores/characterStore";
-import { useCombatStore, type EconomySlot } from "@/stores/combatStore";
+import { useCombatStore } from "@/stores/combatStore";
+import type { EconomySlot } from "@/types/selected-action";
 import { READIED_SPELL_REACTION_ID } from "@/lib/play/ready";
 import {
   carriesSneakAttack,
@@ -85,24 +86,23 @@ import { useTurnState } from "@/features/character/center/turn-state";
 import { useLocale } from "@/hooks/useLocale";
 import { formatModifier, localeDistance } from "@/lib/utils";
 import { matchesSearch } from "@/lib/search";
-import { aggregateCharacterGrants, effectiveConditions } from "@/lib/aggregate-character";
+import { effectiveConditions } from "@/lib/aggregate-character";
 import { slotUsageKey } from "@/lib/cast-options";
 import { canCastSpellWithSlots } from "@/lib/views/spell-cast-sources";
 import { isActionDepleted } from "@/lib/views/action-row-view";
 import { resolveConditionEffects } from "@/lib/condition-effects";
 import {
-  attackScopeReachesCard,
-  deriveAdvantageChips,
   deriveAttackRollView,
   NO_ATTACK_ROLL,
   type AdvantageChip,
   type AttackRollView,
-  type RollState,
-  type ResolvedActionSource,
 } from "@/lib/views/sheet-view";
-import { deriveCharacter } from "@/lib/views/derive-character";
-import { litSituations } from "@/lib/situational-states";
-import { attackCardFacts, situationalAttackChips } from "@/lib/play/situations";
+import {
+  attackerSituations,
+  attackRollForCard,
+  attackRollWords,
+  characterAttackChips,
+} from "@/lib/views/attack-roll-state";
 import { SituationChips } from "../SituationChips";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import {
@@ -117,11 +117,9 @@ import { ActionLog } from "@/features/character/molecules/ActionLog";
 import {
   resolveTrackers,
   resolveReplaceAttackWithCast,
-  armorDisadvantageClauses,
   type ResolvedAction,
 } from "@/lib/smart-tracker";
 
-import { uiText } from "@/lib/loc-text";
 import { CunningStrikeOptions } from "@/components/shared/CunningStrikeOptions";
 import { MasteryRiders } from "@/components/shared/MasteryRiders";
 import { masteryRiderLine } from "@/lib/views/mastery-rider-view";
@@ -208,18 +206,6 @@ function combatKind(action: ResolvedAction): UniversalCardKind {
 }
 
 /**
- * PS-J — the ONE word for a netted d20 posture. The third polarity is the point:
- * a scoped clause that CANCELS the card's verdict (Reckless Attack's Strength
- * Advantage under Prone's Disadvantage) must read as the straight roll it is,
- * never as a second contradictory claim beside the verdict.
- */
-function rollStateWord(state: RollState, t: TFunction): string {
-  if (state === "advantage") return t("abilities.advantage");
-  if (state === "disadvantage") return t("abilities.disadvantage");
-  return t("abilities.straightRoll");
-}
-
-/**
  * The quiet mono gloss sub-line (range · to-hit / save · trigger · duration ·
  * uses-left) — the secondary, decision-useful facts that don't fit the verdict.
  */
@@ -228,11 +214,9 @@ function combatGloss(
   t: TFunction,
   locale: Locale,
   concentrating: boolean,
-  attackRoll: AttackRollView = NO_ATTACK_ROLL,
-  /** The card's own kind — drops a scope this card's rolls can never be in (a
-   *  Sorcerer-spell clause on a weapon swing, an ability-scoped one on a spell
-   *  attack). Defaults to the permissive case for the non-attack callers. */
-  cardSource: ResolvedActionSource = "feature"
+  /** This card's netted roll state (`attackRollForCard`: scopes it can never be in
+   *  are already dropped). */
+  attackRoll: AttackRollView = NO_ATTACK_ROLL
 ): string {
   const parts: string[] = [];
   if (summary.range) parts.push(summary.range);
@@ -245,22 +229,11 @@ function combatGloss(
   if (summary.attackBonus != null) {
     parts.push(`${formatModifier(summary.attackBonus)} ${t("srd.toHit")}`);
     // Inline modifier — the engine-derived advantage / disadvantage on THIS
-    // attack roll (active conditions like Frightened + grant clauses, netted RAW
-    // by `netRollState`). Display of engine truth only — no roll, no RNG.
-    if (attackRoll.state !== "none") parts.push(rollStateWord(attackRoll.state, t));
-    // PS-J — a clause whose reach the sheet cannot resolve (per-target: the vowed
-    // creature, the marked creature; per-roll: Strength attacks, Sorcerer spell
-    // attacks) never becomes the verdict above: it STATES its scope, the same
-    // "polarity + scope phrase" grammar the marked-target damage riders use
-    // ("+1d6 Force vs marked target"). The player owns the one fact the app can't
-    // know — which creature this swing is aimed at. Each line is already netted
-    // against the verdict (`deriveAttackRollView`), so a scoped Advantage under a
-    // blanket Disadvantage reads "Straight roll on …" and the card never asserts
-    // both at once.
-    for (const c of attackRoll.scoped) {
-      if (!attackScopeReachesCard(c.scope, cardSource)) continue;
-      parts.push(`${rollStateWord(c.state, t)} ${t(`combat.attackScope_${c.scope}`)}`);
-    }
+    // attack roll, netted RAW. Display of engine truth only — no roll, no RNG. A
+    // clause whose reach the sheet cannot resolve (the vowed creature, Strength
+    // attacks) never becomes the verdict: it states its scope, already netted
+    // against the verdict, so the card never asserts both at once.
+    parts.push(...attackRollWords(attackRoll, t));
   }
   if (summary.saveDC != null && summary.saveAbility) {
     parts.push(
@@ -510,71 +483,30 @@ export function PlayTab() {
   };
 
   // Inline-modifier state — the engine-derived advantage / disadvantage on the
-  // character's ATTACK rolls right now, netted (RAW): grant clauses
-  // (`deriveAdvantageChips` over the aggregate) merged with the active
-  // conditions' self-side clauses (`resolveConditionEffects`, e.g. Frightened →
-  // Disadvantage on attacks). Display of engine truth — no new modifier math.
-  // One character-level value applied to every attack-roll card's gloss.
-  const baseAttackChips = useMemo<AdvantageChip[]>(() => {
-    if (!character) return [];
-    const aggregate = aggregateCharacterGrants(character.character, character.session);
-    const cond = resolveConditionEffects(effectiveConditions(character), conditionFacts);
-    // S13 — wearing armor the class lacks proficiency with imposes Disadvantage on
-    // STR/DEX attacks (+ checks/saves); merged like the condition clauses so it
-    // nets into the attack-roll state alongside Frightened/Poisoned/etc.
-    const armorDis = armorDisadvantageClauses(character);
-    const attackChips = deriveAdvantageChips(aggregate, {
-      advantages: cond.advantages,
-      disadvantages: [...cond.disadvantages, ...armorDis],
-    })
-      .filter((c) => c.rollType === "attack")
-      // FRONTIER-S3 — a `round1` clause (Assassinate's first-round attack
-      // advantage) applies ONLY in combat round 1, then auto-clears from round 2+.
-      // A permanent clause has no `round1` flag and always applies.
-      .filter((c) => !c.round1 || round === 1);
-    if (nextAttackAdvantage) {
-      attackChips.push({
-        sourceId: "turn-next-attack-advantage",
-        mode: "advantage",
-        rollType: "attack",
-        vs: "next-attack",
-        description: uiText("combat.nextAttack"),
-      });
-    }
-    // PS-J — ONLY a blanket clause (no `scope`) may become the card's verdict; a
-    // scoped one is netted against that verdict and stated with its scope instead
-    // (`combatGloss`), because the sheet models no enemies and cannot know whether
-    // it applies to this swing.
-    return attackChips;
-  }, [character, round, nextAttackAdvantage, conditionFacts]);
+  // character's ATTACK rolls right now (grants, conditions, untrained armor, the
+  // round-1 clauses, the next-attack Advantage), netted RAW. The ONE derivation the
+  // new sheet's action rows read too (`attack-roll-state`).
+  const baseAttackChips = useMemo<AdvantageChip[]>(
+    () =>
+      character
+        ? characterAttackChips(character, { round, nextAttackAdvantage, conditionFacts })
+        : [],
+    [character, round, nextAttackAdvantage, conditionFacts]
+  );
   const attackRoll = useMemo(
     () => (character ? deriveAttackRollView(baseAttackChips) : NO_ATTACK_ROLL),
     [character, baseAttackChips]
   );
   // The lit situations (Unseen Target, Long Range, Underwater, …) reach each card by
   // its own attack kind, so a card's verdict is netted per card.
-  const situations = useMemo(
-    () => (character ? litSituations(character.session) : []),
+  const attacker = useMemo(
+    () => (character ? attackerSituations(character) : null),
     [character]
-  );
-  const hasSwimSpeed = useMemo(
-    () =>
-      !!character &&
-      situations.includes("underwater") &&
-      deriveCharacter(character).speeds.some((s) => s.kind === "swim" && s.rangeFt > 0),
-    [character, situations]
   );
   const attackRollFor = useCallback(
     (action: ResolvedAction): AttackRollView =>
-      situations.length === 0
-        ? attackRoll
-        : deriveAttackRollView([
-            ...baseAttackChips,
-            ...situationalAttackChips(situations, attackCardFacts(action), {
-              hasSwimSpeed,
-            }),
-          ]),
-    [situations, attackRoll, baseAttackChips, hasSwimSpeed]
+      attacker ? attackRollForCard(baseAttackChips, attacker, action) : NO_ATTACK_ROLL,
+    [attacker, baseAttackChips]
   );
 
   // BG3 grammar (owner ruling 2026-07-10) — Extra Attack's "attacks remaining"
@@ -710,11 +642,10 @@ export function PlayTab() {
     const order: EconomySlot[] = ["action", "bonus", "free"];
     return order
       .map((slot) => {
-        const raw = filteredRegular.filter((a) => {
-          if (slot === "action") return a.type === "action";
-          if (slot === "bonus") return a.type === "bonus";
-          return a.type !== "action" && a.type !== "bonus";
-        });
+        // Action and Bonus keep their own type; Free gathers every other one.
+        const raw = filteredRegular.filter((a) =>
+          slot === "free" ? a.type !== "action" && a.type !== "bonus" : a.type === slot
+        );
         // D8 — sort within each group through the ONE shared comparator:
         // weapons → cantrips → leveled spells (asc by level) → features → other.
         return { slot, actions: sortActions(raw) };
@@ -1529,8 +1460,7 @@ function CombatActionCard({
     t,
     locale,
     action.concentration,
-    attackRoll,
-    action.source
+    attackRoll
   );
   const facts = combatFacts(effectiveSummary, t, locale);
   // The free object interaction, used this turn: another one takes the Utilize
@@ -2236,14 +2166,7 @@ function ReactionCard({
   const kind = combatKind(action);
   const verdict = combatVerdict(action, t, locale);
   const verdictOutcome = combatVerdictOutcome(action.summary);
-  const gloss = combatGloss(
-    action.summary,
-    t,
-    locale,
-    action.concentration,
-    attackRoll,
-    action.source
-  );
+  const gloss = combatGloss(action.summary, t, locale, action.concentration, attackRoll);
   const facts = combatFacts(action.summary, t, locale);
   // D9 — an upcastable reaction spell (Counterspell, Shield, Absorb Elements, …)
   // shows the SAME "At Higher Levels" callout as the action card / Spells page.

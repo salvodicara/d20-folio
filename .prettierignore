@@ -17,3 +17,7 @@ docs/design/prototype/
 docs/design/copy/*.json
 # Written by pnpm rules:coverage, not committed.
 docs/RULES_COVERAGE_GENERATED.md
+
+# The quality ratchet writes its baselines itself (scripts/quality/ratchet.ts), in a
+# fixed JSON layout that keeps merge conflicts to one entry.
+scripts/quality/baseline/

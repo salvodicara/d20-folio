@@ -18,6 +18,9 @@
  *
  * Paths are POSIX, repo-root-relative (Vitest matches globs against these).
  */
+import { readFileSync } from "node:fs";
+import path from "node:path";
+
 export const JSDOM_TS_TESTS: readonly string[] = [
   "tests/unit/account-export.test.ts",
   "tests/unit/character-io.test.ts",
@@ -43,3 +46,25 @@ export const JSDOM_TS_TESTS: readonly string[] = [
 export const PACK_JSDOM_TS_TESTS: readonly string[] = [
   "content-pack/tests/unit/chronicle-dev-fixture.test.ts",
 ];
+
+/**
+ * Module mocks need a fresh module graph per file. The fast lane shares one graph per
+ * worker (`isolate: false` in vitest.config.ts): loading the i18n catalogues and the
+ * engine once per worker instead of once per file cuts its run from minutes to about
+ * a minute. A file that replaces a module (`vi.mock`, `vi.doMock`, …) would leave its
+ * fake in that shared graph, or find a module another file already loaded for real;
+ * a spy or a fake clock left behind would change the next file. Such files run in
+ * their own `fast-mocks` project, isolated as before.
+ */
+export const MODULE_MOCK_PATTERN =
+  /\bvi\.(mock|doMock|unmock|doUnmock|resetModules|stubGlobal|stubEnv|spyOn|useFakeTimers|setSystemTime)\(/;
+
+/** The fast-lane files that mock modules, read from their source (repo-root-relative). */
+export function fastFilesWithModuleMocks(
+  rootDir: string,
+  files: readonly string[]
+): string[] {
+  return files.filter((file) =>
+    MODULE_MOCK_PATTERN.test(readFileSync(path.join(rootDir, file), "utf8"))
+  );
+}

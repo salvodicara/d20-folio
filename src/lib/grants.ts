@@ -2124,7 +2124,7 @@ export interface AggregatedGrants {
   concentrationDamageProof: ReadonlyArray<ConcentrationDamageProofClause>;
   /** The floor on a Hit Point Die's face, the most generous one (a feature that counts a low face higher). */
   hitDieFloor?: { floorBelow: number; floorTo: number };
-  /** Physical add/subtract dice attached to a roll (Mind Sliver: next save −1d4). */
+  /** Physical add/subtract dice attached to a roll (a pack cantrip whose target subtracts 1d4 from its next saving throw). */
   rollDieAdjustments: ReadonlyArray<RollDieAdjustmentClause>;
   /**
    * SELF-side downsides (Barbarian Reckless Attack): while in effect, attack
@@ -2652,16 +2652,13 @@ export function evaluateGrants(
   const extraActions: AggregatedGrants["extraActions"][number][] = [];
   // Save, concentration, initiative and spell DC/attack bonuses fold through `lib/rules`.
   const damageRiders: AggregatedGrants["damageRiders"][number][] = [];
-  const weaponDamageBonuses: AggregatedGrants["weaponDamageBonuses"][number][] = [];
   const weaponAttackCantrips: WeaponAttackCantripEntry[] = [];
 
   // Proficiencies
-  const weaponAttackBonuses: WeaponAttackBonusEntry[] = [];
   const companionMods: CompanionMod[] = [];
   const actionOutcomeRiders: ActionOutcomeRider[] = [];
 
   // Spell grants
-  const alwaysPrepared: string[] = [];
   const freeCasts: FreeCastEntry[] = [];
   const freeCastFromList: FreeCastFromListEntry[] = [];
   const atWillCasts: AtWillCastEntry[] = [];
@@ -3106,13 +3103,7 @@ export function evaluateGrants(
         // `activeKey` (the applyGrant param) is the wrapping `while-active`
         // toggle when this grant arrived through one — recorded so the damage
         // breakdown can mark the bonus as a conditional source (Rage · active).
-        weaponDamageBonuses.push({
-          ...(g.amount !== undefined ? { amount: g.amount } : {}),
-          ...(g.sourceKey ? { sourceKey: g.sourceKey } : {}),
-          scope: g.scope,
-          sourceId,
-          ...(activeKey ? { whileActiveKey: activeKey } : {}),
-        });
+        pushClauses(g, gref, activeKey);
         break;
       // Spell and cantrip modifiers compile to roll clauses (`lib/rules/roll-rules`).
       case "spell-damage-bonus":
@@ -3187,12 +3178,7 @@ export function evaluateGrants(
         // consumer); `sourceId` names the granting entity by its ONE catalogue
         // key (golden rule 6); `activeKey` records the wrapping `while-active`
         // toggle (when any) so the breakdown can mark it as a conditional source.
-        weaponAttackBonuses.push({
-          amount: g.amount,
-          scope: g.scope,
-          sourceId,
-          ...(activeKey ? { whileActiveKey: activeKey } : {}),
-        });
+        pushClauses(g, gref, activeKey);
         break;
 
       // Resistance penetration is a flag per damage type; the weapon's own dice
@@ -3206,7 +3192,7 @@ export function evaluateGrants(
 
       // ── Spell grants ────────────────────────────────────────────────
       case "always-prepared-spell":
-        if (!alwaysPrepared.includes(g.spellId)) alwaysPrepared.push(g.spellId);
+        pushClauses(g, gref, activeKey);
         break;
       case "ritual-casting":
       case "ritual-casting-any":
@@ -4047,7 +4033,7 @@ export function evaluateGrants(
     initiativeBonusAbilities: ruleTerms(values, "initiative:bonus").map((t) => t.ability),
     initiativeBonusFlat: ruleNumber(values, "initiative:bonus"),
     damageRiders,
-    weaponDamageBonuses,
+    weaponDamageBonuses: clauses.weaponDamageBonuses,
     spellDamageBonuses: clauses.spellDamageBonuses,
     spellDamageOutcomes: clauses.spellDamageOutcomes,
     healBonuses: clauses.healBonuses,
@@ -4072,7 +4058,7 @@ export function evaluateGrants(
       ruleFlagIds(values, "prof:armor:").map(asProficiencyToken)
     ),
     weaponAttackAbilities: clauses.weaponAttackAbilities,
-    weaponAttackBonuses,
+    weaponAttackBonuses: clauses.weaponAttackBonuses,
     companionMods,
     actionOutcomeRiders,
     damageDieModifiers: clauses.damageDieModifiers,
@@ -4082,7 +4068,7 @@ export function evaluateGrants(
     resistancePenetration: new Set(
       ruleFlagIds(values, "damage:ignore-resistance:any:") as DamageType[]
     ),
-    alwaysPrepared,
+    alwaysPrepared: clauses.alwaysPrepared,
     ritualSpells: new Set(ruleFlagIds(values, "spell:ritual:")),
     ritualAnyClasses: new Set(ruleFlagIds(values, "spell:ritual-any:") as ClassId[]),
     freeCasts,

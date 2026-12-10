@@ -312,6 +312,16 @@ export interface EncounterClock {
   turnsBegun: boolean;
 }
 
+/** One player line the DM's screen applied (`EncounterState.playerHits`). */
+export interface PlayerHitMark {
+  /** The session line's id (`pc:<characterId>:<entryId>`). */
+  line: string;
+  /** The fight's beats the hit added (empty when it changed nothing). */
+  beats: string[];
+  /** The player took the line back and its beats were reversed. */
+  retracted?: true;
+}
+
 export interface EncounterState {
   /** Every combatant at the table (PC refs + individual creatures), insertion order. */
   combatants: EncounterCombatant[];
@@ -389,6 +399,13 @@ export interface EncounterState {
    * starting a fight.) Required: every encounter is started through `startEncounter`.
    */
   epoch: number;
+  /**
+   * The players' logged hits on monsters the DM's screen has applied this fight
+   * (#1628): each session line once, with the beats it added (the player's take-back
+   * reverses them). Written only by the DM's device, inside the fight's transaction;
+   * absent until the first one.
+   */
+  playerHits?: PlayerHitMark[];
   /** Lifecycle marker (only "active" today; ending the encounter clears the field). */
   status: "active";
   /**
@@ -671,7 +688,8 @@ export interface ChronicleDoc {
   lastEditedBy: string;
   /** Timestamp of last edit */
   lastEditedAt: Date;
-  /** Version history (capped at ~50 entries) */
+  /** Version history, newest first: at most 10 entries and a UTF-8 byte budget
+   *  (`capVersions` in chronicle-versions.ts) */
   versions: ChronicleVersion[];
 }
 
