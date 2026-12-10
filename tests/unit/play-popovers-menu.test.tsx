@@ -65,6 +65,24 @@ afterEach(() => {
 });
 
 describe("the popovers", () => {
+  it("the Concentration chip says the time it has left, like the classic's count (#1633)", () => {
+    const timed = makeCharacterDoc(
+      {
+        classId: "wizard",
+        level: 3,
+        spells: [{ srdId: "detect-magic", prepared: true }],
+      },
+      {
+        concentration: concentrationValue("detect-magic"),
+        effectTimers: { "concentration:detect-magic": { roundsLeft: 97 } },
+      }
+    );
+    render(<PlayConcentration doc={timed} locale="en" />);
+    expect(
+      screen.getByRole("button", { name: "Concentration · Detect Magic · 97 rounds" })
+    ).toBeTruthy();
+  });
+
   it("Concentration's title is the capitalised name", () => {
     render(<PlayConcentration doc={doc} locale="en" />);
     fireEvent.click(screen.getByRole("button", { name: /^Concentration · / }));

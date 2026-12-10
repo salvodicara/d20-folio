@@ -33,7 +33,14 @@ export function PlayConcentration({
       <Chip kind="conc" pressed={open} onClick={() => setOpen((o) => !o)}>
         {/* it says what it is: a beginner reads «Trama Ipnotica» alone as an effect */}
         <Icon name="g-concentration" />
-        {`${t("combat.concentration")} · ${model.spell.name}`}
+        {[
+          t("combat.concentration"),
+          model.spell.name,
+          // The time it still holds, as the classic chip counts it down (#1633).
+          ...(model.roundsLeft !== null
+            ? [t("play.effectsRounds", { count: model.roundsLeft })]
+            : []),
+        ].join(" · ")}
       </Chip>
       {open && (
         <div className="f-condpop" role="dialog" aria-label={model.spell.name}>

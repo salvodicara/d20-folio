@@ -197,6 +197,20 @@ export function concentrationRoundsLeft(
   return soonest;
 }
 
+/** The rounds the held Concentration has left: the soonest of what it holds (Bless's
+ *  1 minute) and its own clock (Detect Magic's 10 minutes, which holds no status). */
+export function heldConcentrationRoundsLeft(
+  session: Pick<SessionState, "concentration" | "effectTimers">,
+  statuses: ReadonlyArray<Status>
+): number | undefined {
+  if (session.concentration === "") return undefined;
+  const own =
+    session.effectTimers?.[concentrationTimerKey(session.concentration)]?.roundsLeft;
+  const held = concentrationRoundsLeft(statuses);
+  if (own === undefined) return held;
+  return held === undefined ? own : Math.min(own, held);
+}
+
 // ─── Concentration: a flag on the statuses it holds ─────────────────────────
 
 /**
