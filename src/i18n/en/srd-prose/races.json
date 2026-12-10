@@ -1,0 +1,29 @@
+{
+  "dragonborn": {
+    "lore": "Proud, scaled folk who carry the blood of dragons and the breath to match. They stand tall, with draconic heads and hides that echo an ancestor's colour. Clans prize honour and skill above all, and a dragonborn's word, once given, is rarely broken."
+  },
+  "dwarf": {
+    "lore": "Stout, bearded folk shaped, they say, from the bones of the earth itself. They live long, remember longer, and build halls of stone deep beneath the mountains. Craft, kin and old grudges matter to them more than gold, though they love gold too."
+  },
+  "elf": {
+    "lore": "Graceful, long-lived folk whose ancestors came from the Feywild, and who still carry its strangeness. They do not sleep but drift into a quiet trance. Centuries let them watch kingdoms rise and fall, so they tend to choose their friendships slowly and keep them forever."
+  },
+  "gnome": {
+    "lore": "Small, bright-eyed folk bursting with curiosity and a love of clever things. Some tinker with gears and gadgets, others whisper with forest creatures and play harmless tricks. They live long, laugh often, and treat every puzzle as a gift."
+  },
+  "goliath": {
+    "lore": "Towering folk with grey, stone-mottled skin and the strength of the high peaks, distant kin of giants. They live by deeds rather than birth, testing themselves against storms, cliffs and each other. Fair play and personal achievement earn their respect."
+  },
+  "halfling": {
+    "lore": "Small, nimble folk with a knack for slipping past trouble and stumbling into luck. They love good food, warm homes and close-knit communities. Yet many feel a quiet pull toward the open road, and they face danger with surprising courage."
+  },
+  "human": {
+    "lore": "The youngest and most widespread of the common folk, found in every land and walk of life. Their lives are short, so they chase their ambitions with urgency. What they lack in longevity they make up for in drive, adaptability and sheer variety."
+  },
+  "orc": {
+    "lore": "Tall, powerfully built folk with tusked jaws and an endurance that refuses to quit. They carry a gift for seeing in the dark and pressing on long after others would fall. Many roam far, valuing strength, loyalty and the bonds of their chosen family."
+  },
+  "tiefling": {
+    "lore": "People touched by the Lower Planes, marked with horns, tails and eyes that sometimes glow. Their fiendish legacy was rarely their choice, and others often meet them with suspicion. Most learn early to rely on themselves and to forge their own reputation."
+  }
+}

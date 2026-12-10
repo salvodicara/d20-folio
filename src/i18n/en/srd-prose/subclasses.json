@@ -1,0 +1,38 @@
+{
+  "berserker": {
+    "lore": "Warriors who give themselves wholly to fury, letting rage drown out pain and fear. For them, battle is a storm to be ridden, not a problem to be solved. Expect reckless charges, unending blows and a body that keeps swinging past exhaustion."
+  },
+  "champion": {
+    "lore": "Fighters who chase physical perfection through endless training and raw talent. They trust their arms, their legs and their instincts over any trick. In play, they strike true more often than anyone else and simply refuse to stay down."
+  },
+  "circle-of-the-land": {
+    "lore": "Druids who keep the old wisdom of a particular landscape, be it desert, forest, grassland or frozen tundra. They draw strength from the place they love and carry its spirit wherever they go. Their magic shifts with the land they call home."
+  },
+  "college-of-lore": {
+    "lore": "Bards who collect knowledge the way others collect coins: songs, secrets, stories and spells from every corner. They believe the right word at the right moment can win any fight. In play, they mock enemies, lift allies and always seem to know something useful."
+  },
+  "draconic-sorcery": {
+    "lore": "Sorcerers whose magic springs from a dragon somewhere in their bloodline. Scales may dot their skin, and their presence carries a draconic weight. As they grow, the dragon within surfaces: tougher hide, elemental fury and, in time, wings of their own."
+  },
+  "evoker": {
+    "lore": "Wizards who study the raw forces of fire, frost, lightning and thunder, and learn to shape them precisely. They value power under control above all. In play, they unleash devastating blasts while carving safe pockets for their allies."
+  },
+  "fiend-patron": {
+    "lore": "Warlocks who struck a bargain with a being of the Lower Planes, trading something precious for dark power. Some regret the deal, others embrace it fully. Their patron's gifts favour destruction, and fallen foes seem to feed their resilience."
+  },
+  "hunter": {
+    "lore": "Rangers who stand between civilisation and the terrors of the wild. They study their quarry, learn its habits and strike where it is weakest. In play, they adapt their tactics to the foe at hand, whether a lone giant or a swarming pack."
+  },
+  "life-domain": {
+    "lore": "Clerics devoted to the vibrant force that sustains all living things. They mend wounds, comfort the dying and stand firmly against the undead. In play, their healing flows stronger than any other, keeping the whole party on its feet."
+  },
+  "oath-of-devotion": {
+    "lore": "Paladins sworn to the highest ideals of honesty, courage, compassion and duty. They aim to be the shining example others follow. In play, they bless their weapons with holy light, shield allies from fear and charm, and drive back darkness."
+  },
+  "open-hand": {
+    "lore": "Monks who master unarmed combat, turning every strike into a lesson in balance. They need no weapon when their body is one. In play, their flurries of blows knock foes down, push them away or leave them unable to strike back."
+  },
+  "thief": {
+    "lore": "Rogues who live by quick hands and quicker wits: burglars, pickpockets and treasure seekers. Locks, traps and high windows are puzzles they love to solve. In play, they move fast, climb anywhere and put found objects to clever use."
+  }
+}
