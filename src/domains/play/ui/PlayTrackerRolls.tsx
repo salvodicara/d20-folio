@@ -1,6 +1,6 @@
 /**
  * A pool whose uses hold numbers rolled at the table (a homebrew feature that
- * rolls its dice after a Long Rest and spends them later, as Portent does). One
+ * rolls its dice after a Long Rest and spends them later). One
  * field per use left, then «Use» spends that exact roll. Pattern source: our
  * classic resource rail's recorded rolls, and D&D Beyond's limited-use rows.
  *
