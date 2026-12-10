@@ -30,6 +30,7 @@
  * only a PURE REFERENCE per PC; the live view is composed by {@link buildEncounterView}.
  */
 
+import { playerHitApplied } from "@/features/campaigns/player-hit-apply";
 import type { ActiveCombatEffect } from "@/types/combat-effect";
 import { useEffectsOnParty } from "@/features/campaigns/effects-on-party";
 import { lazy, Suspense, useMemo, useState } from "react";
@@ -1022,6 +1023,7 @@ function CombatLayer({
           currentId={view.currentId}
           viewer={viewer}
           hpFor={(line) => feedHp(line, encounter, isDm)}
+          appliedFor={(line) => (isDm ? playerHitApplied(encounter, line.id) : null)}
           undoFor={undoFor}
           onAttribute={attribute}
           onRetract={retract}

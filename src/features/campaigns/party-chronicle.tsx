@@ -124,6 +124,7 @@ export function ChronicleFeed({
   currentId,
   viewer,
   hpFor,
+  appliedFor,
   undoFor,
   onAttribute,
   onRetract,
@@ -140,6 +141,8 @@ export function ChronicleFeed({
   currentId: string | null;
   viewer: FeedViewer;
   hpFor: HpFor;
+  /** What a player's hit already did on the DM's screen («applied: 7 → 2»), or null. */
+  appliedFor?: (line: FeedLine) => { from: number; to: number } | null;
   /** The DM's engine undo for a monster HP/condition line, or `null`. */
   undoFor: (line: FeedLine) => (() => void) | null;
   /** Answer "Who struck?" (`null` = no one). */
@@ -211,6 +214,7 @@ export function ChronicleFeed({
                       currentId={currentId}
                       viewer={viewer}
                       hp={hpFor(line)}
+                      applied={appliedFor?.(line) ?? null}
                       undo={undoFor(line)}
                       onAttribute={onAttribute}
                       onRetract={onRetract}
@@ -268,6 +272,7 @@ function FeedRow({
   currentId,
   viewer,
   hp,
+  applied,
   undo,
   onAttribute,
   onRetract,
@@ -278,6 +283,7 @@ function FeedRow({
   currentId: string | null;
   viewer: FeedViewer;
   hp: { current: number; max: number } | null;
+  applied: { from: number; to: number } | null;
   undo: (() => void) | null;
   onAttribute: (line: FeedLine, actor: CombatantId | null) => void;
   onRetract: (line: FeedLine) => void;
@@ -307,7 +313,9 @@ function FeedRow({
             <Icon as={HelpCircle} size="xs" decorative />
           </span>
         )}
-        <span className="flex-1">{text}</span>
+        <span className="flex-1">
+          {applied ? `${text} · ${t("fight.hitApplied", applied)}` : text}
+        </span>
         {undo && (
           <button
             type="button"

@@ -13,6 +13,7 @@ import {
   pendingPlayerHits,
   planPlayerHit,
   planPlayerHitRetraction,
+  playerHitApplied,
   retractedPlayerHits,
 } from "@/features/campaigns/player-hit-apply";
 import { addMonster, beginEncounterTurns, startEncounter } from "@/lib/play/encounter";
@@ -192,6 +193,20 @@ describe("applying a player's hit on the DM's screen (#1628)", () => {
 });
 
 describe("the record of an applied hit (#1628)", () => {
+  it("the DM's line says the hit already landed, with the HP it moved, so it is never retyped", () => {
+    const applied = applyAll(fight(), [line()]);
+    expect(playerHitApplied(applied, "pc:char-ana:e1")).toEqual({
+      from: 20,
+      to: hpOf(applied),
+    });
+    expect(playerHitApplied(applied, "pc:char-ana:other")).toBeNull();
+    const back = planPlayerHitRetraction(table(applied), {
+      ...dm,
+      line: "pc:char-ana:e1",
+    })?.encounter;
+    expect(back && playerHitApplied(back, "pc:char-ana:e1")).toBeNull();
+  });
+
   it("the session report keeps the player's line, not a second copy from the DM's beat", () => {
     const applied = applyAll(fight(), [line()]);
     const beat = applied.events?.find((e) => e.kind === "hp-damage");

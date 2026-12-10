@@ -135,3 +135,24 @@ export function planPlayerHitRetraction(
   );
   return { encounter: { ...undone.encounter, playerHits } };
 }
+
+/** What a player's applied hit did to the monster, for the DM's line («applied: 7 → 2»):
+ *  the HP before its first beat and after its last. Null for a line not applied (or
+ *  taken back), so the DM types only what this did not land. */
+export function playerHitApplied(
+  encounter: EncounterState | null,
+  line: string
+): { from: number; to: number } | null {
+  const mark = encounter?.playerHits?.find((m) => m.line === line && !m.retracted);
+  if (!mark) return null;
+  const beats = (encounter?.events ?? []).filter(
+    (e) => e.kind === "hp-damage" && e.fromLine === line
+  );
+  const first = beats[0];
+  const last = beats[beats.length - 1];
+  if (first?.kind !== "hp-damage" || last?.kind !== "hp-damage") return null;
+  return {
+    from: first.current + first.amount - (first.tempAbsorbed ?? 0),
+    to: last.current,
+  };
+}

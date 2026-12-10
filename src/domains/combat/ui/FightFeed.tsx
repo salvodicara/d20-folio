@@ -15,6 +15,7 @@ import { usePartyNames } from "@/domains/campaign/ui/use-party";
 import { feedLineActions, strikerChoices } from "@/domains/combat/feed-line-actions";
 import type { Toaster } from "@/domains/combat/ui/fight-moves";
 import { undoFeedBeat } from "@/features/campaigns/combat-lifecycle-io";
+import { playerHitApplied } from "@/features/campaigns/player-hit-apply";
 import { useSessionLog, type SessionDraft } from "@/features/campaigns/useSessionLog";
 import type { Locale } from "@/lib/locale";
 import {
@@ -122,9 +123,13 @@ export function FightFeed({
         const text = localizePlayEvent(line.event, t, who, names);
         if (!text) return null;
         const acts = feedLineActions(line, viewer, encounter);
+        // To the DM only (a player never reads a hidden HP): a player's hit the DM's
+        // screen already landed says so, so it is never retyped.
+        const applied = viewer.isDm ? playerHitApplied(encounter, line.id) : null;
+        const told = applied ? `${text} · ${t("fight.hitApplied", applied)}` : text;
         const said = line.round
-          ? t("fight.roundLine", { n: line.round, line: text })
-          : text;
+          ? t("fight.roundLine", { n: line.round, line: told })
+          : told;
         return (
           <div
             key={line.id}
