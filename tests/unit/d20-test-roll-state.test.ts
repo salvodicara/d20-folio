@@ -6,7 +6,10 @@
  * climb) is listed, never netted; a condition that fails the save outright says so.
  */
 import { describe, expect, it } from "vitest";
+import { rollStateFor } from "@/domains/play/play-number-view";
 import { buildScenario, type ScenarioSpec } from "@/lib/dev-scenarios";
+import type { ActiveCombatEffect } from "@/types/combat-effect";
+import { makeCharacterDoc } from "./_helpers";
 import {
   clauseReach,
   d20TestRollState,
@@ -97,5 +100,37 @@ describe("what a clause's vs slug reaches (#1630)", () => {
     ["athletics-climb", stealth, "situational"],
   ] as const)("%s on %o: %s", (vs, test, reach) => {
     expect(clauseReach({ vs }, test, false)).toBe(reach);
+  });
+});
+
+describe("the pane reads the fight around the sheet (#1630)", () => {
+  it("a Frightened source out of sight (Invisible) gives no Disadvantage on a check", () => {
+    const doc = makeCharacterDoc();
+    const frightened = {
+      ...doc,
+      session: {
+        ...doc.session,
+        encounterEffects: [
+          {
+            id: "e1",
+            actor: { kind: "monster", combatantId: "monster-1" },
+            target: {
+              kind: "pc",
+              combatantId: "pc-me",
+              memberUid: "me",
+              characterId: "c",
+            },
+            source: { kind: "spell", id: "fear", actionId: "fear" },
+            payload: { kind: "condition", conditionId: "frightened" },
+            duration: { kind: "encounter" },
+          } satisfies ActiveCombatEffect,
+        ],
+      },
+    };
+    const athletics = { kind: "skill", id: "athletics" } as const;
+    const seen = { rows: [{ id: "monster-1", conditions: [] }] };
+    const unseen = { rows: [{ id: "monster-1", conditions: ["invisible"] }] };
+    expect(rollStateFor(frightened, athletics, seen)?.state).toBe("disadvantage");
+    expect(rollStateFor(frightened, athletics, unseen)?.state).toBe("none");
   });
 });

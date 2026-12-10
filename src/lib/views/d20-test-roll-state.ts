@@ -101,6 +101,37 @@ function armorReach(clause: AdvantageClause, test: D20Test): Reach {
   return clauseReach(clause, test, false);
 }
 
+type Effects = ReturnType<typeof resolveConditionEffects>;
+type Clause = Effects["advantages"][number];
+type From = "grant" | "condition" | "armor";
+
+/** Every Advantage and Disadvantage clause on the sheet, with where it comes from: a
+ *  grant (a trait, a feat), a condition, or armor worn without proficiency. */
+function taggedClauses(doc: CharacterDoc, effects: Effects) {
+  const grants = aggregateCharacterGrants(doc.character, doc.session);
+  const tag = (list: readonly Clause[], mode: "advantage" | "disadvantage", from: From) =>
+    list.map((c) => ({ c, mode, from }));
+  return [
+    ...tag(grants.advantages, "advantage", "grant"),
+    ...tag(grants.disadvantages, "disadvantage", "grant"),
+    ...tag(effects.advantages, "advantage", "condition"),
+    ...tag(effects.disadvantages, "disadvantage", "condition"),
+    ...tag(wornArmorDisadvantageClauses(doc), "disadvantage", "armor"),
+  ];
+}
+
+/** The condition that fails this save automatically (Paralyzed: STR and DEX), if any. */
+function autoFailCause(
+  test: D20Test,
+  effects: Effects,
+  conditions: readonly string[]
+): string | undefined {
+  if (test.kind !== "save" || !effects.autoFailSaves.has(test.ability)) return undefined;
+  return conditions.find((id) =>
+    resolveConditionEffects([id], {}).autoFailSaves.has(test.ability)
+  );
+}
+
 export function d20TestRollState(
   doc: CharacterDoc,
   test: D20Test,
@@ -108,34 +139,7 @@ export function d20TestRollState(
 ): D20TestRollState {
   const conditions = effectiveConditions(doc);
   const effects = resolveConditionEffects(conditions, conditionFactsFor(doc, encounter));
-  const grants = aggregateCharacterGrants(doc.character, doc.session);
-  const tagged = [
-    ...grants.advantages.map((c) => ({
-      c,
-      mode: "advantage" as const,
-      from: "grant" as const,
-    })),
-    ...grants.disadvantages.map((c) => ({
-      c,
-      mode: "disadvantage" as const,
-      from: "grant" as const,
-    })),
-    ...effects.advantages.map((c) => ({
-      c,
-      mode: "advantage" as const,
-      from: "condition" as const,
-    })),
-    ...effects.disadvantages.map((c) => ({
-      c,
-      mode: "disadvantage" as const,
-      from: "condition" as const,
-    })),
-    ...wornArmorDisadvantageClauses(doc).map((c) => ({
-      c,
-      mode: "disadvantage" as const,
-      from: "armor" as const,
-    })),
-  ].filter(({ c }) => c.rollType === test.kind);
+  const tagged = taggedClauses(doc, effects).filter(({ c }) => c.rollType === test.kind);
 
   const sources: D20TestRollState["sources"] = [];
   const situational: D20TestRollState["situational"] = [];
@@ -153,12 +157,7 @@ export function d20TestRollState(
     else if (reach === "situational")
       situational.push({ sourceId: c.sourceId, mode, vs: c.vs });
   }
-  const autoFail =
-    test.kind === "save" && effects.autoFailSaves.has(test.ability)
-      ? conditions.find((id) =>
-          resolveConditionEffects([id], {}).autoFailSaves.has(test.ability)
-        )
-      : undefined;
+  const autoFail = autoFailCause(test, effects, conditions);
   return {
     state: netRollState(
       sources.some((s) => s.mode === "advantage"),

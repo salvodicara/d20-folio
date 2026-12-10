@@ -27,7 +27,6 @@ import {
   PASSIVE_LABEL,
   playMovementView,
   playNumberView,
-  rollStateFor,
   playProficiencyView,
   type ProficiencyLevel,
   type SheetNumberKey,
@@ -43,6 +42,12 @@ import { usesMetric } from "@/lib/locale";
 import type { CharacterDoc } from "@/types/character";
 import { Button, Chip, Dialog, Field, Icon } from "@/ui";
 import { PlayRollState } from "./PlayRollState";
+
+/** The levels a proficiency steps through: Expertise is a skill's only. */
+const PROF_LEVELS = {
+  skill: ["none", "proficient", "expertise"],
+  save: ["none", "proficient"],
+} as const;
 
 const PROF_RANK: Record<ProficiencyLevel, number> = {
   none: 0,
@@ -72,7 +77,6 @@ export function PlayNumberPane({
 }) {
   const { t } = useTranslation();
   const view = playNumberView(doc, locale, numberKey);
-  const roll = rollStateFor(doc, numberKey);
   // a skill's or a save's proficiency; an ability's pane sets its save's (the header
   // shows a save only when it counts, so the ability is where a new one is added)
   const profKey =
@@ -83,10 +87,7 @@ export function PlayNumberPane({
         : null;
   const prof = profKey ? playProficiencyView(doc, profKey) : null;
   const profId = useId();
-  const profLevels =
-    profKey?.kind === "skill"
-      ? (["none", "proficient", "expertise"] as const)
-      : (["none", "proficient"] as const);
+  const profLevels = PROF_LEVELS[profKey?.kind === "skill" ? "skill" : "save"];
   const profLabel =
     numberKey.kind === "ability"
       ? `${t("play.proficiency")} · ${t("abilities.savingThrowHead")}`
@@ -140,7 +141,7 @@ export function PlayNumberPane({
             </span>
           )}
         </p>
-        {roll && <PlayRollState roll={roll} locale={locale} />}
+        <PlayRollState doc={doc} numberKey={numberKey} locale={locale} />
         {/* #1476: an ability's score and its modifier together (D&D Beyond's ability
             box), the modifier worked out as the rules give it */}
         {numberKey.kind === "ability" && (

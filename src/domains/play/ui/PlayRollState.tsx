@@ -9,16 +9,25 @@ import { useTranslation } from "react-i18next";
 import { localizeSrd } from "@/i18n/resolver";
 import type { Locale } from "@/lib/locale";
 import type { D20TestRollState } from "@/lib/views/d20-test-roll-state";
+import { rollStateFor, type SheetNumberKey } from "@/domains/play/play-number-view";
+import { useConditionEncounter } from "@/features/character/condition-encounter";
+import type { CharacterDoc } from "@/types/character";
 import { localizeText } from "@/lib/views/srd-i18n";
 
 export function PlayRollState({
-  roll,
+  doc,
+  numberKey,
   locale,
 }: {
-  roll: D20TestRollState;
+  doc: CharacterDoc;
+  numberKey: SheetNumberKey;
   locale: Locale;
 }) {
   const { t } = useTranslation();
+  // The fight around the sheet: a Frightened source out of sight no longer counts.
+  const encounter = useConditionEncounter(doc.id);
+  const roll = rollStateFor(doc, numberKey, encounter);
+  if (!roll) return null;
   const name = (s: D20TestRollState["sources"][number]) =>
     s.condition
       ? localizeSrd("condition", s.sourceId, "name", locale)
