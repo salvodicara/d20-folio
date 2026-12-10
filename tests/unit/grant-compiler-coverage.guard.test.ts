@@ -99,7 +99,6 @@ const NOT_COMPILED_YET = {
     "rule",
     "context: passive upgrades to a familiar, not the character",
   ],
-  "form-attack": ["activity", "a natural-weapon attack row offered while a form is lit"],
   "free-cast-from-list": [
     "activity",
     "a spell cast from a list, paid by a tracker or an item charge",

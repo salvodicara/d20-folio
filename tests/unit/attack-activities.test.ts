@@ -1,8 +1,9 @@
 /**
  * The Activity half of the Grant compiler (ADR-0010, M2): an attack-row Grant compiles
  * to a piece, and `pushAttackRow` turns the piece into the row the attack readers take.
- * The cases come from the two kinds it compiles today: a feature's Bonus Action
- * weapon attack and a manifested weapon with its second, Bonus Action attack.
+ * The cases come from the kinds it compiles today: a feature's Bonus Action weapon
+ * attack, a manifested weapon with its second, Bonus Action attack, and a form's
+ * natural weapon, which exists only while its toggle is lit.
  */
 import { describe, expect, it } from "vitest";
 
@@ -35,7 +36,22 @@ const POMMEL: Grant = {
   damageType: "bludgeoning",
 };
 
-const empty = (): AttackRows => ({ weaponBonusAttacks: [], manifestedWeapons: [] });
+const CLAW: Grant = {
+  type: "form-attack",
+  id: "homebrew-claw",
+  name: { en: "Claw", it: "Artiglio" },
+  category: "simple",
+  weaponType: "melee",
+  damageDie: "1d8",
+  damageType: "slashing",
+  properties: ["finesse"],
+};
+
+const empty = (): AttackRows => ({
+  weaponBonusAttacks: [],
+  manifestedWeapons: [],
+  formAttacks: [],
+});
 const named = (en: string) => litText({ en, it: en });
 
 function push(rows: AttackRows, grant: Grant, sourceId: string, name: string): void {
@@ -82,6 +98,38 @@ describe("attack-row activities", () => {
       ["feature-a", "First"],
     ]);
     expect(rows.weaponBonusAttacks.map((w) => w.sourceId)).toEqual(["feature-a"]);
+  });
+
+  it("a form attack needs its lit toggle, and carries its on-hit reminder", () => {
+    const piece = compileActivity(CLAW);
+    if (!piece) throw new Error("form-attack does not compile to an Activity");
+    const rows = empty();
+    pushAttackRow(rows, piece, "feature-a", { name: named("Claw") });
+    expect(rows.formAttacks).toEqual([]);
+    pushAttackRow(
+      rows,
+      piece,
+      "feature-a",
+      { name: named("Claw"), note: named("Pushes 5 ft") },
+      "homebrew-beast-shape"
+    );
+    expect(rows.formAttacks).toEqual([
+      {
+        sourceId: "feature-a",
+        activeKey: "homebrew-beast-shape",
+        id: "homebrew-claw",
+        name: named("Claw"),
+        category: "simple",
+        weaponType: "melee",
+        damageDie: "1d8",
+        damageType: "slashing",
+        properties: ["finesse"],
+        proficient: true,
+        note: named("Pushes 5 ft"),
+      },
+    ]);
+    pushAttackRow(rows, piece, "feature-b", { name: named("Second") }, "other-shape");
+    expect(rows.formAttacks.map((f) => f.sourceId)).toEqual(["feature-a"]);
   });
 
   it("compiles no other kind", () => {
