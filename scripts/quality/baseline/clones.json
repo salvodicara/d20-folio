@@ -102,6 +102,12 @@
       13
     ]
   },
+  "scripts/survey-chronicle-size.ts | scripts/survey-write-chain-keys.ts": {
+    "clone": [
+      16,
+      12
+    ]
+  },
   "scripts/survey-diagnostics.ts | scripts/survey-write-chain-keys.ts": {
     "clone": [
       12,
