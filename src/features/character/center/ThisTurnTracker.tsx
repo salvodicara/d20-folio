@@ -58,7 +58,7 @@ import { useMarkCountered } from "./use-mark-countered";
 import { localizeText } from "@/lib/views/srd-i18n";
 import { applyFirstRollTopUps } from "./initiative-top-up";
 import { StatusLedge } from "./StatusLedge";
-import { concentrationRoundsLeft, deriveStatuses } from "@/lib/status";
+import { heldConcentrationRoundsOf } from "@/lib/status";
 import { useTurnEconomy } from "./useTurnEconomy";
 import { endSoloWorldEncounter } from "./solo-world-turn";
 import { useTurnState, useSheetCombat } from "./turn-state";
@@ -653,9 +653,7 @@ export function ThisTurnTracker({
   });
   // Concentration reads through the same vitals projection seam.
   const concentration = vitalConcentration(character.session);
-  const concentrationRounds = concentration
-    ? concentrationRoundsLeft(deriveStatuses(character))
-    : undefined;
+  const concentrationRounds = heldConcentrationRoundsOf(character);
   const hasStatuses = !!concentration || limiters.length > 0;
 
   // SR-only economy-token status: "Action: available" / "Action: spent on X".

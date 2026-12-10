@@ -8,20 +8,24 @@
  * as D&D Beyond's HP manager holds the max HP modifier and override. «Caduta» is the fall
  * preset (SRD «Falling», the classic HP popover's): the distance names the d6 to roll,
  * the rolled total goes in «how many» and lands as Bludgeoning, Prone when it hurts.
+ * A hit in several parts (#1613) is staged in `PlayHpParts`.
  */
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { hpEntryNote } from "@/domains/play/hp-entry-view";
+import { hpEntryNote, type HpEntryNote } from "@/domains/play/hp-entry-view";
+import { useDamageParts } from "@/domains/play/use-damage-parts";
 import { playNumberView } from "@/domains/play/play-number-view";
 import { PlayDefenses } from "@/domains/play/ui/PlayDefenses";
 import { useHpControls } from "@/features/character/molecules/use-hp-controls";
 import { usesMetric, type Locale } from "@/lib/locale";
-import { FALL_DAMAGE_TYPE, fallDamageDice } from "@/lib/play/fall";
+import { fallDamageDice } from "@/lib/play/fall";
 import { concentrationLabel } from "@/lib/views/concentration-label";
 import type { CharacterDoc } from "@/types/character";
 import { DAMAGE_TYPES, type DamageType } from "@/types/damage";
 import { Button, Chip, Dialog, Field } from "@/ui";
+
+import { PlayHpParts } from "./PlayHpParts";
 
 /** The types a hit at the table most often has, offered first. */
 const COMMON: readonly DamageType[] = ["slashing", "piercing", "bludgeoning"];
@@ -61,35 +65,17 @@ export function PlayHp({
   // A fall's total is what its d6 can roll: from one per die to six per die.
   const fallTotalOk =
     amount !== null && fallDice > 0 && amount >= fallDice && amount <= fallDice * 6;
-  const damageType = fall ? FALL_DAMAGE_TYPE : type;
+  const parts = useDamageParts(amount, type, fall, () => {
+    setText("");
+    setType(undefined);
+  });
+  const { entered } = parts;
   const shown = allTypes
     ? DAMAGE_TYPES
     : [...COMMON, ...hp.defendedTypes.filter((d) => !COMMON.includes(d))];
-  const note = amount ? hpEntryNote(doc, amount, damageType, hp.defenses) : null;
+  const note = hpEntryNote(doc, entered, hp.defenses);
   const tempValue = /^\d+$/.test(tempText.trim()) ? Number(tempText.trim()) : null;
-  const lines = note
-    ? [
-        note.defense ? t(`play.hp.${note.defense}`, { net: note.net }) : null,
-        note.absorbed > 0 ? t("play.hp.absorbed", { amount: note.absorbed }) : null,
-        note.net === 0
-          ? null
-          : note.fromTemp > 0 && note.to === note.from
-            ? t("play.hp.tempOnly", { from: note.from })
-            : note.fromTemp > 0
-              ? t("play.hp.fromTemp", {
-                  temp: note.fromTemp,
-                  from: note.from,
-                  to: note.to,
-                })
-              : t("play.hp.plain", { from: note.from, to: note.to }),
-        note.concentrationDc > 0
-          ? t("play.hp.concentration", {
-              spell: concentrationLabel(doc.session.concentration, locale),
-              dc: note.concentrationDc,
-            })
-          : null,
-      ].filter(Boolean)
-    : [];
+  const lines = note ? noteLines(note, doc, locale, t) : [];
   return (
     <Dialog
       open
@@ -157,6 +143,12 @@ export function PlayHp({
             </Chip>
           )}
         </div>
+        <PlayHpParts
+          parts={parts}
+          note={note}
+          resistedSources={hp.resistedSources}
+          dead={hp.dead}
+        />
       </div>
       {hp.atZero && !hp.dead && !fall && (
         <div className="f-ask">
@@ -173,14 +165,12 @@ export function PlayHp({
           kind="danger"
           icon="g-hp-damage"
           wide
-          disabled={!amount || hp.dead || (fall && !fallTotalOk)}
+          disabled={entered.length === 0 || hp.dead || (fall && !fallTotalOk)}
           onClick={() => {
-            if (!amount) return;
-            if (fall) hp.applyFall(amount, { prone: fallProne });
-            else
-              hp.handleApplyDamage([{ amount, ...(type ? { type } : {}) }], {
-                crit: hp.atZero && crit,
-              });
+            if (entered.length === 0) return;
+            if (fall) {
+              if (amount) hp.applyFall(amount, { prone: fallProne });
+            } else hp.handleApplyDamage(entered, { crit: hp.atZero && crit });
             onClose();
           }}
         >
@@ -261,4 +251,35 @@ export function PlayHp({
       <PlayDefenses doc={doc} locale={locale} />
     </Dialog>
   );
+}
+
+/** What the entered damage does, one plain line each: the defense, a pool's share, the
+ *  Hit Points before and after, and the Concentration save it calls for. */
+function noteLines(
+  note: HpEntryNote,
+  doc: CharacterDoc,
+  locale: Locale,
+  t: (key: string, opts?: Record<string, unknown>) => string
+): string[] {
+  return [
+    note.defense ? t(`play.hp.${note.defense}`, { net: note.net }) : null,
+    note.absorbed > 0 ? t("play.hp.absorbed", { amount: note.absorbed }) : null,
+    note.net === 0
+      ? null
+      : note.fromTemp > 0 && note.to === note.from
+        ? t("play.hp.tempOnly", { from: note.from })
+        : note.fromTemp > 0
+          ? t("play.hp.fromTemp", {
+              temp: note.fromTemp,
+              from: note.from,
+              to: note.to,
+            })
+          : t("play.hp.plain", { from: note.from, to: note.to }),
+    note.concentrationDc > 0
+      ? t("play.hp.concentration", {
+          spell: concentrationLabel(doc.session.concentration, locale),
+          dc: note.concentrationDc,
+        })
+      : null,
+  ].filter((line): line is string => Boolean(line));
 }

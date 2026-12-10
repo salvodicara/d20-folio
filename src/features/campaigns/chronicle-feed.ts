@@ -11,6 +11,7 @@
  */
 
 import type { FeedLine } from "@/lib/session-log";
+import { playerHitApplied } from "@/features/campaigns/player-hit-apply";
 import type { EncounterState } from "@/types/campaign";
 import type { CombatChronicleEvent } from "@/types/combat-chronicle";
 
@@ -50,4 +51,14 @@ export function undoableBeatId(line: FeedLine, encounter: EncounterState): strin
   if (!undoable) return null;
   const target = encounter.combatants.find((c) => c.id === beat.targetId);
   return target?.kind === "monster" ? beat.id : null;
+}
+
+/** To the DM only (a player never reads a hidden HP): what a player's hit already did
+ *  on the DM's screen («applied: 7 → 2 HP»), or null. */
+export function feedApplied(
+  line: FeedLine,
+  encounter: EncounterState,
+  isDm: boolean
+): { from: number; to: number } | null {
+  return isDm ? playerHitApplied(encounter, line.id) : null;
 }

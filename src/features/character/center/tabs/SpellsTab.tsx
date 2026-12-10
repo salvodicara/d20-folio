@@ -21,6 +21,7 @@ import { primaryClassId } from "@/lib/classes";
 import { useTranslation } from "react-i18next";
 import type { HomebrewText } from "@/lib/homebrew-text";
 import { Plus } from "lucide-react";
+import { withSpellComponent, withSpellField } from "@/domains/spells/custom-spell-edit";
 import { useCharacterStore } from "@/stores/characterStore";
 import { useLibraryStore } from "@/stores/libraryStore";
 import { useUIStore } from "@/stores/uiStore";
@@ -152,9 +153,7 @@ export function SpellsTab() {
       const spells = [...character.character.spells];
       const ref = spells[spellIdx];
       if (!ref) return;
-      const stored =
-        typeof value === "string" ? value || undefined : (value ?? undefined);
-      spells[spellIdx] = { ...ref, [field]: stored };
+      spells[spellIdx] = withSpellField(ref, field, value);
       const next = { ...character.character, spells };
       store.setCharacter({ ...character, character: next });
       // Custom IS the library: an edited homebrew spell updates its entry (no-op for
@@ -173,8 +172,7 @@ export function SpellsTab() {
       const spells = [...character.character.spells];
       const ref = spells[spellIdx];
       if (!ref || !("custom" in ref)) return;
-      const prev = ref.components;
-      spells[spellIdx] = { ...ref, components: { ...prev, [key]: value } };
+      spells[spellIdx] = withSpellComponent(ref, key, value);
       const next = { ...character.character, spells };
       store.setCharacter({ ...character, character: next });
       useLibraryStore.getState().syncFromCharacter(next, "spell", ref.instanceId);

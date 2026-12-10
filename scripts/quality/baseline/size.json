@@ -2243,7 +2243,7 @@
       23
     ],
     "max-lines File": [
-      3223
+      3220
     ],
     "max-lines-per-function Arrow function": [
       80,
@@ -2403,7 +2403,7 @@
       31
     ],
     "max-lines File": [
-      1856
+      1855
     ],
     "max-lines-per-function Function 'ActionCheckEntry'": [
       128
@@ -2418,7 +2418,7 @@
       62
     ],
     "max-lines-per-function Function 'PlayTab'": [
-      631
+      629
     ],
     "max-lines-per-function Function 'ReactionCard'": [
       99
@@ -3136,7 +3136,7 @@
       25
     ],
     "max-lines File": [
-      1270
+      1269
     ],
     "max-lines-per-function Function 'buildToMin'": [
       80
@@ -3239,7 +3239,7 @@
       25
     ],
     "max-lines File": [
-      496
+      494
     ],
     "max-lines-per-function Function 'parseStoredCombatState'": [
       113
@@ -3623,7 +3623,7 @@
       41
     ],
     "max-lines File": [
-      592
+      590
     ],
     "max-lines-per-function Function 'migrateLegacyItemResources'": [
       288
@@ -4370,7 +4370,7 @@
       20
     ],
     "max-lines File": [
-      1188
+      1186
     ],
     "max-lines-per-function Function 'parseEncounterState'": [
       88
@@ -4659,7 +4659,7 @@
       69
     ],
     "max-lines File": [
-      1089
+      1087
     ],
     "max-lines-per-function Function 'sessionToState'": [
       132
@@ -5166,7 +5166,7 @@
   },
   "src/stores/combatStore.ts": {
     "max-lines File": [
-      640
+      619
     ],
     "max-lines-per-function Arrow function": [
       444
