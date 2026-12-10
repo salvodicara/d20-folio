@@ -1823,7 +1823,10 @@ main {
 .pal-item:hover,
 .pal-item:focus-visible {
   background: var(--s3);
-  outline: none;
+}
+.pal-item:focus-visible {
+  outline: 2px solid var(--field-tint);
+  outline-offset: -2px;
 }
 .pal-name {
   flex: 1;

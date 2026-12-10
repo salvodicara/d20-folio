@@ -270,7 +270,7 @@
     return `<li class="play-row ${open ? "is-open" : ""} ${top ? "" : "is-compact"}" data-step="${step.stepId}">
       <span class="glyph g-${res}" title="${S.res[res]}">${SHAPE[res]}</span>
       <div class="play-main">
-        <p class="play-text">${state.pinned.has(step.stepId) ? `<i class="ti ti-pin pin-mark" aria-label="${S.pinned}"></i> ` : ""}<button type="button" class="term" data-explain="${explainKey}">${esc(step.strong)}</button>${esc(step.after)}</p>
+        <p class="play-text">${state.pinned.has(step.stepId) ? `<i class="ti ti-pin pin-mark" role="img" aria-label="${S.pinned}"></i> ` : ""}<button type="button" class="term" data-explain="${explainKey}">${esc(step.strong)}</button>${esc(step.after)}</p>
         ${top ? `<ul class="play-why">${step.why ? `<li>${esc(step.why)}</li>` : ""}<li>${esc(window.STEP_COST[step.stepId][L])}</li></ul>` : ""}
         ${open && hasSay ? sayBlock(o, step.stepId) : ""}
       </div>
@@ -780,7 +780,7 @@
       <form class="ask" role="search" novalidate>
         <label for="ask-input" class="ask-label">${S.askLabel}</label>
         <div class="ask-field"><i class="ti ti-search" aria-hidden="true"></i>
-          <input id="ask-input" name="q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" value="${esc(state.query)}" placeholder="${esc(S.askPlaceholder)}"></div>
+          <input id="ask-input" name="q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" value="${esc(state.query)}" placeholder="${esc(S.askPlaceholder)}" aria-label="${esc(S.askPlaceholder)}"></div>
         <p class="chips"><span>${S.askTry}</span>${others.map((i) => `<button type="button" class="chip" data-ask="${esc(i.q[L])}">${esc(i.q[L])} <span class="chip-res">→ ${i.skills.map((k) => `${SK[L][k]}\u00a0${E.dump.skills[k].bonus}`).join(" / ")}</span></button>`).join("")}</p>
       </form>
       <div id="ask-out" class="ask-out" aria-live="polite"></div>`;

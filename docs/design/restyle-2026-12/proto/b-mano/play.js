@@ -898,7 +898,11 @@
       return render();
     }
     if (t.id === "logOpen") {
-      $("#log")?.scrollIntoView({ behavior: "smooth" });
+      $("#log")?.scrollIntoView({
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "auto"
+          : "smooth",
+      });
       return;
     }
     if (t.dataset.ex || t.dataset.save) return openPop(t);
