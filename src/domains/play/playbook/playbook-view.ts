@@ -92,13 +92,14 @@ function sentence(
   return `${joined.charAt(0).toUpperCase()}${joined.slice(1)}.`;
 }
 
-interface Facts {
+/** What a line reads besides the playbook: the sheet, the language, the actions. */
+export interface Facts {
   doc: CharacterDoc;
   locale: Locale;
   actions: ReadonlyMap<string, RawResolvedAction>;
 }
 
-function actionName(facts: Facts, id: string | undefined): string {
+export function actionName(facts: Facts, id: string | undefined): string {
   const action = id ? facts.actions.get(id) : undefined;
   return action ? localizeAction(action, facts.locale).name : "";
 }
@@ -249,7 +250,11 @@ const BLOCKING = new Set([
   "cannot-act",
 ]);
 
-function whySentence(step: PlaybookStep, facts: Facts): string | null {
+/** The step's reasons as clauses, best first, without repeats. */
+export function whyClauses(
+  step: PlaybookStep,
+  facts: Facts
+): Array<{ text: string; key: string }> {
   const ordered =
     step.status === "ready"
       ? step.why.filter((why) => !BLOCKING.has(why.key))
@@ -261,14 +266,16 @@ function whySentence(step: PlaybookStep, facts: Facts): string | null {
   const best = ranked.findIndex((why) => why.key === "best-damage");
   if (best > 0) ranked.unshift(...ranked.splice(best, 1));
   const seen = new Set<string>();
-  const clauses = ranked.flatMap((why) => {
+  return ranked.flatMap((why) => {
     const text = clause(why, step, facts);
     if (!text || seen.has(text)) return [];
     seen.add(text);
     return [{ text, key: why.key }];
   });
-  return sentence(clauses, facts.locale);
 }
+
+const whySentence = (step: PlaybookStep, facts: Facts): string | null =>
+  sentence(whyClauses(step, facts), facts.locale);
 
 const RULE_LINE: Partial<Record<PlaybookStep["rule"], string>> = {
   "heal-ally-down": "healAllyDown",
@@ -343,18 +350,11 @@ function lineSentence(
   }
 }
 
-export function playbookView(
-  doc: CharacterDoc,
-  locale: Locale,
-  context: PlaybookContext = {},
-  overrides: PlaybookOverrides = {}
-): PlaybookView {
-  const playbook = buildCombatPlaybook(doc, context, overrides);
-  const facts: Facts = {
+/** Names and facts over the spellbook too (the playbook picks unprepared rituals). */
+export function playbookFacts(doc: CharacterDoc, locale: Locale): Facts {
+  return {
     doc,
     locale,
-    // The playbook also picks from the spellbook (a Wizard's unprepared rituals,
-    // Ritual Adept), so names and facts resolve over both.
     actions: new Map(
       [...resolveActions(doc, "spellbook"), ...resolveActions(doc)].map((action) => [
         action.id,
@@ -362,6 +362,16 @@ export function playbookView(
       ])
     ),
   };
+}
+
+export function playbookView(
+  doc: CharacterDoc,
+  locale: Locale,
+  context: PlaybookContext = {},
+  overrides: PlaybookOverrides = {}
+): PlaybookView {
+  const playbook = buildCombatPlaybook(doc, context, overrides);
+  const facts = playbookFacts(doc, locale);
   const picked = new Map(playbook.plan.picks.map((pick) => [pick.stepId, pick.actionId]));
   const line = (step: PlaybookStep): PlaybookLine => {
     const actionId =

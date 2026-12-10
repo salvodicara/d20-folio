@@ -107,7 +107,6 @@ const NOT_COMPILED_YET = {
     "a named spell cast without a slot, paid by a charge per rest",
   ],
   "granted-action": ["activity", "a usable action, Bonus Action or Reaction"],
-  "hp-flat": ["rule", "context: the cast level or the world's exact delta"],
   "incoming-damage-scale": ["activity", "halves the next hit and spends the lit state"],
   "initiative-tracker-topup": [
     "resource",
