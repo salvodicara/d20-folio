@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "A player acts during play: taking damage on the new sheet",
+    "viewBox": [1060, 560],
+    "column_fit": "spread",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "participants": [
+    {
+      "id": "player",
+      "type": "external",
+      "label": "Player",
+      "sublabel": "at the table"
+    },
+    {
+      "id": "ui",
+      "type": "frontend",
+      "label": "Play screen",
+      "sublabel": "new UI"
+    },
+    {
+      "id": "store",
+      "type": "backend",
+      "label": "characterStore",
+      "sublabel": "Zustand"
+    },
+    {
+      "id": "engine",
+      "type": "backend",
+      "label": "Rules engine",
+      "sublabel": "pure"
+    },
+    {
+      "id": "log",
+      "type": "messagebus",
+      "label": "Session log",
+      "sublabel": "per campaign"
+    },
+    {
+      "id": "combat",
+      "type": "database",
+      "label": "Play state",
+      "sublabel": "combat/state"
+    },
+    {
+      "id": "parent",
+      "type": "database",
+      "label": "Character",
+      "sublabel": "build doc"
+    },
+    {
+      "id": "dm",
+      "type": "frontend",
+      "label": "DM screen",
+      "sublabel": "fight tab"
+    }
+  ],
+  "segments": [
+    {
+      "from": 150,
+      "to": 272,
+      "label": "Compute"
+    },
+    {
+      "from": 282,
+      "to": 330,
+      "label": "Log"
+    },
+    {
+      "from": 340,
+      "to": 430,
+      "label": "Save + share"
+    }
+  ],
+  "messages": [
+    {
+      "id": "tap",
+      "from": "player",
+      "to": "ui",
+      "y": 160,
+      "label": "tap: take 7 damage",
+      "variant": "default"
+    },
+    {
+      "id": "apply",
+      "from": "ui",
+      "to": "store",
+      "y": 185,
+      "label": "applyDamage",
+      "variant": "emphasis"
+    },
+    {
+      "id": "take",
+      "from": "store",
+      "to": "engine",
+      "y": 210,
+      "label": "takeDamage",
+      "variant": "emphasis"
+    },
+    {
+      "id": "next",
+      "from": "engine",
+      "to": "store",
+      "y": 238,
+      "label": "next state",
+      "variant": "return"
+    },
+    {
+      "id": "render",
+      "from": "store",
+      "to": "ui",
+      "y": 262,
+      "label": "re-render via deriveCharacter",
+      "variant": "return"
+    },
+    {
+      "id": "append",
+      "from": "store",
+      "to": "log",
+      "y": 305,
+      "label": "logEvent: append",
+      "variant": "dashed"
+    },
+    {
+      "id": "write-play",
+      "from": "store",
+      "to": "combat",
+      "y": 352,
+      "label": "patch play state",
+      "variant": "emphasis"
+    },
+    {
+      "id": "write-parent",
+      "from": "store",
+      "to": "parent",
+      "y": 384,
+      "label": "only if build, AC or max HP moved",
+      "variant": "dashed"
+    },
+    {
+      "id": "listen",
+      "from": "combat",
+      "to": "dm",
+      "y": 416,
+      "label": "live listener",
+      "variant": "emphasis"
+    }
+  ],
+  "activations": [
+    {
+      "participant": "ui",
+      "from": 180,
+      "to": 268,
+      "type": "frontend"
+    },
+    {
+      "participant": "store",
+      "from": 185,
+      "to": 390,
+      "type": "backend"
+    },
+    {
+      "participant": "engine",
+      "from": 205,
+      "to": 244,
+      "type": "backend"
+    },
+    {
+      "participant": "combat",
+      "from": 347,
+      "to": 422,
+      "type": "database"
+    },
+    {
+      "participant": "dm",
+      "from": 411,
+      "to": 428,
+      "type": "frontend"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Compute",
+      "items": [
+        "The engine is pure: state in, state out",
+        "Nothing derived is stored; the sheet derives again on render"
+      ]
+    },
+    {
+      "dot": "orange",
+      "title": "Undo and log",
+      "items": [
+        "Every act can be undone, and undo also takes back its log lines",
+        "The session log feeds the deterministic session report"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Two write lanes",
+      "items": [
+        "Play state: a patch per command, offline-queueable",
+        "Character: a 500 ms debounced batch with a revision check",
+        "The DM reads play state through live listeners"
+      ]
+    }
+  ]
+}
