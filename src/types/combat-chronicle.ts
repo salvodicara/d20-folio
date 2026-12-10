@@ -74,6 +74,10 @@ export type CombatChronicleEvent =
       /** Whose turn it was when the hit landed (absent while gathering initiative):
        *  places the beat against the target's own turns inside a round. */
       turnOf?: string;
+      /** The player's session line this hit applies (#1628, the DM's screen applied a
+       *  player's logged hit): that line is the record, so the session mirror skips
+       *  this beat instead of telling the hit twice. */
+      fromLine?: string;
     } & ChronicleEventBase)
   /** A combatant regained HP. */
   | ({
