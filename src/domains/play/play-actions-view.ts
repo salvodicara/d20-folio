@@ -26,6 +26,7 @@ import {
   type ActionCta,
   type ActionTurnState,
 } from "@/lib/views/action-cta-view";
+import { matchesSearch } from "@/lib/search";
 import { attacksPerActionForCharacter } from "@/lib/smart-tracker";
 import type { CharacterDoc } from "@/types/character";
 
@@ -178,4 +179,64 @@ function homebrewSchool(doc: CharacterDoc, a: CombatAction): { school?: SpellSch
   if (a.customSpellIndex === undefined) return {};
   const ref = doc.character.spells[a.customSpellIndex];
   return ref && "custom" in ref ? { school: ref.school } : {};
+}
+
+/** The actions table's filter chips: «Fissato» and D&D Beyond's type filters. */
+export type ActionFilter =
+  | "all"
+  | "pinned"
+  | "attacks"
+  | "actions"
+  | "bonus"
+  | "reactions"
+  | "other"
+  | "limited";
+
+/** What the table shows under a chip and a search: each group with its pinned rows
+ *  first (the classic's «Fissa in cima»), and the common actions folded into their one
+ *  line only when the whole list shows; a search unfolds them, so «Scatto» is found. */
+export interface ActionListView {
+  groups: PlayActionsView["groups"];
+  common: PlayActionRow[];
+  /** How many rows are pinned (a reaction never is: the classic keeps them apart). */
+  pinned: number;
+}
+
+/** A row's pin, as the classic Play reads it (`pinnedActions`, a weapon by default). */
+export const isPinned = (group: ActionGroup, row: PlayActionRow): boolean =>
+  group !== "reactions" && row.action.pinned;
+
+export function actionListView(
+  view: PlayActionsView,
+  filter: ActionFilter,
+  query: string,
+  isCommon: (id: string) => boolean
+): ActionListView {
+  const q = query.trim();
+  const keep = (group: ActionGroup, row: PlayActionRow) =>
+    (filter === "all" ||
+      (filter === "pinned" && isPinned(group, row)) ||
+      (filter === "attacks" && row.attack) ||
+      (filter === "limited" && row.limited) ||
+      filter === group) &&
+    (!q || matchesSearch(q, row.name, row.action.nameEn));
+  const folds = (group: ActionGroup, row: PlayActionRow) =>
+    filter === "all" && !q && isCommon(row.id) && !isPinned(group, row);
+  const common: PlayActionRow[] = [];
+  const groups = view.groups.flatMap(({ group, rows, note }) => {
+    const kept = rows.filter((r) => keep(group, r));
+    common.push(...kept.filter((r) => folds(group, r)));
+    const shown = kept.filter((r) => !folds(group, r));
+    if (shown.length === 0) return [];
+    const ordered = [
+      ...shown.filter((r) => isPinned(group, r)),
+      ...shown.filter((r) => !isPinned(group, r)),
+    ];
+    return [note ? { group, rows: ordered, note } : { group, rows: ordered }];
+  });
+  const pinned = view.groups.reduce(
+    (n, { group, rows }) => n + rows.filter((r) => isPinned(group, r)).length,
+    0
+  );
+  return { groups, common, pinned };
 }

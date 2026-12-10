@@ -364,6 +364,7 @@
       "waitSubclassChoices": "Completa le scelte della sottoclasse per salvare",
       "waitPick": "Fai una scelta per salvare",
       "abilityNote": "Caratteristica per gli incantesimi della specie: oggi usa {{ability}}. Scegli quella giusta.",
+      "skillShortNote": "{{name}}: hai {{have}} abilità, la tua build ne dà almeno {{need}}. Scegli quella mancante.",
       "featAbilityNote": "{{feats}}: scegli la caratteristica (+1 non ancora applicato).",
       "featAbilityLabel": "Caratteristica aumentata da {{feat}}",
       "classBody": "Manca: {{items}}.",
@@ -567,6 +568,10 @@
         "cp": "100 mr = 1 mo"
       }
     },
+    "move": {
+      "spend": "Muovi di {{step}}",
+      "back": "Torna indietro di {{step}}"
+    },
     "number": {
       "jumpValue": "{{running}} · {{standing}} da fermo",
       "abilityMod": "Modificatore {{mod}} = ({{score}} − 10) ÷ 2, arrotondato per difetto",
@@ -605,7 +610,14 @@
     "features": {
       "species": "Tratti della specie",
       "none": "Ancora nessun privilegio.",
-      "uses": "{{left}} usi rimasti su {{max}}"
+      "uses": "{{left}} usi rimasti su {{max}}",
+      "addCustom": "Aggiungi privilegio personalizzato",
+      "customAdd": "Aggiungi privilegio",
+      "customAdded": "{{name}} aggiunto",
+      "customTotalHelp": "Un numero, oppure PB (bonus di competenza), CHA…",
+      "changeFor": "Modifica {{name}}",
+      "rePicked": "{{name}}: scelte aggiornate",
+      "choicesSaved": "{{name}}: incantesimi aggiunti"
     },
     "notes": {
       "label": "Note personali",

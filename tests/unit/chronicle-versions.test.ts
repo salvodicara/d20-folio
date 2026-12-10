@@ -42,22 +42,57 @@ describe("capVersions", () => {
     const kept = capVersions([v("y".repeat(5000))], 10, 100);
     expect(kept).toHaveLength(1);
   });
+
+  it("counts UTF-8 bytes, not characters: accented text that fits by length is trimmed", () => {
+    // 5 x 1000 "è" = 5000 characters (fits a 5000 budget by .length) but 10,000 bytes.
+    const list = Array.from({ length: 5 }, (_, i) => v("è".repeat(1000), i));
+    const kept = capVersions(list, 10, 5000);
+    expect(kept).toHaveLength(2); // 2 x 2000 bytes = 4000 <= 5000; 3 would be 6000
+    expect(kept[0]).toBe(list[0]);
+  });
+
+  it("counts an emoji as its 4 UTF-8 bytes (UTF-16 length says 2)", () => {
+    // 3 x 500 dragons = 3000 by .length, 6000 bytes.
+    const list = Array.from({ length: 3 }, (_, i) => v("🐉".repeat(500), i));
+    const kept = capVersions(list, 10, 4000);
+    expect(kept).toHaveLength(2);
+    expect(kept[0]).toBe(list[0]);
+  });
 });
 
 describe("pushVersion", () => {
   it("prepends the new snapshot (newest first)", () => {
-    const out = pushVersion([v("old", 1)], v("older-now-newest", 2));
+    const out = pushVersion([v("old", 1)], v("older-now-newest", 2), "live");
     expect(out[0]?.textSnapshot).toBe("older-now-newest");
   });
 
   it("skips an empty snapshot (nothing to restore to)", () => {
-    expect(pushVersion([], v(""))).toEqual([]);
-    expect(pushVersion([], v("   "))).toEqual([]);
+    expect(pushVersion([], v(""), "live")).toEqual([]);
+    expect(pushVersion([], v("   "), "live")).toEqual([]);
   });
 
   it("skips a snapshot identical to the current newest (no duplicate)", () => {
     const existing = [v("same", 1)];
-    expect(pushVersion(existing, v("same", 2))).toEqual(existing);
+    expect(pushVersion(existing, v("same", 2), "live")).toEqual(existing);
+  });
+
+  it("leaves room for the live text: a large text squeezes the history", () => {
+    const history = Array.from({ length: 5 }, (_, i) => v("a".repeat(20_000), i + 1));
+    const newest = v("b".repeat(20_000), 0);
+    // A small live text: all six 20 KB snapshots fit the fixed history ceiling.
+    expect(pushVersion(history, newest, "short")).toHaveLength(6);
+    // ~850 KB of live accented text (2 bytes each) leaves ~50 KB for the history.
+    const live = "è".repeat(425_000);
+    const kept = pushVersion(history, newest, live);
+    expect(kept).toHaveLength(2);
+    expect(kept[0]).toBe(newest);
+  });
+
+  it("still keeps the newest snapshot when the live text uses the whole budget", () => {
+    const history = [v("a".repeat(100), 1)];
+    const newest = v("b".repeat(100), 0);
+    const kept = pushVersion(history, newest, "x".repeat(2_000_000));
+    expect(kept).toEqual([newest]);
   });
 });
 

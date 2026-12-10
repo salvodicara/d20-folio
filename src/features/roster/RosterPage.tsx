@@ -26,7 +26,7 @@ import { Icon } from "@/components/ui/icon";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { PickerSearch } from "@/components/sheet/picker-parts";
 import { matchesSearch } from "@/lib/search";
-import { FREE_TIER_LIMITS } from "@/lib/limits";
+import { characterCap } from "@/lib/limits";
 import { useCharacters } from "@/hooks/useCharacters";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import { useRealmBackdrop } from "@/hooks/useRealmBackdrop";
@@ -78,14 +78,12 @@ export function RosterPage() {
   const createLabel = t("roster.create");
   // Free-tier cap (#29): bound the per-user character count. At the cap the Create
   // affordance is disabled with an explaining tooltip (never a silent dead-end).
-  const atCharCap = characters.length >= FREE_TIER_LIMITS.characters;
+  const { atCap: atCharCap, max: charCap } = characterCap(characters.length);
   // In the genuine first-run state the empty-state hero owns the primary Create
   // action at the point of attention. Keep Import in the masthead as the alternate
   // path, but do not show two identical Create buttons in one viewport.
   const emptyRoster = !loading && !error && characters.length === 0;
-  const capLabel = t("roster.atCharCap", {
-    max: FREE_TIER_LIMITS.characters,
-  });
+  const capLabel = t("roster.atCharCap", { max: charCap });
 
   // Bilingual, accent-insensitive name/class/race/subclass filter (reuses the
   // shared matchesSearch). Empty query matches everything.

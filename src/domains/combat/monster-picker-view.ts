@@ -22,6 +22,7 @@ import type { LibraryEntry } from "@/lib/library";
 import type { Locale } from "@/lib/locale";
 import { monsterInitiative, xpForCr } from "@/lib/monster";
 import type { CampaignDoc, CustomMonster } from "@/types/campaign";
+import type { PortraitCrop } from "@/types/character";
 
 /** One picker row, bestiary or homebrew. `cr` is null for an un-costed creature. */
 export interface PickerMonster {
@@ -31,6 +32,8 @@ export interface PickerMonster {
   cr: number | null;
   ac: number;
   maxHp: number;
+  /** A homebrew monster's own portrait (the DM's upload) and its crop. */
+  portrait?: { url: string; crop: PortraitCrop | null };
 }
 
 type MonsterEntry = LibraryEntry & { kind: "monster"; item: CustomMonster };
@@ -53,6 +56,14 @@ export function homebrewPickerMonsters(
     cr: crOf(entry.item.cr),
     ac: entry.item.ac,
     maxHp: entry.item.maxHp,
+    ...(entry.item.portraitUrl
+      ? {
+          portrait: {
+            url: entry.item.portraitUrl,
+            crop: entry.item.portraitCrop ?? null,
+          },
+        }
+      : {}),
   }));
 }
 

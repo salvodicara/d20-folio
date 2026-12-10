@@ -75,6 +75,7 @@
     "bulkRestoreFailed": "Couldn't restore the selected characters",
     "count_one": "{{count}} character",
     "count_other": "{{count}} characters",
+    "countOfMax": "{{count}} of {{max}} characters",
     "fallen": "Fallen in battle",
     "retiredTag": "Retired",
     "updated": "Updated {{date}}",

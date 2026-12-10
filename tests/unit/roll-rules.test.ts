@@ -237,6 +237,42 @@ describe("roll rules: rerolls, floors and dice on a roll compile to roll clauses
     ]);
   });
 
+  it("a weapon attack bonus is a clause on the weapons, read back with its source and toggle", () => {
+    expect(
+      compileGrant({ type: "weapon-attack-bonus", amount: 2, scope: "ranged" })
+    ).toEqual([
+      { op: "clause", target: "weapon:attack-bonus", amount: 2, scope: "ranged" },
+    ]);
+    const out = evaluateGrants(
+      [
+        source("archery", [{ type: "weapon-attack-bonus", amount: 2, scope: "ranged" }]),
+        source("sacred-weapon", [
+          {
+            type: "while-active",
+            activeKey: "sacred-weapon-lit",
+            grants: [
+              {
+                type: "weapon-attack-bonus",
+                amount: { ability: "CHA", min: 1 },
+                scope: "any",
+              },
+            ],
+          },
+        ]),
+      ],
+      new Set(["sacred-weapon-lit"])
+    );
+    expect(out.weaponAttackBonuses).toEqual([
+      { amount: 2, scope: "ranged", sourceId: "archery" },
+      {
+        amount: { ability: "CHA", min: 1 },
+        scope: "any",
+        sourceId: "sacred-weapon",
+        whileActiveKey: "sacred-weapon-lit",
+      },
+    ]);
+  });
+
   it("a die added to or taken from a roll is a clause on that roll", () => {
     expect(
       compileGrant({
@@ -353,6 +389,88 @@ describe("roll rules: rerolls, floors and dice on a roll compile to roll clauses
         target: "roll:concentration:damage-proof",
         spells: { school: "abjuration" },
         alsoWhileIncapacitated: true,
+      },
+    ]);
+  });
+
+  it("an AC formula is a clause on AC, read back with its source and its toggle", () => {
+    expect(
+      compileGrant({
+        type: "ac-formula",
+        base: 13,
+        bonuses: ["DEX"],
+        condition: "no-armor",
+      })
+    ).toEqual([
+      {
+        op: "clause",
+        target: "ac:formula",
+        base: 13,
+        bonuses: ["DEX"],
+        condition: "no-armor",
+        shieldBonus: 0,
+      },
+    ]);
+    const out = evaluateGrants(
+      [
+        source("unarmored-defense", [
+          {
+            type: "ac-formula",
+            base: 10,
+            bonuses: ["DEX", "WIS"],
+            condition: "no-armor-no-shield",
+          },
+        ]),
+        source("mage-armor", [
+          {
+            type: "while-active",
+            activeKey: "spell-mage-armor",
+            grants: [
+              { type: "ac-formula", base: 13, bonuses: ["DEX"], condition: "no-armor" },
+            ],
+          },
+        ]),
+        source("barkskin", [
+          {
+            type: "while-active",
+            activeKey: "spell-barkskin",
+            grants: [{ type: "ac-formula", base: 17, bonuses: [], condition: "always" }],
+          },
+        ]),
+        source("beast-shape", [
+          {
+            type: "ac-formula",
+            base: 13,
+            bonuses: ["WIS"],
+            condition: "while-active",
+            shieldBonus: 2,
+          },
+        ]),
+      ],
+      new Set(["spell-mage-armor"])
+    );
+    expect(out.acFormulas).toEqual([
+      {
+        sourceId: "unarmored-defense",
+        base: 10,
+        bonuses: ["DEX", "WIS"],
+        condition: "no-armor-no-shield",
+        shieldBonus: 0,
+      },
+      {
+        sourceId: "mage-armor",
+        base: 13,
+        bonuses: ["DEX"],
+        condition: "no-armor",
+        shieldBonus: 0,
+        activeKey: "spell-mage-armor",
+      },
+      {
+        sourceId: "beast-shape",
+        base: 13,
+        bonuses: ["WIS"],
+        condition: "while-active",
+        shieldBonus: 2,
       },
     ]);
   });

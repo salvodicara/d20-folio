@@ -14,6 +14,7 @@ import {
   skillFaceFloorFor,
   type CheckEntry,
 } from "@/domains/play/check-entry";
+import { PlayMovementDialog, PlayMovementSlot } from "@/domains/play/ui/PlayMovement";
 import { PlayCheck } from "@/domains/play/ui/PlayCheck";
 import { AfterHitNote } from "@/domains/play/ui/PlayAfterHit";
 import { useAfterHitStore } from "@/domains/play/after-hit-store";
@@ -43,7 +44,12 @@ import { turnMovementBudgetFt } from "@/lib/play/self-move";
 import { Suspense, lazy, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { playActionsView, type PlayActionRow } from "@/domains/play/play-actions-view";
+import {
+  actionListView,
+  playActionsView,
+  type ActionFilter,
+  type PlayActionRow,
+} from "@/domains/play/play-actions-view";
 import { helpView, type HelpView } from "@/domains/play/help-view";
 import {
   featureArtId,
@@ -124,9 +130,10 @@ const FamiliarPicker = lazy(() =>
   }))
 );
 
-type Filter = "all" | "attacks" | "actions" | "bonus" | "reactions" | "other" | "limited";
+type Filter = ActionFilter;
 const FILTERS: Filter[] = [
   "all",
+  "pinned",
   "attacks",
   "actions",
   "bonus",
@@ -137,6 +144,7 @@ const FILTERS: Filter[] = [
 // Existing labels where the app already has them; the rest are Play's own.
 const FILTER_KEY: Record<Filter, string> = {
   all: "play.filter.all",
+  pinned: "common.pinned",
   attacks: "combat.attacksPerAction",
   actions: "combat.action",
   bonus: "combat.bonus",
@@ -309,24 +317,28 @@ function ActionsPane({
 }) {
   const { t } = useTranslation();
   const [filter, setFilter] = useState<Filter>("all");
+  const [query, setQuery] = useState("");
   const [commonOpen, setCommonOpen] = useState(false);
+  const readonly = useSheetReadonly();
+  const togglePin = useCharacterStore((st) => st.togglePinnedAction);
   const actions = playActionsView(doc, locale, turn);
-  const keep = (group: ActionGroup, row: PlayActionRow) =>
-    filter === "all" ||
-    (filter === "attacks" && row.attack) ||
-    (filter === "limited" && row.limited) ||
-    filter === group;
   // #1474: the whole list leads with the character's own actions; the ones every
   // creature has (Dash, Disengage…) close it in one «Azioni comuni» row (D&D Beyond's
-  // «Actions in Combat» line). The opportunity attack stays a reaction.
-  const isCommon = (row: PlayActionRow) => filter === "all" && isCommonAction(row.id);
-  const common = actions.groups.flatMap(({ rows }) => rows.filter(isCommon));
+  // «Actions in Combat» line). The opportunity attack stays a reaction. A pinned row
+  // leads its group; a search unfolds the common actions.
+  const list = actionListView(actions, filter, query, isCommonAction);
+  const counts: Record<Filter, number> = { ...actions.counts, pinned: list.pinned };
+  const common = list.common;
+  const pin = (group: ActionGroup, row: PlayActionRow) =>
+    readonly || group === "reactions"
+      ? undefined
+      : () => togglePin(row.action.id, row.action.defaultPinned);
   return (
     <>
       <Playbook doc={doc} locale={locale} onShortRest={onShortRest} />
       <PlaySituations />
       <Filters label={t("play.filterLabel")}>
-        {FILTERS.filter((f) => actions.counts[f] > 0).map((f) => (
+        {FILTERS.filter((f) => counts[f] > 0).map((f) => (
           <Chip key={f} pressed={filter === f} onClick={() => setFilter(f)}>
             {SHAPE[f] && (
               <i className="f-shape" data-kind={SHAPE[f]} aria-hidden="true" />
@@ -335,11 +347,23 @@ function ActionsPane({
           </Chip>
         ))}
       </Filters>
+      {/* D&D Beyond's filter box over its action list */}
+      <label className="f-srch f-act-srch">
+        <Icon name="u-search" />
+        <input
+          type="search"
+          value={query}
+          placeholder={t("combat.searchActions")}
+          aria-label={t("combat.searchActions")}
+          onChange={(e) => setQuery(e.target.value)}
+        />
+      </label>
+      {list.groups.length === 0 && common.length === 0 && (
+        <p className="f-quiet">{t("combat.noActions")}</p>
+      )}
       <div className="f-act-table">
         <TableHead />
-        {actions.groups.map(({ group, rows, note }) => {
-          const kept = rows.filter((r) => keep(group, r) && !isCommon(r));
-          if (kept.length === 0) return null;
+        {list.groups.map(({ group, rows: kept, note }) => {
           return (
             <section key={group} className="f-act-group" data-group={group}>
               <h3 className="f-act-gh">
@@ -358,7 +382,12 @@ function ActionsPane({
                 )}
               </h3>
               {kept.map((row) => (
-                <ActionLine key={row.id} row={row} locale={locale} />
+                <ActionLine
+                  key={row.id}
+                  row={row}
+                  locale={locale}
+                  onPin={pin(group, row)}
+                />
               ))}
               {group === "reactions" && <OtherReactionRow locale={locale} />}
             </section>
@@ -380,11 +409,19 @@ function ActionsPane({
               </span>
             </button>
             {commonOpen &&
-              common.map((row) => <ActionLine key={row.id} row={row} locale={locale} />)}
+              common.map((row) => (
+                <ActionLine
+                  key={row.id}
+                  row={row}
+                  locale={locale}
+                  onPin={pin("actions", row)}
+                />
+              ))}
           </section>
         )}
       </div>
-      {(filter === "all" || filter === "attacks") && (
+      {/* a search reads the action rows only: the companions wait for it to clear */}
+      {(filter === "all" || filter === "attacks") && !query.trim() && (
         <PlayCompanions doc={doc} locale={locale} />
       )}
     </>
@@ -810,6 +847,8 @@ function TurnStrip({
   const readonly = useSheetReadonly();
   const uid = useAuthStore((st) => st.user?.uid) ?? "";
   const [rolling, setRolling] = useState(false);
+  // «Movimento»: the movement spent by hand, from the strip's movement slot
+  const [moving, setMoving] = useState(false);
   const move = useFightMove((message, undo) =>
     useToastStore
       .getState()
@@ -863,8 +902,9 @@ function TurnStrip({
     const one = resolveConditionEffects([id], conditionFacts);
     return one.blockedSlots.size > 0 || one.speedZero;
   });
+  const mode = fight || (solo.active && !campaign) ? "combat" : "exploration";
   const slots = turnBarView({
-    mode: fight || (solo.active && !campaign) ? "combat" : "exploration",
+    mode,
     selected,
     budget,
     reaction: { used: reactionUsed },
@@ -902,8 +942,19 @@ function TurnStrip({
               data-spent={s.state === "spent" || undefined}
               data-blocked={s.state === "blocked" || undefined}
             >
-              <i aria-hidden="true" />
-              {slotLabel(s)}
+              {/* in a fight the movement is spent by hand, as the classic slider does */}
+              {s.kind === "move" && mode === "combat" && !readonly ? (
+                <PlayMovementSlot
+                  budgetFt={s.budget}
+                  locale={locale}
+                  onOpen={() => setMoving(true)}
+                />
+              ) : (
+                <>
+                  <i aria-hidden="true" />
+                  {slotLabel(s)}
+                </>
+              )}
             </li>
           ))}
         </ul>
@@ -920,6 +971,14 @@ function TurnStrip({
           </Button>
         )}
       </div>
+      {moving && mode === "combat" && !readonly && (
+        <PlayMovementDialog
+          budgetFt={speedFt}
+          speedZero={effects.speedZero}
+          locale={locale}
+          onClose={() => setMoving(false)}
+        />
+      )}
       {rolling && rollOffer && campaign && (
         <RollDialog
           bonus={rollOffer.bonus}
@@ -1044,11 +1103,14 @@ function ActionLine({
   row,
   locale,
   spell,
+  onPin,
 }: {
   row: PlayActionRow;
   locale: Locale;
   /** On the Spells tab: an unprepared spell is not cast, or is cast as a Ritual. */
   spell?: { prepared: boolean; ritual: boolean };
+  /** The row's pin (the Actions tab, not a reaction, not read-only). */
+  onPin?: () => void;
 }) {
   const { t } = useTranslation();
   const { executeAction, commitRollReaction } = useTurnEconomy();
@@ -1197,7 +1259,22 @@ function ActionLine({
       <div className="f-row-main">
         {/* ordinary spaces: `text-wrap: pretty` keeps a last word from standing alone,
             and a glued pair could not fit a phone's column (#1469) */}
-        <div className="f-row-t">{row.name}</div>
+        <div className="f-row-t">
+          {row.name}
+          {onPin && (
+            // the classic Play's «Fissa in cima», beside the name (D&D Beyond's favourite)
+            <button
+              type="button"
+              className="f-act-pin"
+              aria-pressed={row.action.pinned}
+              aria-label={`${t("combat.pinToTop")}: ${row.name}`}
+              title={t(row.action.pinned ? "combat.unpin" : "combat.pinToTop")}
+              onClick={onPin}
+            >
+              <Icon name="u-pin" />
+            </button>
+          )}
+        </div>
         {sub.length > 0 && <div className="f-row-s">{sub.join(" · ")}</div>}
         {/* the phone reads the numbers under the name (D&D Beyond's phone row) */}
         {(hit || effect) && (
