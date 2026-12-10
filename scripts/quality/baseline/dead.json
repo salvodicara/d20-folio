@@ -1,15 +1,4 @@
 {
-  "package.json": {
-    "dependencies @fontsource/alegreya-sc": [
-      1
-    ],
-    "dependencies @fontsource/cormorant-garamond": [
-      1
-    ],
-    "dependencies @fontsource/cormorant-infant": [
-      1
-    ]
-  },
   "src/components/shared/folio-icons.tsx": {
     "exports FolioTentIcon": [
       1
@@ -244,11 +233,6 @@
   },
   "src/lib/auth.ts": {
     "exports emailLinkSignIn": [
-      1
-    ]
-  },
-  "src/lib/character-build-schema.ts": {
-    "files src/lib/character-build-schema.ts": [
       1
     ]
   },
@@ -762,11 +746,6 @@
       1
     ],
     "exports runtimePackCore": [
-      1
-    ]
-  },
-  "src/types/character-build.ts": {
-    "files src/types/character-build.ts": [
       1
     ]
   },
