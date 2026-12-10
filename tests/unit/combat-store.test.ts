@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
-import { useCombatStore, type SelectedAction } from "@/stores/combatStore";
+import { useCombatStore } from "@/stores/combatStore";
+import type { SelectedAction } from "@/types/selected-action";
 import { useCharacterStore } from "@/stores/characterStore";
 import type { CombatOutcomeReceipt } from "@/types/combat-outcome";
 

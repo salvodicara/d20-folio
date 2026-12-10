@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "d20 Folio: the module map",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "components": [
+    {
+      "id": "newui",
+      "type": "frontend",
+      "label": "New UI",
+      "sublabel": "src/domains/*/ui, src/ui",
+      "pos": [40, 100],
+      "size": [190, 64]
+    },
+    {
+      "id": "classic",
+      "type": "frontend",
+      "label": "Classic UI",
+      "sublabel": "src/features, src/components",
+      "pos": [40, 280],
+      "size": [190, 64],
+      "tag": "replaced by the new UI"
+    },
+    {
+      "id": "views",
+      "type": "backend",
+      "label": "View models",
+      "sublabel": "src/lib/views",
+      "pos": [320, 100],
+      "size": [190, 64]
+    },
+    {
+      "id": "stores",
+      "type": "backend",
+      "label": "Stores",
+      "sublabel": "src/stores (Zustand)",
+      "pos": [320, 280],
+      "size": [190, 64]
+    },
+    {
+      "id": "engine",
+      "type": "backend",
+      "label": "Rules engine",
+      "sublabel": "src/lib: grants, rules, compute",
+      "pos": [600, 190],
+      "size": [210, 64]
+    },
+    {
+      "id": "kernel",
+      "type": "backend",
+      "label": "mechanics-* kernel",
+      "sublabel": "world, operations",
+      "pos": [600, 370],
+      "size": [210, 64],
+      "tag": "to retire (ADR-0010)"
+    },
+    {
+      "id": "data",
+      "type": "database",
+      "label": "SRD catalogues",
+      "sublabel": "src/data: Grants as data",
+      "pos": [900, 100],
+      "size": [200, 64]
+    },
+    {
+      "id": "pack",
+      "type": "security",
+      "label": "Private pack",
+      "sublabel": "@pack seam, runtime download",
+      "pos": [900, 280],
+      "size": [200, 64]
+    },
+    {
+      "id": "core",
+      "type": "external",
+      "label": "folio-core",
+      "sublabel": "packages/, SRD-only library",
+      "pos": [900, 440],
+      "size": [200, 64]
+    },
+    {
+      "id": "io",
+      "type": "backend",
+      "label": "Firestore I/O",
+      "sublabel": "src/lib/*-io.ts",
+      "pos": [320, 440],
+      "size": [190, 64]
+    },
+    {
+      "id": "firestore",
+      "type": "cloud",
+      "label": "Firebase",
+      "sublabel": "Firestore, Storage, Auth",
+      "pos": [40, 440],
+      "size": [190, 64]
+    }
+  ],
+  "connections": [
+    {
+      "id": "newui-views",
+      "from": "newui",
+      "to": "views",
+      "label": "reads"
+    },
+    {
+      "id": "newui-stores",
+      "from": "newui",
+      "to": "stores",
+      "label": "dispatch"
+    },
+    {
+      "id": "classic-stores",
+      "from": "classic",
+      "to": "stores",
+      "variant": "dashed"
+    },
+    {
+      "id": "views-engine",
+      "from": "views",
+      "to": "engine",
+      "label": "derive"
+    },
+    {
+      "id": "stores-engine",
+      "from": "stores",
+      "to": "engine",
+      "label": "apply events"
+    },
+    {
+      "id": "engine-data",
+      "from": "engine",
+      "to": "data",
+      "label": "reads Grants"
+    },
+    {
+      "id": "data-pack",
+      "from": "data",
+      "to": "pack",
+      "label": "merge",
+      "labelDy": 24
+    },
+    {
+      "id": "engine-kernel",
+      "from": "engine",
+      "to": "kernel",
+      "variant": "dashed"
+    },
+    {
+      "id": "core-engine",
+      "from": "core",
+      "to": "engine",
+      "label": "re-exports"
+    },
+    {
+      "id": "stores-io",
+      "from": "stores",
+      "to": "io",
+      "label": "persist",
+      "labelDy": 24
+    },
+    {
+      "id": "io-firestore",
+      "from": "io",
+      "to": "firestore"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Screens",
+      "items": [
+        "Two UIs live side by side; users/{uid}.newUi picks one",
+        "The new UI reads view models, never raw rules"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Rules",
+      "items": [
+        "Every effect is a typed Grant in the catalogue",
+        "The engine derives every number; nothing derived is stored"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Boundaries",
+      "items": [
+        "Private content enters only through @pack",
+        "folio-core ships the SRD-only engine",
+        "Cloud Functions (functions/) react to Firestore writes"
+      ]
+    }
+  ]
+}

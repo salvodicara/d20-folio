@@ -9,6 +9,7 @@
  * never which: those ids stay in the admin inbox.
  */
 import type { MailMessage, NewUserLike } from "./owner-mail";
+import { BRAND } from "./og-i18n";
 
 const ADMIN_URL = "https://d20-folio.web.app/admin";
 
@@ -108,7 +109,7 @@ export function formatOwnerDigest(input: {
     `Admin panel (block abuse, error details): ${ADMIN_URL}`,
   ].join("\n");
   const html = [
-    `<h2>d20 Folio today: ${esc(headline)}</h2>`,
+    `<h2>${BRAND} today: ${esc(headline)}</h2>`,
     ...sections.flatMap((section) => [
       `<h3>${esc(section.title)}</h3>`,
       "<ul>",
@@ -117,5 +118,5 @@ export function formatOwnerDigest(input: {
     ]),
     `<p><a href="${ADMIN_URL}">Open the admin panel</a> to block abuse or read the details.</p>`,
   ].join("\n");
-  return { subject: `d20 Folio today: ${headline}`, text, html };
+  return { subject: `${BRAND} today: ${headline}`, text, html };
 }
