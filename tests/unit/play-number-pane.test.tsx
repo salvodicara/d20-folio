@@ -88,6 +88,41 @@ describe("the pane", () => {
     expect(view.parts?.length).toBeGreaterThan(0);
   });
 
+  it.each([
+    ["en", "Leather Armor", "Shield"],
+    ["it", "Armatura di Cuoio", "Scudo"],
+  ] as const)(
+    "names the armor and shield worn, not «Armor» (%s) (#1634)",
+    async (locale, armor, shield) => {
+      await i18n.changeLanguage(locale);
+      try {
+        const doc = live();
+        useCharacterStore.setState({
+          character: {
+            ...doc,
+            character: {
+              ...doc.character,
+              armorNote: "",
+              equipment: [
+                ...doc.character.equipment,
+                { srdId: "leather-armor", equipped: true },
+                { srdId: "shield", equipped: true },
+              ],
+            },
+          },
+        });
+        open({ kind: "ac" }, locale);
+        const parts = screen.getByRole("list", {
+          name: locale === "en" ? "Breakdown" : "Scomposizione",
+        });
+        expect(parts.textContent).toContain(`${armor}11`);
+        expect(parts.textContent).toContain(`${shield}+2`);
+      } finally {
+        await i18n.changeLanguage("en");
+      }
+    }
+  );
+
   it("Customize sets a fixed value; the pane then says so", () => {
     const first = open({ kind: "ac" });
     fireEvent.change(screen.getByLabelText("Fixed value"), { target: { value: "21" } });
