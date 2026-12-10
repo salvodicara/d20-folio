@@ -70,7 +70,7 @@ function compareValues(
   for (let i = 0; i < Math.max(old.length, now.length); i++) {
     const was = old[i];
     const is = now[i];
-    if (was === undefined && is !== undefined) worse.push(`new «${label}» (${is})`);
+    if (was === undefined) worse.push(`new «${label}» (${String(is)})`);
     else if (is === undefined) better.push(`«${label}» is gone`);
     else if (is > was) worse.push(`«${label}» grew from ${was} to ${is}`);
     else if (is < was) better.push(`«${label}» went from ${was} to ${is}`);
