@@ -50,7 +50,8 @@
   },
   "adult-black-dragon": {
     "name": "Drago nero adulto",
-    "gist": "Drago delle paludi: linea di Soffio di acido, Nugolo di insetti, Presenza terrificante"
+    "gist": "Drago delle paludi: linea di Soffio di acido, Nugolo di insetti, Presenza terrificante",
+    "lore": "Un drago crudele e paziente che domina una palude marcescente da un covo di rovine sommerse. Nel pieno delle forze resta in agguato sotto l'acqua scura e riemerge senza preavviso, sputando una linea d'acido che corrode scudi e carne. Nugoli di insetti voraci lo circondano al suo comando."
   },
   "adult-black-dragon.traits.amphibious": {
     "name": "Anfibio",
@@ -90,7 +91,8 @@
   },
   "adult-blue-dragon": {
     "name": "Drago blu adulto",
-    "gist": "Drago del deserto: linea di Soffio di fulmini, Volo celato e Boato sonico"
+    "gist": "Drago del deserto: linea di Soffio di fulmini, Volo celato e Boato sonico",
+    "lore": "Un drago vanitoso e territoriale che reclama un tratto di deserto e non lascia passare nessuno senza sfida. Si scava una tana sotto le dune, poi ne esplode per colpire gli intrusi con una scarica di fulmine. Ormai adulto, sa celarsi nell'illusione mentre vola e squarciare l'aria con un boato assordante."
   },
   "adult-blue-dragon.traits.legendary-resistance": {
     "name": "Resistenza leggendaria",
@@ -126,7 +128,8 @@
   },
   "adult-brass-dragon": {
     "name": "Drago d'ottone adulto",
-    "gist": "Drago del deserto: linea di Soffio di fuoco, Soffio di sonno, Sabbie roventi"
+    "gist": "Drago del deserto: linea di Soffio di fuoco, Soffio di sonno, Sabbie roventi",
+    "lore": "Un drago del deserto chiacchierone, che ama la compagnia, i pettegolezzi e le lunghe trattative più della battaglia. Chi lo annoia rischia di svegliarsi sepolto nella sabbia, addormentato dal suo soffio soporifero. Quando combatte soffia una linea di fuoco e solleva la sabbia rovente in una tempesta accecante."
   },
   "adult-brass-dragon.traits.legendary-resistance": {
     "name": "Resistenza leggendaria",
@@ -166,7 +169,8 @@
   },
   "adult-bronze-dragon": {
     "name": "Drago di bronzo adulto",
-    "gist": "Drago costiero: Soffio di fulmini, Soffio repulsivo e Rombo di tuono"
+    "gist": "Drago costiero: Soffio di fulmini, Soffio repulsivo e Rombo di tuono",
+    "lore": "Un drago costiero e scrupoloso che sorveglia le rotte navali e a volte assume l'aspetto di un pescatore o di un gabbiano per osservare la gente. Detesta tiranni e pirati. In battaglia scaglia fulmini, respinge i nemici con un soffio di pura forza e tuona come una tempesta che si abbatte sul mare."
   },
   "adult-bronze-dragon.traits.amphibious": {
     "name": "Anfibio",
@@ -210,7 +214,8 @@
   },
   "adult-copper-dragon": {
     "name": "Drago di rame adulto",
-    "gist": "Drago burlone: Soffio di acido, Soffio rallentante e Magia ridacchiante"
+    "gist": "Drago burlone: Soffio di acido, Soffio rallentante e Magia ridacchiante",
+    "lore": "Un drago delle colline giocherellone, che colleziona barzellette, indovinelli e storie con la stessa passione del tesoro. Adora gli scherzi, e un ospite che non sa riderne può trovarselo ostile. Combatte con una linea d'acido, un soffio che rende le membra lente e una magia che lascia i nemici in balia delle risate."
   },
   "adult-copper-dragon.traits.legendary-resistance": {
     "name": "Resistenza leggendaria",
@@ -250,7 +255,8 @@
   },
   "adult-gold-dragon": {
     "name": "Drago d'oro adulto",
-    "gist": "Drago metallico: Soffio di fuoco, Soffio indebolente e Ostracismo leggendario"
+    "gist": "Drago metallico: Soffio di fuoco, Soffio indebolente e Ostracismo leggendario",
+    "lore": "Un drago saggio e maestoso che custodisce un covo nascosto presso una cascata o un lago e lavora in silenzio contro il male. Spesso cammina tra i mortali sotto mentite spoglie per giudicarli. In battaglia riversa fuoco, prosciuga le forze con un soffio indebolente e può esiliare un nemico su un altro piano."
   },
   "adult-gold-dragon.traits.amphibious": {
     "name": "Anfibio",
@@ -294,7 +300,8 @@
   },
   "adult-green-dragon": {
     "name": "Drago verde adulto",
-    "gist": "Drago della foresta: cono di Soffio di veleno, Invasione mentale e Miasma nocivo"
+    "gist": "Drago della foresta: cono di Soffio di veleno, Invasione mentale e Miasma nocivo",
+    "lore": "Un drago della foresta intrigante, che preferisce menzogne e paura alla battaglia aperta. Piega al proprio servizio la mente di elfi, boscaioli e viaggiatori, e il suo covo è impregnato di gas velenosi che vagano tra alberi secolari. Quando attacca, un cono di soffio velenoso dilaga nel sottobosco."
   },
   "adult-green-dragon.traits.amphibious": {
     "name": "Anfibio",
@@ -334,7 +341,8 @@
   },
   "adult-red-dragon": {
     "name": "Drago rosso adulto",
-    "gist": "Drago tiranno vulcanico: cono di Soffio di fuoco, Raggi fiammeggianti, Presenza imponente"
+    "gist": "Drago tiranno vulcanico: cono di Soffio di fuoco, Raggi fiammeggianti, Presenza imponente",
+    "lore": "Il più superbo e avido dei draghi cromatici, che regna da una montagna o da un vulcano colmo d'oro. Conta ogni moneta e dà la caccia a qualsiasi ladro. Brucia intere pattuglie con un cono di fuoco, scaglia raggi roventi, e la sua presenza schiacciante spinge i suoi servitori a combattere con più foga."
   },
   "adult-red-dragon.traits.legendary-resistance": {
     "name": "Resistenza leggendaria",
@@ -370,7 +378,8 @@
   },
   "adult-silver-dragon": {
     "name": "Drago d'argento adulto",
-    "gist": "Drago metallico: Soffio di freddo, Soffio paralizzante e Blocca Mostri"
+    "gist": "Drago metallico: Soffio di freddo, Soffio paralizzante e Blocca Mostri",
+    "lore": "Un drago gentile e curioso che fa il nido tra gelide vette e spesso vive per anni in forma mortale tra le persone che ama. Difende i deboli senza esitare. Il suo soffio è un freddo pungente o un gas che paralizza, e con la magia può bloccare un nemico sul posto."
   },
   "adult-silver-dragon.traits.legendary-resistance": {
     "name": "Resistenza leggendaria",
@@ -410,7 +419,8 @@
   },
   "adult-white-dragon": {
     "name": "Drago bianco adulto",
-    "gist": "Drago artico: cono di Soffio di freddo, Esplosione congelante e Presenza terrificante"
+    "gist": "Drago artico: cono di Soffio di freddo, Esplosione congelante e Presenza terrificante",
+    "lore": "Il più bestiale dei draghi cromatici, signore di una distesa gelata di grotte di ghiaccio e ghiacciai. Ricorda ogni offesa e accumula i trofei congelati delle sue prede. Ormai adulto, soffia un cono di freddo mortale e può sprigionare un'ondata di gelo tutto intorno a sé."
   },
   "adult-white-dragon.traits.ice-walk": {
     "name": "Camminare sul ghiaccio",
@@ -446,7 +456,8 @@
   },
   "air-elemental": {
     "name": "Elementale dell'aria",
-    "gist": "Tempesta vivente: Schianto tonante e un Vortice che scaglia i nemici"
+    "gist": "Tempesta vivente: Schianto tonante e un Vortice che scaglia i nemici",
+    "lore": "Una massa di vento ululante richiamata dal Piano Elementale dell'Aria, visibile solo come un vortice di polvere e detriti. Si muove più veloce di un cavallo e scivola attraverso la fessura più stretta. Può trasformarsi in un turbine che solleva i nemici e li scaglia lontano sul campo di battaglia."
   },
   "air-elemental.traits.air-form": {
     "name": "Forma d'aria",
@@ -466,7 +477,8 @@
   },
   "allosaurus": {
     "name": "Allosauro",
-    "gist": "Dinosauro predatore: balza con gli Artigli e fa cadere Proni, poi un Morso pesante"
+    "gist": "Dinosauro predatore: balza con gli Artigli e fa cadere Proni, poi un Morso pesante",
+    "lore": "Un grosso dinosauro carnivoro e veloce che caccia nelle pianure delle terre perdute. Si lancia di corsa sulla preda, la butta a terra con gli artigli e poi la sbrana con le sue enormi fauci."
   },
   "allosaurus.actions.bite": {
     "name": "Morso",
@@ -478,7 +490,8 @@
   },
   "ancient-black-dragon": {
     "name": "Drago nero antico",
-    "gist": "Antico drago delle paludi: Soffio di acido, Nugolo di insetti, Presenza terrificante"
+    "gist": "Antico drago delle paludi: Soffio di acido, Nugolo di insetti, Presenza terrificante",
+    "lore": "Secoli di malvagità hanno reso questo tiranno della palude quasi parte del suo acquitrino: l'acqua stessa sembra guastarsi dove riposa. Un drago nero antico è sopravvissuto a generazioni di eroi venuti per il suo tesoro. La sua linea d'acido è ben più letale di quella di un adulto, e nugoli d'insetti oscurano il sole intorno a lui."
   },
   "ancient-black-dragon.traits.amphibious": {
     "name": "Anfibio",
@@ -518,7 +531,8 @@
   },
   "ancient-blue-dragon": {
     "name": "Drago blu antico",
-    "gist": "Antico drago del deserto: linea di Soffio di fulmini, Volo celato e Boato sonico"
+    "gist": "Antico drago del deserto: linea di Soffio di fulmini, Volo celato e Boato sonico",
+    "lore": "Un drago blu antico governa il suo deserto come un sovrano, pretende tributi dalle carovane e tiene creature minori come servitori. Il suo soffio di fulmine può falciare un'intera colonna di cavalieri. L'astuzia accumulata lo rende difficile da inchiodare: svanisce alla vista in volo e colpisce dall'alto con il tuono."
   },
   "ancient-blue-dragon.traits.legendary-resistance": {
     "name": "Resistenza leggendaria",
@@ -554,7 +568,8 @@
   },
   "ancient-brass-dragon": {
     "name": "Drago d'ottone antico",
-    "gist": "Antico drago del deserto: linea di Soffio di fuoco, Soffio di sonno, Sabbie roventi"
+    "gist": "Antico drago del deserto: linea di Soffio di fuoco, Soffio di sonno, Sabbie roventi",
+    "lore": "I draghi d'ottone antichi hanno sentito ogni storia del deserto e ne vogliono ancora. Un simile drago può trattenere ospiti addormentati per anni solo per conversare con loro. Se provocato, la sua linea di fiamme brucia tutto ciò che incontra e la sua tempesta di sabbia può inghiottire un'intera carovana."
   },
   "ancient-brass-dragon.traits.legendary-resistance": {
     "name": "Resistenza leggendaria",
@@ -594,7 +609,8 @@
   },
   "ancient-bronze-dragon": {
     "name": "Drago di bronzo antico",
-    "gist": "Antico drago costiero: Soffio di fulmini, Soffio repulsivo e Rombo di tuono"
+    "gist": "Antico drago costiero: Soffio di fulmini, Soffio repulsivo e Rombo di tuono",
+    "lore": "Un drago di bronzo antico veglia sulla sua costa da secoli e ha affondato più flotte pirata di qualsiasi marina. Conosce maree, tempeste e porti meglio di ogni navigante. Il suo fulmine e il suo soffio di forza sono devastanti, e un solo colpo di tuono può disperdere una ciurma d'abbordaggio."
   },
   "ancient-bronze-dragon.traits.amphibious": {
     "name": "Anfibio",
@@ -638,7 +654,8 @@
   },
   "ancient-copper-dragon": {
     "name": "Drago di rame antico",
-    "gist": "Antico drago burlone: Soffio di acido, Soffio rallentante e Magia ridacchiante"
+    "gist": "Antico drago burlone: Soffio di acido, Soffio rallentante e Magia ridacchiante",
+    "lore": "Anche dopo secoli, un drago di rame antico si diverte ancora con scherzi e giochi di parole, ma ora dietro le sue battute c'è un potere vero. Si prende gioco di nemici pesantemente armati con il soffio rallentante e la risata magica. Chi condivide una bella storia può lasciare le sue colline con un amico."
   },
   "ancient-copper-dragon.traits.legendary-resistance": {
     "name": "Resistenza leggendaria",
@@ -678,7 +695,8 @@
   },
   "ancient-gold-dragon": {
     "name": "Drago d'oro antico",
-    "gist": "Antico drago metallico: Soffio di fuoco, Soffio indebolente e Ostracismo leggendario"
+    "gist": "Antico drago metallico: Soffio di fuoco, Soffio indebolente e Ostracismo leggendario",
+    "lore": "Tra i più potenti di tutti i draghi, un drago d'oro antico è un custode paziente, con una lunga memoria e un forte senso di giustizia. Re e saggi chiedono il suo consiglio. Pochi sopravvivono alla sua piena furia: il suo fuoco brucia intenso, il soffio indebolente lascia i guerrieri senza forze e può esiliare i nemici altrove."
   },
   "ancient-gold-dragon.traits.amphibious": {
     "name": "Anfibio",
@@ -722,7 +740,8 @@
   },
   "ancient-green-dragon": {
     "name": "Drago verde antico",
-    "gist": "Antico drago della foresta: cono di Soffio di veleno, Invasione mentale e Miasma nocivo"
+    "gist": "Antico drago della foresta: cono di Soffio di veleno, Invasione mentale e Miasma nocivo",
+    "lore": "Un drago verde antico ha passato secoli a tessere menzogne nella sua foresta, e interi villaggi possono servirlo senza saperlo. La sua mente penetra nei pensieri degli intrusi molto prima che lo vedano. Quando l'inganno fallisce, il suo soffio velenoso trasforma una radura in un cimitero."
   },
   "ancient-green-dragon.traits.amphibious": {
     "name": "Anfibio",
@@ -762,7 +781,8 @@
   },
   "ancient-red-dragon": {
     "name": "Drago rosso antico",
-    "gist": "Antico drago tiranno vulcanico: Soffio di fuoco, Raggi fiammeggianti, Presenza imponente"
+    "gist": "Antico drago tiranno vulcanico: Soffio di fuoco, Raggi fiammeggianti, Presenza imponente",
+    "lore": "Un drago rosso antico è una catastrofe vivente, un tiranno il cui tesoro può valere un regno. Si considera il legittimo sovrano di tutto ciò che vede dalla sua montagna. Il suo fuoco fonde la pietra, e interi eserciti si sono sbandati alla sola vista della sua sagoma all'orizzonte."
   },
   "ancient-red-dragon.traits.legendary-resistance": {
     "name": "Resistenza leggendaria",
@@ -798,7 +818,8 @@
   },
   "ancient-silver-dragon": {
     "name": "Drago d'argento antico",
-    "gist": "Antico drago metallico: Soffio di freddo, Soffio paralizzante e Blocca Mostri"
+    "gist": "Antico drago metallico: Soffio di freddo, Soffio paralizzante e Blocca Mostri",
+    "lore": "Un drago d'argento antico ha vissuto innumerevoli vite mortali, da commerciante, studioso o cavaliere, e ha molti vecchi amici tra la gente. Protegge con ferocia chi ama. Il suo soffio gelido e il gas che paralizza possono fermare un'intera banda di guerrieri, e la sua magia blocca i nemici immobili come il ghiaccio."
   },
   "ancient-silver-dragon.traits.legendary-resistance": {
     "name": "Resistenza leggendaria",
@@ -838,7 +859,8 @@
   },
   "ancient-white-dragon": {
     "name": "Drago bianco antico",
-    "gist": "Antico drago artico: Soffio di freddo, Esplosione congelante e Presenza terrificante"
+    "gist": "Antico drago artico: Soffio di freddo, Esplosione congelante e Presenza terrificante",
+    "lore": "Un drago bianco antico è meno astuto dei suoi cugini ma non meno letale: secoli di caccia ne hanno fatto il predatore perfetto dei ghiacci. Conosce ogni crepaccio del suo regno gelato. Il suo soffio di freddo può congelare all'istante un gruppo di esploratori sul posto."
   },
   "ancient-white-dragon.traits.ice-walk": {
     "name": "Camminare sul ghiaccio",
@@ -874,7 +896,8 @@
   },
   "animated-armor": {
     "name": "Armatura animata",
-    "gist": "Armatura vuota che percuote i nemici con due attacchi di Schianto"
+    "gist": "Armatura vuota che percuote i nemici con due attacchi di Schianto",
+    "lore": "Un'armatura vuota resa viva dall'incantesimo di un mago e messa a guardia di una sala o di una porta. Non si stanca, non dorme e resta perfettamente immobile finché qualcuno non infrange i suoi ordini. Allora tempesta gli intrusi di pugni d'acciaio."
   },
   "animated-armor.actions.multiattack": {
     "name": "Multiattacco",
@@ -886,7 +909,8 @@
   },
   "animated-flying-sword": {
     "name": "Spada volante animata",
-    "gist": "Lama magica che vola e combatte da sola con Fendente"
+    "gist": "Lama magica che vola e combatte da sola con Fendente",
+    "lore": "Una lama che fluttua e combatte da sola, lasciata a guardia di una tomba, di una cripta o della torre di un mago. Resta appesa al muro come un trofeo finché non si alza in volo all'improvviso. Piccola e rapida, è difficile da colpire."
   },
   "animated-flying-sword.actions.slash": {
     "name": "Fendente",
@@ -894,7 +918,8 @@
   },
   "animated-rug-of-smothering": {
     "name": "Tappeto soffocante animato",
-    "gist": "Costrutto a forma di tappeto: Soffocare avvolge e asfissia un nemico Afferrato"
+    "gist": "Costrutto a forma di tappeto: Soffocare avvolge e asfissia un nemico Afferrato",
+    "lore": "Un pregiato tappeto che aspetta sul pavimento che qualcuno lo calpesti. Allora si arrotola attorno alla vittima, schiacciandola e soffocandola. Chi lo attacca mentre stringe un compagno rischia di colpire il compagno avvolto."
   },
   "animated-rug-of-smothering.actions.smother": {
     "name": "Soffocare",
@@ -902,7 +927,8 @@
   },
   "ankheg": {
     "name": "Ankheg",
-    "gist": "Insetto scavatore: Morso con Acido che afferra la preda, linea di Spruzzo acido"
+    "gist": "Insetto scavatore: Morso con Acido che afferra la preda, linea di Spruzzo acido",
+    "lore": "Un insetto grosso come un cavallo che scava gallerie sotto campi e margini dei boschi, mangiando terra e qualunque cosa ci cammini sopra. Sbuca all'improvviso per afferrare la preda con mandibole grondanti acido e la trascina sotto. Se messo alle strette, spruzza un getto d'acido."
   },
   "ankheg.traits.tunneler": {
     "name": "Scavatore di tunnel",
@@ -918,7 +944,8 @@
   },
   "ankylosaurus": {
     "name": "Anchilosauro",
-    "gist": "Dinosauro corazzato la cui Coda rende Prono anche un nemico Enorme"
+    "gist": "Dinosauro corazzato la cui Coda rende Prono anche un nemico Enorme",
+    "lore": "Un pesante dinosauro erbivoro coperto di placche ossee, con una mazza in fondo alla coda. È pacifico finché non si sente minacciato. Un colpo di quella coda può far cadere persino un gigante."
   },
   "ankylosaurus.actions.multiattack": {
     "name": "Multiattacco",
@@ -930,7 +957,8 @@
   },
   "ape": {
     "name": "Gorilla",
-    "gist": "Primate possente: due colpi di Pugno o una Roccia scagliata"
+    "gist": "Primate possente: due colpi di Pugno o una Roccia scagliata",
+    "lore": "Un primate forte e intelligente che vive in gruppi familiari nelle giungle e sulle montagne. Colpisce duro con i pugni e può lanciare sassi a chi resta a distanza."
   },
   "ape.actions.multiattack": {
     "name": "Multiattacco",
@@ -946,7 +974,8 @@
   },
   "archelon": {
     "name": "Archelon",
-    "gist": "Tartaruga marina gigante e anfibia con due attacchi di Morso"
+    "gist": "Tartaruga marina gigante e anfibia con due attacchi di Morso",
+    "lore": "Una gigantesca tartaruga marina preistorica grande come una barca a remi, con un becco uncinato capace di spezzare uno squalo. Vaga per mari caldi e risale sulle spiagge per riposare. Il suo guscio la rende molto difficile da ferire."
   },
   "archelon.traits.amphibious": {
     "name": "Anfibio",
@@ -962,7 +991,8 @@
   },
   "archmage": {
     "name": "Arcimago",
-    "gist": "Mago supremo: Esplosione arcana di Forza, incantesimi potenti e Magia di protezione"
+    "gist": "Mago supremo: Esplosione arcana di Forza, incantesimi potenti e Magia di protezione",
+    "lore": "Un mago all'apice del suo potere, che ha passato una vita nello studio e può ribaltare una battaglia con una parola. Gli arcimaghi vivono in torri sorvegliate e sono quasi sempre protetti da difese magiche molto prima che qualcuno li raggiunga. Aspettatevi incantesimi di alto livello, e aspettatevi che siano preparati."
   },
   "archmage.traits.magic-resistance": {
     "name": "Resistenza alla magia",
@@ -990,7 +1020,8 @@
   },
   "assassin": {
     "name": "Assassino",
-    "gist": "Sicario letale: Spada corta e Balestra leggera avvelenate, Azione scaltra, Elusione"
+    "gist": "Sicario letale: Spada corta e Balestra leggera avvelenate, Azione scaltra, Elusione",
+    "lore": "Un sicario di professione al soldo di gilde, nobili e culti. Gli assassini colpiscono da nascosti con lame e quadrelli avvelenati, poi si dileguano. Sono molto difficili da colpire con un effetto ad area."
   },
   "assassin.traits.evasion": {
     "name": "Elusione",
@@ -1014,7 +1045,8 @@
   },
   "awakened-shrub": {
     "name": "Cespuglio risvegliato",
-    "gist": "Arbusto animato dalla magia: un debole Graffiare che infligge danni Taglienti"
+    "gist": "Arbusto animato dalla magia: un debole Graffiare che infligge danni Taglienti",
+    "lore": "Un normale cespuglio a cui la magia di un druido ha dato una mente e la capacità di muoversi. Sembra un arbusto qualsiasi finché non avanza strascicando le radici. Debole e facile da bruciare, fa da vedetta o da semplice fastidio."
   },
   "awakened-shrub.actions.rake": {
     "name": "Graffiare",
@@ -1022,7 +1054,8 @@
   },
   "awakened-tree": {
     "name": "Albero risvegliato",
-    "gist": "Albero animato: lento, robusto, colpisce forte con uno Schianto a lunga portata"
+    "gist": "Albero animato: lento, robusto, colpisce forte con uno Schianto a lunga portata",
+    "lore": "Un albero che la magia di un druido ha risvegliato al pensiero e al movimento. Protegge boschetti e luoghi sacri, immobile tra gli alberi comuni. È lento, ma i suoi rami colpiscono con forza schiacciante anche a distanza, e il fuoco è la sua grande paura."
   },
   "awakened-tree.actions.slam": {
     "name": "Schianto",
@@ -1030,7 +1063,8 @@
   },
   "axe-beak": {
     "name": "Beccoaguzzo",
-    "gist": "Uccello veloce incapace di volare con un Becco tagliente"
+    "gist": "Uccello veloce incapace di volare con un Becco tagliente",
+    "lore": "Un alto uccello incapace di volare con un becco pesante e affilato, spesso usato come cavalcatura o bestia da soma. Corre veloce e ha un brutto carattere."
   },
   "axe-beak.actions.beak": {
     "name": "Becco",
@@ -1038,7 +1072,8 @@
   },
   "azer-sentinel": {
     "name": "Azer sentinella",
-    "gist": "Elementale ardente: Martello ardente e un'Aura di fuoco che brucia chi gli sta vicino"
+    "gist": "Elementale ardente: Martello ardente e un'Aura di fuoco che brucia chi gli sta vicino",
+    "lore": "Un essere simile a un nano, fatto di ottone vivo e fiamme, che viene dal Piano Elementale del Fuoco e ha una barba di fuoco. Gli azer sono fabbri e guardie disciplinati, spesso costretti a servire gli efreeti. I loro martelli bruciano, e anche solo stare accanto a uno di loro fa male."
   },
   "azer-sentinel.traits.fire-aura": {
     "name": "Aura di fuoco",
@@ -1054,7 +1089,8 @@
   },
   "baboon": {
     "name": "Babbuino",
-    "gist": "Primate arrampicatore che assale in gruppo con Tattiche del branco e Morso"
+    "gist": "Primate arrampicatore che assale in gruppo con Tattiche del branco e Morso",
+    "lore": "Una scimmia rumorosa e furba che vive in grandi branchi in pianure rocciose e foreste. Da sola è debole, ma il branco assale gli intrusi tutto insieme."
   },
   "baboon.traits.pack-tactics": {
     "name": "Tattiche del branco",
@@ -1066,7 +1102,8 @@
   },
   "badger": {
     "name": "Tasso",
-    "gist": "Piccola bestia scavatrice con un Morso debole"
+    "gist": "Piccola bestia scavatrice con un Morso debole",
+    "lore": "Un piccolo animale scavatore e testardo. Preferisce essere lasciato in pace, ma morde se messo alle strette."
   },
   "badger.actions.bite": {
     "name": "Morso",
@@ -1074,7 +1111,8 @@
   },
   "balor": {
     "name": "Balor",
-    "gist": "Demone signore con Aura di fuoco: Frusta fiammeggiante, Lama fulminante, Spasmi di morte"
+    "gist": "Demone signore con Aura di fuoco: Frusta fiammeggiante, Lama fulminante, Spasmi di morte",
+    "lore": "Un demone gigantesco dell'Abisso, avvolto da fiamme e ombra, che comanda i demoni minori come un generale. Trascina a sé i nemici con una frusta di fuoco e li squarcia con una spada di fulmine. Anche ucciderlo è pericoloso: il suo corpo esplode quando muore."
   },
   "balor.traits.death-throes": {
     "name": "Spasmi di morte",
@@ -1110,7 +1148,8 @@
   },
   "bandit": {
     "name": "Bandito",
-    "gist": "Fuorilegge che combatte con Scimitarra o Balestra leggera"
+    "gist": "Fuorilegge che combatte con Scimitarra o Balestra leggera",
+    "lore": "Un fuorilegge che deruba i viaggiatori su strade isolate, di solito in banda. I banditi preferiscono le prede facili e spesso fuggono quando lo scontro si mette male."
   },
   "bandit.actions.scimitar": {
     "name": "Scimitarra",
@@ -1122,7 +1161,8 @@
   },
   "bandit-captain": {
     "name": "Capo dei banditi",
-    "gist": "Capo fuorilegge: attacchi di Scimitarra e Pistola, Parata per evitare i colpi"
+    "gist": "Capo fuorilegge: attacchi di Scimitarra e Pistola, Parata per evitare i colpi",
+    "lore": "Il capo di una banda di briganti, che mantiene l'ordine con il carisma e con la paura. Svelto con la lama e con la pistola, un capitano sa deviare all'ultimo momento il colpo di un nemico."
   },
   "bandit-captain.actions.multiattack": {
     "name": "Multiattacco",
@@ -1142,7 +1182,8 @@
   },
   "barbed-devil": {
     "name": "Diavolo uncinato",
-    "gist": "Immondo spinato: Artigli che afferrano, Pelle uncinata, Scagliare fiamma"
+    "gist": "Immondo spinato: Artigli che afferrano, Pelle uncinata, Scagliare fiamma",
+    "lore": "Un diavolo ricoperto di spine aguzze, usato come guardia e sgherro nei Nove Inferi. Afferra i nemici con gli artigli, e chi lo lotta viene ferito dai suoi aculei. Scaglia anche fiamme infernali a distanza."
   },
   "barbed-devil.traits.barbed-hide": {
     "name": "Pelle uncinata",
@@ -1174,7 +1215,8 @@
   },
   "basilisk": {
     "name": "Basilisco",
-    "gist": "Rettile il cui Sguardo pietrificante rende Pietrificati; Morso con Veleno"
+    "gist": "Rettile il cui Sguardo pietrificante rende Pietrificati; Morso con Veleno",
+    "lore": "Un rettile a otto zampe che si annida in grotte piene di statue stranamente realistiche: le sue vecchie prede. Il suo sguardo trasforma lentamente le creature in pietra. Distogliere gli occhi o usare uno specchio è il modo classico per affrontarlo."
   },
   "basilisk.actions.bite": {
     "name": "Morso",
@@ -1186,7 +1228,8 @@
   },
   "bat": {
     "name": "Pipistrello",
-    "gist": "Minuscolo animale volante con un Morso leggero"
+    "gist": "Minuscolo animale volante con un Morso leggero",
+    "lore": "Un piccolo mammifero volante che caccia insetti di notte e si orienta con l'eco. Da solo è innocuo."
   },
   "bat.actions.bite": {
     "name": "Morso",
@@ -1194,7 +1237,8 @@
   },
   "bearded-devil": {
     "name": "Diavolo barbuto",
-    "gist": "Immondo con una Barba che rende Avvelenati e un Falcione infernale"
+    "gist": "Immondo con una Barba che rende Avvelenati e un Falcione infernale",
+    "lore": "Una truppa d'assalto dei Nove Inferi, mandata in grandi squadre a sfondare le linee nemiche. La sua barba di tentacoli simili a serpi è velenosa, e il suo falcione dentato lascia ferite che continuano a sanguinare."
   },
   "bearded-devil.traits.magic-resistance": {
     "name": "Resistenza alla magia",
@@ -1214,7 +1258,8 @@
   },
   "behir": {
     "name": "Behir",
-    "gist": "Cacciatore serpentiforme: Stritolare, linea di Soffio di fulmini, poi Inghiottire"
+    "gist": "Cacciatore serpentiforme: Stritolare, linea di Soffio di fulmini, poi Inghiottire",
+    "lore": "Un lungo serpente dalle molte zampe, del colore di un cielo in tempesta, che caccia in grotte e passi di montagna. Si avvolge attorno alla preda, colpisce i nemici con una linea di fulmine e inghiotte intere le vittime. I behir nutrono un odio antico per i draghi."
   },
   "behir.actions.multiattack": {
     "name": "Multiattacco",
@@ -1238,7 +1283,8 @@
   },
   "berserker": {
     "name": "Berserker",
-    "gist": "Guerriero furioso: Ascia bipenne, Frenesia sanguinante dà Vantaggio quando è ferito"
+    "gist": "Guerriero furioso: Ascia bipenne, Frenesia sanguinante dà Vantaggio quando è ferito",
+    "lore": "Un guerriero che combatte in preda a una furia selvaggia, spesso membro di un clan di predoni del nord gelido o delle colline selvagge. I berserker diventano più pericolosi quando sono feriti e calano l'ascia bipenne con più forza man mano che sanguinano."
   },
   "berserker.traits.bloodied-frenzy": {
     "name": "Frenesia sanguinante",
@@ -1250,7 +1296,8 @@
   },
   "black-bear": {
     "name": "Orso nero",
-    "gist": "Bestia che si arrampica e nuota, sbranando con due attacchi di Squarcio"
+    "gist": "Bestia che si arrampica e nuota, sbranando con due attacchi di Squarcio",
+    "lore": "Un orso di foresta che si arrampica sugli alberi e nuota bene. Di solito evita le persone, ma è pericoloso quando difende i cuccioli o il cibo."
   },
   "black-bear.actions.multiattack": {
     "name": "Multiattacco",
@@ -1262,7 +1309,8 @@
   },
   "black-dragon-wyrmling": {
     "name": "Drago nero cucciolo",
-    "gist": "Giovane drago di palude: due Squarci con Acido e una linea di Soffio di acido"
+    "gist": "Giovane drago di palude: due Squarci con Acido e una linea di Soffio di acido",
+    "lore": "Un drago nero appena uscito dall'uovo, già maligno e affamato, che si nasconde nelle pozze poco profonde della palude. Tende agguati a piccole prede e sputa una sottile linea d'acido. Anche così giovane inizia già a raccogliere monete e ninnoli."
   },
   "black-dragon-wyrmling.traits.amphibious": {
     "name": "Anfibio",
@@ -1282,7 +1330,8 @@
   },
   "black-pudding": {
     "name": "Protoplasma nero",
-    "gist": "Melma scalatrice: Pseudopode dissolvente di Acido corrode l'armatura; Scindersi"
+    "gist": "Melma scalatrice: Pseudopode dissolvente di Acido corrode l'armatura; Scindersi",
+    "lore": "Un mucchio di melma nera simile a catrame che striscia per le gallerie dei dungeon e sui soffitti. Il suo acido dissolve legno, metallo e carne. Tagliarlo è un errore: lame e fulmini lo dividono solo in altri protoplasmi."
   },
   "black-pudding.traits.amorphous": {
     "name": "Amorfo",
@@ -1306,7 +1355,8 @@
   },
   "blink-dog": {
     "name": "Cane intermittente",
-    "gist": "Segugio fatato che morde e poi usa Teletrasporto per sottrarsi"
+    "gist": "Segugio fatato che morde e poi usa Teletrasporto per sottrarsi",
+    "lore": "Un cane intelligente e leale della Selva Fatata, capace di svanire e riapparire poco più in là. I cani intermittenti cacciano in branco, mordono e poi si teletrasportano fuori portata. Sono amichevoli con i viaggiatori di buon cuore che si perdono nei reami fatati."
   },
   "blink-dog.actions.bite": {
     "name": "Morso",
@@ -1318,7 +1368,8 @@
   },
   "blood-hawk": {
     "name": "Falco di sangue",
-    "gist": "Cacciatore in stormo: Tattiche del branco, il Becco ferisce di più le prede Sanguinanti"
+    "gist": "Cacciatore in stormo: Tattiche del branco, il Becco ferisce di più le prede Sanguinanti",
+    "lore": "Un falco dalle piume rosse che caccia in stormi e adora il sapore del sangue. Punta prima le creature ferite, e uno stormo non molla finché la preda sanguina."
   },
   "blood-hawk.traits.pack-tactics": {
     "name": "Tattiche del branco",
@@ -1330,7 +1381,8 @@
   },
   "blue-dragon-wyrmling": {
     "name": "Drago blu cucciolo",
-    "gist": "Giovane drago scavatore con Soffio di fulmini in linea"
+    "gist": "Giovane drago scavatore con Soffio di fulmini in linea",
+    "lore": "Un giovane drago blu che si seppellisce nella sabbia e aspetta il viaggiatore di passaggio. È già superbo e chiassoso, e il suo piccolo soffio di fulmine può comunque stendere un ambulante con il suo mulo."
   },
   "blue-dragon-wyrmling.actions.multiattack": {
     "name": "Multiattacco",
@@ -1346,7 +1398,8 @@
   },
   "boar": {
     "name": "Cinghiale",
-    "gist": "Bestia che carica: Trafiggere rende Proni, Furia sanguinante dà Vantaggio"
+    "gist": "Bestia che carica: Trafiggere rende Proni, Furia sanguinante dà Vantaggio",
+    "lore": "Un maiale selvatico con zanne affilate e un carattere feroce. Carica per buttare a terra i nemici e continua a combattere anche quando è ferito gravemente."
   },
   "boar.traits.bloodied-fury": {
     "name": "Furia sanguinante",
@@ -1358,7 +1411,8 @@
   },
   "bone-devil": {
     "name": "Diavolo d'ossa",
-    "gist": "Diavolo scheletrico: Pungiglione infernale che Avvelena, Artigli, Resistenza alla magia"
+    "gist": "Diavolo scheletrico: Pungiglione infernale che Avvelena, Artigli, Resistenza alla magia",
+    "lore": "Un diavolo scheletrico con la coda da scorpione, impiegato come crudele sorvegliante e aguzzino nei Nove Inferi. Gode della sofferenza altrui e applica la legge infernale senza pietà. Il suo pungiglione avvelena, e gli incantesimi spesso gli scivolano addosso."
   },
   "bone-devil.traits.diabolical-restoration": {
     "name": "Ristoro diabolico",
@@ -1382,7 +1436,8 @@
   },
   "brass-dragon-wyrmling": {
     "name": "Drago d'ottone cucciolo",
-    "gist": "Giovane drago: Soffio di fuoco in linea, Soffio di sonno che rende Incapacitati"
+    "gist": "Giovane drago: Soffio di fuoco in linea, Soffio di sonno che rende Incapacitati",
+    "lore": "Un curioso giovane drago d'ottone che insegue i viaggiatori solo per far loro domande. Preferisce addormentare uno sconosciuto piuttosto che ucciderlo, ma anche il suo soffio di fuoco funziona."
   },
   "brass-dragon-wyrmling.actions.rend": {
     "name": "Squarcio",
@@ -1398,7 +1453,8 @@
   },
   "bronze-dragon-wyrmling": {
     "name": "Drago di bronzo cucciolo",
-    "gist": "Giovane drago costiero: Soffio di fulmini in linea, Soffio repulsivo fa cadere Proni"
+    "gist": "Giovane drago costiero: Soffio di fulmini in linea, Soffio repulsivo fa cadere Proni",
+    "lore": "Un giovane drago di bronzo che gioca tra le onde e osserva le navi dagli scogli. Può respingere gli aggressori con un soffio di forza o colpirli con un fulmine."
   },
   "bronze-dragon-wyrmling.traits.amphibious": {
     "name": "Anfibio",
@@ -1422,7 +1478,8 @@
   },
   "brown-bear": {
     "name": "Orso bruno",
-    "gist": "Bestia massiccia: Morso e un Artiglio che fa cadere Proni i nemici"
+    "gist": "Bestia massiccia: Morso e un Artiglio che fa cadere Proni i nemici",
+    "lore": "Un orso grosso e potente di foreste e montagne. Sbrana con artigli e denti e può buttare a terra una persona con una sola zampata."
   },
   "brown-bear.actions.multiattack": {
     "name": "Multiattacco",
@@ -1438,7 +1495,8 @@
   },
   "bugbear-stalker": {
     "name": "Bugbear cacciatore",
-    "gist": "Rapitore: Presa rapida, Rapimento, Vantaggio contro chi è Afferrato"
+    "gist": "Rapitore: Presa rapida, Rapimento, Vantaggio contro chi è Afferrato",
+    "lore": "Un goblinoide grosso e peloso che si muove con un silenzio sorprendente e rapisce vittime isolate per riscatto o per cibo. Afferra il bersaglio dal buio e lo trascina via prima che qualcuno possa aiutarlo."
   },
   "bugbear-stalker.traits.abduct": {
     "name": "Rapimento",
@@ -1462,7 +1520,8 @@
   },
   "bugbear-warrior": {
     "name": "Bugbear guerriero",
-    "gist": "Bruto dalle braccia lunghe: Presa rende Afferrati, poi il Martello leggero ha Vantaggio"
+    "gist": "Bruto dalle braccia lunghe: Presa rende Afferrati, poi il Martello leggero ha Vantaggio",
+    "lore": "Un bruto goblinoide dalle braccia lunghe che adora le imboscate. Afferra un nemico da più lontano di quanto ci si aspetti, poi colpisce la vittima intrappolata con un martello."
   },
   "bugbear-warrior.traits.abduct": {
     "name": "Rapimento",
@@ -1479,7 +1538,7 @@
   "bulette": {
     "name": "Bulette",
     "gist": "Squalo di terra scavatore: Balzo letale sulle prede, Morso feroce",
-    "lore": "Uno scavatore pesantemente corazzato che nuota nella terra come uno squalo nell'acqua. Solo la cresta del dorso affiora in superficie prima che esploda da sotto la preda. I contadini lo temono: divora cavalli, bestiame e chiunque si trovi vicino."
+    "lore": "Uno scavatore pesantemente corazzato che nuota nella terra come uno squalo nell'acqua. Solo la cresta del dorso affiora in superficie prima che esploda da sotto la preda. Chi lavora i campi lo teme: divora cavalli, bestiame e chiunque si trovi vicino."
   },
   "bulette.actions.multiattack": {
     "name": "Multiattacco",
@@ -1499,7 +1558,8 @@
   },
   "camel": {
     "name": "Cammello",
-    "gist": "Cavalcatura e bestia da soma del deserto con un Morso"
+    "gist": "Cavalcatura e bestia da soma del deserto con un Morso",
+    "lore": "Un animale resistente del deserto che può restare giorni senza bere, usato per portare cavalieri e merci attraverso le sabbie. Morde quando è infastidito."
   },
   "camel.actions.bite": {
     "name": "Morso",
@@ -1507,7 +1567,8 @@
   },
   "cat": {
     "name": "Gatto",
-    "gist": "Animale agile e arrampicatore: Saltatore, un Graffio leggero"
+    "gist": "Animale agile e arrampicatore: Saltatore, un Graffio leggero",
+    "lore": "Un piccolo cacciatore agile di topi e uccelli, tenuto come animale domestico o selvatico attorno ai paesi. Si arrampica e salta con facilità, ed è una forma prediletta per il famiglio di un mago."
   },
   "cat.traits.jumper": {
     "name": "Saltatore",
@@ -1519,7 +1580,8 @@
   },
   "centaur-trooper": {
     "name": "Centauro combattente",
-    "gist": "Soldato dal corpo equino: Picca e Arco lungo, Carica travolgente attraverso i nemici"
+    "gist": "Soldato dal corpo equino: Picca e Arco lungo, Carica travolgente attraverso i nemici",
+    "lore": "Un guerriero orgoglioso con il busto umano su un corpo di cavallo, che vaga in bande per pianure aperte e foreste selvagge. I centauri sono arcieri abili e caricano attraverso le linee nemiche con picca e zoccoli."
   },
   "centaur-trooper.actions.multiattack": {
     "name": "Multiattacco",
@@ -1539,7 +1601,8 @@
   },
   "chain-devil": {
     "name": "Diavolo delle catene",
-    "gist": "Diavolo delle catene: Catene che afferrano, Evoca catena infernale, Sguardo snervante"
+    "gist": "Diavolo delle catene: Catene che afferrano, Evoca catena infernale, Sguardo snervante",
+    "lore": "Un diavolo avvolto da catene uncinate che si muovono al suo volere come serpi vive. Fa da carceriere e torturatore nei Nove Inferi. Può far scattare le catene presenti nella stanza, e il suo sguardo riempie di terrore chi lo incrocia."
   },
   "chain-devil.traits.diabolical-restoration": {
     "name": "Ristoro diabolico",
@@ -1567,7 +1630,8 @@
   },
   "chimera": {
     "name": "Chimera",
-    "gist": "Bestia volante a tre teste: Soffio di fuoco, Sfondamento che rende Prono, Morso"
+    "gist": "Bestia volante a tre teste: Soffio di fuoco, Sfondamento che rende Prono, Morso",
+    "lore": "Una bestia alata e crudele con le teste di un leone, di una capra e di un drago su un solo corpo. Piomba dal cielo per razziare greggi e villaggi. La testa di drago soffia fuoco, quella di capra dà cornate e quella di leone morde."
   },
   "chimera.actions.multiattack": {
     "name": "Multiattacco",
@@ -1591,7 +1655,8 @@
   },
   "chuul": {
     "name": "Chuul",
-    "gist": "Aberrazione anfibia: la Tenaglia rende Afferrato, Tentacoli paralizzanti"
+    "gist": "Aberrazione anfibia: la Tenaglia rende Afferrato, Tentacoli paralizzanti",
+    "lore": "Un enorme crostaceo corazzato con chele da aragosta e una bocca circondata da tentacoli, spesso lasciato a guardia di antiche rovine aberranti. Afferra la preda con le chele, poi la paralizza con i tentacoli. Percepisce la magia nelle vicinanze."
   },
   "chuul.traits.amphibious": {
     "name": "Anfibio",
@@ -1615,7 +1680,8 @@
   },
   "clay-golem": {
     "name": "Golem di argilla",
-    "gist": "Costrutto curato dall'Acido: Schianti acidi, Fretta per un terzo Schianto, Berserk"
+    "gist": "Costrutto curato dall'Acido: Schianti acidi, Fretta per un terzo Schianto, Berserk",
+    "lore": "Una grande figura d'argilla indurita, modellata e animata da un potente sacerdote o sapiente. I suoi colpi intrisi di acido logorano la tempra stessa della vittima, e l'acido in realtà lo ripara. Se gravemente danneggiato, può perdere il controllo e attaccare chiunque sia vicino."
   },
   "clay-golem.traits.acid-absorption": {
     "name": "Assorbimento dell'acido",
@@ -1647,7 +1713,8 @@
   },
   "cloaker": {
     "name": "Manto assassino",
-    "gist": "Predatore a mantello: Avvinghiare la preda, Gemito che Spaventa, Allucinazioni"
+    "gist": "Predatore a mantello: Avvinghiare la preda, Gemito che Spaventa, Allucinazioni",
+    "lore": "Un'aberrazione delle caverne che sembra un mantello di cuoio scuro finché non apre le ali. Si lascia cadere su una vittima, le avvolge la testa e si nutre. Il suo gemito sommesso scatena il terrore, e può creare copie d'ombra di se stesso."
   },
   "cloaker.traits.light-sensitivity": {
     "name": "Sensibilità alla luce",
@@ -1675,7 +1742,8 @@
   },
   "cloud-giant": {
     "name": "Gigante delle nuvole",
-    "gist": "Gigante delle nubi: Mazza tonante, Nuvola di tuoni che lascia Incapacitato, Passo velato"
+    "gist": "Gigante delle nubi: Mazza tonante, Nuvola di tuoni che lascia Incapacitato, Passo velato",
+    "lore": "Un gigante altissimo che vive in castelli sulle nuvole o su alte vette. I giganti delle nuvole sono ricchi, orgogliosi e amano il gioco d'azzardo. Combattono con mazze enormi, evocano nubi temporalesche e attraversano la nebbia per riapparire altrove."
   },
   "cloud-giant.actions.multiattack": {
     "name": "Multiattacco",
@@ -1699,7 +1767,8 @@
   },
   "cockatrice": {
     "name": "Coccatrice",
-    "gist": "Uccello mostruoso il cui Morso pietrificante può lasciare Pietrificati"
+    "gist": "Uccello mostruoso il cui Morso pietrificante può lasciare Pietrificati",
+    "lore": "Un piccolo e brutto incrocio tra gallo e lucertola dal pessimo carattere. Il suo morso può trasformare lentamente una creatura in pietra. È vile, ma attacca chiunque si avvicini troppo al suo nido."
   },
   "cockatrice.actions.petrifying-bite": {
     "name": "Morso pietrificante",
@@ -1707,7 +1776,8 @@
   },
   "commoner": {
     "name": "Popolano",
-    "gist": "Comune abitante del villaggio con un'abilità addestrata e un Randello"
+    "gist": "Comune abitante del villaggio con un'abilità addestrata e un Randello",
+    "lore": "Una persona comune: un bracciante, un bottegaio, un servitore o un manovale. I popolani evitano gli scontri e di solito scappano o si nascondono quando arriva il pericolo."
   },
   "commoner.traits.training": {
     "name": "Addestramento",
@@ -1719,7 +1789,8 @@
   },
   "constrictor-snake": {
     "name": "Serpente stritolatore",
-    "gist": "Grosso serpente che morde e poi usa Stritolare per lasciare la preda Afferrata"
+    "gist": "Grosso serpente che morde e poi usa Stritolare per lasciare la preda Afferrata",
+    "lore": "Un grosso serpente che si avvolge attorno alla preda e stringe finché non smette di respirare. Aspetta sugli alberi o in acqua il passaggio degli animali."
   },
   "constrictor-snake.actions.bite": {
     "name": "Morso",
@@ -1731,7 +1802,8 @@
   },
   "copper-dragon-wyrmling": {
     "name": "Drago di rame cucciolo",
-    "gist": "Giovane drago: Soffio di acido in linea, Soffio rallentante a cono che dimezza la Velocità"
+    "gist": "Giovane drago: Soffio di acido in linea, Soffio rallentante a cono che dimezza la Velocità",
+    "lore": "Un giovane drago di rame sfacciato che adora gli indovinelli e prendere in giro i viaggiatori. Sputa acido o rallenta i nemici con un soffio intorpidente, poi ride del loro goffo inseguimento."
   },
   "copper-dragon-wyrmling.actions.rend": {
     "name": "Squarcio",
@@ -1747,7 +1819,8 @@
   },
   "couatl": {
     "name": "Couatl",
-    "gist": "Serpente celestiale alato: Morso che avvelena, Stritolare, Aiuto divino"
+    "gist": "Serpente celestiale alato: Morso che avvelena, Stritolare, Aiuto divino",
+    "lore": "Un serpente piumato con ali color arcobaleno, servitore di divinità buone inviato a proteggere luoghi sacri e a guidare mortali prescelti. Gentile e saggio, può guarire, proteggere gli alleati e cambiare forma. Il suo morso è velenoso."
   },
   "couatl.traits.shielded-mind": {
     "name": "Mente schermata",
@@ -1771,7 +1844,8 @@
   },
   "crab": {
     "name": "Granchio",
-    "gist": "Piccola creatura anfibia di riva che pizzica con l'Artiglio"
+    "gist": "Piccola creatura anfibia di riva che pizzica con l'Artiglio",
+    "lore": "Un piccolo granchio di riva che zampetta tra scogli e acqua. Pizzica con la chela."
   },
   "crab.traits.amphibious": {
     "name": "Anfibio",
@@ -1783,7 +1857,8 @@
   },
   "crocodile": {
     "name": "Coccodrillo",
-    "gist": "Predatore dei fiumi con Apnea e un Morso che lascia Afferrati"
+    "gist": "Predatore dei fiumi con Apnea e un Morso che lascia Afferrati",
+    "lore": "Un grosso rettile che resta immobile in fiumi e paludi, simile a un tronco galleggiante. Afferra gli animali sulla riva e li trascina sott'acqua."
   },
   "crocodile.traits.hold-breath": {
     "name": "Apnea",
@@ -1795,7 +1870,8 @@
   },
   "cultist": {
     "name": "Cultista",
-    "gist": "Adoratore fanatico il cui Falcetto rituale aggiunge danni Necrotici"
+    "gist": "Adoratore fanatico il cui Falcetto rituale aggiunge danni Necrotici",
+    "lore": "Il membro di un culto segreto votato a un demone, a un diavolo o a un dio oscuro. I cultisti si riuniscono in luoghi nascosti e fanno il lavoro pericoloso per i loro capi."
   },
   "cultist.actions.ritual-sickle": {
     "name": "Falcetto rituale",
@@ -1803,7 +1879,8 @@
   },
   "cultist-fanatic": {
     "name": "Cultista fanatico",
-    "gist": "Capo setta fanatico: Lama del patto Necrotica, Incantesimi, Arma spirituale"
+    "gist": "Capo setta fanatico: Lama del patto Necrotica, Incantesimi, Arma spirituale",
+    "lore": "Un capo culto esaltato che ha ricevuto vera magia da un patrono oscuro. I fanatici aizzano i fedeli, lanciano incantesimi e combattono con una lama maledetta. Metterli a tacere spesso disperde il resto del culto."
   },
   "cultist-fanatic.actions.pact-blade": {
     "name": "Lama del patto",
@@ -1819,7 +1896,8 @@
   },
   "darkmantle": {
     "name": "Mantoscuro",
-    "gist": "Predatore dei soffitti: Schiacciare per aggrapparsi, Aura di oscurità"
+    "gist": "Predatore dei soffitti: Schiacciare per aggrapparsi, Aura di oscurità",
+    "lore": "Una piccola creatura delle caverne a forma di calamaro, che pende dal soffitto come una stalattite. Si lascia cadere sulla preda, le avvolge la testa e stringe. Può riempire la zona intorno a sé di oscurità magica."
   },
   "darkmantle.actions.crush": {
     "name": "Schiacciare",
@@ -1831,7 +1909,8 @@
   },
   "death-dog": {
     "name": "Cane della morte",
-    "gist": "Cane a due teste: due attacchi di Morso che possono lasciare la preda Avvelenata"
+    "gist": "Cane a due teste: due attacchi di Morso che possono lasciare la preda Avvelenata",
+    "lore": "Un segugio a due teste che vaga in branchi per deserti e lande desolate. Mordono entrambe le teste, e il suo morso può lasciare la vittima avvelenata."
   },
   "death-dog.actions.multiattack": {
     "name": "Multiattacco",
@@ -1843,7 +1922,8 @@
   },
   "deer": {
     "name": "Daino",
-    "gist": "Erbivoro veloce e Agile che sfugge ai nemici e risponde con Sfondamento"
+    "gist": "Erbivoro veloce e Agile che sfugge ai nemici e risponde con Sfondamento",
+    "lore": "Un animale timido e veloce che pascola in boschi e prati. Fugge al primo segno di pericolo e combatte solo se messo alle strette."
   },
   "deer.traits.agile": {
     "name": "Agile",
@@ -1855,7 +1935,8 @@
   },
   "deva": {
     "name": "Deva",
-    "gist": "Guerriero angelico: Mazza divina Radiosa, incantesimi divini e Aiuto divino"
+    "gist": "Guerriero angelico: Mazza divina Radiosa, incantesimi divini e Aiuto divino",
+    "lore": "Un angelo inviato dagli dèi come messaggero e agente tra i mortali. I deva possono assumere forme mortali, smascherare le menzogne e guarire con un tocco. In battaglia la loro mazza arde di luce radiosa."
   },
   "deva.traits.exalted-restoration": {
     "name": "Ristoro glorioso",
@@ -1883,7 +1964,8 @@
   },
   "dire-wolf": {
     "name": "Lupo feroce",
-    "gist": "Cacciatore in branco: Tattiche del branco per il Vantaggio, il Morso fa cadere Proni"
+    "gist": "Cacciatore in branco: Tattiche del branco per il Vantaggio, il Morso fa cadere Proni",
+    "lore": "Un lupo grande come un cavallo, che caccia in branco nelle antiche foreste e nelle terre fredde. I membri del branco collaborano per abbattere la preda. Goblin e altri predoni a volte li cavalcano."
   },
   "dire-wolf.traits.pack-tactics": {
     "name": "Tattiche del branco",
@@ -1895,7 +1977,8 @@
   },
   "djinni": {
     "name": "Djinni",
-    "gist": "Genio dell'aria: Lama burrascosa, Lampo burrascoso, Creare vortice e forse Desideri"
+    "gist": "Genio dell'aria: Lama burrascosa, Lampo burrascoso, Creare vortice e forse Desideri",
+    "lore": "Un fiero genio del Piano Elementale dell'Aria, che vive in palazzi di nuvole e ama la libertà sopra ogni cosa. I djinni possono sollevare turbini e tempeste di fulmini. Un djinni vincolato o molto riconoscente può esaudire desideri."
   },
   "djinni.traits.elemental-restoration": {
     "name": "Ristoro elementale",
@@ -1931,7 +2014,8 @@
   },
   "doppelganger": {
     "name": "Doppelganger",
-    "gist": "Infiltrato mutaforma: Mutaforma, Lettura del pensiero, Sembianze inquietanti"
+    "gist": "Infiltrato mutaforma: Mutaforma, Lettura del pensiero, Sembianze inquietanti",
+    "lore": "Un mutaforma grigio che può copiare l'aspetto di chiunque e leggere i pensieri superficiali di chi gli sta vicino. I doppelganger sostituiscono le persone per rubare, spiare o uccidere. Chi all'improvviso si comporta in modo un po' strano potrebbe essere uno di loro."
   },
   "doppelganger.actions.multiattack": {
     "name": "Multiattacco",
@@ -1955,7 +2039,8 @@
   },
   "draft-horse": {
     "name": "Cavallo da tiro",
-    "gist": "Robusto cavallo da lavoro che scalcia forte con gli Zoccoli"
+    "gist": "Robusto cavallo da lavoro che scalcia forte con gli Zoccoli",
+    "lore": "Un cavallo grosso e forte allevato per tirare carri e aratri. È tranquillo, ma i suoi zoccoli colpiscono duro."
   },
   "draft-horse.actions.hooves": {
     "name": "Zoccoli",
@@ -1963,7 +2048,8 @@
   },
   "dragon-turtle": {
     "name": "Testuggine dragona",
-    "gist": "Enorme drago marino: Morsi di Fuoco, Coda che rende Prono, Soffio di vapore"
+    "gist": "Enorme drago marino: Morsi di Fuoco, Coda che rende Prono, Soffio di vapore",
+    "lore": "Una gigantesca creatura marina con la testa di drago sul corpo di un'enorme tartaruga, il cui guscio è grande come un'isola. Affonda le navi che si rifiutano di pagarle un tributo. Il suo soffio di vapore bollente può cuocere un intero equipaggio sul ponte."
   },
   "dragon-turtle.traits.amphibious": {
     "name": "Anfibio",
@@ -1987,7 +2073,8 @@
   },
   "dretch": {
     "name": "Dretch",
-    "gist": "Demone minore: Squarcio, e Nube fetida rende Avvelenati i vicini"
+    "gist": "Demone minore: Squarcio, e Nube fetida rende Avvelenati i vicini",
+    "lore": "Uno dei demoni più infimi dell'Abisso: una creatura panciuta e puzzolente che si muove in branco. I dretch sono deboli da soli, ma possono liberare una nube fetida che fa star male chi è vicino."
   },
   "dretch.actions.rend": {
     "name": "Squarcio",
@@ -1999,7 +2086,8 @@
   },
   "drider": {
     "name": "Drider",
-    "gist": "Drow dal corpo di ragno: Esplosione di veleno, Zampa anteriore, Magia della Regina Ragno"
+    "gist": "Drow dal corpo di ragno: Esplosione di veleno, Zampa anteriore, Magia della Regina Ragno",
+    "lore": "Un drow maledetto dalla Regina dei Ragni, con il busto di un elfo scuro su un corpo di ragno gigante. I drider vivono nel Sottosuolo, pieni di rancore. Si arrampicano sui muri, lanciano incantesimi e colpiscono con il veleno."
   },
   "drider.traits.spider-climb": {
     "name": "Movimenti del ragno",
@@ -2031,7 +2119,8 @@
   },
   "druid": {
     "name": "Druido",
-    "gist": "Incantatore della natura: Bastone di rampicanti, Bagliore verdeggiante, Incantesimi"
+    "gist": "Incantatore della natura: Bastone di rampicanti, Bagliore verdeggiante, Incantesimi",
+    "lore": "Un sacerdote della natura che protegge foreste e luoghi selvaggi da chi vorrebbe danneggiarli. I druidi possono avvinghiare i nemici con rampicanti, invocare il potere di piante e animali e combattere con un bastone."
   },
   "druid.actions.multiattack": {
     "name": "Multiattacco",
@@ -2051,7 +2140,8 @@
   },
   "dryad": {
     "name": "Driade",
-    "gist": "Spirito arboreo: Sferzata di rampicante, Esplosione di spine, Traslazione Arborea"
+    "gist": "Spirito arboreo: Sferzata di rampicante, Esplosione di spine, Traslazione Arborea",
+    "lore": "Uno spirito delle fate legato a un singolo albero, che appare come una figura aggraziata di legno e foglie. Le driadi affascinano i viaggiatori che si avvicinano al loro boschetto. Possono entrare in un albero e uscire da un altro, e sferzano con rampicanti e spine."
   },
   "dryad.traits.magic-resistance": {
     "name": "Resistenza alla magia",
@@ -2083,7 +2173,8 @@
   },
   "dust-mephit": {
     "name": "Mephit della polvere",
-    "gist": "Folletto elementale: Soffio accecante, Sonno ed Esplosione mortale alla morte"
+    "gist": "Folletto elementale: Soffio accecante, Sonno ed Esplosione mortale alla morte",
+    "lore": "Un piccolo e cupo folletto elementale fatto di polvere e aria secca, che si trova spesso in deserti o tombe. Acceca i nemici con uno sbuffo di sabbia e può addormentare le creature. Quando muore esplode in una nube soffocante."
   },
   "dust-mephit.traits.death-burst": {
     "name": "Esplosione mortale",
@@ -2103,7 +2194,8 @@
   },
   "eagle": {
     "name": "Aquila",
-    "gist": "Rapace veloce che piomba sulla preda con gli Speroni"
+    "gist": "Rapace veloce che piomba sulla preda con gli Speroni",
+    "lore": "Un grande rapace che nidifica su scogliere e alberi alti. Si getta in picchiata da grandi altezze per afferrare le prede con gli artigli."
   },
   "eagle.actions.talons": {
     "name": "Speroni",
@@ -2111,7 +2203,8 @@
   },
   "earth-elemental": {
     "name": "Elementale della terra",
-    "gist": "Roccia vivente: Scivolare nella terra, Mostro da assedio, Lancio di roccia che rende Prono"
+    "gist": "Roccia vivente: Scivolare nella terra, Mostro da assedio, Lancio di roccia che rende Prono",
+    "lore": "Un massiccio corpo di pietra viva evocato dal Piano Elementale della Terra. Scivola attraverso roccia e terreno come un pesce nell'acqua, e i suoi pugni spaccano mura e fortificazioni."
   },
   "earth-elemental.traits.earth-glide": {
     "name": "Scivolare nella terra",
@@ -2135,7 +2228,8 @@
   },
   "efreeti": {
     "name": "Efreeti",
-    "gist": "Genio del fuoco: Lama cocente, Scagliare fiamma a distanza, incantesimi e Desideri"
+    "gist": "Genio del fuoco: Lama cocente, Scagliare fiamma a distanza, incantesimi e Desideri",
+    "lore": "Un genio crudele e arrogante del Piano Elementale del Fuoco, che tiene schiavi in una città d'ottone. Gli efreeti combattono con lame ardenti e scagliano fuoco da lontano. Un efreeti vincolato può esaudire desideri, ma lo fa sempre di malavoglia."
   },
   "efreeti.traits.elemental-restoration": {
     "name": "Ristoro elementale",
@@ -2167,7 +2261,8 @@
   },
   "elephant": {
     "name": "Elefante",
-    "gist": "Bestia alla carica: Trafiggere rende Prono, poi Calpestare schiaccia"
+    "gist": "Bestia alla carica: Trafiggere rende Prono, poi Calpestare schiaccia",
+    "lore": "Un animale enorme e intelligente di savane e giungle, a volte addestrato per la guerra. Carica con le zanne e calpesta chiunque finisca a terra."
   },
   "elephant.actions.multiattack": {
     "name": "Multiattacco",
@@ -2183,7 +2278,8 @@
   },
   "elk": {
     "name": "Alce",
-    "gist": "Bestia che carica: lo Sfondamento dopo una rincorsa fa cadere Prono il bersaglio"
+    "gist": "Bestia che carica: lo Sfondamento dopo una rincorsa fa cadere Prono il bersaglio",
+    "lore": "Un grande cervide dalle ampie corna, diffuso nelle foreste del nord. Carica le minacce a testa bassa."
   },
   "elk.actions.ram": {
     "name": "Sfondamento",
@@ -2191,7 +2287,8 @@
   },
   "erinyes": {
     "name": "Erinni",
-    "gist": "Diavolo vendicatore: Spada inaridente Necrotica, Corda avvinghiante, Parata"
+    "gist": "Diavolo vendicatore: Spada inaridente Necrotica, Corda avvinghiante, Parata",
+    "lore": "Un diavolo alato che dà la caccia a spergiuri e traditori per conto dei signori dei Nove Inferi. Le erinni combattono con una spada che avvizzisce la carne e una corda che lega le prede. Sono duellanti abili e sanno deviare i colpi."
   },
   "erinyes.traits.diabolical-restoration": {
     "name": "Ristoro diabolico",
@@ -2223,7 +2320,8 @@
   },
   "ettercap": {
     "name": "Ettercap",
-    "gist": "Cacciatore con ragni: Filo di ragnatela rende Trattenuti, Riavvolgere trascina la preda"
+    "gist": "Cacciatore con ragni: Filo di ragnatela rende Trattenuti, Riavvolgere trascina la preda",
+    "lore": "Un umanoide gracile e simile a un ragno, che vive in foreste oscure con ragni giganti come animali da compagnia. Tende ragnatele sui sentieri per intrappolare i viaggiatori, poi li tira a sé per morderli."
   },
   "ettercap.traits.spider-climb": {
     "name": "Movimenti del ragno",
@@ -2255,7 +2353,8 @@
   },
   "ettin": {
     "name": "Ettin",
-    "gist": "Gigante a due teste: Ascia da battaglia rende Prono, Mazza chiodata ostacola"
+    "gist": "Gigante a due teste: Ascia da battaglia rende Prono, Mazza chiodata ostacola",
+    "lore": "Un gigante sudicio a due teste che litigano di continuo tra loro. Poiché una testa è sempre sveglia, è molto difficile sorprenderlo. Combatte con un'arma in ciascuna mano."
   },
   "ettin.actions.multiattack": {
     "name": "Multiattacco",
@@ -2271,7 +2370,8 @@
   },
   "fire-elemental": {
     "name": "Elementale del fuoco",
-    "gist": "Fiamma vivente: Aura di fuoco, Forma di fuoco tra i nemici, Bruciatura che incendia"
+    "gist": "Fiamma vivente: Aura di fuoco, Forma di fuoco tra i nemici, Bruciatura che incendia",
+    "lore": "Una fiamma vivente evocata dal Piano Elementale del Fuoco, che guizza con una vaga forma umana. Incendia tutto ciò che tocca e può attraversare la folla lasciandola in fiamme. L'acqua lo danneggia."
   },
   "fire-elemental.traits.fire-aura": {
     "name": "Aura di fuoco",
@@ -2299,7 +2399,8 @@
   },
   "fire-giant": {
     "name": "Gigante del fuoco",
-    "gist": "Gigante della forgia: Spada di fiamme, Lancio di martello che respinge i nemici"
+    "gist": "Gigante della forgia: Spada di fiamme, Lancio di martello che respinge i nemici",
+    "lore": "Un gigante massiccio dalla pelle scura come il carbone e la barba fiammeggiante, maestro fabbro e soldato. I giganti del fuoco vivono in fortezze vulcaniche e apprezzano l'artigianato e la disciplina militare. Le loro spade ardono e i loro martelli lanciati respingono i nemici."
   },
   "fire-giant.actions.multiattack": {
     "name": "Multiattacco",
@@ -2315,7 +2416,8 @@
   },
   "flesh-golem": {
     "name": "Golem di carne",
-    "gist": "Costrutto di carne cucita: Assorbimento del fulmine, Avversione al fuoco, Berserk"
+    "gist": "Costrutto di carne cucita: Assorbimento del fulmine, Avversione al fuoco, Berserk",
+    "lore": "Un corpo cucito con parti di cadaveri e riportato in vita con il fulmine. Obbedisce al suo creatore, ma può andare su tutte le furie quando è ferito. Il fuoco lo turba, e il fulmine lo rende solo più forte."
   },
   "flesh-golem.traits.aversion-to-fire": {
     "name": "Avversione al fuoco",
@@ -2347,7 +2449,8 @@
   },
   "flying-snake": {
     "name": "Serpente volante",
-    "gist": "Serpente alato: colpisce con Volo sfuggente e un Morso velenoso"
+    "gist": "Serpente alato: colpisce con Volo sfuggente e un Morso velenoso",
+    "lore": "Un piccolo serpente dai colori vivaci con ali piumate, diffuso nelle giungle. Si avventa, morde con il veleno e vola via. Alcuni maghi li tengono come messaggeri."
   },
   "flying-snake.traits.flyby": {
     "name": "Volo sfuggente",
@@ -2359,7 +2462,8 @@
   },
   "frog": {
     "name": "Rana",
-    "gist": "Saltatrice anfibia: Balzo da fermo e un Morso minuscolo"
+    "gist": "Saltatrice anfibia: Balzo da fermo e un Morso minuscolo",
+    "lore": "Un piccolo anfibio che vive vicino a stagni e ruscelli. Salta molto lontano per la sua taglia."
   },
   "frog.traits.amphibious": {
     "name": "Anfibio",
@@ -2375,7 +2479,8 @@
   },
   "frost-giant": {
     "name": "Gigante del gelo",
-    "gist": "Gigante predone: Ascia del gelo, Grande arco, Grido di battaglia che dà Punti Ferita"
+    "gist": "Gigante predone: Ascia del gelo, Grande arco, Grido di battaglia che dà Punti Ferita",
+    "lore": "Un enorme predone dalla pelle pallida delle terre ghiacciate, che stima la forza e la gloria in battaglia. I giganti del gelo attaccano le città costiere con asce e archi enormi. Il loro grido di guerra riempie di coraggio gli alleati."
   },
   "frost-giant.actions.multiattack": {
     "name": "Multiattacco",
@@ -2395,7 +2500,8 @@
   },
   "gargoyle": {
     "name": "Gargoyle",
-    "gist": "Statua vivente: due attacchi di Artiglio e Volo sfuggente, sembra pietra"
+    "gist": "Statua vivente: due attacchi di Artiglio e Volo sfuggente, sembra pietra",
+    "lore": "Una creatura alata di pietra viva che si appollaia sugli edifici e sembra proprio una statua scolpita. È crudele e paziente e aspetta per ore prima di piombare sui passanti. Il veleno non ha alcun effetto su di lei."
   },
   "gargoyle.traits.flyby": {
     "name": "Volo sfuggente",
@@ -2432,7 +2538,8 @@
   },
   "ghast": {
     "name": "Ghast",
-    "gist": "Ghoul superiore: Fetore rende Avvelenati, Artiglio rende Paralizzati, Morso Necrotico"
+    "gist": "Ghoul superiore: Fetore rende Avvelenati, Artiglio rende Paralizzati, Morso Necrotico",
+    "lore": "Un ghoul diventato più forte e più famelico, che spesso guida un branco di ghoul minori tra cripte e cimiteri. Puzza tanto che chi gli sta vicino ha conati di vomito. I suoi artigli possono paralizzare i vivi, e il suo morso porta il gelo della tomba."
   },
   "ghast.traits.stench": {
     "name": "Fetore",
@@ -2448,7 +2555,8 @@
   },
   "ghost": {
     "name": "Fantasma",
-    "gist": "Non morto incorporeo: Volto terrificante, Tocco inaridente, Possessione"
+    "gist": "Non morto incorporeo: Volto terrificante, Tocco inaridente, Possessione",
+    "lore": "Lo spirito inquieto di qualcuno morto con una questione in sospeso, legato al luogo dove visse o morì. Un fantasma può attraversare i muri e impossessarsi di un corpo vivo, e il suo volto orribile può paralizzare di paura chi lo guarda. Aiutarlo a finire il suo compito può dargli pace."
   },
   "ghost.traits.ethereal-sight": {
     "name": "Vista eterea",
@@ -2480,7 +2588,8 @@
   },
   "ghoul": {
     "name": "Ghoul",
-    "gist": "Non morto mangiacadaveri: Morso Necrotico e un Artiglio che lascia le vittime Paralizzate"
+    "gist": "Non morto mangiacadaveri: Morso Necrotico e un Artiglio che lascia le vittime Paralizzate",
+    "lore": "Un non morto affamato della carne dei morti e dei vivi. I ghoul infestano cimiteri e campi di battaglia in branchi. I loro artigli possono paralizzare, lasciando le vittime indifese mentre il branco si nutre."
   },
   "ghoul.actions.multiattack": {
     "name": "Multiattacco",
@@ -2496,7 +2605,8 @@
   },
   "giant-ape": {
     "name": "Gorilla gigante",
-    "gist": "Scimmia colossale: Pugni devastanti, Lancio di massi, Balzo"
+    "gist": "Scimmia colossale: Pugni devastanti, Lancio di massi, Balzo",
+    "lore": "Un gorilla alto come una casa, signore indiscusso della sua giungla. Schiaccia i nemici con i pugni e scaglia macigni contro chi resta fuori portata."
   },
   "giant-ape.actions.multiattack": {
     "name": "Multiattacco",
@@ -2516,7 +2626,8 @@
   },
   "giant-badger": {
     "name": "Tasso gigante",
-    "gist": "Bestia scavatrice con un robusto Morso Perforante"
+    "gist": "Bestia scavatrice con un robusto Morso Perforante",
+    "lore": "Un tasso grande come un cane di grossa taglia, con un carattere all'altezza. Scava in fretta e combatte con ferocia quando la sua tana è minacciata."
   },
   "giant-badger.actions.bite": {
     "name": "Morso",
@@ -2524,7 +2635,8 @@
   },
   "giant-bat": {
     "name": "Pipistrello gigante",
-    "gist": "Bestia notturna dal volo rapido che piomba sulle prede con il Morso"
+    "gist": "Bestia notturna dal volo rapido che piomba sulle prede con il Morso",
+    "lore": "Un pipistrello con ali larghe quanto un carro, che vola tra le caverne e nei cieli notturni. Alcuni popoli sotterranei li usano come cavalcature."
   },
   "giant-bat.actions.bite": {
     "name": "Morso",
@@ -2532,7 +2644,8 @@
   },
   "giant-boar": {
     "name": "Cinghiale gigante",
-    "gist": "Bestia alla carica: Trafiggere fa cadere Proni, Furia sanguinante dà Vantaggio"
+    "gist": "Bestia alla carica: Trafiggere fa cadere Proni, Furia sanguinante dà Vantaggio",
+    "lore": "Un cinghiale grande come un toro, con zanne simili a lance. Carica per atterrare i nemici e continua a lottare con furia anche quando è ferito."
   },
   "giant-boar.traits.bloodied-fury": {
     "name": "Furia sanguinante",
@@ -2544,7 +2657,8 @@
   },
   "giant-centipede": {
     "name": "Millepiedi gigante",
-    "gist": "Insetto rampicante il cui Morso lascia la preda Avvelenata"
+    "gist": "Insetto rampicante il cui Morso lascia la preda Avvelenata",
+    "lore": "Un millepiedi lungo quanto una persona, che vive sotto le rocce e in grotte umide. Il suo morso inietta un veleno che lascia la preda stordita e nauseata."
   },
   "giant-centipede.actions.bite": {
     "name": "Morso",
@@ -2552,7 +2666,8 @@
   },
   "giant-constrictor-snake": {
     "name": "Serpente stritolatore gigante",
-    "gist": "Serpente enorme: Stritolare lascia la preda Afferrata e Trattenuta, Morso a lunga portata"
+    "gist": "Serpente enorme: Stritolare lascia la preda Afferrata e Trattenuta, Morso a lunga portata",
+    "lore": "Un serpente enorme capace di inghiottire una mucca, in agguato in giungle e paludi. Si avvolge attorno alla preda e la stritola, e può mordere da lontano."
   },
   "giant-constrictor-snake.actions.multiattack": {
     "name": "Multiattacco",
@@ -2568,7 +2683,8 @@
   },
   "giant-crab": {
     "name": "Granchio gigante",
-    "gist": "Crostaceo anfibio il cui Artiglio lascia la preda Afferrata"
+    "gist": "Crostaceo anfibio il cui Artiglio lascia la preda Afferrata",
+    "lore": "Un granchio grande come un cavallo che si nasconde sulle spiagge e in acque basse. Afferra la preda con una chela possente."
   },
   "giant-crab.traits.amphibious": {
     "name": "Anfibio",
@@ -2580,7 +2696,8 @@
   },
   "giant-crocodile": {
     "name": "Coccodrillo gigante",
-    "gist": "Rettile da agguato: Morso che lascia Afferrato, Coda che rende Prono"
+    "gist": "Rettile da agguato: Morso che lascia Afferrato, Coda che rende Prono",
+    "lore": "Un coccodrillo abbastanza grande da trascinare sott'acqua una barca, signore di grandi fiumi e paludi. Afferra la preda tra le fauci e spazza via gli altri con la coda."
   },
   "giant-crocodile.traits.hold-breath": {
     "name": "Apnea",
@@ -2600,7 +2717,8 @@
   },
   "giant-eagle": {
     "name": "Aquila gigante",
-    "gist": "Nobile uccello celestiale: due attacchi di Squarcio con danni Radiosi"
+    "gist": "Nobile uccello celestiale: due attacchi di Squarcio con danni Radiosi",
+    "lore": "Un'aquila enorme e saggia che parla con i suoi simili e serve la causa del bene. Le aquile giganti a volte portano gli eroi sul dorso. I loro artigli colpiscono con una luce sacra."
   },
   "giant-eagle.actions.multiattack": {
     "name": "Multiattacco",
@@ -2612,7 +2730,8 @@
   },
   "giant-elk": {
     "name": "Alce gigante",
-    "gist": "Alce celestiale: Sfondamento in carica con danni Radiosi che fa cadere Proni"
+    "gist": "Alce celestiale: Sfondamento in carica con danni Radiosi che fa cadere Proni",
+    "lore": "Un alce maestoso di grandi dimensioni, che si dice benedetto dagli dèi della natura. Raramente lascia avvicinare i cacciatori, e la sua carica brilla di potere radioso."
   },
   "giant-elk.actions.ram": {
     "name": "Sfondamento",
@@ -2620,7 +2739,8 @@
   },
   "giant-fire-beetle": {
     "name": "Scarabeo di fuoco gigante",
-    "gist": "Scarabeo luminoso usato come lampada; il suo Morso infligge danni da Fuoco"
+    "gist": "Scarabeo luminoso usato come lampada; il suo Morso infligge danni da Fuoco",
+    "lore": "Uno scarabeo grande come un cane con due ghiandole che emettono una luce costante. Minatori ed esploratori conservano le ghiandole, che brillano per giorni dopo la morte dello scarabeo."
   },
   "giant-fire-beetle.traits.illumination": {
     "name": "Illuminazione",
@@ -2632,7 +2752,8 @@
   },
   "giant-frog": {
     "name": "Rana gigante",
-    "gist": "Saltatore anfibio: Morso che lascia Afferrati, poi Inghiottire le prede piccole"
+    "gist": "Saltatore anfibio: Morso che lascia Afferrati, poi Inghiottire le prede piccole",
+    "lore": "Una rana grande come un cane che si nasconde in paludi e stagni. Afferra la preda con la bocca appiccicosa e può inghiottire intere le piccole creature."
   },
   "giant-frog.traits.amphibious": {
     "name": "Anfibio",
@@ -2652,7 +2773,8 @@
   },
   "giant-goat": {
     "name": "Capra gigante",
-    "gist": "Scalatore agile: lo Sfondamento in carica fa cadere Proni i nemici"
+    "gist": "Scalatore agile: lo Sfondamento in carica fa cadere Proni i nemici",
+    "lore": "Una capra grande come un pony, a suo agio sui ripidi pendii di montagna. I popoli montani la usano come cavalcatura. Carica a corna basse."
   },
   "giant-goat.actions.ram": {
     "name": "Sfondamento",
@@ -2660,7 +2782,8 @@
   },
   "giant-hyena": {
     "name": "Iena gigante",
-    "gist": "Bestia spazzina: con Furia scatta e morde di nuovo le prede già Sanguinanti"
+    "gist": "Bestia spazzina: con Furia scatta e morde di nuovo le prede già Sanguinanti",
+    "lore": "Una grossa iena che vaga in branco per pianure e calanchi. Quando abbatte una vittima, si avventa subito sulla successiva."
   },
   "giant-hyena.actions.bite": {
     "name": "Morso",
@@ -2672,7 +2795,8 @@
   },
   "giant-lizard": {
     "name": "Lucertola gigante",
-    "gist": "Rettile che corre sui muri: Movimenti del ragno e un Morso robusto"
+    "gist": "Rettile che corre sui muri: Movimenti del ragno e un Morso robusto",
+    "lore": "Una lucertola grande come un cavallo, capace di aderire a pareti e soffitti. I popoli sotterranei la usano come cavalcatura e bestia da soma."
   },
   "giant-lizard.traits.spider-climb": {
     "name": "Movimenti del ragno",
@@ -2684,7 +2808,8 @@
   },
   "giant-octopus": {
     "name": "Piovra gigante",
-    "gist": "Predatore marino: Tentacoli che rendono Afferrati, Nube di inchiostro per fuggire"
+    "gist": "Predatore marino: Tentacoli che rendono Afferrati, Nube di inchiostro per fuggire",
+    "lore": "Una grossa piovra che si nasconde tra scogliere e relitti. Avvolge la preda con i tentacoli e spruzza una nube d'inchiostro per fuggire."
   },
   "giant-octopus.traits.water-breathing": {
     "name": "Respirare sott'acqua",
@@ -2700,7 +2825,8 @@
   },
   "giant-owl": {
     "name": "Gufo gigante",
-    "gist": "Volatile celestiale: colpi di Speroni con Volo sfuggente e qualche Incantesimo"
+    "gist": "Volatile celestiale: colpi di Speroni con Volo sfuggente e qualche Incantesimo",
+    "lore": "Un gufo saggio grande come una persona, custode dei segreti della foresta, che parla con chi gode della sua fiducia. Vola in silenzio assoluto e conosce qualche piccolo incantesimo di divinazione."
   },
   "giant-owl.traits.flyby": {
     "name": "Volo sfuggente",
@@ -2716,7 +2842,8 @@
   },
   "giant-rat": {
     "name": "Topo gigante",
-    "gist": "Roditore enorme che assale in gruppo con Tattiche del branco e Morso"
+    "gist": "Roditore enorme che assale in gruppo con Tattiche del branco e Morso",
+    "lore": "Un ratto grande come un cagnolino, che brulica nelle fogne e tra le rovine. I topi giganti attaccano in branco e sono più audaci quando sono in tanti."
   },
   "giant-rat.traits.pack-tactics": {
     "name": "Tattiche del branco",
@@ -2728,7 +2855,8 @@
   },
   "giant-scorpion": {
     "name": "Scorpione gigante",
-    "gist": "Aracnide che rende Afferrato con l'Artiglio e colpisce col Pungiglione velenoso"
+    "gist": "Aracnide che rende Afferrato con l'Artiglio e colpisce col Pungiglione velenoso",
+    "lore": "Uno scorpione grande come un carro, che caccia in deserti e grotte. Afferra la preda con le chele e poi la trafigge con un pungiglione velenoso."
   },
   "giant-scorpion.actions.multiattack": {
     "name": "Multiattacco",
@@ -2744,7 +2872,8 @@
   },
   "giant-seahorse": {
     "name": "Cavalluccio marino gigante",
-    "gist": "Cavalcatura subacquea: Sfondamento in carica e Scatto acquatico per sganciarsi"
+    "gist": "Cavalcatura subacquea: Sfondamento in carica e Scatto acquatico per sganciarsi",
+    "lore": "Un cavalluccio marino grande come un cavallo, cavalcato dai tritoni e da altri popoli del mare. Colpisce i nemici di testa e sfreccia via nell'acqua."
   },
   "giant-seahorse.traits.water-breathing": {
     "name": "Respirare sott'acqua",
@@ -2760,7 +2889,8 @@
   },
   "giant-shark": {
     "name": "Squalo gigante",
-    "gist": "Predatore oceanico: i suoi Morsi hanno Vantaggio contro le prede ferite"
+    "gist": "Predatore oceanico: i suoi Morsi hanno Vantaggio contro le prede ferite",
+    "lore": "Uno squalo lungo quanto una nave, che vaga in mare aperto. L'odore del sangue lo manda in frenesia, e punta per primi i feriti."
   },
   "giant-shark.traits.water-breathing": {
     "name": "Respirare sott'acqua",
@@ -2776,7 +2906,8 @@
   },
   "giant-spider": {
     "name": "Ragno gigante",
-    "gist": "Predatore in agguato: Ragnatela rende Trattenuti, Morso di Veleno, Movimenti del ragno"
+    "gist": "Predatore in agguato: Ragnatela rende Trattenuti, Morso di Veleno, Movimenti del ragno",
+    "lore": "Un ragno grande come un cavallo che tesse enormi ragnatele in foreste, grotte e rovine. Avverte ogni tocco sulla tela e accorre ad avvolgere la preda. Il suo morso è velenoso."
   },
   "giant-spider.traits.spider-climb": {
     "name": "Movimenti del ragno",
@@ -2796,7 +2927,8 @@
   },
   "giant-toad": {
     "name": "Rospo gigante",
-    "gist": "Anfibio saltatore: Morso di Veleno che afferra, Inghiottire rende Accecati e Trattenuti"
+    "gist": "Anfibio saltatore: Morso di Veleno che afferra, Inghiottire rende Accecati e Trattenuti",
+    "lore": "Un rospo grande come un pony che vive in paludi e grotte umide. Afferra la preda con un morso velenoso e può inghiottirla intera, imprigionandola nel ventre."
   },
   "giant-toad.traits.amphibious": {
     "name": "Anfibio",
@@ -2816,7 +2948,8 @@
   },
   "giant-venomous-snake": {
     "name": "Serpente velenoso gigante",
-    "gist": "Serpente dalla lunga portata il cui Morso infligge anche danni da Veleno"
+    "gist": "Serpente dalla lunga portata il cui Morso infligge anche danni da Veleno",
+    "lore": "Un serpente più lungo di una persona, con un veleno potente. Si nasconde nell'erba alta e tra le rovine e colpisce prima che la preda possa reagire."
   },
   "giant-venomous-snake.actions.bite": {
     "name": "Morso",
@@ -2824,7 +2957,8 @@
   },
   "giant-vulture": {
     "name": "Avvoltoio gigante",
-    "gist": "Uccello necrofago: Tattiche del branco e Cavare che lascia la preda Avvelenata"
+    "gist": "Uccello necrofago: Tattiche del branco e Cavare che lascia la preda Avvelenata",
+    "lore": "Un avvoltoio grande e astuto che segue i viaggiatori aspettando che si indeboliscano. Gli stormi attaccano insieme, dilaniando le prede ferite."
   },
   "giant-vulture.traits.pack-tactics": {
     "name": "Tattiche del branco",
@@ -2836,7 +2970,8 @@
   },
   "giant-wasp": {
     "name": "Vespa gigante",
-    "gist": "Insetto volante con Pungiglione velenoso e attacchi mordi e fuggi con Volo sfuggente"
+    "gist": "Insetto volante con Pungiglione velenoso e attacchi mordi e fuggi con Volo sfuggente",
+    "lore": "Una vespa grande come un cane che costruisce nidi di carta nelle foreste. Punge con il veleno e vola via prima che i nemici possano reagire."
   },
   "giant-wasp.traits.flyby": {
     "name": "Volo sfuggente",
@@ -2848,7 +2983,8 @@
   },
   "giant-weasel": {
     "name": "Faina gigante",
-    "gist": "Predatore agile e arrampicatore con un Morso potente"
+    "gist": "Predatore agile e arrampicatore con un Morso potente",
+    "lore": "Una faina grande come un lupo, rapida e assetata di sangue. Si infila in passaggi stretti e si arrampica bene."
   },
   "giant-weasel.actions.bite": {
     "name": "Morso",
@@ -2856,7 +2992,8 @@
   },
   "giant-wolf-spider": {
     "name": "Ragno lupo gigante",
-    "gist": "Cacciatore che corre sui muri: Morso con Veleno e Movimenti del ragno"
+    "gist": "Cacciatore che corre sui muri: Morso con Veleno e Movimenti del ragno",
+    "lore": "Un grosso ragno cacciatore che non tesse ragnatele ma insegue la preda di corsa, anche lungo le pareti. Il suo morso è velenoso."
   },
   "giant-wolf-spider.traits.spider-climb": {
     "name": "Movimenti del ragno",
@@ -2868,7 +3005,8 @@
   },
   "gibbering-mouther": {
     "name": "Fauce gorgogliante",
-    "gist": "Ammasso di bocche: Gorgogliare folle, Sputo accecante, il Morso fa cadere Proni"
+    "gist": "Ammasso di bocche: Gorgogliare folle, Sputo accecante, il Morso fa cadere Proni",
+    "lore": "Una massa informe di occhi e bocche che farfugliano senza sosta, facendo impazzire chi ascolta. Trasforma il terreno intorno in una melma molle e appiccicosa. Può sputare una bava accecante e mordere i nemici fino a gettarli a terra."
   },
   "gibbering-mouther.traits.aberrant-ground": {
     "name": "Terreno aberrante",
@@ -2888,7 +3026,8 @@
   },
   "glabrezu": {
     "name": "Glabrezu",
-    "gist": "Demone dalle tenaglie: Tenaglie che afferrano, Pugno su chi è Afferrato, incantesimi"
+    "gist": "Demone dalle tenaglie: Tenaglie che afferrano, Pugno su chi è Afferrato, incantesimi",
+    "lore": "Un demone torreggiante dell'Abisso con chele al posto delle braccia, che tenta i mortali con potere e ricchezze. Preferisce corrompere piuttosto che uccidere, ma in battaglia afferra i nemici con le chele e li percuote con i pugni più piccoli."
   },
   "glabrezu.traits.demonic-restoration": {
     "name": "Ristoro demoniaco",
@@ -2916,7 +3055,8 @@
   },
   "gladiator": {
     "name": "Gladiatore",
-    "gist": "Campione dell'arena: tre attacchi di Lancia, Scudo da sfondamento, Parata"
+    "gist": "Campione dell'arena: tre attacchi di Lancia, Scudo da sfondamento, Parata",
+    "lore": "Un combattente addestrato che lotta nell'arena per la folla e per denaro. I gladiatori sono temprati da molti duelli: colpiscono rapidi con lancia e scudo e sanno deviare i colpi."
   },
   "gladiator.actions.multiattack": {
     "name": "Multiattacco",
@@ -2936,7 +3076,8 @@
   },
   "gnoll-warrior": {
     "name": "Gnoll guerriero",
-    "gist": "Predone immondo: Squarcio, Arco d'ossa e Furia contro i nemici Sanguinanti"
+    "gist": "Predone immondo: Squarcio, Arco d'ossa e Furia contro i nemici Sanguinanti",
+    "lore": "Un predone con la testa di iena spinto da una fame demoniaca di distruzione. Gli gnoll vagano in branchi, bruciando villaggi e non lasciando nulla dietro di sé. Quando uno gnoll abbatte un nemico, si scaglia subito sul successivo."
   },
   "gnoll-warrior.actions.rend": {
     "name": "Squarcio",
@@ -2952,7 +3093,8 @@
   },
   "goat": {
     "name": "Capra",
-    "gist": "Arrampicatrice dal passo sicuro: lo Sfondamento in carica colpisce più forte"
+    "gist": "Arrampicatrice dal passo sicuro: lo Sfondamento in carica colpisce più forte",
+    "lore": "Un animale da fattoria o di montagna dal passo sicuro, che si arrampica con facilità sui pendii rocciosi. Abbassa la testa e carica con le corna quando si sente minacciato."
   },
   "goat.actions.ram": {
     "name": "Sfondamento",
@@ -2960,7 +3102,8 @@
   },
   "goblin-boss": {
     "name": "Goblin capo",
-    "gist": "Capo goblin: danni extra con Vantaggio, Fuga agile, Sviare attacco su un alleato"
+    "gist": "Capo goblin: danni extra con Vantaggio, Fuga agile, Sviare attacco su un alleato",
+    "lore": "Un goblin che comanda una tribù con l'astuzia e la prepotenza. Si nasconde dietro i suoi tirapiedi e li spinge sulla traiettoria dei colpi quando viene attaccato."
   },
   "goblin-boss.actions.multiattack": {
     "name": "Multiattacco",
@@ -2984,7 +3127,8 @@
   },
   "goblin-minion": {
     "name": "Goblin tirapiedi",
-    "gist": "Goblin furtivo che lancia il Pugnale e poi usa Fuga agile"
+    "gist": "Goblin furtivo che lancia il Pugnale e poi usa Fuga agile",
+    "lore": "Un piccolo goblin codardo all'ultimo gradino della tribù. Lancia un pugnale da dietro un riparo, poi scappa via."
   },
   "goblin-minion.actions.dagger": {
     "name": "Pugnale",
@@ -2996,7 +3140,8 @@
   },
   "goblin-warrior": {
     "name": "Goblin guerriero",
-    "gist": "Schermagliatore subdolo: Fuga agile e danni extra quando attacca con Vantaggio"
+    "gist": "Schermagliatore subdolo: Fuga agile e danni extra quando attacca con Vantaggio",
+    "lore": "Un piccolo predone subdolo che vive in grotte e rovine con la sua tribù. I goblin adorano le imboscate e i trucchi sleali: colpiscono da nascosti e si dileguano prima che i nemici possano reagire."
   },
   "goblin-warrior.actions.scimitar": {
     "name": "Scimitarra",
@@ -3012,7 +3157,8 @@
   },
   "gold-dragon-wyrmling": {
     "name": "Drago d'oro cucciolo",
-    "gist": "Giovane drago: Soffio di fuoco e Soffio indebolente a cono"
+    "gist": "Giovane drago: Soffio di fuoco e Soffio indebolente a cono",
+    "lore": "Un giovane drago d'oro, già calmo e riflessivo, che si nasconde vicino a un lago o a una cascata e studia il mondo. Soffia fuoco o un gas che prosciuga la forza dei nemici."
   },
   "gold-dragon-wyrmling.traits.amphibious": {
     "name": "Anfibio",
@@ -3036,7 +3182,8 @@
   },
   "gorgon": {
     "name": "Gorgone",
-    "gist": "Costrutto taurino: Trafiggere in carica, Soffio pietrificante, Calpestare chi è Prono"
+    "gist": "Costrutto taurino: Trafiggere in carica, Soffio pietrificante, Calpestare chi è Prono",
+    "lore": "Un costrutto simile a un toro coperto di placche di ferro, a guardia di rovine e terre selvagge. Il suo soffio trasforma le creature in pietra, e calpesta chiunque cada davanti alla sua carica."
   },
   "gorgon.actions.gore": {
     "name": "Trafiggere",
@@ -3052,7 +3199,8 @@
   },
   "gray-ooze": {
     "name": "Melma grigia",
-    "gist": "Melma acida: Forma corrosiva rovina le armi, lo Pseudopode corrode l'armatura"
+    "gist": "Melma acida: Forma corrosiva rovina le armi, lo Pseudopode corrode l'armatura",
+    "lore": "Una pozza di melma grigia che sembra pietra bagnata. Corrode il metallo: le armi che la colpiscono si rovinano e le armature che tocca vengono distrutte."
   },
   "gray-ooze.traits.amorphous": {
     "name": "Amorfo",
@@ -3068,7 +3216,8 @@
   },
   "green-dragon-wyrmling": {
     "name": "Drago verde cucciolo",
-    "gist": "Giovane drago della foresta: due Squarci con Veleno e un cono di Soffio di veleno"
+    "gist": "Giovane drago della foresta: due Squarci con Veleno e un cono di Soffio di veleno",
+    "lore": "Un giovane drago verde che si nasconde nella foresta fitta e si diverte già a mentire ai visitatori. Morde e graffia con forza velenosa e soffia una piccola nube di gas tossico."
   },
   "green-dragon-wyrmling.traits.amphibious": {
     "name": "Anfibio",
@@ -3088,7 +3237,8 @@
   },
   "green-hag": {
     "name": "Megera verde",
-    "gist": "Fata ingannatrice: Imitare, incantesimi illusori, Artigli velenosi, Magia della congrega"
+    "gist": "Fata ingannatrice: Imitare, incantesimi illusori, Artigli velenosi, Magia della congrega",
+    "lore": "Una crudele vecchia fatata che infesta paludi e foreste e dà la caccia ai viaggiatori. Sa imitare le voci e usare illusioni per attirare le vittime. Le megere si uniscono spesso in congreghe di tre che condividono una potente magia."
   },
   "green-hag.traits.amphibious": {
     "name": "Anfibio",
@@ -3116,7 +3266,8 @@
   },
   "grick": {
     "name": "Grick",
-    "gist": "Predatore delle caverne: i Tentacoli lasciano la preda Afferrata, poi colpisce col Becco"
+    "gist": "Predatore delle caverne: i Tentacoli lasciano la preda Afferrata, poi colpisce col Becco",
+    "lore": "Una creatura simile a un verme con un becco circondato da quattro tentacoli, che si nasconde nelle caverne. La sua pelle si confonde con la pietra, e aspetta che la preda si avvicini, la afferra con i tentacoli e la colpisce con il becco."
   },
   "grick.actions.multiattack": {
     "name": "Multiattacco",
@@ -3132,7 +3283,8 @@
   },
   "griffon": {
     "name": "Grifone",
-    "gist": "Feroce cacciatore alato: due attacchi di Squarcio che possono lasciare la preda Afferrata"
+    "gist": "Feroce cacciatore alato: due attacchi di Squarcio che possono lasciare la preda Afferrata",
+    "lore": "Una bestia volante con testa e ali d'aquila sul corpo di un leone. I grifoni nidificano su alte scogliere e adorano la carne di cavallo. I piccoli catturati possono essere addestrati come cavalcature."
   },
   "griffon.actions.multiattack": {
     "name": "Multiattacco",
@@ -3144,7 +3296,8 @@
   },
   "grimlock": {
     "name": "Grimlock",
-    "gist": "Rampicante cieco del sottosuolo: il Randello d'ossa infligge anche danni Psichici"
+    "gist": "Rampicante cieco del sottosuolo: il Randello d'ossa infligge anche danni Psichici",
+    "lore": "Un umanoide cieco dalla pelle grigia del Sottosuolo, che caccia con l'olfatto e l'udito. I grimlock si arrampicano bene e tendono agguati agli intrusi in gallerie buie. Le loro mazze d'osso trasmettono uno shock psichico."
   },
   "grimlock.actions.bone-cudgel": {
     "name": "Randello d'ossa",
@@ -3152,7 +3305,8 @@
   },
   "guard": {
     "name": "Guardia",
-    "gist": "Soldato di ronda con una Lancia da mischia o da lancio"
+    "gist": "Soldato di ronda con una Lancia da mischia o da lancio",
+    "lore": "Un soldato di guardia a una porta, a delle mura o alla casa di un nobile. Le guardie combattono con una lancia e chiamano aiuto quando iniziano i guai."
   },
   "guard.actions.spear": {
     "name": "Lancia",
@@ -3160,7 +3314,8 @@
   },
   "guard-captain": {
     "name": "Capitano delle guardie",
-    "gist": "Ufficiale esperto delle guardie con Spada lunga e Giavellotto"
+    "gist": "Ufficiale esperto delle guardie con Spada lunga e Giavellotto",
+    "lore": "Un ufficiale esperto che comanda la guardia cittadina o la guarnigione di un castello. I capitani sono abili con spada e giavellotto e tengono in riga i loro soldati."
   },
   "guard-captain.actions.multiattack": {
     "name": "Multiattacco",
@@ -3176,7 +3331,8 @@
   },
   "guardian-naga": {
     "name": "Naga guardiana",
-    "gist": "Serpente guardiano celeste: Morso con Veleno, Sputo velenoso e incantesimi"
+    "gist": "Serpente guardiano celeste: Morso con Veleno, Sputo velenoso e incantesimi",
+    "lore": "Un serpente saggio dal volto simile a quello umano, posto dagli dèi a guardia di luoghi e reliquie sacre. Avverte gli intrusi prima di attaccare. Lancia incantesimi divini e sputa veleno, e se ucciso torna in vita con il tempo."
   },
   "guardian-naga.traits.celestial-restoration": {
     "name": "Ristoro celestiale",
@@ -3200,7 +3356,8 @@
   },
   "half-dragon": {
     "name": "Mezzodrago",
-    "gist": "Guerriero draconico: Artigli elementali, cono di Soffio del drago, Balzo"
+    "gist": "Guerriero draconico: Artigli elementali, cono di Soffio del drago, Balzo",
+    "lore": "Una creatura con un drago da qualche parte nella sua stirpe, coperta di scaglie e con tratti draconici. I mezzodraghi sono spesso guerrieri orgogliosi. I loro artigli e il loro soffio portano l'elemento del loro antenato drago."
   },
   "half-dragon.traits.draconic-origin": {
     "name": "Origine draconica",
@@ -3224,7 +3381,8 @@
   },
   "harpy": {
     "name": "Arpia",
-    "gist": "Tentatrice alata: il Canto seducente rende Affascinati gli ascoltatori e li attira a sé"
+    "gist": "Tentatrice alata: il Canto seducente rende Affascinati gli ascoltatori e li attira a sé",
+    "lore": "Una creatura crudele con il busto di donna e le ali e le zampe di un avvoltoio. Le arpie cantano una dolce melodia che attira gli ascoltatori verso di loro, spesso giù da una scogliera o in una trappola, prima di attaccare."
   },
   "harpy.actions.claw": {
     "name": "Artiglio",
@@ -3236,7 +3394,8 @@
   },
   "hawk": {
     "name": "Falco",
-    "gist": "Uccello da caccia veloce che colpisce con gli Speroni"
+    "gist": "Uccello da caccia veloce che colpisce con gli Speroni",
+    "lore": "Un piccolo rapace dalla vista acuta. Caccia piccoli animali ed è spesso addestrato dai falconieri."
   },
   "hawk.actions.talons": {
     "name": "Speroni",
@@ -3244,7 +3403,8 @@
   },
   "hell-hound": {
     "name": "Segugio infernale",
-    "gist": "Segugio immondo: Soffio di fuoco, Morso infuocato, Tattiche del branco"
+    "gist": "Segugio immondo: Soffio di fuoco, Morso infuocato, Tattiche del branco",
+    "lore": "Un cane sputafuoco dei Nove Inferi, spesso usato da diavoli e maghi malvagi come guardia e cacciatore. I segugi infernali cacciano in branco e soffiano coni di fiamme. Sono immuni al fuoco."
   },
   "hell-hound.traits.pack-tactics": {
     "name": "Tattiche del branco",
@@ -3264,7 +3424,8 @@
   },
   "hezrou": {
     "name": "Hezrou",
-    "gist": "Demone rospo: aura di Fetore che Avvelena, Squarcio velenoso, Balzo"
+    "gist": "Demone rospo: aura di Fetore che Avvelena, Squarcio velenoso, Balzo",
+    "lore": "Un enorme demone simile a un rospo dell'Abisso, spesso mandato come fante negli eserciti demoniaci. Emana un fetore così ripugnante che le creature vicine stanno male, e balza in battaglia per sbranare i nemici."
   },
   "hezrou.traits.demonic-restoration": {
     "name": "Ristoro demoniaco",
@@ -3292,7 +3453,8 @@
   },
   "hill-giant": {
     "name": "Gigante delle colline",
-    "gist": "Gigante rozzo: Tronco d'albero che rende Prono, Lancio di rifiuti che Avvelena"
+    "gist": "Gigante rozzo: Tronco d'albero che rende Prono, Lancio di rifiuti che Avvelena",
+    "lore": "Un gigante rozzo e ingordo che vaga per le colline e razzia fattorie in cerca di cibo. I giganti delle colline sono pigri e poco intelligenti, ma enormemente forti. Usano alberi sradicati come clave e lanciano spazzatura ai nemici."
   },
   "hill-giant.actions.multiattack": {
     "name": "Multiattacco",
@@ -3308,7 +3470,8 @@
   },
   "hippogriff": {
     "name": "Ippogrifo",
-    "gist": "Cavalcatura alata: due attacchi di Squarcio e Volo sfuggente per colpire senza rischi"
+    "gist": "Cavalcatura alata: due attacchi di Squarcio e Volo sfuggente per colpire senza rischi",
+    "lore": "Metà aquila e metà cavallo, l'ippogrifo nidifica su picchi scoscesi e caccia in campo aperto. Se catturato da piccolo, si può addestrare come cavalcatura volante. In battaglia squarcia con becco e artigli e vola oltre prima che qualcuno possa rispondere."
   },
   "hippogriff.traits.flyby": {
     "name": "Volo sfuggente",
@@ -3324,7 +3487,8 @@
   },
   "hippopotamus": {
     "name": "Ippopotamo",
-    "gist": "Bestia fluviale con due potenti attacchi di Morso"
+    "gist": "Bestia fluviale con due potenti attacchi di Morso",
+    "lore": "Un enorme erbivoro di fiume, molto più pericoloso di quanto sembri. Difende con ferocia il suo tratto d'acqua e con le fauci può spezzare una piccola barca."
   },
   "hippopotamus.traits.hold-breath": {
     "name": "Apnea",
@@ -3340,7 +3504,8 @@
   },
   "hobgoblin-captain": {
     "name": "Hobgoblin capitano",
-    "gist": "Ufficiale la cui Presenza autoritaria aiuta gli alleati; armi con Veleno"
+    "gist": "Ufficiale la cui Presenza autoritaria aiuta gli alleati; armi con Veleno",
+    "lore": "Un ufficiale hobgoblin salito di grado grazie ad astuzia e disciplina. La sua presenza rinsalda i soldati intorno a lui e le sue lame sono intrise di veleno. Se il capitano cade per primo, spesso la linea vacilla."
   },
   "hobgoblin-captain.traits.aura-of-authority": {
     "name": "Presenza autoritaria",
@@ -3360,7 +3525,8 @@
   },
   "hobgoblin-warrior": {
     "name": "Hobgoblin guerriero",
-    "gist": "Soldato disciplinato: Tattiche del branco, Spada lunga e Arco lungo con Veleno"
+    "gist": "Soldato disciplinato: Tattiche del branco, Spada lunga e Arco lungo con Veleno",
+    "lore": "Gli hobgoblin marciano in ranghi ordinati, addestrati come un esercito di professionisti. Ogni guerriero combatte per la sua unità, stringendo il nemico insieme agli alleati e scoccando frecce avvelenate dalla distanza."
   },
   "hobgoblin-warrior.traits.pack-tactics": {
     "name": "Tattiche del branco",
@@ -3376,7 +3542,8 @@
   },
   "homunculus": {
     "name": "Omuncolo",
-    "gist": "Famiglio volante con Legame telepatico; il Morso rende Avvelenato o Privo di sensi"
+    "gist": "Famiglio volante con Legame telepatico; il Morso rende Avvelenato o Privo di sensi",
+    "lore": "Un minuscolo servitore alato, plasmato da un mago con argilla, cenere e una goccia del proprio sangue. Condivide i pensieri del suo creatore anche a distanza e spia per lui. Il suo morso contiene un veleno che può far crollare la vittima nel sonno."
   },
   "homunculus.traits.telepathic-bond": {
     "name": "Legame telepatico",
@@ -3388,7 +3555,8 @@
   },
   "horned-devil": {
     "name": "Diavolo cornuto",
-    "gist": "Diavolo alato: Forcone ardente, Scagliare fiamma e una Coda infernale che ferisce"
+    "gist": "Diavolo alato: Forcone ardente, Scagliare fiamma e una Coda infernale che ferisce",
+    "lore": "Le truppe d'assalto alate dei Nove Inferi, massicce e corazzate, con corna e una coda uncinata. Attaccano dall'alto con un grande forcone, scagliano globi di fuoco infernale e lasciano ferite che continuano a sanguinare."
   },
   "horned-devil.traits.diabolical-restoration": {
     "name": "Ristoro diabolico",
@@ -3416,7 +3584,8 @@
   },
   "hunter-shark": {
     "name": "Squalo cacciatore",
-    "gist": "Predatore oceanico: Morso feroce con Vantaggio contro prede ferite"
+    "gist": "Predatore oceanico: Morso feroce con Vantaggio contro prede ferite",
+    "lore": "Un grosso squalo solitario che pattuglia il mare aperto in cerca di cibo. L'odore del sangue lo manda in frenesia e colpisce con più ferocia le prede ferite."
   },
   "hunter-shark.traits.water-breathing": {
     "name": "Respirare sott'acqua",
@@ -3428,7 +3597,8 @@
   },
   "hydra": {
     "name": "Idra",
-    "gist": "Serpente a più teste: un Morso per testa, Teste multiple che ricrescono, Teste reattive"
+    "gist": "Serpente a più teste: un Morso per testa, Teste multiple che ricrescono, Teste reattive",
+    "lore": "Un rettile dalle molte teste che si annida in paludi e rovine allagate. Taglia una testa e ne ricrescono due, a meno che il moncone non venga cauterizzato col fuoco. Ogni testa morde e più ne ha, più è pronta a reagire."
   },
   "hydra.traits.hold-breath": {
     "name": "Apnea",
@@ -3452,7 +3622,8 @@
   },
   "hyena": {
     "name": "Iena",
-    "gist": "Spazzino che caccia in branco: Tattiche del branco, Morso"
+    "gist": "Spazzino che caccia in branco: Tattiche del branco, Morso",
+    "lore": "Uno spazzino che vaga nelle praterie in branchi sghignazzanti. Da sola è timida, ma un branco si avventa su qualunque cosa sembri debole o ferita."
   },
   "hyena.traits.pack-tactics": {
     "name": "Tattiche del branco",
@@ -3464,7 +3635,8 @@
   },
   "ice-devil": {
     "name": "Diavolo del ghiaccio",
-    "gist": "Diavolo insettoide: Lancia di ghiaccio e Coda di Freddo, più un Muro di ghiaccio"
+    "gist": "Diavolo insettoide: Lancia di ghiaccio e Coda di Freddo, più un Muro di ghiaccio",
+    "lore": "Un diavolo altissimo dall'aspetto d'insetto, con un carapace coperto di brina, che comanda le truppe dei Nove Inferi. La sua lancia di ghiaccio intorpidisce e rallenta chi colpisce. Erige muri di ghiaccio per dividere il gruppo ed eliminarne i membri uno alla volta."
   },
   "ice-devil.traits.diabolical-restoration": {
     "name": "Ristoro diabolico",
@@ -3492,7 +3664,8 @@
   },
   "ice-mephit": {
     "name": "Mephit del ghiaccio",
-    "gist": "Folletto elementale: Soffio di gelo, Nube di nebbia ed Esplosione mortale di Freddo"
+    "gist": "Folletto elementale: Soffio di gelo, Nube di nebbia ed Esplosione mortale di Freddo",
+    "lore": "Un piccolo spiritello dispettoso di ghiaccio, nato ai confini dei piani elementali. Soffia una raffica di schegge gelide, si avvolge nella nebbia e quando muore esplode in frammenti di ghiaccio. Meglio stargli lontani quando cade."
   },
   "ice-mephit.traits.death-burst": {
     "name": "Esplosione mortale",
@@ -3512,7 +3685,8 @@
   },
   "imp": {
     "name": "Imp",
-    "gist": "Famiglio diabolico: Pungiglione di Veleno, Invisibilità, Mutaforma, Resistenza alla magia"
+    "gist": "Famiglio diabolico: Pungiglione di Veleno, Invisibilità, Mutaforma, Resistenza alla magia",
+    "lore": "Un piccolo diavolo vigliacco, spesso legato come famiglio a warlock e maghi malvagi. Diventa invisibile o assume la forma di un topo, di un corvo o di un ragno per spiare e sussurrare cattivi consigli. Il pungiglione della sua coda è velenoso."
   },
   "imp.traits.magic-resistance": {
     "name": "Resistenza alla magia",
@@ -3532,7 +3706,8 @@
   },
   "incubus": {
     "name": "Incubo",
-    "gist": "Immondo seducente: Tocco irrequieto Psichico che maledice, Sogno spaventoso"
+    "gist": "Immondo seducente: Tocco irrequieto Psichico che maledice, Sogno spaventoso",
+    "lore": "Un immondo che assume sembianze mortali bellissime per trascinare le sue vittime alla rovina. Si nutre di corruzione, tormenta i sogni di chi ha marchiato e il suo tocco lascia una maledizione psichica persistente."
   },
   "incubus.traits.succubus-form": {
     "name": "Forma succube",
@@ -3556,7 +3731,8 @@
   },
   "invisible-stalker": {
     "name": "Cacciatore invisibile",
-    "gist": "Spirito dell'aria Invisibile: Colpi di vento di Forza, Vortice che afferra, Forma d'aria"
+    "gist": "Spirito dell'aria Invisibile: Colpi di vento di Forza, Vortice che afferra, Forma d'aria",
+    "lore": "Un elementale dell'aria vincolato dalla magia a dare la caccia a un unico bersaglio, finché il compito non è concluso. Detesta questa servitù ma non si stanca mai. Si sente il vento che porta con sé molto prima di poter vedere qualcosa."
   },
   "invisible-stalker.traits.air-form": {
     "name": "Forma d'aria",
@@ -3580,7 +3756,8 @@
   },
   "iron-golem": {
     "name": "Golem di ferro",
-    "gist": "Costrutto curato dal Fuoco: Braccio affilato, Dardo di fuoco e Soffio di veleno"
+    "gist": "Costrutto curato dal Fuoco: Braccio affilato, Dardo di fuoco e Soffio di veleno",
+    "lore": "Il più potente dei golem, un'enorme statua di ferro forgiata per sorvegliare per sempre i tesori di un mago. Esala una nube di gas velenoso e il fuoco lo rinvigorisce invece di ferirlo. Le armi non magiche lo scalfiscono appena."
   },
   "iron-golem.traits.fire-absorption": {
     "name": "Assorbimento del fuoco",
@@ -3612,7 +3789,8 @@
   },
   "jackal": {
     "name": "Sciacallo",
-    "gist": "Spazzino timoroso con un Morso debole"
+    "gist": "Spazzino timoroso con un Morso debole",
+    "lore": "Un piccolo cane selvatico che cerca carcasse ai margini dei deserti e dei campi di battaglia. Timidi da soli, gli sciacalli si riuniscono in branchi per tormentare le prede più deboli."
   },
   "jackal.actions.bite": {
     "name": "Morso",
@@ -3620,7 +3798,8 @@
   },
   "killer-whale": {
     "name": "Orca assassina",
-    "gist": "Predatore oceanico veloce dal Morso brutale"
+    "gist": "Predatore oceanico veloce dal Morso brutale",
+    "lore": "Un cacciatore rapido e intelligente dei mari freddi, dal manto bianco e nero. I gruppi di orche lavorano insieme per spingere foche e squali in trappola e riescono a percepire ciò che le circonda grazie all'eco."
   },
   "killer-whale.traits.hold-breath": {
     "name": "Apnea",
@@ -3632,7 +3811,8 @@
   },
   "knight": {
     "name": "Cavaliere",
-    "gist": "Guerriero corazzato con attacchi Radiosi e Parata"
+    "gist": "Guerriero corazzato con attacchi Radiosi e Parata",
+    "lore": "Un guerriero giurato in armatura pesante, legato a un signore, a un ordine o a una causa. I cavalieri guidano in prima linea, deviano i colpi con parate esperte e colpiscono con una furia benedetta che brucia i malvagi."
   },
   "knight.actions.multiattack": {
     "name": "Multiattacco",
@@ -3652,7 +3832,8 @@
   },
   "kobold-warrior": {
     "name": "Coboldo guerriero",
-    "gist": "Piccolo schermagliatore draconico: Tattiche del branco, Sensibilità al sole"
+    "gist": "Piccolo schermagliatore draconico: Tattiche del branco, Sensibilità al sole",
+    "lore": "Piccoli, squamosi e fedelissimi ai draghi, i coboldi sopravvivono grazie al numero e ai trucchi sporchi. Si accalcano insieme su un solo nemico e piazzano trappole nei loro cunicoli. La luce del sole li rende goffi."
   },
   "kobold-warrior.traits.pack-tactics": {
     "name": "Tattiche del branco",
@@ -3668,7 +3849,8 @@
   },
   "kraken": {
     "name": "Kraken",
-    "gist": "Titano marino: Tentacoli che afferrano, Scagliare, Colpo del fulmine e Inghiottire"
+    "gist": "Titano marino: Tentacoli che afferrano, Scagliare, Colpo del fulmine e Inghiottire",
+    "lore": "Un antico titano marino con tentacoli abbastanza lunghi da trascinare intere navi sotto le onde. Trama per secoli dagli abissi, comanda tempeste e fulmini e inghiotte le sue prede in un sol boccone."
   },
   "kraken.traits.amphibious": {
     "name": "Anfibio",
@@ -3712,7 +3894,8 @@
   },
   "lamia": {
     "name": "Lamia",
-    "gist": "Immondo del deserto: Artigli Psichici, Tocco corruttore che maledice, incantesimi"
+    "gist": "Immondo del deserto: Artigli Psichici, Tocco corruttore che maledice, incantesimi",
+    "lore": "Un immondo del deserto con un corpo di leone e il busto di una persona bellissima, che regna su città in rovina sepolte nella sabbia. Usa illusioni per attirare i viaggiatori e il suo tocco offusca la mente e maledice l'anima."
   },
   "lamia.actions.multiattack": {
     "name": "Multiattacco",
@@ -3736,7 +3919,8 @@
   },
   "lemure": {
     "name": "Lemure",
-    "gist": "Ammasso infernale senza mente: Melma vile da Veleno, Ristoro immondo lo fa risorgere"
+    "gist": "Ammasso infernale senza mente: Melma vile da Veleno, Ristoro immondo lo fa risorgere",
+    "lore": "Il più infimo dei diavoli, una massa informe di carne fusa con un volto vagamente umano. I lemuri vagano nei Nove Inferi in orde senza mente. Se non viene distrutto con un potere sacro, un lemure ucciso prima o poi si ricompone."
   },
   "lemure.traits.hellish-restoration": {
     "name": "Ristoro immondo",
@@ -3748,7 +3932,8 @@
   },
   "lich": {
     "name": "Lich",
-    "gist": "Arcimago non morto: Tocco paralizzante, incantesimi potenti, Distruggere vita, Filatterio"
+    "gist": "Arcimago non morto: Tocco paralizzante, incantesimi potenti, Distruggere vita, Filatterio",
+    "lore": "Un mago che ha barattato la vita con la non morte per poter studiare in eterno. La sua anima è nascosta in un filatterio, quindi distruggerne il corpo serve solo a ritardarlo: il lich torna dopo pochi giorni. Prima bisogna trovare e distruggere il filatterio."
   },
   "lich.traits.legendary-resistance": {
     "name": "Resistenza leggendaria",
@@ -3792,7 +3977,8 @@
   },
   "lion": {
     "name": "Leone",
-    "gist": "Cacciatore del branco: Tattiche del branco, due Squarci, il Ruggito rende Spaventati"
+    "gist": "Cacciatore del branco: Tattiche del branco, due Squarci, il Ruggito rende Spaventati",
+    "lore": "Il grande felino cacciatore della savana, che vive in branchi e insegue le mandrie in gruppo. Il ruggito del leone può paralizzare di paura un bersaglio un attimo prima del balzo."
   },
   "lion.traits.pack-tactics": {
     "name": "Tattiche del branco",
@@ -3816,7 +4002,8 @@
   },
   "lizard": {
     "name": "Lucertola",
-    "gist": "Minuscolo rettile con Movimenti del ragno e un Morso debole"
+    "gist": "Minuscolo rettile con Movimenti del ragno e un Morso debole",
+    "lore": "Un piccolo rettile che si scalda al sole sulle rocce e corre su per muri e alberi. Innocuo, a meno che non venga messo all'angolo."
   },
   "lizard.traits.spider-climb": {
     "name": "Movimenti del ragno",
@@ -3828,7 +4015,8 @@
   },
   "mage": {
     "name": "Mago",
-    "gist": "Incantatore arcano: Esplosione arcana, Incantesimi, Magia di protezione, Passo velato"
+    "gist": "Incantatore arcano: Esplosione arcana, Incantesimi, Magia di protezione, Passo velato",
+    "lore": "Un mago esperto che studia l'arcano da anni, spesso al servizio di una corte, a pagamento o in una gilda di studiosi. I maghi colpiscono duro dalla distanza, tengono pronti incantesimi di protezione e scompaiono con un passo quando vengono messi alle strette."
   },
   "mage.actions.multiattack": {
     "name": "Multiattacco",
@@ -3852,7 +4040,8 @@
   },
   "magma-mephit": {
     "name": "Mephit del magma",
-    "gist": "Folletto elementale: cono di Soffio di fuoco ed Esplosione mortale infuocata"
+    "gist": "Folletto elementale: cono di Soffio di fuoco ed Esplosione mortale infuocata",
+    "lore": "Uno spiritello pigro e scontroso di roccia fusa, che gocciola e sfrigola mentre si muove. Sputa un cono di fuoco e quando muore esplode in uno schizzo di lava, quindi conviene finirlo dalla distanza."
   },
   "magma-mephit.traits.death-burst": {
     "name": "Esplosione mortale",
@@ -3868,7 +4057,8 @@
   },
   "magmin": {
     "name": "Magmin",
-    "gist": "Fiamma vivente: il Tocco dà fuoco ai bersagli, Esplosione mortale di Fuoco"
+    "gist": "Fiamma vivente: il Tocco dà fuoco ai bersagli, Esplosione mortale di Fuoco",
+    "lore": "Una piccola creatura tozza di fiamma vivente, evocata dal Piano Elementale del Fuoco, che gode nel vedere le cose bruciare. Il suo tocco incendia vestiti e capelli e quando viene distrutta esplode in una vampata."
   },
   "magmin.traits.death-burst": {
     "name": "Esplosione mortale",
@@ -3884,7 +4074,8 @@
   },
   "mammoth": {
     "name": "Mammut",
-    "gist": "Bestia enorme che carica: Trafiggere rende Prono, poi Calpestare"
+    "gist": "Bestia enorme che carica: Trafiggere rende Prono, poi Calpestare",
+    "lore": "Un elefante dal pelo folto del gelido nord, più alto di una casa. Le mandrie vagano nella tundra e un mammut infuriato abbatte i nemici con le zanne prima di calpestarli."
   },
   "mammoth.actions.multiattack": {
     "name": "Multiattacco",
@@ -3900,7 +4091,8 @@
   },
   "manticore": {
     "name": "Manticora",
-    "gist": "Mostro volante che alterna Squarcio a raffiche di Aculeo caudale"
+    "gist": "Mostro volante che alterna Squarcio a raffiche di Aculeo caudale",
+    "lore": "Un mostro con corpo di leone, ali di drago e un volto quasi umano pieno di denti. Scaglia raffiche di aculei dalla coda prima di atterrare per sbranare ciò che resta. Le manticore sono crudeli e avide, e si può trattare con loro."
   },
   "manticore.actions.multiattack": {
     "name": "Multiattacco",
@@ -3916,7 +4108,8 @@
   },
   "marilith": {
     "name": "Marilith",
-    "gist": "Demone serpente a sei braccia: sei Lame del patto, Stritolare e Parata a ogni turno"
+    "gist": "Demone serpente a sei braccia: sei Lame del patto, Stritolare e Parata a ogni turno",
+    "lore": "Un generale demoniaco dell'Abisso, con una coda di serpente e sei braccia, ognuna armata di una lama. Ama la strategia quasi quanto il massacro. Ad ogni turno una delle sue lame può deviare un colpo."
   },
   "marilith.traits.demonic-restoration": {
     "name": "Ristoro demoniaco",
@@ -3952,7 +4145,8 @@
   },
   "mastiff": {
     "name": "Mastino",
-    "gist": "Cane da guardia il cui Morso butta a terra i nemici, rendendoli Proni"
+    "gist": "Cane da guardia il cui Morso butta a terra i nemici, rendendoli Proni",
+    "lore": "Un grosso cane fedele, allevato per fare la guardia e per la caccia. Il suo morso trascina i nemici a terra."
   },
   "mastiff.actions.bite": {
     "name": "Morso",
@@ -3960,7 +4154,8 @@
   },
   "medusa": {
     "name": "Medusa",
-    "gist": "Mostruosità serpentina: Sguardo pietrificante, Chioma di serpenti, Raggio velenoso"
+    "gist": "Mostruosità serpentina: Sguardo pietrificante, Chioma di serpenti, Raggio velenoso",
+    "lore": "Un essere maledetto con serpenti vivi al posto dei capelli, che vive tra le statue di pietra delle sue vittime. Incrociarne lo sguardo trasforma lentamente la carne in pietra. Gli specchi aiutano: una medusa che vede il proprio riflesso rischia la stessa sorte."
   },
   "medusa.actions.multiattack": {
     "name": "Multiattacco",
@@ -3984,7 +4179,8 @@
   },
   "merfolk-skirmisher": {
     "name": "Marinide schermagliatore",
-    "gist": "Guerriero marino anfibio che scaglia o affonda la Lancia oceanica"
+    "gist": "Guerriero marino anfibio che scaglia o affonda la Lancia oceanica",
+    "lore": "Un esploratore e vedetta marinide, con una coda di pesce al posto delle gambe, che pattuglia scogliere e foreste di alghe. Combatte con una lancia che può affondare o scagliare, ed è a suo agio sia sulla costa rocciosa sia sott'acqua."
   },
   "merfolk-skirmisher.traits.amphibious": {
     "name": "Anfibio",
@@ -3996,7 +4192,8 @@
   },
   "merrow": {
     "name": "Merrow",
-    "gist": "Bruto acquatico: l'Arpione trascina i nemici vicino, il Morso li rende Avvelenati"
+    "gist": "Bruto acquatico: l'Arpione trascina i nemici vicino, il Morso li rende Avvelenati",
+    "lore": "Marinidi deformati da poteri oscuri in bruti enormi e zannuti. I merrow cacciano lungo le coste, arpionando nuotatori e naviganti per trascinarli vicino e azzannarli col loro morso velenoso."
   },
   "merrow.traits.amphibious": {
     "name": "Anfibio",
@@ -4020,7 +4217,8 @@
   },
   "mimic": {
     "name": "Mimic",
-    "gist": "Predatore che si finge oggetto: Mutaforma, Adesivo che afferra, poi Morso e Acido"
+    "gist": "Predatore che si finge oggetto: Mutaforma, Adesivo che afferra, poi Morso e Acido",
+    "lore": "Un mutaforma che si traveste da forziere, porta o mobile e aspetta che qualcuno lo tocchi. La sua pelle è appiccicosa come colla, così le vittime non riescono a liberarsi mentre le morde e le scioglie con l'acido."
   },
   "mimic.traits.adhesive": {
     "name": "Adesivo (solo in forma di oggetto)",
@@ -4040,7 +4238,8 @@
   },
   "minotaur-of-baphomet": {
     "name": "Minotauro di Baphomet",
-    "gist": "Bruto alla carica: Falcione abissale Necrotico e Trafiggere che rende Prono"
+    "gist": "Bruto alla carica: Falcione abissale Necrotico e Trafiggere che rende Prono",
+    "lore": "Un bruto dalla testa di toro devoto a Baphomet, signore dei demoni delle bestie. Infesta i labirinti, non si perde mai e carica a testa bassa per incornare e atterrare i nemici prima di menare fendenti con un falcione intriso di potere dell'Abisso."
   },
   "minotaur-of-baphomet.actions.abyssal-glaive": {
     "name": "Falcione abissale",
@@ -4052,7 +4251,8 @@
   },
   "minotaur-skeleton": {
     "name": "Scheletro di minotauro",
-    "gist": "Guerriero taurino non morto: Trafiggere in carica fa cadere Proni, Schianto pesante"
+    "gist": "Guerriero taurino non morto: Trafiggere in carica fa cadere Proni, Schianto pesante",
+    "lore": "Le ossa animate di un minotauro, ancora cornute e furiose anche dopo la morte. Carica in linea retta per incornare e atterrare i nemici. Come gli altri scheletri, è vulnerabile ai colpi contundenti."
   },
   "minotaur-skeleton.actions.gore": {
     "name": "Trafiggere",
@@ -4064,7 +4264,8 @@
   },
   "mule": {
     "name": "Mulo",
-    "gist": "Robusta Bestia da soma che scalcia con gli Zoccoli"
+    "gist": "Robusta Bestia da soma che scalcia con gli Zoccoli",
+    "lore": "Un animale da soma testardo e dal passo sicuro, che porta carichi pesanti su sentieri accidentati. Scalcia se trattato male."
   },
   "mule.traits.beast-of-burden": {
     "name": "Bestia da soma",
@@ -4093,7 +4294,8 @@
   },
   "mummy-lord": {
     "name": "Signore delle mummie",
-    "gist": "Re non morto: Pugno di putrefazione, Sguardo funesto che paralizza, Vortice di sabbia"
+    "gist": "Re non morto: Pugno di putrefazione, Sguardo funesto che paralizza, Vortice di sabbia",
+    "lore": "Un sacerdote o sovrano conservato nella morte da riti oscuri, che dopo secoli governa ancora la sua tomba. Il suo sguardo può paralizzare di terrore e solleva turbini di sabbia. Il suo cuore è nascosto in un vaso canopo: bisogna distruggerlo, o il signore risorge."
   },
   "mummy-lord.traits.legendary-resistance": {
     "name": "Resistenza leggendaria",
@@ -4145,7 +4347,8 @@
   },
   "nalfeshnee": {
     "name": "Nalfeshnee",
-    "gist": "Demone che si teletrasporta: Squarcio di Forza, Nube di orrore che spaventa, Inseguimento"
+    "gist": "Demone che si teletrasporta: Squarcio di Forza, Nube di orrore che spaventa, Inseguimento",
+    "lore": "Un demone gonfio con la testa di cinghiale e minuscole ali piumate, che fa da giudice e carceriere nell'Abisso. Si avvolge in un'aura di orrore e si teletrasporta dietro chiunque provi a fuggire."
   },
   "nalfeshnee.traits.demonic-restoration": {
     "name": "Ristoro demoniaco",
@@ -4177,7 +4380,8 @@
   },
   "night-hag": {
     "name": "Megera notturna",
-    "gist": "Immondo mutaforma: Infestare incubi con la Borsa dell'anima, Magia della congrega"
+    "gist": "Immondo mutaforma: Infestare incubi con la Borsa dell'anima, Magia della congrega",
+    "lore": "Una megera immonda che raccoglie anime mortali per commerciarle nei piani inferiori. Dal Piano Etereo tormenta i sogni delle vittime notte dopo notte e ne porta le anime in una borsa. Distruggere la borsa le libera."
   },
   "night-hag.traits.coven-magic": {
     "name": "Magia della congrega",
@@ -4213,7 +4417,8 @@
   },
   "nightmare": {
     "name": "Cavallo degli incubi",
-    "gist": "Destriero immondo infuocato: Zoccoli di Fuoco e Passo etereo con i cavalieri"
+    "gist": "Destriero immondo infuocato: Zoccoli di Fuoco e Passo etereo con i cavalieri",
+    "lore": "Un cavallo nero avvolto dalle fiamme, con fumo che esce dalle narici, cavalcato da immondi e campioni malvagi. Gli zoccoli ardenti lasciano scie bruciate e può portare il suo cavaliere nel Piano Etereo."
   },
   "nightmare.traits.confer-fire-resistance": {
     "name": "Conferire resistenza al fuoco",
@@ -4233,7 +4438,8 @@
   },
   "noble": {
     "name": "Nobile",
-    "gist": "Duellante di corte con Stocco che usa Parata per far mancare i colpi"
+    "gist": "Duellante di corte con Stocco che usa Parata per far mancare i colpi",
+    "lore": "Un esponente dell'aristocrazia, educato alle maniere di corte e allo stocco. I nobili sono più abituati a tramare che a combattere, ma parano con stile."
   },
   "noble.actions.rapier": {
     "name": "Stocco",
@@ -4245,7 +4451,8 @@
   },
   "ochre-jelly": {
     "name": "Ameba paglierina",
-    "gist": "Melma acida: Pseudopode di Acido, si scinde se tagliata o colpita, Movimenti del Ragno"
+    "gist": "Melma acida: Pseudopode di Acido, si scinde se tagliata o colpita, Movimenti del Ragno",
+    "lore": "Una melma giallastra che striscia su muri e soffitti e passa sotto le porte. Digerisce la carne con l'acido. Colpirla con una lama o con il fulmine non fa che dividerla in gelatine più piccole."
   },
   "ochre-jelly.traits.amorphous": {
     "name": "Amorfo",
@@ -4265,7 +4472,8 @@
   },
   "octopus": {
     "name": "Piovra",
-    "gist": "Creatura marina che si infila ovunque: Compressione, Nube di inchiostro per fuggire"
+    "gist": "Creatura marina che si infila ovunque: Compressione, Nube di inchiostro per fuggire",
+    "lore": "Un intelligente animale marino dal corpo molle, capace di infilarsi in fessure minuscole. Se minacciato spruzza una nuvola d'inchiostro e fugge."
   },
   "octopus.traits.compression": {
     "name": "Compressione",
@@ -4285,7 +4493,8 @@
   },
   "ogre": {
     "name": "Ogre",
-    "gist": "Gigante ottuso e brutale: colpi di Randello pesante e lanci di Giavellotto"
+    "gist": "Gigante ottuso e brutale: colpi di Randello pesante e lanci di Giavellotto",
+    "lore": "Un bruto enorme e ottuso che vive razziando fattorie e derubando viaggiatori. Gli ogre sono pigri e avidi, facili da corrompere con il cibo, e con un randello pesante possono schiacciare una persona."
   },
   "ogre.actions.greatclub": {
     "name": "Randello pesante",
@@ -4297,7 +4506,8 @@
   },
   "ogre-zombie": {
     "name": "Zombi ogre",
-    "gist": "Gigante non morto barcollante: Schianto devastante, Tempra dei non morti lo tiene in piedi"
+    "gist": "Gigante non morto barcollante: Schianto devastante, Tempra dei non morti lo tiene in piedi",
+    "lore": "Il cadavere putrefatto di un ogre rianimato dalla necromanzia, lento ma fortissimo. Continua ad avanzare barcollando anche dopo ferite che avrebbero dovuto abbatterlo. I danni radiosi o un colpo critico lo fermano per sempre."
   },
   "ogre-zombie.traits.undead-fortitude": {
     "name": "Tempra dei non morti",
@@ -4309,7 +4519,8 @@
   },
   "oni": {
     "name": "Oni",
-    "gist": "Ogre mago mutaforma: Raggio dell'incubo che Spaventa, Invisibilità, Rigenerazione"
+    "gist": "Ogre mago mutaforma: Raggio dell'incubo che Spaventa, Invisibilità, Rigenerazione",
+    "lore": "Un gigantesco ogre-mago malvagio che si nasconde tra i mortali sotto un aspetto gradevole e di notte li caccia. Vola, diventa invisibile e le sue ferite si rimarginano col tempo. Dagli occhi spara un raggio di terrore."
   },
   "oni.traits.regeneration": {
     "name": "Rigenerazione",
@@ -4341,7 +4552,8 @@
   },
   "otyugh": {
     "name": "Otyugh",
-    "gist": "Aberrazione dei rifiuti: Morso infetto, Tentacoli che afferrano, Schianto con tentacolo"
+    "gist": "Aberrazione dei rifiuti: Morso infetto, Tentacoli che afferrano, Schianto con tentacolo",
+    "lore": "Un ammasso a tre zampe fatto di bocca e tentacoli, che sguazza nelle fogne e nei cumuli di rifiuti e mangia di tutto. Il suo morso trasmette malattie e afferra e sbatte gli intrusi. Può comunicare pensieri semplici e a volte concede il passaggio in cambio di cibo."
   },
   "otyugh.actions.multiattack": {
     "name": "Multiattacco",
@@ -4361,7 +4573,8 @@
   },
   "owl": {
     "name": "Gufo",
-    "gist": "Cacciatore notturno che colpisce con gli Speroni e se ne va con Volo sfuggente"
+    "gist": "Cacciatore notturno che colpisce con gli Speroni e se ne va con Volo sfuggente",
+    "lore": "Un rapace notturno silenzioso, dalla vista e dall'udito acutissimi. Famiglio comune, piomba sulla preda con gli artigli e se ne va prima che il bersaglio possa reagire."
   },
   "owl.traits.flyby": {
     "name": "Volo sfuggente",
@@ -4373,7 +4586,8 @@
   },
   "owlbear": {
     "name": "Orsogufo",
-    "gist": "Ibrido feroce e scalatore che dilania con due attacchi di Squarcio"
+    "gist": "Ibrido feroce e scalatore che dilania con due attacchi di Squarcio",
+    "lore": "Un ibrido feroce tra gufo e orso, forse frutto di un esperimento magico finito male. È aggressivo, territoriale e quasi impossibile da spaventare. Il suo verso risuona nella foresta prima della carica."
   },
   "owlbear.actions.multiattack": {
     "name": "Multiattacco",
@@ -4385,7 +4599,8 @@
   },
   "panther": {
     "name": "Pantera",
-    "gist": "Felino in agguato: colpisce con Squarcio e si dilegua con Fuga agile"
+    "gist": "Felino in agguato: colpisce con Squarcio e si dilegua con Fuga agile",
+    "lore": "Un felino agile e silenzioso che caccia da solo, dagli alberi o dall'erba alta. Colpisce da un nascondiglio e torna a confondersi nell'ombra."
   },
   "panther.actions.rend": {
     "name": "Squarcio",
@@ -4397,7 +4612,8 @@
   },
   "pegasus": {
     "name": "Pegaso",
-    "gist": "Cavallo alato celestiale: gli Zoccoli colpiscono con danni Radiosi"
+    "gist": "Cavallo alato celestiale: gli Zoccoli colpiscono con danni Radiosi",
+    "lore": "Un cavallo bianco alato di origine celestiale, fiero e libero. Accetta un cavaliere solo dopo averlo giudicato degno. I suoi zoccoli colpiscono con luce sacra."
   },
   "pegasus.actions.hooves": {
     "name": "Zoccoli",
@@ -4405,7 +4621,8 @@
   },
   "phase-spider": {
     "name": "Ragno-fase",
-    "gist": "Ragno che svanisce: Transizione eterea, Morso con Veleno"
+    "gist": "Ragno che svanisce: Transizione eterea, Morso con Veleno",
+    "lore": "Un grosso ragno che entra ed esce a piacere dal Piano Etereo. Compare accanto alla preda, le infligge un morso velenoso e svanisce prima che qualcuno possa reagire."
   },
   "phase-spider.traits.ethereal-sight": {
     "name": "Vista eterea",
@@ -4433,7 +4650,8 @@
   },
   "piranha": {
     "name": "Piranha",
-    "gist": "Pesce famelico: il Morso ha Vantaggio contro bersagli feriti"
+    "gist": "Pesce famelico: il Morso ha Vantaggio contro bersagli feriti",
+    "lore": "Un piccolo pesce di fiume dai denti affilati come rasoi. Da solo è poco pericoloso, ma il sangue nell'acqua lo manda in frenesia."
   },
   "piranha.traits.water-breathing": {
     "name": "Respirare sott'acqua",
@@ -4445,7 +4663,8 @@
   },
   "pirate": {
     "name": "Pirata",
-    "gist": "Predone spavaldo: due attacchi di Pugnale, Baldanza irresistibile rende Affascinati"
+    "gist": "Predone spavaldo: due attacchi di Pugnale, Baldanza irresistibile rende Affascinati",
+    "lore": "Un predone del mare che vive di saccheggi e sfrontatezza. I pirati combattono con un pugnale in ogni mano e una spavalderia abbagliante che può incantare un nemico e farlo esitare."
   },
   "pirate.actions.multiattack": {
     "name": "Multiattacco",
@@ -4461,7 +4680,8 @@
   },
   "pirate-captain": {
     "name": "Capitano dei pirati",
-    "gist": "Capo spadaccino: Stocco e Pistola, Fascino del capitano, Replica"
+    "gist": "Capo spadaccino: Stocco e Pistola, Fascino del capitano, Replica",
+    "lore": "Un comandante spaccone che governa la nave con fascino, abilità e paura. Il capitano duella con stocco e pistola, risponde a ogni stoccata che lo manca e convince i nemici a fare scelte sbagliate."
   },
   "pirate-captain.actions.multiattack": {
     "name": "Multiattacco",
@@ -4485,7 +4705,8 @@
   },
   "pit-fiend": {
     "name": "Diavolo della fossa",
-    "gist": "Generale infernale con Aura di paura: Morso velenoso, Mazza fiammeggiante, Palle di fuoco"
+    "gist": "Generale infernale con Aura di paura: Morso velenoso, Mazza fiammeggiante, Palle di fuoco",
+    "lore": "Un generale dei Nove Inferi, un gigante alato che serve soltanto gli arcidiavoli. Irradia paura, il suo morso trasmette un veleno che impedisce di guarire e scaglia due palle di fuoco. Pochi eroi lo incontrano più di una volta."
   },
   "pit-fiend.traits.diabolical-restoration": {
     "name": "Ristoro diabolico",
@@ -4525,7 +4746,8 @@
   },
   "planetar": {
     "name": "Planetar",
-    "gist": "Campione angelico: Spada radiosa, Conflagrazione divina sui nemici, Aiuto divino"
+    "gist": "Campione angelico: Spada radiosa, Conflagrazione divina sui nemici, Aiuto divino",
+    "lore": "Un angelo altissimo dalla pelle color smeraldo, inviato dagli dèi a combattere le loro battaglie più grandi. Brandisce una grande spada che arde di luce radiosa e può soccorrere gli alleati con il potere del suo dio."
   },
   "planetar.traits.divine-awareness": {
     "name": "Consapevolezza divina",
@@ -4561,7 +4783,8 @@
   },
   "plesiosaurus": {
     "name": "Plesiosauro",
-    "gist": "Rettile marino dal collo lungo che colpisce da lontano con il Morso"
+    "gist": "Rettile marino dal collo lungo che colpisce da lontano con il Morso",
+    "lore": "Un enorme rettile marino con pinne e un collo lungo e sinuoso. Caccia pesci e nuotatori nei mari caldi, colpendo da più lontano di quanto la sua mole lasci pensare."
   },
   "plesiosaurus.traits.hold-breath": {
     "name": "Apnea",
@@ -4573,7 +4796,8 @@
   },
   "polar-bear": {
     "name": "Orso polare",
-    "gist": "Orso artico e nuotatore che dilania con due attacchi di Squarcio"
+    "gist": "Orso artico e nuotatore che dilania con due attacchi di Squarcio",
+    "lore": "Un enorme orso bianco dei ghiacci, a suo agio sia in acqua sia sulla terra. Caccia foche e qualunque altra cosa riesca a prendere."
   },
   "polar-bear.actions.multiattack": {
     "name": "Multiattacco",
@@ -4585,7 +4809,8 @@
   },
   "pony": {
     "name": "Pony",
-    "gist": "Piccola cavalcatura che scalcia con gli Zoccoli"
+    "gist": "Piccola cavalcatura che scalcia con gli Zoccoli",
+    "lore": "Un piccolo cavallo robusto, amato da halfling, nani e bambini. Adatto a essere cavalcato o a trainare un carretto."
   },
   "pony.actions.hooves": {
     "name": "Zoccoli",
@@ -4593,7 +4818,8 @@
   },
   "priest": {
     "name": "Sacerdote",
-    "gist": "Incantatore divino: Fiamma radiosa, incantesimi e Aiuto divino per gli alleati"
+    "gist": "Incantatore divino: Fiamma radiosa, incantesimi e Aiuto divino per gli alleati",
+    "lore": "Un servitore consacrato di una divinità che guida il culto e si prende cura dei fedeli. In battaglia invoca fiamme radiose e aiuto divino per gli alleati."
   },
   "priest.actions.multiattack": {
     "name": "Multiattacco",
@@ -4617,7 +4843,8 @@
   },
   "priest-acolyte": {
     "name": "Sacerdote accolito",
-    "gist": "Incantatore del tempio: Fiamma radiosa, Mazza con danni Radiosi e Aiuto divino"
+    "gist": "Incantatore del tempio: Fiamma radiosa, Mazza con danni Radiosi e Aiuto divino",
+    "lore": "Un giovane membro di un tempio che assiste i sacerdoti nei riti e nei compiti quotidiani. Gli accoliti portano una mazza benedetta di potere radioso e possono offrire un piccolo aiuto divino agli alleati."
   },
   "priest-acolyte.actions.mace": {
     "name": "Mazza",
@@ -4637,7 +4864,8 @@
   },
   "pseudodragon": {
     "name": "Pseudodrago",
-    "gist": "Draghetto con Resistenza alla magia e un Pungiglione che lascia Avvelenati"
+    "gist": "Draghetto con Resistenza alla magia e un Pungiglione che lascia Avvelenati",
+    "lore": "Un drago grande quanto un gatto, dalle scaglie rosso rame, curioso e attratto dagli oggetti luccicanti. Spesso si lega come famiglio a un incantatore gentile. Il pungiglione della coda può stordire un nemico con il suo veleno."
   },
   "pseudodragon.traits.magic-resistance": {
     "name": "Resistenza alla magia",
@@ -4657,7 +4885,8 @@
   },
   "pteranodon": {
     "name": "Pteranodonte",
-    "gist": "Rettile planante che si getta con il Morso e si allontana con Volo sfuggente"
+    "gist": "Rettile planante che si getta con il Morso e si allontana con Volo sfuggente",
+    "lore": "Un rettile volante con un lungo becco e ali membranose, che plana su coste e scogliere per afferrare i pesci. Si tuffa sulla preda e risale prima che qualcosa possa reagire."
   },
   "pteranodon.traits.flyby": {
     "name": "Volo sfuggente",
@@ -4669,7 +4898,8 @@
   },
   "purple-worm": {
     "name": "Verme purpureo",
-    "gist": "Verme gigante scavatore: Morso che afferra, Pungiglione caudale velenoso e Inghiottire"
+    "gist": "Verme gigante scavatore: Morso che afferra, Pungiglione caudale velenoso e Inghiottire",
+    "lore": "Un verme gigantesco che scava nella roccia nelle profondità della terra. Può inghiottire un cavallo intero e la sua coda termina con un pungiglione velenoso mortale. Il terreno trema prima del suo arrivo."
   },
   "purple-worm.traits.tunneler": {
     "name": "Scavatore di tunnel",
@@ -4693,7 +4923,8 @@
   },
   "quasit": {
     "name": "Quasit",
-    "gist": "Demone dispettoso: Squarcio rende Avvelenati, Spaventare, Invisibilità, Mutaforma"
+    "gist": "Demone dispettoso: Squarcio rende Avvelenati, Spaventare, Invisibilità, Mutaforma",
+    "lore": "Un minuscolo demone che fa da famiglio agli incantatori malvagi, sempre pronto a seminare guai e sofferenza. Si muove invisibile o sotto forma di pipistrello, millepiedi o rospo, e i suoi artigli sono velenosi."
   },
   "quasit.traits.magic-resistance": {
     "name": "Resistenza alla magia",
@@ -4717,7 +4948,8 @@
   },
   "rakshasa": {
     "name": "Rakshasa",
-    "gist": "Ingannatore immondo quasi immune alla magia: Tocco maledetto, Ordine funesto, incantesimi"
+    "gist": "Ingannatore immondo quasi immune alla magia: Tocco maledetto, Ordine funesto, incantesimi",
+    "lore": "Un immondo dalla testa di tigre con le mani rivolte all'indietro, che vive nel lusso tra i mortali che governa in segreto. La magia non lo tocca quasi mai, smaschera ogni travestimento e, se ucciso fuori dai Nove Inferi, vi fa semplicemente ritorno."
   },
   "rakshasa.traits.greater-magic-resistance": {
     "name": "Resistenza maggiore alla magia",
@@ -4745,7 +4977,8 @@
   },
   "rat": {
     "name": "Topo",
-    "gist": "Piccolo roditore Agile che morde con il Morso"
+    "gist": "Piccolo roditore Agile che morde con il Morso",
+    "lore": "Un comune roditore che vive in cantine, fogne e stive. I topi portano sporcizia ed escono in gran numero di notte."
   },
   "rat.traits.agile": {
     "name": "Agile",
@@ -4757,7 +4990,8 @@
   },
   "raven": {
     "name": "Corvo",
-    "gist": "Uccello astuto con Imitare e un Becco che becca"
+    "gist": "Uccello astuto con Imitare e un Becco che becca",
+    "lore": "Un uccello dal piumaggio nero e lucido che sa imitare voci e suoni semplici. I corvi sono ladri astuti di oggetti luccicanti e famigli molto apprezzati."
   },
   "raven.traits.mimicry": {
     "name": "Imitare",
@@ -4769,7 +5003,8 @@
   },
   "red-dragon-wyrmling": {
     "name": "Drago rosso cucciolo",
-    "gist": "Giovane drago scalatore con Soffio di fuoco e Squarcio infuocato"
+    "gist": "Giovane drago scalatore con Soffio di fuoco e Squarcio infuocato",
+    "lore": "Un drago rosso appena uscito dall'uovo, già pieno di arroganza e di un caratteraccio. Nidifica tra rocce vulcaniche e picchi elevati, si arrampica con facilità e sputa una vampata di fuoco contro chiunque minacci il suo tesoro."
   },
   "red-dragon-wyrmling.actions.multiattack": {
     "name": "Multiattacco",
@@ -4785,7 +5020,8 @@
   },
   "reef-shark": {
     "name": "Squalo tropicale",
-    "gist": "Cacciatore acquatico in branco: Tattiche del branco e un Morso lacerante"
+    "gist": "Cacciatore acquatico in branco: Tattiche del branco e un Morso lacerante",
+    "lore": "Uno squalo di dimensioni più ridotte che caccia intorno alle barriere coralline e lungo le coste basse, spesso in gruppi che accerchiano un singolo nuotatore."
   },
   "reef-shark.traits.pack-tactics": {
     "name": "Tattiche del branco",
@@ -4801,7 +5037,8 @@
   },
   "remorhaz": {
     "name": "Remorhaz",
-    "gist": "Bestia artica scavatrice con Aura di calore: Morso di Fuoco che afferra, poi Inghiottire"
+    "gist": "Bestia artica scavatrice con Aura di calore: Morso di Fuoco che afferra, poi Inghiottire",
+    "lore": "Un enorme scavatore artico dalle molte zampe, con il dorso incandescente. Il suo corpo è così caldo che toccarlo brucia e può sciogliere il ghiaccio per tendere agguati. Morde la preda e poi la inghiotte intera."
   },
   "remorhaz.traits.heat-aura": {
     "name": "Aura di calore",
@@ -4817,7 +5054,8 @@
   },
   "rhinoceros": {
     "name": "Rinoceronte",
-    "gist": "Bestia alla carica il cui Trafiggere rende Prono il bersaglio dopo una rincorsa"
+    "gist": "Bestia alla carica il cui Trafiggere rende Prono il bersaglio dopo una rincorsa",
+    "lore": "Un erbivoro dalla pelle spessa, con la vista scarsa e un carattere irascibile. Se ha spazio per caricare, può scaraventare a terra un nemico."
   },
   "rhinoceros.actions.gore": {
     "name": "Trafiggere",
@@ -4825,7 +5063,8 @@
   },
   "riding-horse": {
     "name": "Cavallo da galoppo",
-    "gist": "Cavalcatura veloce che si difende con gli Zoccoli"
+    "gist": "Cavalcatura veloce che si difende con gli Zoccoli",
+    "lore": "Un cavallo veloce, addestrato a lunghi viaggi con la sella. Se minacciato scalcia con gli zoccoli, ma preferisce fuggire."
   },
   "riding-horse.actions.hooves": {
     "name": "Zoccoli",
@@ -4833,7 +5072,8 @@
   },
   "roc": {
     "name": "Roc",
-    "gist": "Uccello colossale: Becco, Speroni che afferrano e In picchiata per portare via la preda"
+    "gist": "Uccello colossale: Becco, Speroni che afferrano e In picchiata per portare via la preda",
+    "lore": "Un uccello così grande da nidificare sulle cime dei monti e portar via elefanti e balene. Basta la sua ombra a far fuggire le mandrie. Afferra la preda con gli artigli e la lascia cadere da grandi altezze."
   },
   "roc.actions.multiattack": {
     "name": "Multiattacco",
@@ -4853,7 +5093,8 @@
   },
   "roper": {
     "name": "Fustigatore",
-    "gist": "Predatore a stalattite: Tentacoli che afferrano a 18 m, Riavvolgere verso il Morso"
+    "gist": "Predatore a stalattite: Tentacoli che afferrano a 18 m, Riavvolgere verso il Morso",
+    "lore": "Un predatore delle caverne identico a una stalagmite finché non apre il suo unico occhio. Lancia tentacoli appiccicosi attraverso la grotta, indebolisce chi cattura e lo trascina verso le fauci piene di denti."
   },
   "roper.traits.spider-climb": {
     "name": "Movimenti del ragno",
@@ -4877,7 +5118,8 @@
   },
   "rust-monster": {
     "name": "Rugginofago",
-    "gist": "Divoratore di metallo: le Antenne arrugginiscono armi e armature, Distruggere metallo"
+    "gist": "Divoratore di metallo: le Antenne arrugginiscono armi e armature, Distruggere metallo",
+    "lore": "Uno scavatore simile a un insetto che si nutre di metallo. Le sue antenne piumate trasformano in ruggine armature e armi al minimo tocco. Non è davvero ostile: lanciagli una manciata di chiodi e potrebbe lasciarti in pace."
   },
   "rust-monster.traits.iron-scent": {
     "name": "Fiutare il ferro",
@@ -4905,7 +5147,8 @@
   },
   "saber-toothed-tiger": {
     "name": "Tigre dai denti a sciabola",
-    "gist": "Felino da agguato: Balzo in corsa, due Squarcio, Fuga agile"
+    "gist": "Felino da agguato: Balzo in corsa, due Squarcio, Fuga agile",
+    "lore": "Un possente felino preistorico con due lunghe zanne, che vive ancora nelle terre fredde e selvagge. Balza sulle prede da lontano e le sbrana."
   },
   "saber-toothed-tiger.traits.running-leap": {
     "name": "Balzo in corsa",
@@ -4925,7 +5168,8 @@
   },
   "sahuagin-warrior": {
     "name": "Sahuagin guerriero",
-    "gist": "Predone marino: Frenesia di sangue, Carica acquatica, Telepatia con gli squali"
+    "gist": "Predone marino: Frenesia di sangue, Carica acquatica, Telepatia con gli squali",
+    "lore": "Un diavolo marino dall'aspetto di pesce che razzia i villaggi costieri dalle profondità. I sahuagin comandano gli squali con la mente e l'odore del sangue li manda in frenesia. Danno il meglio in acqua."
   },
   "sahuagin-warrior.traits.blood-frenzy": {
     "name": "Frenesia di sangue",
@@ -4953,7 +5197,8 @@
   },
   "salamander": {
     "name": "Salamandra",
-    "gist": "Serpente guerriero di fuoco: Aura di fuoco, Lancia di fuoco, Stritolare"
+    "gist": "Serpente guerriero di fuoco: Aura di fuoco, Lancia di fuoco, Stritolare",
+    "lore": "Un guerriero dal corpo di serpente proveniente dal Piano Elementale del Fuoco, così rovente che toccarlo fa male. Brandisce una lancia di fiamma e stringe i nemici tra le sue spire ardenti."
   },
   "salamander.traits.fire-aura": {
     "name": "Aura di fuoco",
@@ -4973,7 +5218,8 @@
   },
   "satyr": {
     "name": "Satiro",
-    "gist": "Festaiolo fatato: Resistenza alla magia, Zoccoli che spingono, Derisione Psichica"
+    "gist": "Festaiolo fatato: Resistenza alla magia, Zoccoli che spingono, Derisione Psichica",
+    "lore": "Un folletto gaudente dalle zampe di capra, abitante dei boschi selvaggi, devoto a musica, vino e scherzi. Colpisce i nemici con gli zoccoli e li schernisce fino a ferirne la mente."
   },
   "satyr.traits.magic-resistance": {
     "name": "Resistenza alla magia",
@@ -4989,7 +5235,8 @@
   },
   "scorpion": {
     "name": "Scorpione",
-    "gist": "Piccolo aracnide il cui Pungiglione aggiunge danni da Veleno"
+    "gist": "Piccolo aracnide il cui Pungiglione aggiunge danni da Veleno",
+    "lore": "Un piccolo aracnide che si nasconde sotto le pietre e dentro gli stivali. La sua puntura è dolorosa e leggermente velenosa."
   },
   "scorpion.actions.sting": {
     "name": "Pungiglione",
@@ -4997,7 +5244,8 @@
   },
   "scout": {
     "name": "Esploratore",
-    "gist": "Umanoide esperto di terre selvagge che alterna Spada corta e Arco lungo"
+    "gist": "Umanoide esperto di terre selvagge che alterna Spada corta e Arco lungo",
+    "lore": "Un abile segugio e vedetta che si muove silenzioso nelle terre selvagge, con l'occhio attento e l'arco pronto."
   },
   "scout.actions.multiattack": {
     "name": "Multiattacco",
@@ -5013,7 +5261,8 @@
   },
   "sea-hag": {
     "name": "Megera marina",
-    "gist": "Fata orrenda: Aspetto orripilante rende Spaventati, Sguardo mortale li abbatte"
+    "gist": "Fata orrenda: Aspetto orripilante rende Spaventati, Sguardo mortale li abbatte",
+    "lore": "Una megera delle coste e dei luoghi sommersi, così orribile che basta vederla per indietreggiare terrorizzati. Odia la bellezza e la rovina ovunque possa. Il suo sguardo può uccidere chi è già in preda al terrore."
   },
   "sea-hag.traits.amphibious": {
     "name": "Anfibio",
@@ -5041,7 +5290,8 @@
   },
   "seahorse": {
     "name": "Cavalluccio marino",
-    "gist": "Nuotatore innocuo che fugge con Scatto acquatico"
+    "gist": "Nuotatore innocuo che fugge con Scatto acquatico",
+    "lore": "Un minuscolo pesce innocuo con la testa a forma di cavallo, che si lascia trasportare tra le alghe. Al primo pericolo schizza via."
   },
   "seahorse.traits.water-breathing": {
     "name": "Respirare sott'acqua",
@@ -5053,7 +5303,8 @@
   },
   "shadow": {
     "name": "Ombra",
-    "gist": "Non morto furtivo: Colpo prosciugante toglie Forza, Furtività d'ombra al buio"
+    "gist": "Non morto furtivo: Colpo prosciugante toglie Forza, Furtività d'ombra al buio",
+    "lore": "Un'ombra non morta nata da un'anima consumata dall'oscurità. Scivola fuori dal buio per prosciugare la forza dei corpi vivi e chi uccide si rialza come nuova ombra. La luce del sole e i danni radiosi sono i suoi punti deboli."
   },
   "shadow.traits.amorphous": {
     "name": "Amorfo",
@@ -5073,7 +5324,8 @@
   },
   "shambling-mound": {
     "name": "Cumulo strisciante",
-    "gist": "Cumulo vegetale: Radici elettrificate, Avviluppare, Assorbimento del fulmine"
+    "gist": "Cumulo vegetale: Radici elettrificate, Avviluppare, Assorbimento del fulmine",
+    "lore": "Un cumulo di vegetazione marcia che ha preso vita in una palude. Inghiotte e soffoca le sue vittime. Il fulmine non lo ferisce: al contrario, quell'energia lo rende più forte."
   },
   "shambling-mound.traits.lightning-absorption": {
     "name": "Assorbimento del fulmine",
@@ -5093,7 +5345,8 @@
   },
   "shield-guardian": {
     "name": "Guardiano protettore",
-    "gist": "Guardia vincolata a un amuleto: Protezione, Incantesimo custodito, Rigenerazione"
+    "gist": "Guardia vincolata a un amuleto: Protezione, Incantesimo custodito, Rigenerazione",
+    "lore": "Un alto costrutto legato a un amuleto, costruito per proteggere chi lo indossa. Si frappone ai colpi destinati al padrone, custodisce un incantesimo da liberare su comando e si ripara col tempo."
   },
   "shield-guardian.traits.bound": {
     "name": "Vincolato",
@@ -5121,7 +5374,8 @@
   },
   "shrieker-fungus": {
     "name": "Boleto stridente",
-    "gist": "Fungo allarme immobile: Stridio quando si avvicinano creature o Luce intensa"
+    "gist": "Fungo allarme immobile: Stridio quando si avvicinano creature o Luce intensa",
+    "lore": "Un fungo grande quanto una persona, incapace di muoversi o combattere. Quando una luce o una creatura si avvicina, emette un urlo acuto che allerta tutto ciò che c'è intorno: zittirlo in fretta è importante."
   },
   "shrieker-fungus.reactions.shriek": {
     "name": "Stridio",
@@ -5129,7 +5383,8 @@
   },
   "silver-dragon-wyrmling": {
     "name": "Drago d'argento cucciolo",
-    "gist": "Giovane drago: Soffio di freddo e Soffio paralizzante a cono"
+    "gist": "Giovane drago: Soffio di freddo e Soffio paralizzante a cono",
+    "lore": "Un giovane drago d'argento, socievole e curioso verso gli altri popoli, spesso nascosto tra le cime innevate. Se minacciato soffia una raffica di gelo o un gas che paralizza i nemici."
   },
   "silver-dragon-wyrmling.actions.multiattack": {
     "name": "Multiattacco",
@@ -5149,7 +5404,8 @@
   },
   "skeleton": {
     "name": "Scheletro",
-    "gist": "Soldato non morto animato che combatte con Spada corta e Arco corto"
+    "gist": "Soldato non morto animato che combatte con Spada corta e Arco corto",
+    "lore": "Le ossa dei morti rianimate dalla necromanzia per servire come soldati e custodi instancabili. Gli scheletri eseguono alla lettera ordini semplici. Le armi contundenti li frantumano più facilmente."
   },
   "skeleton.actions.shortsword": {
     "name": "Spada corta",
@@ -5161,7 +5417,8 @@
   },
   "solar": {
     "name": "Solar",
-    "gist": "Angelo supremo: Spada volante, Arco assassino, Sguardo accecante, Teletrasporto radioso"
+    "gist": "Angelo supremo: Spada volante, Arco assassino, Sguardo accecante, Teletrasporto radioso",
+    "lore": "Il più potente degli angeli, al fianco degli dèi stessi. La sua spada vola da sola, le sue frecce possono uccidere con un solo colpo e il suo sguardo acceca. Pochi mortali ne vedono uno, ancora meno sopravvivono a sfidarlo."
   },
   "solar.traits.divine-awareness": {
     "name": "Consapevolezza divina",
@@ -5209,7 +5466,8 @@
   },
   "specter": {
     "name": "Spettro",
-    "gist": "Non morto incorporeo: Risucchio di vita riduce i Punti Ferita massimi, attraversa i muri"
+    "gist": "Non morto incorporeo: Risucchio di vita riduce i Punti Ferita massimi, attraversa i muri",
+    "lore": "Lo spirito rabbioso di chi è morto lasciando qualcosa in sospeso, legato al luogo della sua morte. Attraversa i muri e il suo tocco gelido prosciuga la vita. La luce del sole lo indebolisce."
   },
   "specter.traits.incorporeal-movement": {
     "name": "Movimento incorporeo",
@@ -5225,7 +5483,8 @@
   },
   "sphinx-of-lore": {
     "name": "Sfinge della conoscenza",
-    "gist": "Sfinge guardiana imperscrutabile: Ruggito spezza-mente, incantesimi, Peso degli anni"
+    "gist": "Sfinge guardiana imperscrutabile: Ruggito spezza-mente, incantesimi, Peso degli anni",
+    "lore": "Un leone alato dal volto umano, custode di segreti e di antichi saperi. Mette alla prova i visitatori con enigmi e domande più che con gli artigli. Il suo ruggito lacera la mente e lancia incantesimi potenti."
   },
   "sphinx-of-lore.traits.inscrutable": {
     "name": "Imperscrutabile",
@@ -5261,7 +5520,8 @@
   },
   "sphinx-of-valor": {
     "name": "Sfinge del valore",
-    "gist": "Sfinge guardiana imperscrutabile: Artigli, Ruggito magico mutevole, Peso degli anni"
+    "gist": "Sfinge guardiana imperscrutabile: Artigli, Ruggito magico mutevole, Peso degli anni",
+    "lore": "Un leone alato dal volto umano, posto dagli dèi a guardia di luoghi sacri per mettere alla prova il coraggio di chi li cerca. Il suo ruggito magico ha un effetto diverso ogni volta e può far gravare il peso degli anni su un nemico, invecchiandolo all'istante."
   },
   "sphinx-of-valor.traits.inscrutable": {
     "name": "Imperscrutabile",
@@ -5297,7 +5557,8 @@
   },
   "sphinx-of-wonder": {
     "name": "Sfinge della meraviglia",
-    "gist": "Piccolo guardiano celestiale: Squarcio Radioso, Impeto di ingegno, Resistenza alla magia"
+    "gist": "Piccolo guardiano celestiale: Squarcio Radioso, Impeto di ingegno, Resistenza alla magia",
+    "lore": "Un piccolo celestiale alato dalla curiosità giocosa, custode di segreti che ispirano più che mettere alla prova. Aiuta gli alleati con lampi improvvisi d'ingegno e i suoi artigli colpiscono con luce radiosa."
   },
   "sphinx-of-wonder.traits.magic-resistance": {
     "name": "Resistenza alla magia",
@@ -5313,7 +5574,8 @@
   },
   "spider": {
     "name": "Ragno",
-    "gist": "Arrampicatore delle ragnatele: Movimenti del ragno, Andatura sulla ragnatela, Morso"
+    "gist": "Arrampicatore delle ragnatele: Movimenti del ragno, Andatura sulla ragnatela, Morso",
+    "lore": "Un comune ragno che tesse ragnatele negli angoli e nei boschi bui. Il suo morso contiene un veleno debole."
   },
   "spider.traits.spider-climb": {
     "name": "Movimenti del ragno",
@@ -5329,7 +5591,8 @@
   },
   "spirit-naga": {
     "name": "Naga spirituale",
-    "gist": "Serpente incantatore immortale: Morso velenoso, Raggio necrotico, Ristoro immondo"
+    "gist": "Serpente incantatore immortale: Morso velenoso, Raggio necrotico, Ristoro immondo",
+    "lore": "Un serpente dalla testa umana, divorato dal rancore e affamato di potere. Lancia incantesimi oscuri e spara raggi necrotici. Se ucciso, torna in vita dopo qualche giorno e solo l'incantesimo desiderio può impedirlo."
   },
   "spirit-naga.traits.fiendish-restoration": {
     "name": "Ristoro immondo",
@@ -5353,7 +5616,8 @@
   },
   "sprite": {
     "name": "Spiritello",
-    "gist": "Folletto minuscolo: Arco ammaliante che Affascina, Vista del cuore, Invisibilità"
+    "gist": "Folletto minuscolo: Arco ammaliante che Affascina, Vista del cuore, Invisibilità",
+    "lore": "Un minuscolo folletto alato che protegge le radure dei boschi. Percepisce i sentimenti altrui, diventa invisibile a piacere e scocca frecce incantate che possono ammaliare la vittima."
   },
   "sprite.actions.needle-sword": {
     "name": "Ago da battaglia",
@@ -5373,7 +5637,8 @@
   },
   "spy": {
     "name": "Spia",
-    "gist": "Infiltratore abile: lama e Balestra a mano con Veleno, Azione scaltra per sgusciare via"
+    "gist": "Infiltratore abile: lama e Balestra a mano con Veleno, Azione scaltra per sgusciare via",
+    "lore": "Un infiltrato pagato per raccogliere segreti e restare nascosto. La spia colpisce con una lama avvelenata o una balestra a mano e sparisce prima che arrivino le guardie."
   },
   "spy.actions.shortsword": {
     "name": "Spada corta",
@@ -5389,7 +5654,8 @@
   },
   "steam-mephit": {
     "name": "Mephit del vapore",
-    "gist": "Folletto elementale: Soffio di vapore rallenta, Forma sfocata, Esplosione mortale"
+    "gist": "Folletto elementale: Soffio di vapore rallenta, Forma sfocata, Esplosione mortale",
+    "lore": "Uno spiritello vaporoso di vapore e acqua bollente, prepotente e pieno di sé. Spruzza vapore ustionante che rallenta le vittime e rende sfocata la propria sagoma. Quando muore esplode in una nube rovente."
   },
   "steam-mephit.traits.blurred-form": {
     "name": "Forma sfocata",
@@ -5409,7 +5675,8 @@
   },
   "stirge": {
     "name": "Uccello stigeo",
-    "gist": "Volatile succhiasangue: la Proboscide si attacca e dissangua la vittima"
+    "gist": "Volatile succhiasangue: la Proboscide si attacca e dissangua la vittima",
+    "lore": "Un parassita simile a un pipistrello con un lungo naso affilato come un ago, che si attacca alle vittime per berne il sangue. Gli uccelli stigei volano in stormi tra grotte e paludi. Staccarne uno richiede fatica."
   },
   "stirge.actions.proboscis": {
     "name": "Proboscide",
@@ -5417,7 +5684,8 @@
   },
   "stone-giant": {
     "name": "Gigante delle pietre",
-    "gist": "Gigante solitario: Randello di pietra, Macigno che rende Prono, Deviare proiettili"
+    "gist": "Gigante solitario: Randello di pietra, Macigno che rende Prono, Deviare proiettili",
+    "lore": "Un gigante solitario dalla pelle grigia che vive in caverne profonde e considera il mondo di superficie come un sogno. I giganti delle pietre sono artisti della roccia e scagliano massi con precisione letale, ma sanno anche deviare le pietre lanciate contro di loro."
   },
   "stone-giant.actions.multiattack": {
     "name": "Multiattacco",
@@ -5437,7 +5705,8 @@
   },
   "stone-golem": {
     "name": "Golem di pietra",
-    "gist": "Costrutto resistente alla magia: Schianto, Dardo vigoroso e Lentezza"
+    "gist": "Costrutto resistente alla magia: Schianto, Dardo vigoroso e Lentezza",
+    "lore": "Un'enorme statua di pietra scolpita animata dalla magia, spesso a guardia di templi e tombe. Resiste alla maggior parte degli incantesimi, colpisce con forza devastante e può rallentare tutti quelli che ha intorno."
   },
   "stone-golem.traits.immutable-form": {
     "name": "Forma immutabile",
@@ -5465,7 +5734,8 @@
   },
   "storm-giant": {
     "name": "Gigante delle tempeste",
-    "gist": "Gigante anfibio del cielo: Spada tempestosa, Saetta e Tempesta di fulmini"
+    "gist": "Gigante anfibio del cielo: Spada tempestosa, Saetta e Tempesta di fulmini",
+    "lore": "Il più potente dei giganti, che vive in castelli tra le nuvole o sotto il mare. I giganti delle tempeste sono saggi e solitari e leggono i presagi nel tempo atmosferico. Se adirati, invocano fulmini e tuoni."
   },
   "storm-giant.traits.amphibious": {
     "name": "Anfibio",
@@ -5493,7 +5763,8 @@
   },
   "succubus": {
     "name": "Succube",
-    "gist": "Immondo seducente: Fascino per dominare, poi Bacio prosciugante"
+    "gist": "Immondo seducente: Fascino per dominare, poi Bacio prosciugante",
+    "lore": "Un immondo che seduce i mortali sotto un aspetto bellissimo e li trascina alla rovina. Il suo fascino trasforma la vittima in un servitore consenziente e il suo bacio ne prosciuga la vita."
   },
   "succubus.traits.incubus-form": {
     "name": "Forma incubo",
@@ -5521,7 +5792,8 @@
   },
   "swarm-of-bats": {
     "name": "Sciame di pipistrelli",
-    "gist": "Nube volante di pipistrelli che avvolge i nemici con i Morsi, più debole se Sanguinante"
+    "gist": "Nube volante di pipistrelli che avvolge i nemici con i Morsi, più debole se Sanguinante",
+    "lore": "Una nuvola svolazzante di pipistrelli che esce da una grotta al tramonto. Lo sciame morde tutto ciò che trova sul suo cammino, ma perde forza man mano che il numero cala."
   },
   "swarm-of-bats.traits.swarm": {
     "name": "Sciame",
@@ -5533,7 +5805,8 @@
   },
   "swarm-of-crawling-claws": {
     "name": "Orda di artigli striscianti",
-    "gist": "Sciame non morto di mani: danni Necrotici con l'Orda di mani afferranti"
+    "gist": "Sciame non morto di mani: danni Necrotici con l'Orda di mani afferranti",
+    "lore": "Decine di mani mozzate animate dalla necromanzia, che corrono sul pavimento come ragni. Tirano le gambe e graffiano i volti, infliggendo danni necrotici."
   },
   "swarm-of-crawling-claws.traits.swarm": {
     "name": "Sciame",
@@ -5545,7 +5818,8 @@
   },
   "swarm-of-insects": {
     "name": "Sciame di insetti",
-    "gist": "Massa brulicante che avvolge i nemici con Morsi velenosi"
+    "gist": "Massa brulicante che avvolge i nemici con Morsi velenosi",
+    "lore": "Una massa ronzante o strisciante di insetti, come vespe, scarafaggi o millepiedi. Circonda le vittime e le punge e morde con il suo veleno."
   },
   "swarm-of-insects.traits.spider-climb": {
     "name": "Movimenti del ragno",
@@ -5561,7 +5835,8 @@
   },
   "swarm-of-piranhas": {
     "name": "Banco di piranha",
-    "gist": "Sciame acquatico: i Morsi hanno Vantaggio su chiunque sia già ferito"
+    "gist": "Sciame acquatico: i Morsi hanno Vantaggio su chiunque sia già ferito",
+    "lore": "Un intero banco di piranha che fa ribollire l'acqua di rosso. Il banco spolpa la carne in pochi istanti e colpisce con più ferocia i feriti."
   },
   "swarm-of-piranhas.traits.swarm": {
     "name": "Sciame",
@@ -5577,7 +5852,8 @@
   },
   "swarm-of-rats": {
     "name": "Colonia di topi",
-    "gist": "Orda brulicante che invade lo spazio del nemico con i Morsi"
+    "gist": "Orda brulicante che invade lo spazio del nemico con i Morsi",
+    "lore": "Una marea squittente di topi che sbuca da fogne o cantine. Invade lo spazio di un nemico e rosicchia tutto ciò che raggiunge."
   },
   "swarm-of-rats.traits.swarm": {
     "name": "Sciame",
@@ -5589,7 +5865,8 @@
   },
   "swarm-of-ravens": {
     "name": "Stormo di corvi",
-    "gist": "Stormo volante: Becchi che beccano e una Cacofonia che lascia Assordati"
+    "gist": "Stormo volante: Becchi che beccano e una Cacofonia che lascia Assordati",
+    "lore": "Uno stormo stridente di corvi che si getta in gruppo sugli intrusi. Gli uccelli beccano i volti e il loro baccano è così forte da assordare."
   },
   "swarm-of-ravens.traits.swarm": {
     "name": "Sciame",
@@ -5605,7 +5882,8 @@
   },
   "swarm-of-venomous-snakes": {
     "name": "Colonia di serpenti velenosi",
-    "gist": "Sciame di serpi i cui Morsi infliggono molti danni da Veleno"
+    "gist": "Sciame di serpi i cui Morsi infliggono molti danni da Veleno",
+    "lore": "Un groviglio di serpenti velenosi che si contorcono, nascosti in fosse, rovine e trappole di templi. Ogni morso aggiunge una forte dose di veleno."
   },
   "swarm-of-venomous-snakes.traits.swarm": {
     "name": "Sciame",
@@ -5617,7 +5895,8 @@
   },
   "tarrasque": {
     "name": "Tarrasque",
-    "gist": "Bestia d'assedio inarrestabile: Morso, Ruggito tonante, Inghiottire, Carapace riflettente"
+    "gist": "Bestia d'assedio inarrestabile: Morso, Ruggito tonante, Inghiottire, Carapace riflettente",
+    "lore": "Una leggendaria macchina di distruzione che dorme per ere sotto la terra e si risveglia per divorare intere regioni. Il suo carapace rimanda indietro alcuni incantesimi verso chi li ha lanciati e può inghiottire un cavallo in un boccone. I regni cadono al suo passaggio."
   },
   "tarrasque.traits.legendary-resistance": {
     "name": "Resistenza leggendaria",
@@ -5669,7 +5948,8 @@
   },
   "tiger": {
     "name": "Tigre",
-    "gist": "Grande felino in agguato: lo Squarcio fa cadere Prona la preda, Fuga agile per sparire"
+    "gist": "Grande felino in agguato: lo Squarcio fa cadere Prona la preda, Fuga agile per sparire",
+    "lore": "Un grande felino striato che caccia da solo nella giungla e nella foresta. Balza sulla preda per atterrarla, poi sparisce di nuovo nella vegetazione."
   },
   "tiger.actions.rend": {
     "name": "Squarcio",
@@ -5681,7 +5961,8 @@
   },
   "tough": {
     "name": "Bruto",
-    "gist": "Teppista di strada: Tattiche del branco, Mazza e Balestra pesante"
+    "gist": "Teppista di strada: Tattiche del branco, Mazza e Balestra pesante",
+    "lore": "Uno scagnozzo a pagamento o un teppista di strada che vive dei suoi muscoli. I bruti lavorano in bande e si accaniscono su chi sembra solo."
   },
   "tough.traits.pack-tactics": {
     "name": "Tattiche del branco",
@@ -5697,7 +5978,8 @@
   },
   "tough-boss": {
     "name": "Capo dei bruti",
-    "gist": "Capo dei bruti: Martello da guerra che spinge, Balestra pesante, Tattiche del branco"
+    "gist": "Capo dei bruti: Martello da guerra che spinge, Balestra pesante, Tattiche del branco",
+    "lore": "Il capo di una banda di bruti, più grosso, più cattivo e meglio armato degli altri. Il capo spinge via i nemici con il martello da guerra e tiene in riga la banda."
   },
   "tough-boss.traits.pack-tactics": {
     "name": "Tattiche del branco",
@@ -5717,7 +5999,8 @@
   },
   "treant": {
     "name": "Treant",
-    "gist": "Antico albero guardiano: Proiettili di corteccia, Animare alberi, Mostro da assedio"
+    "gist": "Antico albero guardiano: Proiettili di corteccia, Animare alberi, Mostro da assedio",
+    "lore": "Un albero antico che si è risvegliato e ha imparato a pensare e parlare, e protegge la sua foresta con una forza lenta ma terribile. Può risvegliare gli alberi vicini perché combattano al suo fianco e abbatte le mura con facilità. Il fuoco è la sua grande paura."
   },
   "treant.traits.siege-monster": {
     "name": "Mostro da assedio",
@@ -5741,7 +6024,8 @@
   },
   "triceratops": {
     "name": "Triceratopo",
-    "gist": "Dinosauro cornuto: Trafiggere in carica che rende Prono"
+    "gist": "Dinosauro cornuto: Trafiggere in carica che rende Prono",
+    "lore": "Un enorme dinosauro erbivoro con tre corna e un collare osseo. Di solito tranquillo, carica per difendere la mandria e può travolgere qualsiasi cosa sul suo cammino."
   },
   "triceratops.actions.multiattack": {
     "name": "Multiattacco",
@@ -5778,7 +6062,8 @@
   },
   "troll-limb": {
     "name": "Arto di troll",
-    "gist": "Pezzo di troll mozzato: Rigenerazione salvo Fuoco o Acido, Squarcio, Generare troll"
+    "gist": "Pezzo di troll mozzato: Rigenerazione salvo Fuoco o Acido, Squarcio, Generare troll",
+    "lore": "Un pezzo mozzato di troll che si rifiuta di morire. Striscia e graffia da solo e, se lasciato in pace, può crescere fino a diventare un nuovo troll intero. Bisogna bruciarlo prima che succeda."
   },
   "troll-limb.traits.regeneration": {
     "name": "Rigenerazione",
@@ -5794,7 +6079,8 @@
   },
   "tyrannosaurus-rex": {
     "name": "Tirannosauro",
-    "gist": "Dinosauro supremo: Morso che afferra e Trattiene, Coda poderosa"
+    "gist": "Dinosauro supremo: Morso che afferra e Trattiene, Coda poderosa",
+    "lore": "Il re dei dinosauri, un predatore enorme con fauci capaci di afferrare e bloccare un cavallo. Caccia con la vista e l'olfatto e la coda spazza via tutto ciò che ha alle spalle."
   },
   "tyrannosaurus-rex.actions.multiattack": {
     "name": "Multiattacco",
@@ -5810,7 +6096,8 @@
   },
   "unicorn": {
     "name": "Unicorno",
-    "gist": "Guardiano sacro: Corno radioso, Benedizione dell'unicorno che cura, Scudo luccicante"
+    "gist": "Guardiano sacro: Corno radioso, Benedizione dell'unicorno che cura, Scudo luccicante",
+    "lore": "Un cavallo bianco con un unico corno a spirale, custode delle radure sacre della foresta. Il suo corno colpisce con forza radiosa e la sua benedizione guarisce i feriti. Si mostra solo ai puri di cuore."
   },
   "unicorn.traits.legendary-resistance": {
     "name": "Resistenza leggendaria",
@@ -5850,7 +6137,8 @@
   },
   "vampire": {
     "name": "Vampiro",
-    "gist": "Nobile non morto mutaforma: Morso che prosciuga, Fascino, Fuga nebbiosa; teme il sole"
+    "gist": "Nobile non morto mutaforma: Morso che prosciuga, Fascino, Fuga nebbiosa; teme il sole",
+    "lore": "Un nobile non morto che si nutre del sangue dei vivi e governa dall'ombra. Ammalia le vittime, cammina sui muri e si trasforma in pipistrello o nebbia. La luce del sole, l'acqua corrente e un paletto nel cuore sono le sue debolezze classiche."
   },
   "vampire.traits.legendary-resistance": {
     "name": "Resistenza leggendaria",
@@ -5914,7 +6202,8 @@
   },
   "vampire-familiar": {
     "name": "Famiglio del vampiro",
-    "gist": "Servitore di un vampiro: Pugnale ombroso Necrotico, Agilità immortale"
+    "gist": "Servitore di un vampiro: Pugnale ombroso Necrotico, Agilità immortale",
+    "lore": "Un servitore vivente legato a un vampiro, che protegge il padrone di giorno nella speranza di ricevere in dono la non morte. Colpisce con un pugnale d'ombra e si muove con un'agilità innaturale."
   },
   "vampire-familiar.traits.vampiric-connection": {
     "name": "Connessione vampirica",
@@ -5934,7 +6223,8 @@
   },
   "vampire-spawn": {
     "name": "Progenie vampirica",
-    "gist": "Vampiro minore: Artigli che afferrano, Morso che risucchia, Movimenti del Ragno"
+    "gist": "Vampiro minore: Artigli che afferrano, Morso che risucchia, Movimenti del Ragno",
+    "lore": "Una vittima di un vampiro risorta come vampiro minore, schiava del suo creatore. Afferra la preda con mani artigliate e ne beve il sangue. Ha gli stessi punti deboli di un vampiro, compresa la luce del sole."
   },
   "vampire-spawn.traits.spider-climb": {
     "name": "Movimenti del ragno",
@@ -5978,7 +6268,8 @@
   },
   "venomous-snake": {
     "name": "Serpente velenoso",
-    "gist": "Serpente il cui Morso aggiunge danni da Veleno"
+    "gist": "Serpente il cui Morso aggiunge danni da Veleno",
+    "lore": "Un serpente il cui morso inietta un veleno doloroso. Si nasconde tra l'erba e le rocce e attacca quando viene calpestato o messo alle strette."
   },
   "venomous-snake.actions.bite": {
     "name": "Morso",
@@ -5986,7 +6277,8 @@
   },
   "violet-fungus": {
     "name": "Fungo viola",
-    "gist": "Fungo strisciante che sferza due volte con il Tocco marcescente Necrotico"
+    "gist": "Fungo strisciante che sferza due volte con il Tocco marcescente Necrotico",
+    "lore": "Un fungo viola che striscia lentamente sul fondo delle caverne. Sferza le creature vicine con steli il cui tocco fa marcire la carne."
   },
   "violet-fungus.actions.multiattack": {
     "name": "Multiattacco",
@@ -5998,7 +6290,8 @@
   },
   "vrock": {
     "name": "Vrock",
-    "gist": "Demone avvoltoio: Sbrandellare velenoso, Spore, Stridio stordente che lascia Stordito"
+    "gist": "Demone avvoltoio: Sbrandellare velenoso, Spore, Stridio stordente che lascia Stordito",
+    "lore": "Un demone dell'Abisso dalla testa di avvoltoio, crudele e avido. Lancia stridii che stordiscono i nemici, scrolla spore velenose dalle piume e squarcia la carne con becco e artigli."
   },
   "vrock.traits.demonic-restoration": {
     "name": "Ristoro demoniaco",
@@ -6026,7 +6319,8 @@
   },
   "vulture": {
     "name": "Avvoltoio",
-    "gist": "Uccello necrofago che attacca in gruppo con Tattiche del branco e Becco"
+    "gist": "Uccello necrofago che attacca in gruppo con Tattiche del branco e Becco",
+    "lore": "Un uccello spazzino che volteggia sopra chi sta morendo. Gli avvoltoi si radunano in gruppo e beccano i più deboli."
   },
   "vulture.traits.pack-tactics": {
     "name": "Tattiche del branco",
@@ -6038,7 +6332,8 @@
   },
   "warhorse": {
     "name": "Cavallo da guerra",
-    "gist": "Cavalcatura da battaglia: gli Zoccoli in carica fanno cadere Proni i nemici"
+    "gist": "Cavalcatura da battaglia: gli Zoccoli in carica fanno cadere Proni i nemici",
+    "lore": "Un cavallo forte e ben addestrato, allevato per la battaglia. Non si spaventa in combattimento e, se carica, può travolgere e atterrare un nemico."
   },
   "warhorse.actions.hooves": {
     "name": "Zoccoli",
@@ -6046,7 +6341,8 @@
   },
   "warhorse-skeleton": {
     "name": "Scheletro di cavallo da guerra",
-    "gist": "Cavalcatura non morta: gli Zoccoli in carica fanno cadere Proni i nemici"
+    "gist": "Cavalcatura non morta: gli Zoccoli in carica fanno cadere Proni i nemici",
+    "lore": "Le ossa di un cavallo da guerra rianimate dalla necromanzia, spesso cavalcate da cavalieri non morti. Carica ancora come in vita, atterrando i nemici. I colpi contundenti lo spezzano più facilmente."
   },
   "warhorse-skeleton.actions.hooves": {
     "name": "Zoccoli",
@@ -6054,7 +6350,8 @@
   },
   "warrior-infantry": {
     "name": "Guerriero di fanteria",
-    "gist": "Soldato semplice: Tattiche del branco e una Lancia"
+    "gist": "Soldato semplice: Tattiche del branco e una Lancia",
+    "lore": "Un comune soldato di fanteria di un esercito o di una milizia. I fanti combattono in formazione serrata con le lance, collaborando per abbattere un nemico alla volta."
   },
   "warrior-infantry.traits.pack-tactics": {
     "name": "Tattiche del branco",
@@ -6066,7 +6363,8 @@
   },
   "warrior-veteran": {
     "name": "Guerriero veterano",
-    "gist": "Soldato esperto: Spadone o Balestra pesante, più Parata"
+    "gist": "Soldato esperto: Spadone o Balestra pesante, più Parata",
+    "lore": "Un soldato temprato che è sopravvissuto a molte campagne. I veterani menano fendenti con lo spadone o tirano con la balestra pesante e sanno come parare un colpo."
   },
   "warrior-veteran.actions.multiattack": {
     "name": "Multiattacco",
@@ -6086,7 +6384,8 @@
   },
   "water-elemental": {
     "name": "Elementale dell'acqua",
-    "gist": "Onda vivente: Forma d'acqua, Sommergere afferra e travolge chi è nel suo spazio"
+    "gist": "Onda vivente: Forma d'acqua, Sommergere afferra e travolge chi è nel suo spazio",
+    "lore": "Un'onda vivente proveniente dal Piano Elementale dell'Acqua. Si abbatte sui nemici, li trascina nel proprio corpo e li percuote. Può scorrere attraverso la fessura più stretta e il freddo la rallenta."
   },
   "water-elemental.traits.freeze": {
     "name": "Congelamento",
@@ -6110,7 +6409,8 @@
   },
   "weasel": {
     "name": "Faina",
-    "gist": "Piccolo predatore rapido con un Morso preciso"
+    "gist": "Piccolo predatore rapido con un Morso preciso",
+    "lore": "Un piccolo predatore rapido che si infila nelle tane per cacciare topi, conigli e uccelli. Morde in fretta e raramente sbaglia."
   },
   "weasel.actions.bite": {
     "name": "Morso",
@@ -6118,7 +6418,8 @@
   },
   "werebear": {
     "name": "Orso mannaro",
-    "gist": "Licantropo orso: Mutaforma, Squarcio e Morso in forma d'orso, Ascia"
+    "gist": "Licantropo orso: Mutaforma, Squarcio e Morso in forma d'orso, Ascia",
+    "lore": "Una persona maledetta che diventa orso, spesso un custode solitario delle terre selvagge più che un mostro. Passa da forma umana a forma d'orso o ibrida e combatte con ascia, artigli e morso. Il suo morso trasmette la maledizione."
   },
   "werebear.actions.multiattack": {
     "name": "Multiattacco",
@@ -6142,7 +6443,8 @@
   },
   "wereboar": {
     "name": "Cinghiale mannaro",
-    "gist": "Licantropo cinghiale mutaforma: Trafiggere che maledice, Zanne alla carica"
+    "gist": "Licantropo cinghiale mutaforma: Trafiggere che maledice, Zanne alla carica",
+    "lore": "Un licantropo irascibile che si trasforma in un enorme cinghiale. Carica con le zanne per atterrare i nemici e le sue cornate possono trasmettere la maledizione."
   },
   "wereboar.actions.multiattack": {
     "name": "Multiattacco",
@@ -6166,7 +6468,8 @@
   },
   "wererat": {
     "name": "Topo mannaro",
-    "gist": "Licantropo ratto mutaforma il cui Morso trasmette la maledizione"
+    "gist": "Licantropo ratto mutaforma il cui Morso trasmette la maledizione",
+    "lore": "Un licantropo furbo che vive in città, nascosto tra i poveri, e guida branchi di topi nelle fogne. Assume la forma di un topo o di un ibrido uomo-topo e il suo morso diffonde la maledizione."
   },
   "wererat.actions.multiattack": {
     "name": "Multiattacco",
@@ -6190,7 +6493,8 @@
   },
   "weretiger": {
     "name": "Tigre mannara",
-    "gist": "Licantropo tigre mutaforma: Morso che maledice, Movimento predatorio"
+    "gist": "Licantropo tigre mutaforma: Morso che maledice, Movimento predatorio",
+    "lore": "Un licantropo fiero e solitario che diventa un grande felino striato. Si aggira in silenzio e colpisce con artigli e morso, e il morso porta la maledizione."
   },
   "weretiger.actions.multiattack": {
     "name": "Multiattacco",
@@ -6218,7 +6522,8 @@
   },
   "werewolf": {
     "name": "Lupo mannaro",
-    "gist": "Licantropo lupo mutaforma: Morso che maledice, Tattiche del branco"
+    "gist": "Licantropo lupo mutaforma: Morso che maledice, Tattiche del branco",
+    "lore": "Il più temuto dei licantropi, una persona che si trasforma in lupo o in un feroce ibrido uomo-lupo. I lupi mannari cacciano in branco e chiunque venga morso rischia di diventare uno di loro."
   },
   "werewolf.traits.pack-tactics": {
     "name": "Tattiche del branco",
@@ -6246,7 +6551,8 @@
   },
   "white-dragon-wyrmling": {
     "name": "Drago bianco cucciolo",
-    "gist": "Giovane drago dei ghiacci: Soffio di freddo, Squarcio gelido, Camminare sul ghiaccio"
+    "gist": "Giovane drago dei ghiacci: Soffio di freddo, Squarcio gelido, Camminare sul ghiaccio",
+    "lore": "Un drago bianco appena nato, selvaggio e sempre affamato, che si aggira tra ghiacciai e grotte gelate. Cammina sul ghiaccio senza scivolare, morde con un gelo pungente e soffia una raffica di brina."
   },
   "white-dragon-wyrmling.traits.ice-walk": {
     "name": "Camminare sul ghiaccio",
@@ -6266,7 +6572,8 @@
   },
   "wight": {
     "name": "Wight",
-    "gist": "Soldato non morto: armi necrotiche, Risucchio di vita riduce i Punti Ferita massimi"
+    "gist": "Soldato non morto: armi necrotiche, Risucchio di vita riduce i Punti Ferita massimi",
+    "lore": "Un soldato o condottiero risorto come non morto, spinto da una brama di potere sopravvissuta al corpo. Combatte con spada e arco e prosciuga la vita con il tocco, e chi uccide risorge come zombi ai suoi ordini."
   },
   "wight.traits.sunlight-sensitivity": {
     "name": "Sensibilità al sole",
@@ -6290,7 +6597,8 @@
   },
   "will-o-wisp": {
     "name": "Fuoco fatuo",
-    "gist": "Luce non morta: Folgore da Fulmine, Svanire, Assorbire vita sui morenti"
+    "gist": "Luce non morta: Folgore da Fulmine, Svanire, Assorbire vita sui morenti",
+    "lore": "Una sfera fluttuante di luce pallida che infesta paludi e campi di battaglia e attira i viaggiatori nel pericolo. Scompare alla vista a piacere e si nutre di chi sta morendo. Il suo tocco dà una scossa elettrica."
   },
   "will-o-wisp.traits.ephemeral": {
     "name": "Effimero",
@@ -6318,7 +6626,8 @@
   },
   "winter-wolf": {
     "name": "Lupo invernale",
-    "gist": "Lupo artico: Soffio di freddo, Morso che rende Prono, Tattiche del branco"
+    "gist": "Lupo artico: Soffio di freddo, Morso che rende Prono, Tattiche del branco",
+    "lore": "Un enorme lupo bianco del gelido nord, più intelligente di un lupo comune e capace di parlare. I lupi invernali cacciano in branco, soffiano aria gelida e trascinano a terra la preda con il morso."
   },
   "winter-wolf.traits.pack-tactics": {
     "name": "Tattiche del branco",
@@ -6334,7 +6643,8 @@
   },
   "wolf": {
     "name": "Lupo",
-    "gist": "Cacciatore in branco: Tattiche del branco e un Morso che fa cadere Proni"
+    "gist": "Cacciatore in branco: Tattiche del branco e un Morso che fa cadere Proni",
+    "lore": "Un cacciatore selvatico di foreste e pianure che vive e caccia in branco. I lupi collaborano per trascinare a terra la preda."
   },
   "wolf.traits.pack-tactics": {
     "name": "Tattiche del branco",
@@ -6346,7 +6656,8 @@
   },
   "worg": {
     "name": "Worg",
-    "gist": "Lupo fatato il cui Morso dà Vantaggio agli alleati contro la preda"
+    "gist": "Lupo fatato il cui Morso dà Vantaggio agli alleati contro la preda",
+    "lore": "Un enorme lupo malvagio dalla mente astuta, spesso cavalcato da goblin e hobgoblin. Il suo morso prepara la preda perché gli alleati possano finirla."
   },
   "worg.actions.bite": {
     "name": "Morso",
@@ -6354,7 +6665,8 @@
   },
   "wraith": {
     "name": "Wraith",
-    "gist": "Non morto incorporeo: Risucchio di vita sui Punti Ferita massimi, Creare spettro"
+    "gist": "Non morto incorporeo: Risucchio di vita sui Punti Ferita massimi, Creare spettro",
+    "lore": "Uno spirito di pura malvagità, ciò che resta di un'anima divorata dal male. Attraversa i muri, prosciuga la vita con il tocco e strappa gli spiriti dei morti dai loro corpi perché lo servano come spettri."
   },
   "wraith.traits.incorporeal-movement": {
     "name": "Movimento incorporeo",
@@ -6374,7 +6686,8 @@
   },
   "wyvern": {
     "name": "Viverna",
-    "gist": "Drago volante: il Pungiglione infligge danni da Veleno e lascia Avvelenato"
+    "gist": "Drago volante: il Pungiglione infligge danni da Veleno e lascia Avvelenato",
+    "lore": "Un cugino dei draghi a due zampe, con ali membranose e una coda uncinata. Non sputa fuoco, ma il pungiglione della coda contiene un veleno mortale. Le viverne nidificano sulle scogliere e cacciano dall'alto."
   },
   "wyvern.actions.multiattack": {
     "name": "Multiattacco",
@@ -6390,7 +6703,8 @@
   },
   "xorn": {
     "name": "Xorn",
-    "gist": "Elementale che nuota nella terra: Percezione dei tesori, Morso e tre Artigli, Carica"
+    "gist": "Elementale che nuota nella terra: Percezione dei tesori, Morso e tre Artigli, Carica",
+    "lore": "Una strana creatura del Piano Elementale della Terra, con tre braccia, tre occhi e una grande bocca in cima alla testa. Scivola nella pietra come nell'acqua e si nutre di gemme e metalli preziosi, che fiuta da lontano."
   },
   "xorn.traits.earth-glide": {
     "name": "Scivolare nella terra",
@@ -6418,7 +6732,8 @@
   },
   "young-black-dragon": {
     "name": "Drago nero giovane",
-    "gist": "Drago delle paludi: Soffio di acido in linea, Squarcio acido, Anfibio"
+    "gist": "Drago delle paludi: Soffio di acido in linea, Squarcio acido, Anfibio",
+    "lore": "Un drago nero nel pieno delle forze, crudele e facile all'ira, che vive in paludi e rovine allagate. Si nasconde sotto le acque scure, sputa una linea di acido e si diverte a guardare la preda dibattersi."
   },
   "young-black-dragon.traits.amphibious": {
     "name": "Anfibio",
@@ -6438,7 +6753,8 @@
   },
   "young-blue-dragon": {
     "name": "Drago blu giovane",
-    "gist": "Drago del deserto: Squarcio con Fulmine e una lunga linea di Soffio di fulmini"
+    "gist": "Drago del deserto: Squarcio con Fulmine e una lunga linea di Soffio di fulmini",
+    "lore": "Un giovane drago blu, vanitoso e territoriale, che domina un tratto di deserto da una tana sotto la sabbia. Sbuca da sotto la preda e soffia un lungo fulmine."
   },
   "young-blue-dragon.actions.multiattack": {
     "name": "Multiattacco",
@@ -6454,7 +6770,8 @@
   },
   "young-brass-dragon": {
     "name": "Drago d'ottone giovane",
-    "gist": "Drago del deserto: Soffio di fuoco in linea, Soffio di sonno che lascia Incapacitato"
+    "gist": "Drago del deserto: Soffio di fuoco in linea, Soffio di sonno che lascia Incapacitato",
+    "lore": "Un giovane drago d'ottone del deserto, chiacchierone e sempre in cerca di notizie e conversazione. Preferisce addormentare i seccatori con il suo soffio piuttosto che bruciarli, ma sa soffiare anche una linea di fuoco."
   },
   "young-brass-dragon.actions.multiattack": {
     "name": "Multiattacco",
@@ -6474,7 +6791,8 @@
   },
   "young-bronze-dragon": {
     "name": "Drago di bronzo giovane",
-    "gist": "Drago costiero: Soffio di fulmini in linea, Soffio repulsivo che rende Prono"
+    "gist": "Drago costiero: Soffio di fulmini in linea, Soffio repulsivo che rende Prono",
+    "lore": "Un giovane drago di bronzo che vive lungo la costa, affascinato da navi e naviganti. Soffia fulmini o un soffio repulsivo che scaglia lontano i nemici e li atterra e combatte bene sia in acqua che sulla terra."
   },
   "young-bronze-dragon.traits.amphibious": {
     "name": "Anfibio",
@@ -6498,7 +6816,8 @@
   },
   "young-copper-dragon": {
     "name": "Drago di rame giovane",
-    "gist": "Drago burlone: Soffio di acido in linea, Soffio rallentante, Squarcio"
+    "gist": "Drago burlone: Soffio di acido in linea, Soffio rallentante, Squarcio",
+    "lore": "Un giovane drago di rame che adora scherzi, indovinelli e burle, e vive tra colline rocciose. Soffia acido o un gas che rende lenti i nemici, e potrebbe lasciarti andare se la tua battuta è abbastanza buona."
   },
   "young-copper-dragon.actions.multiattack": {
     "name": "Multiattacco",
@@ -6518,7 +6837,8 @@
   },
   "young-gold-dragon": {
     "name": "Drago d'oro giovane",
-    "gist": "Drago metallico: cono di Soffio di fuoco o Soffio indebolente che toglie Forza"
+    "gist": "Drago metallico: cono di Soffio di fuoco o Soffio indebolente che toglie Forza",
+    "lore": "Un giovane drago d'oro, saggio più della sua età e votato alla giustizia. Spesso viaggia sotto mentite spoglie per giudicare le persone con equità. Il suo soffio è fuoco ardente oppure un gas che toglie le forze."
   },
   "young-gold-dragon.traits.amphibious": {
     "name": "Anfibio",
@@ -6542,7 +6862,8 @@
   },
   "young-green-dragon": {
     "name": "Drago verde giovane",
-    "gist": "Drago delle foreste: cono di Soffio di veleno, Squarcio velenoso, Anfibio"
+    "gist": "Drago delle foreste: cono di Soffio di veleno, Squarcio velenoso, Anfibio",
+    "lore": "Un giovane drago verde, bugiardo e intrigante, che nidifica nelle foreste antiche. Preferisce la manipolazione allo scontro aperto, ma quando combatte soffia una nube di gas velenoso e nuota bene."
   },
   "young-green-dragon.traits.amphibious": {
     "name": "Anfibio",
@@ -6562,7 +6883,8 @@
   },
   "young-red-dragon": {
     "name": "Drago rosso giovane",
-    "gist": "Drago cromatico: tre Squarci infuocati e un devastante cono di Soffio di fuoco"
+    "gist": "Drago cromatico: tre Squarci infuocati e un devastante cono di Soffio di fuoco",
+    "lore": "Il più arrogante dei giovani draghi, già il terrore dei villaggi vicini alla sua tana di montagna. Squarcia con tre colpi feroci e soffia un cono di fuoco capace di spazzare via un gruppo intero."
   },
   "young-red-dragon.actions.multiattack": {
     "name": "Multiattacco",
@@ -6578,7 +6900,8 @@
   },
   "young-silver-dragon": {
     "name": "Drago d'argento giovane",
-    "gist": "Drago metallico: cono di Soffio di freddo o Soffio paralizzante che blocca"
+    "gist": "Drago metallico: cono di Soffio di freddo o Soffio paralizzante che blocca",
+    "lore": "Un giovane drago d'argento che ama le persone e spesso vive tra loro in forma umana. In battaglia soffia un gelo intenso o un gas che blocca i nemici sul posto."
   },
   "young-silver-dragon.actions.multiattack": {
     "name": "Multiattacco",
@@ -6598,7 +6921,8 @@
   },
   "young-white-dragon": {
     "name": "Drago bianco giovane",
-    "gist": "Drago artico: cono di Soffio di freddo, Squarcio gelido, Camminare sul ghiaccio"
+    "gist": "Drago artico: cono di Soffio di freddo, Squarcio gelido, Camminare sul ghiaccio",
+    "lore": "Un giovane drago bianco, il più bestiale della sua specie, che caccia nelle distese gelate seguendo memoria e istinto. Si muove liberamente sul ghiaccio, soffia un cono gelido e conserva le prede congelate come trofei."
   },
   "young-white-dragon.traits.ice-walk": {
     "name": "Camminare sul ghiaccio",
@@ -6618,7 +6942,8 @@
   },
   "zombie": {
     "name": "Zombi",
-    "gist": "Non morto barcollante che resiste alla morte con Tempra dei non morti"
+    "gist": "Non morto barcollante che resiste alla morte con Tempra dei non morti",
+    "lore": "Un cadavere rianimato dalla necromanzia per eseguire ordini semplici. Gli zombi sono lenti e instancabili, e continuano ad avanzare barcollando dopo ferite che dovrebbero abbatterli. I danni radiosi o un colpo critico li fermano per sempre."
   },
   "zombie.traits.undead-fortitude": {
     "name": "Tempra dei non morti",

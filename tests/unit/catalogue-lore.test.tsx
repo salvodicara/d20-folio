@@ -10,6 +10,8 @@ import { LoreSection } from "@/components/shared/LoreSection";
 import { MONSTERS } from "@/data/monsters";
 import { monsterSpec } from "@/features/compendium/picker/specs/monster";
 import i18n, { ensureLocale, ensureSrdKind } from "@/i18n";
+import publicMonstersEn from "@/i18n/en/srd/monsters.json";
+import { hasSrd } from "@/i18n/resolver";
 
 const monster = (id: string) => {
   const m = MONSTERS.find((x) => x.id === id);
@@ -49,9 +51,11 @@ describe("a monster's lore", () => {
     );
   });
 
-  it("is absent when the monster has none yet", async () => {
-    const { container } = await drawDetail("goat", "en");
-    expect(container.querySelector("details.md-lore")).toBeNull();
+  it.each(["en", "it"] as const)("every public monster has its lore in %s", (locale) => {
+    // The public bestiary's entries are its top-level ids (stat-block lines carry a dot).
+    const ids = Object.keys(publicMonstersEn).filter((id) => !id.includes("."));
+    expect(ids.length).toBeGreaterThan(300);
+    expect(ids.filter((id) => !hasSrd("monster", id, "lore", locale))).toEqual([]);
   });
 });
 
@@ -61,5 +65,10 @@ describe("LoreSection", () => {
     expect(container.querySelector("details")?.open).toBe(false);
     expect(screen.getByText("Lore")).toBeTruthy();
     expect(screen.getByText("An old horror.")).toBeTruthy();
+  });
+
+  it("draws nothing when an entry has no lore", () => {
+    const { container } = render(<LoreSection text={undefined} />);
+    expect(container.innerHTML).toBe("");
   });
 });

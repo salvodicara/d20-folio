@@ -50,7 +50,8 @@
   },
   "adult-black-dragon": {
     "name": "Adult Black Dragon",
-    "gist": "Swamp dragon: Acid Breath line, Cloud of Insects and Frightful Presence"
+    "gist": "Swamp dragon: Acid Breath line, Cloud of Insects and Frightful Presence",
+    "lore": "A cruel, patient dragon that rules a rotting swamp from a lair of drowned ruins. In its prime it lurks beneath black water and rises without warning, spitting a line of acid that eats through shields and flesh alike. Clouds of biting insects swarm around it at its command."
   },
   "adult-black-dragon.traits.amphibious": {
     "name": "Amphibious",
@@ -90,7 +91,8 @@
   },
   "adult-blue-dragon": {
     "name": "Adult Blue Dragon",
-    "gist": "Desert dragon: Lightning Breath line, Cloaked Flight and Sonic Boom"
+    "gist": "Desert dragon: Lightning Breath line, Cloaked Flight and Sonic Boom",
+    "lore": "A vain, territorial dragon that claims a stretch of desert and lets nothing cross it unchallenged. It burrows under the dunes, then erupts to scorch intruders with a bolt of lightning. Grown to full strength, it can wrap itself in illusion as it flies and split the air with a deafening crack."
   },
   "adult-blue-dragon.traits.legendary-resistance": {
     "name": "Legendary Resistance",
@@ -126,7 +128,8 @@
   },
   "adult-brass-dragon": {
     "name": "Adult Brass Dragon",
-    "gist": "Desert dragon: Fire Breath line, Sleep Breath, Scorching Sands"
+    "gist": "Desert dragon: Fire Breath line, Sleep Breath, Scorching Sands",
+    "lore": "A talkative desert dragon that loves company, gossip and long bargains far more than battle. Visitors who bore it may wake up buried in sand, put to sleep by its drowsy breath. When it does fight, it breathes a line of fire and whips the hot sand into a blinding storm."
   },
   "adult-brass-dragon.traits.legendary-resistance": {
     "name": "Legendary Resistance",
@@ -166,7 +169,8 @@
   },
   "adult-bronze-dragon": {
     "name": "Adult Bronze Dragon",
-    "gist": "Coastal dragon: Lightning Breath, Repulsion Breath and Thunderclap"
+    "gist": "Coastal dragon: Lightning Breath, Repulsion Breath and Thunderclap",
+    "lore": "A dutiful coastal dragon that watches over shipping lanes and sometimes takes the shape of a fisherman or a gull to observe people. It hates tyrants and pirates. In battle it hurls bolts of lightning, blasts foes away with a breath of pure force and booms like a storm breaking over the sea."
   },
   "adult-bronze-dragon.traits.amphibious": {
     "name": "Amphibious",
@@ -210,7 +214,8 @@
   },
   "adult-copper-dragon": {
     "name": "Adult Copper Dragon",
-    "gist": "Trickster dragon: Acid Breath, Slowing Breath and Giggling Magic"
+    "gist": "Trickster dragon: Acid Breath, Slowing Breath and Giggling Magic",
+    "lore": "A playful hill dragon who collects jokes, riddles and stories as eagerly as treasure. It loves pranks, and a guest who cannot laugh at one may find it turns hostile. It fights with a line of acid, a breath that makes limbs sluggish, and magic that leaves enemies helpless with giggles."
   },
   "adult-copper-dragon.traits.legendary-resistance": {
     "name": "Legendary Resistance",
@@ -250,7 +255,8 @@
   },
   "adult-gold-dragon": {
     "name": "Adult Gold Dragon",
-    "gist": "Metallic dragon: Fire Breath, Weakening Breath and a Banish legendary action"
+    "gist": "Metallic dragon: Fire Breath, Weakening Breath and a Banish legendary action",
+    "lore": "A wise and stately dragon that guards a hidden lair by a waterfall or lake and quietly works against evil. It often walks among mortals in disguise to judge them. In battle it pours out fire, saps strength with a weakening breath and can send a foe away to another plane."
   },
   "adult-gold-dragon.traits.amphibious": {
     "name": "Amphibious",
@@ -294,7 +300,8 @@
   },
   "adult-green-dragon": {
     "name": "Adult Green Dragon",
-    "gist": "Forest dragon: Poison Breath cone, Mind Invasion and Noxious Miasma"
+    "gist": "Forest dragon: Poison Breath cone, Mind Invasion and Noxious Miasma",
+    "lore": "A scheming forest dragon that prefers lies and fear to open battle. It bends the minds of elves, woodsmen and travellers into service, and its lair stinks of poison gas drifting between ancient trees. When it attacks, a cone of poison breath rolls through the undergrowth."
   },
   "adult-green-dragon.traits.amphibious": {
     "name": "Amphibious",
@@ -334,7 +341,8 @@
   },
   "adult-red-dragon": {
     "name": "Adult Red Dragon",
-    "gist": "Volcanic tyrant dragon: Fire Breath cone, Fiery Rays, Commanding Presence"
+    "gist": "Volcanic tyrant dragon: Fire Breath cone, Fiery Rays, Commanding Presence",
+    "lore": "The proudest and most greedy of the chromatic dragons, ruling from a mountain or a volcano heaped with gold. It counts every coin and hunts down any thief. It burns whole patrols with a cone of fire, shoots searing rays, and its overwhelming presence drives its servants to fight harder."
   },
   "adult-red-dragon.traits.legendary-resistance": {
     "name": "Legendary Resistance",
@@ -370,7 +378,8 @@
   },
   "adult-silver-dragon": {
     "name": "Adult Silver Dragon",
-    "gist": "Metallic dragon: Cold Breath, Paralyzing Breath and a Hold Monster Chill"
+    "gist": "Metallic dragon: Cold Breath, Paralyzing Breath and a Hold Monster Chill",
+    "lore": "A kind, curious dragon that nests among cold mountain peaks and often lives for years in mortal form among people it likes. It defends the weak without hesitation. Its breath comes as biting cold or as a gas that paralyzes, and it can freeze a foe in place with magic."
   },
   "adult-silver-dragon.traits.legendary-resistance": {
     "name": "Legendary Resistance",
@@ -410,7 +419,8 @@
   },
   "adult-white-dragon": {
     "name": "Adult White Dragon",
-    "gist": "Arctic dragon: Cold Breath cone, Freezing Burst and Frightful Presence"
+    "gist": "Arctic dragon: Cold Breath cone, Freezing Burst and Frightful Presence",
+    "lore": "The most bestial of the chromatic dragons, ruling a frozen wilderness of ice caves and glaciers. It remembers every slight and hoards frozen trophies of past kills. Grown to full size, it breathes a cone of killing cold and can burst out a wave of frost around itself."
   },
   "adult-white-dragon.traits.ice-walk": {
     "name": "Ice Walk",
@@ -446,7 +456,8 @@
   },
   "air-elemental": {
     "name": "Air Elemental",
-    "gist": "Living gale: Thunderous Slam and a Whirlwind that hurls foes"
+    "gist": "Living gale: Thunderous Slam and a Whirlwind that hurls foes",
+    "lore": "A howling mass of wind drawn from the Elemental Plane of Air, visible only as a swirl of dust and debris. It moves faster than a horse and slips through the narrowest gap. It can become a whirlwind that lifts foes and throws them across the battlefield."
   },
   "air-elemental.traits.air-form": {
     "name": "Air Form",
@@ -466,7 +477,8 @@
   },
   "allosaurus": {
     "name": "Allosaurus",
-    "gist": "Charging predator dinosaur: Claws pounce to knock prey Prone, then a heavy Bite"
+    "gist": "Charging predator dinosaur: Claws pounce to knock prey Prone, then a heavy Bite",
+    "lore": "A big, fast meat-eating dinosaur that hunts the plains of lost lands. It sprints at prey, slams it to the ground with its claws, then tears into it with huge jaws."
   },
   "allosaurus.actions.bite": {
     "name": "Bite",
@@ -478,7 +490,8 @@
   },
   "ancient-black-dragon": {
     "name": "Ancient Black Dragon",
-    "gist": "Ancient swamp dragon: Acid Breath line, Cloud of Insects and Frightful Presence"
+    "gist": "Ancient swamp dragon: Acid Breath line, Cloud of Insects and Frightful Presence",
+    "lore": "Centuries of malice have made this swamp tyrant almost part of its marsh: the water itself seems to turn foul where it rests. An ancient black dragon has outlived generations of heroes who came for its hoard. Its acid line is far deadlier than an adult's, and insect clouds blot out the sun around it."
   },
   "ancient-black-dragon.traits.amphibious": {
     "name": "Amphibious",
@@ -518,7 +531,8 @@
   },
   "ancient-blue-dragon": {
     "name": "Ancient Blue Dragon",
-    "gist": "Ancient desert dragon: Lightning Breath line, Cloaked Flight and Sonic Boom"
+    "gist": "Ancient desert dragon: Lightning Breath line, Cloaked Flight and Sonic Boom",
+    "lore": "An ancient blue dragon rules its desert like a monarch, demanding tribute from caravans and keeping lesser creatures as servants. Its lightning breath can cut through a whole column of riders. Old cunning makes it hard to pin down: it vanishes from sight in flight and strikes with thunder from above."
   },
   "ancient-blue-dragon.traits.legendary-resistance": {
     "name": "Legendary Resistance",
@@ -554,7 +568,8 @@
   },
   "ancient-brass-dragon": {
     "name": "Ancient Brass Dragon",
-    "gist": "Ancient desert dragon: Fire Breath line, Sleep Breath, Scorching Sands"
+    "gist": "Ancient desert dragon: Fire Breath line, Sleep Breath, Scorching Sands",
+    "lore": "Ancient brass dragons have heard every story of the desert and still want more. Such a wyrm may keep sleeping guests for years just to talk with them. When provoked, its line of flame scorches everything in its path and its sandstorm can swallow an entire caravan."
   },
   "ancient-brass-dragon.traits.legendary-resistance": {
     "name": "Legendary Resistance",
@@ -594,7 +609,8 @@
   },
   "ancient-bronze-dragon": {
     "name": "Ancient Bronze Dragon",
-    "gist": "Ancient coastal dragon: Lightning Breath, Repulsion Breath and Thunderclap"
+    "gist": "Ancient coastal dragon: Lightning Breath, Repulsion Breath and Thunderclap",
+    "lore": "An ancient bronze dragon has watched over its coast for centuries and has sunk more pirate fleets than any navy. It knows the tides, storms and harbours better than any seafarer. Its lightning and force breath are devastating, and a single thunderclap from it can scatter a boarding party."
   },
   "ancient-bronze-dragon.traits.amphibious": {
     "name": "Amphibious",
@@ -638,7 +654,8 @@
   },
   "ancient-copper-dragon": {
     "name": "Ancient Copper Dragon",
-    "gist": "Ancient trickster dragon: Acid Breath, Slowing Breath and Giggling Magic"
+    "gist": "Ancient trickster dragon: Acid Breath, Slowing Breath and Giggling Magic",
+    "lore": "Even after centuries, an ancient copper dragon still delights in pranks and wordplay, but its jokes now come with real power behind them. It runs rings around heavily armed foes with slowing breath and magical laughter. Those who share a good story can leave its hills with a friend."
   },
   "ancient-copper-dragon.traits.legendary-resistance": {
     "name": "Legendary Resistance",
@@ -678,7 +695,8 @@
   },
   "ancient-gold-dragon": {
     "name": "Ancient Gold Dragon",
-    "gist": "Ancient metallic dragon: Fire Breath, Weakening Breath and a Banish legendary action"
+    "gist": "Ancient metallic dragon: Fire Breath, Weakening Breath and a Banish legendary action",
+    "lore": "Among the mightiest of all dragons, an ancient gold wyrm is a patient protector with a long memory and a strong sense of justice. Kings and sages seek its counsel. Few creatures survive its full fury: its fire burns hot, its weakening breath leaves warriors faint, and it can banish enemies elsewhere."
   },
   "ancient-gold-dragon.traits.amphibious": {
     "name": "Amphibious",
@@ -722,7 +740,8 @@
   },
   "ancient-green-dragon": {
     "name": "Ancient Green Dragon",
-    "gist": "Ancient forest dragon: Poison Breath cone, Mind Invasion and Noxious Miasma"
+    "gist": "Ancient forest dragon: Poison Breath cone, Mind Invasion and Noxious Miasma",
+    "lore": "An ancient green dragon has spent centuries weaving lies through its forest, and whole villages may serve it without knowing. Its mind reaches into the thoughts of intruders long before they see it. When deception fails, its poison breath turns a clearing into a graveyard."
   },
   "ancient-green-dragon.traits.amphibious": {
     "name": "Amphibious",
@@ -762,7 +781,8 @@
   },
   "ancient-red-dragon": {
     "name": "Ancient Red Dragon",
-    "gist": "Ancient volcanic tyrant dragon: Fire Breath cone, Fiery Rays, Commanding Presence"
+    "gist": "Ancient volcanic tyrant dragon: Fire Breath cone, Fiery Rays, Commanding Presence",
+    "lore": "An ancient red dragon is a living catastrophe, a tyrant whose hoard can be worth a kingdom. It sees itself as the rightful ruler of everything it can see from its mountain. Its fire melts stone, and armies have broken simply at the sight of it on the horizon."
   },
   "ancient-red-dragon.traits.legendary-resistance": {
     "name": "Legendary Resistance",
@@ -798,7 +818,8 @@
   },
   "ancient-silver-dragon": {
     "name": "Ancient Silver Dragon",
-    "gist": "Ancient metallic dragon: Cold Breath, Paralyzing Breath and a Hold Monster Chill"
+    "gist": "Ancient metallic dragon: Cold Breath, Paralyzing Breath and a Hold Monster Chill",
+    "lore": "An ancient silver dragon has lived countless mortal lives, as trader, scholar or knight, and has many old friends among people. It is a fierce protector of those it loves. Its freezing breath and paralyzing gas can stop a whole war band, and its magic holds foes as still as ice."
   },
   "ancient-silver-dragon.traits.legendary-resistance": {
     "name": "Legendary Resistance",
@@ -838,7 +859,8 @@
   },
   "ancient-white-dragon": {
     "name": "Ancient White Dragon",
-    "gist": "Ancient arctic dragon: Cold Breath cone, Freezing Burst and Frightful Presence"
+    "gist": "Ancient arctic dragon: Cold Breath cone, Freezing Burst and Frightful Presence",
+    "lore": "An ancient white dragon is less clever than its cousins but no less deadly: centuries of hunting have made it a perfect predator of the ice. It knows every crevasse of its frozen domain. Its breath of cold can flash-freeze a band of explorers where they stand."
   },
   "ancient-white-dragon.traits.ice-walk": {
     "name": "Ice Walk",
@@ -874,7 +896,8 @@
   },
   "animated-armor": {
     "name": "Animated Armor",
-    "gist": "Empty suit of armor that pounds foes with two Slam attacks"
+    "gist": "Empty suit of armor that pounds foes with two Slam attacks",
+    "lore": "An empty suit of plate brought to life by a wizard's spell and set to guard a hall or a door. It never tires, never sleeps and stands perfectly still until someone breaks its orders. Then it pounds intruders with heavy metal fists."
   },
   "animated-armor.actions.multiattack": {
     "name": "Multiattack",
@@ -886,7 +909,8 @@
   },
   "animated-flying-sword": {
     "name": "Animated Flying Sword",
-    "gist": "Magic blade that flies and fights alone with Slash"
+    "gist": "Magic blade that flies and fights alone with Slash",
+    "lore": "A blade that floats and fights by itself, left behind as a guard in a tomb, a vault or a wizard's tower. It hangs on the wall like a trophy until it springs into the air. Small and quick, it is hard to hit."
   },
   "animated-flying-sword.actions.slash": {
     "name": "Slash",
@@ -894,7 +918,8 @@
   },
   "animated-rug-of-smothering": {
     "name": "Animated Rug of Smothering",
-    "gist": "Rug-shaped construct: Smother grabs and suffocates a foe it wraps up"
+    "gist": "Rug-shaped construct: Smother grabs and suffocates a foe it wraps up",
+    "lore": "A fine carpet that waits on a floor for someone to step on it. Then it rolls up around the victim, crushing and choking. Anyone who attacks it while it holds a friend risks hitting the friend inside."
   },
   "animated-rug-of-smothering.actions.smother": {
     "name": "Smother",
@@ -902,7 +927,8 @@
   },
   "ankheg": {
     "name": "Ankheg",
-    "gist": "Burrowing insect: Acid Bite that grabs prey, Acid Spray line"
+    "gist": "Burrowing insect: Acid Bite that grabs prey, Acid Spray line",
+    "lore": "A horse-sized insect that tunnels under farmland and forest edges, eating soil and anything that walks on it. It bursts up to seize prey in acid-dripping mandibles and drags it below. When pressed, it sprays a stream of acid."
   },
   "ankheg.traits.tunneler": {
     "name": "Tunneler",
@@ -918,7 +944,8 @@
   },
   "ankylosaurus": {
     "name": "Ankylosaurus",
-    "gist": "Armoured dinosaur whose Tail knocks even Huge foes Prone"
+    "gist": "Armoured dinosaur whose Tail knocks even Huge foes Prone",
+    "lore": "A heavy, plant-eating dinosaur covered in bony plates, with a club at the end of its tail. It is peaceful until threatened. A swing of that tail can knock even a giant off its feet."
   },
   "ankylosaurus.actions.multiattack": {
     "name": "Multiattack",
@@ -930,7 +957,8 @@
   },
   "ape": {
     "name": "Ape",
-    "gist": "Strong primate: two Fist blows or a thrown Rock"
+    "gist": "Strong primate: two Fist blows or a thrown Rock",
+    "lore": "A strong, intelligent primate that lives in family groups in jungles and mountains. It punches hard and can throw rocks at enemies that keep their distance."
   },
   "ape.actions.multiattack": {
     "name": "Multiattack",
@@ -946,7 +974,8 @@
   },
   "archelon": {
     "name": "Archelon",
-    "gist": "Giant amphibious sea turtle with two crushing Bite attacks"
+    "gist": "Giant amphibious sea turtle with two crushing Bite attacks",
+    "lore": "A giant prehistoric sea turtle as big as a rowing boat, with a hooked beak that can crush a shark. It drifts through warm seas and comes ashore to rest on beaches. Its shell makes it very hard to hurt."
   },
   "archelon.traits.amphibious": {
     "name": "Amphibious",
@@ -962,7 +991,8 @@
   },
   "archmage": {
     "name": "Archmage",
-    "gist": "Master wizard: Force Arcane Burst, high-level spells and Protective Magic"
+    "gist": "Master wizard: Force Arcane Burst, high-level spells and Protective Magic",
+    "lore": "A wizard at the height of their power, who has spent a lifetime in study and can reshape a battle with a word. Archmages live in guarded towers and are usually protected by wards long before anyone reaches them. Expect high-level spells, and expect them to be prepared."
   },
   "archmage.traits.magic-resistance": {
     "name": "Magic Resistance",
@@ -990,7 +1020,8 @@
   },
   "assassin": {
     "name": "Assassin",
-    "gist": "Deadly killer: Poison-laced Shortsword and Light Crossbow, Cunning Action, Evasion"
+    "gist": "Deadly killer: Poison-laced Shortsword and Light Crossbow, Cunning Action, Evasion",
+    "lore": "A professional killer hired by guilds, nobles and cults. Assassins strike from hiding with poisoned blades and bolts, then slip away. They are very hard to catch in an area blast."
   },
   "assassin.traits.evasion": {
     "name": "Evasion",
@@ -1014,7 +1045,8 @@
   },
   "awakened-shrub": {
     "name": "Awakened Shrub",
-    "gist": "Shrub given motion by magic: weak Rake that deals Slashing damage"
+    "gist": "Shrub given motion by magic: weak Rake that deals Slashing damage",
+    "lore": "An ordinary bush given a mind and the power to move by a druid's magic. It looks like any other shrub until it shuffles forward on its roots. Weak and easily burned, it serves as a lookout or a nuisance."
   },
   "awakened-shrub.actions.rake": {
     "name": "Rake",
@@ -1022,7 +1054,8 @@
   },
   "awakened-tree": {
     "name": "Awakened Tree",
-    "gist": "Animated tree: slow, tough and hits hard with a long-reach Slam"
+    "gist": "Animated tree: slow, tough and hits hard with a long-reach Slam",
+    "lore": "A tree that a druid's magic has woken to thought and movement. It guards groves and sacred places, standing motionless among ordinary trees. It is slow, but its branches strike with crushing force from a long reach, and fire is its great fear."
   },
   "awakened-tree.actions.slam": {
     "name": "Slam",
@@ -1030,7 +1063,8 @@
   },
   "axe-beak": {
     "name": "Axe Beak",
-    "gist": "Fast flightless bird with a cleaving Beak"
+    "gist": "Fast flightless bird with a cleaving Beak",
+    "lore": "A tall, flightless bird with a heavy, sharp beak, often used as a mount or a pack animal. It runs fast and has a mean temper."
   },
   "axe-beak.actions.beak": {
     "name": "Beak",
@@ -1038,7 +1072,8 @@
   },
   "azer-sentinel": {
     "name": "Azer Sentinel",
-    "gist": "Fiery dwarf-like elemental: Burning Hammer and a Fire Aura that scorches neighbours"
+    "gist": "Fiery dwarf-like elemental: Burning Hammer and a Fire Aura that scorches neighbours",
+    "lore": "A dwarf-like being of living brass and flame from the Elemental Plane of Fire, with a beard of fire. Azers are disciplined smiths and guards, often bound to serve efreet. Their hammers burn, and simply standing next to one is painful."
   },
   "azer-sentinel.traits.fire-aura": {
     "name": "Fire Aura",
@@ -1054,7 +1089,8 @@
   },
   "baboon": {
     "name": "Baboon",
-    "gist": "Climbing primate that mobs prey with Pack Tactics and a weak Bite"
+    "gist": "Climbing primate that mobs prey with Pack Tactics and a weak Bite",
+    "lore": "A noisy, clever monkey that lives in large troops on rocky plains and in forests. Alone it is weak, but a troop mobs intruders together."
   },
   "baboon.traits.pack-tactics": {
     "name": "Pack Tactics",
@@ -1066,7 +1102,8 @@
   },
   "badger": {
     "name": "Badger",
-    "gist": "Small burrowing beast with a feeble Bite"
+    "gist": "Small burrowing beast with a feeble Bite",
+    "lore": "A small, stubborn burrowing animal. It prefers to be left alone but bites when cornered."
   },
   "badger.actions.bite": {
     "name": "Bite",
@@ -1074,7 +1111,8 @@
   },
   "balor": {
     "name": "Balor",
-    "gist": "Demon lord with a Fire Aura: Flame Whip, Lightning Blade, explosive Death Throes"
+    "gist": "Demon lord with a Fire Aura: Flame Whip, Lightning Blade, explosive Death Throes",
+    "lore": "A towering demon of the Abyss, wreathed in flame and shadow, who commands lesser demons as a general. It drags enemies close with a whip of fire and cuts them with a sword of lightning. Even killing it is dangerous: its body explodes as it dies."
   },
   "balor.traits.death-throes": {
     "name": "Death Throes",
@@ -1110,7 +1148,8 @@
   },
   "bandit": {
     "name": "Bandit",
-    "gist": "Outlaw who fights with a Scimitar or a Light Crossbow"
+    "gist": "Outlaw who fights with a Scimitar or a Light Crossbow",
+    "lore": "An outlaw who robs travellers on lonely roads, usually as part of a gang. Bandits prefer easy targets and often flee when a fight turns against them."
   },
   "bandit.actions.scimitar": {
     "name": "Scimitar",
@@ -1122,7 +1161,8 @@
   },
   "bandit-captain": {
     "name": "Bandit Captain",
-    "gist": "Outlaw leader: Scimitar and Pistol attacks, Parry to turn hits into misses"
+    "gist": "Outlaw leader: Scimitar and Pistol attacks, Parry to turn hits into misses",
+    "lore": "The leader of a bandit gang, who keeps order through charisma and fear. Quick with a blade and a pistol, a captain can turn an enemy's blow aside at the last moment."
   },
   "bandit-captain.actions.multiattack": {
     "name": "Multiattack",
@@ -1142,7 +1182,8 @@
   },
   "barbed-devil": {
     "name": "Barbed Devil",
-    "gist": "Spiked fiend: grappling Claws, Barbed Hide, Hurl Flame"
+    "gist": "Spiked fiend: grappling Claws, Barbed Hide, Hurl Flame",
+    "lore": "A devil covered in sharp spines, used as a guard and enforcer in the Nine Hells. It grabs foes with its claws, and anyone who grapples it is cut by its barbs. It also hurls bolts of hellfire from a distance."
   },
   "barbed-devil.traits.barbed-hide": {
     "name": "Barbed Hide",
@@ -1174,7 +1215,8 @@
   },
   "basilisk": {
     "name": "Basilisk",
-    "gist": "Reptile whose Petrifying Gaze turns foes Petrified; Poison Bite"
+    "gist": "Reptile whose Petrifying Gaze turns foes Petrified; Poison Bite",
+    "lore": "An eight-legged reptile that lairs in caves full of strangely lifelike statues: its former prey. Its gaze slowly turns creatures to stone. Looking away or using a mirror is the classic way to fight it."
   },
   "basilisk.actions.bite": {
     "name": "Bite",
@@ -1186,7 +1228,8 @@
   },
   "bat": {
     "name": "Bat",
-    "gist": "Tiny flier with a nibbling Bite"
+    "gist": "Tiny flier with a nibbling Bite",
+    "lore": "A small flying mammal that hunts insects at night and finds its way by echoes. Harmless on its own."
   },
   "bat.actions.bite": {
     "name": "Bite",
@@ -1194,7 +1237,8 @@
   },
   "bearded-devil": {
     "name": "Bearded Devil",
-    "gist": "Fiend with a Beard that Poisons and a reach Infernal Glaive"
+    "gist": "Fiend with a Beard that Poisons and a reach Infernal Glaive",
+    "lore": "A shock trooper of the Nine Hells, sent in large squads to break enemy lines. Its writhing beard of snake-like tendrils carries poison, and its saw-toothed glaive leaves wounds that keep bleeding."
   },
   "bearded-devil.traits.magic-resistance": {
     "name": "Magic Resistance",
@@ -1214,7 +1258,8 @@
   },
   "behir": {
     "name": "Behir",
-    "gist": "Serpentine lightning hunter: Constrict, Lightning Breath line, then Swallow"
+    "gist": "Serpentine lightning hunter: Constrict, Lightning Breath line, then Swallow",
+    "lore": "A long, many-legged serpent the colour of a stormy sky, which hunts in caves and mountain passes. It coils around prey, blasts foes with a line of lightning and swallows victims whole. Behirs have an ancient hatred of dragons."
   },
   "behir.actions.multiattack": {
     "name": "Multiattack",
@@ -1238,7 +1283,8 @@
   },
   "berserker": {
     "name": "Berserker",
-    "gist": "Raging warrior: Greataxe blows, Bloodied Frenzy grants Advantage when hurt"
+    "gist": "Raging warrior: Greataxe blows, Bloodied Frenzy grants Advantage when hurt",
+    "lore": "A warrior who fights in a wild rage, often from a raiding clan of the cold north or the wild hills. Berserkers grow more dangerous when wounded, swinging their greataxes harder as their blood flows."
   },
   "berserker.traits.bloodied-frenzy": {
     "name": "Bloodied Frenzy",
@@ -1250,7 +1296,8 @@
   },
   "black-bear": {
     "name": "Black Bear",
-    "gist": "Climbing, swimming beast that mauls with two Rend attacks"
+    "gist": "Climbing, swimming beast that mauls with two Rend attacks",
+    "lore": "A forest bear that climbs trees and swims well. It usually avoids people, but it is dangerous when guarding cubs or food."
   },
   "black-bear.actions.multiattack": {
     "name": "Multiattack",
@@ -1262,7 +1309,8 @@
   },
   "black-dragon-wyrmling": {
     "name": "Black Dragon Wyrmling",
-    "gist": "Young swamp dragon: two Acid Rend attacks and an Acid Breath line"
+    "gist": "Young swamp dragon: two Acid Rend attacks and an Acid Breath line",
+    "lore": "A newly hatched black dragon, already spiteful and hungry, that hides in shallow swamp pools. It lies in wait for small prey and spits a thin line of acid. Even this young, it starts collecting coins and trinkets."
   },
   "black-dragon-wyrmling.traits.amphibious": {
     "name": "Amphibious",
@@ -1282,7 +1330,8 @@
   },
   "black-pudding": {
     "name": "Black Pudding",
-    "gist": "Climbing ooze: Acid Dissolving Pseudopod ruins armour; Split"
+    "gist": "Climbing ooze: Acid Dissolving Pseudopod ruins armour; Split",
+    "lore": "A heap of black, tar-like ooze that creeps through dungeon tunnels and across ceilings. Its acid dissolves wood, metal and flesh. Cutting it is a mistake: slashing or lightning only splits it into more puddings."
   },
   "black-pudding.traits.amorphous": {
     "name": "Amorphous",
@@ -1306,7 +1355,8 @@
   },
   "blink-dog": {
     "name": "Blink Dog",
-    "gist": "Fey hound that bites, then Teleports out of reach"
+    "gist": "Fey hound that bites, then Teleports out of reach",
+    "lore": "A clever, loyal hound of the Feywild that can vanish and reappear a short distance away. Blink dogs hunt in packs, bite and then teleport out of reach. They are friendly to good-hearted travellers lost in the fey realms."
   },
   "blink-dog.actions.bite": {
     "name": "Bite",
@@ -1318,7 +1368,8 @@
   },
   "blood-hawk": {
     "name": "Blood Hawk",
-    "gist": "Flock hunter: Pack Tactics, Beak hits Bloodied prey harder"
+    "gist": "Flock hunter: Pack Tactics, Beak hits Bloodied prey harder",
+    "lore": "A red-feathered hawk that hunts in flocks and loves the taste of blood. It goes after wounded creatures first, and a flock will not give up while its prey is bleeding."
   },
   "blood-hawk.traits.pack-tactics": {
     "name": "Pack Tactics",
@@ -1330,7 +1381,8 @@
   },
   "blue-dragon-wyrmling": {
     "name": "Blue Dragon Wyrmling",
-    "gist": "Young burrowing dragon with a Lightning Breath Line"
+    "gist": "Young burrowing dragon with a Lightning Breath Line",
+    "lore": "A young blue dragon that burrows into sand and waits for a passing traveller. It is already proud and noisy, and its small lightning breath can still flatten a pedlar and their mule."
   },
   "blue-dragon-wyrmling.actions.multiattack": {
     "name": "Multiattack",
@@ -1346,7 +1398,8 @@
   },
   "boar": {
     "name": "Boar",
-    "gist": "Charging beast: Gore knocks foes Prone, Bloodied Fury grants Advantage"
+    "gist": "Charging beast: Gore knocks foes Prone, Bloodied Fury grants Advantage",
+    "lore": "A wild pig with sharp tusks and a fierce temper. It charges to knock enemies down and keeps fighting even when badly hurt."
   },
   "boar.traits.bloodied-fury": {
     "name": "Bloodied Fury",
@@ -1358,7 +1411,8 @@
   },
   "bone-devil": {
     "name": "Bone Devil",
-    "gist": "Skeletal devil: Infernal Sting leaves foes Poisoned, Claws, Magic Resistance"
+    "gist": "Skeletal devil: Infernal Sting leaves foes Poisoned, Claws, Magic Resistance",
+    "lore": "A skeletal devil with a scorpion's tail, used as a cruel overseer and taskmaster in the Nine Hells. It enjoys others' suffering and enforces infernal law without mercy. Its sting poisons, and spells often slide off it."
   },
   "bone-devil.traits.diabolical-restoration": {
     "name": "Diabolical Restoration",
@@ -1382,7 +1436,8 @@
   },
   "brass-dragon-wyrmling": {
     "name": "Brass Dragon Wyrmling",
-    "gist": "Young dragon: Fire Breath line, Sleep Breath that Incapacitates"
+    "gist": "Young dragon: Fire Breath line, Sleep Breath that Incapacitates",
+    "lore": "A curious young brass dragon that chases travellers just to ask them questions. It would rather put a stranger to sleep than kill them, but its fire breath works too."
   },
   "brass-dragon-wyrmling.actions.rend": {
     "name": "Rend",
@@ -1398,7 +1453,8 @@
   },
   "bronze-dragon-wyrmling": {
     "name": "Bronze Dragon Wyrmling",
-    "gist": "Young coastal dragon: Lightning Breath line, Repulsion Breath pushes foes Prone"
+    "gist": "Young coastal dragon: Lightning Breath line, Repulsion Breath pushes foes Prone",
+    "lore": "A young bronze dragon that plays in the surf and watches ships from rocky shores. It can push attackers away with a breath of force or zap them with lightning."
   },
   "bronze-dragon-wyrmling.traits.amphibious": {
     "name": "Amphibious",
@@ -1422,7 +1478,8 @@
   },
   "brown-bear": {
     "name": "Brown Bear",
-    "gist": "Burly beast: Bite plus a Claw that knocks foes Prone"
+    "gist": "Burly beast: Bite plus a Claw that knocks foes Prone",
+    "lore": "A big, powerful bear of forests and mountains. It mauls with claws and teeth and can knock a person to the ground with one swipe."
   },
   "brown-bear.actions.multiattack": {
     "name": "Multiattack",
@@ -1438,7 +1495,8 @@
   },
   "bugbear-stalker": {
     "name": "Bugbear Stalker",
-    "gist": "Kidnapper: Quick Grapple, Abduct, Advantage on Grappled targets"
+    "gist": "Kidnapper: Quick Grapple, Abduct, Advantage on Grappled targets",
+    "lore": "A large, hairy goblinoid that moves with surprising silence and kidnaps lone victims for ransom or food. It grabs a target from the dark, then drags it away before anyone can help."
   },
   "bugbear-stalker.traits.abduct": {
     "name": "Abduct",
@@ -1462,7 +1520,8 @@
   },
   "bugbear-warrior": {
     "name": "Bugbear Warrior",
-    "gist": "Long-armed brute: Grab pins foes Grappled, then Light Hammer pounds them with Advantage"
+    "gist": "Long-armed brute: Grab pins foes Grappled, then Light Hammer pounds them with Advantage",
+    "lore": "A long-armed goblinoid brute who loves to strike from hiding. It seizes a foe from farther away than expected, then beats the trapped victim with a hammer."
   },
   "bugbear-warrior.traits.abduct": {
     "name": "Abduct",
@@ -1479,7 +1538,7 @@
   "bulette": {
     "name": "Bulette",
     "gist": "Burrowing land shark: Deadly Leap onto its prey, savage Bite",
-    "lore": "A heavily armoured burrower that swims through soil the way a shark swims through water. Only the fin of its back breaks the surface before it bursts out beneath its prey. Farmers dread it: it eats horses, cattle and anyone standing nearby."
+    "lore": "A heavily armoured burrower that swims through soil the way a shark swims through water. Only the fin of its back breaks the surface before it bursts out beneath its prey. Farm folk dread it: it eats horses, cattle and anyone standing nearby."
   },
   "bulette.actions.multiattack": {
     "name": "Multiattack",
@@ -1499,7 +1558,8 @@
   },
   "camel": {
     "name": "Camel",
-    "gist": "Desert mount and pack animal with a Bite"
+    "gist": "Desert mount and pack animal with a Bite",
+    "lore": "A hardy desert animal that can go days without water, used to carry riders and goods across the sands. It bites when annoyed."
   },
   "camel.actions.bite": {
     "name": "Bite",
@@ -1507,7 +1567,8 @@
   },
   "cat": {
     "name": "Cat",
-    "gist": "Nimble climbing pet: Jumper, a light Scratch"
+    "gist": "Nimble climbing pet: Jumper, a light Scratch",
+    "lore": "A small, agile hunter of mice and birds, kept as a pet or living wild around towns. It climbs and jumps with ease, and it is a favourite shape for a wizard's familiar."
   },
   "cat.traits.jumper": {
     "name": "Jumper",
@@ -1519,7 +1580,8 @@
   },
   "centaur-trooper": {
     "name": "Centaur Trooper",
-    "gist": "Horse-bodied soldier: Pike and Longbow attacks, Trampling Charge through foes"
+    "gist": "Horse-bodied soldier: Pike and Longbow attacks, Trampling Charge through foes",
+    "lore": "A proud warrior with a human torso on a horse's body, roaming open plains and wild forests in bands. Centaurs are skilled archers and charge through enemy lines with pike and hooves."
   },
   "centaur-trooper.actions.multiattack": {
     "name": "Multiattack",
@@ -1539,7 +1601,8 @@
   },
   "chain-devil": {
     "name": "Chain Devil",
-    "gist": "Chain-wielding devil: Chains grapple, Conjure Infernal Chain, Unnerving Gaze"
+    "gist": "Chain-wielding devil: Chains grapple, Conjure Infernal Chain, Unnerving Gaze",
+    "lore": "A devil wrapped in hooked chains that move at its will like living snakes. It serves as a jailer and torturer in the Nine Hells. It can make chains around the room lash out, and its stare fills those who meet it with dread."
   },
   "chain-devil.traits.diabolical-restoration": {
     "name": "Diabolical Restoration",
@@ -1567,7 +1630,8 @@
   },
   "chimera": {
     "name": "Chimera",
-    "gist": "Three-headed flying beast: Fire Breath, Ram knocks Prone, Bite and Claw"
+    "gist": "Three-headed flying beast: Fire Breath, Ram knocks Prone, Bite and Claw",
+    "lore": "A cruel winged beast with the heads of a lion, a goat and a dragon on one body. It swoops from the sky to raid flocks and villages. The dragon head breathes fire, the goat head rams, and the lion head bites."
   },
   "chimera.actions.multiattack": {
     "name": "Multiattack",
@@ -1591,7 +1655,8 @@
   },
   "chuul": {
     "name": "Chuul",
-    "gist": "Amphibious aberration: Pincer Grapples, Paralyzing Tentacles"
+    "gist": "Amphibious aberration: Pincer Grapples, Paralyzing Tentacles",
+    "lore": "A huge armoured crustacean with lobster pincers and a mouth ringed with tentacles, often left behind to guard ancient aberrant ruins. It seizes prey in its claws, then paralyzes it with its tentacles. It can sense magic nearby."
   },
   "chuul.traits.amphibious": {
     "name": "Amphibious",
@@ -1615,7 +1680,8 @@
   },
   "clay-golem": {
     "name": "Clay Golem",
-    "gist": "Acid-healed construct: Acid Slams, Hasten for a third Slam, goes Berserk"
+    "gist": "Acid-healed construct: Acid Slams, Hasten for a third Slam, goes Berserk",
+    "lore": "A large figure of hardened clay, shaped and given life by a powerful priest or sage. Its acid-laced blows eat away at a victim's very toughness, and acid actually repairs it. If badly damaged, it can lose control and attack anything nearby."
   },
   "clay-golem.traits.acid-absorption": {
     "name": "Acid Absorption",
@@ -1647,7 +1713,8 @@
   },
   "cloaker": {
     "name": "Cloaker",
-    "gist": "Cloak-like ambusher: Attach smothers prey, Moan Frightens, Phantasms"
+    "gist": "Cloak-like ambusher: Attach smothers prey, Moan Frightens, Phantasms",
+    "lore": "A cave-dwelling aberration that looks like a dark leather cloak until it spreads its wings. It drops onto a victim, wraps around the head and feeds. Its low moan causes terror, and it can create shadowy copies of itself."
   },
   "cloaker.traits.light-sensitivity": {
     "name": "Light Sensitivity",
@@ -1675,7 +1742,8 @@
   },
   "cloud-giant": {
     "name": "Cloud Giant",
-    "gist": "Sky giant: Thunderous Mace, Thundercloud Incapacitates, Misty Step"
+    "gist": "Sky giant: Thunderous Mace, Thundercloud Incapacitates, Misty Step",
+    "lore": "A towering giant who lives in castles on clouds or high mountain peaks. Cloud giants are rich, proud and fond of gambling. They fight with huge maces, call down storm clouds and step through mist to appear elsewhere."
   },
   "cloud-giant.actions.multiattack": {
     "name": "Multiattack",
@@ -1699,7 +1767,8 @@
   },
   "cockatrice": {
     "name": "Cockatrice",
-    "gist": "Monstrous bird whose Petrifying Bite can turn victims Petrified"
+    "gist": "Monstrous bird whose Petrifying Bite can turn victims Petrified",
+    "lore": "A small, ugly mix of rooster and lizard with an evil temper. Its bite can slowly turn a creature to stone. It is cowardly but attacks anything that comes too close to its nest."
   },
   "cockatrice.actions.petrifying-bite": {
     "name": "Petrifying Bite",
@@ -1707,7 +1776,8 @@
   },
   "commoner": {
     "name": "Commoner",
-    "gist": "Ordinary villager with one trained skill and a Club"
+    "gist": "Ordinary villager with one trained skill and a Club",
+    "lore": "An ordinary person: a field hand, a shopkeeper, a servant or a labourer. Commoners avoid fights and usually run or hide when danger arrives."
   },
   "commoner.traits.training": {
     "name": "Training",
@@ -1719,7 +1789,8 @@
   },
   "constrictor-snake": {
     "name": "Constrictor Snake",
-    "gist": "Large serpent that bites, then uses Constrict to leave prey Grappled"
+    "gist": "Large serpent that bites, then uses Constrict to leave prey Grappled",
+    "lore": "A large snake that wraps around its prey and squeezes until it stops breathing. It waits in trees or water for animals to pass."
   },
   "constrictor-snake.actions.bite": {
     "name": "Bite",
@@ -1731,7 +1802,8 @@
   },
   "copper-dragon-wyrmling": {
     "name": "Copper Dragon Wyrmling",
-    "gist": "Young dragon: Acid Breath line and a Slowing Breath cone that halves Speed"
+    "gist": "Young dragon: Acid Breath line and a Slowing Breath cone that halves Speed",
+    "lore": "A cheeky young copper dragon that loves riddles and teasing travellers. It spits acid or slows foes with a sluggish breath, then laughs at their clumsy chase."
   },
   "copper-dragon-wyrmling.actions.rend": {
     "name": "Rend",
@@ -1747,7 +1819,8 @@
   },
   "couatl": {
     "name": "Couatl",
-    "gist": "Winged celestial serpent: Poisoning Bite, Constrict, Divine Aid"
+    "gist": "Winged celestial serpent: Poisoning Bite, Constrict, Divine Aid",
+    "lore": "A feathered serpent with rainbow wings, a servant of good gods sent to guard holy places and guide chosen mortals. Gentle and wise, it can heal, shield allies and change its shape. Its bite is poisonous."
   },
   "couatl.traits.shielded-mind": {
     "name": "Shielded Mind",
@@ -1771,7 +1844,8 @@
   },
   "crab": {
     "name": "Crab",
-    "gist": "Amphibious shore critter that pinches with its Claw"
+    "gist": "Amphibious shore critter that pinches with its Claw",
+    "lore": "A small shore crab that scuttles between rocks and water. It pinches with its claw."
   },
   "crab.traits.amphibious": {
     "name": "Amphibious",
@@ -1783,7 +1857,8 @@
   },
   "crocodile": {
     "name": "Crocodile",
-    "gist": "River ambusher with Hold Breath and a Bite that Grapples"
+    "gist": "River ambusher with Hold Breath and a Bite that Grapples",
+    "lore": "A large reptile that lies still in rivers and swamps, looking like a floating log. It seizes animals at the water's edge and drags them under."
   },
   "crocodile.traits.hold-breath": {
     "name": "Hold Breath",
@@ -1795,7 +1870,8 @@
   },
   "cultist": {
     "name": "Cultist",
-    "gist": "Fanatic worshipper whose Ritual Sickle adds Necrotic damage"
+    "gist": "Fanatic worshipper whose Ritual Sickle adds Necrotic damage",
+    "lore": "A member of a secret cult devoted to a demon, a devil or a dark god. Cultists meet in hidden places and do the dangerous work for their leaders."
   },
   "cultist.actions.ritual-sickle": {
     "name": "Ritual Sickle",
@@ -1803,7 +1879,8 @@
   },
   "cultist-fanatic": {
     "name": "Cultist Fanatic",
-    "gist": "Zealous cult leader: Necrotic Pact Blade, Spellcasting, Spiritual Weapon"
+    "gist": "Zealous cult leader: Necrotic Pact Blade, Spellcasting, Spiritual Weapon",
+    "lore": "A fervent cult leader who has received real magic from a dark patron. Fanatics stir up the faithful, cast spells and fight with a cursed blade. Silencing them often scatters the rest of the cult."
   },
   "cultist-fanatic.actions.pact-blade": {
     "name": "Pact Blade",
@@ -1819,7 +1896,8 @@
   },
   "darkmantle": {
     "name": "Darkmantle",
-    "gist": "Ceiling ambusher: Crush attaches to prey, Darkness Aura smothers light"
+    "gist": "Ceiling ambusher: Crush attaches to prey, Darkness Aura smothers light",
+    "lore": "A small cave creature shaped like a squid, which hangs from the ceiling looking like a stalactite. It drops onto prey, wraps around its head and squeezes. It can fill the area around it with magical darkness."
   },
   "darkmantle.actions.crush": {
     "name": "Crush",
@@ -1831,7 +1909,8 @@
   },
   "death-dog": {
     "name": "Death Dog",
-    "gist": "Two-headed hound: twin Bite attacks that can leave prey Poisoned"
+    "gist": "Two-headed hound: twin Bite attacks that can leave prey Poisoned",
+    "lore": "A two-headed hound that roams deserts and wastelands in packs. Both heads bite, and its bite can leave a victim sick with poison."
   },
   "death-dog.actions.multiattack": {
     "name": "Multiattack",
@@ -1843,7 +1922,8 @@
   },
   "deer": {
     "name": "Deer",
-    "gist": "Fast, Agile grazer that slips away and fights back with a Ram"
+    "gist": "Fast, Agile grazer that slips away and fights back with a Ram",
+    "lore": "A shy, fast grazing animal of forests and meadows. It flees at the first sign of danger and fights only when cornered."
   },
   "deer.traits.agile": {
     "name": "Agile",
@@ -1855,7 +1935,8 @@
   },
   "deva": {
     "name": "Deva",
-    "gist": "Angelic warrior: Radiant Holy Mace, divine spells and healing Divine Aid"
+    "gist": "Angelic warrior: Radiant Holy Mace, divine spells and healing Divine Aid",
+    "lore": "An angel sent by the gods as a messenger and agent among mortals. Devas can take mortal shapes, see through lies and heal with a touch. In battle their mace burns with radiant light."
   },
   "deva.traits.exalted-restoration": {
     "name": "Exalted Restoration",
@@ -1883,7 +1964,8 @@
   },
   "dire-wolf": {
     "name": "Dire Wolf",
-    "gist": "Pack hunter: Pack Tactics for Advantage, Bite knocks prey Prone"
+    "gist": "Pack hunter: Pack Tactics for Advantage, Bite knocks prey Prone",
+    "lore": "A wolf the size of a horse, hunting in packs in old forests and cold lands. Pack members work together to drag prey down. Goblins and other raiders sometimes ride them."
   },
   "dire-wolf.traits.pack-tactics": {
     "name": "Pack Tactics",
@@ -1895,7 +1977,8 @@
   },
   "djinni": {
     "name": "Djinni",
-    "gist": "Air genie: Storm Blade, Thunder Storm Bolt, Create Whirlwind and maybe Wishes"
+    "gist": "Air genie: Storm Blade, Thunder Storm Bolt, Create Whirlwind and maybe Wishes",
+    "lore": "A proud genie of the Elemental Plane of Air, who lives in palaces of cloud and loves freedom above all. Djinn can raise whirlwinds and lightning storms. A djinni that is bound or very grateful may grant wishes."
   },
   "djinni.traits.elemental-restoration": {
     "name": "Elemental Restoration",
@@ -1931,7 +2014,8 @@
   },
   "doppelganger": {
     "name": "Doppelganger",
-    "gist": "Shapechanger infiltrator: Shape-Shift, Read Thoughts, Unsettling Visage"
+    "gist": "Shapechanger infiltrator: Shape-Shift, Read Thoughts, Unsettling Visage",
+    "lore": "A grey mimic of faces that can copy any person's appearance and read the surface thoughts of those nearby. Doppelgangers replace people to steal, spy or kill. Someone who suddenly acts a little strange might be one."
   },
   "doppelganger.actions.multiattack": {
     "name": "Multiattack",
@@ -1955,7 +2039,8 @@
   },
   "draft-horse": {
     "name": "Draft Horse",
-    "gist": "Strong work horse that kicks hard with its Hooves"
+    "gist": "Strong work horse that kicks hard with its Hooves",
+    "lore": "A big, strong horse bred to pull carts and plows. It is calm, but its hooves hit hard."
   },
   "draft-horse.actions.hooves": {
     "name": "Hooves",
@@ -1963,7 +2048,8 @@
   },
   "dragon-turtle": {
     "name": "Dragon Turtle",
-    "gist": "Huge sea dragon: Fire-laced Bites, a Tail that knocks Prone, Steam Breath"
+    "gist": "Huge sea dragon: Fire-laced Bites, a Tail that knocks Prone, Steam Breath",
+    "lore": "A giant sea creature with a dragon's head on the body of an enormous turtle, its shell as large as an island. It sinks ships that refuse to pay it tribute. Its boiling steam breath can cook a whole crew on deck."
   },
   "dragon-turtle.traits.amphibious": {
     "name": "Amphibious",
@@ -1987,7 +2073,8 @@
   },
   "dretch": {
     "name": "Dretch",
-    "gist": "Lowly demon: Rend, and Fetid Cloud leaves nearby foes Poisoned"
+    "gist": "Lowly demon: Rend, and Fetid Cloud leaves nearby foes Poisoned",
+    "lore": "One of the lowest demons of the Abyss: a pot-bellied, stinking creature that moves in mobs. Dretches are weak alone, but they can release a foul cloud that makes nearby creatures sick."
   },
   "dretch.actions.rend": {
     "name": "Rend",
@@ -1999,7 +2086,8 @@
   },
   "drider": {
     "name": "Drider",
-    "gist": "Spider-bodied drow: Poison Burst, Foreleg, Magic of the Spider Queen"
+    "gist": "Spider-bodied drow: Poison Burst, Foreleg, Magic of the Spider Queen",
+    "lore": "A drow cursed by the Spider Queen, with the upper body of a dark elf on a giant spider's body. Driders live in the Underdark, full of bitterness. They climb walls, cast spells and strike with poison."
   },
   "drider.traits.spider-climb": {
     "name": "Spider Climb",
@@ -2031,7 +2119,8 @@
   },
   "druid": {
     "name": "Druid",
-    "gist": "Nature caster: Vine Staff or Radiant Verdant Wisp, plus Spellcasting like Entangle"
+    "gist": "Nature caster: Vine Staff or Radiant Verdant Wisp, plus Spellcasting like Entangle",
+    "lore": "A priest of nature who guards forests and wild places from those who would harm them. Druids can tangle foes in vines, call on the power of plants and animals, and fight with a staff."
   },
   "druid.actions.multiattack": {
     "name": "Multiattack",
@@ -2051,7 +2140,8 @@
   },
   "dryad": {
     "name": "Dryad",
-    "gist": "Tree spirit: Vine Lash or Thorn Burst, charming Spellcasting, Tree Stride between trees"
+    "gist": "Tree spirit: Vine Lash or Thorn Burst, charming Spellcasting, Tree Stride between trees",
+    "lore": "A spirit of the fey bound to a single tree, appearing as a graceful figure of wood and leaves. Dryads charm travellers who wander near their grove. They can step into one tree and out of another, and they lash with vines and thorns."
   },
   "dryad.traits.magic-resistance": {
     "name": "Magic Resistance",
@@ -2083,7 +2173,8 @@
   },
   "dust-mephit": {
     "name": "Dust Mephit",
-    "gist": "Elemental imp: Blinding Breath, Sleep, and a Death Burst on dying"
+    "gist": "Elemental imp: Blinding Breath, Sleep, and a Death Burst on dying",
+    "lore": "A small, gloomy elemental imp of dust and dry air, often found in deserts or tombs. It blinds foes with a puff of grit and can put creatures to sleep. When it dies, it bursts into a choking cloud."
   },
   "dust-mephit.traits.death-burst": {
     "name": "Death Burst",
@@ -2103,7 +2194,8 @@
   },
   "eagle": {
     "name": "Eagle",
-    "gist": "Swift bird of prey that dives with slashing Talons"
+    "gist": "Swift bird of prey that dives with slashing Talons",
+    "lore": "A large bird of prey that nests on cliffs and high trees. It dives from great heights to catch prey in its talons."
   },
   "eagle.actions.talons": {
     "name": "Talons",
@@ -2111,7 +2203,8 @@
   },
   "earth-elemental": {
     "name": "Earth Elemental",
-    "gist": "Burrowing living rock: Earth Glide, Siege Monster, Rock Launch knocks Prone"
+    "gist": "Burrowing living rock: Earth Glide, Siege Monster, Rock Launch knocks Prone",
+    "lore": "A hulking body of living stone summoned from the Elemental Plane of Earth. It glides through rock and soil like a fish through water, and its fists crack walls and fortifications."
   },
   "earth-elemental.traits.earth-glide": {
     "name": "Earth Glide",
@@ -2135,7 +2228,8 @@
   },
   "efreeti": {
     "name": "Efreeti",
-    "gist": "Fire genie: Heated Blade, ranged Hurl Flame, spells and maybe Wishes"
+    "gist": "Fire genie: Heated Blade, ranged Hurl Flame, spells and maybe Wishes",
+    "lore": "A cruel, arrogant genie of the Elemental Plane of Fire, who keeps slaves in a city of brass. Efreet fight with burning blades and hurl fire from afar. A bound efreeti may grant wishes, but always resents doing so."
   },
   "efreeti.traits.elemental-restoration": {
     "name": "Elemental Restoration",
@@ -2167,7 +2261,8 @@
   },
   "elephant": {
     "name": "Elephant",
-    "gist": "Charging beast: Gore knocks Prone, then Trample crushes"
+    "gist": "Charging beast: Gore knocks Prone, then Trample crushes",
+    "lore": "A huge, intelligent animal of grasslands and jungles, sometimes trained for war. It charges with its tusks and tramples anyone knocked to the ground."
   },
   "elephant.actions.multiattack": {
     "name": "Multiattack",
@@ -2183,7 +2278,8 @@
   },
   "elk": {
     "name": "Elk",
-    "gist": "Charging beast whose Ram knocks foes Prone after a running start"
+    "gist": "Charging beast whose Ram knocks foes Prone after a running start",
+    "lore": "A large deer with broad antlers, found in northern forests. It charges at threats with its head down."
   },
   "elk.actions.ram": {
     "name": "Ram",
@@ -2191,7 +2287,8 @@
   },
   "erinyes": {
     "name": "Erinyes",
-    "gist": "Avenging devil: Necrotic Withering Sword, Entangling Rope that Restrains, Parry"
+    "gist": "Avenging devil: Necrotic Withering Sword, Entangling Rope that Restrains, Parry",
+    "lore": "A winged devil that hunts down oath-breakers and traitors for the lords of the Nine Hells. Erinyes fight with a sword that withers flesh and a rope that binds their prey. They are skilled duellists and turn blows aside."
   },
   "erinyes.traits.diabolical-restoration": {
     "name": "Diabolical Restoration",
@@ -2223,7 +2320,8 @@
   },
   "ettercap": {
     "name": "Ettercap",
-    "gist": "Spider-keeping hunter: Web Strand leaves prey Restrained, Reel drags it close"
+    "gist": "Spider-keeping hunter: Web Strand leaves prey Restrained, Reel drags it close",
+    "lore": "A spindly, spider-like humanoid that lives in dark forests with giant spiders as pets. It spins webs across paths to trap travellers, then pulls them close to bite."
   },
   "ettercap.traits.spider-climb": {
     "name": "Spider Climb",
@@ -2255,7 +2353,8 @@
   },
   "ettin": {
     "name": "Ettin",
-    "gist": "Two-headed giant: Battleaxe knocks Prone, Morningstar hampers"
+    "gist": "Two-headed giant: Battleaxe knocks Prone, Morningstar hampers",
+    "lore": "A filthy two-headed giant whose heads constantly argue with each other. Because one head is always awake, it is very hard to sneak up on. It fights with a weapon in each hand."
   },
   "ettin.actions.multiattack": {
     "name": "Multiattack",
@@ -2271,7 +2370,8 @@
   },
   "fire-elemental": {
     "name": "Fire Elemental",
-    "gist": "Living flame: Fire Aura, Fire Form through foes, Burn sets targets ablaze"
+    "gist": "Living flame: Fire Aura, Fire Form through foes, Burn sets targets ablaze",
+    "lore": "A living flame summoned from the Elemental Plane of Fire, flickering in the shape of a person. It sets alight whatever it touches and can rush through crowds, leaving them burning. Water hurts it."
   },
   "fire-elemental.traits.fire-aura": {
     "name": "Fire Aura",
@@ -2299,7 +2399,8 @@
   },
   "fire-giant": {
     "name": "Fire Giant",
-    "gist": "Forge giant: Fire-laced Flame Sword, Hammer Throw pushes foes back"
+    "gist": "Forge giant: Fire-laced Flame Sword, Hammer Throw pushes foes back",
+    "lore": "A massive giant with coal-dark skin and a fiery beard, a master smith and soldier. Fire giants live in volcanic fortresses and value craft and military order. Their swords burn and their thrown hammers knock foes back."
   },
   "fire-giant.actions.multiattack": {
     "name": "Multiattack",
@@ -2315,7 +2416,8 @@
   },
   "flesh-golem": {
     "name": "Flesh Golem",
-    "gist": "Stitched construct: Lightning Absorption heals it, Aversion to Fire, goes Berserk"
+    "gist": "Stitched construct: Lightning Absorption heals it, Aversion to Fire, goes Berserk",
+    "lore": "A body sewn together from parts of corpses and brought to life with lightning. It obeys its creator but can fly into a rage when hurt. Fire unsettles it, and lightning only makes it stronger."
   },
   "flesh-golem.traits.aversion-to-fire": {
     "name": "Aversion to Fire",
@@ -2347,7 +2449,8 @@
   },
   "flying-snake": {
     "name": "Flying Snake",
-    "gist": "Winged serpent: Flyby strikes with a Poison Bite"
+    "gist": "Winged serpent: Flyby strikes with a Poison Bite",
+    "lore": "A small, brightly coloured snake with feathered wings, found in jungles. It darts in, bites with venom and flies off. Some wizards keep them as messengers."
   },
   "flying-snake.traits.flyby": {
     "name": "Flyby",
@@ -2359,7 +2462,8 @@
   },
   "frog": {
     "name": "Frog",
-    "gist": "Amphibious hopper: Standing Leap and a tiny Bite"
+    "gist": "Amphibious hopper: Standing Leap and a tiny Bite",
+    "lore": "A small amphibian that lives near ponds and streams. It jumps far for its size."
   },
   "frog.traits.amphibious": {
     "name": "Amphibious",
@@ -2375,7 +2479,8 @@
   },
   "frost-giant": {
     "name": "Frost Giant",
-    "gist": "Raider giant: Cold Frost Axe, Great Bow, War Cry grants Temporary Hit Points"
+    "gist": "Raider giant: Cold Frost Axe, Great Bow, War Cry grants Temporary Hit Points",
+    "lore": "A huge, pale-skinned raider of icy lands who values strength and glory in battle. Frost giants attack coastal towns with axes and huge bows. Their war cry fills their allies with courage."
   },
   "frost-giant.actions.multiattack": {
     "name": "Multiattack",
@@ -2395,7 +2500,8 @@
   },
   "gargoyle": {
     "name": "Gargoyle",
-    "gist": "Living statue: two Claw attacks and Flyby, easily mistaken for stone"
+    "gist": "Living statue: two Claw attacks and Flyby, easily mistaken for stone",
+    "lore": "A winged creature of living stone that perches on buildings and looks just like a carved statue. It is cruel and patient and waits for hours before swooping on passers-by. Poison has no effect on it at all."
   },
   "gargoyle.traits.flyby": {
     "name": "Flyby",
@@ -2432,7 +2538,8 @@
   },
   "ghast": {
     "name": "Ghast",
-    "gist": "Ghoul lord: Stench leaves foes Poisoned, Claw leaves them Paralyzed, Necrotic Bite"
+    "gist": "Ghoul lord: Stench leaves foes Poisoned, Claw leaves them Paralyzed, Necrotic Bite",
+    "lore": "A ghoul that has grown stronger and hungrier, often leading a pack of lesser ghouls through crypts and graveyards. It reeks so badly that people nearby retch. Its claws can paralyze the living, and its bite carries the cold of the grave."
   },
   "ghast.traits.stench": {
     "name": "Stench",
@@ -2448,7 +2555,8 @@
   },
   "ghost": {
     "name": "Ghost",
-    "gist": "Incorporeal undead: Horrific Visage, Withering Touch, Possession"
+    "gist": "Incorporeal undead: Horrific Visage, Withering Touch, Possession",
+    "lore": "The restless spirit of someone who died with unfinished business, bound to the place where they lived or died. A ghost can pass through walls, take over a living body, and its terrible face can freeze onlookers with fear. Helping it finish its task can lay it to rest."
   },
   "ghost.traits.ethereal-sight": {
     "name": "Ethereal Sight",
@@ -2480,7 +2588,8 @@
   },
   "ghoul": {
     "name": "Ghoul",
-    "gist": "Corpse-eating undead: Necrotic Bite and a Claw that leaves victims Paralyzed"
+    "gist": "Corpse-eating undead: Necrotic Bite and a Claw that leaves victims Paralyzed",
+    "lore": "An undead creature that hungers for the flesh of the dead and the living. Ghouls haunt graveyards and battlefields in packs. Their claws can paralyze, leaving victims helpless while the pack feeds."
   },
   "ghoul.actions.multiattack": {
     "name": "Multiattack",
@@ -2496,7 +2605,8 @@
   },
   "giant-ape": {
     "name": "Giant Ape",
-    "gist": "Massive ape: crushing Fist blows, Boulder Toss, Leap"
+    "gist": "Massive ape: crushing Fist blows, Boulder Toss, Leap",
+    "lore": "A gorilla as tall as a house, the undisputed ruler of its jungle. It smashes foes with its fists and throws boulders at anything out of reach."
   },
   "giant-ape.actions.multiattack": {
     "name": "Multiattack",
@@ -2516,7 +2626,8 @@
   },
   "giant-badger": {
     "name": "Giant Badger",
-    "gist": "Burrowing beast with a sturdy Piercing Bite"
+    "gist": "Burrowing beast with a sturdy Piercing Bite",
+    "lore": "A badger the size of a large dog, with a temper to match. It digs fast and fights fiercely when its burrow is threatened."
   },
   "giant-badger.actions.bite": {
     "name": "Bite",
@@ -2524,7 +2635,8 @@
   },
   "giant-bat": {
     "name": "Giant Bat",
-    "gist": "Fast-flying night beast that swoops in with its Bite"
+    "gist": "Fast-flying night beast that swoops in with its Bite",
+    "lore": "A bat with wings as wide as a cart, flying through caves and night skies. Some underground peoples ride them as mounts."
   },
   "giant-bat.actions.bite": {
     "name": "Bite",
@@ -2532,7 +2644,8 @@
   },
   "giant-boar": {
     "name": "Giant Boar",
-    "gist": "Charging beast: Gore knocks foes Prone after a run, Bloodied Fury grants Advantage"
+    "gist": "Charging beast: Gore knocks foes Prone after a run, Bloodied Fury grants Advantage",
+    "lore": "A boar the size of a bull, with tusks like spears. It charges to knock enemies flat and fights on furiously even when wounded."
   },
   "giant-boar.traits.bloodied-fury": {
     "name": "Bloodied Fury",
@@ -2544,7 +2657,8 @@
   },
   "giant-centipede": {
     "name": "Giant Centipede",
-    "gist": "Climbing vermin whose Bite leaves prey Poisoned"
+    "gist": "Climbing vermin whose Bite leaves prey Poisoned",
+    "lore": "A centipede as long as a person, living under rocks and in damp caves. Its bite carries a poison that leaves prey sick and reeling."
   },
   "giant-centipede.actions.bite": {
     "name": "Bite",
@@ -2552,7 +2666,8 @@
   },
   "giant-constrictor-snake": {
     "name": "Giant Constrictor Snake",
-    "gist": "Huge serpent: Constrict crushes prey Grappled and Restrained, long-reach Bite"
+    "gist": "Huge serpent: Constrict crushes prey Grappled and Restrained, long-reach Bite",
+    "lore": "A huge snake big enough to swallow a cow, lurking in jungles and swamps. It coils around prey and crushes it, and it can bite from a long reach."
   },
   "giant-constrictor-snake.actions.multiattack": {
     "name": "Multiattack",
@@ -2568,7 +2683,8 @@
   },
   "giant-crab": {
     "name": "Giant Crab",
-    "gist": "Amphibious crustacean whose Claw leaves prey Grappled"
+    "gist": "Amphibious crustacean whose Claw leaves prey Grappled",
+    "lore": "A crab as big as a horse that hides on beaches and in shallow water. It grabs prey with a strong claw."
   },
   "giant-crab.traits.amphibious": {
     "name": "Amphibious",
@@ -2580,7 +2696,8 @@
   },
   "giant-crocodile": {
     "name": "Giant Crocodile",
-    "gist": "Ambush reptile: Bite leaves prey Grappled, Tail knocks foes Prone"
+    "gist": "Ambush reptile: Bite leaves prey Grappled, Tail knocks foes Prone",
+    "lore": "A crocodile big enough to drag a boat under, ruling large rivers and swamps. It grabs prey in its jaws and sweeps others aside with its tail."
   },
   "giant-crocodile.traits.hold-breath": {
     "name": "Hold Breath",
@@ -2600,7 +2717,8 @@
   },
   "giant-eagle": {
     "name": "Giant Eagle",
-    "gist": "Noble celestial bird: two Rend attacks laced with Radiant damage"
+    "gist": "Noble celestial bird: two Rend attacks laced with Radiant damage",
+    "lore": "A huge, wise eagle that speaks with others of its kind and serves the cause of good. Giant eagles sometimes carry heroes on their backs. Their talons strike with a holy light."
   },
   "giant-eagle.actions.multiattack": {
     "name": "Multiattack",
@@ -2612,7 +2730,8 @@
   },
   "giant-elk": {
     "name": "Giant Elk",
-    "gist": "Celestial elk: charging Ram with Radiant damage that knocks foes Prone"
+    "gist": "Celestial elk: charging Ram with Radiant damage that knocks foes Prone",
+    "lore": "A majestic elk of great size, said to be blessed by nature gods. It rarely lets hunters get close, and its charge glows with radiant power."
   },
   "giant-elk.actions.ram": {
     "name": "Ram",
@@ -2620,7 +2739,8 @@
   },
   "giant-fire-beetle": {
     "name": "Giant Fire Beetle",
-    "gist": "Glowing beetle used as a light source; its Bite deals Fire damage"
+    "gist": "Glowing beetle used as a light source; its Bite deals Fire damage",
+    "lore": "A dog-sized beetle with two glands that glow with steady light. Miners and explorers keep the glands, which shine for days after the beetle dies."
   },
   "giant-fire-beetle.traits.illumination": {
     "name": "Illumination",
@@ -2632,7 +2752,8 @@
   },
   "giant-frog": {
     "name": "Giant Frog",
-    "gist": "Amphibious leaper: Bite that Grapples, then Swallow small prey whole"
+    "gist": "Amphibious leaper: Bite that Grapples, then Swallow small prey whole",
+    "lore": "A frog as big as a dog that lurks in swamps and ponds. It grabs prey with its sticky mouth and can swallow small creatures whole."
   },
   "giant-frog.traits.amphibious": {
     "name": "Amphibious",
@@ -2652,7 +2773,8 @@
   },
   "giant-goat": {
     "name": "Giant Goat",
-    "gist": "Sure-footed climber whose charging Ram knocks foes Prone"
+    "gist": "Sure-footed climber whose charging Ram knocks foes Prone",
+    "lore": "A goat the size of a pony, at home on steep mountain slopes. Mountain folk use them as mounts. It charges with its horns down."
   },
   "giant-goat.actions.ram": {
     "name": "Ram",
@@ -2660,7 +2782,8 @@
   },
   "giant-hyena": {
     "name": "Giant Hyena",
-    "gist": "Scavenger beast: Rampage lunges for an extra Bite on Bloodied prey"
+    "gist": "Scavenger beast: Rampage lunges for an extra Bite on Bloodied prey",
+    "lore": "A large hyena that roams plains and badlands in packs. When it brings one victim down, it lunges straight at the next."
   },
   "giant-hyena.actions.bite": {
     "name": "Bite",
@@ -2672,7 +2795,8 @@
   },
   "giant-lizard": {
     "name": "Giant Lizard",
-    "gist": "Wall-crawling reptile with Spider Climb and a solid Bite"
+    "gist": "Wall-crawling reptile with Spider Climb and a solid Bite",
+    "lore": "A lizard the size of a horse, able to cling to walls and ceilings. Underground peoples use them as mounts and pack animals."
   },
   "giant-lizard.traits.spider-climb": {
     "name": "Spider Climb",
@@ -2684,7 +2808,8 @@
   },
   "giant-octopus": {
     "name": "Giant Octopus",
-    "gist": "Sea predator: Tentacles that leave prey Grappled, Ink Cloud to escape"
+    "gist": "Sea predator: Tentacles that leave prey Grappled, Ink Cloud to escape",
+    "lore": "A large octopus that hides in reefs and wrecks. It wraps prey in its tentacles and squirts a cloud of ink to escape."
   },
   "giant-octopus.traits.water-breathing": {
     "name": "Water Breathing",
@@ -2700,7 +2825,8 @@
   },
   "giant-owl": {
     "name": "Giant Owl",
-    "gist": "Celestial flier: Flyby strikes with Talons, a few divination Spellcasting tricks"
+    "gist": "Celestial flier: Flyby strikes with Talons, a few divination Spellcasting tricks",
+    "lore": "A wise owl as big as a person, a keeper of forest secrets that speaks with those it trusts. It flies in total silence and knows a few small spells of insight."
   },
   "giant-owl.traits.flyby": {
     "name": "Flyby",
@@ -2716,7 +2842,8 @@
   },
   "giant-rat": {
     "name": "Giant Rat",
-    "gist": "Oversized vermin that swarms with Pack Tactics and Bite"
+    "gist": "Oversized vermin that swarms with Pack Tactics and Bite",
+    "lore": "A rat the size of a small dog, swarming in sewers and ruins. Giant rats attack in packs and are bolder in numbers."
   },
   "giant-rat.traits.pack-tactics": {
     "name": "Pack Tactics",
@@ -2728,7 +2855,8 @@
   },
   "giant-scorpion": {
     "name": "Giant Scorpion",
-    "gist": "Arachnid that Grapples with Claws and hits with a Poison Sting"
+    "gist": "Arachnid that Grapples with Claws and hits with a Poison Sting",
+    "lore": "A scorpion as big as a cart, hunting in deserts and caves. It grabs prey with its pincers and then stabs it with a venomous sting."
   },
   "giant-scorpion.actions.multiattack": {
     "name": "Multiattack",
@@ -2744,7 +2872,8 @@
   },
   "giant-seahorse": {
     "name": "Giant Seahorse",
-    "gist": "Underwater mount: charging Ram and Bubble Dash to slip away"
+    "gist": "Underwater mount: charging Ram and Bubble Dash to slip away",
+    "lore": "A seahorse as big as a horse, ridden by merfolk and other sea peoples. It rams foes and darts away through the water."
   },
   "giant-seahorse.traits.water-breathing": {
     "name": "Water Breathing",
@@ -2760,7 +2889,8 @@
   },
   "giant-shark": {
     "name": "Giant Shark",
-    "gist": "Ocean predator whose Bites gain Advantage against wounded prey"
+    "gist": "Ocean predator whose Bites gain Advantage against wounded prey",
+    "lore": "A shark as long as a ship, roaming the open sea. The smell of blood drives it into a frenzy, and it goes for the wounded first."
   },
   "giant-shark.traits.water-breathing": {
     "name": "Water Breathing",
@@ -2776,7 +2906,8 @@
   },
   "giant-spider": {
     "name": "Giant Spider",
-    "gist": "Web-spinning ambusher: Web leaves prey Restrained, Poison Bite, Spider Climb"
+    "gist": "Web-spinning ambusher: Web leaves prey Restrained, Poison Bite, Spider Climb",
+    "lore": "A spider as big as a horse that weaves huge webs in forests, caves and ruins. It feels every touch on its web and rushes to wrap its catch. Its bite is venomous."
   },
   "giant-spider.traits.spider-climb": {
     "name": "Spider Climb",
@@ -2796,7 +2927,8 @@
   },
   "giant-toad": {
     "name": "Giant Toad",
-    "gist": "Amphibious leaper: Poison Bite that grabs, then Swallow leaves prey Blinded and Restrained"
+    "gist": "Amphibious leaper: Poison Bite that grabs, then Swallow leaves prey Blinded and Restrained",
+    "lore": "A toad as big as a pony that lives in swamps and wet caves. It grabs prey with a poisonous bite and can swallow it whole, trapping it in its belly."
   },
   "giant-toad.traits.amphibious": {
     "name": "Amphibious",
@@ -2816,7 +2948,8 @@
   },
   "giant-venomous-snake": {
     "name": "Giant Venomous Snake",
-    "gist": "Long-reach serpent whose Bite adds Poison damage"
+    "gist": "Long-reach serpent whose Bite adds Poison damage",
+    "lore": "A snake longer than a person, with a potent venom. It hides in tall grass and ruins and strikes before prey can react."
   },
   "giant-venomous-snake.actions.bite": {
     "name": "Bite",
@@ -2824,7 +2957,8 @@
   },
   "giant-vulture": {
     "name": "Giant Vulture",
-    "gist": "Carrion bird: Pack Tactics and a Gouge that leaves prey Poisoned"
+    "gist": "Carrion bird: Pack Tactics and a Gouge that leaves prey Poisoned",
+    "lore": "A large, cunning vulture that follows travellers and waits for them to weaken. Flocks attack together, tearing at wounded prey."
   },
   "giant-vulture.traits.pack-tactics": {
     "name": "Pack Tactics",
@@ -2836,7 +2970,8 @@
   },
   "giant-wasp": {
     "name": "Giant Wasp",
-    "gist": "Flying insect with a Poison Sting and Flyby hit-and-run"
+    "gist": "Flying insect with a Poison Sting and Flyby hit-and-run",
+    "lore": "A wasp the size of a dog that builds papery nests in forests. It stings with poison and flies off before foes can strike back."
   },
   "giant-wasp.traits.flyby": {
     "name": "Flyby",
@@ -2848,7 +2983,8 @@
   },
   "giant-weasel": {
     "name": "Giant Weasel",
-    "gist": "Agile climbing predator with a strong Bite"
+    "gist": "Agile climbing predator with a strong Bite",
+    "lore": "A weasel as big as a wolf, quick and bloodthirsty. It slips through narrow gaps and climbs well."
   },
   "giant-weasel.actions.bite": {
     "name": "Bite",
@@ -2856,7 +2992,8 @@
   },
   "giant-wolf-spider": {
     "name": "Giant Wolf Spider",
-    "gist": "Wall-climbing hunter with a Poison Bite and Spider Climb"
+    "gist": "Wall-climbing hunter with a Poison Bite and Spider Climb",
+    "lore": "A large hunting spider that does not spin webs but runs down its prey, even along walls. Its bite is venomous."
   },
   "giant-wolf-spider.traits.spider-climb": {
     "name": "Spider Climb",
@@ -2868,7 +3005,8 @@
   },
   "gibbering-mouther": {
     "name": "Gibbering Mouther",
-    "gist": "Mass of mouths: maddening Gibbering, Blinding Spittle, Bite knocks prey Prone"
+    "gist": "Mass of mouths: maddening Gibbering, Blinding Spittle, Bite knocks prey Prone",
+    "lore": "A shapeless mass of eyes and mouths that babble endlessly, driving listeners mad. It turns the ground around it into a soft, sticky mire. It can spit blinding goo and bite foes to the ground."
   },
   "gibbering-mouther.traits.aberrant-ground": {
     "name": "Aberrant Ground",
@@ -2888,7 +3026,8 @@
   },
   "glabrezu": {
     "name": "Glabrezu",
-    "gist": "Pincered demon: Pincers grapple, Pummel the held, spells"
+    "gist": "Pincered demon: Pincers grapple, Pummel the held, spells",
+    "lore": "A towering demon of the Abyss with pincers for arms, which tempts mortals with power and riches. It prefers to corrupt rather than kill, but in battle it grabs foes in its claws and beats them with its smaller fists."
   },
   "glabrezu.traits.demonic-restoration": {
     "name": "Demonic Restoration",
@@ -2916,7 +3055,8 @@
   },
   "gladiator": {
     "name": "Gladiator",
-    "gist": "Arena champion: three Spear attacks, Shield Bash, Parry"
+    "gist": "Arena champion: three Spear attacks, Shield Bash, Parry",
+    "lore": "A trained fighter who battles in the arena for crowds and coin. Gladiators are hardened by many duels: they strike quickly with spear and shield and turn blows aside."
   },
   "gladiator.actions.multiattack": {
     "name": "Multiattack",
@@ -2936,7 +3076,8 @@
   },
   "gnoll-warrior": {
     "name": "Gnoll Warrior",
-    "gist": "Fiendish raider: Rend, Bone Bow, Rampage on Bloodied foes"
+    "gist": "Fiendish raider: Rend, Bone Bow, Rampage on Bloodied foes",
+    "lore": "A hyena-headed raider driven by a demonic hunger to destroy. Gnolls roam in packs, burning villages and leaving nothing behind. When a gnoll downs one foe, it rushes at the next."
   },
   "gnoll-warrior.actions.rend": {
     "name": "Rend",
@@ -2952,7 +3093,8 @@
   },
   "goat": {
     "name": "Goat",
-    "gist": "Sure-footed climber whose charging Ram hits harder"
+    "gist": "Sure-footed climber whose charging Ram hits harder",
+    "lore": "A sure-footed farm or mountain animal that climbs rocky slopes with ease. It lowers its head and charges with its horns when threatened."
   },
   "goat.actions.ram": {
     "name": "Ram",
@@ -2960,7 +3102,8 @@
   },
   "goblin-boss": {
     "name": "Goblin Boss",
-    "gist": "Goblin leader: extra damage with Advantage, Nimble Escape, Redirect Attack onto allies"
+    "gist": "Goblin leader: extra damage with Advantage, Nimble Escape, Redirect Attack onto allies",
+    "lore": "A goblin who rules a tribe through cunning and bullying. It hides behind its minions and shoves them into harm's way when attacked."
   },
   "goblin-boss.actions.multiattack": {
     "name": "Multiattack",
@@ -2984,7 +3127,8 @@
   },
   "goblin-minion": {
     "name": "Goblin Minion",
-    "gist": "Sneaky goblin that throws a Dagger then uses Nimble Escape"
+    "gist": "Sneaky goblin that throws a Dagger then uses Nimble Escape",
+    "lore": "A small, cowardly goblin at the bottom of the tribe. It throws a dagger from cover, then darts away."
   },
   "goblin-minion.actions.dagger": {
     "name": "Dagger",
@@ -2996,7 +3140,8 @@
   },
   "goblin-warrior": {
     "name": "Goblin Warrior",
-    "gist": "Sneaky skirmisher: Nimble Escape, extra damage when attacking with Advantage"
+    "gist": "Sneaky skirmisher: Nimble Escape, extra damage when attacking with Advantage",
+    "lore": "A small, sneaky raider who lives in caves and ruins with its tribe. Goblins love surprise attacks and dirty tricks, striking from hiding and slipping away before foes can respond."
   },
   "goblin-warrior.actions.scimitar": {
     "name": "Scimitar",
@@ -3012,7 +3157,8 @@
   },
   "gold-dragon-wyrmling": {
     "name": "Gold Dragon Wyrmling",
-    "gist": "Young dragon: Fire Breath and Weakening Breath in a Cone"
+    "gist": "Young dragon: Fire Breath and Weakening Breath in a Cone",
+    "lore": "A young gold dragon, already calm and thoughtful, that hides near a lake or waterfall and studies the world. It breathes fire or a gas that drains a foe's strength."
   },
   "gold-dragon-wyrmling.traits.amphibious": {
     "name": "Amphibious",
@@ -3036,7 +3182,8 @@
   },
   "gorgon": {
     "name": "Gorgon",
-    "gist": "Bull-like construct: charging Gore, Petrifying Breath, Trample on Prone foes"
+    "gist": "Bull-like construct: charging Gore, Petrifying Breath, Trample on Prone foes",
+    "lore": "A bull-like construct covered in iron plates, guarding ruins and wild lands. Its breath turns creatures to stone, and it tramples anyone who falls before its charge."
   },
   "gorgon.actions.gore": {
     "name": "Gore",
@@ -3052,7 +3199,8 @@
   },
   "gray-ooze": {
     "name": "Gray Ooze",
-    "gist": "Acid ooze: Corrosive Form ruins weapons, Pseudopod eats armor"
+    "gist": "Acid ooze: Corrosive Form ruins weapons, Pseudopod eats armor",
+    "lore": "A puddle of grey slime that looks like wet stone. It eats through metal, so weapons that hit it corrode and armour it touches is ruined."
   },
   "gray-ooze.traits.amorphous": {
     "name": "Amorphous",
@@ -3068,7 +3216,8 @@
   },
   "green-dragon-wyrmling": {
     "name": "Green Dragon Wyrmling",
-    "gist": "Young forest dragon: two Poison Rend attacks and a Poison Breath cone"
+    "gist": "Young forest dragon: two Poison Rend attacks and a Poison Breath cone",
+    "lore": "A young green dragon that hides in dense forest and already enjoys lying to visitors. It bites and claws with poisonous force and breathes a small cloud of poison gas."
   },
   "green-dragon-wyrmling.traits.amphibious": {
     "name": "Amphibious",
@@ -3088,7 +3237,8 @@
   },
   "green-hag": {
     "name": "Green Hag",
-    "gist": "Trickster fey: Mimicry, illusion spells, Poison Claws, Coven Magic"
+    "gist": "Trickster fey: Mimicry, illusion spells, Poison Claws, Coven Magic",
+    "lore": "A cruel fey crone who haunts swamps and forests and preys on travellers. She can mimic voices and wear illusions to lure victims. Hags often join in covens of three that share powerful magic."
   },
   "green-hag.traits.amphibious": {
     "name": "Amphibious",
@@ -3116,7 +3266,8 @@
   },
   "grick": {
     "name": "Grick",
-    "gist": "Tentacled cave ambusher: Tentacles grab prey Grappled, then a Beak strike"
+    "gist": "Tentacled cave ambusher: Tentacles grab prey Grappled, then a Beak strike",
+    "lore": "A worm-like creature with a beak surrounded by four tentacles, lurking in caves. Its skin blends with stone, and it waits until prey comes close, grabs it with tentacles and strikes with its beak."
   },
   "grick.actions.multiattack": {
     "name": "Multiattack",
@@ -3132,7 +3283,8 @@
   },
   "griffon": {
     "name": "Griffon",
-    "gist": "Fierce winged hunter: two Rend attacks that can leave prey Grappled"
+    "gist": "Fierce winged hunter: two Rend attacks that can leave prey Grappled",
+    "lore": "A flying beast with the head and wings of an eagle on the body of a lion. Griffons nest on high cliffs and love horse meat. Captured young can be trained as mounts."
   },
   "griffon.actions.multiattack": {
     "name": "Multiattack",
@@ -3144,7 +3296,8 @@
   },
   "grimlock": {
     "name": "Grimlock",
-    "gist": "Blind subterranean climber whose Bone Cudgel adds Psychic damage"
+    "gist": "Blind subterranean climber whose Bone Cudgel adds Psychic damage",
+    "lore": "A blind, grey-skinned humanoid of the Underdark that hunts by smell and hearing. Grimlocks climb well and waylay intruders in dark tunnels. Their bone clubs carry a psychic shock."
   },
   "grimlock.actions.bone-cudgel": {
     "name": "Bone Cudgel",
@@ -3152,7 +3305,8 @@
   },
   "guard": {
     "name": "Guard",
-    "gist": "Watch soldier with a Spear for melee or throwing"
+    "gist": "Watch soldier with a Spear for melee or throwing",
+    "lore": "A soldier who keeps watch at a gate, a wall or a noble's house. Guards fight with a spear and call for help when trouble starts."
   },
   "guard.actions.spear": {
     "name": "Spear",
@@ -3160,7 +3314,8 @@
   },
   "guard-captain": {
     "name": "Guard Captain",
-    "gist": "Veteran guard officer with Longsword and Javelin attacks"
+    "gist": "Veteran guard officer with Longsword and Javelin attacks",
+    "lore": "An experienced officer who commands a town watch or a castle garrison. Captains are skilled with sword and javelin and keep their soldiers in line."
   },
   "guard-captain.actions.multiattack": {
     "name": "Multiattack",
@@ -3176,7 +3331,8 @@
   },
   "guardian-naga": {
     "name": "Guardian Naga",
-    "gist": "Celestial serpent guardian: Poison Bite, Poisonous Spittle and divine spells"
+    "gist": "Celestial serpent guardian: Poison Bite, Poisonous Spittle and divine spells",
+    "lore": "A wise serpent with a human-like face, set by the gods to guard sacred places and relics. It warns intruders before attacking. It casts divine spells and spits poison, and if slain it returns to life in time."
   },
   "guardian-naga.traits.celestial-restoration": {
     "name": "Celestial Restoration",
@@ -3200,7 +3356,8 @@
   },
   "half-dragon": {
     "name": "Half-Dragon",
-    "gist": "Draconic warrior: elemental Claws, Dragon's Breath Cone, Leap"
+    "gist": "Draconic warrior: elemental Claws, Dragon's Breath Cone, Leap",
+    "lore": "A creature with a dragon somewhere in its bloodline, covered in scales and with draconic features. Half-dragons are often proud warriors. Their claws and breath carry the element of their dragon ancestor."
   },
   "half-dragon.traits.draconic-origin": {
     "name": "Draconic Origin",
@@ -3224,7 +3381,8 @@
   },
   "harpy": {
     "name": "Harpy",
-    "gist": "Winged temptress: Luring Song leaves listeners Charmed and drawn toward it"
+    "gist": "Winged temptress: Luring Song leaves listeners Charmed and drawn toward it",
+    "lore": "A cruel creature with a woman's upper body and a vulture's wings and legs. Harpies sing a sweet song that draws listeners toward them, often over cliffs or into traps, before they attack."
   },
   "harpy.actions.claw": {
     "name": "Claw",
@@ -3236,7 +3394,8 @@
   },
   "hawk": {
     "name": "Hawk",
-    "gist": "Fast hunting bird striking with its Talons"
+    "gist": "Fast hunting bird striking with its Talons",
+    "lore": "A small bird of prey with sharp eyes. It hunts small animals and is often trained by falconers."
   },
   "hawk.actions.talons": {
     "name": "Talons",
@@ -3244,7 +3403,8 @@
   },
   "hell-hound": {
     "name": "Hell Hound",
-    "gist": "Fiendish pack hound: Fire Breath, burning Bite, Pack Tactics"
+    "gist": "Fiendish pack hound: Fire Breath, burning Bite, Pack Tactics",
+    "lore": "A fire-breathing dog from the Nine Hells, often used by devils and evil wizards as guards and hunters. Hell hounds hunt in packs and breathe cones of flame. They are immune to fire."
   },
   "hell-hound.traits.pack-tactics": {
     "name": "Pack Tactics",
@@ -3264,7 +3424,8 @@
   },
   "hezrou": {
     "name": "Hezrou",
-    "gist": "Toad-like demon: Poisoning Stench aura, Poison Rend, Leap"
+    "gist": "Toad-like demon: Poisoning Stench aura, Poison Rend, Leap",
+    "lore": "A huge, toad-like demon of the Abyss, often sent as a foot soldier in demonic armies. It gives off a stench so foul that nearby creatures sicken, and it leaps into battle to rend foes."
   },
   "hezrou.traits.demonic-restoration": {
     "name": "Demonic Restoration",
@@ -3292,7 +3453,8 @@
   },
   "hill-giant": {
     "name": "Hill Giant",
-    "gist": "Brutish giant: Tree Club knocks Prone, Trash Lob leaves foes Poisoned"
+    "gist": "Brutish giant: Tree Club knocks Prone, Trash Lob leaves foes Poisoned",
+    "lore": "A crude, greedy giant that roams hills and raids farms for food. Hill giants are lazy and not very clever but enormously strong. They swing uprooted trees as clubs and throw garbage at foes."
   },
   "hill-giant.actions.multiattack": {
     "name": "Multiattack",
@@ -3308,7 +3470,8 @@
   },
   "hippogriff": {
     "name": "Hippogriff",
-    "gist": "Winged mount: two Rend attacks and Flyby to strike without reprisal"
+    "gist": "Winged mount: two Rend attacks and Flyby to strike without reprisal",
+    "lore": "Half eagle, half horse, the hippogriff nests on high crags and hunts across open country. Caught young, it can be trained as a flying mount. In a fight it tears with beak and claws and flies past before anyone can strike back."
   },
   "hippogriff.traits.flyby": {
     "name": "Flyby",
@@ -3324,7 +3487,8 @@
   },
   "hippopotamus": {
     "name": "Hippopotamus",
-    "gist": "River beast with two powerful Bite attacks"
+    "gist": "River beast with two powerful Bite attacks",
+    "lore": "A massive river grazer that is far more dangerous than it looks. It guards its stretch of water fiercely and can snap a small boat in its jaws."
   },
   "hippopotamus.traits.hold-breath": {
     "name": "Hold Breath",
@@ -3340,7 +3504,8 @@
   },
   "hobgoblin-captain": {
     "name": "Hobgoblin Captain",
-    "gist": "Officer whose Aura of Authority aids allies; Poison-laced weapons"
+    "gist": "Officer whose Aura of Authority aids allies; Poison-laced weapons",
+    "lore": "A hobgoblin officer who rose through the ranks by cunning and discipline. Its presence steadies the soldiers around it, and its blades are coated in poison. Kill the captain first and the line often wavers."
   },
   "hobgoblin-captain.traits.aura-of-authority": {
     "name": "Aura of Authority",
@@ -3360,7 +3525,8 @@
   },
   "hobgoblin-warrior": {
     "name": "Hobgoblin Warrior",
-    "gist": "Disciplined soldier: Pack Tactics, heavy Longsword, Poison Longbow"
+    "gist": "Disciplined soldier: Pack Tactics, heavy Longsword, Poison Longbow",
+    "lore": "Hobgoblins march in ordered ranks, drilled like a professional army. Each warrior fights for its unit, closing in alongside allies and raining poisoned arrows from range."
   },
   "hobgoblin-warrior.traits.pack-tactics": {
     "name": "Pack Tactics",
@@ -3376,7 +3542,8 @@
   },
   "homunculus": {
     "name": "Homunculus",
-    "gist": "Flying familiar with a Telepathic Bond; Bite can leave foes Poisoned or Unconscious"
+    "gist": "Flying familiar with a Telepathic Bond; Bite can leave foes Poisoned or Unconscious",
+    "lore": "A tiny winged servant shaped by a mage from clay, ash and a drop of the maker's blood. It shares its creator's thoughts across a distance and spies on their behalf. Its bite carries a venom that can put a victim to sleep."
   },
   "homunculus.traits.telepathic-bond": {
     "name": "Telepathic Bond",
@@ -3388,7 +3555,8 @@
   },
   "horned-devil": {
     "name": "Horned Devil",
-    "gist": "Winged devil: Searing Fork, Hurl Flame and a wounding Infernal Tail"
+    "gist": "Winged devil: Searing Fork, Hurl Flame and a wounding Infernal Tail",
+    "lore": "The winged shock troops of the Nine Hells, hulking and armoured with horns and a barbed tail. They strike from the air with a great fork, hurl balls of hellfire, and leave wounds that keep bleeding."
   },
   "horned-devil.traits.diabolical-restoration": {
     "name": "Diabolical Restoration",
@@ -3416,7 +3584,8 @@
   },
   "hunter-shark": {
     "name": "Hunter Shark",
-    "gist": "Ocean predator: savage Bite with Advantage against wounded prey"
+    "gist": "Ocean predator: savage Bite with Advantage against wounded prey",
+    "lore": "A large, solitary shark that patrols open water in search of a meal. The smell of blood drives it into a frenzy, and it hits wounded prey hardest."
   },
   "hunter-shark.traits.water-breathing": {
     "name": "Water Breathing",
@@ -3428,7 +3597,8 @@
   },
   "hydra": {
     "name": "Hydra",
-    "gist": "Many-headed serpent: a Bite per head, Multiple Heads regrow, Reactive Heads"
+    "gist": "Many-headed serpent: a Bite per head, Multiple Heads regrow, Reactive Heads",
+    "lore": "A many-headed reptile that lurks in swamps and flooded ruins. Cut off one head and two grow back unless the stump is seared with fire. Every head bites, and the more it has, the faster it reacts."
   },
   "hydra.traits.hold-breath": {
     "name": "Hold Breath",
@@ -3452,7 +3622,8 @@
   },
   "hyena": {
     "name": "Hyena",
-    "gist": "Scavenger that hunts in packs: Pack Tactics, Bite"
+    "gist": "Scavenger that hunts in packs: Pack Tactics, Bite",
+    "lore": "A scavenger that roams grasslands in cackling packs. Alone it is timid, but a pack will mob anything that looks weak or wounded."
   },
   "hyena.traits.pack-tactics": {
     "name": "Pack Tactics",
@@ -3464,7 +3635,8 @@
   },
   "ice-devil": {
     "name": "Ice Devil",
-    "gist": "Insectoid devil: Cold Ice Spear and Tail, plus an Ice Wall to divide foes"
+    "gist": "Insectoid devil: Cold Ice Spear and Tail, plus an Ice Wall to divide foes",
+    "lore": "A towering, insect-like devil with a frost-rimed carapace, serving as a commander in the Nine Hells. Its icy spear numbs and slows whoever it strikes. It raises walls of ice to split a party and pick off members one by one."
   },
   "ice-devil.traits.diabolical-restoration": {
     "name": "Diabolical Restoration",
@@ -3492,7 +3664,8 @@
   },
   "ice-mephit": {
     "name": "Ice Mephit",
-    "gist": "Elemental imp: Cold Frost Breath, Fog Cloud, icy Death Burst"
+    "gist": "Elemental imp: Cold Frost Breath, Fog Cloud, icy Death Burst",
+    "lore": "A spiteful little imp of frost from the borders of the elemental planes. It breathes a spray of freezing shards, cloaks itself in fog, and shatters into ice splinters when it dies. Stand clear when it falls."
   },
   "ice-mephit.traits.death-burst": {
     "name": "Death Burst",
@@ -3512,7 +3685,8 @@
   },
   "imp": {
     "name": "Imp",
-    "gist": "Devilish familiar: Poison Sting, Invisibility, Shape-Shift, Magic Resistance"
+    "gist": "Devilish familiar: Poison Sting, Invisibility, Shape-Shift, Magic Resistance",
+    "lore": "A small, cowardly devil often bound as a familiar to warlocks and wicked mages. It turns invisible or takes the form of a rat, raven or spider to spy and whisper bad advice. Its tail sting is venomous."
   },
   "imp.traits.magic-resistance": {
     "name": "Magic Resistance",
@@ -3532,7 +3706,8 @@
   },
   "incubus": {
     "name": "Incubus",
-    "gist": "Seductive fiend: cursing Psychic Restless Touch, Nightmare"
+    "gist": "Seductive fiend: cursing Psychic Restless Touch, Nightmare",
+    "lore": "A fiend that wears a beautiful mortal guise to tempt its victims into ruin. It feeds on corruption, haunting the dreams of those it has marked, and its touch leaves a lingering psychic curse."
   },
   "incubus.traits.succubus-form": {
     "name": "Succubus Form",
@@ -3556,7 +3731,8 @@
   },
   "invisible-stalker": {
     "name": "Invisible Stalker",
-    "gist": "Invisible air spirit: Force Wind Swipes, Vortex grapples, Air Form"
+    "gist": "Invisible air spirit: Force Wind Swipes, Vortex grapples, Air Form",
+    "lore": "An air elemental bound by magic to hunt one target, then set free once the task is done. It resents the service and is tireless in it. You hear the wind it carries long before you can see anything."
   },
   "invisible-stalker.traits.air-form": {
     "name": "Air Form",
@@ -3580,7 +3756,8 @@
   },
   "iron-golem": {
     "name": "Iron Golem",
-    "gist": "Fire-healed construct: Bladed Arm, Fiery Bolt and a Poison Breath cone"
+    "gist": "Fire-healed construct: Bladed Arm, Fiery Bolt and a Poison Breath cone",
+    "lore": "The mightiest of golems, a towering iron statue forged to guard a wizard's treasures forever. It exhales a cloud of poison gas and fire only feeds it. Weapons that are not magical barely scratch it."
   },
   "iron-golem.traits.fire-absorption": {
     "name": "Fire Absorption",
@@ -3612,7 +3789,8 @@
   },
   "jackal": {
     "name": "Jackal",
-    "gist": "Skittish scavenger with a weak Bite"
+    "gist": "Skittish scavenger with a weak Bite",
+    "lore": "A small wild dog that scavenges at the edge of deserts and battlefields. Timid alone, jackals gather in packs to harass weaker prey."
   },
   "jackal.actions.bite": {
     "name": "Bite",
@@ -3620,7 +3798,8 @@
   },
   "killer-whale": {
     "name": "Killer Whale",
-    "gist": "Fast ocean predator with a brutal Bite"
+    "gist": "Fast ocean predator with a brutal Bite",
+    "lore": "A clever, fast black-and-white hunter of cold seas. Pods of killer whales work together to herd seals and sharks, and they can see the shape of the world around them by echoes alone."
   },
   "killer-whale.traits.hold-breath": {
     "name": "Hold Breath",
@@ -3632,7 +3811,8 @@
   },
   "knight": {
     "name": "Knight",
-    "gist": "Armoured warrior with Radiant-laced attacks and Parry"
+    "gist": "Armoured warrior with Radiant-laced attacks and Parry",
+    "lore": "A sworn warrior in heavy armour, bound to a lord, an order or a cause. Knights lead from the front, turn aside blows with practised parries, and strike with a blessed fury that burns the wicked."
   },
   "knight.actions.multiattack": {
     "name": "Multiattack",
@@ -3652,7 +3832,8 @@
   },
   "kobold-warrior": {
     "name": "Kobold Warrior",
-    "gist": "Small draconic skirmisher: Pack Tactics, Sunlight Sensitivity"
+    "gist": "Small draconic skirmisher: Pack Tactics, Sunlight Sensitivity",
+    "lore": "Small, scaly and fiercely loyal to dragons, kobolds survive by numbers and dirty tricks. They swarm a single foe together and lay traps in their tunnels. Bright sunlight makes them clumsy."
   },
   "kobold-warrior.traits.pack-tactics": {
     "name": "Pack Tactics",
@@ -3668,7 +3849,8 @@
   },
   "kraken": {
     "name": "Kraken",
-    "gist": "Sea titan: grappling Tentacles, Fling, Lightning Strike and Swallow"
+    "gist": "Sea titan: grappling Tentacles, Fling, Lightning Strike and Swallow",
+    "lore": "An ancient sea titan with tentacles long enough to drag whole ships under the waves. It plots for centuries from the deep, commands storms and lightning, and swallows its prey whole."
   },
   "kraken.traits.amphibious": {
     "name": "Amphibious",
@@ -3712,7 +3894,8 @@
   },
   "lamia": {
     "name": "Lamia",
-    "gist": "Desert fiend: Psychic Claws, cursing Corrupting Touch, spells"
+    "gist": "Desert fiend: Psychic Claws, cursing Corrupting Touch, spells",
+    "lore": "A desert fiend with a lion's body and the upper half of a beautiful person, ruling over ruined cities in the sand. It uses illusions to lure travellers, and its touch clouds the mind and curses the soul."
   },
   "lamia.actions.multiattack": {
     "name": "Multiattack",
@@ -3736,7 +3919,8 @@
   },
   "lemure": {
     "name": "Lemure",
-    "gist": "Mindless blob of Hell: Vile Slime deals Poison, Hellish Restoration revives it"
+    "gist": "Mindless blob of Hell: Vile Slime deals Poison, Hellish Restoration revives it",
+    "lore": "The lowest of devils, a shapeless mass of molten flesh with a vaguely human face. Lemures drift through the Nine Hells in mindless hordes. Unless destroyed with holy power, a slain lemure eventually reforms."
   },
   "lemure.traits.hellish-restoration": {
     "name": "Hellish Restoration",
@@ -3748,7 +3932,8 @@
   },
   "lich": {
     "name": "Lich",
-    "gist": "Undead archwizard: Paralyzing Touch, mighty spells, Disrupt Life; Spirit Jar"
+    "gist": "Undead archwizard: Paralyzing Touch, mighty spells, Disrupt Life; Spirit Jar",
+    "lore": "A wizard who traded life for undeath to keep studying forever. Its soul hides in a spirit jar, so destroying the body only delays it: the lich returns days later. Find and shatter the jar first."
   },
   "lich.traits.legendary-resistance": {
     "name": "Legendary Resistance",
@@ -3792,7 +3977,8 @@
   },
   "lion": {
     "name": "Lion",
-    "gist": "Pride hunter: Pack Tactics, two Rend attacks, Roar leaves a foe Frightened"
+    "gist": "Pride hunter: Pack Tactics, two Rend attacks, Roar leaves a foe Frightened",
+    "lore": "The great hunting cat of the savannah, living in prides that stalk herds together. A lion's roar can freeze a target in fear just before the pounce."
   },
   "lion.traits.pack-tactics": {
     "name": "Pack Tactics",
@@ -3816,7 +4002,8 @@
   },
   "lizard": {
     "name": "Lizard",
-    "gist": "Tiny wall-crawler with Spider Climb and a weak Bite"
+    "gist": "Tiny wall-crawler with Spider Climb and a weak Bite",
+    "lore": "A small reptile that suns itself on warm rocks and scurries up walls and trees. Harmless unless cornered."
   },
   "lizard.traits.spider-climb": {
     "name": "Spider Climb",
@@ -3828,7 +4015,8 @@
   },
   "mage": {
     "name": "Mage",
-    "gist": "Arcane caster: Arcane Burst, Spellcasting, Protective Magic, Misty Step"
+    "gist": "Arcane caster: Arcane Burst, Spellcasting, Protective Magic, Misty Step",
+    "lore": "A trained wizard who has studied the arcane for years, often serving as a court adviser, a hired spell-slinger or a guild scholar. Mages hit hard from a distance, keep protective spells ready, and blink away when cornered."
   },
   "mage.actions.multiattack": {
     "name": "Multiattack",
@@ -3852,7 +4040,8 @@
   },
   "magma-mephit": {
     "name": "Magma Mephit",
-    "gist": "Elemental imp: Fire Breath cone and a fiery Death Burst"
+    "gist": "Elemental imp: Fire Breath cone and a fiery Death Burst",
+    "lore": "A lazy, sullen imp of molten rock that drips and hisses as it moves. It spits a cone of fire and bursts in a splash of lava when it dies, so it is best finished from a distance."
   },
   "magma-mephit.traits.death-burst": {
     "name": "Death Burst",
@@ -3868,7 +4057,8 @@
   },
   "magmin": {
     "name": "Magmin",
-    "gist": "Living flame: Touch sets targets burning, Fire Death Burst"
+    "gist": "Living flame: Touch sets targets burning, Fire Death Burst",
+    "lore": "A squat little creature of living flame, summoned from the Elemental Plane of Fire and gleeful at the sight of things burning. Its touch sets clothes and hair alight, and it bursts into flames when destroyed."
   },
   "magmin.traits.death-burst": {
     "name": "Death Burst",
@@ -3884,7 +4074,8 @@
   },
   "mammoth": {
     "name": "Mammoth",
-    "gist": "Huge charging beast: Gore knocks Prone, then Trample"
+    "gist": "Huge charging beast: Gore knocks Prone, then Trample",
+    "lore": "A shaggy elephant of the frozen north, standing taller than a house. Herds roam the tundra, and an angry mammoth knocks enemies flat with its tusks before trampling them."
   },
   "mammoth.actions.multiattack": {
     "name": "Multiattack",
@@ -3900,7 +4091,8 @@
   },
   "manticore": {
     "name": "Manticore",
-    "gist": "Flying monster that mixes Rend with volleys of Tail Spike"
+    "gist": "Flying monster that mixes Rend with volleys of Tail Spike",
+    "lore": "A monster with a lion's body, dragon wings and a human-like face full of teeth. It flings volleys of spikes from its tail before landing to tear apart what is left. Manticores are cruel, greedy and can be bargained with."
   },
   "manticore.actions.multiattack": {
     "name": "Multiattack",
@@ -3916,7 +4108,8 @@
   },
   "marilith": {
     "name": "Marilith",
-    "gist": "Six-armed serpent demon: six Pact Blade strikes, Constrict, Parry on every turn"
+    "gist": "Six-armed serpent demon: six Pact Blade strikes, Constrict, Parry on every turn",
+    "lore": "A demon general of the Abyss with a serpent's tail and six arms, each wielding a blade. It loves strategy almost as much as slaughter. Any one of its blades can turn aside a blow, every single turn."
   },
   "marilith.traits.demonic-restoration": {
     "name": "Demonic Restoration",
@@ -3952,7 +4145,8 @@
   },
   "mastiff": {
     "name": "Mastiff",
-    "gist": "Guard dog whose Bite knocks foes Prone"
+    "gist": "Guard dog whose Bite knocks foes Prone",
+    "lore": "A big, loyal dog bred to guard homes and hunt game. Its bite drags enemies to the ground."
   },
   "mastiff.actions.bite": {
     "name": "Bite",
@@ -3960,7 +4154,8 @@
   },
   "medusa": {
     "name": "Medusa",
-    "gist": "Snake-haired monstrosity: Petrifying Gaze, Snake Hair poison, Poison Ray"
+    "gist": "Snake-haired monstrosity: Petrifying Gaze, Snake Hair poison, Poison Ray",
+    "lore": "A cursed being with living snakes for hair, dwelling among the stone statues of its past victims. Meeting its gaze slowly turns flesh to stone. Mirrors help: a medusa that sees its own reflection risks the same fate."
   },
   "medusa.actions.multiattack": {
     "name": "Multiattack",
@@ -3984,7 +4179,8 @@
   },
   "merfolk-skirmisher": {
     "name": "Merfolk Skirmisher",
-    "gist": "Amphibious sea warrior who throws or thrusts an Ocean Spear"
+    "gist": "Amphibious sea warrior who throws or thrusts an Ocean Spear",
+    "lore": "A merfolk scout and guard, half fish below the waist, who patrols reefs and kelp forests. It fights with a spear it can thrust or throw, and is just as at home on a rocky shore as under the waves."
   },
   "merfolk-skirmisher.traits.amphibious": {
     "name": "Amphibious",
@@ -3996,7 +4192,8 @@
   },
   "merrow": {
     "name": "Merrow",
-    "gist": "Aquatic brute: Harpoon drags foes close, Bite leaves them Poisoned"
+    "gist": "Aquatic brute: Harpoon drags foes close, Bite leaves them Poisoned",
+    "lore": "Merfolk twisted by dark powers into hulking, fanged brutes. Merrows hunt along coasts, harpooning swimmers and seafarers and dragging them in for a poisonous bite."
   },
   "merrow.traits.amphibious": {
     "name": "Amphibious",
@@ -4020,7 +4217,8 @@
   },
   "mimic": {
     "name": "Mimic",
-    "gist": "Shape-Shift ambusher posing as an object: Adhesive grabs, then Bite and Acid"
+    "gist": "Shape-Shift ambusher posing as an object: Adhesive grabs, then Bite and Acid",
+    "lore": "A hungry predator that disguises itself as a chest, a door or a piece of furniture and waits for something to touch it. Its skin is sticky like glue, so victims cannot pull free while it bites and dissolves them with acid."
   },
   "mimic.traits.adhesive": {
     "name": "Adhesive (Object Form Only)",
@@ -4040,7 +4238,8 @@
   },
   "minotaur-of-baphomet": {
     "name": "Minotaur of Baphomet",
-    "gist": "Charging brute: Necrotic Abyssal Glaive and a Gore that knocks Prone"
+    "gist": "Charging brute: Necrotic Abyssal Glaive and a Gore that knocks Prone",
+    "lore": "A bull-headed brute devoted to Baphomet, the demon lord of beasts. It haunts labyrinths, never loses its way, and charges headlong to gore enemies and knock them down before swinging a glaive of Abyssal power."
   },
   "minotaur-of-baphomet.actions.abyssal-glaive": {
     "name": "Abyssal Glaive",
@@ -4052,7 +4251,8 @@
   },
   "minotaur-skeleton": {
     "name": "Minotaur Skeleton",
-    "gist": "Undead bull-warrior: charging Gore knocks foes Prone, heavy Slam"
+    "gist": "Undead bull-warrior: charging Gore knocks foes Prone, heavy Slam",
+    "lore": "The animated bones of a minotaur, still horned and still furious in death. It charges in a straight line to gore and knock foes down. Like other skeletons, it is vulnerable to crushing blows."
   },
   "minotaur-skeleton.actions.gore": {
     "name": "Gore",
@@ -4064,7 +4264,8 @@
   },
   "mule": {
     "name": "Mule",
-    "gist": "Hardy Beast of Burden that kicks with its Hooves"
+    "gist": "Hardy Beast of Burden that kicks with its Hooves",
+    "lore": "A stubborn, sure-footed pack animal that carries heavy loads over rough trails. It kicks if handled badly."
   },
   "mule.traits.beast-of-burden": {
     "name": "Beast of Burden",
@@ -4093,7 +4294,8 @@
   },
   "mummy-lord": {
     "name": "Mummy Lord",
-    "gist": "Undead priest-king: Rotting Fist, Dreadful Glare that Paralyzes, Whirlwind of Sand"
+    "gist": "Undead priest-king: Rotting Fist, Dreadful Glare that Paralyzes, Whirlwind of Sand",
+    "lore": "A priest or ruler preserved in death by dark rites, still commanding its tomb centuries later. Its glare can paralyze with dread, and it whips up whirlwinds of sand. Its heart lies hidden in a canopic jar; destroy it, or the lord rises again."
   },
   "mummy-lord.traits.legendary-resistance": {
     "name": "Legendary Resistance",
@@ -4145,7 +4347,8 @@
   },
   "nalfeshnee": {
     "name": "Nalfeshnee",
-    "gist": "Teleporting demon: Force Rend, Psychic Horror Nimbus that Frightens, Pursuit"
+    "gist": "Teleporting demon: Force Rend, Psychic Horror Nimbus that Frightens, Pursuit",
+    "lore": "A bloated demon with a boar's head and tiny feathered wings, acting as a judge and gaoler in the Abyss. It wraps itself in a nimbus of horror and teleports after anyone who flees."
   },
   "nalfeshnee.traits.demonic-restoration": {
     "name": "Demonic Restoration",
@@ -4177,7 +4380,8 @@
   },
   "night-hag": {
     "name": "Night Hag",
-    "gist": "Shape-shifting fiend: Nightmare Haunting via Soul Bag, spells, Coven Magic"
+    "gist": "Shape-shifting fiend: Nightmare Haunting via Soul Bag, spells, Coven Magic",
+    "lore": "A fiendish hag that collects mortal souls to trade in the lower planes. From the Ethereal Plane it haunts the dreams of its victims night after night, and it carries their souls in a bag. Destroy the bag to free them."
   },
   "night-hag.traits.coven-magic": {
     "name": "Coven Magic",
@@ -4213,7 +4417,8 @@
   },
   "nightmare": {
     "name": "Nightmare",
-    "gist": "Fiery fiendish steed: Fire Hooves and Ethereal Stride for riders"
+    "gist": "Fiery fiendish steed: Fire Hooves and Ethereal Stride for riders",
+    "lore": "A black horse wreathed in flame, with smoke streaming from its nostrils, ridden by fiends and evil champions. Its burning hooves leave scorched trails, and it can carry its rider into the Ethereal Plane."
   },
   "nightmare.traits.confer-fire-resistance": {
     "name": "Confer Fire Resistance",
@@ -4233,7 +4438,8 @@
   },
   "noble": {
     "name": "Noble",
-    "gist": "Courtly duelist with a Rapier who uses Parry to turn hits into misses"
+    "gist": "Courtly duelist with a Rapier who uses Parry to turn hits into misses",
+    "lore": "A member of the gentry, trained in courtly manners and the rapier. Nobles are more used to scheming than to fighting, but they parry with style."
   },
   "noble.actions.rapier": {
     "name": "Rapier",
@@ -4245,7 +4451,8 @@
   },
   "ochre-jelly": {
     "name": "Ochre Jelly",
-    "gist": "Acidic ooze: Acid Pseudopod, Split when cut or struck by Lightning, Spider Climb"
+    "gist": "Acidic ooze: Acid Pseudopod, Split when cut or struck by Lightning, Spider Climb",
+    "lore": "A yellowish ooze that creeps along walls and ceilings and slips under doors. It digests flesh with acid. Hitting it with a blade or lightning only splits it into smaller jellies."
   },
   "ochre-jelly.traits.amorphous": {
     "name": "Amorphous",
@@ -4265,7 +4472,8 @@
   },
   "octopus": {
     "name": "Octopus",
-    "gist": "Squeezing sea creature: Compression, Ink Cloud to escape"
+    "gist": "Squeezing sea creature: Compression, Ink Cloud to escape",
+    "lore": "A clever, soft-bodied sea creature that can squeeze through tiny gaps. When threatened it squirts a cloud of ink and escapes."
   },
   "octopus.traits.compression": {
     "name": "Compression",
@@ -4285,7 +4493,8 @@
   },
   "ogre": {
     "name": "Ogre",
-    "gist": "Dim, brutal giant: heavy Greatclub swings and thrown Javelin attacks"
+    "gist": "Dim, brutal giant: heavy Greatclub swings and thrown Javelin attacks",
+    "lore": "A huge, dim-witted brute that lives by raiding farms and robbing travellers. Ogres are lazy and greedy, easily bribed with food, and swing a greatclub hard enough to crush a person flat."
   },
   "ogre.actions.greatclub": {
     "name": "Greatclub",
@@ -4297,7 +4506,8 @@
   },
   "ogre-zombie": {
     "name": "Ogre Zombie",
-    "gist": "Shambling undead giant: crushing Slam, Undead Fortitude keeps it standing"
+    "gist": "Shambling undead giant: crushing Slam, Undead Fortitude keeps it standing",
+    "lore": "The rotting corpse of an ogre raised by necromancy, slow but enormously strong. It keeps shambling forward even after wounds that should have dropped it. Radiant damage or a critical hit ends it for good."
   },
   "ogre-zombie.traits.undead-fortitude": {
     "name": "Undead Fortitude",
@@ -4309,7 +4519,8 @@
   },
   "oni": {
     "name": "Oni",
-    "gist": "Shape-shifting ogre mage: Nightmare Ray Frightens, Invisibility, Regeneration"
+    "gist": "Shape-shifting ogre mage: Nightmare Ray Frightens, Invisibility, Regeneration",
+    "lore": "A giant fiendish ogre-mage that hides among mortals in a pleasant disguise and preys on them at night. It flies, turns invisible and heals its wounds over time. Its eyes fire a ray of terror."
   },
   "oni.traits.regeneration": {
     "name": "Regeneration",
@@ -4341,7 +4552,8 @@
   },
   "otyugh": {
     "name": "Otyugh",
-    "gist": "Filth-dwelling aberration: diseased Bite, grappling Tentacles, Tentacle Slam"
+    "gist": "Filth-dwelling aberration: diseased Bite, grappling Tentacles, Tentacle Slam",
+    "lore": "A three-legged mound of mouth and tentacles that wallows in sewers and refuse pits, eating anything. Its bite spreads disease, and it grabs and slams intruders. It can share simple thoughts and may trade passage for food."
   },
   "otyugh.actions.multiattack": {
     "name": "Multiattack",
@@ -4361,7 +4573,8 @@
   },
   "owl": {
     "name": "Owl",
-    "gist": "Night hunter that strikes with Talons and leaves with Flyby"
+    "gist": "Night hunter that strikes with Talons and leaves with Flyby",
+    "lore": "A silent nocturnal bird of prey with keen eyes and ears. A common familiar, it swoops in with its talons and is gone before the target can react."
   },
   "owl.traits.flyby": {
     "name": "Flyby",
@@ -4373,7 +4586,8 @@
   },
   "owlbear": {
     "name": "Owlbear",
-    "gist": "Ferocious climbing hybrid that mauls with two Rend attacks"
+    "gist": "Ferocious climbing hybrid that mauls with two Rend attacks",
+    "lore": "A savage hybrid of owl and bear, possibly the result of a wizard's experiment gone wrong. It is aggressive, territorial and almost impossible to scare off. Its hoot echoes through the forest before it charges."
   },
   "owlbear.actions.multiattack": {
     "name": "Multiattack",
@@ -4385,7 +4599,8 @@
   },
   "panther": {
     "name": "Panther",
-    "gist": "Stalking cat that strikes with Rend and slips away with Nimble Escape"
+    "gist": "Stalking cat that strikes with Rend and slips away with Nimble Escape",
+    "lore": "A sleek big cat that hunts alone, from the trees or the tall grass. It strikes from cover and melts back into the shadows."
   },
   "panther.actions.rend": {
     "name": "Rend",
@@ -4397,7 +4612,8 @@
   },
   "pegasus": {
     "name": "Pegasus",
-    "gist": "Winged celestial horse: Hooves strike with Radiant damage"
+    "gist": "Winged celestial horse: Hooves strike with Radiant damage",
+    "lore": "A winged white horse of celestial origin, proud and free. It will carry a rider only after choosing them as worthy. Its hooves strike with holy light."
   },
   "pegasus.actions.hooves": {
     "name": "Hooves",
@@ -4405,7 +4621,8 @@
   },
   "phase-spider": {
     "name": "Phase Spider",
-    "gist": "Blinking spider: Ethereal Jaunt in and out, Poison Bite"
+    "gist": "Blinking spider: Ethereal Jaunt in and out, Poison Bite",
+    "lore": "A large spider that steps in and out of the Ethereal Plane at will. It appears beside its prey, delivers a venomous bite, and vanishes before anyone can swing back."
   },
   "phase-spider.traits.ethereal-sight": {
     "name": "Ethereal Sight",
@@ -4433,7 +4650,8 @@
   },
   "piranha": {
     "name": "Piranha",
-    "gist": "Frenzied fish whose Bite gains Advantage on wounded targets"
+    "gist": "Frenzied fish whose Bite gains Advantage on wounded targets",
+    "lore": "A small river fish with razor teeth. A single one is little danger, but any blood in the water sends it into a frenzy."
   },
   "piranha.traits.water-breathing": {
     "name": "Water Breathing",
@@ -4445,7 +4663,8 @@
   },
   "pirate": {
     "name": "Pirate",
-    "gist": "Dashing raider: twin Dagger attacks, Enthralling Panache leaves a foe Charmed"
+    "gist": "Dashing raider: twin Dagger attacks, Enthralling Panache leaves a foe Charmed",
+    "lore": "A sea raider who lives by plunder and bravado. Pirates fight with a dagger in each hand and a dazzling swagger that can charm a foe into hesitating."
   },
   "pirate.actions.multiattack": {
     "name": "Multiattack",
@@ -4461,7 +4680,8 @@
   },
   "pirate-captain": {
     "name": "Pirate Captain",
-    "gist": "Swashbuckling leader: Rapier and Pistol, Captain's Charm, Riposte"
+    "gist": "Swashbuckling leader: Rapier and Pistol, Captain's Charm, Riposte",
+    "lore": "A swashbuckling commander who rules a ship by charm, skill and fear. The captain fences with rapier and pistol, ripostes any blade that misses, and talks foes into bad decisions."
   },
   "pirate-captain.actions.multiattack": {
     "name": "Multiattack",
@@ -4485,7 +4705,8 @@
   },
   "pit-fiend": {
     "name": "Pit Fiend",
-    "gist": "Devil general with a Fear Aura: poisoning Bite, Fiery Mace, twin Fireballs"
+    "gist": "Devil general with a Fear Aura: poisoning Bite, Fiery Mace, twin Fireballs",
+    "lore": "A general of the Nine Hells, a winged giant who serves only the archdevils. Fear radiates from it, its bite carries a venom that stops healing, and it casts twin fireballs. Most heroes meet it only once."
   },
   "pit-fiend.traits.diabolical-restoration": {
     "name": "Diabolical Restoration",
@@ -4525,7 +4746,8 @@
   },
   "planetar": {
     "name": "Planetar",
-    "gist": "Angelic champion: Radiant Sword, Holy Burst against enemies, Divine Aid"
+    "gist": "Angelic champion: Radiant Sword, Holy Burst against enemies, Divine Aid",
+    "lore": "A towering, emerald-skinned angel sent by the gods to fight their greatest battles. It wields a great sword that blazes with radiant light and can bring aid to allies with the power of its god."
   },
   "planetar.traits.divine-awareness": {
     "name": "Divine Awareness",
@@ -4561,7 +4783,8 @@
   },
   "plesiosaurus": {
     "name": "Plesiosaurus",
-    "gist": "Long-necked marine reptile that strikes with a far-reaching Bite"
+    "gist": "Long-necked marine reptile that strikes with a far-reaching Bite",
+    "lore": "A huge marine reptile with flippers and a long, snaking neck. It hunts fish and swimmers in warm seas, striking from farther away than its bulk suggests."
   },
   "plesiosaurus.traits.hold-breath": {
     "name": "Hold Breath",
@@ -4573,7 +4796,8 @@
   },
   "polar-bear": {
     "name": "Polar Bear",
-    "gist": "Swimming arctic bear that tears foes with two Rend attacks"
+    "gist": "Swimming arctic bear that tears foes with two Rend attacks",
+    "lore": "A huge white bear of the ice fields, as comfortable swimming as on land. It hunts seals and anything else it can catch."
   },
   "polar-bear.actions.multiattack": {
     "name": "Multiattack",
@@ -4585,7 +4809,8 @@
   },
   "pony": {
     "name": "Pony",
-    "gist": "Small mount that kicks with its Hooves"
+    "gist": "Small mount that kicks with its Hooves",
+    "lore": "A small, sturdy horse favoured by halflings, dwarves and children. Good for riding or pulling a cart."
   },
   "pony.actions.hooves": {
     "name": "Hooves",
@@ -4593,7 +4818,8 @@
   },
   "priest": {
     "name": "Priest",
-    "gist": "Divine caster: Radiant Flame, spells and Divine Aid for allies"
+    "gist": "Divine caster: Radiant Flame, spells and Divine Aid for allies",
+    "lore": "An ordained servant of a god who leads worship and tends the faithful. In battle a priest calls down radiant flame and divine aid for allies."
   },
   "priest.actions.multiattack": {
     "name": "Multiattack",
@@ -4617,7 +4843,8 @@
   },
   "priest-acolyte": {
     "name": "Priest Acolyte",
-    "gist": "Temple caster: Radiant Flame, Mace with Radiant damage, Divine Aid support"
+    "gist": "Temple caster: Radiant Flame, Mace with Radiant damage, Divine Aid support",
+    "lore": "A junior member of a temple who assists priests in rites and daily duties. Acolytes carry a mace blessed with radiant power and can offer a little divine help to allies."
   },
   "priest-acolyte.actions.mace": {
     "name": "Mace",
@@ -4637,7 +4864,8 @@
   },
   "pseudodragon": {
     "name": "Pseudodragon",
-    "gist": "Tiny dragon with Magic Resistance and a Sting that leaves foes Poisoned"
+    "gist": "Tiny dragon with Magic Resistance and a Sting that leaves foes Poisoned",
+    "lore": "A cat-sized dragon with copper-red scales, curious and fond of shiny things. It often bonds with a kind spellcaster as a familiar. Its tail sting can knock a foe out cold with venom."
   },
   "pseudodragon.traits.magic-resistance": {
     "name": "Magic Resistance",
@@ -4657,7 +4885,8 @@
   },
   "pteranodon": {
     "name": "Pteranodon",
-    "gist": "Gliding reptile that dives in with its Bite and leaves with Flyby"
+    "gist": "Gliding reptile that dives in with its Bite and leaves with Flyby",
+    "lore": "A flying reptile with a long beak and leathery wings, gliding over coasts and cliffs to snatch fish. It dives at its prey and climbs away before anything can strike back."
   },
   "pteranodon.traits.flyby": {
     "name": "Flyby",
@@ -4669,7 +4898,8 @@
   },
   "purple-worm": {
     "name": "Purple Worm",
-    "gist": "Tunneling giant worm: grabbing Bite, Poison Tail Stinger and Swallow"
+    "gist": "Tunneling giant worm: grabbing Bite, Poison Tail Stinger and Swallow",
+    "lore": "A gigantic burrowing worm that bores through rock deep beneath the surface. It can swallow a horse whole, and its tail ends in a deadly poison stinger. The ground trembles before it arrives."
   },
   "purple-worm.traits.tunneler": {
     "name": "Tunneler",
@@ -4693,7 +4923,8 @@
   },
   "quasit": {
     "name": "Quasit",
-    "gist": "Demonic trickster: Rend leaves foes Poisoned, Scare, Invisibility, Shape-Shift"
+    "gist": "Demonic trickster: Rend leaves foes Poisoned, Scare, Invisibility, Shape-Shift",
+    "lore": "A tiny demon that serves as a familiar to evil spellcasters, eager to cause mischief and misery. It slips around invisibly or as a bat, centipede or toad, and its claws carry poison."
   },
   "quasit.traits.magic-resistance": {
     "name": "Magic Resistance",
@@ -4717,7 +4948,8 @@
   },
   "rakshasa": {
     "name": "Rakshasa",
-    "gist": "Fiendish deceiver immune to most magic: Cursed Touch, Baleful Command, spells"
+    "gist": "Fiendish deceiver immune to most magic: Cursed Touch, Baleful Command, spells",
+    "lore": "A tiger-headed fiend with backward-facing hands, living in luxury among mortals it secretly rules. It shrugs off nearly all magic, sees through disguises, and if killed outside the Nine Hells it simply returns there."
   },
   "rakshasa.traits.greater-magic-resistance": {
     "name": "Greater Magic Resistance",
@@ -4745,7 +4977,8 @@
   },
   "rat": {
     "name": "Rat",
-    "gist": "Agile vermin that nips with its Bite"
+    "gist": "Agile vermin that nips with its Bite",
+    "lore": "A common rodent found in cellars, sewers and ships' holds. Rats spread filth and come out in numbers at night."
   },
   "rat.traits.agile": {
     "name": "Agile",
@@ -4757,7 +4990,8 @@
   },
   "raven": {
     "name": "Raven",
-    "gist": "Clever bird with Mimicry and a pecking Beak"
+    "gist": "Clever bird with Mimicry and a pecking Beak",
+    "lore": "A glossy black bird that can imitate voices and simple sounds. Ravens are clever thieves of shiny objects and popular familiars."
   },
   "raven.traits.mimicry": {
     "name": "Mimicry",
@@ -4769,7 +5003,8 @@
   },
   "red-dragon-wyrmling": {
     "name": "Red Dragon Wyrmling",
-    "gist": "Young climbing dragon with Fire Breath and Fire-laced Rend"
+    "gist": "Young climbing dragon with Fire Breath and Fire-laced Rend",
+    "lore": "A newly hatched red dragon already full of arrogance and a temper to match. It nests among volcanic rock and high peaks, climbs easily, and spits a burst of fire at anything that threatens its hoard."
   },
   "red-dragon-wyrmling.actions.multiattack": {
     "name": "Multiattack",
@@ -4785,7 +5020,8 @@
   },
   "reef-shark": {
     "name": "Reef Shark",
-    "gist": "Aquatic pack hunter: Pack Tactics with a ripping Bite"
+    "gist": "Aquatic pack hunter: Pack Tactics with a ripping Bite",
+    "lore": "A smaller shark that hunts around coral reefs and shallow coasts, often in groups that circle a single swimmer."
   },
   "reef-shark.traits.pack-tactics": {
     "name": "Pack Tactics",
@@ -4801,7 +5037,8 @@
   },
   "remorhaz": {
     "name": "Remorhaz",
-    "gist": "Burrowing arctic beast with a Heat Aura: Fire Bite that grabs, then Swallow"
+    "gist": "Burrowing arctic beast with a Heat Aura: Fire Bite that grabs, then Swallow",
+    "lore": "A huge many-legged arctic burrower whose back glows red-hot. Its body is so hot that touching it burns, and it can melt through ice to catch prey unawares. It bites, then swallows whole."
   },
   "remorhaz.traits.heat-aura": {
     "name": "Heat Aura",
@@ -4817,7 +5054,8 @@
   },
   "rhinoceros": {
     "name": "Rhinoceros",
-    "gist": "Charging beast whose Gore knocks foes Prone after a run-up"
+    "gist": "Charging beast whose Gore knocks foes Prone after a run-up",
+    "lore": "A thick-skinned grazer with poor eyesight and a short temper. Given room to charge, it can toss a foe to the ground."
   },
   "rhinoceros.actions.gore": {
     "name": "Gore",
@@ -4825,7 +5063,8 @@
   },
   "riding-horse": {
     "name": "Riding Horse",
-    "gist": "Swift mount that defends itself with Hooves"
+    "gist": "Swift mount that defends itself with Hooves",
+    "lore": "A swift horse trained for long journeys under saddle. It kicks out with its hooves when threatened, but would rather run."
   },
   "riding-horse.actions.hooves": {
     "name": "Hooves",
@@ -4833,7 +5072,8 @@
   },
   "roc": {
     "name": "Roc",
-    "gist": "Colossal bird: Beak, grabbing Talons and Swoop to carry prey into the sky"
+    "gist": "Colossal bird: Beak, grabbing Talons and Swoop to carry prey into the sky",
+    "lore": "A bird so large it nests on mountaintops and carries off elephants and whales. Its shadow alone sends herds fleeing. It snatches prey in its talons and drops it from great heights."
   },
   "roc.actions.multiattack": {
     "name": "Multiattack",
@@ -4853,7 +5093,8 @@
   },
   "roper": {
     "name": "Roper",
-    "gist": "Stalactite ambusher: 60-ft Tentacles grapple, Reel pulls prey to its Bite"
+    "gist": "Stalactite ambusher: 60-ft Tentacles grapple, Reel pulls prey to its Bite",
+    "lore": "A cave predator that looks exactly like a stalagmite until it opens its single eye. It shoots sticky tentacles across the cavern, weakens whoever they catch, and reels them in to its toothy maw."
   },
   "roper.traits.spider-climb": {
     "name": "Spider Climb",
@@ -4877,7 +5118,8 @@
   },
   "rust-monster": {
     "name": "Rust Monster",
-    "gist": "Metal-eater: Antennae rust armor and weapons, Destroy Metal"
+    "gist": "Metal-eater: Antennae rust armor and weapons, Destroy Metal",
+    "lore": "An insect-like burrower that eats metal. Its feathery antennae turn armour and weapons to rust with a touch. It is not truly hostile: toss it a handful of iron nails and it may leave you alone."
   },
   "rust-monster.traits.iron-scent": {
     "name": "Iron Scent",
@@ -4905,7 +5147,8 @@
   },
   "saber-toothed-tiger": {
     "name": "Saber-Toothed Tiger",
-    "gist": "Ambush cat: Running Leap, two Rend attacks, Nimble Escape"
+    "gist": "Ambush cat: Running Leap, two Rend attacks, Nimble Escape",
+    "lore": "A powerful prehistoric cat with two long fangs, still found in cold and wild lands. It leaps on prey from a distance and tears it apart."
   },
   "saber-toothed-tiger.traits.running-leap": {
     "name": "Running Leap",
@@ -4925,7 +5168,8 @@
   },
   "sahuagin-warrior": {
     "name": "Sahuagin Warrior",
-    "gist": "Sea raider: Blood Frenzy, Aquatic Charge, Shark Telepathy"
+    "gist": "Sea raider: Blood Frenzy, Aquatic Charge, Shark Telepathy",
+    "lore": "A fish-like sea devil that raids coastal villages from the depths. Sahuagin command sharks with their minds, and the smell of blood drives them into a frenzy. They fight best in water."
   },
   "sahuagin-warrior.traits.blood-frenzy": {
     "name": "Blood Frenzy",
@@ -4953,7 +5197,8 @@
   },
   "salamander": {
     "name": "Salamander",
-    "gist": "Fiery serpent warrior: Fire Aura, Flame Spear, Constrict"
+    "gist": "Fiery serpent warrior: Fire Aura, Flame Spear, Constrict",
+    "lore": "A serpent-bodied warrior from the Elemental Plane of Fire, burning so hot that touching it hurts. It wields a spear of flame and wraps its burning coils around foes."
   },
   "salamander.traits.fire-aura": {
     "name": "Fire Aura",
@@ -4973,7 +5218,8 @@
   },
   "satyr": {
     "name": "Satyr",
-    "gist": "Fey reveler: Magic Resistance, shoving Hooves, Psychic Mockery"
+    "gist": "Fey reveler: Magic Resistance, shoving Hooves, Psychic Mockery",
+    "lore": "A goat-legged fey reveller from the wild woods, devoted to music, wine and mischief. It butts foes with its hooves and mocks them until their minds hurt."
   },
   "satyr.traits.magic-resistance": {
     "name": "Magic Resistance",
@@ -4989,7 +5235,8 @@
   },
   "scorpion": {
     "name": "Scorpion",
-    "gist": "Small arachnid whose Sting adds Poison damage"
+    "gist": "Small arachnid whose Sting adds Poison damage",
+    "lore": "A small arachnid that hides under rocks and in boots. Its sting is painful and mildly venomous."
   },
   "scorpion.actions.sting": {
     "name": "Sting",
@@ -4997,7 +5244,8 @@
   },
   "scout": {
     "name": "Scout",
-    "gist": "Ranger-type humanoid trading blows with Shortsword and Longbow"
+    "gist": "Ranger-type humanoid trading blows with Shortsword and Longbow",
+    "lore": "A skilled tracker and lookout who moves quietly through the wilds, sharp-eyed and quick with a bow."
   },
   "scout.actions.multiattack": {
     "name": "Multiattack",
@@ -5013,7 +5261,8 @@
   },
   "sea-hag": {
     "name": "Sea Hag",
-    "gist": "Hideous fey: Vile Appearance Frightens, Death Glare drops the scared"
+    "gist": "Hideous fey: Vile Appearance Frightens, Death Glare drops the scared",
+    "lore": "A hag of coasts and sunken places, so hideous that the sight of her sends people reeling in fear. She hates beauty and ruins it wherever she can. Her glare can kill those already terrified."
   },
   "sea-hag.traits.amphibious": {
     "name": "Amphibious",
@@ -5041,7 +5290,8 @@
   },
   "seahorse": {
     "name": "Seahorse",
-    "gist": "Harmless swimmer that flees with Bubble Dash"
+    "gist": "Harmless swimmer that flees with Bubble Dash",
+    "lore": "A tiny, harmless fish with a horse-like head that drifts among sea grass. It darts away at the first sign of danger."
   },
   "seahorse.traits.water-breathing": {
     "name": "Water Breathing",
@@ -5053,7 +5303,8 @@
   },
   "shadow": {
     "name": "Shadow",
-    "gist": "Stealthy undead: Draining Swipe saps Strength, Shadow Stealth in the dark"
+    "gist": "Stealthy undead: Draining Swipe saps Strength, Shadow Stealth in the dark",
+    "lore": "An undead shade born from a soul consumed by darkness. It slides out of the gloom to drain the strength from living bodies, and those it kills rise as new shadows. Bright light and radiant damage hurt it most."
   },
   "shadow.traits.amorphous": {
     "name": "Amorphous",
@@ -5073,7 +5324,8 @@
   },
   "shambling-mound": {
     "name": "Shambling Mound",
-    "gist": "Rotting plant heap: Charged Tendrils, Engulf, Lightning Absorption"
+    "gist": "Rotting plant heap: Charged Tendrils, Engulf, Lightning Absorption",
+    "lore": "A heap of rotting vegetation that has come alive in a swamp. It engulfs and smothers its victims. Lightning does not hurt it; instead, the energy makes it stronger."
   },
   "shambling-mound.traits.lightning-absorption": {
     "name": "Lightning Absorption",
@@ -5093,7 +5345,8 @@
   },
   "shield-guardian": {
     "name": "Shield Guardian",
-    "gist": "Amulet-bound bodyguard: Protection reaction, Spell Storing, Regeneration"
+    "gist": "Amulet-bound bodyguard: Protection reaction, Spell Storing, Regeneration",
+    "lore": "A tall construct bound to an amulet, built to protect whoever wears it. It takes blows meant for its master, stores a spell to release on command, and repairs itself over time."
   },
   "shield-guardian.traits.bound": {
     "name": "Bound",
@@ -5121,7 +5374,8 @@
   },
   "shrieker-fungus": {
     "name": "Shrieker Fungus",
-    "gist": "Immobile fungus alarm: Shriek when creatures or Bright Light come near"
+    "gist": "Immobile fungus alarm: Shriek when creatures or Bright Light come near",
+    "lore": "A human-sized mushroom that cannot move or fight. When light or a creature comes near, it lets out a piercing scream that alerts everything nearby, so silencing it fast matters."
   },
   "shrieker-fungus.reactions.shriek": {
     "name": "Shriek",
@@ -5129,7 +5383,8 @@
   },
   "silver-dragon-wyrmling": {
     "name": "Silver Dragon Wyrmling",
-    "gist": "Young dragon: Cold Breath and Paralyzing Breath in a Cone"
+    "gist": "Young dragon: Cold Breath and Paralyzing Breath in a Cone",
+    "lore": "A young silver dragon, friendly and curious about other peoples, often hidden among snowy peaks. When threatened it breathes a blast of cold or a gas that freezes foes in place."
   },
   "silver-dragon-wyrmling.actions.multiattack": {
     "name": "Multiattack",
@@ -5149,7 +5404,8 @@
   },
   "skeleton": {
     "name": "Skeleton",
-    "gist": "Animated undead soldier fighting with Shortsword and Shortbow"
+    "gist": "Animated undead soldier fighting with Shortsword and Shortbow",
+    "lore": "The bones of the dead raised by necromancy to serve as tireless soldiers and guards. Skeletons follow simple orders to the letter. Bludgeoning weapons shatter them more easily."
   },
   "skeleton.actions.shortsword": {
     "name": "Shortsword",
@@ -5161,7 +5417,8 @@
   },
   "solar": {
     "name": "Solar",
-    "gist": "Supreme angel: Flying Sword, Slaying Bow, Blinding Gaze and Radiant Teleport"
+    "gist": "Supreme angel: Flying Sword, Slaying Bow, Blinding Gaze and Radiant Teleport",
+    "lore": "The mightiest of angels, standing at the side of the gods themselves. Its sword flies on its own, its arrows can slay with a single hit, and its gaze blinds. Few mortals ever see one; fewer survive opposing it."
   },
   "solar.traits.divine-awareness": {
     "name": "Divine Awareness",
@@ -5209,7 +5466,8 @@
   },
   "specter": {
     "name": "Specter",
-    "gist": "Incorporeal undead: Life Drain cuts the Hit Point maximum, passes through walls"
+    "gist": "Incorporeal undead: Life Drain cuts the Hit Point maximum, passes through walls",
+    "lore": "The angry spirit of someone who died with unfinished business, bound to the place of its death. It drifts through walls and its chilling touch drains life. Sunlight weakens it."
   },
   "specter.traits.incorporeal-movement": {
     "name": "Incorporeal Movement",
@@ -5225,7 +5483,8 @@
   },
   "sphinx-of-lore": {
     "name": "Sphinx of Lore",
-    "gist": "Inscrutable guardian sphinx: Mind-Rending Roar, potent spells, Weight of Years"
+    "gist": "Inscrutable guardian sphinx: Mind-Rending Roar, potent spells, Weight of Years",
+    "lore": "A winged lion with a human face, keeper of secrets and ancient knowledge. It tests visitors with riddles and questions rather than claws. Its roar tears at the mind, and it casts powerful spells."
   },
   "sphinx-of-lore.traits.inscrutable": {
     "name": "Inscrutable",
@@ -5261,7 +5520,8 @@
   },
   "sphinx-of-valor": {
     "name": "Sphinx of Valor",
-    "gist": "Inscrutable guardian sphinx: Claws, shifting magical Roar, Weight of Years"
+    "gist": "Inscrutable guardian sphinx: Claws, shifting magical Roar, Weight of Years",
+    "lore": "A winged lion with a human face, set by the gods to guard sacred places and test the courage of those who seek them. Its magical roar changes in effect each time, and it can lay the weight of years on a foe, ageing them before your eyes."
   },
   "sphinx-of-valor.traits.inscrutable": {
     "name": "Inscrutable",
@@ -5297,7 +5557,8 @@
   },
   "sphinx-of-wonder": {
     "name": "Sphinx of Wonder",
-    "gist": "Small celestial guardian: Radiant Rend, Burst of Ingenuity boosts rolls, Magic Resistance"
+    "gist": "Small celestial guardian: Radiant Rend, Burst of Ingenuity boosts rolls, Magic Resistance",
+    "lore": "A small, winged celestial with a playful curiosity, guarding secrets that inspire rather than test. It helps allies with sudden bursts of inspiration, and its claws strike with radiant light."
   },
   "sphinx-of-wonder.traits.magic-resistance": {
     "name": "Magic Resistance",
@@ -5313,7 +5574,8 @@
   },
   "spider": {
     "name": "Spider",
-    "gist": "Web-dwelling climber: Spider Climb, Web Walker, venomous Bite"
+    "gist": "Web-dwelling climber: Spider Climb, Web Walker, venomous Bite",
+    "lore": "An ordinary spider that spins webs in corners and dark woods. Its bite carries a weak venom."
   },
   "spider.traits.spider-climb": {
     "name": "Spider Climb",
@@ -5329,7 +5591,8 @@
   },
   "spirit-naga": {
     "name": "Spirit Naga",
-    "gist": "Undying serpent caster: Poison Bite, Necrotic Ray, spells, Fiendish Restoration"
+    "gist": "Undying serpent caster: Poison Bite, Necrotic Ray, spells, Fiendish Restoration",
+    "lore": "A serpent with a human head, consumed by spite and hungry for power. It casts dark spells and spits necrotic rays. When slain it returns to life a few days later, and only a Wish spell can stop that."
   },
   "spirit-naga.traits.fiendish-restoration": {
     "name": "Fiendish Restoration",
@@ -5353,7 +5616,8 @@
   },
   "sprite": {
     "name": "Sprite",
-    "gist": "Tiny fey: Enchanting Bow that Charms, Heart Sight, Invisibility"
+    "gist": "Tiny fey: Enchanting Bow that Charms, Heart Sight, Invisibility",
+    "lore": "A tiny, winged fey protector of forest groves. It can sense the feelings of others, turns invisible at will, and shoots enchanted arrows that can lull a victim into a charmed stupor."
   },
   "sprite.actions.needle-sword": {
     "name": "Needle Sword",
@@ -5373,7 +5637,8 @@
   },
   "spy": {
     "name": "Spy",
-    "gist": "Skilled infiltrator: Poison-laced blade and Hand Crossbow, Cunning Action to slip away"
+    "gist": "Skilled infiltrator: Poison-laced blade and Hand Crossbow, Cunning Action to slip away",
+    "lore": "An infiltrator paid to gather secrets and stay unseen. A spy strikes with a poisoned blade or hand crossbow and slips away before guards arrive."
   },
   "spy.actions.shortsword": {
     "name": "Shortsword",
@@ -5389,7 +5654,8 @@
   },
   "steam-mephit": {
     "name": "Steam Mephit",
-    "gist": "Elemental imp: Steam Breath slows foes, Blurred Form, Fire Death Burst"
+    "gist": "Elemental imp: Steam Breath slows foes, Blurred Form, Fire Death Burst",
+    "lore": "A wispy imp of boiling steam and water, bossy and full of itself. It sprays scalding steam that slows its victims and blurs its own outline. When it dies it bursts in a scalding cloud."
   },
   "steam-mephit.traits.blurred-form": {
     "name": "Blurred Form",
@@ -5409,7 +5675,8 @@
   },
   "stirge": {
     "name": "Stirge",
-    "gist": "Blood-drinking flier: Proboscis attaches and drains its victim"
+    "gist": "Blood-drinking flier: Proboscis attaches and drains its victim",
+    "lore": "A bat-like pest with a long, needle-sharp nose that latches onto victims and drinks their blood. Stirges fly in flocks through caves and swamps. Pulling one off takes effort."
   },
   "stirge.actions.proboscis": {
     "name": "Proboscis",
@@ -5417,7 +5684,8 @@
   },
   "stone-giant": {
     "name": "Stone Giant",
-    "gist": "Reclusive giant: long-reach Stone Club, Boulder knocks Prone, Deflect Missile"
+    "gist": "Reclusive giant: long-reach Stone Club, Boulder knocks Prone, Deflect Missile",
+    "lore": "A reclusive, grey-skinned giant who lives in deep caves and sees the surface world as a dream. Stone giants are artists of rock and hurl boulders with deadly accuracy, and they knock aside arrows and stones flung at them."
   },
   "stone-giant.actions.multiattack": {
     "name": "Multiattack",
@@ -5437,7 +5705,8 @@
   },
   "stone-golem": {
     "name": "Stone Golem",
-    "gist": "Magic-resistant construct: Force Slam, Force Bolt and a Slow spell"
+    "gist": "Magic-resistant construct: Force Slam, Force Bolt and a Slow spell",
+    "lore": "A huge statue of carved stone given life by magic, often guarding temples and tombs. It resists most spells, strikes with crushing force, and can slow everyone around it."
   },
   "stone-golem.traits.immutable-form": {
     "name": "Immutable Form",
@@ -5465,7 +5734,8 @@
   },
   "storm-giant": {
     "name": "Storm Giant",
-    "gist": "Amphibious sky giant: Storm Sword, Thunderbolt and a Lightning Storm"
+    "gist": "Amphibious sky giant: Storm Sword, Thunderbolt and a Lightning Storm",
+    "lore": "The mightiest of giants, living in castles among the clouds or beneath the sea. Storm giants are wise and solitary, reading omens in the weather. Angered, they call down lightning and thunder."
   },
   "storm-giant.traits.amphibious": {
     "name": "Amphibious",
@@ -5493,7 +5763,8 @@
   },
   "succubus": {
     "name": "Succubus",
-    "gist": "Seductive fiend: Charm to dominate, then Draining Kiss"
+    "gist": "Seductive fiend: Charm to dominate, then Draining Kiss",
+    "lore": "A fiend that seduces mortals in a beautiful disguise and leads them into ruin. Its charm turns a victim into a willing servant, and its kiss drains their life away."
   },
   "succubus.traits.incubus-form": {
     "name": "Incubus Form",
@@ -5521,7 +5792,8 @@
   },
   "swarm-of-bats": {
     "name": "Swarm of Bats",
-    "gist": "Flying cloud of bats that engulfs foes with Bites, weaker when Bloodied"
+    "gist": "Flying cloud of bats that engulfs foes with Bites, weaker when Bloodied",
+    "lore": "A flapping cloud of bats pouring out of a cave at dusk. The swarm bites everything in its path, but loses its bite as its numbers thin."
   },
   "swarm-of-bats.traits.swarm": {
     "name": "Swarm",
@@ -5533,7 +5805,8 @@
   },
   "swarm-of-crawling-claws": {
     "name": "Swarm of Crawling Claws",
-    "gist": "Undead swarm of hands: Swarm of Grasping Hands deals Necrotic damage"
+    "gist": "Undead swarm of hands: Swarm of Grasping Hands deals Necrotic damage",
+    "lore": "Dozens of severed hands animated by necromancy, scuttling like spiders across the floor. They pull at legs and claw at faces, dealing necrotic harm."
   },
   "swarm-of-crawling-claws.traits.swarm": {
     "name": "Swarm",
@@ -5545,7 +5818,8 @@
   },
   "swarm-of-insects": {
     "name": "Swarm of Insects",
-    "gist": "Crawling mass that engulfs foes with Poison Bites"
+    "gist": "Crawling mass that engulfs foes with Poison Bites",
+    "lore": "A buzzing or crawling mass of insects, such as wasps, beetles or centipedes. It surrounds victims and stings and bites them with venom."
   },
   "swarm-of-insects.traits.spider-climb": {
     "name": "Spider Climb",
@@ -5561,7 +5835,8 @@
   },
   "swarm-of-piranhas": {
     "name": "Swarm of Piranhas",
-    "gist": "Underwater swarm: Bites gain Advantage against anyone already wounded"
+    "gist": "Underwater swarm: Bites gain Advantage against anyone already wounded",
+    "lore": "A whole school of piranhas boiling the water red. The swarm strips flesh in moments, hitting the wounded hardest."
   },
   "swarm-of-piranhas.traits.swarm": {
     "name": "Swarm",
@@ -5577,7 +5852,8 @@
   },
   "swarm-of-rats": {
     "name": "Swarm of Rats",
-    "gist": "Teeming horde that floods a foe's space with Bites"
+    "gist": "Teeming horde that floods a foe's space with Bites",
+    "lore": "A squeaking tide of rats pouring from sewers or cellars. It floods a foe's space and gnaws at anything it can reach."
   },
   "swarm-of-rats.traits.swarm": {
     "name": "Swarm",
@@ -5589,7 +5865,8 @@
   },
   "swarm-of-ravens": {
     "name": "Swarm of Ravens",
-    "gist": "Flying flock: pecking Beaks and a Cacophony that leaves foes Deafened"
+    "gist": "Flying flock: pecking Beaks and a Cacophony that leaves foes Deafened",
+    "lore": "A shrieking flock of ravens that mobs intruders together. The birds peck at faces, and their racket is loud enough to deafen."
   },
   "swarm-of-ravens.traits.swarm": {
     "name": "Swarm",
@@ -5605,7 +5882,8 @@
   },
   "swarm-of-venomous-snakes": {
     "name": "Swarm of Venomous Snakes",
-    "gist": "Swarm of snakes whose Bites add heavy Poison damage"
+    "gist": "Swarm of snakes whose Bites add heavy Poison damage",
+    "lore": "A writhing knot of venomous snakes, found in pits, ruins and temple traps. Every bite adds a heavy dose of poison."
   },
   "swarm-of-venomous-snakes.traits.swarm": {
     "name": "Swarm",
@@ -5617,7 +5895,8 @@
   },
   "tarrasque": {
     "name": "Tarrasque",
-    "gist": "Unstoppable siege beast: Bite, Thunderous Bellow, Swallow, Reflective Carapace"
+    "gist": "Unstoppable siege beast: Bite, Thunderous Bellow, Swallow, Reflective Carapace",
+    "lore": "A legendary engine of destruction that sleeps for ages beneath the earth and wakes to devour whole regions. Its shell turns some spells back on their caster, and it can swallow a horse in one gulp. Kingdoms fall before it."
   },
   "tarrasque.traits.legendary-resistance": {
     "name": "Legendary Resistance",
@@ -5669,7 +5948,8 @@
   },
   "tiger": {
     "name": "Tiger",
-    "gist": "Stalking big cat: Rend knocks prey Prone, Nimble Escape to vanish"
+    "gist": "Stalking big cat: Rend knocks prey Prone, Nimble Escape to vanish",
+    "lore": "A striped big cat that stalks jungle and forest alone. It pounces to knock prey down, then melts back into the undergrowth."
   },
   "tiger.actions.rend": {
     "name": "Rend",
@@ -5681,7 +5961,8 @@
   },
   "tough": {
     "name": "Tough",
-    "gist": "Street thug: Pack Tactics, Mace and Heavy Crossbow"
+    "gist": "Street thug: Pack Tactics, Mace and Heavy Crossbow",
+    "lore": "A hired heavy or street thug who earns a living by muscle. Toughs work in gangs and gang up on anyone who looks alone."
   },
   "tough.traits.pack-tactics": {
     "name": "Pack Tactics",
@@ -5697,7 +5978,8 @@
   },
   "tough-boss": {
     "name": "Tough Boss",
-    "gist": "Thug leader: shoving Warhammer, Heavy Crossbow, Pack Tactics"
+    "gist": "Thug leader: shoving Warhammer, Heavy Crossbow, Pack Tactics",
+    "lore": "The leader of a gang of toughs, bigger, meaner and better armed than the rest. The boss shoves foes around with a warhammer and keeps the gang in line."
   },
   "tough-boss.traits.pack-tactics": {
     "name": "Pack Tactics",
@@ -5717,7 +5999,8 @@
   },
   "treant": {
     "name": "Treant",
-    "gist": "Ancient tree guardian: Hail of Bark, Animate Trees, Siege Monster"
+    "gist": "Ancient tree guardian: Hail of Bark, Animate Trees, Siege Monster",
+    "lore": "An ancient tree that has woken to think and speak, protecting its forest with slow but terrible strength. It can rouse nearby trees to fight beside it and tears down walls with ease. Fire is its great fear."
   },
   "treant.traits.siege-monster": {
     "name": "Siege Monster",
@@ -5741,7 +6024,8 @@
   },
   "triceratops": {
     "name": "Triceratops",
-    "gist": "Horned dinosaur whose charging Gore knocks foes Prone"
+    "gist": "Horned dinosaur whose charging Gore knocks foes Prone",
+    "lore": "A huge plant-eating dinosaur with three horns and a bony frill. Normally calm, it charges to defend its herd and can bowl over anything in its way."
   },
   "triceratops.actions.multiattack": {
     "name": "Multiattack",
@@ -5778,7 +6062,8 @@
   },
   "troll-limb": {
     "name": "Troll Limb",
-    "gist": "Severed troll part: Regeneration unless burned, Rend, Troll Spawn"
+    "gist": "Severed troll part: Regeneration unless burned, Rend, Troll Spawn",
+    "lore": "A severed piece of a troll that refuses to die. It crawls and claws on its own, and if left alone it can grow into a whole new troll. Burn it before that happens."
   },
   "troll-limb.traits.regeneration": {
     "name": "Regeneration",
@@ -5794,7 +6079,8 @@
   },
   "tyrannosaurus-rex": {
     "name": "Tyrannosaurus Rex",
-    "gist": "Apex dinosaur: Bite grapples and Restrains prey, sweeping Tail"
+    "gist": "Apex dinosaur: Bite grapples and Restrains prey, sweeping Tail",
+    "lore": "The king of the dinosaurs, a towering predator with jaws that can grab and pin a horse. It hunts by sight and smell, and its sweeping tail knocks away anything behind it."
   },
   "tyrannosaurus-rex.actions.multiattack": {
     "name": "Multiattack",
@@ -5810,7 +6096,8 @@
   },
   "unicorn": {
     "name": "Unicorn",
-    "gist": "Holy guardian: Radiant Horn, healing Unicorn's Blessing, Shimmering Shield"
+    "gist": "Holy guardian: Radiant Horn, healing Unicorn's Blessing, Shimmering Shield",
+    "lore": "A white horse with a single spiral horn, protector of sacred forest glades. Its horn strikes with radiant force, and its blessing heals the wounded. It appears only to those who are pure of heart."
   },
   "unicorn.traits.legendary-resistance": {
     "name": "Legendary Resistance",
@@ -5850,7 +6137,8 @@
   },
   "vampire": {
     "name": "Vampire",
-    "gist": "Shape-shifting undead noble: draining Bite, Charm, Misty Escape; fears sunlight"
+    "gist": "Shape-shifting undead noble: draining Bite, Charm, Misty Escape; fears sunlight",
+    "lore": "An undead noble who feeds on the blood of the living and rules from the shadows. It charms victims, climbs walls and turns into a bat or mist. Sunlight, running water and a stake to the heart are its classic weaknesses."
   },
   "vampire.traits.legendary-resistance": {
     "name": "Legendary Resistance",
@@ -5914,7 +6202,8 @@
   },
   "vampire-familiar": {
     "name": "Vampire Familiar",
-    "gist": "Vampire's servant: Necrotic Umbral Dagger, Deathless Agility"
+    "gist": "Vampire's servant: Necrotic Umbral Dagger, Deathless Agility",
+    "lore": "A living servant bound to a vampire, guarding its master by day in hope of being granted undeath. It strikes with a shadowy dagger and moves with unnatural agility."
   },
   "vampire-familiar.traits.vampiric-connection": {
     "name": "Vampiric Connection",
@@ -5934,7 +6223,8 @@
   },
   "vampire-spawn": {
     "name": "Vampire Spawn",
-    "gist": "Lesser vampire: grabbing Claws, draining Bite, Spider Climb, Vampire Weakness"
+    "gist": "Lesser vampire: grabbing Claws, draining Bite, Spider Climb, Vampire Weakness",
+    "lore": "A victim of a vampire who rose again as a lesser vampire, enslaved to its creator. It grabs prey with clawed hands and drinks its blood. It shares the vampire's weaknesses, including sunlight."
   },
   "vampire-spawn.traits.spider-climb": {
     "name": "Spider Climb",
@@ -5978,7 +6268,8 @@
   },
   "venomous-snake": {
     "name": "Venomous Snake",
-    "gist": "Serpent whose Bite adds Poison damage"
+    "gist": "Serpent whose Bite adds Poison damage",
+    "lore": "A snake whose bite carries a painful venom. It hides in grass and rocks and strikes when stepped on or cornered."
   },
   "venomous-snake.actions.bite": {
     "name": "Bite",
@@ -5986,7 +6277,8 @@
   },
   "violet-fungus": {
     "name": "Violet Fungus",
-    "gist": "Creeping fungus lashing out twice with Necrotic Rotting Touch"
+    "gist": "Creeping fungus lashing out twice with Necrotic Rotting Touch",
+    "lore": "A purple mushroom that creeps slowly across cave floors. It lashes nearby creatures with stalks whose touch makes flesh rot."
   },
   "violet-fungus.actions.multiattack": {
     "name": "Multiattack",
@@ -5998,7 +6290,8 @@
   },
   "vrock": {
     "name": "Vrock",
-    "gist": "Vulture demon: Poison Shred, Spores, Stunning Screech leaves foes Stunned"
+    "gist": "Vulture demon: Poison Shred, Spores, Stunning Screech leaves foes Stunned",
+    "lore": "A vulture-headed demon of the Abyss, cruel and greedy. It shrieks to stun its foes, shakes poisonous spores from its feathers, and tears flesh with talon and beak."
   },
   "vrock.traits.demonic-restoration": {
     "name": "Demonic Restoration",
@@ -6026,7 +6319,8 @@
   },
   "vulture": {
     "name": "Vulture",
-    "gist": "Carrion bird that gangs up with Pack Tactics and its Beak"
+    "gist": "Carrion bird that gangs up with Pack Tactics and its Beak",
+    "lore": "A carrion bird that circles above the dying. Vultures gather in groups and peck at the weak."
   },
   "vulture.traits.pack-tactics": {
     "name": "Pack Tactics",
@@ -6038,7 +6332,8 @@
   },
   "warhorse": {
     "name": "Warhorse",
-    "gist": "Battle mount whose charging Hooves knock foes Prone"
+    "gist": "Battle mount whose charging Hooves knock foes Prone",
+    "lore": "A strong, well-trained horse bred for battle. It does not panic in combat, and a charging warhorse can trample a foe to the ground."
   },
   "warhorse.actions.hooves": {
     "name": "Hooves",
@@ -6046,7 +6341,8 @@
   },
   "warhorse-skeleton": {
     "name": "Warhorse Skeleton",
-    "gist": "Undead battle mount whose charging Hooves knock foes Prone"
+    "gist": "Undead battle mount whose charging Hooves knock foes Prone",
+    "lore": "The bones of a warhorse raised by necromancy, often ridden by undead knights. It still charges like it did in life, knocking foes down. Bludgeoning blows break it more easily."
   },
   "warhorse-skeleton.actions.hooves": {
     "name": "Hooves",
@@ -6054,7 +6350,8 @@
   },
   "warrior-infantry": {
     "name": "Warrior Infantry",
-    "gist": "Rank-and-file soldier: Pack Tactics and a Spear"
+    "gist": "Rank-and-file soldier: Pack Tactics and a Spear",
+    "lore": "A common foot soldier of an army or militia. Infantry fight in tight formation with spears, working together to bring down a single foe."
   },
   "warrior-infantry.traits.pack-tactics": {
     "name": "Pack Tactics",
@@ -6066,7 +6363,8 @@
   },
   "warrior-veteran": {
     "name": "Warrior Veteran",
-    "gist": "Seasoned soldier: Greatsword or Heavy Crossbow, plus Parry"
+    "gist": "Seasoned soldier: Greatsword or Heavy Crossbow, plus Parry",
+    "lore": "A battle-hardened soldier who has survived many campaigns. Veterans swing a greatsword or shoot a heavy crossbow, and know how to parry a blow."
   },
   "warrior-veteran.actions.multiattack": {
     "name": "Multiattack",
@@ -6086,7 +6384,8 @@
   },
   "water-elemental": {
     "name": "Water Elemental",
-    "gist": "Living wave: Water Form, Whelm grapples and batters foes in its space"
+    "gist": "Living wave: Water Form, Whelm grapples and batters foes in its space",
+    "lore": "A living wave from the Elemental Plane of Water. It surges over foes, pulls them into its body and batters them. It can flow through the smallest crack, and cold slows it down."
   },
   "water-elemental.traits.freeze": {
     "name": "Freeze",
@@ -6110,7 +6409,8 @@
   },
   "weasel": {
     "name": "Weasel",
-    "gist": "Quick little predator with an accurate Bite"
+    "gist": "Quick little predator with an accurate Bite",
+    "lore": "A small, quick predator that slips into burrows to hunt mice, rabbits and birds. It bites fast and rarely misses."
   },
   "weasel.actions.bite": {
     "name": "Bite",
@@ -6118,7 +6418,8 @@
   },
   "werebear": {
     "name": "Werebear",
-    "gist": "Bear lycanthrope: Shape-Shift, Rend and Bite in bear form, Handaxe"
+    "gist": "Bear lycanthrope: Shape-Shift, Rend and Bite in bear form, Handaxe",
+    "lore": "A person cursed to become a bear, often a solitary protector of the wilds rather than a monster. It shifts between human, bear and hybrid forms and fights with handaxe, claws and bite. Its bite passes on the curse."
   },
   "werebear.actions.multiattack": {
     "name": "Multiattack",
@@ -6142,7 +6443,8 @@
   },
   "wereboar": {
     "name": "Wereboar",
-    "gist": "Shape-shifting boar lycanthrope: cursed Gore, charging Tusk"
+    "gist": "Shape-shifting boar lycanthrope: cursed Gore, charging Tusk",
+    "lore": "A bad-tempered lycanthrope that becomes a hulking boar. It charges with its tusks to knock foes over, and its gore can pass on the curse."
   },
   "wereboar.actions.multiattack": {
     "name": "Multiattack",
@@ -6166,7 +6468,8 @@
   },
   "wererat": {
     "name": "Wererat",
-    "gist": "Shape-shifting rat lycanthrope whose Bite spreads its curse"
+    "gist": "Shape-shifting rat lycanthrope whose Bite spreads its curse",
+    "lore": "A sly lycanthrope who lives in cities, hiding among the poor and leading packs of rats through the sewers. It takes the form of a rat or a rat-human hybrid, and its bite spreads the curse."
   },
   "wererat.actions.multiattack": {
     "name": "Multiattack",
@@ -6190,7 +6493,8 @@
   },
   "weretiger": {
     "name": "Weretiger",
-    "gist": "Shape-shifting tiger lycanthrope: cursed Bite, stealthy Prowl"
+    "gist": "Shape-shifting tiger lycanthrope: cursed Bite, stealthy Prowl",
+    "lore": "A proud, solitary lycanthrope who becomes a great striped cat. It prowls silently and strikes with claw and bite, and the bite carries the curse."
   },
   "weretiger.actions.multiattack": {
     "name": "Multiattack",
@@ -6218,7 +6522,8 @@
   },
   "werewolf": {
     "name": "Werewolf",
-    "gist": "Shape-shifting wolf lycanthrope: cursed Bite, Pack Tactics"
+    "gist": "Shape-shifting wolf lycanthrope: cursed Bite, Pack Tactics",
+    "lore": "The most feared of lycanthropes, a person who turns into a wolf or a savage wolf-human hybrid. Werewolves hunt in packs, and anyone they bite risks becoming one of them."
   },
   "werewolf.traits.pack-tactics": {
     "name": "Pack Tactics",
@@ -6246,7 +6551,8 @@
   },
   "white-dragon-wyrmling": {
     "name": "White Dragon Wyrmling",
-    "gist": "Young icy dragon: Cold Breath, Cold-laced Rend, Ice Walk"
+    "gist": "Young icy dragon: Cold Breath, Cold-laced Rend, Ice Walk",
+    "lore": "A hatchling white dragon, feral and always hungry, prowling glaciers and frozen caves. It walks on ice without slipping, bites with a cold sting and breathes a blast of frost."
   },
   "white-dragon-wyrmling.traits.ice-walk": {
     "name": "Ice Walk",
@@ -6266,7 +6572,8 @@
   },
   "wight": {
     "name": "Wight",
-    "gist": "Undead soldier: Necrotic Sword and Bow, Life Drain cuts max Hit Points"
+    "gist": "Undead soldier: Necrotic Sword and Bow, Life Drain cuts max Hit Points",
+    "lore": "A soldier or warlord risen as undead, driven by a lust for power that outlived its body. It fights with sword and bow and drains life with its touch, and those it kills rise as zombies under its command."
   },
   "wight.traits.sunlight-sensitivity": {
     "name": "Sunlight Sensitivity",
@@ -6290,7 +6597,8 @@
   },
   "will-o-wisp": {
     "name": "Will-o'-Wisp",
-    "gist": "Undead light: Lightning Shock, Vanish, Consume Life on the dying"
+    "gist": "Undead light: Lightning Shock, Vanish, Consume Life on the dying",
+    "lore": "A floating ball of pale light that haunts swamps and battlefields, luring travellers into danger. It blinks out of sight at will and feeds on the dying. Its touch delivers an electric shock."
   },
   "will-o-wisp.traits.ephemeral": {
     "name": "Ephemeral",
@@ -6318,7 +6626,8 @@
   },
   "winter-wolf": {
     "name": "Winter Wolf",
-    "gist": "Arctic wolf: Cold Breath, Bite that knocks Prone, Pack Tactics"
+    "gist": "Arctic wolf: Cold Breath, Bite that knocks Prone, Pack Tactics",
+    "lore": "A huge white wolf of the frozen north, smarter than an ordinary wolf and able to speak. Winter wolves hunt in packs, breathe freezing air and drag prey down with their bite."
   },
   "winter-wolf.traits.pack-tactics": {
     "name": "Pack Tactics",
@@ -6334,7 +6643,8 @@
   },
   "wolf": {
     "name": "Wolf",
-    "gist": "Pack hunter: Pack Tactics and a Bite that knocks prey Prone"
+    "gist": "Pack hunter: Pack Tactics and a Bite that knocks prey Prone",
+    "lore": "A wild hunter of forests and plains that lives and hunts in packs. Wolves work together to drag prey to the ground."
   },
   "wolf.traits.pack-tactics": {
     "name": "Pack Tactics",
@@ -6346,7 +6656,8 @@
   },
   "worg": {
     "name": "Worg",
-    "gist": "Fey wolf whose Bite sets prey up for allies with Advantage"
+    "gist": "Fey wolf whose Bite sets prey up for allies with Advantage",
+    "lore": "A huge, evil wolf with a cunning mind, often ridden by goblins and hobgoblins. Its bite sets up prey for its allies to finish off."
   },
   "worg.actions.bite": {
     "name": "Bite",
@@ -6354,7 +6665,8 @@
   },
   "wraith": {
     "name": "Wraith",
-    "gist": "Incorporeal undead: Life Drain cuts max Hit Points, Create Specter"
+    "gist": "Incorporeal undead: Life Drain cuts max Hit Points, Create Specter",
+    "lore": "A spirit of pure malice, the remains of a soul consumed by evil. It drifts through walls, drains life with its touch, and tears the spirits of the dead from their bodies to serve it as specters."
   },
   "wraith.traits.incorporeal-movement": {
     "name": "Incorporeal Movement",
@@ -6374,7 +6686,8 @@
   },
   "wyvern": {
     "name": "Wyvern",
-    "gist": "Flying drake whose venomous Sting deals Poison and leaves foes Poisoned"
+    "gist": "Flying drake whose venomous Sting deals Poison and leaves foes Poisoned",
+    "lore": "A two-legged cousin of dragons with leathery wings and a barbed tail. It cannot breathe fire, but its tail sting carries a deadly poison. Wyverns nest on cliffs and hunt from the air."
   },
   "wyvern.actions.multiattack": {
     "name": "Multiattack",
@@ -6390,7 +6703,8 @@
   },
   "xorn": {
     "name": "Xorn",
-    "gist": "Earth-gliding elemental: Treasure Sense, Bite and three Claws, Charge"
+    "gist": "Earth-gliding elemental: Treasure Sense, Bite and three Claws, Charge",
+    "lore": "A strange creature from the Elemental Plane of Earth, with three arms, three eyes and a wide mouth on top of its head. It glides through stone as if through water and eats gems and precious metals, which it can smell from afar."
   },
   "xorn.traits.earth-glide": {
     "name": "Earth Glide",
@@ -6418,7 +6732,8 @@
   },
   "young-black-dragon": {
     "name": "Young Black Dragon",
-    "gist": "Swamp dragon: Acid Breath Line, Acid-laced Rend, Amphibious"
+    "gist": "Swamp dragon: Acid Breath Line, Acid-laced Rend, Amphibious",
+    "lore": "A black dragon in its prime, cruel and quick to anger, lairing in swamps and flooded ruins. It hides beneath dark water, spits a line of acid, and enjoys watching prey struggle."
   },
   "young-black-dragon.traits.amphibious": {
     "name": "Amphibious",
@@ -6438,7 +6753,8 @@
   },
   "young-blue-dragon": {
     "name": "Young Blue Dragon",
-    "gist": "Desert dragon: Lightning-laced Rend and a long Lightning Breath line"
+    "gist": "Desert dragon: Lightning-laced Rend and a long Lightning Breath line",
+    "lore": "A young blue dragon, vain and territorial, ruling a stretch of desert from a lair beneath the sand. It bursts up under its prey and breathes a long bolt of lightning."
   },
   "young-blue-dragon.actions.multiattack": {
     "name": "Multiattack",
@@ -6454,7 +6770,8 @@
   },
   "young-brass-dragon": {
     "name": "Young Brass Dragon",
-    "gist": "Desert dragon: Fire Breath Line, Sleep Breath Incapacitates, Rend"
+    "gist": "Desert dragon: Fire Breath Line, Sleep Breath Incapacitates, Rend",
+    "lore": "A talkative young brass dragon of the desert, eager for news and conversation. It prefers to put pests to sleep with its breath rather than burn them, but it can breathe a line of fire too."
   },
   "young-brass-dragon.actions.multiattack": {
     "name": "Multiattack",
@@ -6474,7 +6791,8 @@
   },
   "young-bronze-dragon": {
     "name": "Young Bronze Dragon",
-    "gist": "Coastal dragon: Lightning Breath Line, Repulsion Breath knocks Prone, Rend"
+    "gist": "Coastal dragon: Lightning Breath Line, Repulsion Breath knocks Prone, Rend",
+    "lore": "A young bronze dragon living along the coast, fascinated by ships and seafarers. It breathes lightning or a repelling blast that hurls foes back and knocks them down, and it fights well both in water and on land."
   },
   "young-bronze-dragon.traits.amphibious": {
     "name": "Amphibious",
@@ -6498,7 +6816,8 @@
   },
   "young-copper-dragon": {
     "name": "Young Copper Dragon",
-    "gist": "Trickster dragon: Acid Breath Line, Slowing Breath, Rend"
+    "gist": "Trickster dragon: Acid Breath Line, Slowing Breath, Rend",
+    "lore": "A young copper dragon who loves jokes, riddles and pranks, living among rocky hills. It breathes acid or a gas that makes foes sluggish, and it may let you go if your joke is good enough."
   },
   "young-copper-dragon.actions.multiattack": {
     "name": "Multiattack",
@@ -6518,7 +6837,8 @@
   },
   "young-gold-dragon": {
     "name": "Young Gold Dragon",
-    "gist": "Metallic dragon: Fire Breath cone or Weakening Breath that saps Strength"
+    "gist": "Metallic dragon: Fire Breath cone or Weakening Breath that saps Strength",
+    "lore": "A young gold dragon, wise beyond its years and devoted to justice. It often travels in disguise to judge people fairly. Its breath is either searing fire or a gas that saps strength."
   },
   "young-gold-dragon.traits.amphibious": {
     "name": "Amphibious",
@@ -6542,7 +6862,8 @@
   },
   "young-green-dragon": {
     "name": "Young Green Dragon",
-    "gist": "Forest dragon: Poison Breath Cone, Poison-laced Rend, Amphibious"
+    "gist": "Forest dragon: Poison Breath Cone, Poison-laced Rend, Amphibious",
+    "lore": "A young green dragon, a liar and a schemer, nesting in old forests. It prefers manipulation to open battle, but when it fights it breathes a cloud of poison gas and swims well."
   },
   "young-green-dragon.traits.amphibious": {
     "name": "Amphibious",
@@ -6562,7 +6883,8 @@
   },
   "young-red-dragon": {
     "name": "Young Red Dragon",
-    "gist": "Chromatic dragon: three fiery Rends and a devastating Fire Breath cone"
+    "gist": "Chromatic dragon: three fiery Rends and a devastating Fire Breath cone",
+    "lore": "The most arrogant of young dragons, already terrifying to towns near its mountain lair. It tears with three savage strikes and breathes a cone of fire that can wipe out a group."
   },
   "young-red-dragon.actions.multiattack": {
     "name": "Multiattack",
@@ -6578,7 +6900,8 @@
   },
   "young-silver-dragon": {
     "name": "Young Silver Dragon",
-    "gist": "Metallic dragon: Cold Breath cone or a Paralyzing Breath that locks foes"
+    "gist": "Metallic dragon: Cold Breath cone or a Paralyzing Breath that locks foes",
+    "lore": "A young silver dragon that loves people and often lives among them in human form. In battle it breathes freezing cold or a gas that locks foes in place."
   },
   "young-silver-dragon.actions.multiattack": {
     "name": "Multiattack",
@@ -6598,7 +6921,8 @@
   },
   "young-white-dragon": {
     "name": "Young White Dragon",
-    "gist": "Arctic dragon: Cold Breath Cone, Cold-edged Rend, Ice Walk"
+    "gist": "Arctic dragon: Cold Breath Cone, Cold-edged Rend, Ice Walk",
+    "lore": "A young white dragon, the most bestial of its kind, hunting the frozen wastes by memory and instinct. It moves freely over ice and breathes a freezing cone, and keeps frozen prey as trophies."
   },
   "young-white-dragon.traits.ice-walk": {
     "name": "Ice Walk",
@@ -6618,7 +6942,8 @@
   },
   "zombie": {
     "name": "Zombie",
-    "gist": "Shambling undead that shrugs off death with Undead Fortitude"
+    "gist": "Shambling undead that shrugs off death with Undead Fortitude",
+    "lore": "A corpse raised by necromancy to follow simple orders. Zombies are slow and tireless, and they keep shambling forward after wounds that should drop them. Radiant damage or a critical hit puts one down for good."
   },
   "zombie.traits.undead-fortitude": {
     "name": "Undead Fortitude",
