@@ -996,6 +996,24 @@ describe("hasWeaponMastery", () => {
 describe("computeAC", () => {
   // Helper to create a mock SRD resolver
   const mockSrd: Record<string, SrdEquipmentData> = {
+    // Every item a test reads is declared here, never added inside a test: a test that
+    // ran before the one adding it would not find it.
+    "plate-armor": {
+      id: "plate-armor",
+      category: "armor",
+      cost: { amount: 1500, unit: "gp" },
+      ac: { base: 18, dexBonus: false },
+      armorCategory: "heavy",
+      source: "SRD",
+    },
+    "hide-armor": {
+      id: "hide-armor",
+      category: "armor",
+      cost: { amount: 10, unit: "gp" },
+      ac: { base: 12, dexBonus: true, maxDex: 2 },
+      armorCategory: "medium",
+      source: "SRD",
+    },
     "leather-armor": {
       id: "leather-armor",
       category: "armor",
@@ -1228,14 +1246,6 @@ describe("computeAC", () => {
       { srdId: "plate-armor", equipped: true },
       { srdId: "shield", equipped: true },
     ];
-    mockSrd["plate-armor"] = {
-      id: "plate-armor",
-      category: "armor",
-      cost: { amount: 1500, unit: "gp" },
-      ac: { base: 18, dexBonus: false },
-      armorCategory: "heavy",
-      source: "SRD",
-    };
     expect(computeAC(eq, scores(10), resolve)).toBe(20);
   });
 
@@ -1312,14 +1322,6 @@ describe("computeAC", () => {
   it("high DEX char: unarmored (10+5=15) beats medium armor (12+2=14)", () => {
     // DEX 20 (+5): unarmored = 15, hide armor = 12+2=14 → unarmored wins
     const eq: SrdEquipmentRef[] = [{ srdId: "hide-armor", equipped: true }];
-    mockSrd["hide-armor"] = {
-      id: "hide-armor",
-      category: "armor",
-      cost: { amount: 10, unit: "gp" },
-      ac: { base: 12, dexBonus: true, maxDex: 2 },
-      armorCategory: "medium",
-      source: "SRD",
-    };
     // hide armor: 12+2=14, unarmored: 10+5=15 → picks 15
     expect(computeAC(eq, scores(20), resolve)).toBe(15);
   });
@@ -1413,7 +1415,7 @@ describe("computeAC", () => {
 
   // ── AC BREAKDOWN (issue #27-style tip; the named owner request 2026-06-13) ──
   describe("computeACDetailed — the per-source breakdown parts", () => {
-    it("leather + shield: exact labelled parts, sum === AC (15)", () => {
+    it("leather + shield: each part named by what is worn, sum === AC (15) (#1634)", () => {
       const eq: SrdEquipmentRef[] = [
         { srdId: "leather-armor", equipped: true },
         { srdId: "shield", equipped: true },
@@ -1421,9 +1423,17 @@ describe("computeAC", () => {
       const { ac, parts } = computeACDetailed(eq, scores(14), resolve);
       expect(ac).toBe(15);
       expect(parts).toEqual([
-        { label: { term: "equipment.armor" }, value: 11 },
+        {
+          label: {
+            loc: { srd: { kind: "equipment", key: "leather-armor", field: "name" } },
+          },
+          value: 11,
+        },
         { label: { ability: "DEX" }, value: 2 },
-        { label: { term: "equipment.shield" }, value: 2 },
+        {
+          label: { loc: { srd: { kind: "equipment", key: "shield", field: "name" } } },
+          value: 2,
+        },
       ]);
       expect(breakdownTotal(parts)).toBe(ac);
     });
@@ -1445,7 +1455,12 @@ describe("computeAC", () => {
       // the armor NAME ref that imposed it, so the tip can answer "why is my +4
       // DEX only +2?" in plain language. An UNCAPPED DEX row carries none.
       expect(parts).toEqual([
-        { label: { term: "equipment.armor" }, value: 15 },
+        {
+          label: {
+            loc: { srd: { kind: "equipment", key: "half-plate-armor", field: "name" } },
+          },
+          value: 15,
+        },
         {
           label: { ability: "DEX" },
           value: 2,
@@ -1470,7 +1485,12 @@ describe("computeAC", () => {
       const { ac, parts } = computeACDetailed(eq, scores(12), resolve);
       expect(ac).toBe(16);
       expect(parts).toEqual([
-        { label: { term: "equipment.armor" }, value: 15 },
+        {
+          label: {
+            loc: { srd: { kind: "equipment", key: "half-plate-armor", field: "name" } },
+          },
+          value: 15,
+        },
         { label: { ability: "DEX" }, value: 1 },
       ]);
     });
@@ -1482,7 +1502,12 @@ describe("computeAC", () => {
       const { ac, parts } = computeACDetailed(eq, scores(14), resolve);
       expect(ac).toBe(17);
       expect(parts).toEqual([
-        { label: { term: "equipment.armor" }, value: 15 },
+        {
+          label: {
+            loc: { srd: { kind: "equipment", key: "half-plate-armor", field: "name" } },
+          },
+          value: 15,
+        },
         { label: { ability: "DEX" }, value: 2 },
       ]);
     });
@@ -1491,7 +1516,14 @@ describe("computeAC", () => {
       const eq: SrdEquipmentRef[] = [{ srdId: "chain-mail", equipped: true }];
       const { ac, parts } = computeACDetailed(eq, scores(16), resolve);
       expect(ac).toBe(16);
-      expect(parts).toEqual([{ label: { term: "equipment.armor" }, value: 16 }]);
+      expect(parts).toEqual([
+        {
+          label: {
+            loc: { srd: { kind: "equipment", key: "chain-mail", field: "name" } },
+          },
+          value: 16,
+        },
+      ]);
     });
 
     // F4 — exact-PARTS regressions for every AC label branch (a label swap that
@@ -1506,7 +1538,12 @@ describe("computeAC", () => {
       const { ac, parts } = computeACDetailed(eq, scores(14), resolve);
       expect(ac).toBe(14);
       expect(parts).toEqual([
-        { label: { term: "equipment.armor" }, value: 11 },
+        {
+          label: {
+            loc: { srd: { kind: "equipment", key: "leather-armor", field: "name" } },
+          },
+          value: 11,
+        },
         { label: { ability: "DEX" }, value: 2 },
         { label: { term: "breakdown.ac.magic" }, value: 1 },
       ]);
@@ -1622,14 +1659,6 @@ describe("computeAC", () => {
     it("F7 — worn armor BEATEN by high DEX reads 'Base 10', not 'Armor 10'", () => {
       // Hide (medium, base 12, maxDex 2) → effective 14; 10 + DEX 5 = 15 wins, so
       // the default base stays and the part must be labelled `breakdown.base`.
-      mockSrd["hide-armor"] = {
-        id: "hide-armor",
-        category: "armor",
-        cost: { amount: 10, unit: "gp" },
-        ac: { base: 12, dexBonus: true, maxDex: 2 },
-        armorCategory: "medium",
-        source: "SRD",
-      };
       const eq: SrdEquipmentRef[] = [{ srdId: "hide-armor", equipped: true }];
       const { ac, parts } = computeACDetailed(eq, scores(20), resolve);
       expect(ac).toBe(15);

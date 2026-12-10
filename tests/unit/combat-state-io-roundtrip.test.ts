@@ -16,7 +16,8 @@ vi.mock("@/lib/dev-bypass", () => ({ DEV_BYPASS_AUTH: false }));
 
 import { combatStateWriteData, parseCombatState } from "@/lib/combat-state-io";
 import { parseLegacyCombatChild } from "@/lib/combat-state-codec";
-import { breadcrumbSnapshot } from "@/lib/diagnostics/logger";
+import { resetReportedTurnValues } from "@/lib/combat-state-unknown-report";
+import { breadcrumbSnapshot, resetDiagnostics } from "@/lib/diagnostics/logger";
 import { defaultCombatState, sessionToCombatState } from "@/lib/combat-state";
 import { economyClaimsForTurn } from "@/lib/combat-economy";
 import { combatOutcomePrerequisiteMet } from "@/lib/combat-outcomes";
@@ -603,6 +604,12 @@ describe("combat-state IO — full persistence contract", () => {
     };
 
     it("drops an unknown category and keeps the sheet and the action", () => {
+      // The codec reports each unknown field once per page load and remembers it at
+      // module level. Starting from a fresh page load keeps an earlier test's report from
+      // hiding this one, whatever order the tests run in. (Not vi.resetModules: reloading
+      // the graph from here re-enters a pack import cycle in the composed build.)
+      resetReportedTurnValues();
+      resetDiagnostics();
       const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
       const parsed = parseCombatState(storedWith({ economyCategory: "teleport" }));
       expect(parsed.ok).toBe(true);

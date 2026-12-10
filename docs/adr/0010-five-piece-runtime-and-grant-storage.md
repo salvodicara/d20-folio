@@ -73,3 +73,7 @@ A homebrew feature stores its rules as `Grant[]` inside the character document (
 
 - An open tab or an offline queue writes the old shape during a step → the forced reload and the write fence.
 - A rules change could slip into a migration step → the harness names the sheet and the section that moved.
+
+## Progress
+
+- M1b (passive Grant kinds compile to rules and clauses, #1534): steps 1–4 are done; step 5, the six Rule kinds that need per-item or per-creature context, moves with M2. What the clause model owns, what is left and the next moves: [the engine handover](../architecture/2026-12-engine-handover.md).

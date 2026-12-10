@@ -119,7 +119,7 @@ export class CombatMoveRefused extends Error {
 }
 
 /** Apply one planned move to the campaign: a transaction in the app, the store locally. */
-async function applyMove<T>(campaignId: string, plan: Planner<T>): Promise<T | null> {
+export async function applyMove<T>(campaignId: string, plan: Planner<T>) {
   if (import.meta.env.DEV && DEV_BYPASS) {
     // The campaign page holds the campaign in the store; a sheet does not, so its moves
     // (the sheet's «Tira l'iniziativa») read the local replica, else the seeded fixture.
