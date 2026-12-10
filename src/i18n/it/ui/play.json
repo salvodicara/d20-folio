@@ -574,7 +574,7 @@
       "back": "Torna indietro di {{step}}"
     },
     "tellDm": {
-      "rollToHit": "Di' al DM: tira 1d20 + {{bonus}} per colpire",
+      "rollToHit": "Di' al DM: tira 1d20 {{bonus}} per colpire",
       "toHit": "Di' al DM: {{total}} per colpire",
       "onHit": "Se colpisci: {{damage}}",
       "save": "Di' al DM: TS {{ability}} CD {{dc}}",
@@ -582,6 +582,9 @@
       "heals": "Cura {{dice}}",
       "resistances": "Resistenze: {{types}}",
       "noResistances": "Resistenze: nessuna",
+      "resistAll": "Resistenza a tutti i danni",
+      "immunities": "Immune a: {{types}}",
+      "vulnerabilities": "Vulnerabile a: {{types}}",
       "saveAdvantage": "{{source}}: Vantaggio ai TS contro {{condition}}",
       "reactionReady": "Reazione pronta: {{actions}}",
       "concentrating": "Concentrato su {{spell}}",

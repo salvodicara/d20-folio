@@ -574,7 +574,7 @@
       "back": "Take back {{step}}"
     },
     "tellDm": {
-      "rollToHit": "Tell the DM: roll 1d20 + {{bonus}} to hit",
+      "rollToHit": "Tell the DM: roll 1d20 {{bonus}} to hit",
       "toHit": "Tell the DM: {{total}} to hit",
       "onHit": "On a hit: {{damage}}",
       "save": "Tell the DM: DC {{dc}} {{ability}} save",
@@ -582,6 +582,9 @@
       "heals": "Heals {{dice}}",
       "resistances": "Resistances: {{types}}",
       "noResistances": "Resistances: none",
+      "resistAll": "Resistant to all damage",
+      "immunities": "Immune to: {{types}}",
+      "vulnerabilities": "Vulnerable to: {{types}}",
       "saveAdvantage": "{{source}}: Advantage on saves against {{condition}}",
       "reactionReady": "Reaction ready: {{actions}}",
       "concentrating": "Concentrating on {{spell}}",

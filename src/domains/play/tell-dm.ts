@@ -15,7 +15,9 @@
  */
 import i18n from "@/i18n";
 import { localizeSrd } from "@/i18n/resolver";
+import { damageDefensesFor } from "@/features/character/molecules/hp-commits";
 import { aggregateCharacterGrants } from "@/lib/aggregate-character";
+import type { DamageDefenses } from "@/lib/damage-intake";
 import type { LocText } from "@/lib/loc-text";
 import { resolveActions, type RawResolvedAction } from "@/lib/smart-tracker";
 import { concentrationLabel } from "@/lib/views/concentration-label";
@@ -32,6 +34,9 @@ export type TellKey =
   | "heals"
   | "resistances"
   | "noResistances"
+  | "resistAll"
+  | "immunities"
+  | "vulnerabilities"
   | "saveAdvantage"
   | "reactionReady"
   | "concentrating"
@@ -45,6 +50,9 @@ export interface TellLine {
 }
 
 type Action = Pick<RawResolvedAction, "summary">;
+
+/** 4 → "+ 4", −1 → "− 1": the modifier as it is said after «1d20». */
+const signedSpoken = (n: number) => (n < 0 ? `− ${String(-n)}` : `+ ${String(n)}`);
 
 /** "1d4+2" → "1d4 + 2", as it is said. */
 const spoken = (dice: string) => dice.replace(/\s*([+−-])\s*/g, " $1 ");
@@ -79,12 +87,7 @@ export function dmShouldKnow(
   turn: { reactionUsed: boolean }
 ): TellLine[] {
   const grants = aggregateCharacterGrants(doc.character, doc.session);
-  const resist = [...grants.damageResistances];
-  const lines: TellLine[] = [
-    resist.length > 0
-      ? { key: "resistances", params: { types: resist.join(",") } }
-      : { key: "noResistances", params: {} },
-  ];
+  const lines = defenseLines(damageDefensesFor(doc));
   // A save Advantage against a condition (Fey Ancestry: Charmed), said with its source.
   for (const c of grants.advantages) {
     if (c.rollType !== "save" || !CONDITIONS.has(c.vs)) continue;
@@ -139,6 +142,23 @@ const CONDITIONS = new Set([
   "unconscious",
 ]);
 
+/** Resistances, immunities and vulnerabilities, from the same defenses the damage
+ *  math and the sheet's chips read; one «none» line when there are none. */
+function defenseLines(d: DamageDefenses): TellLine[] {
+  const lines: TellLine[] = [];
+  if (d.allDamageResistance) lines.push({ key: "resistAll", params: {} });
+  else if (d.resistances.size > 0)
+    lines.push({ key: "resistances", params: { types: [...d.resistances].join(",") } });
+  if (d.immunities.size > 0)
+    lines.push({ key: "immunities", params: { types: [...d.immunities].join(",") } });
+  if (d.vulnerabilities.size > 0)
+    lines.push({
+      key: "vulnerabilities",
+      params: { types: [...d.vulnerabilities].join(",") },
+    });
+  return lines.length > 0 ? lines : [{ key: "noResistances", params: {} }];
+}
+
 /** The one renderer: a line as the player reads it, in the reader's language. */
 export function tellText(
   line: TellLine,
@@ -163,8 +183,12 @@ export function tellText(
       return t(`play.tellDm.${line.key}`, {
         damage: t(`play.tellDm.damage.${String(p.type)}`, { dice: p.dice }),
       });
+    case "rollToHit":
+      return t("play.tellDm.rollToHit", { bonus: signedSpoken(Number(p.bonus)) });
     case "resistances":
-      return t("play.tellDm.resistances", {
+    case "immunities":
+    case "vulnerabilities":
+      return t(`play.tellDm.${line.key}`, {
         types: list(p.types, (d) => t(`srd.damage_${d}`)),
       });
     case "saveAdvantage":

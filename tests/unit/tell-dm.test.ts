@@ -78,6 +78,22 @@ describe("tell the DM, before and after a use (#1646)", () => {
 });
 
 describe("the DM should know (#1646)", () => {
+  it("a negative modifier is said as a minus", () => {
+    expect(tellText({ key: "rollToHit", params: { bonus: -1 } }, "en")).toBe(
+      "Tell the DM: roll 1d20 − 1 to hit"
+    );
+  });
+
+  it("every defense the sheet shows: resistances, immunities, vulnerabilities", () => {
+    const petrified = {
+      ...cleric,
+      session: { ...cleric.session, conditions: ["petrified"] },
+    };
+    expect(say(dmShouldKnow(petrified, { reactionUsed: false }), "it")[0]).toBe(
+      "Resistenza a tutti i danni"
+    );
+  });
+
   it("resistances or none, a save Advantage by its feature, concentration", () => {
     const lines = dmShouldKnow(cleric, { reactionUsed: false });
     expect(say(lines, "en")).toEqual([
