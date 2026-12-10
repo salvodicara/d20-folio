@@ -218,3 +218,37 @@ export function removeCustomFeatureUndoable(instanceId: string, message: string)
     { turnScoped: false }
   );
 }
+
+/** Put `next` in place of the homebrew spell with the same `instanceId`, and keep the
+ *  library's entry in step, as the classic card's edit does. False when it is gone. */
+function replaceCustomSpell(next: CustomSpell): boolean {
+  const store = useCharacterStore.getState();
+  const doc = store.character;
+  // `setCharacter` does not check the read-only flag, so the write does.
+  if (!doc || store.readonly) return false;
+  const idx = doc.character.spells.findIndex(
+    (row) => "custom" in row && row.instanceId === next.instanceId
+  );
+  if (idx < 0) return false;
+  const spells = [...doc.character.spells];
+  spells[idx] = next;
+  const character = { ...doc.character, spells };
+  store.setCharacter({ ...doc, character });
+  useLibraryStore.getState().syncFromCharacter(character, "spell", next.instanceId);
+  return true;
+}
+
+/** The Play screen's edit of a homebrew spell (#1610), with the 5 s undo, which puts
+ *  the spell as it was back on the sheet and in the library. */
+export function editCustomSpellUndoable(
+  before: CustomSpell,
+  after: CustomSpell,
+  message: string
+): void {
+  if (after === before) return;
+  registerUndoableToast(
+    { message },
+    () => (replaceCustomSpell(after) ? () => void replaceCustomSpell(before) : null),
+    { turnScoped: false }
+  );
+}

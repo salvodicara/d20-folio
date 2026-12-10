@@ -16,6 +16,7 @@ import {
   type ReviveOffer,
 } from "@/domains/play/play-companions-view";
 import { pickSummonForm } from "@/domains/play/forms-defenses-view";
+import { CompanionVitals } from "@/domains/play/ui/PlayCompanionHp";
 import { useCombatStatusStore } from "@/features/campaigns/global-combat-context";
 import { isDead } from "@/features/character/center/target-step";
 import { useDamageTrayStore } from "@/features/character/center/damage-tray-store";
@@ -104,13 +105,8 @@ export function PlayCompanions({ doc, locale }: { doc: CharacterDoc; locale: Loc
         <section key={c.key} className="f-act-group" data-group="companions">
           <h3 className="f-act-gh">
             {c.name}
-            <span className="f-gh-slots">
-              {t("play.companions.vitals", {
-                current: c.hp.current,
-                max: c.hp.max,
-                ac: c.ac,
-              })}
-            </span>
+            {/* a tap on the vitals: damage, healing, and a group's count (#1614) */}
+            <CompanionVitals companion={c} readonly={readonly} />
           </h3>
           {c.forms && <CompanionForms forms={c.forms} readonly={readonly} />}
           {c.fallen && !c.revive && (
