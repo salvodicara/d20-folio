@@ -202,6 +202,13 @@ export interface ComponentWaiverClauseRule {
   scope: SpellScope;
 }
 
+/** A spell the character always has prepared (its gates are applied before compiling). */
+export interface AlwaysPreparedClauseRule {
+  op: "clause";
+  target: "spell:always-prepared";
+  spellId: string;
+}
+
 /** The source lets the character cast in this form, within the grant's limits. */
 export interface FormCastingClauseRule {
   op: "clause";
@@ -324,6 +331,7 @@ export type RollClauseRule =
   | SpellDamageTypeClauseRule
   | SpellDamageOutcomeClauseRule
   | ComponentWaiverClauseRule
+  | AlwaysPreparedClauseRule
   | FormCastingClauseRule
   | ZeroHpFloorClauseRule
   | AcFormulaClauseRule
@@ -374,6 +382,7 @@ type RollGrant = GrantOf<
   | "spell-damage-type-override"
   | "spell-damage-outcome"
   | "component-waiver"
+  | "always-prepared-spell"
   | "form-casting"
   | "zero-hp-floor"
   | "ac-formula"
@@ -567,6 +576,8 @@ export function compileRollGrant(
           scope: grant.scope ?? "all",
         },
       ];
+    case "always-prepared-spell":
+      return [{ op: "clause", target: "spell:always-prepared", spellId: grant.spellId }];
     case "form-casting":
       return [
         {
@@ -835,6 +846,8 @@ export interface RollRows<Text> extends WeaponRows {
   spellDamageTypeOverrides: Fields<SpellDamageTypeClauseRule>[];
   spellDamageOutcomes: Fields<SpellDamageOutcomeClauseRule>[];
   componentWaivers: Fields<ComponentWaiverClauseRule>[];
+  /** The always-prepared spells, each once, in the order they first appear. */
+  alwaysPrepared: string[];
   /** One row per source: the form it lets the character cast in. */
   formCasting: FormCastingRow[];
   /** One row per lit toggle: a floor outside a toggle gives no row. */
@@ -902,6 +915,7 @@ export function rollRows<Text>(
     spellDamageTypeOverrides: [],
     spellDamageOutcomes: [],
     componentWaivers: [],
+    alwaysPrepared: [],
     formCasting: [],
     zeroHpFloors: [],
     acFormulas: [],
@@ -939,6 +953,11 @@ export function rollRows<Text>(
       const floor = fieldsOf(clause as HitDieFloorClauseRule);
       if (!rows.hitDieFloor || floor.floorTo > rows.hitDieFloor.floorTo)
         rows.hitDieFloor = floor;
+      return;
+    }
+    if (key === "spell:always-prepared") {
+      const { spellId } = clause as AlwaysPreparedClauseRule;
+      if (!rows.alwaysPrepared.includes(spellId)) rows.alwaysPrepared.push(spellId);
       return;
     }
     if (key in SPELL_ROWS) {

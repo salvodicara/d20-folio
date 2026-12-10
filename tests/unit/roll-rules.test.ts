@@ -209,6 +209,23 @@ describe("roll rules: a clause never makes a source count for same-effect stacki
 });
 
 describe("roll rules: rerolls, floors and dice on a roll compile to roll clauses", () => {
+  it("an always-prepared spell is a clause on the spell list, each spell once", () => {
+    expect(compileGrant({ type: "always-prepared-spell", spellId: "bless" })).toEqual([
+      { op: "clause", target: "spell:always-prepared", spellId: "bless" },
+    ]);
+    const out = evaluateGrants([
+      source("domain", [
+        { type: "always-prepared-spell", spellId: "bless" },
+        { type: "always-prepared-spell", spellId: "cure-wounds" },
+      ]),
+      source("feat", [
+        { type: "always-prepared-spell", spellId: "bless", minLevel: 1 },
+        { type: "always-prepared-spell", spellId: "aid" },
+      ]),
+    ]);
+    expect(out.alwaysPrepared).toEqual(["bless", "cure-wounds", "aid"]);
+  });
+
   it("a face-triggered reroll is a clause on every d20 roll", () => {
     expect(compileGrant({ type: "d20-reroll", faces: [1] })).toEqual([
       { op: "clause", target: "roll:d20:reroll", faces: [1] },
