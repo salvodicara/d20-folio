@@ -1,0 +1,129 @@
+# Restructure — the code under the rebuild
+
+Measured on `main` at 2a7879bae (2026-12-10). Line counts are raw source lines, tests excluded.
+"Over the limit" counts come from the quality ratchet baseline (`scripts/quality/baseline/`),
+which counts lines without blanks or comments. The ratchet already fails any PR that adds an
+entry or makes one worse.
+
+## 1. Today
+
+| Limit (CI-enforced)           | Over the limit            | Where most of them are                            |
+| ----------------------------- | ------------------------- | ------------------------------------------------- |
+| Function longer than 60 lines | **737**                   | `src/lib` 237, classic UI 275, new UI screens 141 |
+| Complexity above 15           | **558**                   | `src/lib` 317, classic UI 123, new UI screens 46  |
+| File longer than 400 lines    | **128**                   | `src/lib` 62, classic UI 33, new UI screens 13    |
+| Copied blocks (≥ 70 tokens)   | **156** in 109 file pairs | 104 between files that survive                    |
+| Unused exports                | **273** in 65 files       | 191 in files that survive                         |
+
+The 10 worst files:
+
+| File                                                    | Lines | Longest function | Worst complexity | Fate                        |
+| ------------------------------------------------------- | ----- | ---------------- | ---------------- | --------------------------- |
+| `src/lib/smart-tracker.ts`                              | 6,861 | 728              | 247              | Split; numbers move to data |
+| `src/lib/mechanics-world.ts`                            | 5,417 | 576              | 109              | Deleted by the engine work  |
+| `src/features/character/center/TurnEconomyProvider.tsx` | 3,223 | 2,943            | 41               | Logic moves, screen rebuilt |
+| `src/lib/mechanics-operation.ts`                        | 3,186 | 277              | 61               | Deleted by the engine work  |
+| `src/stores/characterStore.ts`                          | 3,138 | 2,196            | 29               | Split by action family      |
+| `src/lib/grant-schema.ts`                               | 2,671 | —                | —                | Split by Grant family       |
+| `src/lib/mechanics-program.ts`                          | 2,591 | 277              | 86               | Deleted by the engine work  |
+| `src/lib/mechanics-compiler.ts`                         | 2,496 | 1,425            | 231              | Deleted by the engine work  |
+| `src/lib/grants.ts`                                     | 2,468 | 1,201            | 352              | Split after the engine work |
+| `src/features/campaigns/party-encounter.tsx`            | 2,348 | 381              | 42               | Deleted with the classic UI |
+
+**Tests:** PR CI runs 29,145 unit tests in 1,646 files over two shards, which take 4.6 and 5.2
+minutes (run 48532826121). The fast lane went from 136 s to 47 s locally this week (#1656).
+Behind the PR checks, Verify adds 139 end-to-end specs, 229 private-pack unit files and 16
+security-rules files.
+
+**CI wall time:** the longest job is 8–9 minutes. Whole runs took 13, 25 and 29 minutes on
+2026-12-10 (#1661, #1667, #1663). The difference is the wait for a runner, up to 22 minutes when
+several sessions push at once. A docs-only run takes 8.7 minutes end to end (#1673).
+
+**Docs:** the public repo has 85 Markdown files and 17,435 lines (78 in `docs/`, 7 at the root).
+The private content repo has 9 docs and 295 KB of text, plus its changesets. Five docs PRs in the
+queue (3 open, 2 waiting for a slot) remove about 2,800 lines more.
+
+## 2. What survives the rebuild, and what dies
+
+The rule: **clean only code that outlives the rebuild.** Polishing a screen the rebuild deletes
+is wasted work, and so is splitting a `mechanics-*` file the engine work deletes.
+
+| Bucket                                                | Lines   | Over limit (fn / cx / file) | Fate                                                                         |
+| ----------------------------------------------------- | ------- | --------------------------- | ---------------------------------------------------------------------------- |
+| Engine and rules (`src/lib` minus `mechanics-*`)      | 122,545 | 177 / 240 / 50              | **Kept, cleaned now**                                                        |
+| Catalogues (`src/data`)                               | 47,439  | 0 / 10 / 0                  | Kept, one schema per catalogue                                               |
+| Domain logic (`src/domains/*/*.ts`)                   | 14,026  | 17 / 19 / 4                 | Kept, cleaned now                                                            |
+| Types and stores (`src/types`, `src/stores`)          | 14,945  | 10 / 5 / 5                  | Kept, stores split                                                           |
+| Shell, hooks, i18n, platform, `src/ui`                | 10,956  | 29 / 7 / 2                  | Kept                                                                         |
+| Cloud Functions and scripts                           | —       | 25 / 25 / 8                 | Kept, cleaned now                                                            |
+| Classic code the new UI also reaches                  | 41,645  | 91 / 48 / 11                | **Logic (25,470 lines) moves into domains; components (16,175) are rebuilt** |
+| Legacy rules kernel (`src/lib/mechanics-*`, 27 files) | 23,596  | 60 / 77 / 12                | **Deleted** as the engine work migrates its kinds                            |
+| Current new-UI screens (`src/domains/*/ui`)           | 29,609  | 141 / 46 / 13               | **Rewritten** in the chosen style; not polished now                          |
+| Classic UI only (`src/features`, `src/components`)    | 59,772  | 187 / 81 / 23               | **Deleted** after the switch                                                 |
+
+So **258 long functions, 306 complex functions and 69 long files** are in code that survives.
+That is the cleanup to do now. The other 479, 252 and 59 disappear with the rebuild, the engine
+work or the switch.
+
+The classic UI is not yet independent: **the new UI imports classic files 262 times**, mostly
+campaign logic (128) and character logic (76). These imports must move into the domains before
+the classic UI can be deleted. Tests follow the same split: 36 test files test only
+classic-only code and die with it. Another 194 test files touch that code and shrink, and the 11
+parity tests go when the twins merge.
+
+## 3. Order of attack
+
+Measured pace, from one session on 2026-12-10: **16 PRs opened in 11 hours (1.45 per hour)**,
+with a median of about 170 changed lines for a code PR (the range was 35 to 544). 8 merged in that time, with a **median of 4 hours
+from opening to merge**. The merge queue is the bottleneck, not the writing: each merge re-runs CI
+on the updated branch. Estimates below count PRs and divide by that pace. Batch sizes are the
+plan's choice, not a measurement.
+
+| #   | Workstream                                                                                                                | Needs                  | Done when                                                                                                                                                                     | PRs                                                                    | Elapsed                             |
+| --- | ------------------------------------------------------------------------------------------------------------------------- | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | ----------------------------------- |
+| 1   | **Foundations**: CI gate, ratchet, faster tests, short docs                                                               | —                      | 8 merged; the 10 in the queue merged                                                                                                                                          | 0 new                                                                  | queue only                          |
+| 2   | **Layer rule and moves**: classic logic the new UI reads moves into `src/domains`                                         | 1                      | 0 imports from `src/domains` or `src/ui` into `src/features` or `src/components` (today 262), enforced by a guard                                                             | 6 (one per area)                                                       | about 1 day                         |
+| 3   | **Engine M1–M2** (after the engine handover)                                                                              | 1                      | the compiler-coverage guard lists 0 kinds (today 54: 23 activities, 12 choices, 7 rules, 7 resources, 5 statuses); 0 `mechanics-*` files                                      | about 54 (1 kind per PR, as #1624 and #1647) plus 6 deletions          | 2–3 weeks at the engine lane's pace |
+| 4   | **Data catalogue**: the 8 steps of audit section 11                                                                       | 3 for steps 6–7        | one schema and README per catalogue; 0 hand-kept coverage matrices; a naming lint                                                                                             | 8–10                                                                   | 2–3 days                            |
+| 5   | **Surviving-code cleanup**: group `src/lib` into folders; split the hot-spot files; clean domain logic, stores, functions | 3 for the engine files | 0 functions over 60 lines and 0 complexity over 15 in `src/lib`, `src/stores`, `src/types`, `src/domains/*/*.ts` (today 204 and 264)                                          | about 30 (1 hot-spot file per PR, about 10 functions per PR elsewhere) | 1–2 weeks                           |
+| 6   | **Rebuild** (Style track): new screens in the chosen system                                                               | 2                      | every new screen file is under every limit from its first PR (the ratchet refuses new entries)                                                                                | Style track's plan                                                     | —                                   |
+| 7   | **Switch and delete** (owner-gated)                                                                                       | 6                      | `src/features` and `src/components` no longer exist; about 76,000 lines are gone (59,772 classic-only plus 16,175 lines of classic components) and so are the 11 parity tests | about 8 deletion PRs                                                   | 2 days after the owner's yes        |
+
+Workstreams 2, 4 and 5 run in parallel with the rebuild, because none of them touches a screen.
+Workstream 3 waits for the engine handover. Its open items fold in here when the handover document
+lands (`docs/architecture/2026-12-engine-handover.md`, not yet on `main`).
+
+## 4. Risks and rollback
+
+| Risk                                                                         | Guard today                                                                                                                                                                           | Rollback                                                                                                                                                                               |
+| ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Live sheets change value** (engine work or a split moves a derived number) | The derived-digest harness and the coordinator's live-digest check before every engine merge                                                                                          | Revert the PR; stored data is untouched, because derived values are never stored                                                                                                       |
+| **The stored shape changes** (`CHARACTER_SCHEMA` = 3)                        | Moves and splits never touch the codec. Stored ids change only through the coordinator and the `live-data-migration` ladder: snapshot, dry run, owner's yes, idempotent apply, verify | The snapshot taken before the apply                                                                                                                                                    |
+| **The new-UI switch**                                                        | Players opt in today (`users/{uid}.newUi`); `?ui=classic` always shows the classic UI for one page load                                                                               | Until the classic UI is deleted, the switch is reversed per player or for everyone with one deploy. Delete the classic UI only after one full session on the new UI with no regression |
+| **Deploy timing**                                                            | Weekly deploys of engine and bug fixes; the new UI stays off on the live site until it is complete                                                                                    | Hosting keeps the previous release: one rollback command                                                                                                                               |
+| **Trust in the tests**                                                       | 29,145 tests; behaviour changes are test-first; every guard is proven by a planted break; the fast lane now runs in any order (#1660)                                                 | A test that moves with its code is run before and after the move, and the counts must match; merged files keep every assertion (#1661: 40 tests before and after)                      |
+
+## 5. The end state an intern sees
+
+```
+src/
+  app/        shell, routes, providers — no rules
+  ui/         design-system components and tokens (the chosen style)
+  domains/    one folder per area: play, combat, campaign, creation, leveling, chronicle, …
+    <area>/   logic (*.ts, plain functions with tests) and ui/ (screens that only render)
+  engine/     the rules: grants, compiler, runtime pieces (Rule, Activity, Status, Resource, Choice)
+  data/       SRD catalogues, one schema and README each
+  codecs/     stored shape ⇄ runtime (the only code that knows CHARACTER_SCHEMA)
+  io/         Firebase, files, PDF — the edges
+  stores/     thin Zustand stores, one per concern
+  types/      shared types
+```
+
+The import direction is checked by a guard: `ui` → `domains` → `engine` → `data`, and nothing
+in `engine`, `data` or `types` imports a store (that guard is already on, #1663). Every file stays
+under 400 lines and every function under 60 lines and complexity 15, with no baseline entries
+left.
+
+Archify diagrams, linked from the README: the module map, how a rule becomes a number, what
+happens when a player acts (#1657), the core API and the rules model. After the switch, two
+more: the save path (device → Firestore → other players) and the CI and deploy pipeline.
