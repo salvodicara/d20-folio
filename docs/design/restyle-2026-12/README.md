@@ -50,6 +50,11 @@ To view them, serve the repo root (`python3 -m http.server 5320`) and open
 (`?lang=en` for English). The boards are rebuilt by [scripts/boards.sh](scripts/boards.sh) from
 the captures.
 
+## After the pick
+
+[rollout-prep.md](rollout-prep.md): the art style spec per direction and the shared components the
+rollout starts from.
+
 ## Not built yet (new engine work, shared by every direction)
 
 - the «Cosa tiro?» intent index (words → skill); the prototypes hard-code three phrases;
