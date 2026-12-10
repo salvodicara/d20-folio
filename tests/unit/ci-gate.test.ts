@@ -63,6 +63,12 @@ describe("the docs-only fast path", () => {
     ).not.toContain("docs_only");
   });
 
+  it("runs the pack-name guard with the partition guards, on every pull request", () => {
+    expect(
+      steps("build").get("Partition guards (against the pack's private list)")
+    ).toContain("tests/unit/pack-name-leak.guard.test.ts");
+  });
+
   it("skips the heavy steps only through the change scope", () => {
     for (const [job, name] of [
       ["static", "Typecheck"],
