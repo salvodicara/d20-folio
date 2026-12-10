@@ -170,6 +170,34 @@
       },
       "sheet": "82a9d62663bb420f"
     },
+    "users/fixtures/characters/fighter-5-homebrew-attacks": {
+      "sections": {
+        "abilities": "45356a38b546eda9",
+        "ac": "39dc5980367c0314",
+        "actions": "ddf0770912aff76d",
+        "attacks": "1c9efd452a63a264",
+        "breakdowns": "1ffb5e81b731670d",
+        "conditions": "6100b09776534a00",
+        "defenses": "8f700b1086fa73d3",
+        "grants": "3ca617992e3bd843",
+        "hp": "80cf04ab2edab57b",
+        "initiative": "a6810f94bd22d497",
+        "languages": "9ee12b34bcf7cf0f",
+        "level": "3dba933aefc728c4",
+        "other": "44136fa355b3678a",
+        "passives": "83429d27b81ab061",
+        "proficiencies": "c7c1196c17cc0dfd",
+        "resources": "467023682e11bc73",
+        "rolls": "b63b9ac077873880",
+        "saves": "b31c2412d052416a",
+        "senses": "7c2fb77c40db3bd5",
+        "skills": "c305fbb299d3b2a4",
+        "speed": "3910935e5dbc7cf3",
+        "spellcasting": "e785468329fb4d21",
+        "spells": "24cacacb705f3f05"
+      },
+      "sheet": "fad8cf193d121298"
+    },
     "users/fixtures/characters/monk-3-unarmored": {
       "sections": {
         "abilities": "ed00d85d071f3371",

@@ -1,8 +1,9 @@
 #!/bin/sh
-# Builds the labelled comparison boards (today · A · B · C) from the prototype shots.
-# Usage: boards.sh <shots-dir> <baseline-dir> <out-dir>. Needs ImageMagick 7 (`magick`).
+# Builds the two boards outside the five moments: the character list (today · A · B · C) and C
+# before -> after the principles pass. The moment boards come from moment-boards.sh.
+# Usage: boards.sh <shots-dir> <baseline-dir> <before-shots-dir> <out-dir>. Needs ImageMagick 7.
 set -eu
-S="$1"; B="$2"; O="$3"; mkdir -p "$O"
+S="$1"; B="$2"; BF="$3"; O="$4"; mkdir -p "$O"
 FONT=/System/Library/Fonts/Supplemental/Arial\ Bold.ttf
 T=$(mktemp -d)
 
@@ -17,23 +18,11 @@ row() { # out, then pairs of (file label)
   magick $files -background '#111' -splice 24x0 +append -splice 0x24 "$out"
 }
 W=390
-row "$O/board-play-phone.png" "$B/combat-phone.png" "Oggi" "$S/a-diretta/play-phone.png" "A · Diretta" "$S/b-mano/play-phone.png" "B · Mano" "$S/c-guida/play-phone.png" "C · Guida"
-row "$O/board-explain-phone.png" "$S/a-diretta/play-phone-explain.png" "A · spiegazione" "$S/b-mano/play-phone-explain.png" "B · carta girata" "$S/c-guida/play-phone-explain.png" "C · nota"
-row "$O/board-mynumber-phone.png" "$S/a-diretta/mynumber-phone.png" "A · il mio numero" "$S/b-mano/mynumber-phone.png" "B · il mio numero" "$S/c-guida/mynumber-phone.png" "C · il mio numero"
-row "$O/board-check-phone.png" "$S/a-diretta/check-phone.png" "A · Cosa tiro?" "$S/b-mano/check-phone.png" "B · Cosa tiro?" "$S/c-guida/check-phone.png" "C · Cosa tiro?"
 row "$O/board-roster-phone.png" "$B/roster-phone.png" "Oggi" "$S/a-diretta/roster-phone.png" "A · Diretta" "$S/b-mano/roster-phone.png" "B · Mano" "$S/c-guida/roster-phone.png" "C · Guida"
+row "$O/board-before-after-phone.png" "$BF/c-guida/play-phone.png" "C · prima" "$S/c-guida/m-turn-new-phone.png" "C · dopo"
 W=960
-row "$T/d1.png" "$B/combat-desktop.png" "Oggi" "$S/a-diretta/play-desktop.png" "A · Diretta"
-row "$T/d2.png" "$S/b-mano/play-desktop.png" "B · Mano" "$S/c-guida/play-desktop.png" "C · Guida"
-magick "$T/d1.png" "$T/d2.png" -append "$O/board-play-desktop.png"
 row "$T/r1.png" "$B/roster-full-desktop.png" "Oggi" "$S/a-diretta/roster-desktop.png" "A · Diretta"
 row "$T/r2.png" "$S/b-mano/roster-desktop.png" "B · Mano" "$S/c-guida/roster-desktop.png" "C · Guida"
 magick "$T/r1.png" "$T/r2.png" -append "$O/board-roster-desktop.png"
-W=800
-for t in mynumber check explain; do
-  f="$t-desktop"; [ "$t" = explain ] && f="play-desktop-explain"
-  row "$O/board-$t-desktop.png" "$S/a-diretta/$f.png" "A · $t" "$S/b-mano/$f.png" "B · $t" "$S/c-guida/$f.png" "C · $t"
-done
-W=390 # the second phone frame per direction: what makes its interaction model different
-row "$O/board-model-phone.png" "$S/a-diretta/diary-phone.png" "A · il diario della sessione" "$S/b-mano/list-phone.png" "B · la mano come elenco" "$S/c-guida/play-phone-explore.png" "C · fuori combattimento"
+row "$O/board-before-after-desktop.png" "$BF/c-guida/play-desktop.png" "C · prima" "$S/c-guida/m-turn-new-desktop.png" "C · dopo"
 rm -rf "$T"; ls "$O"

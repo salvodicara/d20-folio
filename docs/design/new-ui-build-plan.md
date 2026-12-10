@@ -81,7 +81,7 @@ in the same PR; a store change goes through the engine session.
 2. **Chronicle kept verbatim:** every stored session log and combat chronicle entry reads and
    shows as before in the new Diario; nothing is rewritten. A test renders real exported logs.
 3. **Held writers:** the readers ship now; each writer turns on in a later release, once v0.25.0
-   clients are gone (list in `docs/release/v0.26.0-draft.md`: `homebrewId`, `magicJar`,
+   clients are gone (from the v0.26.0 release notes: `homebrewId`, `magicJar`,
    `provisions`, `burning`, multi-language homebrew text, encounter `summons`).
 4. **Preview channel:** a Firebase Hosting preview channel tested with copies of real characters.
    Copying real data is a live-data step, so it needs the owner's yes and stays in the private
