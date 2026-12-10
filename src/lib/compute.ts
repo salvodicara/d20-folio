@@ -24,8 +24,8 @@ import { appendAbilityModToDice } from "@/lib/utils";
 // SRD deps; re-exported below so `from "@/lib/compute"` keeps resolving — one source.
 import { abilityModifier } from "@/lib/ability";
 import { attunementSatisfied } from "@/lib/attunement";
+import { acBasePart, acShieldPart } from "@/lib/ac-breakdown-parts";
 import {
-  type BreakdownWhy,
   type RawBreakdownPart,
   breakdownTotal,
   termPart,
@@ -579,32 +579,15 @@ export function computeACDetailed(
   // Compose the WINNING normal-branch parts. base + DEX (capped note when
   // reduced) + any UD formula abilities + shield + item bonuses + feature flat +
   // ability-mod extra. Each is a labelled part; their sum IS `normalAC`.
-  // An Unarmored-Defense-style formula won: the base is NOT the bare 10 and it only
-  // holds while you wear no armor — say so (the ability rows below already list
-  // which modifiers ride it).
-  const baseWhy: BreakdownWhy | undefined =
-    formulaAbilities.length > 0
-      ? {
-          term: formulaNoShield
-            ? "breakdown.why.unarmoredDefenseNoShield"
-            : "breakdown.why.unarmoredDefense",
-          params: { base: baseValue },
-          ...(formulaRule ? { rule: { loc: formulaRule } } : {}),
-        }
-      : undefined;
   const parts: RawBreakdownPart[] = [
-    // F7 — label the base by whether the WINNING base actually came from worn
-    // armor. A worn armor whose effective AC loses to 10 + high DEX leaves the
-    // 10 default winning, so it reads "Base 10", not "Armor 10". The armor worn is
-    // named («Leather Armor 11»), as D&D Beyond's breakdown does (#1634).
-    baseFromArmor && armorRule
-      ? locPart(armorRule, baseValue, undefined, baseWhy)
-      : termPart(
-          baseFromArmor ? "equipment.armor" : "breakdown.base",
-          baseValue,
-          undefined,
-          baseWhy
-        ),
+    acBasePart({
+      value: baseValue,
+      fromArmor: baseFromArmor,
+      armorName: armorRule,
+      formulaAbilities,
+      formulaRule,
+      formulaNoShield,
+    }),
   ];
   // Show DEX whenever it contributes, or as the explicit +0 in the bare
   // "10 + DEX" default (a 0-DEX commoner still reads "10 base · +0 DEX"). A
@@ -631,12 +614,7 @@ export function computeACDetailed(
   for (const ability of formulaAbilities) {
     parts.push(abilityPart(ability, abilityModifier(abilityScores[ability])));
   }
-  if (shieldBonus > 0)
-    parts.push(
-      shieldName
-        ? locPart(shieldName, shieldBonus)
-        : termPart("equipment.shield", shieldBonus)
-    );
+  if (shieldBonus > 0) parts.push(acShieldPart(shieldBonus, shieldName));
   if (itemBonuses !== 0) parts.push(termPart("breakdown.ac.magic", itemBonuses));
   if (featureFlatBonus !== 0)
     parts.push(termPart("breakdown.featureBonus", featureFlatBonus));
