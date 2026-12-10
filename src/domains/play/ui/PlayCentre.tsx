@@ -48,7 +48,10 @@ import {
   playActionsView,
   type ActionFilter,
   type PlayActionRow,
+  type PlayContext,
 } from "@/domains/play/play-actions-view";
+import { attackRollWords } from "@/lib/views/attack-roll-state";
+import { useConditionEncounter } from "@/features/character/condition-encounter";
 import { helpView, type HelpView } from "@/domains/play/help-view";
 import {
   featureArtId,
@@ -205,6 +208,18 @@ function usePlayTurn(doc: CharacterDoc): ActionTurnState {
   );
 }
 
+/** The fight around the sheet, as the action rows' roll states read it: the round,
+ *  the next-attack Advantage, and who is in sight (a Frightened source). */
+function usePlayContext(doc: CharacterDoc): PlayContext {
+  const { round } = useTurnState();
+  const nextAttackAdvantage = useCombatStore((s) => s.nextAttackAdvantage);
+  const encounter = useConditionEncounter(doc.id);
+  return useMemo(
+    () => ({ round, nextAttackAdvantage, ...(encounter ? { encounter } : {}) }),
+    [round, nextAttackAdvantage, encounter]
+  );
+}
+
 export type CentreTab = "actions" | "spells" | "inventory" | "features" | "bio" | "notes";
 
 export function PlayCentre({
@@ -230,7 +245,8 @@ export function PlayCentre({
   const tab = drivenTab ?? ownTab;
   const setTab = onTab ?? setOwnTab;
   const turn = usePlayTurn(doc);
-  const spells = playSpellsView(doc, locale, turn);
+  const context = usePlayContext(doc);
+  const spells = playSpellsView(doc, locale, turn, context);
   const readonly = useSheetReadonly();
   // A tab lands with its content: Spells for a character with spells, and for its
   // owner always (a feat or an item can give a Fighter a spell: added there).
@@ -320,7 +336,8 @@ function ActionsPane({
   const [commonOpen, setCommonOpen] = useState(false);
   const readonly = useSheetReadonly();
   const togglePin = useCharacterStore((st) => st.togglePinnedAction);
-  const actions = playActionsView(doc, locale, turn);
+  const context = usePlayContext(doc);
+  const actions = playActionsView(doc, locale, turn, "combat", context);
   // #1474: the whole list leads with the character's own actions; the ones every
   // creature has (Dash, Disengage…) close it in one «Azioni comuni» row (D&D Beyond's
   // «Actions in Combat» line). The opportunity attack stays a reaction. A pinned row
@@ -1183,6 +1200,9 @@ function ActionLine({
     }
     executeAction(row.action, { ritual: true });
   };
+  // The engine's netted Advantage / Disadvantage on this attack (D&D Beyond's ADV/DIS
+  // beside the roll), the words the classic card says.
+  const rollWords = row.attackRoll ? attackRollWords(row.attackRoll, t) : [];
   const sub = [
     // On the Spells tab the level is the group's header: not said again per row.
     spell
@@ -1253,6 +1273,7 @@ function ActionLine({
           )}
         </div>
         {sub.length > 0 && <div className="f-row-s">{sub.join(" · ")}</div>}
+        {rollWords.length > 0 && <div className="f-row-s">{rollWords.join(" · ")}</div>}
         {/* the phone reads the numbers under the name (D&D Beyond's phone row) */}
         {(hit || effect) && (
           <div className="f-row-s f-act-m">

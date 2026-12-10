@@ -3,7 +3,8 @@
  * filed under D&D Beyond's groups (Azioni · Azioni bonus · Reazioni · Altro), with what
  * a row shows at a glance (range, to-hit or save DC, effect, the uses left) and the
  * filter chips' counts. Rows read the engine's own facts (`actionRowFacts`): a
- * condition that blocks a slot marks its rows blocked.
+ * condition that blocks a slot marks its rows blocked, and an attack row carries the
+ * netted Advantage / Disadvantage the classic cards show (`attack-roll-state`).
  */
 import type { SpellSchool } from "@/data/types";
 import { effectiveConditions } from "@/lib/aggregate-character";
@@ -26,6 +27,12 @@ import {
   type ActionCta,
   type ActionTurnState,
 } from "@/lib/views/action-cta-view";
+import {
+  attackerSituations,
+  attackRollForCard,
+  characterAttackChips,
+} from "@/lib/views/attack-roll-state";
+import type { AttackRollView } from "@/lib/views/sheet-view";
 import { matchesSearch } from "@/lib/search";
 import { attacksPerActionForCharacter } from "@/lib/smart-tracker";
 import type { CharacterDoc } from "@/types/character";
@@ -66,6 +73,9 @@ export interface PlayActionRow {
   damageType?: string;
   healing?: string;
   uses?: { current: number; total: number };
+  /** The netted Advantage / Disadvantage on this row's attack roll; only on a row
+   *  with an attack roll. */
+  attackRoll?: AttackRollView;
   attack: boolean;
   limited: boolean;
   blocked: boolean;
@@ -88,17 +98,26 @@ export interface PlayActionsView {
 
 const ORDER: readonly ActionGroup[] = ["actions", "bonus", "reactions", "other"];
 
+/** The fight around the sheet: what a condition's facts and an attack's roll read. */
+export interface PlayContext {
+  /** The fight, so a Frightened source's sight can be derived. */
+  encounter?: ConditionEncounter;
+  /** The combat round (a first-round Advantage counts only in round 1). */
+  round?: number;
+  /** The turn holds «your next attack has Advantage». */
+  nextAttackAdvantage?: boolean;
+}
+
 export function playActionsView(
   doc: CharacterDoc,
   locale: Locale,
   turn: ActionTurnState = FRESH_TURN,
   /** "spellbook" keeps the spells that aren't prepared too (the Spells tab). */
   scope: "combat" | "spellbook" = "combat",
-  /** The fight around the sheet, so a Frightened source's sight can be derived. */
-  encounter?: ConditionEncounter
+  context: PlayContext = {}
 ): PlayActionsView {
   const conditions = effectiveConditions(doc);
-  const conditionFacts = conditionFactsFor(doc, encounter);
+  const conditionFacts = conditionFactsFor(doc, context.encounter);
   const effects = resolveConditionEffects(conditions, conditionFacts);
   const blocked = effects.blockedSlots;
   const all = sortActions(localizeActions(doc, locale, scope));
@@ -110,9 +129,16 @@ export function playActionsView(
   // Two-Weapon Fighting: an off-hand attack is not offered (nor counted) yet.
   const actions = all.filter((a) => !ctas.get(a.id)?.hidden);
   const facts = actions.map((a) => actionRowFacts(doc, a, blocked, effects.speedZero));
+  const attackChips = characterAttackChips(doc, {
+    conditionFacts,
+    ...(context.round !== undefined ? { round: context.round } : {}),
+    ...(context.nextAttackAdvantage ? { nextAttackAdvantage: true } : {}),
+  });
+  const attacker = attackerSituations(doc);
   const rows = actions.map((a, i): { group: ActionGroup; row: PlayActionRow } => {
     const f = facts[i] ?? actionRowFacts(doc, a, blocked, effects.speedZero);
     const s = a.summary;
+    const attackBonus = a.weaponFacts?.attackBonus ?? s.attackBonus;
     // actionCtaView keys every action it was given.
     const cta = ctas.get(a.id);
     if (!cta) throw new Error(`no button state for action ${a.id}`);
@@ -126,7 +152,10 @@ export function playActionsView(
       concentration: a.concentration,
       ritual: f.ritual,
       range: a.weaponFacts?.range ?? s.range,
-      attackBonus: a.weaponFacts?.attackBonus ?? s.attackBonus,
+      attackBonus,
+      ...(attackBonus !== undefined
+        ? { attackRoll: attackRollForCard(attackChips, attacker, a) }
+        : {}),
       saveDc: f.saveDc?.total ?? s.saveDC,
       saveAbility: s.saveAbility,
       ...(s.saveAbilities ? { saveAbilities: s.saveAbilities } : {}),
