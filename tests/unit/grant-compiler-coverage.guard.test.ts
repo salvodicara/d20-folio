@@ -1,10 +1,11 @@
 /**
- * Guard: every Grant kind reaches the one Grant compiler (`compileGrant`).
+ * Guard: every Grant kind reaches the one Grant compiler.
  *
  * The kinds come from the Grant schema itself (`GRANT_SCHEMA.variants`), never from a
  * hand-kept list, so a new kind is seen the moment it is added to the schema. A kind
- * is "compiled" when `compileGrant` has a case for it (only its `default` returns
- * `null`).
+ * is "compiled" when `compileGrant` has a case for it (a Rule), or when
+ * `compileActivity` has one (an Activity, ADR-0010 M2). Only their `default` returns
+ * `null`, and no kind compiles both ways.
  *
  * `NOT_COMPILED_YET` lists the kinds that still go through bespoke readers today, each
  * with its ADR-0010 piece and a reason.
@@ -18,6 +19,7 @@ import { describe, expect, it } from "vitest";
 
 import { GRANT_SCHEMA, type Grant } from "@/lib/grant-schema";
 import { compileGrant } from "@/lib/rules";
+import { compileActivity } from "@/lib/rules/attack-activities";
 
 type GrantKind = Grant["type"];
 
@@ -172,7 +174,6 @@ const NOT_COMPILED_YET = {
     "rule",
     "context: the picked weapon and the cast level of its lit state",
   ],
-  "weapon-bonus-attack": ["activity", "an extra Bonus Action weapon attack row"],
   "while-active": [
     "status",
     "a toggled state; its inner grants apply only while it is lit",
@@ -181,10 +182,44 @@ const NOT_COMPILED_YET = {
 
 const SCHEMA_KINDS = Object.keys(GRANT_SCHEMA.variants) as GrantKind[];
 
+/**
+ * Every Activity kind (ADR-0010, M2), whether it still waits in `NOT_COMPILED_YET` or
+ * already compiles in `compileActivity`. Fixed here so a kind keeps its piece once it
+ * leaves the list: an Activity kind may never compile to Rules instead.
+ */
+const ACTIVITY_KINDS: readonly GrantKind[] = [
+  "action-outcome-rider",
+  "at-will-cast-spell",
+  "at-zero-hp-interrupt",
+  "cunning-strike-option",
+  "damage-retaliation",
+  "damage-rider",
+  "extra-action",
+  "form-attack",
+  "free-cast-from-list",
+  "free-cast-spell",
+  "granted-action",
+  "incoming-damage-scale",
+  "manifested-weapon",
+  "on-crit-movement-rider",
+  "pact-weapon",
+  "pact-weapon-rider",
+  "permanent-ability-increase",
+  "regen-at-turn-start",
+  "replace-attack-with-cast",
+  "temp-hp",
+  "trigger",
+  "weapon-attack-cantrip",
+  "weapon-bonus-attack",
+];
+
 /** A bare stub of the kind: enough to reach its `case`, since only `default` is null. */
-function hasCompilerCase(kind: GrantKind): boolean {
-  return compileGrant({ type: kind } as unknown as Grant) !== null;
-}
+const stubOf = (kind: GrantKind): Grant => ({ type: kind }) as unknown as Grant;
+const compilesToRules = (kind: GrantKind): boolean => compileGrant(stubOf(kind)) !== null;
+const compilesToActivity = (kind: GrantKind): boolean =>
+  compileActivity(stubOf(kind)) !== null;
+const hasCompilerCase = (kind: GrantKind): boolean =>
+  compilesToRules(kind) || compilesToActivity(kind);
 
 describe("Grant compiler coverage", () => {
   it("reads the kinds from the schema", () => {
@@ -195,6 +230,23 @@ describe("Grant compiler coverage", () => {
   it("compiles every kind except the shrinking NOT_COMPILED_YET list", () => {
     const uncompiled = SCHEMA_KINDS.filter((kind) => !hasCompilerCase(kind)).sort();
     expect(uncompiled).toEqual(Object.keys(NOT_COMPILED_YET).sort());
+  });
+
+  it("compiles no kind both to Rules and to an Activity", () => {
+    expect(
+      SCHEMA_KINDS.filter((k) => compilesToRules(k) && compilesToActivity(k))
+    ).toEqual([]);
+  });
+
+  it("compiles every Activity kind to an Activity, never to Rules", () => {
+    const waiting = Object.entries(
+      NOT_COMPILED_YET as Record<string, readonly [string, string]>
+    )
+      .filter(([, [piece]]) => piece === "activity")
+      .map(([kind]) => kind);
+    const compiled = SCHEMA_KINDS.filter(compilesToActivity);
+    expect([...waiting, ...compiled].sort()).toEqual([...ACTIVITY_KINDS].sort());
+    expect(ACTIVITY_KINDS.filter(compilesToRules)).toEqual([]);
   });
 
   it("names the piece of every uncompiled kind, and why", () => {

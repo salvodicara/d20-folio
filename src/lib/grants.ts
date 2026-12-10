@@ -54,6 +54,12 @@ import {
   type RuleTarget,
   type RuleValues,
 } from "@/lib/rules";
+import {
+  compileActivity,
+  pushAttackRow,
+  type AttackRows,
+  type WeaponBonusAttack,
+} from "@/lib/rules/attack-activities";
 import { ABILITY_CODES } from "@/types/ability";
 import type { DamageType } from "@/types/damage";
 import {
@@ -997,20 +1003,6 @@ export interface ManifestedWeapon {
     slot: ActionType;
     damageDie: string;
   };
-}
-
-/** A Bonus Action attack a feature adds after an attack with a qualifying weapon
- *  (`weapon-bonus-attack`, Pole Strike). */
-export interface WeaponBonusAttack {
-  sourceId: string;
-  id: string;
-  name: LocText;
-  weapons: ReadonlyArray<{
-    ids?: ReadonlyArray<string>;
-    properties?: ReadonlyArray<string>;
-  }>;
-  damageDie: string;
-  damageType: DamageType;
 }
 
 /**
@@ -2699,7 +2691,7 @@ export function evaluateGrants(
 
   // Manifested weapons (Soulknife Psychic Blades) — deduped by id.
   const manifestedWeapons: ManifestedWeapon[] = [];
-  const weaponBonusAttacks: WeaponBonusAttack[] = [];
+  const attackRows: AttackRows = { weaponBonusAttacks: [] };
 
   // Form-swap attack rows (Wild Shape / Arcane Armor / Starry Form) — only the
   // rows from ACTIVE forms land here (collected inside the active `while-active`
@@ -3616,18 +3608,13 @@ export function evaluateGrants(
         });
         break;
 
-      case "weapon-bonus-attack":
-        if (!weaponBonusAttacks.some((w) => w.id === g.id)) {
-          weaponBonusAttacks.push({
-            sourceId,
-            id: g.id,
-            name: grantField(gref, "name", g.name),
-            weapons: g.weapons,
-            damageDie: g.damageDie,
-            damageType: g.damageType,
-          });
-        }
+      // Migrated to the Activity half of the compiler (`rules/attack-activities`).
+      case "weapon-bonus-attack": {
+        const piece = compileActivity(g);
+        if (piece)
+          pushAttackRow(attackRows, piece, sourceId, grantField(gref, "name", g.name));
         break;
+      }
 
       // ── Manifested weapon (Soulknife Psychic Blades) ──────────────────
       case "manifested-weapon":
@@ -4100,7 +4087,7 @@ export function evaluateGrants(
     choiceResistances,
     grantedActions,
     manifestedWeapons,
-    weaponBonusAttacks,
+    weaponBonusAttacks: attackRows.weaponBonusAttacks,
     formAttacks,
     pactWeapons,
     pactWeaponRiders,
