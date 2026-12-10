@@ -224,6 +224,55 @@ describe("R2 — engine-core never imports the presenter layer (lib/views)", () 
 });
 
 // ════════════════════════════════════════════════════════════════════════════
+// The pure logic never reads runtime state (player first, 2026-12)
+// ════════════════════════════════════════════════════════════════════════════
+//
+// A character's derivations must run alone and offline, with no store behind them,
+// so the shared fight stays an optional layer on top. `lib/**`, `data/**` and
+// `types/**` therefore never import `stores/**`; a type a store and the logic both
+// need lives in `src/types` (see `types/selected-action.ts`). The two exceptions are
+// I/O modules that sit at the edge by design. The list may only shrink.
+const STORE_ROOT = join(SRC, "stores");
+const STORE_IMPORT_EXCEPTIONS = new Set(["src/lib/auth.ts", "src/lib/diagnostics-io.ts"]);
+
+describe("the pure logic never imports a store", () => {
+  it("src/lib, src/data and src/types don't import src/stores (bar two I/O modules)", () => {
+    const offenders: string[] = [];
+    for (const dir of ["lib", "data", "types"]) {
+      const files: string[] = [];
+      collectTs(resolve(SRC, dir), files);
+      for (const file of files) {
+        const name = file.replace(SRC + "/", "src/");
+        if (STORE_IMPORT_EXCEPTIONS.has(name)) continue;
+        for (const spec of importSpecs(readSrc(file))) {
+          const resolved = resolveImport(file, spec);
+          if (resolved?.startsWith(STORE_ROOT + "/"))
+            offenders.push(`${name}: import "${spec}"`);
+        }
+      }
+    }
+    expect(
+      offenders,
+      "Pure logic must not reach runtime state. Move the shared type to src/types, " +
+        "or have the caller pass the value in."
+    ).toEqual([]);
+  });
+
+  it("each exception still imports a store, so a cleaned-up one leaves the list", () => {
+    for (const name of STORE_IMPORT_EXCEPTIONS) {
+      const file = join(SRC, name.replace(/^src\//, ""));
+      const reachesStore = importSpecs(readSrc(file)).some((spec) =>
+        resolveImport(file, spec)?.startsWith(STORE_ROOT + "/")
+      );
+      expect(
+        reachesStore,
+        `${name} no longer imports a store: drop it from the list`
+      ).toBe(true);
+    }
+  });
+});
+
+// ════════════════════════════════════════════════════════════════════════════
 // `lib/tools.ts` stays DEPENDENCY-LIGHT — no `@/i18n/srd-en` (bundle-chunk root cause)
 // ════════════════════════════════════════════════════════════════════════════
 //

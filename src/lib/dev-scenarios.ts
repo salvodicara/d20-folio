@@ -2106,7 +2106,7 @@ export function buildDevRosterDocs(now = Date.now()): CharacterDoc[] {
     }),
     // The no-truncation probe: a long player-typed name that must wrap, never clip.
     dress("life-cleric", {
-      name: "Sister Beatrice of the Everlasting Dawn",
+      name: "Sister Beatrice Hale of the Quiet Harbour Chapel",
       hpPct: 62,
       agoMin: 60 * 5,
     }),
