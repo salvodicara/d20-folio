@@ -40,6 +40,10 @@ import {
   type StartingOptionVM,
 } from "@/lib/views/creation-view";
 import { originFeatVMs } from "@/lib/views/feat-pick-view";
+import { subclassName } from "@/lib/views/level-up-view";
+import { alignmentChoices } from "@/domains/creation/start-level";
+import type { NewCharacterPayload } from "@/lib/creation/build";
+import { getClasses } from "@/lib/classes";
 import type { Locale } from "@/lib/locale";
 import type { AbilityCode } from "@/types/ability";
 import { Button, Chip, Choice, Field, Stepper } from "@/ui";
@@ -511,6 +515,7 @@ export function ReviewStep({
   facts,
   locale,
   identity,
+  levelled = null,
   dispatch,
   onEdit,
 }: {
@@ -519,12 +524,24 @@ export function ReviewStep({
   locale: Locale;
   /** «Chierico 1 · Nano · Accolito». */
   identity: string;
+  /** Above level 1: the character the «Livelli» step made (its Hit Points, Armor
+   *  Class and subclass are the ones saved). */
+  levelled?: NewCharacterPayload | null;
   dispatch: (action: CreationDraftAction) => void;
   /** Back to the «Scelte» step. */
   onEdit: () => void;
 }) {
   const { t } = useTranslation();
-  const review = creationReview(draft, facts, locale);
+  const own = creationReview(draft, facts, locale);
+  const review = levelled
+    ? {
+        ...own,
+        hp: levelled.character.hp.max,
+        ac: levelled.character.ac,
+        subclassLevel: null,
+      }
+    : own;
+  const subclassId = levelled ? getClasses(levelled.character)[0]?.subclassId : undefined;
   const missing = missingCreationRequirements(draft, facts);
   const row = (title: string, detail?: string) => (
     <div className="f-row">
@@ -544,12 +561,31 @@ export function ReviewStep({
         onChange={(e) => dispatch({ type: "setName", name: e.target.value })}
         data-autofocus
       />
+      {/* the alignment grid the Bio tab uses: law across, good to evil down, then
+          «Nessuno» (BG3 never asks it; the sheet can set it later) */}
+      <div className="f-field" role="group" aria-label={t("lore.alignment")}>
+        <span className="f-lbl">{t("lore.alignment")}</span>
+        <div className="f-align">
+          {alignmentChoices(locale).map((a) => (
+            <Choice
+              key={a.id || "none"}
+              color="abi"
+              on={draft.alignment === a.id}
+              onClick={() => dispatch({ type: "setAlignment", alignment: a.id })}
+            >
+              {a.label}
+            </Choice>
+          ))}
+        </div>
+      </div>
       <div className="f-create-review">
         {row(
           identity,
-          review.subclassLevel === null
-            ? undefined
-            : t("create.screen.subclassAt", { level: review.subclassLevel })
+          subclassId
+            ? subclassName(subclassId, locale)
+            : review.subclassLevel === null
+              ? undefined
+              : t("create.screen.subclassAt", { level: review.subclassLevel })
         )}
         {row(
           [

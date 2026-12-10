@@ -241,7 +241,9 @@ const ROLL_ROWS = [
  * casting, the HP floor a lit state holds, companion and familiar upgrades, an
  * effect copied to a second target, healing yourself when you heal another, spell
  * damage on a miss or a save, a cantrip's push, a bound weapon, defense notes, the
- * AC formula candidates (with their source and state) and the Medium armor DEX cap.
+ * AC formula candidates (with their source and state), the Medium armor DEX cap, the
+ * always-prepared spells and the weapon attack and damage bonuses (with their source
+ * and state).
  * A moved passive rule shows here (#1534).
  */
 const GRANT_ROWS = [
@@ -262,6 +264,9 @@ const GRANT_ROWS = [
   "defenseNotes",
   "acFormulas",
   "mediumArmorDexCap",
+  "alwaysPrepared",
+  "weaponAttackBonuses",
+  "weaponDamageBonuses",
 ] as const;
 
 /** Passive rows the aggregate holds only when a grant gives them: the Hit Die floor. */

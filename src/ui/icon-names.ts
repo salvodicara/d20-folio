@@ -1,6 +1,7 @@
 // Generated from game-icons.net (CC BY 3.0) and Phosphor (MIT); the sprite is public/assets/ui-icons.svg.
 // The four status marks (g-concentration, g-condition, g-effect, g-inspiration) are drawn
-// for Folio on the 256 grid at the Phosphor bold stroke, so they sit with the u- icons.
+// for Folio on the 256 grid at the Phosphor bold stroke, so they sit with the u- icons;
+// u-pin (the action list's pin, filled while pinned through --pin-fill) is drawn the same way.
 // Icons are named by meaning: g- for game concepts, u- for interface commands.
 export const ICON_NAMES = [
   "g-campaign",
@@ -40,6 +41,7 @@ export const ICON_NAMES = [
   "g-roll",
   "u-add",
   "u-back",
+  "u-bug",
   "u-check",
   "u-close",
   "u-compass",
@@ -52,11 +54,13 @@ export const ICON_NAMES = [
   "u-export",
   "u-filter",
   "u-heal",
+  "u-keyboard",
   "u-link",
   "u-menu",
   "u-more",
   "u-next",
   "u-offline",
+  "u-pin",
   "u-search",
   "u-sections",
   "u-settings",

@@ -11,7 +11,12 @@ import type { Locale } from "@/lib/locale";
 import { OVERRIDE_TERM, type BreakdownLine } from "@/lib/value-breakdown";
 import { classTables } from "@/data/classes";
 import { deriveSavesAndChecks } from "@/lib/views/saves-checks-view";
-import { sheetNumbersView, type Explained } from "@/lib/views/sheet-numbers-view";
+import {
+  sheetNumbers,
+  sheetNumbersView,
+  type Explained,
+} from "@/lib/views/sheet-numbers-view";
+import type { SpeedKind } from "@/lib/views/sheet-view";
 import type { CharacterDoc } from "@/types/character";
 
 export type { SheetNumberKey };
@@ -77,6 +82,40 @@ export function playNumberView(
     parts: parts?.filter((l) => !isOverrideLine(l)) ?? null,
     stored,
     computed: Number.isFinite(adjust) ? total - adjust : null,
+  };
+}
+
+/**
+ * The other movement the Speed pane lists under the walking Speed (inventory gap #15;
+ * D&D Beyond's Speed pane lists every speed the character has): each non-walking
+ * speed the character has (a hand-set one, a form's), and the jumps, running and from
+ * a standstill, with a grant's once-per-turn leap. All in feet, from `sheetNumbers`.
+ */
+export interface PlayMovementView {
+  speeds: { kind: SpeedKind; ft: number }[];
+  jump: {
+    long: number;
+    high: number;
+    standingLong: number;
+    standingHigh: number;
+    leap: { distanceFt: number; movementCostFt: number } | null;
+  };
+}
+
+export function playMovementView(doc: CharacterDoc): PlayMovementView {
+  const n = sheetNumbers(doc);
+  return {
+    speeds: Object.entries(n.otherSpeeds).map(([kind, value]) => ({
+      kind: kind as SpeedKind,
+      ft: value.total,
+    })),
+    jump: {
+      long: n.jump.long.total,
+      high: n.jump.high.total,
+      standingLong: n.jump.standing.long,
+      standingHigh: n.jump.standing.high,
+      leap: n.jump.leap,
+    },
   };
 }
 

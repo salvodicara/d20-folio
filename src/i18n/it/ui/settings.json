@@ -34,6 +34,7 @@
       "deleteBody": "Cancella i tuoi personaggi, la tua libreria e il tuo posto in ogni campagna, su ogni dispositivo. Non si può annullare. Se vuoi una copia, scarica prima i tuoi dati.",
       "typeEmail": "Scrivi la tua email per confermare",
       "deleteFailed": "L'account non è stato eliminato. Riprova."
-    }
+    },
+    "helpHelp": "Raccontaci cosa non va, o consulta i tasti a cui Folio risponde."
   }
 }

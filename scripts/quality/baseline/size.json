@@ -1,0 +1,5223 @@
+{
+  "functions/src/delete-user-cascade.ts": {
+    "max-lines-per-function Async function 'runAccountDeletion'": [
+      89
+    ]
+  },
+  "functions/src/index.ts": {
+    "complexity Function 'validPublicCrop'": [
+      19
+    ],
+    "complexity Function 'validatePublicCharacterProjection'": [
+      29
+    ],
+    "max-lines File": [
+      771
+    ],
+    "max-lines-per-function Arrow function": [
+      61
+    ]
+  },
+  "functions/src/og-image.ts": {
+    "max-lines-per-function Function 'characterSvg'": [
+      68
+    ]
+  },
+  "scripts/alias-hooks.mjs": {
+    "complexity Function 'maskComments'": [
+      17
+    ]
+  },
+  "scripts/count-wizard-spellbooks.ts": {
+    "complexity Function 'countWizardSpellbooks'": [
+      16
+    ]
+  },
+  "scripts/dev-seed-sandbox.ts": {
+    "max-lines-per-function Async function 'run'": [
+      95
+    ]
+  },
+  "scripts/lib/derived-digest.ts": {
+    "complexity Function 'canonical'": [
+      20
+    ],
+    "max-lines File": [
+      565
+    ]
+  },
+  "scripts/lib/derived-probe.ts": {
+    "complexity Function 'probeCharacter'": [
+      20
+    ]
+  },
+  "scripts/lib/migration-kit.ts": {
+    "complexity Async function 'runGuardedMigration'": [
+      23
+    ],
+    "complexity Function 'parseCliOptions'": [
+      23
+    ],
+    "max-lines File": [
+      549
+    ],
+    "max-lines-per-function Async function 'runGuardedMigration'": [
+      101
+    ]
+  },
+  "scripts/migrate-character-parents.ts": {
+    "complexity Function 'planFamily'": [
+      33
+    ],
+    "complexity Function 'planParentCutoverSources'": [
+      24
+    ],
+    "max-lines File": [
+      675
+    ],
+    "max-lines-per-function Function 'planFamily'": [
+      137
+    ],
+    "max-lines-per-function Function 'planParentCutoverSources'": [
+      66
+    ]
+  },
+  "scripts/migrate-custom-identity.ts": {
+    "complexity Function 'planCustomIdentity'": [
+      18
+    ],
+    "max-lines File": [
+      448
+    ],
+    "max-lines-per-function Function 'planCustomIdentity'": [
+      86
+    ]
+  },
+  "scripts/migrate-item-resources.ts": {
+    "complexity Async function 'run'": [
+      19
+    ],
+    "complexity Function 'verifyRawDocument'": [
+      18
+    ],
+    "max-lines File": [
+      899
+    ],
+    "max-lines-per-function Async function 'run'": [
+      119
+    ],
+    "max-lines-per-function Function 'parseSourceDocument'": [
+      66
+    ],
+    "max-lines-per-function Function 'planItemResourceMigration'": [
+      86
+    ],
+    "max-lines-per-function Function 'planParsedDocument'": [
+      68
+    ],
+    "max-lines-per-function Function 'verifyRawDocument'": [
+      79
+    ]
+  },
+  "scripts/migrate-monk-base-speed.ts": {
+    "complexity Function 'planMonkBaseSpeed'": [
+      16
+    ],
+    "max-lines-per-function Function 'planMonkBaseSpeed'": [
+      102
+    ]
+  },
+  "scripts/migrate-statuses.ts": {
+    "max-lines-per-function Function 'planStatuses'": [
+      75
+    ]
+  },
+  "scripts/pack/pack-access.ts": {
+    "complexity Async function 'list'": [
+      17
+    ]
+  },
+  "scripts/survey-character-clocks.ts": {
+    "complexity Function 'surveyCharacterClocks'": [
+      22
+    ],
+    "max-lines-per-function Function 'surveyCharacterClocks'": [
+      77
+    ]
+  },
+  "scripts/survey-diagnostics.ts": {
+    "max-lines-per-function Async function 'run'": [
+      83
+    ]
+  },
+  "scripts/survey-forward-compat.ts": {
+    "max-lines-per-function Function 'buildInput'": [
+      94
+    ]
+  },
+  "scripts/survey-max-hp-first-class.ts": {
+    "complexity Async function 'surveyFirstClass'": [
+      20
+    ]
+  },
+  "scripts/survey-missing-feat-abilities.ts": {
+    "complexity Function 'surveyFeatAbilities'": [
+      16
+    ]
+  },
+  "scripts/survey-missing-species-picks.ts": {
+    "complexity Function 'surveySpeciesPicks'": [
+      17
+    ]
+  },
+  "scripts/survey-orphan-class-features.ts": {
+    "max-lines-per-function Function 'surveyOrphanClassFeatures'": [
+      64
+    ]
+  },
+  "scripts/survey-owed-class-picks.ts": {
+    "complexity Function 'surveyOwedClassPicks'": [
+      23
+    ]
+  },
+  "scripts/survey-played-content.ts": {
+    "complexity Function 'surveyPlayedContent'": [
+      36
+    ],
+    "max-lines-per-function Function 'surveyPlayedContent'": [
+      85
+    ]
+  },
+  "scripts/survey-session-reports.ts": {
+    "complexity Function 'surveySession'": [
+      38
+    ],
+    "complexity Function 'surveySessionReports'": [
+      23
+    ],
+    "max-lines File": [
+      411
+    ],
+    "max-lines-per-function Function 'surveySession'": [
+      102
+    ],
+    "max-lines-per-function Function 'surveySessionReports'": [
+      108
+    ]
+  },
+  "scripts/survey-v026-compat.ts": {
+    "complexity Async function 'surveyV026Compat'": [
+      38
+    ],
+    "max-lines File": [
+      457
+    ],
+    "max-lines-per-function Async function 'surveyV026Compat'": [
+      149
+    ]
+  },
+  "scripts/survey-v026-derived-diff.ts": {
+    "complexity Arrow function": [
+      30
+    ],
+    "max-lines-per-function Async function 'run'": [
+      62
+    ],
+    "max-lines-per-function Function 'surveyDerivedDiff'": [
+      80
+    ]
+  },
+  "src/app/AppShell.tsx": {
+    "max-lines-per-function Function 'AppShell'": [
+      66
+    ]
+  },
+  "src/app/NewAppShell.tsx": {
+    "max-lines-per-function Function 'NewAppShell'": [
+      122
+    ]
+  },
+  "src/app/RescueBanner.tsx": {
+    "max-lines-per-function Function 'RescueOffer'": [
+      84
+    ]
+  },
+  "src/app/ScrollRestorer.tsx": {
+    "max-lines-per-function Function 'ScrollRestorer'": [
+      64
+    ]
+  },
+  "src/app/_data/firestore-subscriptions.ts": {
+    "max-lines-per-function Function 'useDocumentSubscription'": [
+      88
+    ]
+  },
+  "src/app/router.tsx": {
+    "complexity Function 'buildRouter'": [
+      48
+    ],
+    "max-lines-per-function Function 'buildRouter'": [
+      250
+    ]
+  },
+  "src/app/routes/legal.tsx": {
+    "max-lines-per-function Function 'LegalPage'": [
+      193
+    ]
+  },
+  "src/app/routes/login.tsx": {
+    "max-lines-per-function Function 'LoginPage'": [
+      88
+    ]
+  },
+  "src/app/routes/specimens.tsx": {
+    "max-lines-per-function Function 'SpecimensPage'": [
+      165
+    ]
+  },
+  "src/app/routes/ui-stories.tsx": {
+    "max-lines-per-function Function 'UiStoriesPage'": [
+      181
+    ]
+  },
+  "src/app/shell/CombatPip.tsx": {
+    "complexity Function 'CombatPip'": [
+      24
+    ],
+    "max-lines-per-function Function 'CombatPip'": [
+      269
+    ]
+  },
+  "src/app/shell/CommandPalette.tsx": {
+    "max-lines File": [
+      597
+    ],
+    "max-lines-per-function Arrow function": [
+      111,
+      81
+    ],
+    "max-lines-per-function Function 'PaletteBody'": [
+      481
+    ]
+  },
+  "src/app/shell/DevActAsDock.tsx": {
+    "max-lines-per-function Function 'DevActAsDock'": [
+      82
+    ]
+  },
+  "src/app/shell/Topbar.tsx": {
+    "max-lines-per-function Function 'Topbar'": [
+      78
+    ]
+  },
+  "src/components/shared/ActionRiders.tsx": {
+    "max-lines-per-function Function 'RiderToken'": [
+      87
+    ]
+  },
+  "src/components/shared/AutoAnimateHeight.tsx": {
+    "max-lines-per-function Function 'AutoAnimateHeight'": [
+      63
+    ]
+  },
+  "src/components/shared/BreakdownTip.tsx": {
+    "max-lines-per-function Function 'BreakdownTip'": [
+      100
+    ]
+  },
+  "src/components/shared/CardOverflowMenu.tsx": {
+    "max-lines-per-function Function 'CardOverflowMenu'": [
+      92
+    ]
+  },
+  "src/components/shared/CompanionStatBlockCard.tsx": {
+    "complexity Function 'CompanionStatBlockCard'": [
+      17
+    ],
+    "max-lines-per-function Function 'CompanionStatBlockCard'": [
+      109
+    ]
+  },
+  "src/components/shared/DamageTrayPanel.tsx": {
+    "complexity Function 'TrayTargetRow'": [
+      29
+    ],
+    "max-lines File": [
+      501
+    ],
+    "max-lines-per-function Function 'DamageTrayPanel'": [
+      168
+    ],
+    "max-lines-per-function Function 'TrayTargetRow'": [
+      218
+    ]
+  },
+  "src/components/shared/FamiliarEnhancementsCard.tsx": {
+    "max-lines-per-function Function 'FamiliarEnhancementsCard'": [
+      63
+    ]
+  },
+  "src/components/shared/InlineEditable.tsx": {
+    "complexity Function 'InlineText'": [
+      17
+    ],
+    "max-lines-per-function Function 'InlineNumber'": [
+      114
+    ],
+    "max-lines-per-function Function 'InlineText'": [
+      108
+    ]
+  },
+  "src/components/shared/MonsterPortraitPanel.tsx": {
+    "max-lines-per-function Function 'MonsterPortraitPanel'": [
+      113
+    ]
+  },
+  "src/components/shared/MonsterStatBlockCard.tsx": {
+    "complexity Function 'MonsterStatBlockCard'": [
+      42
+    ],
+    "max-lines File": [
+      417
+    ],
+    "max-lines-per-function Function 'MonsterStatBlockCard'": [
+      273
+    ]
+  },
+  "src/components/shared/OptionGrid.tsx": {
+    "complexity Arrow function": [
+      36
+    ],
+    "complexity Function 'OptionGrid'": [
+      20
+    ],
+    "max-lines-per-function Arrow function": [
+      143
+    ],
+    "max-lines-per-function Function 'OptionGrid'": [
+      242
+    ]
+  },
+  "src/components/shared/PWABanner.tsx": {
+    "max-lines-per-function Function 'PWABanner'": [
+      89
+    ]
+  },
+  "src/components/shared/PortraitCropModal.tsx": {
+    "complexity Function 'PortraitCropModal'": [
+      19
+    ],
+    "max-lines-per-function Function 'PortraitCropModal'": [
+      142
+    ]
+  },
+  "src/components/shared/SharePopover.tsx": {
+    "max-lines-per-function Function 'SharePopover'": [
+      74
+    ]
+  },
+  "src/components/shared/SrdTagPicker.tsx": {
+    "max-lines-per-function Function 'SrdTagPicker'": [
+      182
+    ]
+  },
+  "src/components/shared/StatCard.tsx": {
+    "complexity Function 'StatCard'": [
+      21
+    ],
+    "max-lines-per-function Function 'StatCard'": [
+      121
+    ]
+  },
+  "src/components/shared/Tracker.tsx": {
+    "complexity Function 'Tracker'": [
+      25
+    ],
+    "max-lines-per-function Function 'Tracker'": [
+      124
+    ],
+    "max-lines-per-function Function 'VariableSpend'": [
+      80
+    ]
+  },
+  "src/components/shared/UniversalCard.tsx": {
+    "complexity Function 'UniversalCard'": [
+      60
+    ],
+    "max-lines File": [
+      564
+    ],
+    "max-lines-per-function Function 'UniversalCard'": [
+      264
+    ]
+  },
+  "src/components/shared/WeaponFacts.tsx": {
+    "max-lines-per-function Function 'WeaponFacts'": [
+      92
+    ]
+  },
+  "src/components/shared/d20-icosahedron.ts": {
+    "max-lines-per-function Function 'drawD20'": [
+      70
+    ]
+  },
+  "src/components/shared/highlightRulesText.tsx": {
+    "complexity Arrow function": [
+      17
+    ],
+    "max-lines-per-function Function 'build'": [
+      170
+    ]
+  },
+  "src/components/shared/parseBlocks.ts": {
+    "complexity Function 'parseBlocks'": [
+      17
+    ],
+    "max-lines-per-function Function 'parseBlocks'": [
+      64
+    ]
+  },
+  "src/components/sheet/ArcaneRecoveryModal.tsx": {
+    "max-lines-per-function Function 'ArcaneRecoveryModal'": [
+      71
+    ]
+  },
+  "src/components/sheet/BeastFormPicker.tsx": {
+    "complexity Function 'BeastFormPicker'": [
+      18
+    ],
+    "max-lines-per-function Function 'BeastFormPicker'": [
+      110
+    ],
+    "max-lines-per-function Function 'BeastStatBlockView'": [
+      103
+    ]
+  },
+  "src/components/sheet/CastLevelModal.tsx": {
+    "max-lines-per-function Arrow function": [
+      67
+    ],
+    "max-lines-per-function Function 'CastLevelModal'": [
+      210
+    ]
+  },
+  "src/components/sheet/CustomCreationForms.tsx": {
+    "complexity Function 'CustomEquipmentForm'": [
+      46
+    ],
+    "complexity Function 'CustomFeatureForm'": [
+      33
+    ],
+    "complexity Function 'CustomSpellForm'": [
+      25
+    ],
+    "complexity Function 'handleCreate'": [
+      22
+    ],
+    "max-lines File": [
+      768
+    ],
+    "max-lines-per-function Function 'CustomEquipmentForm'": [
+      333
+    ],
+    "max-lines-per-function Function 'CustomFeatureForm'": [
+      190
+    ],
+    "max-lines-per-function Function 'CustomSpellForm'": [
+      161
+    ],
+    "max-lines-per-function Function 'handleCreate'": [
+      84
+    ]
+  },
+  "src/components/sheet/CustomTabBody.tsx": {
+    "complexity Function 'detailView'": [
+      23
+    ],
+    "max-lines-per-function Function 'CustomTabBody'": [
+      291
+    ],
+    "max-lines-per-function Function 'detailView'": [
+      104
+    ]
+  },
+  "src/components/sheet/DivineInterventionModal.tsx": {
+    "max-lines-per-function Function 'DivineInterventionModal'": [
+      105
+    ]
+  },
+  "src/components/sheet/FeatSpellChoicesPicker.tsx": {
+    "complexity Function 'SpellSlotPicker'": [
+      18
+    ],
+    "max-lines-per-function Function 'SpellSlotPicker'": [
+      126
+    ]
+  },
+  "src/components/sheet/FeatureAddModal.tsx": {
+    "max-lines-per-function Function 'FeatureAddModal'": [
+      69
+    ]
+  },
+  "src/components/sheet/FeatureChoicesSection.tsx": {
+    "max-lines-per-function Function 'FeatureChoicesSection'": [
+      61
+    ]
+  },
+  "src/components/sheet/ItemEffectsFields.tsx": {
+    "max-lines-per-function Function 'ItemEffectsFields'": [
+      120
+    ]
+  },
+  "src/components/sheet/ItemResourceInputModal.tsx": {
+    "max-lines-per-function Function 'ItemResourceInputModal'": [
+      64
+    ]
+  },
+  "src/components/sheet/SettingsDropdown.tsx": {
+    "complexity Function 'SettingsDropdown'": [
+      43
+    ],
+    "max-lines-per-function Function 'SettingsDropdown'": [
+      166
+    ]
+  },
+  "src/components/sheet/SnapshotsModal.tsx": {
+    "max-lines-per-function Arrow function": [
+      142
+    ],
+    "max-lines-per-function Function 'SnapshotsModal'": [
+      301
+    ]
+  },
+  "src/components/sheet/TargetPickerModal.tsx": {
+    "max-lines-per-function Function 'TargetPickerContent'": [
+      105
+    ]
+  },
+  "src/components/sheet/UndoToasts.tsx": {
+    "max-lines-per-function Function 'ToastItem'": [
+      102
+    ]
+  },
+  "src/components/sheet/level-up/LevelUpFeatureCards.tsx": {
+    "max-lines-per-function Function 'LevelUpFeatureCards'": [
+      85
+    ]
+  },
+  "src/components/sheet/picker-parts.tsx": {
+    "max-lines-per-function Function 'PickerDetailFooter'": [
+      77
+    ]
+  },
+  "src/components/ui/brand-mark.tsx": {
+    "max-lines-per-function Function 'GiltD20'": [
+      170
+    ]
+  },
+  "src/components/ui/input.tsx": {
+    "max-lines-per-function Function 'NumberStepper'": [
+      78
+    ]
+  },
+  "src/data/background-equipment.ts": {
+    "complexity Function 'resolveStartingEquipment'": [
+      18
+    ]
+  },
+  "src/data/classes/barbarian.ts": {
+    "complexity Arrow function": [
+      24
+    ]
+  },
+  "src/data/classes/bard.ts": {
+    "complexity Arrow function": [
+      19
+    ]
+  },
+  "src/data/classes/druid.ts": {
+    "complexity Arrow function": [
+      19
+    ]
+  },
+  "src/data/classes/fighter.ts": {
+    "complexity Arrow function": [
+      25
+    ]
+  },
+  "src/data/classes/monk.ts": {
+    "complexity Arrow function": [
+      26
+    ]
+  },
+  "src/data/classes/ranger.ts": {
+    "complexity Arrow function": [
+      16
+    ]
+  },
+  "src/data/classes/sorcerer.ts": {
+    "complexity Arrow function": [
+      16
+    ]
+  },
+  "src/data/classes/warlock.ts": {
+    "complexity Arrow function": [
+      19
+    ]
+  },
+  "src/data/classes/wizard.ts": {
+    "complexity Arrow function": [
+      16
+    ]
+  },
+  "src/domains/account/ui/MyDataPanel.tsx": {
+    "max-lines-per-function Function 'MyDataPanel'": [
+      76
+    ]
+  },
+  "src/domains/account/ui/SettingsScreen.tsx": {
+    "complexity Function 'SettingsScreen'": [
+      19
+    ],
+    "max-lines-per-function Function 'SettingsScreen'": [
+      99
+    ]
+  },
+  "src/domains/campaign/party-rows-view.ts": {
+    "complexity Function 'partyRows'": [
+      22
+    ]
+  },
+  "src/domains/campaign/table-rules-view.ts": {
+    "max-lines-per-function Function 'tableRulesView'": [
+      84
+    ]
+  },
+  "src/domains/campaign/ui/BannerCropDialog.tsx": {
+    "max-lines-per-function Function 'BannerCropDialog'": [
+      142
+    ]
+  },
+  "src/domains/campaign/ui/CampaignScreen.tsx": {
+    "complexity Function 'Header'": [
+      18
+    ],
+    "complexity Function 'PartyLine'": [
+      19
+    ],
+    "complexity Function 'PartyTab'": [
+      16
+    ],
+    "max-lines File": [
+      431
+    ],
+    "max-lines-per-function Function 'Campaign'": [
+      94
+    ],
+    "max-lines-per-function Function 'Header'": [
+      86
+    ],
+    "max-lines-per-function Function 'PartyLine'": [
+      77
+    ],
+    "max-lines-per-function Function 'PartyTab'": [
+      92
+    ]
+  },
+  "src/domains/campaign/ui/CampaignsScreen.tsx": {
+    "max-lines File": [
+      465
+    ],
+    "max-lines-per-function Function 'CampaignCardView'": [
+      122
+    ],
+    "max-lines-per-function Function 'CampaignsScreen'": [
+      147
+    ],
+    "max-lines-per-function Function 'CreateDialog'": [
+      73
+    ]
+  },
+  "src/domains/campaign/ui/DmpcControl.tsx": {
+    "max-lines-per-function Function 'DmpcControl'": [
+      64
+    ]
+  },
+  "src/domains/campaign/ui/ManageCampaignDialog.tsx": {
+    "complexity Function 'ManageCampaignDialog'": [
+      18
+    ],
+    "max-lines-per-function Function 'ManageCampaignDialog'": [
+      180
+    ]
+  },
+  "src/domains/campaign/ui/MemberSheetScreen.tsx": {
+    "complexity Function 'MemberSheet'": [
+      21
+    ],
+    "max-lines-per-function Function 'MemberSheet'": [
+      74
+    ]
+  },
+  "src/domains/campaign/ui/PartyTable.tsx": {
+    "max-lines-per-function Function 'PartyTable'": [
+      165
+    ]
+  },
+  "src/domains/campaign/ui/RulesTab.tsx": {
+    "max-lines-per-function Function 'RuleRow'": [
+      91
+    ],
+    "max-lines-per-function Function 'RulesTab'": [
+      75
+    ]
+  },
+  "src/domains/chronicle/ui/DiaryTab.tsx": {
+    "max-lines-per-function Function 'DiaryTab'": [
+      148
+    ],
+    "max-lines-per-function Function 'SessionPage'": [
+      70
+    ]
+  },
+  "src/domains/chronicle/ui/SessionStory.tsx": {
+    "max-lines-per-function Function 'SessionStory'": [
+      95
+    ]
+  },
+  "src/domains/combat/fight-rows-view.ts": {
+    "complexity Function 'fightRows'": [
+      26
+    ],
+    "max-lines-per-function Function 'fightRows'": [
+      85
+    ]
+  },
+  "src/domains/combat/ui/ActionRepeatSaves.tsx": {
+    "max-lines-per-function Function 'ActionRepeatSaves'": [
+      79
+    ]
+  },
+  "src/domains/combat/ui/AddMonstersDialog.tsx": {
+    "max-lines-per-function Arrow function": [
+      65
+    ],
+    "max-lines-per-function Function 'AddMonstersDialog'": [
+      246
+    ]
+  },
+  "src/domains/combat/ui/CombatPipBody.tsx": {
+    "complexity Function 'CombatPipBody'": [
+      19
+    ]
+  },
+  "src/domains/combat/ui/CustomMonsterDialog.tsx": {
+    "max-lines-per-function Function 'CustomMonsterDialog'": [
+      98
+    ]
+  },
+  "src/domains/combat/ui/DmHitDialog.tsx": {
+    "complexity Function 'DmHitDialog'": [
+      25
+    ],
+    "max-lines-per-function Function 'DmHitDialog'": [
+      220
+    ]
+  },
+  "src/domains/combat/ui/EndFightDialog.tsx": {
+    "max-lines-per-function Function 'EndFightDialog'": [
+      118
+    ]
+  },
+  "src/domains/combat/ui/FightActions.tsx": {
+    "complexity Function 'RollDialog'": [
+      24
+    ],
+    "max-lines-per-function Function 'RollDialog'": [
+      130
+    ]
+  },
+  "src/domains/combat/ui/FightFeed.tsx": {
+    "complexity Function 'FightFeed'": [
+      23
+    ],
+    "max-lines-per-function Function 'FightFeed'": [
+      200
+    ]
+  },
+  "src/domains/combat/ui/FightFoot.tsx": {
+    "max-lines-per-function Function 'FightFoot'": [
+      106
+    ]
+  },
+  "src/domains/combat/ui/FightLine.tsx": {
+    "complexity Function 'FightLine'": [
+      38
+    ],
+    "max-lines-per-function Function 'FightLine'": [
+      135
+    ]
+  },
+  "src/domains/combat/ui/FightTab.tsx": {
+    "complexity Arrow function": [
+      18
+    ],
+    "complexity Function 'useDmTools'": [
+      23
+    ],
+    "max-lines File": [
+      766
+    ],
+    "max-lines-per-function Arrow function": [
+      71
+    ],
+    "max-lines-per-function Function 'FightTab'": [
+      85
+    ],
+    "max-lines-per-function Function 'IdleFight'": [
+      79
+    ],
+    "max-lines-per-function Function 'LiveFight'": [
+      222
+    ],
+    "max-lines-per-function Function 'useDmTools'": [
+      245
+    ]
+  },
+  "src/domains/combat/ui/InitiativeDialog.tsx": {
+    "complexity Function 'InitiativeDialog'": [
+      16
+    ],
+    "max-lines-per-function Function 'InitiativeDialog'": [
+      143
+    ]
+  },
+  "src/domains/combat/ui/MonsterActionDialog.tsx": {
+    "max-lines-per-function Function 'MonsterActionDialog'": [
+      159
+    ]
+  },
+  "src/domains/combat/ui/MonsterCardDialog.tsx": {
+    "max-lines-per-function Function 'MonsterCardDialog'": [
+      79
+    ]
+  },
+  "src/domains/combat/ui/MonsterZones.tsx": {
+    "max-lines-per-function Function 'MonsterZoneCast'": [
+      111
+    ],
+    "max-lines-per-function Function 'ZoneHit'": [
+      126
+    ]
+  },
+  "src/domains/combat/ui/RepeatSavePrompt.tsx": {
+    "max-lines-per-function Function 'RepeatSavePrompt'": [
+      205
+    ]
+  },
+  "src/domains/combat/ui/use-end-fight.tsx": {
+    "max-lines-per-function Function 'useEndFight'": [
+      75
+    ]
+  },
+  "src/domains/combat/ui/use-monster-actions.tsx": {
+    "max-lines-per-function Arrow function": [
+      78
+    ],
+    "max-lines-per-function Function 'useMonsterActions'": [
+      151
+    ]
+  },
+  "src/domains/combat/ui/use-monster-uses.tsx": {
+    "max-lines-per-function Function 'useMonsterUses'": [
+      107
+    ]
+  },
+  "src/domains/compendium/ui/CompendiumScreen.tsx": {
+    "complexity Function 'CompendiumScreen'": [
+      22
+    ],
+    "max-lines File": [
+      409
+    ],
+    "max-lines-per-function Function 'CompendiumScreen'": [
+      141
+    ],
+    "max-lines-per-function Function 'ResultRows'": [
+      78
+    ]
+  },
+  "src/domains/creation/choices-view.ts": {
+    "complexity Function 'choicesSections'": [
+      26
+    ],
+    "max-lines File": [
+      447
+    ],
+    "max-lines-per-function Function 'choicesSections'": [
+      155
+    ]
+  },
+  "src/domains/creation/creation-view.ts": {
+    "complexity Function 'choiceSlotRows'": [
+      21
+    ],
+    "max-lines File": [
+      557
+    ],
+    "max-lines-per-function Function 'choiceSlotRows'": [
+      119
+    ],
+    "max-lines-per-function Function 'classChoiceSections'": [
+      62
+    ]
+  },
+  "src/domains/creation/ui/ChoicesStep.tsx": {
+    "max-lines-per-function Function 'Question'": [
+      65
+    ]
+  },
+  "src/domains/creation/ui/CreationScreen.tsx": {
+    "complexity Function 'CreationScreen'": [
+      91
+    ],
+    "max-lines File": [
+      744
+    ],
+    "max-lines-per-function Function 'CreationScreen'": [
+      541
+    ],
+    "max-lines-per-function Function 'RapidPanel'": [
+      92
+    ]
+  },
+  "src/domains/creation/ui/CreationSteps.tsx": {
+    "max-lines File": [
+      589
+    ],
+    "max-lines-per-function Function 'AbilitiesStep'": [
+      141
+    ],
+    "max-lines-per-function Function 'EquipmentStep'": [
+      69
+    ],
+    "max-lines-per-function Function 'ReviewStep'": [
+      113
+    ],
+    "max-lines-per-function Function 'SpeciesStep'": [
+      140
+    ]
+  },
+  "src/domains/creation/ui/LevelsStep.tsx": {
+    "max-lines-per-function Function 'LevelsStep'": [
+      92
+    ]
+  },
+  "src/domains/legal/ui/LegalScreen.tsx": {
+    "max-lines-per-function Function 'LegalScreen'": [
+      73
+    ]
+  },
+  "src/domains/leveling/level-up-asks.ts": {
+    "complexity Function 'levelUpAsks'": [
+      96
+    ],
+    "complexity Function 'toggleAnswer'": [
+      43
+    ],
+    "max-lines File": [
+      911
+    ],
+    "max-lines-per-function Function 'levelUpAsks'": [
+      615
+    ],
+    "max-lines-per-function Function 'toggleAnswer'": [
+      121
+    ]
+  },
+  "src/domains/leveling/level-up-review-view.ts": {
+    "complexity Function 'levelUpReview'": [
+      30
+    ],
+    "max-lines-per-function Function 'levelUpReview'": [
+      105
+    ]
+  },
+  "src/domains/leveling/ui/LevelUpScreen.tsx": {
+    "complexity Function 'LevelUpScreen'": [
+      19
+    ],
+    "max-lines File": [
+      613
+    ],
+    "max-lines-per-function Function 'Gains'": [
+      62
+    ],
+    "max-lines-per-function Function 'LevelUpScreen'": [
+      362
+    ]
+  },
+  "src/domains/notes/ui/NoteDialog.tsx": {
+    "max-lines-per-function Function 'NoteDialog'": [
+      80
+    ]
+  },
+  "src/domains/notes/ui/NotesTab.tsx": {
+    "max-lines-per-function Function 'NotesTab'": [
+      100
+    ]
+  },
+  "src/domains/play/hp-entry-view.ts": {
+    "complexity Function 'hpEntryNote'": [
+      16
+    ]
+  },
+  "src/domains/play/play-actions-view.ts": {
+    "complexity Arrow function": [
+      18
+    ],
+    "max-lines-per-function Function 'playActionsView'": [
+      62
+    ]
+  },
+  "src/domains/play/play-inventory-view.ts": {
+    "complexity Arrow function": [
+      17
+    ],
+    "max-lines-per-function Function 'playInventoryView'": [
+      151
+    ]
+  },
+  "src/domains/play/play-proficiency-edit.ts": {
+    "complexity Function 'profPatch'": [
+      17
+    ],
+    "max-lines-per-function Function 'profEditView'": [
+      67
+    ]
+  },
+  "src/domains/play/playbook/build-combat-playbook.ts": {
+    "complexity Function 'toOption'": [
+      20
+    ],
+    "complexity Function 'triggerApplies'": [
+      17
+    ],
+    "max-lines File": [
+      704
+    ],
+    "max-lines-per-function Function 'defaultAttack'": [
+      66
+    ],
+    "max-lines-per-function Function 'draftExplorationSteps'": [
+      75
+    ],
+    "max-lines-per-function Function 'draftSteps'": [
+      181
+    ]
+  },
+  "src/domains/play/playbook/playbook-view.ts": {
+    "complexity Function 'clause'": [
+      62
+    ],
+    "complexity Function 'lineSentence'": [
+      20
+    ],
+    "max-lines-per-function Function 'clause'": [
+      110
+    ]
+  },
+  "src/domains/play/tray-form.ts": {
+    "complexity Function 'trayForm'": [
+      19
+    ],
+    "max-lines-per-function Function 'trayForm'": [
+      80
+    ]
+  },
+  "src/domains/play/turn-model.ts": {
+    "complexity Function 'turnModelView'": [
+      20
+    ]
+  },
+  "src/domains/play/ui/PlayAddItem.tsx": {
+    "max-lines-per-function Function 'PlayAddItem'": [
+      119
+    ]
+  },
+  "src/domains/play/ui/PlayAddSpell.tsx": {
+    "max-lines-per-function Arrow function": [
+      77
+    ],
+    "max-lines-per-function Function 'PlayAddSpell'": [
+      153
+    ]
+  },
+  "src/domains/play/ui/PlayAfterHit.tsx": {
+    "max-lines-per-function Function 'PlayAfterHit'": [
+      125
+    ]
+  },
+  "src/domains/play/ui/PlayBio.tsx": {
+    "max-lines-per-function Function 'BioEditor'": [
+      162
+    ]
+  },
+  "src/domains/play/ui/PlayCentre.tsx": {
+    "complexity Arrow function": [
+      27,
+      18
+    ],
+    "complexity Function 'ActionLine'": [
+      48
+    ],
+    "complexity Function 'TurnStrip'": [
+      36
+    ],
+    "max-lines File": [
+      1352
+    ],
+    "max-lines-per-function Arrow function": [
+      102,
+      87,
+      61
+    ],
+    "max-lines-per-function Function 'ActionLine'": [
+      311
+    ],
+    "max-lines-per-function Function 'ActionsPane'": [
+      119
+    ],
+    "max-lines-per-function Function 'InventoryPane'": [
+      237
+    ],
+    "max-lines-per-function Function 'PlayCentre'": [
+      65
+    ],
+    "max-lines-per-function Function 'Playbook'": [
+      62
+    ],
+    "max-lines-per-function Function 'SpellsPane'": [
+      131
+    ],
+    "max-lines-per-function Function 'TurnStrip'": [
+      183
+    ]
+  },
+  "src/domains/play/ui/PlayCheck.tsx": {
+    "complexity Function 'PlayCheck'": [
+      48
+    ],
+    "max-lines-per-function Function 'PlayCheck'": [
+      230
+    ]
+  },
+  "src/domains/play/ui/PlayCompanions.tsx": {
+    "max-lines-per-function Arrow function": [
+      67
+    ],
+    "max-lines-per-function Function 'CompanionTarget'": [
+      65
+    ],
+    "max-lines-per-function Function 'PlayCompanions'": [
+      148
+    ],
+    "max-lines-per-function Function 'ReviveRow'": [
+      79
+    ]
+  },
+  "src/domains/play/ui/PlayConcentration.tsx": {
+    "max-lines-per-function Function 'PlayConcentration'": [
+      62
+    ]
+  },
+  "src/domains/play/ui/PlayConcentrationSave.tsx": {
+    "complexity Function 'Prompt'": [
+      21
+    ],
+    "max-lines-per-function Function 'Prompt'": [
+      276
+    ]
+  },
+  "src/domains/play/ui/PlayConditions.tsx": {
+    "complexity Function 'PlayConditions'": [
+      35
+    ],
+    "max-lines-per-function Arrow function": [
+      64
+    ],
+    "max-lines-per-function Function 'PlayConditions'": [
+      306
+    ]
+  },
+  "src/domains/play/ui/PlayCustomFeature.tsx": {
+    "complexity Function 'PlayCustomFeature'": [
+      16
+    ],
+    "max-lines-per-function Function 'PlayCustomFeature'": [
+      131
+    ]
+  },
+  "src/domains/play/ui/PlayCustomItem.tsx": {
+    "max-lines-per-function Function 'PlayCustomItem'": [
+      85
+    ]
+  },
+  "src/domains/play/ui/PlayCustomSpell.tsx": {
+    "max-lines-per-function Function 'PlayCustomSpell'": [
+      156
+    ]
+  },
+  "src/domains/play/ui/PlayDefenses.tsx": {
+    "max-lines-per-function Function 'AddDefense'": [
+      67
+    ],
+    "max-lines-per-function Function 'PlayDefenses'": [
+      95
+    ]
+  },
+  "src/domains/play/ui/PlayDown.tsx": {
+    "complexity Function 'PlayDown'": [
+      16
+    ],
+    "max-lines-per-function Function 'PlayDown'": [
+      135
+    ]
+  },
+  "src/domains/play/ui/PlayEffects.tsx": {
+    "max-lines-per-function Function 'PlayEffects'": [
+      115
+    ]
+  },
+  "src/domains/play/ui/PlayFamiliarPicker.tsx": {
+    "max-lines-per-function Function 'PlayFamiliarPicker'": [
+      113
+    ]
+  },
+  "src/domains/play/ui/PlayFeatSpellRepair.tsx": {
+    "max-lines-per-function Function 'PlayFeatSpellRepair'": [
+      96
+    ]
+  },
+  "src/domains/play/ui/PlayFeatures.tsx": {
+    "complexity Function 'FeatureRow'": [
+      26
+    ],
+    "max-lines-per-function Function 'FeatureRow'": [
+      99
+    ],
+    "max-lines-per-function Function 'PlayFeatures'": [
+      146
+    ]
+  },
+  "src/domains/play/ui/PlayFormPicker.tsx": {
+    "max-lines-per-function Function 'PlayFormPicker'": [
+      87
+    ]
+  },
+  "src/domains/play/ui/PlayHp.tsx": {
+    "complexity Function 'PlayHp'": [
+      40
+    ],
+    "max-lines-per-function Function 'PlayHp'": [
+      232
+    ]
+  },
+  "src/domains/play/ui/PlayInspiration.tsx": {
+    "max-lines-per-function Function 'PlayInspiration'": [
+      122
+    ]
+  },
+  "src/domains/play/ui/PlayItemPane.tsx": {
+    "complexity Function 'PlayItemPane'": [
+      41
+    ],
+    "max-lines-per-function Function 'PlayCoinPane'": [
+      99
+    ],
+    "max-lines-per-function Function 'PlayItemPane'": [
+      202
+    ]
+  },
+  "src/domains/play/ui/PlayLeft.tsx": {
+    "complexity Arrow function": [
+      21
+    ],
+    "max-lines-per-function Arrow function": [
+      168
+    ],
+    "max-lines-per-function Function 'PlayLeft'": [
+      272
+    ]
+  },
+  "src/domains/play/ui/PlayManageDefenses.tsx": {
+    "max-lines-per-function Function 'DefenseSection'": [
+      114
+    ]
+  },
+  "src/domains/play/ui/PlayManageProficiencies.tsx": {
+    "max-lines-per-function Function 'ProfSection'": [
+      106
+    ]
+  },
+  "src/domains/play/ui/PlayManageSlots.tsx": {
+    "max-lines-per-function Function 'PlayManageSlots'": [
+      82
+    ]
+  },
+  "src/domains/play/ui/PlayMovement.tsx": {
+    "max-lines-per-function Function 'PlayMovementDialog'": [
+      81
+    ]
+  },
+  "src/domains/play/ui/PlayNumberPane.tsx": {
+    "complexity Function 'PlayNumberPane'": [
+      35
+    ],
+    "max-lines-per-function Function 'PlayNumberPane'": [
+      208
+    ]
+  },
+  "src/domains/play/ui/PlayPrepare.tsx": {
+    "max-lines-per-function Function 'PlayPrepare'": [
+      281
+    ],
+    "max-lines-per-function Function 'preparedList'": [
+      87
+    ]
+  },
+  "src/domains/play/ui/PlayPrompts.tsx": {
+    "complexity Function 'HitDiceStep'": [
+      28
+    ],
+    "complexity Function 'SlotStep'": [
+      16
+    ],
+    "max-lines File": [
+      980
+    ],
+    "max-lines-per-function Function 'HitDiceStep'": [
+      102
+    ],
+    "max-lines-per-function Function 'SlotRecoveryStep'": [
+      78
+    ],
+    "max-lines-per-function Function 'SlotStep'": [
+      134
+    ],
+    "max-lines-per-function Function 'SpellListStep'": [
+      85
+    ],
+    "max-lines-per-function Function 'TargetStep'": [
+      89
+    ]
+  },
+  "src/domains/play/ui/PlayRest.tsx": {
+    "complexity Function 'PlayRest'": [
+      40
+    ],
+    "max-lines-per-function Function 'PlayRest'": [
+      231
+    ]
+  },
+  "src/domains/play/ui/PlayRestSummary.tsx": {
+    "complexity Function 'PlayRestSummary'": [
+      17
+    ],
+    "max-lines-per-function Function 'PlayRestSummary'": [
+      119
+    ]
+  },
+  "src/domains/play/ui/PlayRight.tsx": {
+    "max-lines-per-function Function 'Initiative'": [
+      174
+    ]
+  },
+  "src/domains/play/ui/PlayScreen.tsx": {
+    "complexity Function 'PlayHeader'": [
+      36
+    ],
+    "complexity Function 'PlaySheet'": [
+      57
+    ],
+    "max-lines File": [
+      871
+    ],
+    "max-lines-per-function Function 'PlayHeader'": [
+      361
+    ],
+    "max-lines-per-function Function 'PlaySheet'": [
+      318
+    ]
+  },
+  "src/domains/play/ui/PlayScrollPick.tsx": {
+    "max-lines-per-function Function 'PlayScrollPick'": [
+      96
+    ]
+  },
+  "src/domains/play/ui/PlayShare.tsx": {
+    "max-lines-per-function Function 'PlayShare'": [
+      107
+    ]
+  },
+  "src/domains/play/ui/PlaySituations.tsx": {
+    "max-lines-per-function Function 'PlaySituations'": [
+      167
+    ]
+  },
+  "src/domains/play/ui/PlaySnapshots.tsx": {
+    "max-lines-per-function Function 'PlaySnapshots'": [
+      172
+    ]
+  },
+  "src/domains/play/ui/PlaySoloTurn.tsx": {
+    "complexity Function 'useSoloTurn'": [
+      32
+    ],
+    "max-lines-per-function Function 'useSoloTurn'": [
+      291
+    ]
+  },
+  "src/domains/play/ui/PlaySpeciesChoices.tsx": {
+    "complexity Function 'SpeciesChoicesDialog'": [
+      30
+    ],
+    "max-lines File": [
+      464
+    ],
+    "max-lines-per-function Function 'SpeciesChoicesDialog'": [
+      322
+    ]
+  },
+  "src/domains/play/ui/PlayTime.tsx": {
+    "complexity Function 'PlayTime'": [
+      17
+    ],
+    "max-lines-per-function Function 'PlayTime'": [
+      136
+    ]
+  },
+  "src/domains/play/ui/PlayTray.tsx": {
+    "complexity Function 'Preview'": [
+      26
+    ],
+    "complexity Function 'TrayDialog'": [
+      20
+    ],
+    "complexity Function 'TrayTargetRow'": [
+      48
+    ],
+    "max-lines File": [
+      624
+    ],
+    "max-lines-per-function Function 'TrayDialog'": [
+      195
+    ],
+    "max-lines-per-function Function 'TrayTargetRow'": [
+      265
+    ]
+  },
+  "src/domains/play/ui/PlayTurnStart.tsx": {
+    "max-lines-per-function Function 'PlayTurnStart'": [
+      62
+    ]
+  },
+  "src/domains/play/ui/PlayWeaponPick.tsx": {
+    "max-lines-per-function Function 'PlayWeaponPick'": [
+      99
+    ]
+  },
+  "src/domains/play/ui/PlayXp.tsx": {
+    "max-lines-per-function Function 'PlayXpDialog'": [
+      75
+    ]
+  },
+  "src/domains/play/ui/PostRollEntry.tsx": {
+    "complexity Function 'usePostRollEntry'": [
+      27
+    ],
+    "max-lines-per-function Function 'usePostRollEntry'": [
+      182
+    ]
+  },
+  "src/domains/play/ui/SharedScreen.tsx": {
+    "max-lines-per-function Function 'SharedScreen'": [
+      62
+    ]
+  },
+  "src/domains/roster/ui/RosterBulkBar.tsx": {
+    "max-lines-per-function Function 'RosterBulkBar'": [
+      72
+    ]
+  },
+  "src/domains/roster/ui/RosterScreen.tsx": {
+    "complexity Function 'RosterScreen'": [
+      20
+    ],
+    "max-lines File": [
+      465
+    ],
+    "max-lines-per-function Function 'CharacterCard'": [
+      164
+    ],
+    "max-lines-per-function Function 'RosterScreen'": [
+      153
+    ]
+  },
+  "src/domains/search/global-search.ts": {
+    "complexity Function 'searchEntries'": [
+      20
+    ]
+  },
+  "src/domains/search/ui/SearchPalette.tsx": {
+    "max-lines-per-function Function 'SearchPalette'": [
+      142
+    ]
+  },
+  "src/domains/spells/option-info.ts": {
+    "complexity Function 'optionInfo'": [
+      28
+    ],
+    "max-lines-per-function Function 'optionInfo'": [
+      131
+    ]
+  },
+  "src/domains/spells/ui/PickGrid.tsx": {
+    "complexity Function 'PickGrid'": [
+      44
+    ],
+    "max-lines-per-function Function 'Inspect'": [
+      62
+    ],
+    "max-lines-per-function Function 'PickGrid'": [
+      275
+    ]
+  },
+  "src/domains/treasury/ui/CoinDialog.tsx": {
+    "max-lines-per-function Function 'CoinDialog'": [
+      93
+    ]
+  },
+  "src/domains/treasury/ui/LootDialog.tsx": {
+    "max-lines-per-function Function 'LootDialog'": [
+      138
+    ]
+  },
+  "src/domains/treasury/ui/TreasuryTab.tsx": {
+    "max-lines-per-function Function 'TreasuryTab'": [
+      272
+    ]
+  },
+  "src/features/account/AdminPage.tsx": {
+    "complexity Function 'AdminPage'": [
+      19
+    ],
+    "complexity Function 'UserRow'": [
+      23
+    ],
+    "max-lines File": [
+      1205
+    ],
+    "max-lines-per-function Arrow function": [
+      105,
+      99
+    ],
+    "max-lines-per-function Function 'AdminPage'": [
+      368
+    ],
+    "max-lines-per-function Function 'BugInbox'": [
+      146
+    ],
+    "max-lines-per-function Function 'BugReportDetail'": [
+      77
+    ],
+    "max-lines-per-function Function 'DiagnosticsInbox'": [
+      130
+    ],
+    "max-lines-per-function Function 'UserRow'": [
+      223
+    ]
+  },
+  "src/features/account/SettingsPage.tsx": {
+    "complexity Function 'SettingsPage'": [
+      17
+    ],
+    "max-lines-per-function Function 'SettingsPage'": [
+      137
+    ]
+  },
+  "src/features/campaigns/CampaignArtControl.tsx": {
+    "max-lines-per-function Function 'CampaignArtControl'": [
+      72
+    ]
+  },
+  "src/features/campaigns/CampaignHubPage.tsx": {
+    "max-lines-per-function Function 'CampaignHub'": [
+      71
+    ],
+    "max-lines-per-function Function 'CampaignWorkspace'": [
+      121
+    ],
+    "max-lines-per-function Function 'CampaignWorkspaceNav'": [
+      69
+    ]
+  },
+  "src/features/campaigns/CampaignInvite.tsx": {
+    "max-lines-per-function Function 'CampaignInvite'": [
+      70
+    ]
+  },
+  "src/features/campaigns/CampaignsListPage.tsx": {
+    "complexity Function 'CampaignCard'": [
+      18
+    ],
+    "max-lines-per-function Function 'CampaignCard'": [
+      176
+    ],
+    "max-lines-per-function Function 'CampaignsListPage'": [
+      143
+    ]
+  },
+  "src/features/campaigns/Chronicle.tsx": {
+    "complexity Function 'Chronicle'": [
+      17
+    ],
+    "max-lines-per-function Function 'Chronicle'": [
+      113
+    ],
+    "max-lines-per-function Function 'ChronicleEditor'": [
+      118
+    ]
+  },
+  "src/features/campaigns/CreateCampaignModal.tsx": {
+    "max-lines-per-function Function 'CreateCampaignModal'": [
+      127
+    ]
+  },
+  "src/features/campaigns/DmTools.tsx": {
+    "max-lines-per-function Function 'DmTools'": [
+      144
+    ]
+  },
+  "src/features/campaigns/JoinCampaignModal.tsx": {
+    "max-lines-per-function Function 'JoinCampaignModal'": [
+      85
+    ]
+  },
+  "src/features/campaigns/LastTime.tsx": {
+    "max-lines-per-function Function 'LastTime'": [
+      136
+    ]
+  },
+  "src/features/campaigns/MemberSheetView.tsx": {
+    "complexity Function 'MemberSheet'": [
+      21
+    ],
+    "max-lines-per-function Function 'MemberSheet'": [
+      93
+    ]
+  },
+  "src/features/campaigns/Party.tsx": {
+    "complexity Function 'CombatLayer'": [
+      31
+    ],
+    "complexity Function 'MemberCard'": [
+      24
+    ],
+    "complexity Function 'Party'": [
+      26
+    ],
+    "max-lines File": [
+      1125
+    ],
+    "max-lines-per-function Function 'CombatLayer'": [
+      549
+    ],
+    "max-lines-per-function Function 'MemberCard'": [
+      153
+    ],
+    "max-lines-per-function Function 'Party'": [
+      192
+    ]
+  },
+  "src/features/campaigns/PartySummary.tsx": {
+    "max-lines-per-function Function 'PartySummary'": [
+      133
+    ]
+  },
+  "src/features/campaigns/SectionPanel.tsx": {
+    "max-lines-per-function Function 'SectionPanel'": [
+      98
+    ]
+  },
+  "src/features/campaigns/SessionDayReport.tsx": {
+    "max-lines-per-function Function 'SessionDayReport'": [
+      77
+    ]
+  },
+  "src/features/campaigns/Sessions.tsx": {
+    "complexity Function 'Sessions'": [
+      17
+    ],
+    "max-lines File": [
+      470
+    ],
+    "max-lines-per-function Function 'Sessions'": [
+      406
+    ],
+    "max-lines-per-function Function 'renderSession'": [
+      117
+    ]
+  },
+  "src/features/campaigns/SharedNotes.tsx": {
+    "complexity Function 'SharedNotes'": [
+      18
+    ],
+    "max-lines-per-function Function 'SharedNotes'": [
+      298
+    ],
+    "max-lines-per-function Function 'renderNote'": [
+      114
+    ]
+  },
+  "src/features/campaigns/Treasury.tsx": {
+    "max-lines-per-function Function 'Treasury'": [
+      196
+    ]
+  },
+  "src/features/campaigns/campaign-io.ts": {
+    "complexity Arrow function": [
+      25,
+      24
+    ],
+    "complexity Function 'peerCombatEffectPatch'": [
+      16
+    ],
+    "max-lines File": [
+      2059
+    ],
+    "max-lines-per-function Arrow function": [
+      69,
+      63
+    ],
+    "max-lines-per-function Async function 'advanceEncounterTurn'": [
+      104
+    ],
+    "max-lines-per-function Async function 'applyPersistentCombatEffectOperations'": [
+      68
+    ],
+    "max-lines-per-function Async function 'writeCombatEffectOnce'": [
+      118
+    ]
+  },
+  "src/features/campaigns/campaignStore.ts": {
+    "max-lines-per-function Arrow function": [
+      75
+    ]
+  },
+  "src/features/campaigns/chest.ts": {
+    "max-lines-per-function Function 'planLoot'": [
+      74
+    ]
+  },
+  "src/features/campaigns/chronicleStore.ts": {
+    "max-lines-per-function Arrow function": [
+      63
+    ]
+  },
+  "src/features/campaigns/combat-chronicle.ts": {
+    "complexity Function 'undoHpEvent'": [
+      16
+    ]
+  },
+  "src/features/campaigns/combat-lifecycle-io.ts": {
+    "max-lines File": [
+      884
+    ],
+    "max-lines-per-function Async function 'damagePcFromDm'": [
+      76
+    ]
+  },
+  "src/features/campaigns/combat-lifecycle.ts": {
+    "complexity Function 'planMonsterEdit'": [
+      18
+    ],
+    "complexity Function 'planMonsterUse'": [
+      16
+    ],
+    "max-lines File": [
+      701
+    ]
+  },
+  "src/features/campaigns/dev-fixture.ts": {
+    "max-lines File": [
+      1334
+    ],
+    "max-lines-per-function Function 'makeDevCampaign'": [
+      202
+    ],
+    "max-lines-per-function Function 'makeDevChronicleCombat'": [
+      159
+    ],
+    "max-lines-per-function Function 'makeDevEncounter'": [
+      115
+    ],
+    "max-lines-per-function Function 'makeDevEvening'": [
+      96
+    ],
+    "max-lines-per-function Function 'makeDevGlobalCombat'": [
+      75
+    ],
+    "max-lines-per-function Function 'makeDevNotes'": [
+      63
+    ],
+    "max-lines-per-function Function 'makeDevSessions'": [
+      90
+    ],
+    "max-lines-per-function Function 'makeDevTableFight'": [
+      73
+    ],
+    "max-lines-per-function Function 'makeTurnFlickerSteps'": [
+      71
+    ]
+  },
+  "src/features/campaigns/encounter-bestiary.tsx": {
+    "max-lines-per-function Function 'EncounterAddMonsterBody'": [
+      62
+    ],
+    "max-lines-per-function Function 'EncounterStatblockModal'": [
+      62
+    ]
+  },
+  "src/features/campaigns/encounter-custom-monsters.tsx": {
+    "complexity Function 'EncounterCustomMonsters'": [
+      19
+    ],
+    "max-lines-per-function Function 'DraftMonsterPortrait'": [
+      100
+    ],
+    "max-lines-per-function Function 'EncounterCustomMonsters'": [
+      208
+    ]
+  },
+  "src/features/campaigns/encounter-monster-actions.tsx": {
+    "max-lines-per-function Function 'EncounterMonsterActions'": [
+      78
+    ],
+    "max-lines-per-function Function 'MonsterActionTray'": [
+      116
+    ],
+    "max-lines-per-function Function 'applyMonsterAction'": [
+      122
+    ]
+  },
+  "src/features/campaigns/encounter-trait-chips.tsx": {
+    "max-lines-per-function Function 'EncounterTraitChips'": [
+      71
+    ]
+  },
+  "src/features/campaigns/encounter-view.ts": {
+    "complexity Function 'buildEncounterView'": [
+      47
+    ],
+    "max-lines-per-function Function 'buildEncounterView'": [
+      93
+    ]
+  },
+  "src/features/campaigns/encounter-world-command.ts": {
+    "complexity Function 'mirrorAdversaryCommit'": [
+      28
+    ],
+    "complexity Function 'undoAdversaryChronicleEvent'": [
+      28
+    ],
+    "max-lines File": [
+      476
+    ],
+    "max-lines-per-function Function 'mirrorAdversaryCommit'": [
+      82
+    ],
+    "max-lines-per-function Function 'undoAdversaryChronicleEvent'": [
+      68
+    ]
+  },
+  "src/features/campaigns/gathering-scroll-anchor.ts": {
+    "complexity Arrow function": [
+      16
+    ],
+    "max-lines-per-function Function 'useGatheringScrollAnchor'": [
+      66
+    ]
+  },
+  "src/features/campaigns/global-combat.tsx": {
+    "complexity Arrow function": [
+      34,
+      17
+    ],
+    "max-lines File": [
+      761
+    ],
+    "max-lines-per-function Arrow function": [
+      119,
+      67
+    ],
+    "max-lines-per-function Function 'GlobalCombatMount'": [
+      667
+    ]
+  },
+  "src/features/campaigns/init-vital.tsx": {
+    "complexity Function 'InitVital'": [
+      22
+    ],
+    "max-lines-per-function Function 'InitVital'": [
+      177
+    ]
+  },
+  "src/features/campaigns/party-chronicle.tsx": {
+    "max-lines File": [
+      459
+    ],
+    "max-lines-per-function Function 'ChronicleFeed'": [
+      100
+    ],
+    "max-lines-per-function Function 'EndEncounterDialog'": [
+      160
+    ],
+    "max-lines-per-function Function 'FeedRow'": [
+      93
+    ]
+  },
+  "src/features/campaigns/party-encounter.tsx": {
+    "complexity Function 'AddMonsterForm'": [
+      42
+    ],
+    "complexity Function 'CombatantCard'": [
+      17
+    ],
+    "complexity Function 'MonsterCard'": [
+      41
+    ],
+    "max-lines File": [
+      2348
+    ],
+    "max-lines-per-function Function 'AddMonsterForm'": [
+      297
+    ],
+    "max-lines-per-function Function 'CombatantCard'": [
+      147
+    ],
+    "max-lines-per-function Function 'EncounterBudgetReadout'": [
+      69
+    ],
+    "max-lines-per-function Function 'HpVital'": [
+      139
+    ],
+    "max-lines-per-function Function 'MonsterAcChip'": [
+      66
+    ],
+    "max-lines-per-function Function 'MonsterCard'": [
+      381
+    ],
+    "max-lines-per-function Function 'MonsterInitChip'": [
+      65
+    ],
+    "max-lines-per-function Function 'PcCombatExtras'": [
+      75
+    ],
+    "max-lines-per-function Function 'PcCombatantCard'": [
+      89
+    ],
+    "max-lines-per-function Function 'PcReadyCard'": [
+      226
+    ]
+  },
+  "src/features/campaigns/use-lift-reorder.ts": {
+    "max-lines-per-function Function 'useLiftReorder'": [
+      172
+    ]
+  },
+  "src/features/campaigns/use-party-aura.ts": {
+    "complexity Function 'usePartyAura'": [
+      25
+    ]
+  },
+  "src/features/campaigns/useCampaignBannerCrop.ts": {
+    "max-lines-per-function Function 'useCampaignBannerCrop'": [
+      99
+    ]
+  },
+  "src/features/campaigns/useCampaignSubscription.ts": {
+    "max-lines-per-function Function 'useCampaignSubscription'": [
+      61
+    ]
+  },
+  "src/features/campaigns/useLiveEncounter.ts": {
+    "max-lines-per-function Function 'useLiveEncounter'": [
+      67
+    ]
+  },
+  "src/features/campaigns/useMemberCharacterSubscription.ts": {
+    "max-lines-per-function Arrow function": [
+      135
+    ],
+    "max-lines-per-function Function 'useMemberCharacterSubscription'": [
+      143
+    ]
+  },
+  "src/features/character/BinderFob.tsx": {
+    "max-lines-per-function Function 'BinderFob'": [
+      88
+    ]
+  },
+  "src/features/character/CharacterCockpit.tsx": {
+    "max-lines-per-function Function 'CockpitView'": [
+      128
+    ]
+  },
+  "src/features/character/ChoiceRePicker.tsx": {
+    "max-lines-per-function Function 'ChoiceRePicker'": [
+      81
+    ]
+  },
+  "src/features/character/ConcentrationSaveBanner.tsx": {
+    "max-lines-per-function Function 'ConcentrationSavePrompt'": [
+      240
+    ]
+  },
+  "src/features/character/DyingBanner.tsx": {
+    "complexity Function 'DyingBanner'": [
+      35
+    ],
+    "max-lines-per-function Function 'DyingBanner'": [
+      212
+    ]
+  },
+  "src/features/character/MobileSignet.tsx": {
+    "max-lines-per-function Function 'MobileSignet'": [
+      103
+    ]
+  },
+  "src/features/character/RestModal.tsx": {
+    "complexity Function 'RestFlow'": [
+      56
+    ],
+    "max-lines File": [
+      797
+    ],
+    "max-lines-per-function Function 'RestFlow'": [
+      686
+    ]
+  },
+  "src/features/character/SheetExtrasCoin.tsx": {
+    "max-lines-per-function Function 'SheetExtrasCoin'": [
+      85
+    ]
+  },
+  "src/features/character/SpeciesChoicesBanner.tsx": {
+    "complexity Function 'SpeciesChoicesModal'": [
+      17
+    ],
+    "max-lines-per-function Function 'SpeciesChoicesModal'": [
+      231
+    ]
+  },
+  "src/features/character/center/AttackOutcomeChips.tsx": {
+    "max-lines-per-function Function 'AttackOutcomeChips'": [
+      85
+    ]
+  },
+  "src/features/character/center/CombatHeader.tsx": {
+    "complexity Function 'CombatHeader'": [
+      63
+    ],
+    "max-lines File": [
+      622
+    ],
+    "max-lines-per-function Function 'CombatHeader'": [
+      555
+    ]
+  },
+  "src/features/character/center/HeaderHpControl.tsx": {
+    "complexity Function 'HeaderHpControl'": [
+      16
+    ],
+    "max-lines-per-function Function 'HeaderHpControl'": [
+      247
+    ]
+  },
+  "src/features/character/center/ItemResourceCommandProvider.tsx": {
+    "max-lines-per-function Function 'ItemResourceCommandProvider'": [
+      72
+    ]
+  },
+  "src/features/character/center/MovementSlider.tsx": {
+    "max-lines-per-function Function 'MovementSlider'": [
+      152
+    ]
+  },
+  "src/features/character/center/RollReactionDialog.tsx": {
+    "complexity Function 'RollReactionDialog'": [
+      19
+    ],
+    "max-lines-per-function Function 'RollReactionDialog'": [
+      176
+    ]
+  },
+  "src/features/character/center/SaveOutcomeChips.tsx": {
+    "max-lines-per-function Function 'AloneSave'": [
+      67
+    ]
+  },
+  "src/features/character/center/SituationChips.tsx": {
+    "max-lines-per-function Function 'SituationChips'": [
+      105
+    ]
+  },
+  "src/features/character/center/StatusLedge.tsx": {
+    "complexity Arrow function": [
+      16
+    ],
+    "max-lines-per-function Function 'StatusLedge'": [
+      193
+    ]
+  },
+  "src/features/character/center/TabStrip.tsx": {
+    "max-lines-per-function Function 'TabStrip'": [
+      66
+    ]
+  },
+  "src/features/character/center/ThisTurnTracker.tsx": {
+    "complexity Function 'ThisTurnTracker'": [
+      75
+    ],
+    "max-lines File": [
+      921
+    ],
+    "max-lines-per-function Function 'EconToken'": [
+      63
+    ],
+    "max-lines-per-function Function 'ThisTurnTracker'": [
+      769
+    ]
+  },
+  "src/features/character/center/TurnEconomyProvider.tsx": {
+    "complexity Arrow function": [
+      41,
+      38,
+      27
+    ],
+    "complexity Async function 'commitCastOption'": [
+      35
+    ],
+    "complexity Async function 'commitIntoSlot'": [
+      30
+    ],
+    "complexity Async function 'handleUseReaction'": [
+      32
+    ],
+    "complexity Function 'TurnEconomyProvider'": [
+      22
+    ],
+    "complexity Function 'actionStateBlockMessage'": [
+      17
+    ],
+    "complexity Function 'applyOnCastRegains'": [
+      24
+    ],
+    "complexity Function 'applyUse'": [
+      34
+    ],
+    "complexity Function 'durableTurnChanged'": [
+      16
+    ],
+    "complexity Function 'handleDivineInterventionCast'": [
+      31
+    ],
+    "complexity Function 'handleSelect'": [
+      33
+    ],
+    "complexity Function 'prepareResolution'": [
+      16
+    ],
+    "complexity Function 'reactToHit'": [
+      23
+    ],
+    "max-lines File": [
+      3223
+    ],
+    "max-lines-per-function Arrow function": [
+      80,
+      77,
+      66
+    ],
+    "max-lines-per-function Async function 'commitCastOption'": [
+      149
+    ],
+    "max-lines-per-function Async function 'commitIntoSlot'": [
+      126
+    ],
+    "max-lines-per-function Async function 'handleUseReaction'": [
+      78
+    ],
+    "max-lines-per-function Function 'TurnEconomyProvider'": [
+      2943
+    ],
+    "max-lines-per-function Function 'applyOnCastRegains'": [
+      91
+    ],
+    "max-lines-per-function Function 'applyUse'": [
+      70
+    ],
+    "max-lines-per-function Function 'configureSpellCast'": [
+      79
+    ],
+    "max-lines-per-function Function 'handleDivineInterventionCast'": [
+      132
+    ],
+    "max-lines-per-function Function 'handleSelect'": [
+      87
+    ],
+    "max-lines-per-function Function 'prepareResolution'": [
+      78
+    ],
+    "max-lines-per-function Function 'reactToHit'": [
+      62
+    ],
+    "max-lines-per-function Function 'reactionCommit'": [
+      81
+    ],
+    "max-lines-per-function Function 'spendRider'": [
+      75
+    ]
+  },
+  "src/features/character/center/action-state-commit.ts": {
+    "complexity Function 'activateActionState'": [
+      33
+    ],
+    "max-lines-per-function Function 'activateActionState'": [
+      113
+    ]
+  },
+  "src/features/character/center/apply-tray.ts": {
+    "complexity Arrow function": [
+      71,
+      18
+    ],
+    "complexity Function 'applyTray'": [
+      22
+    ],
+    "complexity Function 'givePeer'": [
+      18
+    ],
+    "max-lines File": [
+      650
+    ],
+    "max-lines-per-function Arrow function": [
+      204
+    ],
+    "max-lines-per-function Function 'applyTray'": [
+      288
+    ],
+    "max-lines-per-function Function 'givePeer'": [
+      95
+    ]
+  },
+  "src/features/character/center/end-turn-wiring.ts": {
+    "max-lines-per-function Function 'storeEndTurnPorts'": [
+      75
+    ]
+  },
+  "src/features/character/center/extra-turn.ts": {
+    "max-lines-per-function Function 'takeSoloExtraTurn'": [
+      74
+    ]
+  },
+  "src/features/character/center/tabs/BioTab.tsx": {
+    "complexity Function 'BioTab'": [
+      56
+    ],
+    "max-lines File": [
+      1147
+    ],
+    "max-lines-per-function Function 'BioTab'": [
+      732
+    ]
+  },
+  "src/features/character/center/tabs/CombatAlgorithm.tsx": {
+    "max-lines File": [
+      572
+    ],
+    "max-lines-per-function Arrow function": [
+      135
+    ],
+    "max-lines-per-function Function 'CombatAlgorithm'": [
+      322
+    ],
+    "max-lines-per-function Function 'EditableSubStep'": [
+      92
+    ],
+    "max-lines-per-function Function 'ImportJSONModal'": [
+      98
+    ]
+  },
+  "src/features/character/center/tabs/FeaturesTab.tsx": {
+    "complexity Arrow function": [
+      27
+    ],
+    "max-lines File": [
+      736
+    ],
+    "max-lines-per-function Arrow function": [
+      226,
+      219
+    ],
+    "max-lines-per-function Function 'FeaturesTab'": [
+      614
+    ]
+  },
+  "src/features/character/center/tabs/InventoryTab.tsx": {
+    "max-lines File": [
+      474
+    ],
+    "max-lines-per-function Arrow function": [
+      64
+    ],
+    "max-lines-per-function Function 'InventoryTab'": [
+      393
+    ]
+  },
+  "src/features/character/center/tabs/PlayTab.tsx": {
+    "complexity Function 'CombatActionCard'": [
+      55
+    ],
+    "complexity Function 'PlayTab'": [
+      35
+    ],
+    "complexity Function 'ReactionCard'": [
+      17
+    ],
+    "complexity Function 'combatFacts'": [
+      21
+    ],
+    "complexity Function 'combatGloss'": [
+      31
+    ],
+    "max-lines File": [
+      1856
+    ],
+    "max-lines-per-function Function 'ActionCheckEntry'": [
+      128
+    ],
+    "max-lines-per-function Function 'ActionGroup'": [
+      83
+    ],
+    "max-lines-per-function Function 'CombatActionCard'": [
+      325
+    ],
+    "max-lines-per-function Function 'EscapeCheckEntry'": [
+      62
+    ],
+    "max-lines-per-function Function 'PlayTab'": [
+      631
+    ],
+    "max-lines-per-function Function 'ReactionCard'": [
+      99
+    ],
+    "max-lines-per-function Function 'combatFacts'": [
+      106
+    ],
+    "max-lines-per-function Function 'combatGloss'": [
+      86
+    ]
+  },
+  "src/features/character/center/tabs/SpellsTab.tsx": {
+    "max-lines File": [
+      490
+    ],
+    "max-lines-per-function Function 'SpellsTab'": [
+      442
+    ]
+  },
+  "src/features/character/center/tabs/WizardSpellChoices.tsx": {
+    "complexity Function 'WizardSpellChoices'": [
+      17
+    ],
+    "max-lines-per-function Function 'WizardSpellChoices'": [
+      113
+    ]
+  },
+  "src/features/character/center/tabs/combat-card-helpers.ts": {
+    "complexity Function 'combatVerdict'": [
+      29
+    ]
+  },
+  "src/features/character/center/tabs/inventory/ArmorCard.tsx": {
+    "complexity Function 'ArmorCard'": [
+      30
+    ],
+    "max-lines-per-function Function 'ArmorCard'": [
+      189
+    ]
+  },
+  "src/features/character/center/tabs/inventory/GearCard.tsx": {
+    "complexity Function 'GearCard'": [
+      55
+    ],
+    "max-lines-per-function Function 'GearCard'": [
+      297
+    ]
+  },
+  "src/features/character/center/tabs/inventory/WeaponCard.tsx": {
+    "complexity Function 'WeaponCard'": [
+      29
+    ],
+    "max-lines-per-function Function 'WeaponCard'": [
+      283
+    ]
+  },
+  "src/features/character/center/tabs/spells/CustomSpellEditForm.tsx": {
+    "max-lines-per-function Function 'CustomSpellEditForm'": [
+      157
+    ]
+  },
+  "src/features/character/center/tabs/spells/SpellCard.tsx": {
+    "complexity Function 'SpellCard'": [
+      71
+    ],
+    "max-lines-per-function Function 'SpellCard'": [
+      235
+    ]
+  },
+  "src/features/character/center/tabs/spells/SpellCastSummary.tsx": {
+    "complexity Function 'SpellCastSummary'": [
+      25
+    ],
+    "max-lines-per-function Function 'SpellCastSummary'": [
+      206
+    ],
+    "max-lines-per-function Function 'SpellLevelFilter'": [
+      78
+    ]
+  },
+  "src/features/character/center/tabs/spells/spell-card-helpers.ts": {
+    "complexity Function 'buildFacts'": [
+      25
+    ],
+    "complexity Function 'buildVerdict'": [
+      34
+    ],
+    "max-lines-per-function Function 'buildFacts'": [
+      67
+    ]
+  },
+  "src/features/character/center/target-step.ts": {
+    "complexity Function 'targetStepFor'": [
+      31
+    ]
+  },
+  "src/features/character/companions/FamiliarPanel.tsx": {
+    "complexity Function 'FamiliarPanel'": [
+      25
+    ],
+    "max-lines-per-function Function 'FamiliarPanel'": [
+      174
+    ]
+  },
+  "src/features/character/companions/SummonedMonstersPanel.tsx": {
+    "complexity Function 'SummonedMonstersPanel'": [
+      17
+    ],
+    "max-lines-per-function Function 'SummonedMonstersPanel'": [
+      153
+    ]
+  },
+  "src/features/character/companions/familiar-picker.tsx": {
+    "max-lines-per-function Function 'FamiliarFormPicker'": [
+      75
+    ]
+  },
+  "src/features/character/conflict-rescue.ts": {
+    "max-lines-per-function Function 'createConflictRescue'": [
+      77
+    ]
+  },
+  "src/features/character/hud/LeftHud.tsx": {
+    "complexity Function 'LeftHud'": [
+      18
+    ],
+    "max-lines File": [
+      567
+    ],
+    "max-lines-per-function Function 'LeftHud'": [
+      525
+    ]
+  },
+  "src/features/character/molecules/ActionLog.tsx": {
+    "max-lines-per-function Function 'ActionLog'": [
+      144
+    ]
+  },
+  "src/features/character/molecules/ConditionEditor.tsx": {
+    "max-lines-per-function Function 'ConditionEditor'": [
+      185
+    ]
+  },
+  "src/features/character/molecules/DeathSaves.tsx": {
+    "max-lines-per-function Function 'DeathSaves'": [
+      72
+    ]
+  },
+  "src/features/character/molecules/HpEditPopover.tsx": {
+    "complexity Function 'HpEditPopover'": [
+      50
+    ],
+    "max-lines File": [
+      545
+    ],
+    "max-lines-per-function Function 'HpEditPopover'": [
+      438
+    ]
+  },
+  "src/features/character/molecules/ItemResourceRailRow.tsx": {
+    "complexity Function 'ItemResourceRailRow'": [
+      19
+    ],
+    "max-lines-per-function Function 'ItemResourceRailRow'": [
+      94
+    ]
+  },
+  "src/features/character/molecules/OverrideChipSet.tsx": {
+    "max-lines-per-function Function 'OverrideChipSet'": [
+      110
+    ]
+  },
+  "src/features/character/molecules/RailNotes.tsx": {
+    "max-lines-per-function Function 'RailNotes'": [
+      64
+    ]
+  },
+  "src/features/character/molecules/ResourceRail.tsx": {
+    "complexity Function 'RailTracker'": [
+      16
+    ],
+    "complexity Function 'ResourceRail'": [
+      76
+    ],
+    "max-lines File": [
+      1847
+    ],
+    "max-lines-per-function Function 'AddDefensePicker'": [
+      86
+    ],
+    "max-lines-per-function Function 'ConditionStrip'": [
+      72
+    ],
+    "max-lines-per-function Function 'ExhaustionTrack'": [
+      86
+    ],
+    "max-lines-per-function Function 'RailSlot'": [
+      73
+    ],
+    "max-lines-per-function Function 'RailTracker'": [
+      262
+    ],
+    "max-lines-per-function Function 'ResourceRail'": [
+      954
+    ]
+  },
+  "src/features/character/molecules/TableClockControl.tsx": {
+    "max-lines-per-function Function 'TableClockControl'": [
+      85
+    ]
+  },
+  "src/features/character/molecules/hp-commits.ts": {
+    "complexity Function 'commitDeathSaveEntry'": [
+      20
+    ],
+    "complexity Function 'enterDamage'": [
+      36
+    ],
+    "max-lines-per-function Function 'enterDamage'": [
+      89
+    ]
+  },
+  "src/features/character/molecules/use-hp-controls.ts": {
+    "max-lines-per-function Function 'useHpControls'": [
+      115
+    ]
+  },
+  "src/features/character/number-overrides.ts": {
+    "complexity Function 'storedOverride'": [
+      22
+    ]
+  },
+  "src/features/character/pass-time.ts": {
+    "complexity Arrow function": [
+      17
+    ]
+  },
+  "src/features/character/rest-world-boundary.ts": {
+    "complexity Function 'planWorldRest'": [
+      19
+    ],
+    "complexity Function 'restOnce'": [
+      22
+    ],
+    "max-lines File": [
+      463
+    ],
+    "max-lines-per-function Function 'planWorldRest'": [
+      71
+    ],
+    "max-lines-per-function Function 'recoveredCharacterState'": [
+      83
+    ],
+    "max-lines-per-function Function 'restOnce'": [
+      91
+    ]
+  },
+  "src/features/character/use-rest-commit.ts": {
+    "max-lines-per-function Function 'useRestCommit'": [
+      99
+    ]
+  },
+  "src/features/character/useCharacterSessionLog.ts": {
+    "max-lines-per-function Function 'useCharacterSessionLog'": [
+      75
+    ]
+  },
+  "src/features/character/useCollectPickups.ts": {
+    "max-lines-per-function Arrow function": [
+      71
+    ],
+    "max-lines-per-function Function 'useCollectPickups'": [
+      76
+    ]
+  },
+  "src/features/compendium/CompendiumPage.tsx": {
+    "max-lines-per-function Function 'CompendiumBrowser'": [
+      176
+    ],
+    "max-lines-per-function Function 'CompendiumPage'": [
+      89
+    ]
+  },
+  "src/features/compendium/picker/CompendiumPicker.tsx": {
+    "max-lines-per-function Function 'CompendiumPicker'": [
+      121
+    ]
+  },
+  "src/features/compendium/picker/ResultList.tsx": {
+    "max-lines-per-function Function 'VirtualRows'": [
+      147
+    ]
+  },
+  "src/features/compendium/picker/detail.tsx": {
+    "max-lines-per-function Function 'CompendiumDetailBody'": [
+      76
+    ]
+  },
+  "src/features/compendium/picker/specs/equipment.tsx": {
+    "complexity Method 'detail'": [
+      17
+    ],
+    "max-lines-per-function Method 'detail'": [
+      75
+    ]
+  },
+  "src/features/compendium/picker/specs/feat.tsx": {
+    "max-lines-per-function Method 'detail'": [
+      67
+    ]
+  },
+  "src/features/compendium/picker/specs/feature.tsx": {
+    "max-lines-per-function Method 'detail'": [
+      87
+    ]
+  },
+  "src/features/compendium/picker/specs/spell.tsx": {
+    "complexity Method 'detail'": [
+      18
+    ],
+    "max-lines-per-function Method 'detail'": [
+      100
+    ]
+  },
+  "src/features/compendium/picker/useCompendiumPicker.ts": {
+    "complexity Function 'useCompendiumPicker'": [
+      16
+    ],
+    "max-lines-per-function Function 'useCompendiumPicker'": [
+      142
+    ]
+  },
+  "src/features/creation/CreationWizard.tsx": {
+    "complexity Function 'CreationWizard'": [
+      94
+    ],
+    "max-lines File": [
+      1380
+    ],
+    "max-lines-per-function Function 'CreationWizard'": [
+      1278
+    ]
+  },
+  "src/features/creation/steps/AbilitiesStep.tsx": {
+    "max-lines-per-function Function 'BgAsiPicker'": [
+      86
+    ]
+  },
+  "src/features/creation/steps/ClassGallery.tsx": {
+    "max-lines-per-function Function 'ClassGallery'": [
+      74
+    ]
+  },
+  "src/features/creation/steps/EquipmentStep.tsx": {
+    "max-lines-per-function Function 'EquipmentForkSection'": [
+      77
+    ]
+  },
+  "src/features/creation/steps/ReviewStep.tsx": {
+    "max-lines-per-function Function 'CharacterPreviewCard'": [
+      83
+    ],
+    "max-lines-per-function Function 'HpModeSelector'": [
+      86
+    ]
+  },
+  "src/features/leveling/LevelUpWizard.tsx": {
+    "complexity Arrow function": [
+      38
+    ],
+    "complexity Async function 'handleConfirm'": [
+      25
+    ],
+    "complexity Function 'LevelUpWizard'": [
+      162
+    ],
+    "max-lines File": [
+      1993
+    ],
+    "max-lines-per-function Async function 'handleConfirm'": [
+      68
+    ],
+    "max-lines-per-function Function 'ClassForkGallery'": [
+      95
+    ],
+    "max-lines-per-function Function 'HpStep'": [
+      107
+    ],
+    "max-lines-per-function Function 'LevelUpWizard'": [
+      1536
+    ]
+  },
+  "src/features/leveling/multiclass-cause.tsx": {
+    "max-lines-per-function Function 'MulticlassFilteredCause'": [
+      68
+    ]
+  },
+  "src/features/report/ReportDialog.tsx": {
+    "complexity Function 'ReportBody'": [
+      26
+    ],
+    "max-lines File": [
+      408
+    ],
+    "max-lines-per-function Function 'ReportBody'": [
+      330
+    ]
+  },
+  "src/features/roster/CharacterCard.tsx": {
+    "complexity Function 'CharacterCard'": [
+      39
+    ],
+    "max-lines-per-function Function 'CharacterCard'": [
+      265
+    ]
+  },
+  "src/features/roster/RosterBulkBar.tsx": {
+    "max-lines-per-function Function 'RosterBulkBar'": [
+      67
+    ]
+  },
+  "src/features/roster/RosterPage.tsx": {
+    "max-lines-per-function Function 'RosterPage'": [
+      191
+    ]
+  },
+  "src/features/roster/use-character-import.tsx": {
+    "complexity Arrow function": [
+      17
+    ],
+    "max-lines-per-function Function 'useCharacterImport'": [
+      106
+    ]
+  },
+  "src/features/roster/use-roster-actions.ts": {
+    "max-lines-per-function Function 'useRosterActions'": [
+      108
+    ]
+  },
+  "src/features/roster/use-roster-bulk-actions.ts": {
+    "max-lines-per-function Function 'useRosterBulkActions'": [
+      162
+    ]
+  },
+  "src/features/wizard/chrome.tsx": {
+    "max-lines-per-function Function 'WizardChrome'": [
+      71
+    ],
+    "max-lines-per-function Function 'WizardNav'": [
+      62
+    ]
+  },
+  "src/features/wizard/feat-list.tsx": {
+    "complexity Function 'FeatEntry'": [
+      17
+    ],
+    "max-lines-per-function Function 'FeatEntry'": [
+      114
+    ],
+    "max-lines-per-function Function 'WizardFeatList'": [
+      132
+    ]
+  },
+  "src/features/wizard/pick-list.tsx": {
+    "complexity Function 'PickRow'": [
+      23
+    ],
+    "max-lines-per-function Function 'PickRow'": [
+      106
+    ],
+    "max-lines-per-function Function 'WizardPickList'": [
+      105
+    ]
+  },
+  "src/features/wizard/point-buy.tsx": {
+    "complexity Arrow function": [
+      21
+    ],
+    "max-lines-per-function Function 'WizardPointBuy'": [
+      103
+    ]
+  },
+  "src/features/wizard/spell-list.tsx": {
+    "complexity Function 'SpellEntry'": [
+      16
+    ],
+    "complexity Function 'WizardSpellList'": [
+      18
+    ],
+    "max-lines-per-function Function 'SpellEntry'": [
+      122
+    ],
+    "max-lines-per-function Function 'WizardSpellList'": [
+      129
+    ]
+  },
+  "src/features/wizard/spell-swap.tsx": {
+    "complexity Function 'WizardSpellSwap'": [
+      22
+    ],
+    "max-lines-per-function Function 'WizardSpellSwap'": [
+      145
+    ]
+  },
+  "src/hooks/useCharacterSubscription.ts": {
+    "complexity Arrow function": [
+      23,
+      21,
+      21
+    ],
+    "max-lines File": [
+      923
+    ],
+    "max-lines-per-function Arrow function": [
+      636,
+      105,
+      104,
+      102
+    ],
+    "max-lines-per-function Function 'useCharacterSubscription'": [
+      779
+    ]
+  },
+  "src/hooks/useCharacters.ts": {
+    "max-lines-per-function Function 'useCharacters'": [
+      106
+    ]
+  },
+  "src/hooks/useGlobalShortcuts.ts": {
+    "complexity Function 'onKey'": [
+      19
+    ]
+  },
+  "src/hooks/useLeaveConfirm.ts": {
+    "max-lines-per-function Function 'useLeaveConfirm'": [
+      61
+    ]
+  },
+  "src/hooks/useMonsterPortrait.ts": {
+    "max-lines-per-function Function 'useMonsterPortrait'": [
+      88
+    ]
+  },
+  "src/hooks/usePortraitCrop.ts": {
+    "max-lines-per-function Function 'usePortraitCrop'": [
+      118
+    ]
+  },
+  "src/lib/action-journal.ts": {
+    "complexity Function 'encounterLifecyclesAreValid'": [
+      24
+    ],
+    "complexity Function 'highWaterMutationIsValid'": [
+      19
+    ],
+    "complexity Function 'isActionStructure'": [
+      29
+    ],
+    "complexity Function 'isTransition'": [
+      17
+    ],
+    "complexity Function 'reduceActionJournal'": [
+      36
+    ],
+    "complexity Function 'replaceStoredHighWater'": [
+      17
+    ],
+    "max-lines File": [
+      1128
+    ],
+    "max-lines-per-function Function 'reduceActionJournal'": [
+      133
+    ]
+  },
+  "src/lib/activities/catalogue.ts": {
+    "complexity Function 'catalogueActions'": [
+      28
+    ],
+    "max-lines-per-function Function 'catalogueActions'": [
+      78
+    ]
+  },
+  "src/lib/activities/from-action.ts": {
+    "complexity Function 'effects'": [
+      46
+    ],
+    "max-lines-per-function Function 'effects'": [
+      154
+    ]
+  },
+  "src/lib/activities/from-creature.ts": {
+    "complexity Function 'translateMonsterEntry'": [
+      28
+    ],
+    "max-lines-per-function Function 'translateMonsterEntry'": [
+      124
+    ]
+  },
+  "src/lib/activities/from-spell.ts": {
+    "complexity Function 'spellEffects'": [
+      39
+    ],
+    "complexity Function 'spellGaps'": [
+      17
+    ],
+    "max-lines-per-function Function 'spellEffects'": [
+      126
+    ],
+    "max-lines-per-function Function 'spellGaps'": [
+      69
+    ]
+  },
+  "src/lib/activities/from-weapon.ts": {
+    "complexity Function 'translateWeapon'": [
+      16
+    ]
+  },
+  "src/lib/activities/monster-print.ts": {
+    "complexity Function 'printedAttack'": [
+      18
+    ],
+    "complexity Function 'printedHitConditions'": [
+      19
+    ],
+    "complexity Function 'printedSpellcasting'": [
+      29
+    ],
+    "complexity Function 'printedTraitFact'": [
+      24
+    ],
+    "complexity Function 'routine'": [
+      16
+    ],
+    "max-lines File": [
+      748
+    ]
+  },
+  "src/lib/aggregate-character.ts": {
+    "max-lines File": [
+      569
+    ]
+  },
+  "src/lib/auth.ts": {
+    "max-lines-per-function Function 'initAuthListener'": [
+      93
+    ]
+  },
+  "src/lib/canonical-fingerprint.ts": {
+    "complexity Arrow function": [
+      43
+    ],
+    "max-lines-per-function Arrow function": [
+      94
+    ],
+    "max-lines-per-function Function 'canonicalJson'": [
+      116
+    ],
+    "max-lines-per-function Function 'sha256'": [
+      67
+    ]
+  },
+  "src/lib/cast-options.ts": {
+    "complexity Function 'buildCastOptions'": [
+      24
+    ],
+    "complexity Function 'metamagicOptionsForCast'": [
+      21
+    ],
+    "max-lines-per-function Function 'buildCastOptions'": [
+      71
+    ]
+  },
+  "src/lib/cast-resolution.ts": {
+    "complexity Function 'actionAtCastLevel'": [
+      23
+    ],
+    "complexity Function 'scaleCombatSummaryAtCastLevel'": [
+      21
+    ],
+    "max-lines-per-function Function 'scaleCombatSummaryAtCastLevel'": [
+      80
+    ]
+  },
+  "src/lib/cast-source-profile.ts": {
+    "complexity Function 'applyCastSourceOverridesToAction'": [
+      19
+    ],
+    "max-lines-per-function Function 'applyCastSourceOverridesToAction'": [
+      63
+    ]
+  },
+  "src/lib/character-codec.ts": {
+    "complexity Function 'buildToMin'": [
+      39
+    ],
+    "complexity Function 'minToBuild'": [
+      36
+    ],
+    "complexity Function 'parseCustomEquipment'": [
+      23
+    ],
+    "complexity Function 'parseCustomSpell'": [
+      23
+    ],
+    "complexity Function 'parseCustomWeapon'": [
+      19
+    ],
+    "complexity Function 'parseSrdEquipmentRef'": [
+      19
+    ],
+    "complexity Function 'parseSrdSpellRef'": [
+      16
+    ],
+    "complexity Function 'validateCharacterData'": [
+      25
+    ],
+    "max-lines File": [
+      1270
+    ],
+    "max-lines-per-function Function 'buildToMin'": [
+      80
+    ]
+  },
+  "src/lib/character-d20-tests.ts": {
+    "max-lines File": [
+      481
+    ],
+    "max-lines-per-function Function 'concentrationSaveD20Context'": [
+      80
+    ]
+  },
+  "src/lib/character-minimal.ts": {
+    "complexity Function 'minimizeCharacter'": [
+      16
+    ],
+    "complexity Function 'rehydrateCharacter'": [
+      27
+    ],
+    "complexity Function 'sanitizeOverrides'": [
+      28
+    ],
+    "max-lines File": [
+      401
+    ],
+    "max-lines-per-function Function 'rehydrateCharacter'": [
+      104
+    ]
+  },
+  "src/lib/character-snapshot-reconciler.ts": {
+    "max-lines-per-function Function 'createCharacterSnapshotReconciler'": [
+      63
+    ]
+  },
+  "src/lib/combat-effect-io.ts": {
+    "complexity Function 'isActiveCombatEffect'": [
+      45
+    ],
+    "complexity Function 'isCombatEffectDuration'": [
+      17
+    ]
+  },
+  "src/lib/combat-effects.ts": {
+    "complexity Function 'resolvePersistentDamage'": [
+      30
+    ],
+    "max-lines File": [
+      859
+    ],
+    "max-lines-per-function Function 'mergeDamageDefenseGrants'": [
+      66
+    ],
+    "max-lines-per-function Function 'resolvePersistentDamage'": [
+      109
+    ]
+  },
+  "src/lib/combat-outcomes.ts": {
+    "complexity Function 'combatOutcomeMatches'": [
+      18
+    ],
+    "complexity Function 'compileCombatOutcomeReceipts'": [
+      21
+    ],
+    "complexity Function 'parseCombatOutcomeReceipt'": [
+      28
+    ],
+    "max-lines-per-function Function 'compileCombatOutcomeReceipts'": [
+      87
+    ]
+  },
+  "src/lib/combat-resolution.ts": {
+    "complexity Arrow function": [
+      27
+    ],
+    "complexity Function 'combatDamageParts'": [
+      59
+    ],
+    "complexity Function 'combatResolutionSpec'": [
+      73
+    ],
+    "max-lines File": [
+      590
+    ],
+    "max-lines-per-function Function 'combatDamageParts'": [
+      124
+    ],
+    "max-lines-per-function Function 'combatResolutionSpec'": [
+      137
+    ]
+  },
+  "src/lib/combat-state-codec.ts": {
+    "complexity Function 'parsePendingConcentrationSaves'": [
+      16
+    ],
+    "complexity Function 'parseStoredCombatState'": [
+      39
+    ],
+    "complexity Function 'parseTurnEconomy'": [
+      25
+    ],
+    "max-lines File": [
+      496
+    ],
+    "max-lines-per-function Function 'parseStoredCombatState'": [
+      113
+    ],
+    "max-lines-per-function Function 'parseTurnEconomy'": [
+      142
+    ]
+  },
+  "src/lib/combat-state-io.ts": {
+    "complexity Function 'ownerCombatPatch'": [
+      24
+    ],
+    "max-lines-per-function Function 'ownerCombatPatch'": [
+      64
+    ]
+  },
+  "src/lib/combat-test-context.ts": {
+    "complexity Function 'composeCombatAttackContext'": [
+      38
+    ],
+    "complexity Function 'evaluateEnteredCombatD20Test'": [
+      23
+    ],
+    "max-lines-per-function Function 'composeCombatAttackContext'": [
+      175
+    ],
+    "max-lines-per-function Function 'evaluateEnteredCombatD20Test'": [
+      69
+    ]
+  },
+  "src/lib/combat-transition.ts": {
+    "complexity Function 'reducePcDamage'": [
+      38
+    ],
+    "max-lines-per-function Function 'reducePcDamage'": [
+      169
+    ]
+  },
+  "src/lib/compute.ts": {
+    "complexity Function 'computeACDetailed'": [
+      77
+    ],
+    "complexity Function 'effectiveUnarmedStrike'": [
+      17
+    ],
+    "complexity Function 'isWeaponProficient'": [
+      16
+    ],
+    "complexity Function 'resolveCompanion'": [
+      42
+    ],
+    "complexity Function 'resolveSpellDamageBonus'": [
+      16
+    ],
+    "max-lines File": [
+      1836
+    ],
+    "max-lines-per-function Function 'computeACDetailed'": [
+      230
+    ],
+    "max-lines-per-function Function 'effectiveUnarmedStrike'": [
+      77
+    ],
+    "max-lines-per-function Function 'resolveCompanion'": [
+      120
+    ]
+  },
+  "src/lib/condition-effects.ts": {
+    "complexity Function 'resolveConditionEffects'": [
+      22
+    ]
+  },
+  "src/lib/condition.ts": {
+    "max-lines File": [
+      724
+    ]
+  },
+  "src/lib/conform-stored-features.ts": {
+    "complexity Function 'conformRaceTraitKey'": [
+      16
+    ]
+  },
+  "src/lib/cost-engine.ts": {
+    "complexity Function 'planResourceConversion'": [
+      26
+    ]
+  },
+  "src/lib/creation/build.ts": {
+    "complexity Function 'buildNewCharacter'": [
+      18
+    ],
+    "max-lines-per-function Function 'buildNewCharacter'": [
+      158
+    ]
+  },
+  "src/lib/creation/draft.ts": {
+    "complexity Function 'creationDraftReducer'": [
+      32
+    ],
+    "complexity Function 'creationFacts'": [
+      44
+    ],
+    "max-lines File": [
+      666
+    ],
+    "max-lines-per-function Function 'creationDraftReducer'": [
+      129
+    ],
+    "max-lines-per-function Function 'creationFacts'": [
+      168
+    ]
+  },
+  "src/lib/creation/rapid.ts": {
+    "complexity Function 'rapidDraft'": [
+      17
+    ]
+  },
+  "src/lib/creation/ready-made.ts": {
+    "complexity Function 'fillReadyMadePicks'": [
+      16
+    ],
+    "max-lines-per-function Function 'fillChoiceSlots'": [
+      74
+    ],
+    "max-lines-per-function Function 'fillReadyMadePicks'": [
+      86
+    ]
+  },
+  "src/lib/d20-test.ts": {
+    "complexity Function 'conformD20TestRequest'": [
+      19
+    ],
+    "complexity Function 'evaluateD20Test'": [
+      29
+    ],
+    "complexity Function 'reviewD20Test'": [
+      19
+    ],
+    "complexity Function 'tableOutcome'": [
+      24
+    ],
+    "max-lines File": [
+      855
+    ],
+    "max-lines-per-function Function 'evaluateD20Test'": [
+      108
+    ],
+    "max-lines-per-function Function 'reviewD20Test'": [
+      76
+    ],
+    "max-lines-per-function Function 'tableOutcome'": [
+      65
+    ]
+  },
+  "src/lib/damage.ts": {
+    "complexity Function 'applyFlatAdjustments'": [
+      19
+    ],
+    "complexity Function 'validComputation'": [
+      46
+    ],
+    "max-lines File": [
+      781
+    ],
+    "max-lines-per-function Function 'applyBinaryDefenses'": [
+      68
+    ],
+    "max-lines-per-function Function 'applyFlatAdjustments'": [
+      109
+    ],
+    "max-lines-per-function Function 'validComputation'": [
+      112
+    ]
+  },
+  "src/lib/dev-admin-fixture.ts": {
+    "max-lines-per-function Function 'devBugReports'": [
+      68
+    ],
+    "max-lines-per-function Function 'makeDevUsers'": [
+      64
+    ]
+  },
+  "src/lib/dev-scenarios.ts": {
+    "complexity Function 'buildScenario'": [
+      44
+    ],
+    "max-lines File": [
+      1576
+    ],
+    "max-lines-per-function Function 'buildDevRosterDocs'": [
+      66
+    ],
+    "max-lines-per-function Function 'buildScenario'": [
+      153
+    ]
+  },
+  "src/lib/dice-formula.ts": {
+    "complexity Function 'countAuthorizedDiceReplacementUses'": [
+      16
+    ],
+    "complexity Function 'evaluateDiceFormula'": [
+      17
+    ],
+    "complexity Function 'requirementSemantics'": [
+      37
+    ],
+    "complexity Function 'resolutionSemantics'": [
+      36
+    ],
+    "complexity Function 'resolveDiceObservation'": [
+      28
+    ],
+    "max-lines File": [
+      761
+    ],
+    "max-lines-per-function Function 'evaluateDiceFormula'": [
+      77
+    ],
+    "max-lines-per-function Function 'requirementSemantics'": [
+      101
+    ],
+    "max-lines-per-function Function 'resolutionSemantics'": [
+      88
+    ],
+    "max-lines-per-function Function 'resolveDiceObservation'": [
+      101
+    ]
+  },
+  "src/lib/encounter-world-store.ts": {
+    "complexity Function 'encounterWorldState'": [
+      32
+    ],
+    "max-lines File": [
+      861
+    ],
+    "max-lines-per-function Function 'encounterWorldState'": [
+      112
+    ]
+  },
+  "src/lib/exact-schema.ts": {
+    "complexity Arrow function": [
+      30
+    ],
+    "complexity Function 'conformNode'": [
+      58
+    ],
+    "max-lines File": [
+      533
+    ],
+    "max-lines-per-function Function 'conformNode'": [
+      106
+    ]
+  },
+  "src/lib/expanded-spells.ts": {
+    "complexity Arrow function": [
+      16
+    ]
+  },
+  "src/lib/feat-spell-choices.ts": {
+    "complexity Arrow function": [
+      18
+    ],
+    "complexity Function 'applySpellChoicePicks'": [
+      21
+    ],
+    "complexity Function 'pendingSpellChoicesForFeat'": [
+      18
+    ],
+    "max-lines-per-function Function 'applySpellChoicePicks'": [
+      72
+    ],
+    "max-lines-per-function Function 'pendingSpellChoicesForFeat'": [
+      69
+    ]
+  },
+  "src/lib/firestore.ts": {
+    "complexity Arrow function": [
+      18
+    ],
+    "max-lines File": [
+      1041
+    ],
+    "max-lines-per-function Function 'createDebouncedSave'": [
+      181
+    ]
+  },
+  "src/lib/grant-schema.ts": {
+    "max-lines File": [
+      2671
+    ]
+  },
+  "src/lib/grants.ts": {
+    "complexity Function 'applyGrantRules'": [
+      352
+    ],
+    "complexity Function 'evaluateGrants'": [
+      25
+    ],
+    "max-lines File": [
+      2468
+    ],
+    "max-lines-per-function Function 'applyGrantRules'": [
+      870
+    ],
+    "max-lines-per-function Function 'emptyAggregate'": [
+      149
+    ],
+    "max-lines-per-function Function 'evaluateGrants'": [
+      1201
+    ]
+  },
+  "src/lib/homebrew-item-effects.ts": {
+    "complexity Function 'readItemEffects'": [
+      19
+    ],
+    "complexity Function 'writeItemEffects'": [
+      16
+    ]
+  },
+  "src/lib/homebrew-monsters.ts": {
+    "complexity Function 'checked'": [
+      18
+    ],
+    "complexity Function 'homebrewMonsterStatBlock'": [
+      20
+    ],
+    "max-lines File": [
+      508
+    ]
+  },
+  "src/lib/integer-expression.ts": {
+    "complexity Function 'evaluate'": [
+      29
+    ],
+    "complexity Function 'withinComplexity'": [
+      20
+    ],
+    "max-lines-per-function Function 'evaluate'": [
+      63
+    ]
+  },
+  "src/lib/item-resource-boundaries.ts": {
+    "complexity Function 'prepareItemResourceBoundary'": [
+      43
+    ],
+    "complexity Function 'prepareItemResourceBoundaryReplay'": [
+      20
+    ],
+    "complexity Function 'simulateItemResourceOperations'": [
+      18
+    ],
+    "complexity Function 'validReplayEntry'": [
+      25
+    ],
+    "max-lines File": [
+      579
+    ],
+    "max-lines-per-function Function 'prepareItemResourceBoundary'": [
+      155
+    ],
+    "max-lines-per-function Function 'prepareItemResourceBoundaryReplay'": [
+      88
+    ],
+    "max-lines-per-function Function 'prepareItemResourceBoundaryRevert'": [
+      66
+    ]
+  },
+  "src/lib/item-resource-controller.ts": {
+    "max-lines-per-function Async method 'prepareBoundary'": [
+      71
+    ],
+    "max-lines-per-function Function 'createItemResourceCommands'": [
+      220
+    ]
+  },
+  "src/lib/item-resources.ts": {
+    "complexity Function 'migrateLegacyItemResources'": [
+      84
+    ],
+    "complexity Function 'resolveItemResources'": [
+      41
+    ],
+    "max-lines File": [
+      592
+    ],
+    "max-lines-per-function Function 'migrateLegacyItemResources'": [
+      288
+    ],
+    "max-lines-per-function Function 'resolveItemResources'": [
+      111
+    ]
+  },
+  "src/lib/jump.ts": {
+    "complexity Function 'deriveJumps'": [
+      22
+    ],
+    "max-lines-per-function Function 'deriveJumps'": [
+      89
+    ]
+  },
+  "src/lib/level-up-commit.ts": {
+    "complexity Function 'applyClassPicks'": [
+      28
+    ],
+    "complexity Function 'commitLevelUp'": [
+      65
+    ],
+    "max-lines File": [
+      414
+    ],
+    "max-lines-per-function Function 'applyClassPicks'": [
+      67
+    ],
+    "max-lines-per-function Function 'commitLevelUp'": [
+      243
+    ]
+  },
+  "src/lib/level-up-plan.ts": {
+    "complexity Arrow function": [
+      20
+    ],
+    "complexity Function 'levelUpPlan'": [
+      79
+    ],
+    "max-lines File": [
+      423
+    ],
+    "max-lines-per-function Function 'levelUpPlan'": [
+      371
+    ]
+  },
+  "src/lib/level-up.ts": {
+    "complexity Function 'applyChecklist'": [
+      28
+    ],
+    "complexity Function 'applyScalingFeatures'": [
+      30
+    ],
+    "complexity Function 'applySpellSlots'": [
+      16
+    ],
+    "complexity Function 'levelUp'": [
+      18
+    ],
+    "max-lines File": [
+      491
+    ],
+    "max-lines-per-function Function 'applyChecklist'": [
+      67
+    ],
+    "max-lines-per-function Function 'applyScalingFeatures'": [
+      91
+    ],
+    "max-lines-per-function Function 'applySpellSlots'": [
+      69
+    ],
+    "max-lines-per-function Function 'levelUp'": [
+      69
+    ]
+  },
+  "src/lib/material-resource.ts": {
+    "complexity Arrow function": [
+      21,
+      16
+    ],
+    "complexity Function 'locateResolvedMaterialResource'": [
+      24
+    ],
+    "max-lines File": [
+      534
+    ],
+    "max-lines-per-function Arrow function": [
+      113,
+      87,
+      77
+    ],
+    "max-lines-per-function Function 'insertResolvedMaterialResource'": [
+      117
+    ],
+    "max-lines-per-function Function 'locateResolvedMaterialResource'": [
+      109
+    ],
+    "max-lines-per-function Function 'removeResolvedMaterialResource'": [
+      92
+    ],
+    "max-lines-per-function Function 'replaceResolvedMaterialResource'": [
+      127
+    ]
+  },
+  "src/lib/material-state.ts": {
+    "complexity Function 'conformInventoryInstance'": [
+      38
+    ],
+    "complexity Function 'parseCharacterMaterialState'": [
+      71
+    ],
+    "complexity Function 'parseCustomItem'": [
+      34
+    ],
+    "complexity Function 'parseEncounter'": [
+      40
+    ],
+    "complexity Function 'parseInventory'": [
+      18
+    ],
+    "complexity Function 'parseObjectOverrides'": [
+      16
+    ],
+    "complexity Function 'parseSharedMaterialState'": [
+      21
+    ],
+    "max-lines File": [
+      1836
+    ],
+    "max-lines-per-function Function 'conformInventoryInstance'": [
+      100
+    ],
+    "max-lines-per-function Function 'createEmptyCharacterMaterialState'": [
+      62
+    ],
+    "max-lines-per-function Function 'parseCharacterMaterialState'": [
+      232
+    ],
+    "max-lines-per-function Function 'parseEncounter'": [
+      106
+    ],
+    "max-lines-per-function Function 'parseSharedMaterialState'": [
+      114
+    ]
+  },
+  "src/lib/mechanic-occurrences.ts": {
+    "complexity Function 'validStateInvariants'": [
+      40
+    ],
+    "max-lines File": [
+      747
+    ],
+    "max-lines-per-function Function 'validStateInvariants'": [
+      77
+    ]
+  },
+  "src/lib/mechanics-action.ts": {
+    "max-lines-per-function Function 'planMechanicsWorldAction'": [
+      68
+    ]
+  },
+  "src/lib/mechanics-capability.ts": {
+    "complexity Function 'snapshotSemantics'": [
+      22
+    ]
+  },
+  "src/lib/mechanics-command-boundary.ts": {
+    "complexity Function 'conformMechanicsCommandSuspension'": [
+      19
+    ],
+    "complexity Function 'phaseTriggerMatches'": [
+      31
+    ],
+    "max-lines File": [
+      447
+    ],
+    "max-lines-per-function Function 'phaseTriggerMatches'": [
+      68
+    ]
+  },
+  "src/lib/mechanics-command.ts": {
+    "complexity Function 'applyMechanicsPlanToCharacter'": [
+      32
+    ],
+    "complexity Function 'conversionOptionVMs'": [
+      41
+    ],
+    "complexity Function 'prepareMechanicsCommand'": [
+      18
+    ],
+    "complexity Function 'resolveOwner'": [
+      17
+    ],
+    "max-lines File": [
+      632
+    ],
+    "max-lines-per-function Function 'applyMechanicsPlanToCharacter'": [
+      126
+    ],
+    "max-lines-per-function Function 'conversionOptionVMs'": [
+      106
+    ],
+    "max-lines-per-function Function 'prepareMechanicsCommand'": [
+      68
+    ]
+  },
+  "src/lib/mechanics-compiler.ts": {
+    "complexity Function 'compileMechanicsFrame'": [
+      231
+    ],
+    "complexity Function 'effectSlots'": [
+      18
+    ],
+    "max-lines File": [
+      2496
+    ],
+    "max-lines-per-function Function 'compileMechanicsFrame'": [
+      1425
+    ],
+    "max-lines-per-function Function 'replacementCoordination'": [
+      61
+    ]
+  },
+  "src/lib/mechanics-coordinator.ts": {
+    "complexity Arrow function": [
+      21,
+      20
+    ],
+    "complexity Function 'runMechanicsCausalAction'": [
+      40
+    ],
+    "max-lines File": [
+      534
+    ],
+    "max-lines-per-function Arrow function": [
+      78
+    ],
+    "max-lines-per-function Function 'runMechanicsCausalAction'": [
+      418
+    ]
+  },
+  "src/lib/mechanics-execution.ts": {
+    "complexity Function 'analyzeConformedResolutionGroup'": [
+      18
+    ],
+    "complexity Function 'conformOrderingObservationValue'": [
+      17
+    ],
+    "complexity Function 'denseArraySnapshot'": [
+      19
+    ],
+    "complexity Function 'deriveMechanicsStagePostEvents'": [
+      27
+    ],
+    "complexity Function 'mechanicsOperationAccessFootprint'": [
+      51
+    ],
+    "complexity Function 'simulateResolutionGroup'": [
+      20
+    ],
+    "max-lines File": [
+      1260
+    ],
+    "max-lines-per-function Function 'analyzeConformedResolutionGroup'": [
+      194
+    ],
+    "max-lines-per-function Function 'deriveMechanicsStagePostEvents'": [
+      100
+    ],
+    "max-lines-per-function Function 'mechanicsOperationAccessFootprint'": [
+      236
+    ],
+    "max-lines-per-function Function 'simulateResolutionGroup'": [
+      139
+    ]
+  },
+  "src/lib/mechanics-operation.ts": {
+    "complexity Function 'executeOperation'": [
+      38
+    ],
+    "complexity Function 'newProgramOriginAuthorizedByPendingTop'": [
+      16
+    ],
+    "complexity Function 'operationTargetKind'": [
+      30
+    ],
+    "complexity Function 'resolveOperationCause'": [
+      16
+    ],
+    "complexity Function 'runMechanicsTransaction'": [
+      61
+    ],
+    "complexity Function 'simulateEntityCreate'": [
+      25
+    ],
+    "complexity Function 'simulateInventoryCreate'": [
+      31
+    ],
+    "complexity Function 'simulateInventoryMutation'": [
+      43
+    ],
+    "complexity Function 'simulateOccurrenceCreate'": [
+      32
+    ],
+    "complexity Function 'simulateOperation'": [
+      32
+    ],
+    "complexity Function 'simulateProgramRootCreate'": [
+      16
+    ],
+    "complexity Function 'transactionCausesAreValid'": [
+      22
+    ],
+    "complexity Function 'visibleFacts'": [
+      30
+    ],
+    "max-lines File": [
+      3186
+    ],
+    "max-lines-per-function Function 'executeOperation'": [
+      149
+    ],
+    "max-lines-per-function Function 'runMechanicsTransaction'": [
+      277
+    ],
+    "max-lines-per-function Function 'simulateEntityCreate'": [
+      120
+    ],
+    "max-lines-per-function Function 'simulateInventoryCreate'": [
+      132
+    ],
+    "max-lines-per-function Function 'simulateInventoryMutation'": [
+      151
+    ],
+    "max-lines-per-function Function 'simulateOccurrenceCreate'": [
+      105
+    ],
+    "max-lines-per-function Function 'simulateOperation'": [
+      197
+    ],
+    "max-lines-per-function Function 'simulateProgramPhaseTransition'": [
+      76
+    ],
+    "max-lines-per-function Function 'simulateProgramRegisterTransition'": [
+      63
+    ],
+    "max-lines-per-function Function 'simulateProgramRootCreate'": [
+      86
+    ],
+    "max-lines-per-function Function 'simulateResourceInitialize'": [
+      62
+    ]
+  },
+  "src/lib/mechanics-program-authoring-schema.ts": {
+    "max-lines File": [
+      902
+    ]
+  },
+  "src/lib/mechanics-program-authoring.ts": {
+    "complexity Function 'perRequestDiceAmountMatchesTarget'": [
+      17
+    ],
+    "complexity Function 'programSemantics'": [
+      127
+    ],
+    "complexity Function 'selectorReferencesOfStep'": [
+      17
+    ],
+    "max-lines File": [
+      830
+    ],
+    "max-lines-per-function Function 'programSemantics'": [
+      333
+    ]
+  },
+  "src/lib/mechanics-program-effects.ts": {
+    "complexity Function 'matcherAccepts'": [
+      16
+    ],
+    "complexity Function 'materializeMechanicsStandingFacts'": [
+      20
+    ],
+    "complexity Function 'resolveMechanicsLifetime'": [
+      30
+    ],
+    "complexity Function 'resolvedTurnBoundary'": [
+      25
+    ],
+    "max-lines File": [
+      484
+    ],
+    "max-lines-per-function Function 'resolveMechanicsLifetime'": [
+      103
+    ],
+    "max-lines-per-function Function 'resolvedTurnBoundary'": [
+      63
+    ]
+  },
+  "src/lib/mechanics-program.ts": {
+    "complexity Function 'dispatchMechanicsEventSubscriber'": [
+      18
+    ],
+    "complexity Function 'evaluatePredicate'": [
+      86
+    ],
+    "complexity Function 'executionMode'": [
+      27
+    ],
+    "complexity Function 'requirementForInput'": [
+      37
+    ],
+    "complexity Function 'resolveAnswer'": [
+      85
+    ],
+    "complexity Function 'resolveMechanicsProgramAmount'": [
+      22
+    ],
+    "complexity Function 'resolveTargets'": [
+      22
+    ],
+    "complexity Function 'resourceCandidates'": [
+      25
+    ],
+    "complexity Function 'reviewMechanicsIntentValidated'": [
+      39
+    ],
+    "complexity Function 'triggerMatches'": [
+      54
+    ],
+    "max-lines File": [
+      2591
+    ],
+    "max-lines-per-function Function 'dispatchMechanicsEventSubscriber'": [
+      98
+    ],
+    "max-lines-per-function Function 'evaluatePredicate'": [
+      224
+    ],
+    "max-lines-per-function Function 'requirementForInput'": [
+      130
+    ],
+    "max-lines-per-function Function 'resolveAnswer'": [
+      277
+    ],
+    "max-lines-per-function Function 'resolveTargets'": [
+      81
+    ],
+    "max-lines-per-function Function 'resourceCandidates'": [
+      99
+    ],
+    "max-lines-per-function Function 'reviewMechanicsIntentValidated'": [
+      111
+    ],
+    "max-lines-per-function Function 'selectMechanicsEventSubscribers'": [
+      85
+    ],
+    "max-lines-per-function Function 'triggerMatches'": [
+      111
+    ]
+  },
+  "src/lib/mechanics-world-store.ts": {
+    "complexity Function 'mirroredCommit'": [
+      38
+    ],
+    "complexity Function 'planSelfConditionEnd'": [
+      23
+    ],
+    "max-lines File": [
+      908
+    ],
+    "max-lines-per-function Function 'characterWorldState'": [
+      111
+    ],
+    "max-lines-per-function Function 'mirroredCommit'": [
+      112
+    ],
+    "max-lines-per-function Function 'planSelfConditionApply'": [
+      78
+    ],
+    "max-lines-per-function Function 'planSelfConditionEnd'": [
+      65
+    ]
+  },
+  "src/lib/mechanics-world.ts": {
+    "complexity Function 'acceptMechanicsPendingFramePhaseTransition'": [
+      22
+    ],
+    "complexity Function 'advanceMechanicsBoundary'": [
+      20
+    ],
+    "complexity Function 'beginMechanicsBoundaryFromState'": [
+      43
+    ],
+    "complexity Function 'checkpointStateValid'": [
+      26
+    ],
+    "complexity Function 'cleanEndedMaterial'": [
+      34
+    ],
+    "complexity Function 'completionStateValid'": [
+      26
+    ],
+    "complexity Function 'completionWorld'": [
+      17
+    ],
+    "complexity Function 'conformBoundaryCursor'": [
+      37
+    ],
+    "complexity Function 'conformBoundaryEncounterCursor'": [
+      19
+    ],
+    "complexity Function 'conformEncounterSeed'": [
+      30
+    ],
+    "complexity Function 'conformMechanicsBoundaryCommand'": [
+      32
+    ],
+    "complexity Function 'conformObservedMechanicsBoundary'": [
+      31
+    ],
+    "complexity Function 'continuationValid'": [
+      21
+    ],
+    "complexity Function 'continueCompleteTurn'": [
+      70
+    ],
+    "complexity Function 'discoverCandidates'": [
+      109
+    ],
+    "complexity Function 'finalizeVerifiedMechanicsEndWave'": [
+      18
+    ],
+    "complexity Function 'isEndCause'": [
+      16
+    ],
+    "complexity Function 'isEndRuleDue'": [
+      30
+    ],
+    "complexity Function 'normalizeEncounter'": [
+      17
+    ],
+    "complexity Function 'observedBoundaryValid'": [
+      20
+    ],
+    "complexity Function 'parseClosureRequest'": [
+      22
+    ],
+    "complexity Function 'parseMechanicsWorldStructure'": [
+      23
+    ],
+    "complexity Function 'pendingFramePermit'": [
+      20
+    ],
+    "complexity Function 'rebaseMechanicsCausalStateWithFrames'": [
+      40
+    ],
+    "complexity Function 'startSharedEncounter'": [
+      26
+    ],
+    "complexity Function 'validateLeases'": [
+      23
+    ],
+    "complexity Function 'validateReferences'": [
+      49
+    ],
+    "max-lines File": [
+      5417
+    ],
+    "max-lines-per-function Function 'acceptMechanicsPendingFramePhaseTransition'": [
+      64
+    ],
+    "max-lines-per-function Function 'advanceMechanicsBoundary'": [
+      97
+    ],
+    "max-lines-per-function Function 'beginMechanicsBoundaryFromState'": [
+      200
+    ],
+    "max-lines-per-function Function 'checkpointStateValid'": [
+      70
+    ],
+    "max-lines-per-function Function 'cleanEndedMaterial'": [
+      115
+    ],
+    "max-lines-per-function Function 'completionStateValid'": [
+      85
+    ],
+    "max-lines-per-function Function 'completionWorld'": [
+      127
+    ],
+    "max-lines-per-function Function 'conformBoundaryCursor'": [
+      93
+    ],
+    "max-lines-per-function Function 'conformEncounterSeed'": [
+      73
+    ],
+    "max-lines-per-function Function 'conformMechanicsBoundaryCommand'": [
+      87
+    ],
+    "max-lines-per-function Function 'conformObservedMechanicsBoundary'": [
+      77
+    ],
+    "max-lines-per-function Function 'continuationValid'": [
+      69
+    ],
+    "max-lines-per-function Function 'continueCompleteTurn'": [
+      245
+    ],
+    "max-lines-per-function Function 'discoverCandidates'": [
+      576
+    ],
+    "max-lines-per-function Function 'emitBoundaryCheckpoint'": [
+      69
+    ],
+    "max-lines-per-function Function 'parseClosureRequest'": [
+      61
+    ],
+    "max-lines-per-function Function 'parseMechanicsWorldStructure'": [
+      63
+    ],
+    "max-lines-per-function Function 'rebaseMechanicsCausalStateWithFrames'": [
+      144
+    ],
+    "max-lines-per-function Function 'startSharedEncounter'": [
+      119
+    ],
+    "max-lines-per-function Function 'validateReferences'": [
+      126
+    ]
+  },
+  "src/lib/owed-class-picks.ts": {
+    "complexity Function 'applyOwedClassPicks'": [
+      18
+    ],
+    "complexity Function 'cantripsOwed'": [
+      22
+    ],
+    "complexity Function 'classPickPool'": [
+      29
+    ],
+    "complexity Function 'owedClassPicks'": [
+      26
+    ],
+    "max-lines File": [
+      418
+    ],
+    "max-lines-per-function Function 'classPickPool'": [
+      74
+    ]
+  },
+  "src/lib/pdf/character-pdf-view.ts": {
+    "complexity Function 'buildCharacterPdfViewModel'": [
+      21
+    ],
+    "complexity Function 'buildFeatureVMs'": [
+      30
+    ],
+    "max-lines File": [
+      801
+    ],
+    "max-lines-per-function Function 'buildCharacterPdfViewModel'": [
+      331
+    ],
+    "max-lines-per-function Function 'buildFeatureVMs'": [
+      80
+    ]
+  },
+  "src/lib/pdf/character-pdf.ts": {
+    "max-lines File": [
+      1102
+    ],
+    "max-lines-per-function Function 'drawAbilityBox'": [
+      69
+    ],
+    "max-lines-per-function Function 'drawCombatBox'": [
+      76
+    ]
+  },
+  "src/lib/peer-spends-io.ts": {
+    "complexity Arrow function": [
+      16
+    ]
+  },
+  "src/lib/play/cast-follow-ups.ts": {
+    "complexity Function 'castFollowUps'": [
+      21
+    ]
+  },
+  "src/lib/play/causal-patch.ts": {
+    "complexity Function 'diff'": [
+      21
+    ],
+    "complexity Function 'undoOne'": [
+      25
+    ]
+  },
+  "src/lib/play/concentration.ts": {
+    "complexity Function 'changeConcentration'": [
+      36
+    ],
+    "max-lines-per-function Function 'changeConcentration'": [
+      78
+    ]
+  },
+  "src/lib/play/damage-tray.ts": {
+    "complexity Function 'damageTrayPlan'": [
+      88
+    ],
+    "complexity Function 'initialTrayRow'": [
+      25
+    ],
+    "max-lines File": [
+      813
+    ],
+    "max-lines-per-function Function 'damageTrayPlan'": [
+      168
+    ],
+    "max-lines-per-function Function 'initialTrayRow'": [
+      63
+    ]
+  },
+  "src/lib/play/damage.ts": {
+    "complexity Function 'takeDamage'": [
+      33
+    ],
+    "max-lines-per-function Function 'takeDamage'": [
+      126
+    ]
+  },
+  "src/lib/play/encounter.ts": {
+    "complexity Function 'addMonster'": [
+      23
+    ],
+    "complexity Function 'isEncounterMonster'": [
+      61
+    ],
+    "complexity Function 'parseEncounterState'": [
+      42
+    ],
+    "complexity Function 'removeCombatant'": [
+      18
+    ],
+    "complexity Function 'viewerActiveEncounters'": [
+      20
+    ],
+    "max-lines File": [
+      1188
+    ],
+    "max-lines-per-function Function 'parseEncounterState'": [
+      88
+    ]
+  },
+  "src/lib/play/monster-action.ts": {
+    "complexity Function 'fromEntry'": [
+      20
+    ],
+    "complexity Function 'monsterTrayPlan'": [
+      20
+    ]
+  },
+  "src/lib/play/provisions.ts": {
+    "complexity Function 'endDays'": [
+      17
+    ]
+  },
+  "src/lib/play/resource-log.ts": {
+    "complexity Function 'resourceLogEvents'": [
+      20
+    ]
+  },
+  "src/lib/play/rests.ts": {
+    "complexity Function 'longRestOwn'": [
+      16
+    ],
+    "max-lines-per-function Function 'longRestOwn'": [
+      80
+    ]
+  },
+  "src/lib/play/sheet-events.ts": {
+    "complexity Function 'reduceSheetEvent'": [
+      85
+    ],
+    "max-lines File": [
+      460
+    ],
+    "max-lines-per-function Function 'reduceSheetEvent'": [
+      200
+    ]
+  },
+  "src/lib/play/solo-repeat-saves.ts": {
+    "complexity Function 'soloRepeatSavesDue'": [
+      20
+    ],
+    "max-lines-per-function Function 'soloRepeatSavesDue'": [
+      72
+    ]
+  },
+  "src/lib/play/states.ts": {
+    "complexity Function 'endStatesOnAct'": [
+      19
+    ]
+  },
+  "src/lib/play/time.ts": {
+    "complexity Function 'passTimeOwn'": [
+      16
+    ]
+  },
+  "src/lib/public-character-projection.ts": {
+    "complexity Async function 'parsePublicCharacterProjection'": [
+      18
+    ],
+    "complexity Function 'buildPublicCharacterProjectionFromStoredParent'": [
+      21
+    ],
+    "complexity Function 'parseClassEntry'": [
+      18
+    ],
+    "max-lines-per-function Async function 'parsePublicCharacterProjection'": [
+      62
+    ]
+  },
+  "src/lib/quickbuild-random.ts": {
+    "complexity Function 'rollQuickbuildFlavor'": [
+      25
+    ],
+    "max-lines-per-function Function 'rollQuickbuildFlavor'": [
+      165
+    ]
+  },
+  "src/lib/reconcile-build.ts": {
+    "complexity Function 'reconcileBuildChoices'": [
+      96
+    ],
+    "max-lines File": [
+      600
+    ],
+    "max-lines-per-function Function 'reconcileBuildChoices'": [
+      314
+    ]
+  },
+  "src/lib/resolve-grant-sources.ts": {
+    "complexity Function 'resolveGrantSourcesForEquipment'": [
+      27
+    ],
+    "max-lines File": [
+      496
+    ]
+  },
+  "src/lib/resources.ts": {
+    "complexity Function 'applyResourceOperation'": [
+      19
+    ],
+    "complexity Function 'conformResourceCell'": [
+      19
+    ],
+    "complexity Function 'decodeTransitionIntent'": [
+      17
+    ],
+    "complexity Function 'deriveItemResourceTransition'": [
+      34
+    ],
+    "complexity Function 'initializeResource'": [
+      41
+    ],
+    "complexity Function 'isValidCatalogueResourceSpec'": [
+      21
+    ],
+    "complexity Function 'planResourceCommand'": [
+      25
+    ],
+    "complexity Function 'planResourceRevert'": [
+      26
+    ],
+    "complexity Function 'recovered'": [
+      26
+    ],
+    "complexity Function 'reduceResource'": [
+      34
+    ],
+    "complexity Function 'synchronized'": [
+      16
+    ],
+    "max-lines File": [
+      1863
+    ],
+    "max-lines-per-function Function 'decodeTransitionIntent'": [
+      65
+    ],
+    "max-lines-per-function Function 'deriveItemResourceTransition'": [
+      131
+    ],
+    "max-lines-per-function Function 'initializeResource'": [
+      124
+    ],
+    "max-lines-per-function Function 'planResourceCommand'": [
+      71
+    ],
+    "max-lines-per-function Function 'planResourceRevert'": [
+      92
+    ],
+    "max-lines-per-function Function 'recovered'": [
+      76
+    ],
+    "max-lines-per-function Function 'reduceResource'": [
+      92
+    ]
+  },
+  "src/lib/rules/index.ts": {
+    "complexity Function 'compileGrant'": [
+      134
+    ],
+    "complexity Function 'ruleParts'": [
+      17
+    ],
+    "max-lines File": [
+      512
+    ],
+    "max-lines-per-function Function 'compileGrant'": [
+      275
+    ]
+  },
+  "src/lib/rules/roll-rules.ts": {
+    "complexity Arrow function": [
+      51
+    ],
+    "complexity Function 'compileRollGrant'": [
+      94
+    ],
+    "max-lines File": [
+      1040
+    ],
+    "max-lines-per-function Arrow function": [
+      161
+    ],
+    "max-lines-per-function Function 'compileRollGrant'": [
+      367
+    ],
+    "max-lines-per-function Function 'rollRows'": [
+      203
+    ]
+  },
+  "src/lib/sanitize-session.ts": {
+    "complexity Function 'normalizeLogEntry'": [
+      25
+    ],
+    "complexity Function 'sanitizeSession'": [
+      60
+    ],
+    "max-lines-per-function Function 'sanitizeSession'": [
+      93
+    ]
+  },
+  "src/lib/scalar.ts": {
+    "complexity Function 'resolveDice'": [
+      18
+    ]
+  },
+  "src/lib/session-log-io.ts": {
+    "complexity Function 'isLogItem'": [
+      16
+    ],
+    "max-lines-per-function Function 'createFirestoreSessionLogStore'": [
+      71
+    ]
+  },
+  "src/lib/session-log/character-events.ts": {
+    "complexity Function 'combatEventToPlayEvent'": [
+      71
+    ],
+    "max-lines-per-function Function 'combatEventToPlayEvent'": [
+      209
+    ]
+  },
+  "src/lib/session-log/encounter-feed.ts": {
+    "complexity Function 'encounterFeed'": [
+      34
+    ],
+    "max-lines-per-function Function 'encounterFeed'": [
+      97
+    ]
+  },
+  "src/lib/session-log/encounter-mirror-controller.ts": {
+    "max-lines-per-function Function 'createEncounterMirror'": [
+      78
+    ]
+  },
+  "src/lib/session-log/encounter-mirror.ts": {
+    "complexity Function 'mirrorEncounter'": [
+      25
+    ],
+    "max-lines-per-function Function 'chronicleToPlayEvent'": [
+      63
+    ],
+    "max-lines-per-function Function 'mirrorEncounter'": [
+      76
+    ]
+  },
+  "src/lib/session-log/fold.ts": {
+    "complexity Function 'foldSession'": [
+      43
+    ],
+    "max-lines-per-function Function 'foldSession'": [
+      119
+    ]
+  },
+  "src/lib/session-log/infer-fights.ts": {
+    "max-lines-per-function Function 'inferFights'": [
+      90
+    ]
+  },
+  "src/lib/session-log/report.ts": {
+    "complexity Function 'buildReport'": [
+      18
+    ]
+  },
+  "src/lib/session-state-codec.ts": {
+    "complexity Function 'flattenUsed'": [
+      17
+    ],
+    "complexity Function 'isPlainJson'": [
+      17
+    ],
+    "complexity Function 'parseFormStatBlock'": [
+      19
+    ],
+    "complexity Function 'parseMagicJar'": [
+      19
+    ],
+    "complexity Function 'sessionToState'": [
+      75
+    ],
+    "complexity Function 'stateToSession'": [
+      69
+    ],
+    "max-lines File": [
+      1089
+    ],
+    "max-lines-per-function Function 'sessionToState'": [
+      132
+    ],
+    "max-lines-per-function Function 'stateToSession'": [
+      192
+    ]
+  },
+  "src/lib/smart-tracker.ts": {
+    "complexity Arrow function": [
+      43,
+      21
+    ],
+    "complexity Function 'advanceEffectTimers'": [
+      23
+    ],
+    "complexity Function 'applyActionEffectSummary'": [
+      35
+    ],
+    "complexity Function 'applySaveAttackSummary'": [
+      42
+    ],
+    "complexity Function 'castSpell'": [
+      247
+    ],
+    "complexity Function 'effectiveWalkingSpeedBreakdown'": [
+      21
+    ],
+    "complexity Function 'featureActionRowFacts'": [
+      21
+    ],
+    "complexity Function 'forEachFeatFreeCast'": [
+      16
+    ],
+    "complexity Function 'resolveActiveFormRiders'": [
+      17
+    ],
+    "complexity Function 'resolveActiveStatesEndingOnRest'": [
+      23
+    ],
+    "complexity Function 'resolveEquipmentActions'": [
+      25
+    ],
+    "complexity Function 'resolveFeatureActions'": [
+      115
+    ],
+    "complexity Function 'resolveFormAttacks'": [
+      16
+    ],
+    "complexity Function 'resolveFreeCastFromList'": [
+      33
+    ],
+    "complexity Function 'resolveItemPoolCastActions'": [
+      16
+    ],
+    "complexity Function 'resolveMagicItemActivationActions'": [
+      37
+    ],
+    "complexity Function 'resolveMagicItemTrackers'": [
+      21
+    ],
+    "complexity Function 'resolveManifestedWeaponAttacks'": [
+      24
+    ],
+    "complexity Function 'resolvePactWeaponAttacks'": [
+      28
+    ],
+    "complexity Function 'resolveSpellActions'": [
+      29
+    ],
+    "complexity Function 'resolveSrdTrackers'": [
+      27
+    ],
+    "complexity Function 'resolveTemporaryHpActions'": [
+      34
+    ],
+    "complexity Function 'resolveWeaponActions'": [
+      163
+    ],
+    "complexity Function 'resolveWeaponDamageBonuses'": [
+      19
+    ],
+    "complexity Function 'trackerExprParts'": [
+      30
+    ],
+    "complexity Function 'triggerHolds'": [
+      16
+    ],
+    "max-lines File": [
+      6861
+    ],
+    "max-lines-per-function Arrow function": [
+      97
+    ],
+    "max-lines-per-function Function 'advanceEffectTimers'": [
+      61
+    ],
+    "max-lines-per-function Function 'applyActionEffectSummary'": [
+      93
+    ],
+    "max-lines-per-function Function 'applySaveAttackSummary'": [
+      89
+    ],
+    "max-lines-per-function Function 'castSpell'": [
+      577
+    ],
+    "max-lines-per-function Function 'effectiveWalkingSpeedBreakdown'": [
+      83
+    ],
+    "max-lines-per-function Function 'grantedActionRows'": [
+      115
+    ],
+    "max-lines-per-function Function 'resolveAttackDamageRiders'": [
+      90
+    ],
+    "max-lines-per-function Function 'resolveEquipmentActions'": [
+      67
+    ],
+    "max-lines-per-function Function 'resolveFeatureActions'": [
+      428
+    ],
+    "max-lines-per-function Function 'resolveFormAttacks'": [
+      75
+    ],
+    "max-lines-per-function Function 'resolveFreeCastFromList'": [
+      87
+    ],
+    "max-lines-per-function Function 'resolveMagicItemActivationActions'": [
+      95
+    ],
+    "max-lines-per-function Function 'resolveManifestedWeaponAttacks'": [
+      109
+    ],
+    "max-lines-per-function Function 'resolvePactWeaponAttacks'": [
+      82
+    ],
+    "max-lines-per-function Function 'resolveSpellActions'": [
+      728
+    ],
+    "max-lines-per-function Function 'resolveSrdTrackers'": [
+      115
+    ],
+    "max-lines-per-function Function 'resolveTemporaryHpActions'": [
+      144
+    ],
+    "max-lines-per-function Function 'resolveUnarmedAttackSummary'": [
+      66
+    ],
+    "max-lines-per-function Function 'resolveUnarmedFightingAttack'": [
+      64
+    ],
+    "max-lines-per-function Function 'resolveWeaponActions'": [
+      619
+    ],
+    "max-lines-per-function Function 'trackerExprParts'": [
+      88
+    ]
+  },
+  "src/lib/srd-resolve.ts": {
+    "complexity Function 'resolveItemConsumable'": [
+      24
+    ]
+  },
+  "src/lib/status.ts": {
+    "complexity Function 'deriveStatuses'": [
+      29
+    ],
+    "max-lines-per-function Function 'deriveStatuses'": [
+      74
+    ]
+  },
+  "src/lib/tracker-formula.ts": {
+    "complexity Arrow function": [
+      31
+    ]
+  },
+  "src/lib/treasury-items.ts": {
+    "complexity Function 'applyItemMove'": [
+      23
+    ]
+  },
+  "src/lib/turn-economy.ts": {
+    "complexity Function 'claimBonusAction'": [
+      18
+    ],
+    "complexity Function 'reduceTurnEconomy'": [
+      18
+    ],
+    "complexity Function 'sameClaim'": [
+      45
+    ],
+    "max-lines File": [
+      1129
+    ],
+    "max-lines-per-function Function 'claimAttack'": [
+      63
+    ],
+    "max-lines-per-function Function 'claimBonusAction'": [
+      62
+    ],
+    "max-lines-per-function Function 'reduceTurnEconomy'": [
+      95
+    ],
+    "max-lines-per-function Function 'sameClaim'": [
+      81
+    ]
+  },
+  "src/lib/unresolved-build-choices.ts": {
+    "complexity Function 'speciesChoicesOwed'": [
+      19
+    ]
+  },
+  "src/lib/views/action-cta-view.ts": {
+    "complexity Function 'actionBlockReason'": [
+      20
+    ],
+    "complexity Function 'actionCtaView'": [
+      25
+    ],
+    "max-lines-per-function Function 'actionCtaView'": [
+      86
+    ]
+  },
+  "src/lib/views/cast-plan.ts": {
+    "complexity Function 'castPlan'": [
+      19
+    ]
+  },
+  "src/lib/views/cast-preview.ts": {
+    "max-lines-per-function Function 'castPreview'": [
+      71
+    ]
+  },
+  "src/lib/views/combat-action-view.ts": {
+    "complexity Function 'composeTurnLimiters'": [
+      21
+    ],
+    "complexity Function 'localizeAction'": [
+      17
+    ],
+    "complexity Function 'localizeSummary'": [
+      29
+    ],
+    "max-lines File": [
+      531
+    ],
+    "max-lines-per-function Function 'composeTurnLimiters'": [
+      74
+    ],
+    "max-lines-per-function Function 'localizeAction'": [
+      74
+    ],
+    "max-lines-per-function Function 'localizeSummary'": [
+      112
+    ]
+  },
+  "src/lib/views/combat-chronicle-view.ts": {
+    "complexity Function 'localizeFeedEvent'": [
+      28
+    ],
+    "max-lines-per-function Function 'localizeFeedEvent'": [
+      105
+    ]
+  },
+  "src/lib/views/combat-log-view.ts": {
+    "complexity Function 'eventLogStyle'": [
+      44
+    ],
+    "complexity Function 'localizeCombatEvent'": [
+      71
+    ],
+    "complexity Function 'playEventLogStyle'": [
+      34
+    ],
+    "max-lines File": [
+      432
+    ],
+    "max-lines-per-function Function 'eventLogStyle'": [
+      75
+    ],
+    "max-lines-per-function Function 'localizeCombatEvent'": [
+      258
+    ]
+  },
+  "src/lib/views/companion-row-view.ts": {
+    "complexity Function 'buildCompanionCardViews'": [
+      23
+    ],
+    "complexity Function 'buildItemSummonGroups'": [
+      16
+    ],
+    "complexity Function 'buildOne'": [
+      22
+    ],
+    "max-lines-per-function Function 'buildCompanionCardViews'": [
+      71
+    ],
+    "max-lines-per-function Function 'buildOne'": [
+      97
+    ]
+  },
+  "src/lib/views/derive-character.ts": {
+    "max-lines-per-function Function 'deriveCharacter'": [
+      120
+    ]
+  },
+  "src/lib/views/feature-list.ts": {
+    "complexity Arrow function": [
+      31
+    ],
+    "max-lines-per-function Arrow function": [
+      62
+    ],
+    "max-lines-per-function Function 'characterFeatureList'": [
+      102
+    ]
+  },
+  "src/lib/views/hazard-saves.ts": {
+    "complexity Function 'hazardSave'": [
+      16
+    ]
+  },
+  "src/lib/views/inventory-view.ts": {
+    "complexity Function 'buildInventoryViewModel'": [
+      17
+    ],
+    "complexity Function 'buildItemVM'": [
+      67
+    ],
+    "complexity Function 'buildWeaponVM'": [
+      71
+    ],
+    "max-lines File": [
+      500
+    ],
+    "max-lines-per-function Function 'buildInventoryViewModel'": [
+      86
+    ],
+    "max-lines-per-function Function 'buildItemVM'": [
+      111
+    ],
+    "max-lines-per-function Function 'buildWeaponVM'": [
+      105
+    ]
+  },
+  "src/lib/views/item-resource-view.ts": {
+    "complexity Arrow function": [
+      20
+    ],
+    "max-lines-per-function Function 'buildItemResourceViewModels'": [
+      62
+    ]
+  },
+  "src/lib/views/mastery-rider-view.ts": {
+    "complexity Arrow function": [
+      16
+    ]
+  },
+  "src/lib/views/owed-class-picks-view.ts": {
+    "complexity Arrow function": [
+      31
+    ],
+    "max-lines-per-function Arrow function": [
+      146
+    ],
+    "max-lines-per-function Function 'owedClassPickRows'": [
+      153
+    ]
+  },
+  "src/lib/views/re-pick-view.ts": {
+    "max-lines-per-function Function 'rePickGroups'": [
+      77
+    ]
+  },
+  "src/lib/views/rider-view.ts": {
+    "complexity Function 'buildRiders'": [
+      18
+    ]
+  },
+  "src/lib/views/saves-checks-view.ts": {
+    "max-lines-per-function Function 'deriveSavesAndChecks'": [
+      188
+    ]
+  },
+  "src/lib/views/session-report-view.ts": {
+    "complexity Function 'localizePlayEvent'": [
+      80
+    ],
+    "max-lines-per-function Function 'localizePlayEvent'": [
+      223
+    ]
+  },
+  "src/lib/views/sheet-numbers.ts": {
+    "max-lines-per-function Function 'sheetNumbers'": [
+      154
+    ]
+  },
+  "src/lib/views/sheet-view.ts": {
+    "max-lines File": [
+      641
+    ]
+  },
+  "src/lib/views/species-choices-view.ts": {
+    "max-lines-per-function Function 'pendingSpeciesItems'": [
+      82
+    ]
+  },
+  "src/lib/views/spell-cast-sources.ts": {
+    "complexity Function 'freeCastSourcesForSpell'": [
+      39
+    ],
+    "max-lines-per-function Function 'freeCastSourcesForSpell'": [
+      131
+    ]
+  },
+  "src/lib/views/spells-view.ts": {
+    "complexity Function 'buildSpellsViewModel'": [
+      20
+    ],
+    "complexity Function 'buildSrdCardVM'": [
+      23
+    ],
+    "max-lines File": [
+      462
+    ],
+    "max-lines-per-function Function 'buildSpellsViewModel'": [
+      155
+    ],
+    "max-lines-per-function Function 'buildSrdCardVM'": [
+      127
+    ]
+  },
+  "src/lib/views/tracker-view.ts": {
+    "complexity Function 'grantSourceLabel'": [
+      16
+    ],
+    "max-lines File": [
+      512
+    ]
+  },
+  "src/lib/views/weapon-facts-view.ts": {
+    "complexity Function 'buildWeaponFacts'": [
+      18
+    ]
+  },
+  "src/lib/vitals.ts": {
+    "max-lines File": [
+      583
+    ],
+    "max-lines-per-function Function 'applyCreatureDamage'": [
+      74
+    ]
+  },
+  "src/lib/weapon-binding.ts": {
+    "complexity Function 'resolveWeaponBindings'": [
+      28
+    ]
+  },
+  "src/lib/weapon-property.ts": {
+    "complexity Function 'conformWeaponCapabilities'": [
+      16
+    ]
+  },
+  "src/platform/pack-source.ts": {
+    "max-lines-per-function Function 'createPackSource'": [
+      69
+    ]
+  },
+  "src/stores/characterStore.ts": {
+    "complexity Method 'applyDamage'": [
+      29
+    ],
+    "complexity Method 'assumePolymorphForm'": [
+      19
+    ],
+    "complexity Method 'commitPendingConcentrationSave'": [
+      19
+    ],
+    "complexity Method 'foldPeerSpends'": [
+      16
+    ],
+    "complexity Method 'setConcentration'": [
+      25
+    ],
+    "max-lines File": [
+      3138
+    ],
+    "max-lines-per-function Arrow function": [
+      2196,
+      66
+    ],
+    "max-lines-per-function Method 'applyDamage'": [
+      150
+    ],
+    "max-lines-per-function Method 'applyMechanicsPlan'": [
+      71
+    ],
+    "max-lines-per-function Method 'expireEffectBoundaries'": [
+      99
+    ],
+    "max-lines-per-function Method 'setConcentration'": [
+      193
+    ]
+  },
+  "src/stores/combatStore.ts": {
+    "max-lines File": [
+      640
+    ],
+    "max-lines-per-function Arrow function": [
+      444
+    ]
+  },
+  "src/stores/libraryStore.ts": {
+    "max-lines-per-function Arrow function": [
+      65
+    ]
+  },
+  "src/stores/toastStore.ts": {
+    "max-lines-per-function Arrow function": [
+      81
+    ]
+  },
+  "src/stores/undoStore.ts": {
+    "max-lines-per-function Arrow function": [
+      84
+    ]
+  },
+  "src/types/character.ts": {
+    "max-lines File": [
+      625
+    ]
+  },
+  "src/types/mechanics-operation.ts": {
+    "max-lines File": [
+      732
+    ]
+  },
+  "src/types/turn-economy.ts": {
+    "max-lines File": [
+      498
+    ]
+  },
+  "src/ui/AppShell.tsx": {
+    "max-lines-per-function Function 'AppShell'": [
+      158
+    ]
+  },
+  "src/ui/Dialog.tsx": {
+    "max-lines-per-function Function 'Dialog'": [
+      90
+    ]
+  },
+  "src/ui/HpRing.tsx": {
+    "complexity Function 'HpRing'": [
+      22
+    ],
+    "max-lines-per-function Function 'HpRing'": [
+      149
+    ]
+  }
+}

@@ -6,6 +6,8 @@
  *   each player («Kaela: 33 mo»), which their own sheet collects;
  * - «Chi ha preso cosa»: coins and objects together, newest first.
  * Any member does all of it, each move with its undo; nobody writes another player's sheet.
+ * A coin line keeps its undo after the toast is gone (the classic ledger's ✕, Foundry's
+ * item piles and Roll20's journal log): it asks first, naming the coins.
  */
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -18,6 +20,7 @@ import {
 } from "@/domains/treasury/chest-view";
 import { usePartyNames } from "@/domains/campaign/ui/use-party";
 import { useChest, useChestMove, type Toaster } from "@/domains/treasury/ui/chest-moves";
+import { coinUndoAmount, undoCoinMove } from "@/domains/treasury/coin-undo";
 import { CoinDialog } from "@/domains/treasury/ui/CoinDialog";
 import { Coins } from "@/domains/treasury/ui/Coins";
 import { LootDialog } from "@/domains/treasury/ui/LootDialog";
@@ -25,8 +28,8 @@ import { PutItemDialog } from "@/domains/treasury/ui/PutItemDialog";
 import { distributeLoot, putInChest, takeFromChest } from "@/features/campaigns/chest-io";
 import { intlTag, type Locale } from "@/lib/locale";
 import { useAuthStore } from "@/stores/authStore";
-import type { CampaignDoc, CoinPurse } from "@/types/campaign";
-import { Button, Panel } from "@/ui";
+import type { CampaignDoc, CoinPurse, TreasuryLogEntry } from "@/types/campaign";
+import { Button, Dialog, Icon, Panel } from "@/ui";
 
 const COINS: CurrencyUnit[] = ["pp", "gp", "ep", "sp", "cp"];
 
@@ -42,6 +45,7 @@ export function TreasuryTab({
   const { t } = useTranslation();
   const uid = useAuthStore((s) => s.user?.uid);
   const [open, setOpen] = useState<"in" | "out" | "loot" | "item" | null>(null);
+  const [undoing, setUndoing] = useState<TreasuryLogEntry | null>(null);
   const chest = useChest(campaign.id);
   const move = useChestMove(onToast);
   const players = useMemo(
@@ -169,9 +173,56 @@ export function TreasuryTab({
                 {`${line.direction === "in" ? "+" : "\u2212"}${String(line.entry.amount)}\u00a0${t(`equipment.currencyAbbr.${line.entry.currency}`)}`}
               </b>
             )}
+            {line.kind === "coins" && (
+              <button
+                type="button"
+                className="f-close f-tl-x"
+                aria-label={t("campaignHub.undoTransaction")}
+                onClick={() => setUndoing(line.entry)}
+              >
+                <Icon name="u-close" />
+              </button>
+            )}
           </p>
         ))}
       </Panel>
+      {undoing && (
+        <Dialog
+          open
+          onClose={() => setUndoing(null)}
+          color="tes"
+          title={t("campaignHub.undoTransactionTitle")}
+          closeLabel={t("common.close")}
+          actions={
+            <>
+              <Button kind="ghost" onClick={() => setUndoing(null)}>
+                {t("common.cancel")}
+              </Button>
+              <Button
+                kind="danger"
+                onClick={() => {
+                  undoCoinMove(campaign.id, undoing);
+                  setUndoing(null);
+                }}
+              >
+                {t("campaignHub.undoTransaction")}
+              </Button>
+            </>
+          }
+        >
+          <p className="f-ask">
+            {t(
+              undoing.type === "add"
+                ? "campaignHub.undoAddMessage"
+                : "campaignHub.undoTakeMessage",
+              {
+                amount: coinUndoAmount(campaign.treasury[undoing.currency], undoing),
+                coin: t(`equipment.currencyAbbr.${undoing.currency}`),
+              }
+            )}
+          </p>
+        </Dialog>
+      )}
       {(open === "in" || open === "out") && (
         <CoinDialog
           campaign={campaign}

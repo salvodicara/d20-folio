@@ -73,8 +73,17 @@ export interface SheetNumbers<Part> {
   abilities: Record<AbilityCode, Explained<Part>>;
   /** Carrying capacity in pounds (push/drag/lift is twice it). */
   carryingCapacity: Explained<Part>;
-  /** Running long and high jump in feet. */
-  jump: { long: Explained<Part>; high: Explained<Part> };
+  /** Running long and high jump in feet; from a standstill, and a grant's leap. */
+  jump: SheetJumps<Part>;
+}
+
+export interface SheetJumps<Part> {
+  long: Explained<Part>;
+  high: Explained<Part>;
+  /** From a standstill, in feet (half the plain distance, see `deriveJumps`). */
+  standing: { long: number; high: number };
+  /** The once-per-turn leap a grant gives (Jump, the Boots), or null. */
+  leap: { distanceFt: number; movementCostFt: number } | null;
 }
 
 const nonEmpty = (parts: RawBreakdownPart[] | null): RawBreakdownPart[] | null =>
@@ -243,6 +252,11 @@ export function sheetNumbers(doc: CharacterDoc): SheetNumbers<RawBreakdownPart> 
     jump: {
       long: { total: jump.long, parts: jump.longParts },
       high: { total: jump.high, parts: jump.highParts },
+      standing: { long: jump.standingLong, high: jump.standingHigh },
+      leap: jump.leap && {
+        distanceFt: jump.leap.distanceFt,
+        movementCostFt: jump.leap.movementCostFt,
+      },
     },
   };
 }

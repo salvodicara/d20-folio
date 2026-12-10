@@ -35,7 +35,13 @@
  */
 
 /** The sections the registry + the shortcuts sheet are grouped by. */
-export type ShortcutGroup = "global" | "sheet" | "encounter" | "palette" | "compendium";
+export type ShortcutGroup =
+  | "global"
+  | "sheet"
+  | "encounter"
+  | "palette"
+  | "search"
+  | "compendium";
 
 /**
  * The display model for a row's keys. `combo` = a modifier chord (⌘/Ctrl + key,

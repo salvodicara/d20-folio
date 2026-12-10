@@ -1,7 +1,8 @@
 /**
  * «Impostazioni» on the new frame (D&D Beyond's account settings: short labelled
  * panels). The new UI is dark-only, so there is no theme to pick: the language, the
- * signed-in account with «Esci», and the admin console link for the admin. The same
+ * signed-in account with «Esci», «Aiuto» (the classic's bug reporter and the «?»
+ * shortcuts sheet) and the admin console link for the admin. The same
  * seams the old page used (`useLocale`, `authStore`, `signOut`), one source of truth.
  */
 import { useNavigate } from "react-router";
@@ -13,7 +14,10 @@ import { useLocale } from "@/hooks/useLocale";
 import { signOut } from "@/lib/auth";
 import { LOCALES } from "@/lib/locale";
 import { useNewUiSwitch } from "@/features/account/useNewUiSwitch";
+import { openReport } from "@/features/report/open-report";
+import { useCoarsePointer } from "@/hooks/useCoarsePointer";
 import { useAuthStore } from "@/stores/authStore";
+import { useUIStore } from "@/stores/uiStore";
 import { Button, Chip, Panel } from "@/ui";
 import { MyDataPanel } from "./MyDataPanel";
 import { initialOf } from "@/ui/initial";
@@ -29,6 +33,9 @@ export function SettingsScreen() {
   const name = profile?.displayName || user?.email || t("settings.noIdentity");
   const email = profile?.displayName ? user?.email : null;
   const newUi = useNewUiSwitch();
+  const setShortcutsOpen = useUIStore((s) => s.setShortcutsOpen);
+  // a touch screen has no keys to advertise (the classic's rule)
+  const coarse = useCoarsePointer();
   // a working page: no room band above it, the panels come first
   return (
     <>
@@ -90,6 +97,21 @@ export function SettingsScreen() {
             }}
           />
         )}
+        {/* gap 26: the classic's reporter and the «?» sheet, as D&D Beyond's and
+            Discord's account pages offer help */}
+        <Panel color="log" title={t("play.help.title")}>
+          <p className="f-help">{t("settings.helpHelp")}</p>
+          <div className="f-chips">
+            <Button icon="u-bug" onClick={() => void openReport()}>
+              {t("nav.report")}
+            </Button>
+            {!coarse && (
+              <Button icon="u-keyboard" onClick={() => setShortcutsOpen(true)}>
+                {t("shortcuts.title")}
+              </Button>
+            )}
+          </div>
+        </Panel>
         {isAdmin && (
           <Panel color="log" title={t("nav.admin")}>
             <Button icon="u-settings" onClick={() => void navigate("/admin")}>

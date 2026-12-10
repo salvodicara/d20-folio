@@ -8,10 +8,10 @@
         "ac": "c47a57b652939ee2",
         "actions": "c5df51bba42172fa",
         "attacks": "24cf1bbcfef2b7dd",
-        "breakdowns": "ea191dc74ec1c5e6",
+        "breakdowns": "f55bbcd8e01e60b9",
         "conditions": "d4bcf287f9044942",
         "defenses": "fd2bbeeee0260a19",
-        "grants": "fdda0a86b6cf672a",
+        "grants": "4f524a72c3bdd39e",
         "hp": "20053c16f5e25284",
         "initiative": "7187f5caa3350daa",
         "languages": "9ee12b34bcf7cf0f",
@@ -28,7 +28,7 @@
         "spellcasting": "e785468329fb4d21",
         "spells": "78d7cd45aaf997c7"
       },
-      "sheet": "0263e3c979e84ffc"
+      "sheet": "f8ab5723be9a2ab5"
     },
     "users/fixtures/characters/bard-9-mid-fight": {
       "sections": {
@@ -36,10 +36,10 @@
         "ac": "1ca3adbaaff64a1c",
         "actions": "28af388f3c450ab7",
         "attacks": "dda09c539e8fd350",
-        "breakdowns": "57ed6ea5568d71e0",
+        "breakdowns": "2a0bad79d1add68c",
         "conditions": "b6794d24ec17c510",
         "defenses": "9b46f1e6aad7f70d",
-        "grants": "671933e4a2e8cefb",
+        "grants": "83a80cd54eb9abac",
         "hp": "40aa9c8fc4dcdfe2",
         "initiative": "28091e4cc7559ced",
         "languages": "8ee6ec0af89a767c",
@@ -56,7 +56,35 @@
         "spellcasting": "8d3be01dbb3e0c38",
         "spells": "142ff99db1cd0fc5"
       },
-      "sheet": "6439e3b6e28b03c9"
+      "sheet": "6075e666e5134110"
+    },
+    "users/fixtures/characters/cleric-5-aid": {
+      "sections": {
+        "abilities": "b27c9b0e5661a2eb",
+        "ac": "14a81026f5fec130",
+        "actions": "010eb571bfcb1991",
+        "attacks": "89bbf0d7eda9dc44",
+        "breakdowns": "91f42bfc51525ad5",
+        "conditions": "d4bcf287f9044942",
+        "defenses": "8f700b1086fa73d3",
+        "grants": "6d30b8106ab5daf0",
+        "hp": "4cbeeb1bf3a991ec",
+        "initiative": "13af8f0a919029de",
+        "languages": "9ee12b34bcf7cf0f",
+        "level": "3dba933aefc728c4",
+        "other": "44136fa355b3678a",
+        "passives": "1e7b4839d7f83ddf",
+        "proficiencies": "9b5b78c35319b037",
+        "resources": "7a373ad17a07051f",
+        "rolls": "93c9152e4351f4da",
+        "saves": "353d3562cd0d4628",
+        "senses": "7c2fb77c40db3bd5",
+        "skills": "a1b3f03c1e2c2467",
+        "speed": "7c6c82c7d53a255b",
+        "spellcasting": "093d4ce7cba3f7be",
+        "spells": "6eea5941410ea30d"
+      },
+      "sheet": "37e373bf5c7bbe94"
     },
     "users/fixtures/characters/fighter-4-medium-armor": {
       "sections": {
@@ -64,10 +92,10 @@
         "ac": "39dc5980367c0314",
         "actions": "042ea7717b95aaaf",
         "attacks": "b050962ca4ad4ebc",
-        "breakdowns": "8c01ce0c6fd3a86b",
+        "breakdowns": "cf7e9a1c9f773bb4",
         "conditions": "d4bcf287f9044942",
         "defenses": "8f700b1086fa73d3",
-        "grants": "6b05bd073dd11585",
+        "grants": "fae234b11f421a93",
         "hp": "de6f02fac53bf10f",
         "initiative": "313b5e7cea99b811",
         "languages": "9ee12b34bcf7cf0f",
@@ -84,7 +112,7 @@
         "spellcasting": "e785468329fb4d21",
         "spells": "24cacacb705f3f05"
       },
-      "sheet": "7f6d2b55f46e1d84"
+      "sheet": "839e1b6572607d01"
     },
     "users/fixtures/characters/fighter-4-scaled-hide": {
       "sections": {
@@ -92,10 +120,10 @@
         "ac": "c47a57b652939ee2",
         "actions": "9b164542f8082c84",
         "attacks": "6ddb211d7066affd",
-        "breakdowns": "23e2762203abf56e",
+        "breakdowns": "b333180a504cdd4e",
         "conditions": "d4bcf287f9044942",
         "defenses": "f88bd33b3f624957",
-        "grants": "9f578e3ab146634c",
+        "grants": "d0e3eaef0a6000a4",
         "hp": "de6f02fac53bf10f",
         "initiative": "7187f5caa3350daa",
         "languages": "9ee12b34bcf7cf0f",
@@ -112,7 +140,7 @@
         "spellcasting": "e785468329fb4d21",
         "spells": "24cacacb705f3f05"
       },
-      "sheet": "82eba63b65b66640"
+      "sheet": "4b52204db6f3233a"
     },
     "users/fixtures/characters/fighter-5-armoured": {
       "sections": {
@@ -120,10 +148,10 @@
         "ac": "39dc5980367c0314",
         "actions": "ddf0770912aff76d",
         "attacks": "469394167faa4698",
-        "breakdowns": "2c32b68840a93df3",
+        "breakdowns": "1ffb5e81b731670d",
         "conditions": "6100b09776534a00",
         "defenses": "8f700b1086fa73d3",
-        "grants": "671933e4a2e8cefb",
+        "grants": "3ca617992e3bd843",
         "hp": "80cf04ab2edab57b",
         "initiative": "a6810f94bd22d497",
         "languages": "9ee12b34bcf7cf0f",
@@ -140,7 +168,7 @@
         "spellcasting": "e785468329fb4d21",
         "spells": "24cacacb705f3f05"
       },
-      "sheet": "d2e1946c6e4139ce"
+      "sheet": "82a9d62663bb420f"
     },
     "users/fixtures/characters/monk-3-unarmored": {
       "sections": {
@@ -148,10 +176,10 @@
         "ac": "7f3b9b6dcdc990c2",
         "actions": "cbf66f1481119ef9",
         "attacks": "6cccee9bbb4e5576",
-        "breakdowns": "08b05ebc46c671e8",
+        "breakdowns": "a826d0bf2b3fc34d",
         "conditions": "d4bcf287f9044942",
         "defenses": "8f700b1086fa73d3",
-        "grants": "cf1254b7321ecb79",
+        "grants": "466ede6bdfcc6894",
         "hp": "5c46d5b909d58907",
         "initiative": "313b5e7cea99b811",
         "languages": "9ee12b34bcf7cf0f",
@@ -168,7 +196,7 @@
         "spellcasting": "e785468329fb4d21",
         "spells": "b72b0bbc5d9c517b"
       },
-      "sheet": "2a822590d07661a7"
+      "sheet": "cd505aa5f839db84"
     },
     "users/fixtures/characters/multiclass": {
       "sections": {
@@ -176,10 +204,10 @@
         "ac": "1ca3adbaaff64a1c",
         "actions": "0e0cb5b90b7fd02f",
         "attacks": "dda09c539e8fd350",
-        "breakdowns": "71b0473e77928713",
+        "breakdowns": "33fcc01d298d8368",
         "conditions": "b6794d24ec17c510",
         "defenses": "9b46f1e6aad7f70d",
-        "grants": "db34c9e4732a1594",
+        "grants": "5f73fc280448b113",
         "hp": "edb875d6051315c8",
         "initiative": "28091e4cc7559ced",
         "languages": "8ee6ec0af89a767c",
@@ -196,7 +224,7 @@
         "spellcasting": "8d3be01dbb3e0c38",
         "spells": "3a7439c6febd587b"
       },
-      "sheet": "2c9f6b3e1b4e96c5"
+      "sheet": "f42081a568cc48a1"
     },
     "users/fixtures/characters/rogue-7-halfling-rolls": {
       "sections": {
@@ -204,10 +232,10 @@
         "ac": "e0d4d1a713dec465",
         "actions": "018986acf318ce23",
         "attacks": "b33312cd83fca5cc",
-        "breakdowns": "7f33adf73e1c4768",
+        "breakdowns": "b4189abc4efef2cf",
         "conditions": "d4bcf287f9044942",
         "defenses": "dc500d34cb1431e5",
-        "grants": "671933e4a2e8cefb",
+        "grants": "3ca617992e3bd843",
         "hp": "9967996745c0f585",
         "initiative": "313b5e7cea99b811",
         "languages": "91b34a6c04b6273b",
@@ -224,7 +252,7 @@
         "spellcasting": "e785468329fb4d21",
         "spells": "4c28fb4b7883c4af"
       },
-      "sheet": "4deadd4b58a9f074"
+      "sheet": "0ab4f74a45414b66"
     },
     "users/fixtures/characters/wizard-3-mage-armor": {
       "sections": {
@@ -232,10 +260,10 @@
         "ac": "7f3b9b6dcdc990c2",
         "actions": "18dfcc19ba151622",
         "attacks": "557267dddd0403cc",
-        "breakdowns": "2cd660d0b29eb76f",
+        "breakdowns": "7da3ff556d9a83e8",
         "conditions": "d4bcf287f9044942",
         "defenses": "9b46f1e6aad7f70d",
-        "grants": "24e1263b484c7de0",
+        "grants": "657be98d6e8f7118",
         "hp": "b3af57043435b1d6",
         "initiative": "313b5e7cea99b811",
         "languages": "9ee12b34bcf7cf0f",
@@ -252,7 +280,7 @@
         "spellcasting": "296e46adcb554e10",
         "spells": "56566b55876266aa"
       },
-      "sheet": "2c97cd99a03ba2bd"
+      "sheet": "1061c32c456d6583"
     },
     "users/fixtures/characters/wizard-5-homebrew": {
       "sections": {
@@ -260,10 +288,10 @@
         "ac": "328db7ec96779994",
         "actions": "755ca2454e73bda4",
         "attacks": "cf3cfb204a224f05",
-        "breakdowns": "d79cb6c9d0d581c3",
+        "breakdowns": "3dd13ded0eb7c8d2",
         "conditions": "d4bcf287f9044942",
         "defenses": "9b46f1e6aad7f70d",
-        "grants": "f76087d31392c8d8",
+        "grants": "2789031b64f2ac5b",
         "hp": "30ece12e65a2d63a",
         "initiative": "929813fef15c061d",
         "languages": "9ee12b34bcf7cf0f",
@@ -280,7 +308,7 @@
         "spellcasting": "1feb736fd32fbbf8",
         "spells": "89b497e6f3f0aab0"
       },
-      "sheet": "611820e56bc6f74b"
+      "sheet": "d516e28034a70661"
     }
   }
 }

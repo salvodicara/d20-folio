@@ -1,0 +1,142 @@
+[
+  {
+    "path": "users/fixtures/characters/cleric-5-aid",
+    "data": {
+      "schema": 3,
+      "build": {
+        "name": "Fixture Cleric",
+        "race": "human",
+        "classes": [
+          {
+            "classId": "cleric",
+            "level": 5
+          }
+        ],
+        "background": "soldier",
+        "alignment": "neutral-good",
+        "abilities": {
+          "STR": 14,
+          "DEX": 12,
+          "CON": 14,
+          "INT": 10,
+          "WIS": 16,
+          "CHA": 10
+        },
+        "speed": "30 ft",
+        "spellcasting": {
+          "ability": "WIS",
+          "preparedCaster": true,
+          "preparedMax": 8,
+          "saveDCOverride": null,
+          "attackBonusOverride": null
+        },
+        "spellSlots": [],
+        "spells": [
+          {
+            "srdId": "sacred-flame"
+          },
+          {
+            "srdId": "aid",
+            "prepared": true
+          },
+          {
+            "srdId": "cure-wounds",
+            "prepared": true
+          }
+        ],
+        "weapons": [
+          {
+            "srdId": "mace",
+            "quantity": 1
+          },
+          {
+            "srdId": "light-crossbow",
+            "quantity": 1
+          }
+        ],
+        "customs": {
+          "features": [
+            {
+              "custom": true,
+              "title": "Field Drills",
+              "emoji": "*",
+              "source": "Homebrew",
+              "tags": [],
+              "contentBlocks": [],
+              "grants": [
+                {
+                  "type": "weapon-attack-bonus",
+                  "amount": 2,
+                  "scope": "ranged"
+                },
+                {
+                  "type": "always-prepared-spell",
+                  "spellId": "bless"
+                },
+                {
+                  "type": "always-prepared-spell",
+                  "spellId": "bless"
+                },
+                {
+                  "type": "always-prepared-spell",
+                  "spellId": "shield-of-faith"
+                },
+                {
+                  "type": "while-active",
+                  "activeKey": "homebrew-battle-focus",
+                  "grants": [
+                    {
+                      "type": "weapon-attack-bonus",
+                      "amount": {
+                        "ability": "WIS",
+                        "min": 1
+                      },
+                      "scope": "melee"
+                    },
+                    {
+                      "type": "weapon-damage-bonus",
+                      "amount": "PB",
+                      "scope": "melee"
+                    },
+                    {
+                      "type": "hp-flat",
+                      "amount": 4
+                    }
+                  ]
+                }
+              ],
+              "instanceId": "custom-field-drills"
+            }
+          ]
+        }
+      },
+      "state": {},
+      "revision": 0,
+      "playStateVersion": 1
+    }
+  },
+  {
+    "path": "users/fixtures/characters/cleric-5-aid/combat/state",
+    "data": {
+      "hp": {
+        "current": 38,
+        "temp": 0
+      },
+      "conditions": [],
+      "initiativeRoll": null,
+      "deathSaves": {
+        "successes": 0,
+        "failures": 0
+      },
+      "bardicInspirationDie": "",
+      "heroicInspiration": false,
+      "round": 1,
+      "playState": {
+        "version": 1,
+        "state": {
+          "activeFeatures": ["spell-aid", "homebrew-battle-focus"]
+        }
+      }
+    }
+  }
+]
