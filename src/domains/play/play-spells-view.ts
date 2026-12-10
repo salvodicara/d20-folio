@@ -14,7 +14,12 @@ import { casterClassAbilities } from "@/lib/spell-owning-class";
 import type { Locale } from "@/lib/locale";
 import { buildSpellsViewModel } from "@/lib/views/spells-view";
 import type { CharacterDoc } from "@/types/character";
-import { FRESH_TURN, playActionsView, type PlayActionRow } from "./play-actions-view";
+import {
+  FRESH_TURN,
+  playActionsView,
+  type PlayActionRow,
+  type PlayContext,
+} from "./play-actions-view";
 import type { ActionTurnState } from "@/lib/views/action-cta-view";
 
 export interface PlaySpell {
@@ -41,7 +46,8 @@ export interface PlaySpellsView {
 export function playSpellsView(
   doc: CharacterDoc,
   locale: Locale,
-  turn: ActionTurnState = FRESH_TURN
+  turn: ActionTurnState = FRESH_TURN,
+  context: PlayContext = {}
 ): PlaySpellsView {
   const model = buildSpellsViewModel(doc, primaryClassId(doc.character), locale, false);
   const cards = new Map(
@@ -54,7 +60,7 @@ export function playSpellsView(
     (row.action.customSpellInstanceId
       ? `custom-${row.action.customSpellInstanceId}`
       : null);
-  const rows = playActionsView(doc, locale, turn, "spellbook")
+  const rows = playActionsView(doc, locale, turn, "spellbook", context)
     .groups.flatMap((g) => g.rows)
     .filter((row) => cardKey(row) !== null && row.level !== null);
   const levels = [...new Set(rows.map((r) => r.level ?? 0))].sort((a, b) => a - b);

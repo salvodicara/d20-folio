@@ -29,6 +29,7 @@
     "dc": "DC {{dc}}",
     "healing": "{{amount}} HP",
     "report": "Report",
+    "reportCleared": "Log cleared",
     "ask": {
       "whichSlot": "Which slot?",
       "onWhomMany": "On whom? (up to {{count}})",

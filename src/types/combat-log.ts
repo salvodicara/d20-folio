@@ -33,6 +33,7 @@ import type { ActionType } from "@/data/types";
 import type { ConcentrationRef } from "@/types/ids";
 import type { LocText } from "@/lib/loc-text";
 import type { AbilityCode } from "@/types/ability";
+import type { DamageInstance } from "@/lib/damage-intake";
 
 /** What a rest gave back: Hit Points, Hit Dice spent (a short rest's healing) or
  *  regained (a long rest), and each class resource's uses (a tracker id, named at
@@ -202,6 +203,14 @@ export type CombatEvent =
       /** A melee hit dealt to knock out, not kill (2024): if it would drop the target
        *  to 0, whoever applies it leaves it at 1 HP and Unconscious (`damageMonster`). */
       knockOut?: true;
+      /** A hit on a monster: each damage type before the monster's defenses
+       *  (`rowDamageParts`), so the DM's screen applies them through its stat block
+       *  (#1628). Absent when the tray's own number stands. */
+      parts?: DamageInstance[];
+      /** Written since the DM's screen applies a hit on a monster by itself (#1628).
+       *  An older line has none: its DM typed the damage by hand, so it is never
+       *  replayed. */
+      dmApplies?: true;
     }
   /** A condition was lost / removed. */
   | { kind: "condition-loss"; conditionId: string }

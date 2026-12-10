@@ -3,7 +3,8 @@
  * filed under D&D Beyond's groups (Azioni · Azioni bonus · Reazioni · Altro), with what
  * a row shows at a glance (range, to-hit or save DC, effect, the uses left) and the
  * filter chips' counts. Rows read the engine's own facts (`actionRowFacts`): a
- * condition that blocks a slot marks its rows blocked.
+ * condition that blocks a slot marks its rows blocked, and an attack row carries the
+ * netted Advantage / Disadvantage the classic cards show (`attack-roll-state`).
  */
 import type { SpellSchool } from "@/data/types";
 import { effectiveConditions } from "@/lib/aggregate-character";
@@ -26,6 +27,12 @@ import {
   type ActionCta,
   type ActionTurnState,
 } from "@/lib/views/action-cta-view";
+import {
+  attackerSituations,
+  attackRollForCard,
+  characterAttackChips,
+} from "@/lib/views/attack-roll-state";
+import type { AttackRollView } from "@/lib/views/sheet-view";
 import { matchesSearch } from "@/lib/search";
 import { attacksPerActionForCharacter } from "@/lib/smart-tracker";
 import type { CharacterDoc } from "@/types/character";
@@ -66,6 +73,9 @@ export interface PlayActionRow {
   damageType?: string;
   healing?: string;
   uses?: { current: number; total: number };
+  /** The netted Advantage / Disadvantage on this row's attack roll; only on a row
+   *  with an attack roll. */
+  attackRoll?: AttackRollView;
   attack: boolean;
   limited: boolean;
   blocked: boolean;
@@ -88,17 +98,26 @@ export interface PlayActionsView {
 
 const ORDER: readonly ActionGroup[] = ["actions", "bonus", "reactions", "other"];
 
+/** The fight around the sheet: what a condition's facts and an attack's roll read. */
+export interface PlayContext {
+  /** The fight, so a Frightened source's sight can be derived. */
+  encounter?: ConditionEncounter;
+  /** The combat round (a first-round Advantage counts only in round 1). */
+  round?: number;
+  /** The turn holds «your next attack has Advantage». */
+  nextAttackAdvantage?: boolean;
+}
+
 export function playActionsView(
   doc: CharacterDoc,
   locale: Locale,
   turn: ActionTurnState = FRESH_TURN,
   /** "spellbook" keeps the spells that aren't prepared too (the Spells tab). */
   scope: "combat" | "spellbook" = "combat",
-  /** The fight around the sheet, so a Frightened source's sight can be derived. */
-  encounter?: ConditionEncounter
+  context: PlayContext = {}
 ): PlayActionsView {
   const conditions = effectiveConditions(doc);
-  const conditionFacts = conditionFactsFor(doc, encounter);
+  const conditionFacts = conditionFactsFor(doc, context.encounter);
   const effects = resolveConditionEffects(conditions, conditionFacts);
   const blocked = effects.blockedSlots;
   const all = sortActions(localizeActions(doc, locale, scope));
@@ -110,6 +129,7 @@ export function playActionsView(
   // Two-Weapon Fighting: an off-hand attack is not offered (nor counted) yet.
   const actions = all.filter((a) => !ctas.get(a.id)?.hidden);
   const facts = actions.map((a) => actionRowFacts(doc, a, blocked, effects.speedZero));
+  const rollOf = attackRollsFor(doc, conditionFacts, context);
   const rows = actions.map((a, i): { group: ActionGroup; row: PlayActionRow } => {
     const f = facts[i] ?? actionRowFacts(doc, a, blocked, effects.speedZero);
     const s = a.summary;
@@ -127,6 +147,7 @@ export function playActionsView(
       ritual: f.ritual,
       range: a.weaponFacts?.range ?? s.range,
       attackBonus: a.weaponFacts?.attackBonus ?? s.attackBonus,
+      ...rollOf(a),
       saveDc: f.saveDc?.total ?? s.saveDC,
       saveAbility: s.saveAbility,
       ...(s.saveAbilities ? { saveAbilities: s.saveAbilities } : {}),
@@ -144,15 +165,40 @@ export function playActionsView(
     };
     return { group: f.group, row };
   });
-  return {
-    groups: ORDER.flatMap((group) => {
-      const inGroup = rows.filter((r) => r.group === group).map((r) => r.row);
-      if (inGroup.length === 0) return [];
-      const note = groupNote(doc, group, inGroup, turn);
-      return [note ? { group, rows: inGroup, note } : { group, rows: inGroup }];
-    }),
-    counts: actionFilterCounts(facts),
-  };
+  return { groups: groupedRows(rows, doc, turn), counts: actionFilterCounts(facts) };
+}
+
+/** The rows filed under D&D Beyond's groups, in order, each with its note. */
+function groupedRows(
+  rows: ReadonlyArray<{ group: ActionGroup; row: PlayActionRow }>,
+  doc: CharacterDoc,
+  turn: ActionTurnState
+): PlayActionsView["groups"] {
+  return ORDER.flatMap((group) => {
+    const inGroup = rows.filter((r) => r.group === group).map((r) => r.row);
+    if (inGroup.length === 0) return [];
+    const note = groupNote(doc, group, inGroup, turn);
+    return [note ? { group, rows: inGroup, note } : { group, rows: inGroup }];
+  });
+}
+
+/** Each attack row's netted Advantage / Disadvantage, as the classic cards show it;
+ *  nothing on a row with no attack roll. */
+function attackRollsFor(
+  doc: CharacterDoc,
+  conditionFacts: ReturnType<typeof conditionFactsFor>,
+  context: PlayContext
+): (a: CombatAction) => { attackRoll?: AttackRollView } {
+  const chips = characterAttackChips(doc, {
+    conditionFacts,
+    ...(context.round !== undefined ? { round: context.round } : {}),
+    ...(context.nextAttackAdvantage ? { nextAttackAdvantage: true } : {}),
+  });
+  const attacker = attackerSituations(doc);
+  return (a) =>
+    (a.weaponFacts?.attackBonus ?? a.summary.attackBonus) === undefined
+      ? {}
+      : { attackRoll: attackRollForCard(chips, attacker, a) };
 }
 
 function groupNote(
