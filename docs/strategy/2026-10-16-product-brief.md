@@ -4,8 +4,8 @@ Owner decisions of 2026-10-16, taken in the strategy session. This brief replace
 `docs/PRODUCT_CONSTITUTION.md` and `docs/POSITIONING.md` (retired 2026-10-16, in git history) and
 VISION's "per noi, non commerciale"; `PRODUCT.md` is its design-facing summary for the `impeccable`
 skill. `docs/VISION.md` keeps the
-interaction decisions; `docs/GOLDEN_RULES.md` keeps taste and way of working. Evidence:
-[research and audit](2026-10-16-research-and-audit.md).
+interaction decisions; `docs/GOLDEN_RULES.md` keeps taste and way of working. The evidence (the
+2026-10-16 research and audit) is in git history.
 
 ## The decisions
 

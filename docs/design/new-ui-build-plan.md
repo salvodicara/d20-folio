@@ -3,8 +3,7 @@
 How the new screens get built once each is approved. Planning only: no UI code before a screen's
 board is approved (direction row 2) and its prototype video is accepted (row 20). Sources: the
 direction rows 1–22 (`docs/strategy/2026-10-23-direction.md`), the approved design decisions below,
-the engine seams in `docs/design/new-ui-wiring.md`, the target layout in
-`docs/strategy/2026-10-16-target-architecture.md`.
+the engine seams in `docs/design/new-ui-wiring.md`, today's layout in `docs/ARCHITECTURE.md`.
 
 **Approved so far (2026-10-25):** one panel family (one box and header type, a colour bar, no icons
 in titles); the character header lit by «Lume» (a hairline and a lit top edge, no corners; owner 2026-11-03); the five premium rules (no box
