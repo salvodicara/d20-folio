@@ -160,8 +160,9 @@ export function PlayNumberPane({
                 <b>
                   {speed
                     ? speedLine(line.value, locale)
-                    : // an ability's first line is its base score (or a form's), not a bonus
-                      numberKey.kind === "ability" && i === 0
+                    : // an ability's or AC's first line is its base (the score, the
+                      // armor worn: «Leather Armor 11»), not a bonus
+                      (numberKey.kind === "ability" || numberKey.kind === "ac") && i === 0
                       ? line.value.replace(/^\+/, "")
                       : line.value}
                 </b>
