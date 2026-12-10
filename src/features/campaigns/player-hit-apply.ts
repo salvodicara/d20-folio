@@ -69,14 +69,14 @@ export function pendingPlayerHits(
   });
 }
 
-/** The applied lines the player has since taken back (their `:x` retraction is in the
- *  log), whose beats still stand. */
+/** The applied lines taken out of the record since, by the player (Undo) or by the DM
+ *  (strike from the record), whose beats still stand. */
 export function retractedPlayerHits(
   encounter: EncounterState | null,
-  loggedIds: ReadonlySet<string>
+  retracted: ReadonlySet<string>
 ): string[] {
   return (encounter?.playerHits ?? [])
-    .filter((mark) => !mark.retracted && loggedIds.has(`${mark.line}:x`))
+    .filter((mark) => !mark.retracted && retracted.has(mark.line))
     .map((mark) => mark.line);
 }
 

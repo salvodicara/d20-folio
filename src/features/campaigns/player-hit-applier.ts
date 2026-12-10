@@ -17,7 +17,7 @@ export function playerHitApplier(
 ): (
   encounter: EncounterState | null,
   entries: readonly SessionEntry[],
-  logged: ReadonlySet<string>
+  retracted: ReadonlySet<string>
 ) => void {
   const inFlight = new Set<string>();
   const run = (key: string, write: () => Promise<boolean>): void => {
@@ -35,10 +35,10 @@ export function playerHitApplier(
       )
       .finally(() => inFlight.delete(key));
   };
-  return (encounter, entries, logged) => {
+  return (encounter, entries, retracted) => {
     for (const hit of pendingPlayerHits(encounter, entries))
       run(hit.line, () => applyPlayerHit(campaignId, { uid, hit }));
-    for (const line of retractedPlayerHits(encounter, logged))
+    for (const line of retractedPlayerHits(encounter, retracted))
       run(`${line}:x`, () => takeBackPlayerHit(campaignId, { uid, line }));
   };
 }

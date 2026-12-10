@@ -93,6 +93,12 @@ export function loggedIds(items: readonly LogItem[]): Set<string> {
   return new Set(items.map((item) => item.id));
 }
 
+/** The lines someone took out of the record: the player's own take-back (`:x`) or the
+ *  DM's strike (`:struck`) alike, by the line each retraction names. */
+export function retractedTargets(items: readonly LogItem[]): Set<string> {
+  return new Set(items.flatMap((item) => (item.type === "retract" ? [item.target] : [])));
+}
+
 /**
  * The DM's close of a fight ("Save to Chronicle"): the narrative note, then the end line
  * with the outcome, under the ids the mirror would use, so the mirror adds no second,

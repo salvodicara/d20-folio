@@ -1,6 +1,6 @@
 import type { EncounterState } from "@/types/campaign";
 
-import { loggedIds, mirrorEncounter } from "./encounter-mirror";
+import { loggedIds, mirrorEncounter, retractedTargets } from "./encounter-mirror";
 import { foldSession, type SessionEntry } from "./fold";
 import { nextSessionId, type SessionLogStore } from "./recorder";
 
@@ -24,13 +24,14 @@ export function createEncounterMirror(deps: {
   onSnapshot?: (
     encounter: EncounterState | null,
     entries: readonly SessionEntry[],
-    logged: ReadonlySet<string>
+    retracted: ReadonlySet<string>
   ) => void;
 }): { update(encounter: EncounterState | null): void; stop(): void } {
   const now = deps.now ?? (() => new Date());
   let encounter: EncounterState | null = null;
   let entries: SessionEntry[] | null = null;
   let written: Set<string> = new Set();
+  let retracted: Set<string> = new Set();
   let sessionId: string | null = null;
   let unsubscribe: (() => void) | null = null;
   let stopped = false;
@@ -39,7 +40,7 @@ export function createEncounterMirror(deps: {
   let chain: Promise<void> = Promise.resolve();
   const flush = (): void => {
     if (stopped || entries === null || sessionId === null) return;
-    deps.onSnapshot?.(encounter, entries, written);
+    deps.onSnapshot?.(encounter, entries, retracted);
     const target = sessionId;
     const drafts = mirrorEncounter(encounter, entries, written, {
       markersOnly: deps.markersOnly === true,
@@ -85,6 +86,7 @@ export function createEncounterMirror(deps: {
           // Hidden lines still happened: the mirror must not record them again.
           entries = foldSession(items, { dmUid: deps.dmUid }, { includeHidden: true });
           written = loggedIds(items);
+          retracted = retractedTargets(items);
           flush();
         },
         deps.onError

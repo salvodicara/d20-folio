@@ -17,7 +17,10 @@ import {
 } from "@/features/campaigns/player-hit-apply";
 import { addMonster, beginEncounterTurns, startEncounter } from "@/lib/play/encounter";
 import { combatEventToPlayEvent } from "@/lib/session-log/character-events";
-import { chronicleToPlayEvent } from "@/lib/session-log/encounter-mirror";
+import {
+  chronicleToPlayEvent,
+  retractedTargets,
+} from "@/lib/session-log/encounter-mirror";
 import type { SessionEntry } from "@/lib/session-log/fold";
 import type { PlayEvent } from "@/lib/session-log/types";
 import type { CampaignDoc, EncounterState } from "@/types/campaign";
@@ -168,9 +171,15 @@ describe("applying a player's hit on the DM's screen (#1628)", () => {
     expect(pendingPlayerHits(next, [line({}, { parts })])).toEqual([]);
   });
 
-  it("a line the player takes back gives the HP back, once", () => {
+  it.each([
+    ["the player takes back", "pc:char-ana:e1:x"],
+    ["the DM strikes from the record", "pc:char-ana:e1:struck"],
+  ])("a line %s gives the HP back, once", (_, retraction) => {
     const applied = applyAll(fight(), [line()]);
-    const logged = new Set(["pc:char-ana:e1", "pc:char-ana:e1:x"]);
+    const logged = retractedTargets([
+      { type: "event", id: "pc:char-ana:e1", by: "u-ana", at: 1, event: line().event },
+      { type: "retract", id: retraction, target: "pc:char-ana:e1", by: "u", at: 2 },
+    ]);
     expect(retractedPlayerHits(applied, logged)).toEqual(["pc:char-ana:e1"]);
     const back = planPlayerHitRetraction(table(applied), {
       ...dm,
