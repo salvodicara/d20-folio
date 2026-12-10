@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { withPaidAdvantage } from "@/domains/play/roll-dialog-state";
+import { withPaidAdvantage, withTableMode } from "@/domains/play/roll-dialog-state";
 import { Button, Chip, Dialog, Field, Icon } from "@/ui";
 
 /** Type the d20 you rolled at the table; the sheet's bonus is added for the order. */
@@ -24,6 +24,9 @@ export function RollDialog({
     mode: "advantage" | "disadvantage" | "none";
     surprised: boolean;
     onSurprise: () => void;
+    /** The table's Advantage or Disadvantage chosen before the dialog opens (a stored
+     *  classic override); the player can change it for this roll. */
+    preset?: "advantage" | "disadvantage";
     /** A paid Advantage the sheet holds (a Luck Point), as the save entries offer
      *  it: chosen, the roll gains Advantage and `onPay` spends it on confirm. */
     paidAdvantage?: {
@@ -36,8 +39,13 @@ export function RollDialog({
   const [value, setValue] = useState("");
   const [second, setSecond] = useState("");
   const [paid, setPaid] = useState<string | null>(null);
+  // D&D Beyond's roll buttons: the table's Advantage or Disadvantage on this roll
+  const [table, setTable] = useState<"advantage" | "disadvantage" | null>(
+    roll?.preset ?? null
+  );
   const ok = (n: number) => Number.isInteger(n) && n >= 1 && n <= 20;
-  const mode = roll ? (paid ? withPaidAdvantage(roll.mode) : roll.mode) : "none";
+  const base = roll ? withTableMode(roll.mode, table) : "none";
+  const mode = roll ? (paid ? withPaidAdvantage(base) : base) : "none";
   const two = mode !== "none";
   const first = Number(value);
   const other = Number(second);
@@ -88,7 +96,17 @@ export function RollDialog({
               {roll.surprised && <Icon name="u-check" />}
               {t("play.roll.surprised")}
             </Chip>
-            {roll.mode !== "advantage" &&
+            {(["advantage", "disadvantage"] as const).map((kind) => (
+              <Chip
+                key={kind}
+                pressed={table === kind}
+                onClick={() => setTable((on) => (on === kind ? null : kind))}
+              >
+                {table === kind && <Icon name="u-check" />}
+                {t(`common.${kind}`)}
+              </Chip>
+            ))}
+            {base !== "advantage" &&
               roll.paidAdvantage?.options.map((option) => (
                 <Chip
                   key={option.id}

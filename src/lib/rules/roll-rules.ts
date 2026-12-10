@@ -331,6 +331,14 @@ export interface SelfHealOnOtherClauseRule {
   scope: SpellScope;
 }
 
+/** A to-hit bonus on the character's weapon attacks, its amount resolved by the reader. */
+export interface WeaponAttackBonusClauseRule {
+  op: "clause";
+  target: "weapon:attack-bonus";
+  amount: GrantOf<"weapon-attack-bonus">["amount"];
+  scope: GrantOf<"weapon-attack-bonus">["scope"];
+}
+
 /** The character's healing spells heal their maximum. */
 export interface MaximizeHealingClauseRule {
   op: "clause";
@@ -360,6 +368,7 @@ export type RollClauseRule =
   | HealBonusClauseRule
   | SelfHealOnOtherClauseRule
   | MaximizeHealingClauseRule
+  | WeaponAttackBonusClauseRule
   | VerdictClauseRule
   | RerollClauseRule
   | FloorClauseRule
@@ -413,6 +422,7 @@ type RollGrant = GrantOf<
   | "self-heal-on-other"
   | "cantrip-effect-rider"
   | "maximize-spell-healing"
+  | "weapon-attack-bonus"
 >;
 
 const textOf = (description: LocaleText | undefined) =>
@@ -759,6 +769,15 @@ export function compileRollGrant(
           scope: grant.scope ?? "all",
         },
       ];
+    case "weapon-attack-bonus":
+      return [
+        {
+          op: "clause",
+          target: "weapon:attack-bonus",
+          amount: grant.amount,
+          scope: grant.scope,
+        },
+      ];
     case "save-damage-rule":
       // `suppressedByConditions` is gating: the evaluator drops the grant first.
       return [
@@ -925,6 +944,11 @@ export interface RollRows<Text> {
   selfHealOnOther: Fields<SelfHealOnOtherClauseRule>[];
   cantripEffectRiders: Fields<CantripEffectRiderClauseRule>[];
   maximizeSpellHealing: Fields<MaximizeHealingClauseRule>[];
+  /** The weapon to-hit bonuses in grant order, each with its source and its toggle. */
+  weaponAttackBonuses: (Fields<WeaponAttackBonusClauseRule> & {
+    sourceId: string;
+    whileActiveKey?: string;
+  })[];
 }
 
 /** Where each spell-target clause lands, by its `roll:<roll>:<what>` pair. */
@@ -995,6 +1019,7 @@ export function rollRows<Text>(
     selfHealOnOther: [],
     cantripEffectRiders: [],
     maximizeSpellHealing: [],
+    weaponAttackBonuses: [],
   };
   rules.forEach((rule, index) => {
     if (rule.op !== "clause") return;
@@ -1015,6 +1040,14 @@ export function rollRows<Text>(
       const floor = fieldsOf(clause as HitDieFloorClauseRule);
       if (!rows.hitDieFloor || floor.floorTo > rows.hitDieFloor.floorTo)
         rows.hitDieFloor = floor;
+      return;
+    }
+    if (key === "weapon:attack-bonus") {
+      rows.weaponAttackBonuses.push({
+        ...fieldsOf(clause as WeaponAttackBonusClauseRule),
+        sourceId,
+        ...active,
+      });
       return;
     }
     if (key in SPELL_ROWS) {

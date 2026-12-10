@@ -20,6 +20,7 @@ import { removeCombatant } from "@/lib/play/encounter";
 import { inviteLinkFromCode } from "@/features/campaigns/invite-code";
 import { useToastStore } from "@/stores/toastStore";
 import type { CampaignDoc } from "@/types/campaign";
+import { actsAsDm } from "./dm-access";
 
 export interface CampaignAdminView {
   /** The DM, or an admin (who may manage any campaign). */
@@ -37,7 +38,7 @@ export function campaignAdminView(
   t: TFunction
 ): CampaignAdminView {
   return {
-    canManage: campaign.dmUid === uid || isAdmin,
+    canManage: actsAsDm(campaign, uid, isAdmin),
     invite: {
       link: inviteLinkFromCode(campaign.inviteCode),
       locked: campaign.joinsLocked === true,

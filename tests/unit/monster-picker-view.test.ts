@@ -72,6 +72,25 @@ describe("the homebrew rows of the monster picker", () => {
     ]);
   });
 
+  it("carry the DM's portrait and its crop, as the classic library shows it", () => {
+    const crop = { x: 10, y: 5, width: 50, height: 50 };
+    const [row] = homebrewPickerMonsters([
+      {
+        id: "lib-9",
+        savedAt: 9,
+        kind: "monster",
+        item: {
+          name: "Mire Witch",
+          ac: 12,
+          maxHp: 30,
+          portraitUrl: "https://example.test/mire-witch.png",
+          portraitCrop: crop,
+        },
+      },
+    ]);
+    expect(row?.portrait).toEqual({ url: "https://example.test/mire-witch.png", crop });
+  });
+
   it("a picked one becomes the add move's input, costed from its CR", () => {
     const [input] = pickedMonsterInputs(
       [{ kind: "homebrew", id: "lib-1", count: 2 }],

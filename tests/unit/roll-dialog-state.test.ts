@@ -11,6 +11,7 @@ import {
   deathSaveRollModel,
   initiativeRollModel,
   toggleSurprise,
+  withTableMode,
 } from "@/domains/play/roll-dialog-state";
 import { useCharacterStore } from "@/stores/characterStore";
 import { useUndoStore } from "@/stores/undoStore";
@@ -42,6 +43,44 @@ describe("initiativeRollModel", () => {
       { activeFeatures: ["surprised"] }
     );
     expect(initiativeRollModel(doc).mode).toBe("none");
+  });
+});
+
+describe("a stored classic initiative override", () => {
+  it("Advantage pre-selects the dialog's Advantage chip; the roll's own mode is unforced", () => {
+    const doc = makeCharacterDoc({ initiativeAdvantageOverride: "advantage" });
+    expect(initiativeRollModel(doc)).toEqual({
+      mode: "none",
+      faces: 1,
+      surprised: false,
+      preset: "advantage",
+    });
+  });
+
+  it("Disadvantage pre-selects the Disadvantage chip", () => {
+    const doc = makeCharacterDoc({ initiativeAdvantageOverride: "disadvantage" });
+    expect(initiativeRollModel(doc).preset).toBe("disadvantage");
+  });
+
+  it("no override pre-selects nothing", () => {
+    const doc = makeCharacterDoc({ initiativeAdvantageOverride: null });
+    expect(initiativeRollModel(doc).preset).toBeUndefined();
+  });
+});
+
+describe("withTableMode: the table's Advantage or Disadvantage on this roll", () => {
+  it("none chosen: the roll's own mode", () => {
+    expect(withTableMode("disadvantage", null)).toBe("disadvantage");
+  });
+  it("on a plain roll: the chosen one", () => {
+    expect(withTableMode("none", "advantage")).toBe("advantage");
+  });
+  it("the same twice: still one Advantage", () => {
+    expect(withTableMode("advantage", "advantage")).toBe("advantage");
+  });
+  it("Advantage against Disadvantage cancels (2024 D20 Tests)", () => {
+    expect(withTableMode("disadvantage", "advantage")).toBe("none");
+    expect(withTableMode("advantage", "disadvantage")).toBe("none");
   });
 });
 
