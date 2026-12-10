@@ -8,6 +8,12 @@
  * Only a hit that started above 0 Hit Points records what it took; a hit at 0 (a
  * death-save failure, instant death) and a line from before this existed are a record
  * only, so nothing is ever guessed back.
+ *
+ * A struck heal takes back the Hit Points it gave, but never to 0: a correction does
+ * not knock a hero out (the DM's hit does). A heal from 0 is a record only, since it
+ * also reset the death saves. A struck condition comes off, a struck removal puts it
+ * back; Unconscious follows the Hit Points, never a line. Temporary Hit Points are a
+ * record only: the pool they replaced is not in the line.
  */
 import type { PcDamageTransitionResult } from "@/lib/combat-transition";
 import { nextSessionId, type SessionLogStore } from "@/lib/session-log/recorder";
@@ -34,7 +40,45 @@ export function strikeReversal(
   now: HeroVitals,
   event: CombatEvent
 ): RestoredVitals | null {
-  if (event.kind !== "hp-damage" || event.applied === undefined) return null;
+  // Everything as it is now, but what the struck line changed.
+  const keep = (over: Partial<RestoredVitals>): RestoredVitals => ({
+    current: now.current,
+    temp: now.temp,
+    deathSucc: now.deathSucc,
+    deathFail: now.deathFail,
+    conditions: [...now.conditions],
+    ...over,
+  });
+  switch (event.kind) {
+    case "hp-damage":
+      return damageBack(now, event);
+    case "hp-heal": {
+      // A heal from 0 also reset the death saves and shed Unconscious: not exact.
+      if (event.current - event.amount <= 0) return null;
+      // A correction never knocks the hero out: a hit since keeps them at 1 at least.
+      return keep({ current: Math.max(1, now.current - event.amount) });
+    }
+    case "condition-gain":
+      if (event.conditionId === UNCONSCIOUS) return null;
+      return keep({ conditions: now.conditions.filter((c) => c !== event.conditionId) });
+    case "condition-loss":
+      if (event.conditionId === UNCONSCIOUS) return null;
+      return keep({
+        conditions: now.conditions.includes(event.conditionId)
+          ? [...now.conditions]
+          : [...now.conditions, event.conditionId],
+      });
+    default:
+      return null;
+  }
+}
+
+/** A hit gives back what it recorded it took; a line without the record gives nothing. */
+function damageBack(
+  now: HeroVitals,
+  event: Extract<CombatEvent, { kind: "hp-damage" }>
+): RestoredVitals | null {
+  if (event.applied === undefined) return null;
   const temp = event.tempAbsorbed ?? 0;
   const current = Math.min(now.max, now.current + event.applied - temp);
   const standing = current > 0;

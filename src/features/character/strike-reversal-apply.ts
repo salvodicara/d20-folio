@@ -1,8 +1,9 @@
 /**
  * The open sheet's side of a struck line (#1631): when the session's record loses one
- * of this sheet's damage lines, the sheet gives the hero back what that hit took (see
- * `src/lib/play/strike-reversal.ts`) and drops the line, with the Unconscious line the same hit
- * wrote. Dropping the line is what makes a second snapshot of the same strike do
+ * of this sheet's lines (a hit, a heal, a condition gained or lost), the sheet undoes
+ * what that line did (see
+ * `src/lib/play/strike-reversal.ts`) and drops the line, with the Unconscious line a
+ * struck hit wrote. Dropping the line is what makes a second snapshot of the same strike do
  * nothing. A line that recorded nothing to give back is only dropped.
  */
 import type { AttachedCampaignTracker } from "@/features/campaigns/refresh-attached-sheets";

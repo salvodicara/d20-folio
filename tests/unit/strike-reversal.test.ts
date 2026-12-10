@@ -70,9 +70,65 @@ describe("striking a damage line (#1631)", () => {
     expect(strikeReversal(vitals(), hit())).toBeNull();
   });
 
-  it("only a damage line reverses here", () => {
+  it("a line no correction can undo exactly (Temporary Hit Points) is a record only", () => {
     expect(
-      strikeReversal(vitals(), { kind: "hp-heal", amount: 5, current: 5, max: 24 })
+      strikeReversal(vitals({ temp: 5 }), { kind: "temp-hp-gain", amount: 5 })
+    ).toBeNull();
+  });
+});
+
+describe("striking a heal or condition line (#1631)", () => {
+  it("a struck heal takes back the Hit Points it gave", () => {
+    const after = vitals({ current: 15 });
+    expect(
+      strikeReversal(after, { kind: "hp-heal", amount: 7, current: 15, max: 24 })
+    ).toEqual({ current: 8, temp: 0, deathSucc: 0, deathFail: 0, conditions: [] });
+  });
+
+  it("never below 0, when a hit since took part of what the heal gave", () => {
+    const after = vitals({ current: 3 });
+    expect(
+      strikeReversal(after, { kind: "hp-heal", amount: 7, current: 15, max: 24 })?.current
+    ).toBe(1);
+  });
+
+  it("a heal that stood the hero up from 0 is a record only (its death saves are gone)", () => {
+    expect(
+      strikeReversal(vitals({ current: 5 }), {
+        kind: "hp-heal",
+        amount: 5,
+        current: 5,
+        max: 24,
+      })
+    ).toBeNull();
+  });
+
+  it("a struck condition comes off the sheet", () => {
+    const after = vitals({ current: 9, conditions: ["prone", "poisoned"] });
+    expect(
+      strikeReversal(after, { kind: "condition-gain", conditionId: "poisoned" })
+        ?.conditions
+    ).toEqual(["prone"]);
+  });
+
+  it("a struck removal puts the condition back", () => {
+    const after = vitals({ current: 9, conditions: ["prone"] });
+    expect(
+      strikeReversal(after, { kind: "condition-loss", conditionId: "poisoned" })
+        ?.conditions
+    ).toEqual(["prone", "poisoned"]);
+  });
+
+  it("Unconscious follows the Hit Points, never a struck line", () => {
+    const after = vitals({ conditions: ["unconscious"] });
+    expect(
+      strikeReversal(after, { kind: "condition-gain", conditionId: "unconscious" })
+    ).toBeNull();
+    expect(
+      strikeReversal(vitals({ current: 9 }), {
+        kind: "condition-loss",
+        conditionId: "unconscious",
+      })
     ).toBeNull();
   });
 });
