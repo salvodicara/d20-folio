@@ -14,6 +14,7 @@ vi.mock("@/features/campaigns/campaign-io", async (importOriginal) => ({
 
 import { Header } from "@/domains/campaign/ui/CampaignScreen";
 import { useCampaignStore } from "@/features/campaigns/campaignStore";
+import { useAuthStore } from "@/stores/authStore";
 import type { CampaignDoc } from "@/types/campaign";
 
 const campaign = {
@@ -34,17 +35,21 @@ beforeEach(() => {
   useCampaignStore.setState({ campaign });
 });
 
-const header = (isDm: boolean) =>
-  render(
+const header = (isDm: boolean) => {
+  useAuthStore.setState({
+    user: { uid: isDm ? "dm" : "player" } as never,
+    profile: null,
+  });
+  return render(
     <MemoryRouter>
       <Header
         campaign={useCampaignStore.getState().campaign ?? campaign}
         locale="en"
-        isDm={isDm}
         onCopyInvite={() => {}}
       />
     </MemoryRouter>
   );
+};
 
 describe("the next session on the new campaign header", () => {
   it("the DM sets it", () => {

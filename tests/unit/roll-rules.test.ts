@@ -357,6 +357,88 @@ describe("roll rules: rerolls, floors and dice on a roll compile to roll clauses
     ]);
   });
 
+  it("an AC formula is a clause on AC, read back with its source and its toggle", () => {
+    expect(
+      compileGrant({
+        type: "ac-formula",
+        base: 13,
+        bonuses: ["DEX"],
+        condition: "no-armor",
+      })
+    ).toEqual([
+      {
+        op: "clause",
+        target: "ac:formula",
+        base: 13,
+        bonuses: ["DEX"],
+        condition: "no-armor",
+        shieldBonus: 0,
+      },
+    ]);
+    const out = evaluateGrants(
+      [
+        source("unarmored-defense", [
+          {
+            type: "ac-formula",
+            base: 10,
+            bonuses: ["DEX", "WIS"],
+            condition: "no-armor-no-shield",
+          },
+        ]),
+        source("mage-armor", [
+          {
+            type: "while-active",
+            activeKey: "spell-mage-armor",
+            grants: [
+              { type: "ac-formula", base: 13, bonuses: ["DEX"], condition: "no-armor" },
+            ],
+          },
+        ]),
+        source("barkskin", [
+          {
+            type: "while-active",
+            activeKey: "spell-barkskin",
+            grants: [{ type: "ac-formula", base: 17, bonuses: [], condition: "always" }],
+          },
+        ]),
+        source("beast-shape", [
+          {
+            type: "ac-formula",
+            base: 13,
+            bonuses: ["WIS"],
+            condition: "while-active",
+            shieldBonus: 2,
+          },
+        ]),
+      ],
+      new Set(["spell-mage-armor"])
+    );
+    expect(out.acFormulas).toEqual([
+      {
+        sourceId: "unarmored-defense",
+        base: 10,
+        bonuses: ["DEX", "WIS"],
+        condition: "no-armor-no-shield",
+        shieldBonus: 0,
+      },
+      {
+        sourceId: "mage-armor",
+        base: 13,
+        bonuses: ["DEX"],
+        condition: "no-armor",
+        shieldBonus: 0,
+        activeKey: "spell-mage-armor",
+      },
+      {
+        sourceId: "beast-shape",
+        base: 13,
+        bonuses: ["WIS"],
+        condition: "while-active",
+        shieldBonus: 2,
+      },
+    ]);
+  });
+
   it("the evaluator's rows come from the compiled clauses, with source and state", () => {
     const out = evaluateGrants(
       [
