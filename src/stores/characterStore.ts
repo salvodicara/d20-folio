@@ -56,7 +56,7 @@ import {
   removeLogEntry as removeLogEntryById,
 } from "@/lib/play/log";
 import { takeDamage } from "@/lib/play/damage";
-import { strikeRecord } from "@/lib/play/strike-reversal";
+import { hitLogEvent } from "@/lib/play/strike-reversal";
 import { resourceLogEvents } from "@/lib/play/resource-log";
 import type { DamageTransfer } from "@/lib/combat-transition";
 import { spendZeroHpSaver, type ZeroHpSaveResult } from "@/lib/play/zero-hp-savers";
@@ -1876,13 +1876,7 @@ const createCharacterState: StateCreator<CharacterState> = (set, get) => ({
     const logTransitionEvents = (): void => {
       for (const event of transition.events) {
         if (event.kind === "hp-damage") {
-          get().logEvent({
-            kind: event.kind,
-            amount: event.incoming,
-            current: event.current,
-            max: event.max,
-            ...strikeRecord(transition, current),
-          });
+          get().logEvent(hitLogEvent(event, transition, current));
         } else if (event.kind === "condition-gain" || event.kind === "condition-loss") {
           get().logEvent(event);
         } else if (event.kind === "death-save") {

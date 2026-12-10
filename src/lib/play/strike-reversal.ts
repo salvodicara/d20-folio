@@ -68,6 +68,26 @@ export function strikeRecord(
   };
 }
 
+type HitEvent = Extract<
+  PcDamageTransitionResult["events"][number],
+  { kind: "hp-damage" }
+>;
+
+/** A hit's log line: the damage taken, and what striking it would give back. */
+export function hitLogEvent(
+  hit: HitEvent,
+  transition: Pick<PcDamageTransitionResult, "events" | "instantDeath">,
+  currentBefore: number
+): CombatEvent {
+  return {
+    kind: "hp-damage",
+    amount: hit.incoming,
+    current: hit.current,
+    max: hit.max,
+    ...strikeRecord(transition, currentBefore),
+  };
+}
+
 /** This sheet's lines someone struck from the session's record that the sheet still
  *  holds: the sheet removing its line is the mark that each is reversed once. */
 export function struckOwnEntries(
