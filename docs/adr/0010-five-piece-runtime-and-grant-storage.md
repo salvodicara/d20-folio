@@ -76,4 +76,4 @@ A homebrew feature stores its rules as `Grant[]` inside the character document (
 
 ## Progress
 
-- M1b (passive Grant kinds compile to rules and clauses, #1534) is done. What the clause model owns, what is left and the next moves: [the engine handover](../architecture/2026-12-engine-handover.md).
+- M1b (passive Grant kinds compile to rules and clauses, #1534): steps 1–4 are done; step 5, the six Rule kinds that need per-item or per-creature context, moves with M2. What the clause model owns, what is left and the next moves: [the engine handover](../architecture/2026-12-engine-handover.md).
