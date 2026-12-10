@@ -62,7 +62,7 @@ Each of these has a skill holding its steps; follow it.
 - Every user-visible string ships in English and Italian; store IDs, render labels.
 - Secrets never enter the repo, logs, docs or agent memory.
 
-The production-code docs (`docs/ARCHITECTURE.md`, `docs/MECHANICS.md`, `DESIGN.md`) describe
-today's code but predate the 2026-10 direction; when they disagree with the documents above, those
-win and the old doc gets fixed in the same change. `PRODUCT.md` is the design brief the `impeccable`
+The production-code docs describe today's code: `docs/ARCHITECTURE.md` (with the architecture
+diagrams and the 2026-12 audit), `docs/MECHANICS.md` and `DESIGN.md`. When they disagree with the
+documents above, those win and the code doc gets fixed in the same change. `PRODUCT.md` is the design brief the `impeccable`
 skill reads; it follows the product brief.
