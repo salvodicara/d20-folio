@@ -77,7 +77,7 @@ describe("the digest of the fixture sheets", () => {
   it("covers every fixture, readable, with every section", async () => {
     const digest = await digestDocuments(await fixtures(), false);
     const sheets = Object.values(digest.sheets);
-    expect(sheets).toHaveLength(11);
+    expect(sheets).toHaveLength(12);
     for (const sheet of sheets) {
       if ("unreadable" in sheet) throw new Error(`unreadable: ${sheet.unreadable}`);
       expect(Object.keys(sheet.sections)).toEqual([...SECTIONS]);
@@ -184,7 +184,11 @@ describe("the comparison names the sheet and the section", () => {
 
   it("a passive rule moves the grants section, and only the attack line it shows on", async () => {
     const ON_THE_ATTACK_LINE = new Set(["spell-damage-outcome", "cantrip-effect-rider"]);
-    const documents = await fixtures();
+    // Only the homebrew wizard's documents: each kind digests them twice, and the
+    // other sheets cannot move when only the wizard's grants change.
+    const documents = (await fixtures()).filter((d) =>
+      d.path.includes("/wizard-5-homebrew")
+    );
     const before = await digestDocuments(documents, false);
     for (const kind of [
       "component-waiver",
@@ -285,7 +289,7 @@ describe("the counts-only report for live sheets", () => {
       false
     );
     const report = countsReport(compareDigests(before, after));
-    expect(report).toMatchObject({ sheets: 11, compared: 11, unchanged: 10, changed: 1 });
+    expect(report).toMatchObject({ sheets: 12, compared: 12, unchanged: 11, changed: 1 });
     expect(report.bySection.ac).toBe(1);
     expect(report.bySection.spells).toBe(0);
     expect(Object.keys(report.bySection)).toEqual([...SECTIONS]);
