@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Merge app PRs onto main, one after the other, the way main's ruleset requires: the
-# branch up to date with main and the 5 CI checks green on that exact head. (A merge
+# branch up to date with main and the CI gate green on that exact head. (A merge
 # queue would do this for us, but GitHub offers it only on organization-owned repos.)
 #
 # For each PR:
@@ -21,13 +21,10 @@
 set -uo pipefail
 
 REPO="salvodicara/d20-folio"
-# Mirrors ruleset 26955959 on main (the required status checks).
+# Mirrors ruleset 26955959 on main: the one required status check. ci.yml's `CI gate`
+# job succeeds only when every other CI job did.
 REQUIRED=(
-  "typecheck + lint"
-  "unit (SRD-only, shard 1/2)"
-  "unit (SRD-only, shard 2/2)"
-  "build + budget"
-  "design rules (Linux)"
+  "CI gate"
 )
 
 say() { printf '%s\n' "$*" >&2; }

@@ -307,3 +307,23 @@ jobs:
           tests/e2e/damage-tray.spec.ts
           --project=chromium
           --grep "simple cast persists and undoes: en dark desktop|\((b|c)\) [^(]+\(it, dark, desktop\)"
+
+  # The one required check. main's ruleset requires only this job, so reshaping the jobs
+  # above never needs a ruleset edit. It fails closed: any needed job that did not
+  # succeed (failed, cancelled, or skipped) fails the gate. None of the jobs above is
+  # skipped as a whole; a docs-only pull request skips steps inside them instead.
+  gate:
+    name: CI gate
+    if: always()
+    needs: [static, unit, build, design-rules]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Every job succeeded
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "job results: $RESULTS"
+          for result in $RESULTS; do
+            [ "$result" = success ] || { echo "✗ a CI job ended '$result'"; exit 1; }
+          done
