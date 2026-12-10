@@ -304,3 +304,35 @@ describe("Customize", () => {
     expect(custom().open).toBe(true);
   });
 });
+
+describe("a check or save says its Advantage or Disadvantage (#1630)", () => {
+  it.each([
+    ["en", "Disadvantage · Poisoned"],
+    ["it", "Svantaggio · Avvelenato"],
+  ] as const)(
+    "Poisoned: a skill check reads «%s»-language line",
+    async (locale, line) => {
+      useCharacterStore.setState({
+        character: {
+          ...live(),
+          session: { ...live().session, conditions: ["poisoned"] },
+        },
+      });
+      await i18n.changeLanguage(locale);
+      try {
+        open({ kind: "skill", id: "perception" }, locale);
+        expect(screen.getByText(line)).toBeTruthy();
+      } finally {
+        await i18n.changeLanguage("en");
+      }
+    }
+  );
+
+  it("a straight roll says nothing, and a save Poisoned doesn't touch stays quiet", () => {
+    useCharacterStore.setState({
+      character: { ...live(), session: { ...live().session, conditions: ["poisoned"] } },
+    });
+    open({ kind: "save", ability: "CON" });
+    expect(screen.queryByText(/Disadvantage|Advantage/)).toBeNull();
+  });
+});
