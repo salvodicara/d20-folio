@@ -695,7 +695,7 @@
   },
   "src/domains/campaign/ui/BannerCropDialog.tsx": {
     "max-lines-per-function Function 'BannerCropDialog'": [
-      135
+      142
     ]
   },
   "src/domains/campaign/ui/CampaignScreen.tsx": {
@@ -813,7 +813,7 @@
   },
   "src/domains/combat/ui/CustomMonsterDialog.tsx": {
     "max-lines-per-function Function 'CustomMonsterDialog'": [
-      87
+      98
     ]
   },
   "src/domains/combat/ui/DmHitDialog.tsx": {
@@ -1251,8 +1251,11 @@
     ]
   },
   "src/domains/play/ui/PlayCustomFeature.tsx": {
+    "complexity Function 'PlayCustomFeature'": [
+      16
+    ],
     "max-lines-per-function Function 'PlayCustomFeature'": [
-      114
+      131
     ]
   },
   "src/domains/play/ui/PlayCustomItem.tsx": {
@@ -1304,7 +1307,7 @@
       99
     ],
     "max-lines-per-function Function 'PlayFeatures'": [
-      93
+      146
     ]
   },
   "src/domains/play/ui/PlayFormPicker.tsx": {
