@@ -576,6 +576,8 @@
     "number": {
       "jumpValue": "{{running}} · {{standing}} standing",
       "abilityMod": "Modifier {{mod}} = ({{score}} − 10) ÷ 2, rounded down",
+      "autoFail": "Fails automatically · {{cause}}",
+      "straightRoll": "Straight roll: Advantage and Disadvantage cancel",
       "override": "Fixed value",
       "overrideHelp": "Replaces the computed value. «Use the computed value» brings it back.",
       "computed": "Computed value",

@@ -17,6 +17,8 @@ import {
   type Explained,
 } from "@/lib/views/sheet-numbers-view";
 import type { SpeedKind } from "@/lib/views/sheet-view";
+import { ALL_SKILLS } from "@/lib/skills";
+import { d20TestRollState, type D20TestRollState } from "@/lib/views/d20-test-roll-state";
 import type { CharacterDoc } from "@/types/character";
 
 export type { SheetNumberKey };
@@ -158,4 +160,19 @@ export function playProficiencyView(
   const row = rows.skills.find((r) => r.id === key.id);
   if (!row) return null;
   return { level: level(row.proficiency), floor: level(row.granted) };
+}
+
+/** The roll a pane's number is the bonus of: an ability's check, a save, a skill. */
+export function rollStateFor(
+  doc: CharacterDoc,
+  key: SheetNumberKey
+): D20TestRollState | null {
+  if (key.kind === "save") return d20TestRollState(doc, key);
+  if (key.kind === "ability")
+    return d20TestRollState(doc, { kind: "check", ability: key.ability });
+  if (key.kind !== "skill") return null;
+  const skill = ALL_SKILLS.find((s) => s.id === key.id);
+  return skill
+    ? d20TestRollState(doc, { kind: "check", ability: skill.ability, skill: skill.id })
+    : null;
 }
