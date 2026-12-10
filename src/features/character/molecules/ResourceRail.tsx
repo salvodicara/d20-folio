@@ -128,7 +128,7 @@ import type { TFunction } from "i18next";
 import { localeDistance } from "@/lib/utils";
 import { buildItemResourceViewModels } from "@/lib/views/item-resource-view";
 import {
-  concentrationRoundsLeft,
+  heldConcentrationRoundsLeft,
   concentrationStatusKeys,
   deriveStatuses,
   statusRoundCounts,
@@ -328,9 +328,7 @@ export function ResourceRail() {
   );
   const spellSlots = charData.spellSlots;
   const concentration = vitalConcentration(session);
-  const concentrationRounds = concentration
-    ? concentrationRoundsLeft(statuses)
-    : undefined;
+  const concentrationRounds = heldConcentrationRoundsLeft(session, statuses);
   const conditions = effectiveSessionConditions(session);
   const exhaustion = vitalExhaustion(session);
   const inspiration = session.inspiration;

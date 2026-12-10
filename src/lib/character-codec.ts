@@ -110,12 +110,12 @@ import {
   leftover,
   type CodecFailure,
 } from "@/lib/codec-failure";
+import { isRecord } from "@/lib/is-record";
 
 // ─── Primitive validators ───────────────────────────────────────────────────
 
-export function isRecord(val: unknown): val is Record<string, unknown> {
-  return typeof val === "object" && val !== null && !Array.isArray(val);
-}
+// The shared guard, re-exported for the migration and survey scripts that read it here.
+export { isRecord };
 
 // ─── Totality: typed quarantine + unknown-key preservation ──────────────────
 // `CodecFailure` / `CodecFailureError` / `fail` / `leftover` live in the shared

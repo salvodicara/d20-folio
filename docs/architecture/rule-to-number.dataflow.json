@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "How a rule becomes a number on the sheet",
+    "viewBox": [1080, 520],
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "stages": [
+    {
+      "label": "Sources"
+    },
+    {
+      "label": "Merge"
+    },
+    {
+      "label": "Collect"
+    },
+    {
+      "label": "Compile"
+    },
+    {
+      "label": "Derive"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "srd",
+      "type": "database",
+      "label": "SRD catalogue",
+      "sublabel": "src/data",
+      "stage": 0,
+      "row": 0,
+      "tag": "public"
+    },
+    {
+      "id": "pack",
+      "type": "security",
+      "label": "Private pack",
+      "sublabel": "via @pack",
+      "stage": 0,
+      "row": 1,
+      "tag": "allowlisted"
+    },
+    {
+      "id": "homebrew",
+      "type": "frontend",
+      "label": "Homebrew",
+      "sublabel": "in the character",
+      "stage": 0,
+      "row": 2,
+      "tag": "player-made"
+    },
+    {
+      "id": "merge",
+      "type": "backend",
+      "label": "Pack merge",
+      "sublabel": "mergePack",
+      "stage": 1,
+      "row": 1,
+      "tag": "ids may not clash"
+    },
+    {
+      "id": "sources",
+      "type": "backend",
+      "label": "Grant sources",
+      "sublabel": "class, species, items",
+      "stage": 2,
+      "row": 1,
+      "tag": "+ choices"
+    },
+    {
+      "id": "rules",
+      "type": "backend",
+      "label": "Rule compiler",
+      "sublabel": "src/lib/rules",
+      "stage": 3,
+      "row": 0,
+      "tag": "target"
+    },
+    {
+      "id": "aggregate",
+      "type": "backend",
+      "label": "Grant aggregate",
+      "sublabel": "evaluateGrants",
+      "stage": 3,
+      "row": 2,
+      "tag": "legacy fields"
+    },
+    {
+      "id": "derive",
+      "type": "backend",
+      "label": "Derived sheet",
+      "sublabel": "deriveCharacter",
+      "stage": 4,
+      "row": 1,
+      "tag": "read by every screen"
+    }
+  ],
+  "flows": [
+    {
+      "id": "srd-grants",
+      "from": "srd",
+      "to": "sources",
+      "label": "Grants",
+      "classification": "typed data",
+      "variant": "emphasis",
+      "fromSide": "right",
+      "toSide": "top",
+      "via": [[530, 157]]
+    },
+    {
+      "id": "pack-grants",
+      "from": "pack",
+      "to": "merge",
+      "label": "pack Grants",
+      "classification": "downloaded",
+      "variant": "security"
+    },
+    {
+      "id": "merged",
+      "from": "merge",
+      "to": "sources",
+      "label": "merged",
+      "classification": "one catalogue",
+      "variant": "emphasis"
+    },
+    {
+      "id": "homebrew-grants",
+      "from": "homebrew",
+      "to": "sources",
+      "label": "custom Grants",
+      "classification": "same format",
+      "fromSide": "right",
+      "toSide": "bottom",
+      "via": [[530, 385]]
+    },
+    {
+      "id": "to-rules",
+      "from": "sources",
+      "to": "rules",
+      "label": "passive kinds",
+      "classification": "104 cases",
+      "variant": "emphasis"
+    },
+    {
+      "id": "to-aggregate",
+      "from": "sources",
+      "to": "aggregate",
+      "label": "other kinds",
+      "classification": "to migrate",
+      "variant": "dashed"
+    },
+    {
+      "id": "rule-numbers",
+      "from": "rules",
+      "to": "derive",
+      "label": "folded rules",
+      "classification": "ruleNumber",
+      "variant": "emphasis"
+    },
+    {
+      "id": "aggregate-fields",
+      "from": "aggregate",
+      "to": "derive",
+      "label": "fields",
+      "classification": "bespoke",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "One format",
+      "items": [
+        "SRD, private pack and homebrew all author Grants",
+        "The pack joins only through @pack, and its ids may not clash"
+      ]
+    },
+    {
+      "dot": "orange",
+      "title": "Migration (ADR-0010)",
+      "items": [
+        "Passive kinds compile to Rules; the rest still fill bespoke aggregate fields",
+        "Target: one compiler to Rule, Activity, Status, Resource, Choice"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Transparent numbers",
+      "items": [
+        "Every total carries its parts, so the sheet can explain it",
+        "Nothing derived is stored: the sheet derives on every render"
+      ]
+    }
+  ]
+}

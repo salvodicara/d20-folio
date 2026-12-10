@@ -1,7 +1,7 @@
 /**
  * How far the app plays each catalogue entry, the one rule set the coverage rows of
- * docs/RULES_COVERAGE.md are counted with (each `rules-coverage-*` test) and the
- * played-content view reads (`rules-coverage-played.test.ts`):
+ * docs/RULES_COVERAGE.md are counted with (each block of `rules-coverage.test.ts`) and
+ * the played-content view reads (its `rules-coverage-played` block):
  *
  *  - auto: the engine applies it with no input (a standing grant, a builder pick);
  *  - tap: one declaration applies it (a counter, an action row, a cast, a toggled
