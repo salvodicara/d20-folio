@@ -177,6 +177,85 @@ describe("the open sheet watching for its struck lines (#1631)", () => {
       at,
     });
     await vi.waitFor(() => expect(reversed).toEqual(["e1", "e2"]));
-    stop();
+    stop.stop();
+  });
+});
+
+describe("the watch costs nothing without a session tonight (#1631)", () => {
+  const sheet = { held: () => new Set<string>(), reverse: () => {} };
+
+  it("a campaign with no session opens no listener", async () => {
+    const store = createMemorySessionLogStore();
+    const subscribe = vi.spyOn(store, "subscribe");
+    const stop = watchStruckLines(store, "char-ana", sheet);
+    await new Promise((r) => setTimeout(r, 0));
+    expect(subscribe).not.toHaveBeenCalled();
+    stop.stop();
+  });
+
+  it("a session from an earlier evening opens no listener either", async () => {
+    const store = createMemorySessionLogStore();
+    const long = Date.now() - 2 * 24 * 60 * 60 * 1000;
+    await store.append("2026-01-01", {
+      type: "event",
+      id: "n1",
+      by: "u",
+      at: long,
+      event: { kind: "note", text: "x" } as never,
+    });
+    const head = await store.latest();
+    expect(head?.id).toBe("2026-01-01");
+    const subscribe = vi.spyOn(store, "subscribe");
+    const stop = watchStruckLines(store, "char-ana", sheet);
+    await new Promise((r) => setTimeout(r, 0));
+    expect(subscribe).not.toHaveBeenCalled();
+    stop.stop();
+  });
+
+  it("closing the sheet detaches the listener", async () => {
+    const store = createMemorySessionLogStore();
+    await store.append("s1", {
+      type: "event",
+      id: "n1",
+      by: "u",
+      at: Date.now(),
+      event: { kind: "note", text: "x" } as never,
+    });
+    const off = vi.fn();
+    const subscribe = vi.spyOn(store, "subscribe").mockReturnValue(off);
+    const stop = watchStruckLines(store, "char-ana", sheet);
+    await vi.waitFor(() => expect(subscribe).toHaveBeenCalled());
+    stop.stop();
+    expect(off).toHaveBeenCalled();
+  });
+});
+
+describe("a session that opens after the sheet (#1631)", () => {
+  it("the watch says it is not listening, and a later wake after the first line does", async () => {
+    const store = createMemorySessionLogStore();
+    const sheet = { held: () => new Set(["e1"]), reverse: vi.fn() };
+    const before = watchStruckLines(store, "char-ana", sheet);
+    await new Promise((r) => setTimeout(r, 0));
+    expect(before.listening()).toBe(false);
+    const at = Date.now();
+    await store.append("s1", {
+      type: "event",
+      id: "pc:char-ana:e1",
+      by: "u",
+      at,
+      event: { kind: "note", text: "x" } as never,
+    });
+    const after = watchStruckLines(store, "char-ana", sheet);
+    await vi.waitFor(() => expect(after.listening()).toBe(true));
+    await store.append("s1", {
+      type: "retract",
+      id: "pc:char-ana:e1:struck",
+      target: "pc:char-ana:e1",
+      by: "dm",
+      at,
+    });
+    await vi.waitFor(() => expect(sheet.reverse).toHaveBeenCalledWith("e1"));
+    before.stop();
+    after.stop();
   });
 });

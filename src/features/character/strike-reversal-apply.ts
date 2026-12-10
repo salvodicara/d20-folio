@@ -5,9 +5,7 @@
  * wrote. Dropping the line is what makes a second snapshot of the same strike do
  * nothing. A line that recorded nothing to give back is only dropped.
  */
-import { useEffect } from "react";
-
-import { createAttachedCampaignTracker } from "@/features/campaigns/refresh-attached-sheets";
+import type { AttachedCampaignTracker } from "@/features/campaigns/refresh-attached-sheets";
 import { sessionLogStoreFor } from "@/features/campaigns/session-log-source";
 import { effectiveMaxHp } from "@/lib/aggregate-character";
 import { diagnosticsLog } from "@/lib/diagnostics";
@@ -50,36 +48,44 @@ function reverseStruckEntry(entryId: string): void {
 }
 
 /**
- * While the owner's sheet is open, a line of theirs struck from the session's record
- * gives its hit back here. This costs the one membership read the sheet's session-log
- * panel already makes, and one listener on tonight's session.
+ * While the owner's sheet is open, a line of theirs struck from tonight's session gives
+ * its hit back here. It shares the recorder's campaign tracker (one membership read for
+ * both) and listens only to a session open tonight: `wake` at open, and again after the
+ * sheet writes a line, since that first line may be what opens tonight's session.
  */
-export function useStruckLineReversal(
-  uid: string | undefined,
-  characterId: string | undefined
-): void {
-  useEffect(() => {
-    if (!uid || !characterId) return;
-    const onError = (error: unknown): void =>
-      diagnosticsLog("warn", "strike.watch-failed", { message: String(error) });
-    let stop: (() => void) | null = null;
-    let gone = false;
-    createAttachedCampaignTracker(uid, characterId)
-      .ensure()
-      .then(([campaignId]) => {
-        if (gone || campaignId === undefined) return;
-        stop = watchStruckLines(sessionLogStoreFor(campaignId), characterId, {
-          held: () => heldEntryIds(characterId),
-          reverse: reverseStruckEntry,
-          onError,
+export function createStruckLineWatch(
+  tracker: AttachedCampaignTracker,
+  characterId: string,
+  onError: (error: unknown) => void
+): { wake(): void; stop(): void } {
+  let watch: ReturnType<typeof watchStruckLines> | null = null;
+  let waking = false;
+  let gone = false;
+  return {
+    wake() {
+      if (gone || waking || watch?.listening()) return;
+      waking = true;
+      tracker
+        .ensure()
+        .then(([campaignId]) => {
+          if (gone || campaignId === undefined) return;
+          watch?.stop();
+          watch = watchStruckLines(sessionLogStoreFor(campaignId), characterId, {
+            held: () => heldEntryIds(characterId),
+            reverse: reverseStruckEntry,
+            onError,
+          });
+        })
+        .catch(onError)
+        .finally(() => {
+          waking = false;
         });
-      })
-      .catch(onError);
-    return () => {
+    },
+    stop() {
       gone = true;
-      stop?.();
-    };
-  }, [uid, characterId]);
+      watch?.stop();
+    },
+  };
 }
 
 function heldEntryIds(characterId: string): ReadonlySet<string> {

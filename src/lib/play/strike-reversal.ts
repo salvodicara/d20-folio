@@ -98,15 +98,17 @@ export function watchStruckLines(
     reverse: (entryId: string) => void;
     onError?: (error: unknown) => void;
   }
-): () => void {
+): { stop(): void; listening(): boolean } {
   let stopped = false;
   let unsubscribe: (() => void) | null = null;
   store
     .latest()
     .then((head) => {
-      if (stopped) return;
+      // Only a session open tonight: a campaign with none, or one whose last session
+      // was another evening, opens no listener (nothing tonight can be struck).
+      if (stopped || !head || nextSessionId(head, new Date()) !== head.id) return;
       unsubscribe = store.subscribe(
-        nextSessionId(head, new Date()),
+        head.id,
         (items) => {
           for (const id of struckOwnEntries(items, characterId, sheet.held()))
             sheet.reverse(id);
@@ -115,8 +117,13 @@ export function watchStruckLines(
       );
     })
     .catch((error: unknown) => sheet.onError?.(error));
-  return () => {
-    stopped = true;
-    unsubscribe?.();
+  return {
+    stop() {
+      stopped = true;
+      unsubscribe?.();
+    },
+    /** A session was open and is being watched; false asks the sheet to try again
+     *  once its own first line of the evening has opened one. */
+    listening: () => unsubscribe !== null && !stopped,
   };
 }
