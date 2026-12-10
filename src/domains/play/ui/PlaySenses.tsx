@@ -19,6 +19,7 @@ import { Dialog, Panel } from "@/ui";
 
 import { PlayNumberPane } from "./PlayNumberPane";
 import { PlayRangeField } from "./PlayRangeField";
+import { RangeLink } from "./PlayRangeLink";
 
 const PASSIVES: readonly PassiveId[] = ["perception", "insight", "investigation"];
 
@@ -34,7 +35,7 @@ export function PlaySenses({
   const { t } = useTranslation();
   const [open, setOpen] = useState<PassiveId | null>(null);
   const senses = deriveCharacter(doc).senses;
-  const [sense, setSense] = useState<(typeof senses)[number] | null>(null);
+  const [sense, setSense] = useState<Sense | null>(null);
   return (
     <Panel color="abi" className="f-senses" title={t("character.hud.senses")}>
       {PASSIVES.map((id) => {
@@ -54,54 +55,9 @@ export function PlaySenses({
           </button>
         );
       })}
-      {senses.length > 0 && (
-        <dl className="f-prof-l">
-          {senses.map((s) => {
-            const name = t(`character.sense_${s.kind}`);
-            // `deriveCharacter` already shows a hand-set range first
-            const shown = localeDistance(s.rangeFt, locale);
-            return (
-              <div key={s.kind}>
-                <dt className="f-lbl">{name}</dt>
-                <dd>
-                  {readonly ? (
-                    shown
-                  ) : (
-                    <button
-                      type="button"
-                      className="f-link"
-                      aria-haspopup="dialog"
-                      aria-label={`${name}: ${shown}`}
-                      onClick={() => setSense(s)}
-                    >
-                      {shown}
-                    </button>
-                  )}
-                </dd>
-              </div>
-            );
-          })}
-        </dl>
-      )}
-      {/* a sense's hand-set range (#1608; D&D Beyond's Senses manage pane) */}
+      <SenseList {...{ senses, locale, readonly }} onPick={setSense} />
       {sense && (
-        <Dialog
-          open
-          onClose={() => setSense(null)}
-          color="abi"
-          title={t(`character.sense_${sense.kind}`)}
-          closeLabel={t("common.close")}
-        >
-          <PlayRangeField
-            doc={doc}
-            field="senseRangeOverrides"
-            kind={sense.kind}
-            name={t(`character.sense_${sense.kind}`)}
-            computedFt={computedRanges(doc).senses[sense.kind] ?? sense.rangeFt}
-            locale={locale}
-            onDone={() => setSense(null)}
-          />
-        </Dialog>
+        <SenseRangeDialog {...{ doc, sense, locale }} onClose={() => setSense(null)} />
       )}
       {open && (
         <PlayNumberPane
@@ -114,5 +70,79 @@ export function PlaySenses({
         />
       )}
     </Panel>
+  );
+}
+
+type Sense = ReturnType<typeof deriveCharacter>["senses"][number];
+
+/** The senses the character has, each with its range in the player's units; the
+ *  owner taps a range to set it by hand. */
+function SenseList({
+  senses,
+  locale,
+  readonly,
+  onPick,
+}: {
+  senses: readonly Sense[];
+  locale: Locale;
+  readonly: boolean;
+  onPick: (sense: Sense) => void;
+}) {
+  const { t } = useTranslation();
+  if (senses.length === 0) return null;
+  return (
+    <dl className="f-prof-l">
+      {senses.map((s) => {
+        const name = t(`character.sense_${s.kind}`);
+        return (
+          <div key={s.kind}>
+            <dt className="f-lbl">{name}</dt>
+            <dd>
+              {/* `deriveCharacter` already shows a hand-set range first */}
+              <RangeLink
+                {...{ name, readonly }}
+                shown={localeDistance(s.rangeFt, locale)}
+                onClick={() => onPick(s)}
+              />
+            </dd>
+          </div>
+        );
+      })}
+    </dl>
+  );
+}
+
+/** A sense's hand-set range (#1608; D&D Beyond's Senses manage pane). */
+function SenseRangeDialog({
+  doc,
+  sense,
+  locale,
+  onClose,
+}: {
+  doc: CharacterDoc;
+  sense: Sense;
+  locale: Locale;
+  onClose: () => void;
+}) {
+  const { t } = useTranslation();
+  const name = t(`character.sense_${sense.kind}`);
+  return (
+    <Dialog
+      open
+      onClose={onClose}
+      color="abi"
+      title={name}
+      closeLabel={t("common.close")}
+    >
+      <PlayRangeField
+        doc={doc}
+        field="senseRangeOverrides"
+        kind={sense.kind}
+        name={name}
+        computedFt={computedRanges(doc).senses[sense.kind] ?? sense.rangeFt}
+        locale={locale}
+        onDone={onClose}
+      />
+    </Dialog>
   );
 }

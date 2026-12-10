@@ -13,6 +13,7 @@ import { localeDistance } from "@/lib/utils";
 import type { CharacterDoc } from "@/types/character";
 
 import { PlayRangeField } from "./PlayRangeField";
+import { RangeLink } from "./PlayRangeLink";
 
 /** The other speeds the character has and its jumps (gap #15); the owner sets a
  *  speed's range by hand under its row (#1608). */
@@ -31,8 +32,6 @@ export function MovementList({
   const [editing, setEditing] = useState<string | null>(null);
   const { speeds, jump } = playMovementView(doc);
   const ft = (n: number) => localeDistance(n, locale);
-  const jumpValue = (running: number, standing: number) =>
-    t("play.number.jumpValue", { running: ft(running), standing: ft(standing) });
   return (
     <div className="f-stack f-num-move">
       <span className="f-lbl" id={id}>
@@ -48,15 +47,12 @@ export function MovementList({
                 {readonly ? (
                   <b>{ft(s.ft)}</b>
                 ) : (
-                  <button
-                    type="button"
-                    className="f-link"
-                    aria-expanded={editing === s.kind}
-                    aria-label={`${name}: ${ft(s.ft)}`}
+                  <RangeLink
+                    {...{ name, readonly }}
+                    shown={ft(s.ft)}
+                    expanded={editing === s.kind}
                     onClick={() => setEditing(editing === s.kind ? null : s.kind)}
-                  >
-                    {ft(s.ft)}
-                  </button>
+                  />
                 )}
               </li>
               {editing === s.kind && (
@@ -75,26 +71,44 @@ export function MovementList({
             </Fragment>
           );
         })}
-        <li>
-          <span>{t("abilities.longJump")}</span>
-          <b>{jumpValue(jump.long, jump.standingLong)}</b>
-        </li>
-        <li>
-          <span>{t("abilities.highJump")}</span>
-          <b>{jumpValue(jump.high, jump.standingHigh)}</b>
-        </li>
-        {jump.leap && (
-          <li>
-            <span>{t("abilities.leap")}</span>
-            <b>
-              {t("abilities.leapValue", {
-                distance: ft(jump.leap.distanceFt),
-                cost: ft(jump.leap.movementCostFt),
-              })}
-            </b>
-          </li>
-        )}
+        <JumpRows jump={jump} ft={ft} />
       </ul>
     </div>
+  );
+}
+
+/** The jumps, running and from a standstill, and a leap a feature grants. */
+function JumpRows({
+  jump,
+  ft,
+}: {
+  jump: ReturnType<typeof playMovementView>["jump"];
+  ft: (n: number) => string;
+}) {
+  const { t } = useTranslation();
+  const jumpValue = (running: number, standing: number) =>
+    t("play.number.jumpValue", { running: ft(running), standing: ft(standing) });
+  return (
+    <>
+      <li>
+        <span>{t("abilities.longJump")}</span>
+        <b>{jumpValue(jump.long, jump.standingLong)}</b>
+      </li>
+      <li>
+        <span>{t("abilities.highJump")}</span>
+        <b>{jumpValue(jump.high, jump.standingHigh)}</b>
+      </li>
+      {jump.leap && (
+        <li>
+          <span>{t("abilities.leap")}</span>
+          <b>
+            {t("abilities.leapValue", {
+              distance: ft(jump.leap.distanceFt),
+              cost: ft(jump.leap.movementCostFt),
+            })}
+          </b>
+        </li>
+      )}
+    </>
   );
 }

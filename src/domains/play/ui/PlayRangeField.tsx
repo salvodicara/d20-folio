@@ -17,6 +17,14 @@ import { localeDistance, speedFromLocaleValue, speedToLocaleValue } from "@/lib/
 import type { CharacterDoc } from "@/types/character";
 import { Button, Field } from "@/ui";
 
+/** The typed range in feet, 0 to 600, or null when it is not a number in range. */
+function typedFeet(draft: string, locale: Locale): number | null {
+  const text = draft.trim();
+  if (!/^\d+([.,]\d+)?$/.test(text)) return null;
+  const feet = parseInt(speedFromLocaleValue(text, locale), 10);
+  return Number.isFinite(feet) && feet >= 0 && feet <= 600 ? feet : null;
+}
+
 export function PlayRangeField({
   doc,
   field,
@@ -40,20 +48,11 @@ export function PlayRangeField({
   const [draft, setDraft] = useState(
     stored === null ? "" : speedToLocaleValue(stored, locale)
   );
-  const text = draft.trim();
-  const feet = /^\d+([.,]\d+)?$/.test(text)
-    ? parseInt(speedFromLocaleValue(text, locale), 10)
-    : null;
-  const valid = feet !== null && Number.isFinite(feet) && feet >= 0 && feet <= 600;
+  const feet = typedFeet(draft, locale);
+  const valid = feet !== null;
   const apply = (value: number | null) => {
-    setRangeOverride(
-      field,
-      kind,
-      value,
-      value === null
-        ? t("play.number.resetToast", { name })
-        : t("play.number.setToast", { name })
-    );
+    const toast = value === null ? "play.number.resetToast" : "play.number.setToast";
+    setRangeOverride(field, kind, value, t(toast, { name }));
     onDone?.();
   };
   return (
