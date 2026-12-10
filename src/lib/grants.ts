@@ -2124,7 +2124,7 @@ export interface AggregatedGrants {
   concentrationDamageProof: ReadonlyArray<ConcentrationDamageProofClause>;
   /** The floor on a Hit Point Die's face, the most generous one (a feature that counts a low face higher). */
   hitDieFloor?: { floorBelow: number; floorTo: number };
-  /** Physical add/subtract dice attached to a roll (Mind Sliver: next save −1d4). */
+  /** Physical add/subtract dice attached to a roll (a pack cantrip whose target subtracts 1d4 from its next saving throw). */
   rollDieAdjustments: ReadonlyArray<RollDieAdjustmentClause>;
   /**
    * SELF-side downsides (Barbarian Reckless Attack): while in effect, attack
@@ -2656,7 +2656,6 @@ export function evaluateGrants(
   const weaponAttackCantrips: WeaponAttackCantripEntry[] = [];
 
   // Proficiencies
-  const weaponAttackBonuses: WeaponAttackBonusEntry[] = [];
   const companionMods: CompanionMod[] = [];
   const actionOutcomeRiders: ActionOutcomeRider[] = [];
 
@@ -3187,12 +3186,7 @@ export function evaluateGrants(
         // consumer); `sourceId` names the granting entity by its ONE catalogue
         // key (golden rule 6); `activeKey` records the wrapping `while-active`
         // toggle (when any) so the breakdown can mark it as a conditional source.
-        weaponAttackBonuses.push({
-          amount: g.amount,
-          scope: g.scope,
-          sourceId,
-          ...(activeKey ? { whileActiveKey: activeKey } : {}),
-        });
+        pushClauses(g, gref, activeKey);
         break;
 
       // Resistance penetration is a flag per damage type; the weapon's own dice
@@ -4072,7 +4066,7 @@ export function evaluateGrants(
       ruleFlagIds(values, "prof:armor:").map(asProficiencyToken)
     ),
     weaponAttackAbilities: clauses.weaponAttackAbilities,
-    weaponAttackBonuses,
+    weaponAttackBonuses: clauses.weaponAttackBonuses,
     companionMods,
     actionOutcomeRiders,
     damageDieModifiers: clauses.damageDieModifiers,
