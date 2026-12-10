@@ -13,7 +13,7 @@ import {
   findActivity,
   type ActivityCheck,
   type ActivityFacts,
-} from "@/lib/activity-checks";
+} from "@/lib/views/activity-checks";
 import { ALL_SKILLS } from "@/lib/skills";
 
 /** The first check the best match calls for, as `skill:<id>` or `tool:<id>`. */

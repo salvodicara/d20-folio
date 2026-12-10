@@ -16,7 +16,7 @@ import {
 import type { AbilityCode } from "@/data/types";
 import type { RollDieAdjustmentClause } from "@/lib/grants";
 import { ALL_SKILLS } from "@/lib/skills";
-import type { SaveCheckSkillRow } from "@/lib/views/saves-checks-view";
+import type { SaveCheckSkillRow } from "./saves-checks-view";
 
 export type { ActivityCheck, ActivityEntry };
 
