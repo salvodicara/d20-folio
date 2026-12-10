@@ -55,10 +55,10 @@
       )
       .join("");
     document.getElementById("main").innerHTML = `
-      <div class="roster-head"><div><h1>${T.rosterTitle}</h1><p>${T.rosterSub}</p></div>
+      <div class="roster-head"><div><h1>${T.rosterTitle}</h1></div>
         <div class="seg" role="group" aria-label="${T.fAllHeroes}">${seg}</div></div>
       <ul class="roster-grid">${list.map(tile).join("")}
-        <li><a class="add-tile" href="#"><span class="plus"><i class="ph ph-plus" aria-hidden="true"></i></span><b>${T.newChar}</b><span>${T.newCharSub}</span></a></li></ul>
+        <li><a class="add-tile" href="#"><span class="plus"><i class="ph ph-plus" aria-hidden="true"></i></span><b>${T.newChar}</b></a></li></ul>
       <p class="credit roster-foot">${T.credit.replace("game-icons.net", '<a href="https://game-icons.net">game-icons.net</a>')}</p>`;
   }
 

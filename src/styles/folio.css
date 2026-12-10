@@ -12766,6 +12766,34 @@ button.uc-chevron::before {
 .md-link:hover {
   text-decoration-color: var(--accent-primary);
 }
+/* A table inside catalogue prose (InlineMarkdown, `prose-table`): a d100 roll or a
+   charge-cost list. Quiet rules between rows, the header in the secondary ink, numbers
+   in the numeric face; it scrolls sideways rather than overflow a narrow pane. */
+.md-table {
+  display: block;
+  overflow-x: auto;
+  margin: 0 0 var(--sp-2);
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+.md-table:last-child {
+  margin-bottom: 0;
+}
+.md-table th,
+.md-table td {
+  padding: 2px var(--sp-2) 2px 0;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border-soft);
+}
+.md-table th {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+.md-table td:first-child {
+  font-family: var(--font-numeric);
+  white-space: nowrap;
+}
 /* `###` scene heading — the first body level under the chapter h3. */
 .bm-heading {
   font-family: var(--font-display);
