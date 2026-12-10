@@ -155,7 +155,7 @@ The app deploys to Firebase Hosting at [d20-folio.web.app](https://d20-folio.web
 
 ## Contributing
 
-Contributions are welcome — start with [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) (first-time setup, the gate split, and the common recipes). The short version: `asdf install`, `pnpm install`, `git config core.hooksPath .githooks`, then the pre-commit hook and CI enforce the rest.
+Contributions are welcome — start with [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) (setup, commands, CI and the commit rules). The short version: `asdf install`, `pnpm install`, `git config core.hooksPath .githooks`, then the pre-commit hook and CI enforce the rest.
 
 ## How this was built
 
