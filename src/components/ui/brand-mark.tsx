@@ -32,6 +32,7 @@
 import { useId } from "react";
 import type { SVGProps } from "react";
 import { cn } from "@/lib/utils";
+import { BRAND_NAME } from "@/lib/brand";
 
 export type BrandMarkVariant = "line" | "gilt";
 export type BrandMarkSize = "sm" | "md" | "lg" | "xl";
@@ -352,7 +353,7 @@ export function BrandMark({
   size = "md",
   showWordmark = true,
   tone,
-  label = "d20 Folio",
+  label = BRAND_NAME,
   className,
 }: BrandMarkProps) {
   // Default the tone from the variant: the line mark is chrome (topbar/rail),

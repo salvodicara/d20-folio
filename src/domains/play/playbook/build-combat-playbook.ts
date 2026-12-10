@@ -28,6 +28,7 @@ import {
 import type { ReactionTrigger } from "@/data/types";
 import type { CharacterDoc } from "@/types/character";
 import { applyOverrides } from "./apply-overrides";
+import { isRanged, rankAttacks } from "./attack-ranking";
 import { planExploration, planTurn } from "./plan-turn";
 import {
   type Playbook,
@@ -377,14 +378,7 @@ function defaultAttack(
   const value = (a: RawResolvedAction): number =>
     averageDamage(a.summary.damage) *
     (a.source === "weapon" ? attacks : (a.summary.instances ?? 1));
-  // Stable sort: higher value, then ranged on a tie, then resolve order.
-  const ranked = pool
-    .map((a, index) => ({ a, index, v: value(a) }))
-    .sort(
-      (x, y) =>
-        y.v - x.v || Number(isRanged(y.a)) - Number(isRanged(x.a)) || x.index - y.index
-    )
-    .map((x) => x.a);
+  const ranked = rankAttacks(pool, value);
   const best = ranked[0];
   const why: PlaybookWhy[] = [];
   if (best) {
@@ -778,11 +772,6 @@ function grantsExtraAction(a: RawResolvedAction): boolean {
 function reactionTriggerOf(a: RawResolvedAction): string | undefined {
   const all = reactionTriggersOf(a);
   return all.find((token) => DEFENSIVE_TRIGGERS.has(token)) ?? all[0];
-}
-
-function isRanged(a: RawResolvedAction): boolean {
-  if (a.source === "spell") return a.summary.attackMode !== "melee";
-  return a.summary.weaponRange?.kind === "ranged";
 }
 
 /** The average of a dice formula ("2d8", "1d8+3", "3×(1d4+1)"); 0 when absent. */
