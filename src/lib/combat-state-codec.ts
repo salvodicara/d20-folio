@@ -335,6 +335,11 @@ function parsePendingConcentrationSaves(value: unknown): PendingConcentrationSav
 const SLOTS = ["action", "bonus", "free"] as const;
 const reportedUnknownTurnValues = new Set<string>();
 
+/** Tests only: forget which unknown turn values were reported, as a fresh page load does. */
+export function resetReportedTurnValues(): void {
+  reportedUnknownTurnValues.clear();
+}
+
 /**
  * The stored document with the turn values this build doesn't know taken out: an
  * economy category or a turn event a newer build wrote. The reader drops exactly
