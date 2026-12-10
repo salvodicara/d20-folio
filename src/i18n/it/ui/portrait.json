@@ -16,7 +16,8 @@
       "banner": {
         "eyebrow": "Immagine campagna",
         "title": "Imposta Immagine"
-      }
+      },
+      "frameLabel": "Posizione dell'immagine: le frecce la spostano, + e − cambiano lo zoom"
     },
     "menu": {
       "edit": "Modifica ritratto",
@@ -24,6 +25,21 @@
       "recrop": "Ritaglia",
       "replace": "Carica nuova foto",
       "remove": "Rimuovi foto"
+    },
+    "sheet": {
+      "title": "Inquadra il ritratto",
+      "preview": "Anteprima del ritratto sulla scheda",
+      "previewShort": "Sulla scheda",
+      "add": "Aggiungi un ritratto",
+      "change": "Cambia ritratto",
+      "reframe": "Riposiziona",
+      "remove": "Togli il ritratto",
+      "removeTitle": "Togliere il ritratto?",
+      "removeBody": "La foto viene cancellata. Per riaverla, caricala di nuovo.",
+      "hint": "Trascina o usa le frecce per spostare. Pizzica o usa la rotella per lo zoom.",
+      "reframeTitle": "Riposiziona il ritratto",
+      "current": "Ritratto attuale",
+      "saving": "Salvo il ritratto…"
     }
   }
 }
