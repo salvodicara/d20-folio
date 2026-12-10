@@ -38,6 +38,14 @@ import { registerUndoableToast } from "@/stores/undoStore";
 import { Chip, Icon } from "@/ui";
 import { PlayRulesReference } from "./PlayRulesReference";
 
+/** The toast a situation chip's tap shows: switched off, on for the fight, or on. */
+function situationToastKey(chip: { on: boolean; lasts?: string }): string {
+  if (chip.on) return "combat.situationOffToast";
+  return chip.lasts === "fight"
+    ? "combat.situationOnToastFight"
+    : "combat.situationOnToast";
+}
+
 export function PlaySituations() {
   const { t } = useTranslation();
   const { language: locale } = useLocale();
@@ -93,16 +101,7 @@ export function PlaySituations() {
             title={chip.summary}
             onClick={() =>
               registerUndoableToast(
-                {
-                  message: t(
-                    chip.on
-                      ? "combat.situationOffToast"
-                      : chip.lasts === "fight"
-                        ? "combat.situationOnToastFight"
-                        : "combat.situationOnToast",
-                    { name: chip.name }
-                  ),
-                },
+                { message: t(situationToastKey(chip), { name: chip.name }) },
                 () => commitSituation(chip.id, !chip.on),
                 { turnScoped: true }
               )
