@@ -7,7 +7,8 @@
  *
  * The private pack's catalogue entries (every id and display name, EN and IT, read
  * from `content-pack/i18n/<locale>/srd/**`) must never appear in public source,
- * tests, scripts, docs or changesets. This scanner reads those terms at run time,
+ * tests, scripts, docs, changesets, workflows, functions or the root Markdown files,
+ * neither in a file's text nor in its path. This scanner reads those terms at run time,
  * so no private name is ever written in public code, and reports each hit as a
  * file, a line and an opaque tag (a short hash of the term), never the term.
  *
@@ -65,13 +66,29 @@ export const GENERIC_TERM_HASHES: ReadonlySet<string> = new Set<string>([
   "a3acd9a7", // common Italian adjective
   "09bf372a", // common Italian adjective
   "1c900d81", // common Italian adjective
+  "2b7847b7", // common English noun (a code term too)
+  "54dab9eb", // common English adjective
+  "0b74ed7f", // common English noun
+  "3bb68de6", // common English noun
 ]);
 
 /** The committed per-file hit counts the guard ratchets down from. */
 export const BASELINE_FILE = "scripts/pack/pack-name-baseline.json";
 
-/** The public folders whose tracked files the scan reads. */
-export const SCANNED_ROOTS = ["src", "tests", "scripts", "docs", ".changeset"] as const;
+/**
+ * The public tracked files the scan reads: these folders, plus the Markdown files at
+ * the repository root (README, CHANGELOG and the briefs), where changesets end up.
+ */
+export const SCANNED_ROOTS = [
+  "src",
+  "tests",
+  "scripts",
+  "docs",
+  ".changeset",
+  ".github",
+  "functions",
+  ":(glob)*.md",
+] as const;
 
 const TOKEN = /[\p{L}\p{N}]+/gu;
 
@@ -196,8 +213,8 @@ export function findLeaksInText(file: string, text: string, index: TermIndex): L
 
 /**
  * The tracked public files the scan reads (repo-relative POSIX paths). The baseline
- * is skipped: it holds only paths, and a path that carries a pack name is already
- * in the repository, so listing it there adds no new leak.
+ * file is skipped: it holds only paths, and every path is scanned on its own and can
+ * never be baselined.
  */
 export function scannedFiles(root: string): string[] {
   return execFileSync("git", ["ls-files", "-z", "--", ...SCANNED_ROOTS], {
@@ -209,7 +226,11 @@ export function scannedFiles(root: string): string[] {
     .filter((file) => file !== "" && file !== BASELINE_FILE);
 }
 
-/** Every private-pack name in the public tracked files. Binary files are skipped. */
+/**
+ * Every private-pack name in the public tracked files: in each file's path (reported
+ * on line 0, since a changeset's file name reaches the public changelog too) and in
+ * its text. A binary file's path is still read; its bytes are skipped.
+ */
 export function findPackNameLeaks(
   root: string,
   index: TermIndex = buildTermIndex(collectTerms(root)),
@@ -218,9 +239,13 @@ export function findPackNameLeaks(
   return files.flatMap((file) => {
     const full = path.join(root, file);
     if (!existsSync(full)) return [];
+    const inPath = findLeaksInText(file, file, index).map((leak) => ({
+      ...leak,
+      line: 0,
+    }));
     const bytes = readFileSync(full);
-    if (bytes.includes(0)) return [];
-    return findLeaksInText(file, bytes.toString("utf8"), index);
+    if (bytes.includes(0)) return inPath;
+    return [...inPath, ...findLeaksInText(file, bytes.toString("utf8"), index)];
   });
 }
 
@@ -232,12 +257,31 @@ export function formatLeak(leak: Leak): string {
 /** Hit counts per file. */
 export type Baseline = Readonly<Record<string, number>>;
 
+/** A hit in the file's path (line 0) rather than in its text. */
+export function inPath(leak: Leak): boolean {
+  return leak.line === 0;
+}
+
 /** Per-file hit counts, keys sorted so the committed file diffs cleanly. */
 export function countByFile(leaks: readonly Leak[]): Record<string, number> {
   const counts: Record<string, number> = {};
   for (const file of leaks.map((leak) => leak.file).sort())
     counts[file] = (counts[file] ?? 0) + 1;
   return counts;
+}
+
+/**
+ * The counts `--write-baseline` commits. The baseline lists file paths, so a path
+ * that carries a pack name would leak through the baseline itself: such a file is
+ * renamed, never baselined, and this refuses to write one.
+ */
+export function baselineCounts(leaks: readonly Leak[]): Record<string, number> {
+  const named = leaks.filter(inPath);
+  if (named.length > 0)
+    throw new Error(
+      `rename these files first, their paths carry a pack name: ${named.map(formatLeak).join(", ")}`
+    );
+  return countByFile(leaks);
 }
 
 export interface BaselineVerdict {
@@ -247,14 +291,17 @@ export interface BaselineVerdict {
   lowerHints: string[];
 }
 
-/** Compare a scan with the baseline: more hits fail, fewer hits ask to lower it. */
+/**
+ * Compare a scan with the baseline: more hits fail, fewer hits ask to lower it. A hit
+ * in a file's path always fails: the baseline never covers a path.
+ */
 export function compareWithBaseline(
   leaks: readonly Leak[],
   baseline: Baseline
 ): BaselineVerdict {
-  const counts = countByFile(leaks);
+  const counts = countByFile(leaks.filter((leak) => !inPath(leak)));
   const failures = leaks.filter(
-    (leak) => (counts[leak.file] ?? 0) > (baseline[leak.file] ?? 0)
+    (leak) => inPath(leak) || (counts[leak.file] ?? 0) > (baseline[leak.file] ?? 0)
   );
   const lowerHints = Object.entries(baseline)
     .filter(([file, allowed]) => (counts[file] ?? 0) < allowed)
@@ -298,7 +345,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   if (process.argv.includes("--write-baseline")) {
     writeFileSync(
       path.join(root, BASELINE_FILE),
-      `${JSON.stringify(countByFile(leaks), null, 2)}\n`
+      `${JSON.stringify(baselineCounts(leaks), null, 2)}\n`
     );
     console.log(`wrote ${BASELINE_FILE}`);
     process.exit(0);

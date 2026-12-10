@@ -9,6 +9,10 @@
  * use made-up words and run in every lane; the repository scan needs the pack and is
  * skipped in the SRD-only lane.
  */
+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+
 import { describe, expect, it } from "vitest";
 import {
   MIN_TERM_LENGTH,
@@ -16,6 +20,7 @@ import {
   collectTerms,
   compareWithBaseline,
   findLeaksInText,
+  baselineCounts,
   findPackNameLeaks,
   formatLeak,
   normalizeTerm,
@@ -46,6 +51,19 @@ describe("the pack-name matcher", () => {
     expect(findLeaksInText("a.ts", "the Zorvex Ward holds", index)).toEqual([]);
   });
 
+  it("reads a file's path too: a pack name in a file name is a hit on line 0", () => {
+    const root = mkdtempSync(path.join(tmpdir(), "pack-leak-"));
+    mkdirSync(path.join(root, ".changeset"));
+    writeFileSync(path.join(root, ".changeset", "zorvex-fix.md"), "---\n---\nA fix.\n");
+    writeFileSync(path.join(root, ".changeset", "clean.md"), "---\n---\nZorvex\n");
+    expect(
+      findPackNameLeaks(root, index, [".changeset/zorvex-fix.md", ".changeset/clean.md"])
+    ).toEqual([
+      { file: ".changeset/zorvex-fix.md", line: 0, tag: termTag("zorvex") },
+      { file: ".changeset/clean.md", line: 3, tag: termTag("zorvex") },
+    ]);
+  });
+
   it("prints a leak as file, line and an opaque tag", () => {
     const leak = { file: "a.ts", line: 2, tag: termTag("Zorvex") };
     expect(formatLeak(leak)).toBe(`a.ts:2 #${termTag("zorvex")}`);
@@ -57,6 +75,19 @@ describe("the pack-name matcher", () => {
 describe("the baseline ratchet", () => {
   const leak = (file: string, line: number) => ({ file, line, tag: termTag("zorvex") });
   const baseline = { "a.ts": 2 };
+
+  it("fails a hit in a file's path whatever the baseline says: such a file is renamed", () => {
+    const leaks = [{ file: "docs/zorvex.md", line: 0, tag: termTag("zorvex") }];
+    expect(compareWithBaseline(leaks, { "docs/zorvex.md": 5 }).failures).toEqual(leaks);
+  });
+
+  it("refuses to write a path that carries a pack name into the baseline", () => {
+    const text = { file: "docs/a.md", line: 3, tag: termTag("zorvex") };
+    expect(baselineCounts([text, text])).toEqual({ "docs/a.md": 2 });
+    expect(() =>
+      baselineCounts([text, { file: "docs/zorvex.md", line: 0, tag: termTag("zorvex") }])
+    ).toThrow(/rename/);
+  });
 
   it("fails a file above its baseline, printing every hit in it", () => {
     const leaks = [leak("a.ts", 1), leak("a.ts", 5), leak("a.ts", 9)];
