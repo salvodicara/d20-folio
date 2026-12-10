@@ -159,6 +159,16 @@ export interface HitDieFloorClauseRule {
   floorTo: number;
 }
 
+/**
+ * Extra maximum HP. The evaluator resolves the amount first (the cast level, or the
+ * engine world's exact delta) and reads these clauses with their source's name.
+ */
+export interface HpFlatClauseRule {
+  op: "clause";
+  target: "hp:flat";
+  amount: number;
+}
+
 type SpellScope = NonNullable<GrantOf<"spell-damage-bonus">["scope"]>;
 
 /** Extra damage on the character's spells of these damage types. */
@@ -350,6 +360,7 @@ export type RollClauseRule =
   | FloorClauseRule
   | DieClauseRule
   | ConcentrationProofClauseRule
+  | HpFlatClauseRule
   | DieModifierClauseRule
   | DieReductionClauseRule
   | FlatReductionClauseRule
@@ -371,6 +382,7 @@ type RollGrant = GrantOf<
   | "roll-floor"
   | "roll-die-adjustment"
   | "concentration-damage-proof"
+  | "hp-flat"
   | "damage-die-modifier"
   | "damage-die-reduction"
   | "flat-damage-reduction"
@@ -467,6 +479,11 @@ export function compileRollGrant(
           ...(grant.alsoWhileIncapacitated ? { alsoWhileIncapacitated: true } : {}),
         },
       ];
+    case "hp-flat":
+      // Only a resolved amount compiles: the cast level is the evaluator's to apply.
+      return typeof grant.amount === "number"
+        ? [{ op: "clause", target: "hp:flat", amount: grant.amount }]
+        : [];
     case "damage-die-modifier": {
       // Every field travels unresolved (the weapon and the scores are the reader's).
       const optional = {
@@ -942,6 +959,8 @@ export function rollRows<Text>(
         rows.mediumArmorDexCap = { cap, minDex };
       return;
     }
+    // Read by the evaluator, which knows each rule's source name (`hpFlatParts`).
+    if (clause.target === "hp:flat") return;
     const { sourceId, description, whileActiveKey } = contextOf(index);
     if (isWeaponClause(clause)) {
       pushWeaponRow(rows, clause, sourceId, whileActiveKey);
