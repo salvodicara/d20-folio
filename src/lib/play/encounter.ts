@@ -44,6 +44,7 @@ import { clampMonsterSpeedFt, isMonsterSpeedFt } from "@/lib/monster-speed";
 import type { PortraitCrop } from "@/types/character";
 import type { RosterEntry } from "@/lib/play/campaign-roster";
 import type { CombatDefenseSnapshot } from "@/types/campaign";
+import { isRecord } from "@/lib/is-record";
 
 // ─── Seeding from member references ─────────────────────────────────────────
 
@@ -58,10 +59,6 @@ export interface EncounterPcSeed {
 /** Integer-clamp a value into `[0, max]` (golden rule 20). */
 function clampHp(value: number, max: number): number {
   return Math.max(0, Math.min(max, Math.round(value)));
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
 function nonEmptyString(value: unknown): value is string {

@@ -135,7 +135,7 @@ export function rePickGroups(doc: CharacterDoc, locale: Locale): RePickGroup[] {
     }
   }
   // Weapon Mastery: the 2024 rule changes one mastered weapon on a Long Rest; the
-  // Weapon Master feat's extra slot is folded onto the primary entry.
+  // extra slot a feat grants is folded onto the primary entry.
   if (hasTrack(cd, isWeaponMasteryPlaceholder)) {
     const cls = primaryClassId(cd);
     const max = weaponMasteryCount(cd, cls, classEntryLevel(cd, cls));

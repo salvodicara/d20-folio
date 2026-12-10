@@ -23,6 +23,7 @@ import { normalizeItemResources, parseItemResources } from "@/lib/item-resources
 import { parseReadiedSpell, sanitizeSession } from "@/lib/sanitize-session";
 import { CodecFailureError, fail, leftover } from "@/lib/codec-failure";
 import { MAX_SUMMONED } from "@/lib/summon-count";
+import { isRecord } from "@/lib/is-record";
 
 type CompactTrackerState =
   | number
@@ -222,10 +223,6 @@ function typedRecord<T extends "string" | "boolean" | "number">(
   return entries.length > 0
     ? (Object.fromEntries(entries) as Record<string, RecordValue<T>>)
     : undefined;
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
 function isNonEmptyString(value: unknown): value is string {
