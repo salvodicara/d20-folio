@@ -97,6 +97,35 @@ merge-pr +prs:
 pr-create *args:
     bash scripts/pr-text.sh create "$@"
 
+# Verify (the composed e2e matrix) takes about 8 runners, so a branch gets one only when it
+# touches what e2e can see: src/, tests/e2e/, a Playwright config or the pack
+# (scripts/ci/change-scope.ts). Verify on main always runs on its own.
+# Dispatch Verify on this branch once CI is green, only when the e2e suite can see the change.
+verify-branch:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    branch="$(git branch --show-current)"
+    head="$(git rev-parse HEAD)"
+    git fetch --quiet origin main
+    scope="$(git diff --name-only "$(git merge-base origin/main HEAD)" HEAD | node scripts/ci/change-scope.ts)"
+    if ! grep -qx "needs_branch_verify=true" <<<"$scope"; then
+      echo "No branch Verify: $branch touches nothing the e2e suite sees. Verify on main checks it after the merge."
+      exit 0
+    fi
+    # Only after CI is green on this exact head: a red PR must not hold Verify's runners.
+    # Polls every 2 minutes; the head must be pushed.
+    while :; do
+      gate="$(gh api "repos/salvodicara/d20-folio/commits/$head/check-runs?check_name=CI%20gate" \
+        --jq '[.check_runs[]|{status,conclusion,started_at}]|max_by(.started_at // "")|"\(.status) \(.conclusion)"' 2>/dev/null || true)"
+      case "$gate" in
+        "completed success") break ;;
+        "completed "*) echo "✗ CI gate on ${head:0:9} ended '${gate#completed }': no Verify until CI is green."; exit 1 ;;
+        *) echo "… waiting for the CI gate on ${head:0:9} (${gate:-not started})"; sleep 120 ;;
+      esac
+    done
+    gh workflow run verify.yml --ref "$branch"
+    echo "Verify dispatched on $branch (${head:0:9})."
+
 [positional-arguments]
 pr-edit pr *args:
     bash scripts/pr-text.sh edit "$@"
@@ -118,7 +147,7 @@ pack-fresh:
 
 # The bundle budget on the COMPOSED build, the one `deploy.yml` ships. CI's `build +
 # budget` job builds SRD-only, so the private pack's growth (its EN text rides the
-# eager closure) is measured here, in CI's `build + budget (composed)` PR job, in
+# eager closure) is measured here, in the composed steps of CI's `build + budget` job, in
 # Verify's `conformance + budget (composed)` job and at deploy time. Needs `content-pack` linked to the pack's origin/main.
 budget-pack: pack-fresh
     @test -e content-pack/index.ts || { echo "✗ content-pack is not linked: link the pack (its origin/main) first."; exit 1; }
