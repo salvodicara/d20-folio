@@ -23,7 +23,7 @@ type Row = RuleLineVM & { note?: string | null };
 
 function Section({ title, rows }: { title: string; rows: readonly Row[] }) {
   return (
-    <section className="f-rules-ref">
+    <section>
       <h3 className="f-act-gh">{title}</h3>
       <dl className="f-prof-l">
         {rows.map((r) => (
