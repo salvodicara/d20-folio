@@ -64,7 +64,7 @@ import {
   EndEncounterDialog,
   type EncounterClose,
 } from "@/features/campaigns/party-chronicle";
-import { feedHp, undoableBeatId } from "@/features/campaigns/chronicle-feed";
+import { feedApplied, feedHp, undoableBeatId } from "@/features/campaigns/chronicle-feed";
 import { useSessionLog, type SessionDraft } from "@/features/campaigns/useSessionLog";
 import { saveFightToChronicle } from "@/domains/combat/fight-write-up";
 import {
@@ -646,7 +646,6 @@ function CombatLayer({
     writeLog([
       { type: "correct", target: line.id, event: attributionCorrection(line, actor) },
     ]);
-  const retract = (line: FeedLine): void => writeLog([strikeDraft(line)]);
   // The DM's one-tap monster actions strike the fight's creatures and log the results.
   const monsterActionsContext = {
     rows: view.rows,
@@ -1022,9 +1021,10 @@ function CombatLayer({
           currentId={view.currentId}
           viewer={viewer}
           hpFor={(line) => feedHp(line, encounter, isDm)}
+          appliedFor={(line) => feedApplied(line, encounter, isDm)}
           undoFor={undoFor}
           onAttribute={attribute}
-          onRetract={retract}
+          onRetract={(line) => writeLog([strikeDraft(line)])}
           onNote={addNote}
           embedded
         />

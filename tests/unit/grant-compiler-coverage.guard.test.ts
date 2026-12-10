@@ -41,10 +41,6 @@ const NOT_COMPILED_YET = {
     "activity",
     "adds effects to another feature's action outcome, only when that action is used",
   ],
-  "always-prepared-spell": [
-    "rule",
-    "context: a list entry gated by level and the spell-ability source",
-  ],
   "at-will-cast-spell": [
     "activity",
     "a spell cast without a slot, a cast option at play time",

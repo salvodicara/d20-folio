@@ -2659,7 +2659,6 @@ export function evaluateGrants(
   const actionOutcomeRiders: ActionOutcomeRider[] = [];
 
   // Spell grants
-  const alwaysPrepared: string[] = [];
   const freeCasts: FreeCastEntry[] = [];
   const freeCastFromList: FreeCastFromListEntry[] = [];
   const atWillCasts: AtWillCastEntry[] = [];
@@ -3193,7 +3192,7 @@ export function evaluateGrants(
 
       // ── Spell grants ────────────────────────────────────────────────
       case "always-prepared-spell":
-        if (!alwaysPrepared.includes(g.spellId)) alwaysPrepared.push(g.spellId);
+        pushClauses(g, gref, activeKey);
         break;
       case "ritual-casting":
       case "ritual-casting-any":
@@ -4069,7 +4068,7 @@ export function evaluateGrants(
     resistancePenetration: new Set(
       ruleFlagIds(values, "damage:ignore-resistance:any:") as DamageType[]
     ),
-    alwaysPrepared,
+    alwaysPrepared: clauses.alwaysPrepared,
     ritualSpells: new Set(ruleFlagIds(values, "spell:ritual:")),
     ritualAnyClasses: new Set(ruleFlagIds(values, "spell:ritual-any:") as ClassId[]),
     freeCasts,
