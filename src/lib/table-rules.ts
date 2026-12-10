@@ -10,6 +10,7 @@
  * Exhaustion 0–6 (6 is death), so a longer track would need a stored-schema change.
  * The 2014-style track (six levels, different effects) fits within 0–6.
  */
+import { isRecord } from "@/lib/is-record";
 
 export interface TableRules {
   readonly rest: { readonly shortMinutes: number; readonly longMinutes: number };
@@ -109,9 +110,6 @@ const SCALARS = {
   factions: bool,
   evolvingItems: bool,
 } as const;
-
-const isRecord = (v: unknown): v is Record<string, unknown> =>
-  typeof v === "object" && v !== null && !Array.isArray(v);
 
 /** The stored table rules, field by field: anything unknown or invalid is dropped. */
 export function conformTableRules(raw: unknown): TableRulesOverrides {

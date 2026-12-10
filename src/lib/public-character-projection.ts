@@ -2,6 +2,7 @@ import type { CharacterCache } from "@/lib/character-cache";
 import { preloadParentWrite, type ParentWriteModules } from "@/lib/parent-write-modules";
 import { normalizePortraitCrop } from "@/lib/portrait-crop";
 import type { CharacterDoc, ClassEntry, PortraitCrop } from "@/types/character";
+import { isRecord } from "@/lib/is-record";
 
 const PUBLIC_CHARACTER_SCHEMA = 1 as const;
 
@@ -56,10 +57,6 @@ export interface PublicProjectionMetadataPatch {
   status?: CharacterStatus;
   portraitUrl?: string | null;
   portraitCrop?: PortraitCrop | null;
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
 function hasExactKeys(
