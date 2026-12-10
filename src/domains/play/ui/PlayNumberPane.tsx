@@ -42,7 +42,13 @@ import { usesMetric } from "@/lib/locale";
 import type { CharacterDoc } from "@/types/character";
 import { Button, Chip, Dialog, Field, Icon } from "@/ui";
 
-import { BaseScoreField } from "./PlayBaseScoreField";
+import { AbilityBaseScore } from "./PlayBaseScoreField";
+
+/** The levels a proficiency steps through: Expertise is a skill's only. */
+const PROF_LEVELS = {
+  skill: ["none", "proficient", "expertise"],
+  save: ["none", "proficient"],
+} as const;
 
 const PROF_RANK: Record<ProficiencyLevel, number> = {
   none: 0,
@@ -82,10 +88,7 @@ export function PlayNumberPane({
         : null;
   const prof = profKey ? playProficiencyView(doc, profKey) : null;
   const profId = useId();
-  const profLevels =
-    profKey?.kind === "skill"
-      ? (["none", "proficient", "expertise"] as const)
-      : (["none", "proficient"] as const);
+  const profLevels = PROF_LEVELS[profKey?.kind === "skill" ? "skill" : "save"];
   const profLabel =
     numberKey.kind === "ability"
       ? `${t("play.proficiency")} · ${t("abilities.savingThrowHead")}`
@@ -178,16 +181,7 @@ export function PlayNumberPane({
           </ul>
         )}
         {speed && <MovementList doc={doc} locale={locale} />}
-        {/* the stored base score, which the total follows (D&D Beyond's «Manage ability
-            scores»: base, bonuses and override as separate rows; #1607) */}
-        {!readonly && numberKey.kind === "ability" && (
-          <BaseScoreField
-            key={doc.character.abilityScores[numberKey.ability]}
-            ability={numberKey.ability}
-            base={doc.character.abilityScores[numberKey.ability]}
-            name={name}
-          />
-        )}
+        <AbilityBaseScore {...{ doc, numberKey, readonly, name }} />
         {/* proficiency is a top-level choice for the owner (D&D Beyond's skill and save
             panes): set without opening «Personalizza», which keeps the fixed value */}
         {!readonly && prof && profKey && (
