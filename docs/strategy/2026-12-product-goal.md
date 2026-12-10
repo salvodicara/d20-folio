@@ -25,7 +25,9 @@ Two more columns, added at the coordinator's request:
 - **Newcomer**: what someone who has never played makes of the new UI. **clear**: they can do it
   without help. **confusing**: they can do it, but the screen does not say what the rule means or
   what to do next. **impossible**: they cannot find their way without a player who knows. **—**:
-  a DM-only moment.
+  a DM-only moment. This column is a judgement from the screens seen in this pass and from the
+  research below; no newcomer was put in front of the app. Row 22 was not driven by hand, so its
+  mark comes from the path a newcomer would have to find.
 
 Classic is the sheet live players use today. The new UI is the `VITE_NEW_UI` build, which replaces
 classic when it is complete. Each UI gets its own mark.
