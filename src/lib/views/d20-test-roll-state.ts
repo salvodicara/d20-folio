@@ -20,7 +20,11 @@
  */
 import type { AbilityCode } from "@/data/types";
 import { aggregateCharacterGrants, effectiveConditions } from "@/lib/aggregate-character";
-import { netRollState, resolveConditionEffects } from "@/lib/condition-effects";
+import {
+  netRollState,
+  resolveConditionEffects,
+  type ConditionFacts,
+} from "@/lib/condition-effects";
 import { conditionFactsFor, type ConditionEncounter } from "@/lib/condition-sources";
 import type { AdvantageClause } from "@/lib/grants";
 import { ALL_SKILLS } from "@/lib/skills";
@@ -124,11 +128,12 @@ function taggedClauses(doc: CharacterDoc, effects: Effects) {
 function autoFailCause(
   test: D20Test,
   effects: Effects,
-  conditions: readonly string[]
+  conditions: readonly string[],
+  facts: ConditionFacts
 ): string | undefined {
   if (test.kind !== "save" || !effects.autoFailSaves.has(test.ability)) return undefined;
   return conditions.find((id) =>
-    resolveConditionEffects([id], {}).autoFailSaves.has(test.ability)
+    resolveConditionEffects([id], facts).autoFailSaves.has(test.ability)
   );
 }
 
@@ -138,7 +143,8 @@ export function d20TestRollState(
   encounter?: ConditionEncounter
 ): D20TestRollState {
   const conditions = effectiveConditions(doc);
-  const effects = resolveConditionEffects(conditions, conditionFactsFor(doc, encounter));
+  const facts = conditionFactsFor(doc, encounter);
+  const effects = resolveConditionEffects(conditions, facts);
   const tagged = taggedClauses(doc, effects).filter(({ c }) => c.rollType === test.kind);
 
   const sources: D20TestRollState["sources"] = [];
@@ -157,7 +163,7 @@ export function d20TestRollState(
     else if (reach === "situational")
       situational.push({ sourceId: c.sourceId, mode, vs: c.vs });
   }
-  const autoFail = autoFailCause(test, effects, conditions);
+  const autoFail = autoFailCause(test, effects, conditions, facts);
   return {
     state: netRollState(
       sources.some((s) => s.mode === "advantage"),
