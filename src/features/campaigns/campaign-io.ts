@@ -2617,12 +2617,16 @@ export async function commitChronicleEdit(
     const prior = snap.exists()
       ? toChronicleDoc(snap.data())
       : { text: "", lastEditedBy: "", lastEditedAt: new Date(0), versions: [] };
-    const versions = pushVersion(prior.versions, {
-      timestamp: prior.lastEditedAt,
-      editedBy: prior.lastEditedBy,
-      editedByName: "",
-      textSnapshot: prior.text,
-    });
+    const versions = pushVersion(
+      prior.versions,
+      {
+        timestamp: prior.lastEditedAt,
+        editedBy: prior.lastEditedBy,
+        editedByName: "",
+        textSnapshot: prior.text,
+      },
+      edit.text
+    );
     txn.set(
       ref,
       {
@@ -2663,12 +2667,16 @@ export async function removeChronicleChapter(
     const prior = toChronicleDoc(snap.data());
     const text = withoutChronicleChapter(prior.text, remove.chapter);
     if (text === null) return false;
-    const versions = pushVersion(prior.versions, {
-      timestamp: prior.lastEditedAt,
-      editedBy: prior.lastEditedBy,
-      editedByName: "",
-      textSnapshot: prior.text,
-    });
+    const versions = pushVersion(
+      prior.versions,
+      {
+        timestamp: prior.lastEditedAt,
+        editedBy: prior.lastEditedBy,
+        editedByName: "",
+        textSnapshot: prior.text,
+      },
+      text
+    );
     txn.set(
       ref,
       { text, lastEditedBy: remove.editedBy, versions, lastEditedAt: serverTimestamp() },
@@ -2702,13 +2710,17 @@ export async function appendChronicleChapter(
     const prior = snap.exists()
       ? toChronicleDoc(snap.data())
       : { text: "", lastEditedBy: "", lastEditedAt: new Date(0), versions: [] };
-    const versions = pushVersion(prior.versions, {
-      timestamp: prior.lastEditedAt,
-      editedBy: prior.lastEditedBy,
-      editedByName: "",
-      textSnapshot: prior.text,
-    });
     const text = joinChronicleText(prior.text, append.chapter);
+    const versions = pushVersion(
+      prior.versions,
+      {
+        timestamp: prior.lastEditedAt,
+        editedBy: prior.lastEditedBy,
+        editedByName: "",
+        textSnapshot: prior.text,
+      },
+      text
+    );
     txn.set(
       ref,
       {
