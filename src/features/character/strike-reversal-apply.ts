@@ -12,7 +12,11 @@ import { effectiveMaxHp } from "@/lib/aggregate-character";
 import { diagnosticsLog } from "@/lib/diagnostics";
 import { useCharacterStore } from "@/stores/characterStore";
 
-import { strikeReversal, watchStruckLines } from "@/lib/play/strike-reversal";
+import {
+  strikeReversal,
+  struckCondition,
+  watchStruckLines,
+} from "@/lib/play/strike-reversal";
 
 function reverseStruckEntry(entryId: string): void {
   const store = useCharacterStore.getState();
@@ -36,6 +40,11 @@ function reverseStruckEntry(entryId: string): void {
   );
   if (restored) store.restoreHpSnapshot(restored);
   store.removeLogEntry(entryId, { alreadyRetracted: true });
+  // A condition goes through the store's own paths (sources, effects, Hide's find-DC),
+  // which write the change as a line of its own: «loses Poisoned» after the strike.
+  const condition = struckCondition(entry.event, session.conditions);
+  if (condition && "remove" in condition) store.removeConditionSilent(condition.remove);
+  if (condition && "add" in condition) store.addCondition(condition.add);
   // The fall the hit caused is the next line it wrote: the report drops it too.
   const next = entries[index + 1];
   if (
@@ -45,7 +54,11 @@ function reverseStruckEntry(entryId: string): void {
     next.event.conditionId === "unconscious"
   )
     store.removeLogEntry(next.id);
-  diagnosticsLog("info", "strike.reversed", { entryId, restored: restored !== null });
+  diagnosticsLog("info", "strike.reversed", {
+    entryId,
+    restored: restored !== null,
+    condition: condition !== null,
+  });
 }
 
 /**

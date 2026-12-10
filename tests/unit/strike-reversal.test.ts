@@ -9,6 +9,7 @@ import { describe, expect, it, vi } from "vitest";
 import {
   strikeRecord,
   strikeReversal,
+  struckCondition,
   struckOwnEntries,
   watchStruckLines,
   type HeroVitals,
@@ -103,33 +104,31 @@ describe("striking a heal or condition line (#1631)", () => {
     ).toBeNull();
   });
 
-  it("a struck condition comes off the sheet", () => {
-    const after = vitals({ current: 9, conditions: ["prone", "poisoned"] });
+  it("a hero down again since: the heal is a record only, it never raises them", () => {
     expect(
-      strikeReversal(after, { kind: "condition-gain", conditionId: "poisoned" })
-        ?.conditions
-    ).toEqual(["prone"]);
+      strikeReversal(vitals({ current: 0, conditions: ["unconscious"] }), {
+        kind: "hp-heal",
+        amount: 7,
+        current: 15,
+        max: 24,
+      })
+    ).toBeNull();
   });
 
-  it("a struck removal puts the condition back", () => {
-    const after = vitals({ current: 9, conditions: ["prone"] });
-    expect(
-      strikeReversal(after, { kind: "condition-loss", conditionId: "poisoned" })
-        ?.conditions
-    ).toEqual(["prone", "poisoned"]);
+  it("a struck condition comes off; a struck removal puts it back", () => {
+    const gain = { kind: "condition-gain", conditionId: "poisoned" } as const;
+    const loss = { kind: "condition-loss", conditionId: "poisoned" } as const;
+    expect(struckCondition(gain, ["prone", "poisoned"])).toEqual({ remove: "poisoned" });
+    expect(struckCondition(loss, ["prone"])).toEqual({ add: "poisoned" });
+    // already as the strike leaves it: nothing to do
+    expect(struckCondition(gain, ["prone"])).toBeNull();
+    expect(struckCondition(loss, ["poisoned"])).toBeNull();
   });
 
   it("Unconscious follows the Hit Points, never a struck line", () => {
-    const after = vitals({ conditions: ["unconscious"] });
-    expect(
-      strikeReversal(after, { kind: "condition-gain", conditionId: "unconscious" })
-    ).toBeNull();
-    expect(
-      strikeReversal(vitals({ current: 9 }), {
-        kind: "condition-loss",
-        conditionId: "unconscious",
-      })
-    ).toBeNull();
+    const gain = { kind: "condition-gain", conditionId: "unconscious" } as const;
+    expect(struckCondition(gain, ["unconscious"])).toBeNull();
+    expect(strikeReversal(vitals({ current: 9 }), gain)).toBeNull();
   });
 });
 
