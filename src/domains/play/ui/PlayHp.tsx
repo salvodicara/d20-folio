@@ -204,7 +204,7 @@ export function PlayHp({
           </div>
         )}
         {staged.length > 0 && note && (
-          <ul className="f-hp-parts">
+          <ul className="f-ab-parts">
             {staged.map((part, i) => (
               <li key={i}>
                 <span>
