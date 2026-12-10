@@ -18,6 +18,7 @@ import {
 import { hpTone, stripShown } from "@/domains/play/play-strip";
 import { PlayCentre, type CentreTab } from "@/domains/play/ui/PlayCentre";
 import { PlayEffects } from "./PlayEffects";
+import { useSheetPortrait } from "./PlayPortrait";
 import { PlayAbilitySave } from "./PlayAbilitySave";
 import { PlayNumberPane } from "./PlayNumberPane";
 import type { SheetNumberKey } from "@/domains/play/play-number-view";
@@ -229,6 +230,8 @@ export function PlaySheet({
   const [xpOpen, setXpOpen] = useState(false);
   const sheetExport = useSheetExport();
   const owner = !!doc && doc.id === characterId && !readonly && !!uid;
+  // the portrait's add / change / reposition / remove, the owner's only (classic parity)
+  const portrait = useSheetPortrait(owner);
   // undo and redo past the toast (every editor's Edit menu, and ⌘Z / ⌘⇧Z), naming
   // what they take back or put again
   // the new UI's windows are native <dialog>s: no ⌘Z while any is open
@@ -323,6 +326,8 @@ export function PlaySheet({
           },
         ]
       : []),
+    // the portrait's entries last: rarely used, and the medal is their first way in
+    ...portrait.actions,
   ];
   usePageMenuActions(sheetActions);
 
@@ -441,7 +446,10 @@ export function PlaySheet({
         rests={rests}
         actions={sheetActions}
         onXp={() => setXpOpen(true)}
+        onPortrait={portrait.onMedal}
+        portraitBusy={portrait.busy}
       />
+      {portrait.ui}
       {/* an XP table that reached the next level: the note, its one action */}
       {levelUp && view.levelUpCue === "xp-ready" && (
         <div className="f-note f-save-due" data-c="res" role="status">
@@ -547,6 +555,8 @@ function PlayHeader({
   rests,
   actions,
   onXp,
+  onPortrait,
+  portraitBusy = false,
 }: {
   doc: CharacterDoc;
   view: PlayHeaderView;
@@ -557,6 +567,10 @@ function PlayHeader({
   actions: PageMenuAction[];
   /** opens «Experience points» from the XP line */
   onXp: () => void;
+  /** The owner's tap on the medal: the portrait's choices (absent when read-only). */
+  onPortrait?: () => void;
+  /** The portrait is being saved or removed. */
+  portraitBusy?: boolean;
 }) {
   const { t } = useTranslation();
   const readonly = useSheetReadonly();
@@ -594,6 +608,18 @@ function PlayHeader({
       setStrip(false);
     };
   }, [narrow]);
+  const medal = (
+    <HpRing
+      hp={view.hp.current}
+      max={view.hp.max}
+      temp={view.hp.temp}
+      size={tiny ? 86 : narrow ? 88 : 120}
+      portrait={view.portraitUrl ?? undefined}
+      crop={view.portraitCrop}
+      name={view.name}
+      ornate
+    />
+  );
   return (
     <>
       <section
@@ -603,16 +629,30 @@ function PlayHeader({
         aria-label={view.name}
       >
         <div className="f-char-medal">
-          <HpRing
-            hp={view.hp.current}
-            max={view.hp.max}
-            temp={view.hp.temp}
-            size={tiny ? 86 : narrow ? 88 : 120}
-            portrait={view.portraitUrl ?? undefined}
-            crop={view.portraitCrop}
-            name={view.name}
-            ornate
-          />
+          {onPortrait ? (
+            // D&D Beyond's portrait edit: the owner taps the portrait itself. The badge
+            // invites a first portrait; once there is one it shows only on hover or focus,
+            // and while a save runs it turns, so the HP ring is never dimmed or covered.
+            <button
+              type="button"
+              className="f-char-portrait"
+              aria-label={t(
+                view.portraitUrl ? "portrait.menu.edit" : "portrait.sheet.add"
+              )}
+              aria-haspopup="dialog"
+              aria-busy={portraitBusy || undefined}
+              disabled={portraitBusy}
+              data-has={view.portraitUrl ? "" : undefined}
+              onClick={onPortrait}
+            >
+              {medal}
+              <span className="f-char-portrait-badge" aria-hidden="true">
+                <Icon name={view.portraitUrl ? "u-edit" : "u-add"} size={14} />
+              </span>
+            </button>
+          ) : (
+            medal
+          )}
         </div>
         <div className="f-char-id">
           <h1>{view.name}</h1>
