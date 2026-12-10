@@ -2,10 +2,13 @@
  * Hit/Miss and Saved/Failed derived from the typed d20 when the DM runs the fight in
  * the app (#1681), so the target's AC and save bonuses are known.
  *
- * This module holds no rule of its own: it builds a closed D20 Test request and lets
- * the kernel (`evaluateEnteredCombatD20Test`) compare the total with the AC or DC,
- * apply natural 1 and 20 on attacks, net Advantage and Disadvantage and take a DM's
- * ruling. The answer has the shape `resolveCombatDamage` reads (`CombatTargetOutcome`),
+ * This module holds no rule of its own. An attack's request comes from
+ * `composeCombatAttackContext`, which adds the table: cover on the AC, the automatic
+ * critical on a Paralyzed or Unconscious target within 5 feet, the conditions' roll
+ * mode and the attacks that cannot be made (total cover, an Incapacitated attacker).
+ * The kernel (`evaluateEnteredCombatD20Test`) then compares the total with the AC or
+ * DC, applies natural 1 and 20 on attacks, nets Advantage and Disadvantage and takes
+ * a DM's ruling. The answer has the shape `resolveCombatDamage` reads (`CombatTargetOutcome`),
  * so full and half damage follow from it unchanged.
  *
  * Whenever a fact is missing (no AC, no stat block, a face the kernel refuses) the
@@ -15,7 +18,10 @@
 import type { AbilityCode, MonsterStatBlock } from "@/data/types";
 import type { CombatTargetOutcome } from "@/lib/combat-resolution";
 import {
+  type CombatAttackTableFacts,
   combatTableEntityRef,
+  composeCombatAttackContext,
+  defaultCombatAttackTableFacts,
   evaluateEnteredCombatD20Test,
 } from "@/lib/combat-test-context";
 import { monsterSaveBonus } from "@/lib/monster";
@@ -38,7 +44,13 @@ interface RollSources {
 
 export interface DerivedAttackInput extends RollSources {
   attackerId: string;
+  attackMode: "melee" | "ranged";
   target: DerivedTarget;
+  /** The conditions on each side (Poisoned attacker, Paralyzed target). */
+  attackerConditions?: readonly string[];
+  targetConditions?: readonly string[];
+  /** Sight, range and cover; clear sight, normal range and no cover when absent. */
+  table?: CombatAttackTableFacts;
   /** The natural d20 faces typed: one, or two under Advantage or Disadvantage. */
   faces: readonly number[];
   attackBonus: number;
@@ -61,6 +73,8 @@ export interface DerivedSaveInput extends RollSources {
 
 export type DerivedAttack =
   | { kind: "derived"; attack: CombatTargetOutcome["attack"]; critical: boolean }
+  /** The attack cannot be made (total cover, beyond range, an Incapacitated attacker). */
+  | { kind: "ineligible"; sourceId: string }
   | { kind: "pick" };
 
 export type DerivedSave =
@@ -110,18 +124,44 @@ function evaluate(
   });
 }
 
+/** The caller's own Advantage and Disadvantage sources, as the composer takes them. */
+function modeAdjustments(sources: RollSources) {
+  return [
+    ...(sources.advantage ?? []).map((sourceId) => ({
+      sourceId,
+      mode: "advantage" as const,
+    })),
+    ...(sources.disadvantage ?? []).map((sourceId) => ({
+      sourceId,
+      mode: "disadvantage" as const,
+    })),
+  ];
+}
+
+/** The attack request with the table applied (cover, automatic critical, conditions). */
+function attackContext(input: DerivedAttackInput, armorClass: number) {
+  return composeCombatAttackContext({
+    testId: "derived-attack",
+    actorId: input.attackerId,
+    targetId: input.target.combatantId,
+    attackBonus: input.attackBonus,
+    criticalThreshold: input.criticalThreshold ?? 20,
+    baseArmorClass: armorClass,
+    attackMode: input.attackMode,
+    actorConditions: input.attackerConditions ?? [],
+    targetConditions: input.targetConditions ?? [],
+    table: input.table ?? defaultCombatAttackTableFacts(input.attackMode),
+    externalModeAdjustments: modeAdjustments(input),
+  }).context;
+}
+
 /** Hit or miss, and whether it crits, from the typed d20 against a known AC. */
 export function deriveAttackOutcome(input: DerivedAttackInput): DerivedAttack {
   const armorClass = input.target.armorClass;
   if (armorClass === null || armorClass <= 0) return PICK;
-  const request: D20TestRequest = {
-    ...commonFields(input.attackerId, "derived-attack", input.attackBonus, input),
-    armorClass: { kind: "fixed", value: armorClass },
-    automaticCriticalSourceIds: [],
-    criticalThreshold: { kind: "fixed", value: input.criticalThreshold ?? 20 },
-    kind: "attack",
-    target: combatTableEntityRef(input.target.combatantId),
-  };
+  const request = attackContext(input, armorClass);
+  if (request.resolution.kind === "ineligible")
+    return { kind: "ineligible", sourceId: request.resolution.sourceId };
   const ruling = input.dmRuling
     ? input.dmRuling === "hit"
       ? "success"
