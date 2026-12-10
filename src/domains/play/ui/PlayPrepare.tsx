@@ -24,7 +24,7 @@ import type { Locale } from "@/lib/locale";
 import { setViaClass, togglePrepared } from "@/lib/play/spell-prep";
 import { useCharacterStore } from "@/stores/characterStore";
 import { registerUndoableToast } from "@/stores/undoStore";
-import type { CharacterDoc } from "@/types/character";
+import type { CharacterDoc, CustomSpell } from "@/types/character";
 import { Button, Chip, Choice, Dialog, Tabs } from "@/ui";
 
 import { PlayAddSpell } from "./PlayAddSpell";
@@ -66,7 +66,7 @@ export function PlayPrepare({
   const [customOpen, setCustomOpen] = useState(false);
   // «Modifica» on a homebrew spell: the custom form opens on it, in the list's place
   const [editing, setEditing] = useState<number | null>(null);
-  const editingSpell = editing === null ? undefined : doc.character.spells[editing];
+  const editingSpell = customSpellAt(doc, editing);
   // each spell's level line and effect tag, as the spell picks show them
   const pick = new Map(
     spellPickRows(
@@ -108,28 +108,7 @@ export function PlayPrepare({
   // the classic sheet's delete: the spell leaves the list; undo puts it back in place
   const remove = (idx: number, name: string) => {
     mineRef.current?.focus({ preventScroll: true });
-    registerUndoableToast(
-      { message: t("play.spells.removedToast", { name }) },
-      () => {
-        const store = useCharacterStore.getState();
-        const cur = store.character;
-        const removed = cur?.character.spells[idx];
-        if (!cur || !removed) return null;
-        const spells = [...cur.character.spells];
-        spells.splice(idx, 1);
-        store.setCharacter({ ...cur, character: { ...cur.character, spells } });
-        return () => {
-          const now = useCharacterStore.getState().character;
-          if (!now) return;
-          const back = [...now.character.spells];
-          back.splice(idx, 0, removed);
-          useCharacterStore
-            .getState()
-            .setCharacter({ ...now, character: { ...now.character, spells: back } });
-        };
-      },
-      { turnScoped: false }
-    );
+    removeSpellUndoable(idx, t("play.spells.removedToast", { name }));
   };
   const via = (idx: number, classId: string) => {
     const store = useCharacterStore.getState();
@@ -144,20 +123,7 @@ export function PlayPrepare({
       color="res"
       title={t(title)}
       closeLabel={t("common.close")}
-      actions={
-        (tab === "add" && customOpen) || editingSpell ? undefined : (
-          <>
-            {longRest && (
-              <Button kind="quiet" onClick={keep}>
-                {t("play.rest.keepPrepared")}
-              </Button>
-            )}
-            <Button kind="primary" onClick={onClose}>
-              {t("common.done")}
-            </Button>
-          </>
-        )
-      }
+      actions={(tab === "add" && customOpen) || editingSpell ? undefined : footer()}
     >
       {canAdd && (
         <Tabs
@@ -179,20 +145,41 @@ export function PlayPrepare({
       )}
       {tab === "add" ? (
         <PlayAddSpell locale={locale} onCustomChange={setCustomOpen} />
-      ) : tab === "mine" && editingSpell && "custom" in editingSpell ? (
-        <PlayCustomSpell
-          key={editingSpell.instanceId}
-          locale={locale}
-          spell={editingSpell}
-          onDone={() => setEditing(null)}
-        />
       ) : tab === "mine" ? (
-        mineList()
+        mineTab()
       ) : (
         preparedList()
       )}
     </Dialog>
   );
+
+  function footer() {
+    return (
+      <>
+        {longRest && (
+          <Button kind="quiet" onClick={keep}>
+            {t("play.rest.keepPrepared")}
+          </Button>
+        )}
+        <Button kind="primary" onClick={onClose}>
+          {t("common.done")}
+        </Button>
+      </>
+    );
+  }
+
+  // «Modifica» on a homebrew spell opens its form in the list's place
+  function mineTab() {
+    if (!editingSpell) return mineList();
+    return (
+      <PlayCustomSpell
+        key={editingSpell.instanceId}
+        locale={locale}
+        spell={editingSpell}
+        onDone={() => setEditing(null)}
+      />
+    );
+  }
 
   function mineList() {
     if (known.length === 0)
@@ -232,26 +219,11 @@ export function PlayPrepare({
                       .join(" · ")}
                   </span>
                 </span>
-                <span className="f-acts">
-                  {s.custom && (
-                    <Button
-                      kind="quiet"
-                      aria-label={`${t("common.edit")}: ${s.name}`}
-                      onClick={() => setEditing(s.idx)}
-                    >
-                      {t("common.edit")}
-                    </Button>
-                  )}
-                  {!s.kept && (
-                    <Button
-                      kind="quiet"
-                      aria-label={`${t("common.remove")}: ${s.name}`}
-                      onClick={() => remove(s.idx, s.name)}
-                    >
-                      {t("common.remove")}
-                    </Button>
-                  )}
-                </span>
+                <MineRowActions
+                  name={s.name}
+                  onEdit={s.custom ? () => setEditing(s.idx) : undefined}
+                  onRemove={s.kept ? undefined : () => remove(s.idx, s.name)}
+                />
               </div>
             ))}
           </div>
@@ -347,4 +319,67 @@ export function PlayPrepare({
       </>
     );
   }
+}
+
+/** The homebrew spell at `idx` on the sheet, if that row is one (#1610). */
+function customSpellAt(doc: CharacterDoc, idx: number | null): CustomSpell | undefined {
+  const row = idx === null ? undefined : doc.character.spells[idx];
+  return row && "custom" in row ? row : undefined;
+}
+
+/** The classic sheet's delete: the spell leaves the list; undo puts it back in place. */
+function removeSpellUndoable(idx: number, message: string): void {
+  registerUndoableToast(
+    { message },
+    () => {
+      const store = useCharacterStore.getState();
+      const cur = store.character;
+      const removed = cur?.character.spells[idx];
+      if (!cur || !removed) return null;
+      const spells = [...cur.character.spells];
+      spells.splice(idx, 1);
+      store.setCharacter({ ...cur, character: { ...cur.character, spells } });
+      return () => {
+        const now = useCharacterStore.getState().character;
+        if (!now) return;
+        const back = [...now.character.spells];
+        back.splice(idx, 0, removed);
+        useCharacterStore
+          .getState()
+          .setCharacter({ ...now, character: { ...now.character, spells: back } });
+      };
+    },
+    { turnScoped: false }
+  );
+}
+
+/** A «Mine» row's «Modifica» (homebrew spells) and «Rimuovi» (spells it may drop). */
+function MineRowActions({
+  name,
+  onEdit,
+  onRemove,
+}: {
+  name: string;
+  onEdit: (() => void) | undefined;
+  onRemove: (() => void) | undefined;
+}) {
+  const { t } = useTranslation();
+  return (
+    <span className="f-acts">
+      {onEdit && (
+        <Button kind="quiet" aria-label={`${t("common.edit")}: ${name}`} onClick={onEdit}>
+          {t("common.edit")}
+        </Button>
+      )}
+      {onRemove && (
+        <Button
+          kind="quiet"
+          aria-label={`${t("common.remove")}: ${name}`}
+          onClick={onRemove}
+        >
+          {t("common.remove")}
+        </Button>
+      )}
+    </span>
+  );
 }

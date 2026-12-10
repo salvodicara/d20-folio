@@ -49,44 +49,11 @@ export function PlayCustomSpell({
   onDone: () => void;
 }) {
   const { t } = useTranslation();
-  const [start] = useState(() =>
+  const { draft, set, nameError, formRef, submit } = useCustomSpellForm(
+    locale,
+    onDone,
     spell
-      ? customSpellDraftFrom(spell, locale)
-      : customSpellDraft({
-          range: t("spells.defaultRange"),
-          duration: t("spells.instantaneous"),
-        })
   );
-  const [draft, setDraft] = useState(start);
-  const [tried, setTried] = useState(false);
-  // the form opens at its top (the name), wherever the list it replaces was scrolled
-  const formRef = useRef<HTMLFormElement>(null);
-  useEffect(() => {
-    const body = formRef.current?.closest(".f-bd");
-    if (body) body.scrollTop = 0;
-  }, []);
-  const set = (patch: Partial<CustomSpellDraft>) => setDraft((d) => ({ ...d, ...patch }));
-  const out = customSpellFromDraft(draft, locale);
-  const nameError = tried && !out.ok ? t("common.nameRequired") : undefined;
-  const add = () => {
-    setTried(true);
-    if (!out.ok) return;
-    if (spell) {
-      editCustomSpellUndoable(
-        spell,
-        editedCustomSpell(spell, start, draft, locale),
-        t("play.spells.editedToast", { name: draft.name.trim() })
-      );
-      onDone();
-      return;
-    }
-    addCustomSpellUndoable(
-      out.spell,
-      t("play.spells.addedToast", { name: draft.name.trim() }),
-      t
-    );
-    onDone();
-  };
   const group = (label: string, children: ReactNode) => (
     <div className="f-field">
       <span className="f-lbl">{label}</span>
@@ -102,7 +69,7 @@ export function PlayCustomSpell({
       noValidate
       onSubmit={(e) => {
         e.preventDefault();
-        add();
+        submit();
       }}
     >
       <Button kind="quiet" onClick={onDone}>
@@ -215,4 +182,49 @@ export function PlayCustomSpell({
       </Button>
     </form>
   );
+}
+
+/** The form's state and its one write: a new homebrew spell, or the edit of `spell`
+ *  saving only what changed (#1610). The form opens at its top (the name), wherever
+ *  the list it replaces was scrolled. */
+function useCustomSpellForm(locale: Locale, onDone: () => void, spell?: CustomSpell) {
+  const { t } = useTranslation();
+  const [start] = useState(() =>
+    spell
+      ? customSpellDraftFrom(spell, locale)
+      : customSpellDraft({
+          range: t("spells.defaultRange"),
+          duration: t("spells.instantaneous"),
+        })
+  );
+  const [draft, setDraft] = useState(start);
+  const [tried, setTried] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    const body = formRef.current?.closest(".f-bd");
+    if (body) body.scrollTop = 0;
+  }, []);
+  const set = (patch: Partial<CustomSpellDraft>) => setDraft((d) => ({ ...d, ...patch }));
+  const out = customSpellFromDraft(draft, locale);
+  const nameError = tried && !out.ok ? t("common.nameRequired") : undefined;
+  const submit = () => {
+    setTried(true);
+    if (!out.ok) return;
+    if (spell) {
+      editCustomSpellUndoable(
+        spell,
+        editedCustomSpell(spell, start, draft, locale),
+        t("play.spells.editedToast", { name: draft.name.trim() })
+      );
+      onDone();
+      return;
+    }
+    addCustomSpellUndoable(
+      out.spell,
+      t("play.spells.addedToast", { name: draft.name.trim() }),
+      t
+    );
+    onDone();
+  };
+  return { draft, set, nameError, formRef, submit };
 }
