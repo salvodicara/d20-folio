@@ -24,6 +24,7 @@ import { appendAbilityModToDice } from "@/lib/utils";
 // SRD deps; re-exported below so `from "@/lib/compute"` keeps resolving — one source.
 import { abilityModifier } from "@/lib/ability";
 import { attunementSatisfied } from "@/lib/attunement";
+import { acBasePart, acShieldPart } from "@/lib/ac-breakdown-parts";
 import {
   type RawBreakdownPart,
   breakdownTotal,
@@ -310,6 +311,8 @@ export function computeACDetailed(
   // why line answers "why is my +4 DEX only +2 here?" with the actual number.
   let dexCapMax: number | null = null;
   let armorRule: LocText | undefined;
+  // The shield that gives the bonus, to name it in the breakdown (#1634).
+  let shieldName: LocText | undefined;
   // Whether the WINNING base came from an equipped armor piece (vs the bare 10
   // default or a UD/item formula). Drives the base part's label: a worn armor
   // whose effective AC is BEATEN by 10 + high DEX leaves the 10 default winning,
@@ -390,7 +393,9 @@ export function computeACDetailed(
             }
           : undefined);
       if (item.armorCategory === "shield") {
-        shieldBonus = Math.max(shieldBonus, item.ac?.base ?? formAc ?? 2);
+        const bonus = item.ac?.base ?? formAc ?? 2;
+        if (bonus > shieldBonus) shieldName = customText(item.name);
+        shieldBonus = Math.max(shieldBonus, bonus);
       } else if (ownAc && item.armorCategory) {
         const c = armorComposition(ownAc.base, item.armorCategory, ownAc);
         if (c.effective > bestArmorAC) {
@@ -420,6 +425,8 @@ export function computeACDetailed(
       if (!srd?.ac || !srd.armorCategory) continue;
 
       if (srd.armorCategory === "shield") {
+        if (srd.ac.base > shieldBonus)
+          shieldName = srdText("equipment", item.srdId, "name");
         shieldBonus = Math.max(shieldBonus, srd.ac.base);
       } else {
         const c = armorComposition(srd.ac.base, srd.armorCategory, srd.ac);
@@ -573,26 +580,14 @@ export function computeACDetailed(
   // reduced) + any UD formula abilities + shield + item bonuses + feature flat +
   // ability-mod extra. Each is a labelled part; their sum IS `normalAC`.
   const parts: RawBreakdownPart[] = [
-    // F7 — label the base by whether the WINNING base actually came from worn
-    // armor. A worn armor whose effective AC loses to 10 + high DEX leaves the
-    // 10 default winning, so it reads "Base 10", not "Armor 10".
-    termPart(
-      baseFromArmor ? "equipment.armor" : "breakdown.base",
-      baseValue,
-      undefined,
-      // An Unarmored-Defense-style formula won: the base is NOT the bare 10 and
-      // it only holds while you wear no armor — say so (the ability rows below
-      // already list which modifiers ride it).
-      formulaAbilities.length > 0
-        ? {
-            term: formulaNoShield
-              ? "breakdown.why.unarmoredDefenseNoShield"
-              : "breakdown.why.unarmoredDefense",
-            params: { base: baseValue },
-            ...(formulaRule ? { rule: { loc: formulaRule } } : {}),
-          }
-        : undefined
-    ),
+    acBasePart({
+      value: baseValue,
+      fromArmor: baseFromArmor,
+      armorName: armorRule,
+      formulaAbilities,
+      formulaRule,
+      formulaNoShield,
+    }),
   ];
   // Show DEX whenever it contributes, or as the explicit +0 in the bare
   // "10 + DEX" default (a 0-DEX commoner still reads "10 base · +0 DEX"). A
@@ -619,7 +614,7 @@ export function computeACDetailed(
   for (const ability of formulaAbilities) {
     parts.push(abilityPart(ability, abilityModifier(abilityScores[ability])));
   }
-  if (shieldBonus > 0) parts.push(termPart("equipment.shield", shieldBonus));
+  if (shieldBonus > 0) parts.push(acShieldPart(shieldBonus, shieldName));
   if (itemBonuses !== 0) parts.push(termPart("breakdown.ac.magic", itemBonuses));
   if (featureFlatBonus !== 0)
     parts.push(termPart("breakdown.featureBonus", featureFlatBonus));

@@ -55,7 +55,7 @@ describe("generic rules grammar — senses", () => {
   });
 
   it("leaves kinds that have not migrated yet to the bespoke evaluator", () => {
-    expect(compileGrant({ type: "hp-flat", amount: 5 })).toBeNull();
+    expect(compileGrant({ type: "extra-action", count: 1, slot: "action" })).toBeNull();
   });
 });
 

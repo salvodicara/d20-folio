@@ -35,7 +35,7 @@ import {
   type CampaignDocLike,
   type SharePath,
 } from "./og-meta";
-import { ogStrings, type OgLocale } from "./og-i18n";
+import { BRAND, ogStrings, type OgLocale } from "./og-i18n";
 
 const W = 1200;
 const H = 630;
@@ -149,7 +149,7 @@ function chrome(): string {
     <rect x="26" y="26" width="${W - 52}" height="${H - 52}" fill="none"
           stroke="${GOLD_DIM}" stroke-opacity="0.22" stroke-width="1"/>
     <text x="72" y="92" ${T_BRAND} font-size="30"
-          letter-spacing="1.5" fill="${GOLD}">d20 Folio</text>`;
+          letter-spacing="1.5" fill="${GOLD}">${BRAND}</text>`;
 }
 
 /** The left-panel mask that hides the static card's baked placeholder headline: opaque

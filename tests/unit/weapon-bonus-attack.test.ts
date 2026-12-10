@@ -13,6 +13,7 @@
  */
 import { describe, expect, it } from "vitest";
 
+import { aggregateCharacterGrants } from "@/lib/aggregate-character";
 import type { Grant } from "@/lib/grants";
 import { resolveConditionEffects } from "@/lib/condition-effects";
 import {
@@ -80,6 +81,25 @@ describe("weapon-bonus-attack", () => {
     const doc = wielder(["spear"]);
     expect(bonusRows(doc, "en")[0]?.name).toBe("Spear (Butt Strike)");
     expect(bonusRows(doc, "it")[0]?.name).toMatch(/\(Colpo di calcio\)$/);
+  });
+
+  it("gives one row when two features grant the same attack: the first source keeps it", () => {
+    const second: CustomFeature = {
+      ...feat,
+      title: "Second Haft Fighter",
+      grants: [{ ...BUTT_STRIKE, name: { en: "Echo Strike", it: "Colpo d'eco" } }],
+      instanceId: customInstanceId("Second Haft Fighter"),
+    };
+    const doc = makeCharacterDoc({
+      features: [feat, second],
+      weapons: [{ srdId: "quarterstaff", quantity: 1 }],
+    });
+    const rows = bonusRows(doc);
+    expect(rows).toHaveLength(1);
+    expect(rows[0]?.name).toBe("Quarterstaff (Butt Strike)");
+    // The aggregate keeps one entry, attributed to the first feature.
+    const { weaponBonusAttacks } = aggregateCharacterGrants(doc.character, doc.session);
+    expect(weaponBonusAttacks.map((w) => w.sourceId)).toEqual([feat.instanceId]);
   });
 
   it("needs the grant", () => {

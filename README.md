@@ -91,6 +91,15 @@ and is not required for anything here to work.
 
 A character's effective stats are never parsed from prose. Every mechanic is a declarative `Grant` on the SRD data, `evaluateGrants(sources)` aggregates them, and the sheet reads the aggregated view. Adding a mechanic means adding a `Grant` kind, an evaluator branch, and a consumer, never a regex over English. This is the single seam between data and UI. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/MECHANICS.md](docs/MECHANICS.md).
 
+### Architecture diagrams
+
+Interactive diagrams (open the HTML in a browser; the JSON beside each is its source):
+
+- [Module map](docs/architecture/module-map.html): the two UIs, stores, the rules engine, data, the private pack seam and Firebase.
+- [A player acts during play](docs/architecture/player-acts.html): what happens, step by step, when a player takes damage on the new sheet.
+- [How a rule becomes a number](docs/architecture/rule-to-number.html): from SRD, pack and homebrew Grants to the derived sheet.
+- [Architecture audit, 2026-12](docs/architecture/2026-12-audit.md): sizes, duplication, dead code, tests and CI time, with the ranked fixes.
+
 ## Routes
 
 Routes are defined in `src/app/router.tsx` (data router behind an auth guard and the app shell). Every route except the landing and login is code-split with `React.lazy`.
@@ -155,7 +164,7 @@ The app deploys to Firebase Hosting at [d20-folio.web.app](https://d20-folio.web
 
 ## Contributing
 
-Contributions are welcome — start with [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) (first-time setup, the gate split, and the common recipes). The short version: `asdf install`, `pnpm install`, `git config core.hooksPath .githooks`, then the pre-commit hook and CI enforce the rest.
+Contributions are welcome — start with [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) (setup, commands, CI and the commit rules). The short version: `asdf install`, `pnpm install`, `git config core.hooksPath .githooks`, then the pre-commit hook and CI enforce the rest.
 
 ## How this was built
 

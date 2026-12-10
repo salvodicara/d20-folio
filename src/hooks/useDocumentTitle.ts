@@ -15,12 +15,11 @@
  */
 
 import { useEffect } from "react";
+import { BRAND_NAME } from "@/lib/brand";
 
-const BRAND = "d20 Folio";
-
-/** Set `document.title` to `<title> · d20 Folio`, or the bare brand when empty. */
+/** Set `document.title` to `<title> · <brand>`, or the bare brand when empty. */
 export function useDocumentTitle(title?: string): void {
   useEffect(() => {
-    document.title = title ? `${title} · ${BRAND}` : BRAND;
+    document.title = title ? `${title} · ${BRAND_NAME}` : BRAND_NAME;
   }, [title]);
 }

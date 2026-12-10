@@ -30,6 +30,20 @@
     basic: T.basic,
     feature: T.feature,
   };
+  const ADVICE_KEY = "folio.mano.advice";
+  // ?mode=explore: out of combat. No turn, no round, no turn resources; the check box leads and
+  // the hand keeps only the cards that help outside a fight.
+  const EXPLORE = params.get("mode") === "explore";
+  const EXPLORE_CARDS = [
+    "minor-illusion",
+    "charm-person",
+    "healing-word",
+    "bardic-inspiration",
+    "hide",
+  ];
+  // Lyra's damage resistances (none: «Resistenze: nessuna»). The note under the damage type
+  // states this fact; it never explains the app.
+  const RESISTANCES = [];
   const shape = (k) => `<i class="ph-fill ${SHAPE[k]} shape" aria-hidden="true"></i>`;
 
   // ---------- State ----------
@@ -51,12 +65,36 @@
     // Situations the app cannot see; declared by one tap, cleared at each new round.
     // The prototype starts with «nemico adiacente» declared so the suggestions visibly follow it.
     sits: new Set((params.get("sit") ?? "adjacent").split(",").filter(Boolean)),
-    planOff: params.get("plan") === "off",
+    // Advice is on by default; one tap turns it off and the choice is remembered. A URL
+    // (?advice=off / ?advice=on, older spelling ?plan=) wins for that view and is never written back.
+    advice: adviceStart(),
+    planOpen: params.get("plan") === "open",
     lastSay: null,
     pinned: new Set(),
     hiddenSteps: new Set(),
-    log: [{ id: 0, text: T.logStart, when: T.now }],
+    log: [{ id: 0, text: EXPLORE ? T.logExplore : T.logStart, when: T.now }],
   };
+  function adviceStart() {
+    const p = params.get("advice") || params.get("plan");
+    if (p === "off") return false;
+    if (p === "on" || p === "open") return true;
+    try {
+      return localStorage.getItem(ADVICE_KEY) !== "off";
+    } catch {
+      return true;
+    }
+  }
+  function setAdvice(on) {
+    S.advice = on;
+    S.planOpen = false;
+    try {
+      on ? localStorage.removeItem(ADVICE_KEY) : localStorage.setItem(ADVICE_KEY, "off");
+    } catch {
+      /* private mode: the choice lasts for this visit only */
+    }
+  }
+  // The playbook is a combat plan: it is shown only with advice on and only in a fight.
+  const advising = () => S.advice && !EXPLORE;
   let turnStart = snapshot();
   let logSeq = 1;
   function snapshot() {
@@ -85,10 +123,8 @@
     if (!S.res[c.kind]) return { lit: false, flag: "spent" };
     if (!costLeft(c)) return { lit: false, flag: "spent" };
     if (c.kind === "reaction") return { lit: false, flag: "trigger" };
-    return {
-      lit: true,
-      flag: leadSteps().some((st) => st.stepId === c.plan) ? "plan" : null,
-    };
+    const tip = advising() ? leadSteps()[0] : null;
+    return { lit: true, flag: tip && tip.stepId === c.plan ? "advice" : null };
   }
   // Prototype mapping from a declared situation to the playbook steps that answer it. The steps,
   // their order and their words are the engine's; only this lookup is hand-written.
@@ -123,13 +159,15 @@
       .slice(0, 3);
   // The hand follows the plan: the lead moves first, then the other cards in their usual order.
   function orderedCards() {
+    if (EXPLORE) return window.CARDS.filter((c) => EXPLORE_CARDS.includes(c.id));
+    if (!advising()) return window.CARDS;
     const lead = leadSteps()
       .map((st) => window.CARDS.find((c) => c.plan === st.stepId))
       .filter(Boolean);
     return [...lead, ...window.CARDS.filter((c) => !lead.includes(c))];
   }
   const visibleCards = () =>
-    orderedCards().filter((c) => S.filter === "all" || c.kind === S.filter);
+    orderedCards().filter((c) => EXPLORE || S.filter === "all" || c.kind === S.filter);
   const reasonTwo = (c) =>
     [
       KIND_WORD[c.kind],
@@ -221,6 +259,16 @@
     return INTENTS.find((it) => it.words[L].some((w) => s.includes(w))) || null;
   };
 
+  function tabHref(tab) {
+    const p = new URLSearchParams();
+    if (tab !== "hand") p.set("tab", tab);
+    if (EXPLORE) p.set("mode", "explore");
+    if (params.get("advice")) p.set("advice", params.get("advice"));
+    if (L === "en") p.set("lang", "en");
+    const s = p.toString();
+    return s ? "?" + s : "play.html";
+  }
+
   // ---------- Pieces ----------
   function cardHTML(c, i, opts = {}) {
     const st = stateOf(c);
@@ -231,11 +279,8 @@
       S.open === c.id ? "is-open" : "",
     ].join(" ");
     let flag = "";
-    const sit = c.plan ? sitFor(c.plan) : null;
-    if (st.flag === "plan")
-      flag = sit
-        ? `<span class="chip chip-flag is-sit"><i class="ph-fill ph-target" aria-hidden="true"></i>${T.sits[sit]}</span>`
-        : `<span class="chip chip-flag"><i class="ph-fill ph-star" aria-hidden="true"></i>${T.inPlan}</span>`;
+    if (st.flag === "advice")
+      flag = `<span class="chip chip-flag chip-advice" title="${T.adviceMark}"><i class="ph-fill ph-star" aria-hidden="true"></i><span class="sr-only">${T.adviceMark}</span></span>`;
     if (st.flag === "trigger")
       flag = `<span class="chip chip-flag trigger"><i class="ph-fill ph-lightning" aria-hidden="true"></i>${T.onTrigger}</span>`;
     if (st.flag === "spent")
@@ -244,7 +289,8 @@
       ? `<b class="num">${esc(fmt(c.keyN))}</b><span>${esc(c.keyL)}</span>`
       : `<span>${esc(c.keyL)}</span>`;
     const kbd = !opts.noKeys && i < 9 ? `<kbd aria-hidden="true">${i + 1}</kbd>` : "";
-    return `<button type="button" class="${cls}" data-card="${c.id}" aria-label="${esc(c.title)}, ${esc(KIND_WORD[c.kind])}${c.keyN ? ", " + esc(c.keyN) : ""} ${esc(c.keyL)}">
+    const mark = st.flag === "advice" ? `, ${T.adviceMark}` : "";
+    return `<button type="button" class="${cls}" data-card="${c.id}" aria-label="${esc(c.title)}, ${esc(KIND_WORD[c.kind])}${c.keyN ? ", " + esc(c.keyN) : ""} ${esc(c.keyL)}${mark}">
       <span class="card-art"><img src="${c.art}" alt="" width="164" height="164" loading="eager" decoding="async">
         <span class="chip chip-kind">${shape(c.kind)}${KIND_WORD[c.kind]}</span>
         <span class="chip chip-cost">${COST_WORD[c.cost]}</span>${flag}</span>
@@ -255,8 +301,8 @@
   function rowHTML(c, i) {
     const st = stateOf(c);
     const flag =
-      st.flag === "plan"
-        ? ` · <i class="ph-fill ph-star" style="color:var(--move)" aria-hidden="true"></i> ${T.inPlan}`
+      st.flag === "advice"
+        ? ` · <i class="ph-fill ph-star" style="color:var(--move)" aria-hidden="true"></i> ${T.adviceMark}`
         : st.flag === "trigger"
           ? ` · ${T.onTrigger}`
           : st.flag === "spent"
@@ -281,7 +327,7 @@
           <h2 class="hero-name" translate="no">Lyra Voss</h2>
           <div class="hero-class">${T.lyraRace} · ${T.lyraClass}</div>
           <div class="hero-stats">
-            <button type="button" class="stat stat-hp hp-${window.hpBand(S.hp, S.hpMax)}" data-ex="hp"><span class="stat-label"><i class="ph-fill ph-heart hp-icon" aria-hidden="true"></i>${T.hpLong}</span><span class="stat-value num">${S.hp}<small> / ${S.hpMax}</small></span><span class="hp-bar"><span style="width:${pct}%"></span></span></button>
+            <button type="button" class="stat stat-hp hp-${window.hpBand(S.hp, S.hpMax)}" data-ex="hp"><span class="stat-label"><i class="ph-fill ph-heart hp-icon" aria-hidden="true"></i>${T.hp}</span><span class="stat-value num">${S.hp}<small> / ${S.hpMax}</small></span><span class="hp-bar"><span style="width:${pct}%"></span></span></button>
             <button type="button" class="stat" data-ex="ac"><span class="stat-label"><i class="ph-fill ph-shield" aria-hidden="true"></i>${T.ac}</span><span class="stat-value num">13</span></button>
           </div>
           <div class="hero-substats">
@@ -302,8 +348,28 @@
       </div>`;
   }
 
-  const damageHTML = (id) =>
-    `<input class="input num" id="${id}" name="${id}" autocomplete="off" type="number" inputmode="numeric" min="0" max="99" placeholder="0" aria-label="${T.damageLabel}"><button type="button" class="btn" data-hp="-" data-for="${id}">${T.damageBtn}</button><button type="button" class="btn btn-ghost" data-hp="+" data-for="${id}">${T.healBtn}</button>`;
+  // Damage from the DM: the typed amount is the only required input; the type is optional and
+  // only adds a fact line about resistance. The preview shows where the HP will land.
+  const DMG_TYPES = Object.keys(T.dmgTypes).sort((a, b) =>
+    T.dmgTypes[a].localeCompare(T.dmgTypes[b], L)
+  );
+  const damageHTML = () =>
+    `<div class="pop-dmg"><label for="dmgPop">${T.damageLabel}</label>
+      <div class="dmg-row"><input class="input num" id="dmgPop" name="dmgPop" autocomplete="off" type="number" inputmode="numeric" min="0" max="99" placeholder="0">
+        <select class="input dmg-type" id="dmgType" name="dmgType" aria-label="${T.dmgTypeLabel}"><option value="">${T.dmgTypeAny}</option>${DMG_TYPES.map((k) => `<option value="${k}">${T.dmgTypes[k]}</option>`).join("")}</select></div>
+      <p class="dmg-preview num" id="dmgPrev" aria-live="polite"></p><p class="dmg-note" id="dmgNote"></p>
+      <div class="dmg-row"><button type="button" class="btn" data-hp="-" data-for="dmgPop">${T.damageBtn}</button><button type="button" class="btn btn-ghost" data-hp="+" data-for="dmgPop">${T.healBtn}</button></div></div>`;
+  function updateDamage() {
+    const n = parseInt($("#dmgPop")?.value, 10),
+      type = $("#dmgType")?.value;
+    if (!$("#dmgPrev")) return;
+    $("#dmgPrev").innerHTML =
+      n > 0
+        ? `${S.hp} <i class="ph ph-arrow-right" aria-hidden="true"></i> <b>${Math.max(0, S.hp - n)}</b> ${T.hp}`
+        : "";
+    $("#dmgNote").textContent =
+      type && !RESISTANCES.includes(type) ? T.noResist(type) : "";
+  }
 
   // Six saves, one glance: full names on desktop, short names on phone.
   function savesHTML(short) {
@@ -326,19 +392,17 @@
   }
 
   function heroStripHTML() {
-    // Phone: the portrait bleeds across the top as a wide crop on her face; stats sit on a scrim
-    // tinted from the portrait's own backdrop, and the six saves follow directly under it.
+    // Phone: a compact strip (round portrait, name, HP, AC) so the turn and the hand start above
+    // the fold; the full portrait lives on the Hero tab. The six saves follow under it.
     const pct = (S.hp / S.hpMax) * 100,
       band = window.hpBand(S.hp, S.hpMax);
     return `<div class="hero-strip">
-      <div class="hero-banner">
-        <img src="/docs/design/restyle-2026-12/proto/art/lyra.webp" alt="" width="800" height="1200" fetchpriority="high">
-        <div class="banner-info">
-          <div class="banner-id"><h2 class="hero-name" translate="no">Lyra Voss</h2><div class="hero-class">${T.lyraClass}</div></div>
-          <div class="strip-stats">
-            <button type="button" class="stat hp-${band}" data-ex="hp" aria-label="${T.hpLong} ${S.hp} / ${S.hpMax}. ${T.hpTap}"><span class="stat-label"><i class="ph-fill ph-heart hp-icon" aria-hidden="true"></i>${T.hp}</span><span class="stat-value num">${S.hp}<small>/${S.hpMax}</small></span><span class="hp-bar"><span style="width:${pct}%"></span></span></button>
-            <button type="button" class="stat" data-ex="ac"><span class="stat-label"><i class="ph-fill ph-shield" aria-hidden="true"></i>${T.ac}</span><span class="stat-value num">13</span></button>
-          </div>
+      <div class="strip-row">
+        <a class="strip-face" href="${tabHref("hero")}" aria-label="${T.tabHero}"><img src="/docs/design/restyle-2026-12/proto/art/lyra.webp" alt="" width="800" height="1200" fetchpriority="high"></a>
+        <div class="banner-id"><h2 class="hero-name" translate="no">Lyra Voss</h2><div class="hero-class">${T.lyraClass}</div></div>
+        <div class="strip-stats">
+          <button type="button" class="stat hp-${band}" data-ex="hp" aria-label="${T.hpLong} ${S.hp} / ${S.hpMax}"><span class="stat-label"><i class="ph-fill ph-heart hp-icon" aria-hidden="true"></i>${T.hp}</span><span class="stat-value num">${S.hp}<small>/${S.hpMax}</small></span><span class="hp-bar"><span style="width:${pct}%"></span></span></button>
+          <button type="button" class="stat" data-ex="ac"><span class="stat-label"><i class="ph-fill ph-shield" aria-hidden="true"></i>${T.ac}</span><span class="stat-value num">13</span></button>
         </div>
       </div>
       <div class="strip-saves">${savesHTML(true)}<button type="button" class="btn strip-more" data-checks="open" aria-label="${T.skillsAll}"><i class="ph ph-list-magnifying-glass" aria-hidden="true"></i></button></div>
@@ -355,22 +419,36 @@
     return `<article class="check-card">
       <div class="check-top"><div><h3 class="check-name">${esc(T.checkOf(name, AB[ab]))}</h3></div><span class="check-bonus num">${bonus}</span></div>
       <div class="say"><div class="say-label"><img src="${D20}" alt="" width="20" height="20">${T.sayToDm}</div><p class="say-text">${esc(T.rollSay(bonus))}</p>
-        <div class="roll"><label for="chk${idx}">${T.rolledLabel}</label><div class="roll-row"><input class="input num" id="chk${idx}" name="chk${idx}" type="number" inputmode="numeric" min="1" max="20" placeholder="${T.rolledPlaceholder}" data-checkroll="${id}" autocomplete="off"><output class="roll-out num" for="chk${idx}" aria-live="polite"></output></div></div></div>
+        <div class="roll"><label for="chk${idx}">${T.rolledLabel}</label><div class="roll-row"><input class="input num" id="chk${idx}" name="chk${idx}" type="number" inputmode="numeric" min="1" max="20" data-checkroll="${id}" autocomplete="off"><output class="roll-out num" for="chk${idx}" aria-live="polite"></output></div></div></div>
       <dl class="facts"><dt>${T.builtAs}</dt><dd class="num">${esc(bonus)} = ${esc(partsText(parts))}${jack ? `<span class="why-s">${esc(T.jackGloss)}</span>` : ""}</dd></dl>
     </article>`;
+  }
+
+  // «Prova anche» phrases are suggestions: shown only with advice on, never the one already typed.
+  function introChips(q) {
+    if (!S.advice) return "";
+    return INTENTS.filter((x) => x.label[L] !== q.trim())
+      .map(
+        (x) =>
+          `<button type="button" class="chip-btn" data-intent="${esc(x.label[L])}">${esc(x.label[L])}</button>`
+      )
+      .join("");
   }
 
   function checksBodyHTML() {
     const q = S.checkQ || "";
     const it = S.checkSkill ? { skills: [S.checkSkill] } : matchIntent(q);
-    const chips = INTENTS.map(
-      (x) =>
-        `<button type="button" class="chip-btn" data-intent="${esc(x.label[L])}">${esc(x.label[L])}</button>`
-    ).join("");
+    const chips = introChips(q);
     let body;
+    const hits = S.checkSkill ? [] : searchHits(q);
+    const hitList = hits.length
+      ? `<h4 class="mini-h">${T.resultsRules}</h4><ul class="hits">${hits.map(hitHTML).join("")}</ul>`
+      : "";
     if (it) {
-      body = `<div class="check-deal">${it.skills.map(checkCardHTML).join("")}</div>${it.skills.length > 1 ? `<p class="panel-sub">${T.checkEither}</p>` : ""}`;
-    } else if (q.trim().length >= 3) {
+      body = `<div class="check-deal">${it.skills.map(checkCardHTML).join("")}</div>${it.skills.length > 1 ? `<p class="panel-sub">${T.checkEither}</p>` : ""}${hitList}`;
+    } else if (hits.length) {
+      body = hitList;
+    } else if (q.trim().length >= 2) {
       body = `<p class="panel-sub">${T.checkNone}</p>`;
     } else {
       const rows = Object.keys(E.dump.skills)
@@ -380,13 +458,13 @@
           return `<li><button type="button" class="skill-row" data-skill="${id}"><span><span class="dot ${{ proficient: "p", expertise: "e", halfProficiency: "h" }[p] || ""}" aria-hidden="true"></span>${window.SKILL_NAMES[id]} <span class="ab">${T.abbr[SKILL_AB[id]]}</span></span><b class="num">${E.dump.skills[id].bonus}</b></button></li>`;
         })
         .join("");
-      body = `<h3 class="panel-title">${T.myNumber}</h3><p class="panel-sub">${T.myNumberSub}</p>
+      body = `<h3 class="panel-title">${T.myNumber}</h3>
         <h4 class="mini-h">${T.savesTitle}</h4>${savesHTML(false)}
         <h4 class="mini-h">${T.skillsAll} · ${T.passivePerception} <b class="num">${E.dump.passives.perception}</b></h4>
         <ul class="skill-list">${rows}</ul>
         <p class="panel-sub legend"><span class="dot p"></span>${T.proficient} <span class="dot e"></span>${T.expertise} <span class="dot h"></span>${T.jackWord}</p>`;
     }
-    return `${body}<div class="quick"><span class="panel-sub">${T.checkQuick}</span>${chips}</div>`;
+    return `${body}${chips ? `<div class="quick"><span class="panel-sub">${T.checkQuick}</span>${chips}</div>` : ""}`;
   }
 
   function openChecks(q, skill) {
@@ -394,7 +472,7 @@
     S.checkQ = q || "";
     S.checkSkill = skill || null;
     const el = $("#checks");
-    el.innerHTML = `<div class="checks-head"><label class="search"><i class="ph ph-magnifying-glass" aria-hidden="true"></i><span class="sr-only">${T.checkLabel}</span>
+    el.innerHTML = `<div class="checks-head"><label class="search"><i class="ph ph-magnifying-glass" aria-hidden="true"></i><span class="sr-only">${T.checkTitle}</span>
         <input id="checkIn" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="${T.checkPlaceholder}" value="${esc(S.checkQ)}"></label>
         <button type="button" class="btn btn-ghost" data-checks="close"><i class="ph ph-x" aria-hidden="true"></i><span class="sr-only">${T.closeAll}</span></button></div>
       <div class="checks-body" id="checksBody">${checksBodyHTML()}</div>`;
@@ -413,14 +491,20 @@
     $("#scrim").classList.remove("open", "for-checks");
   }
 
+  // Advice: one quiet line above the hand. A tap expands the full plan (situations, the 2–3
+  // moves with their two reasons, pin and hide, the other situations, the off switch).
   function planHTML() {
-    // Top 2–3 moves, each with two plain reasons: the engine's why line, then cost and effect.
-    const ranked = rankedSteps();
+    if (!advising()) return "";
     const lead = leadSteps();
-    const rest = ranked.filter((st) => !lead.includes(st));
+    const tip = lead[0];
+    if (!tip) return "";
+    const tipText = `${esc(tip.before)}<strong>${esc(tip.strong)}</strong>${esc(tip.after.replace(/\.\s*$/, ""))}`;
+    const line = `<button type="button" class="advice k-${rk(tip.shape)}" data-plan="toggle" aria-expanded="${S.planOpen}" aria-controls="planBody">
+      <i class="ph-fill ph-star" aria-hidden="true"></i><span class="advice-text"><span class="advice-lead">${T.adviceLead}:</span> ${tipText}</span><i class="ph ph-caret-down caret" aria-hidden="true"></i></button>`;
+    if (!S.planOpen)
+      return `<section class="plan" aria-label="${T.adviceLead}">${line}</section>`;
     const item = (st) => {
       const card = window.CARDS.find((c) => c.plan === st.stepId);
-      const trig = st.shape === "reaction";
       const sit = sitFor(st.stepId);
       const attr = card ? `data-card="${card.id}"` : `data-ex="move"`;
       const r2 = card ? `<span class="plan-why">${esc(reasonTwo(card))}</span>` : "";
@@ -428,9 +512,9 @@
       const art = card
         ? `<img class="plan-art" src="${card.art}" alt="" width="44" height="44">`
         : `<span class="plan-art">${shape(k)}</span>`;
-      return `<li><button type="button" class="plan-item k-${k} ${trig ? "is-trigger" : ""} ${sit ? "is-sit" : ""}" ${attr}>
+      return `<li><button type="button" class="plan-item k-${k} ${sit ? "is-sit" : ""}" ${attr}>
         ${art}<span class="plan-text"><span>${shape(k)} ${esc(st.before)}<strong>${esc(st.strong)}</strong>${esc(st.after)}</span>${st.why ? `<span class="plan-why">${esc(fmt(st.why))}</span>` : ""}${r2}${sit ? `<span class="sit-tag"><i class="ph-fill ph-target" aria-hidden="true"></i>${esc(T.forSit(T.sits[sit]))}</span>` : ""}</span>
-        <span class="tag">${S.pinned.has(st.stepId) ? `<i class="ph-fill ph-push-pin" aria-label="${T.pinnedTag}"></i>` : trig ? T.planTrigger : ""}</span></button>${menuBtn(st)}</li>`;
+        <span class="tag">${S.pinned.has(st.stepId) ? `<i class="ph-fill ph-push-pin" aria-label="${T.pinnedTag}"></i>` : ""}</span></button>${menuBtn(st)}</li>`;
     };
     const chips = Object.keys(SIT_STEPS)
       .map(
@@ -438,26 +522,23 @@
           `<button type="button" class="sit-chip" aria-pressed="${S.sits.has(k)}" data-sit="${k}">${S.sits.has(k) ? '<i class="ph-fill ph-check-circle" aria-hidden="true"></i>' : '<i class="ph ph-circle" aria-hidden="true"></i>'}${T.sits[k]}</button>`
       )
       .join("");
-    const head = `<div class="plan-head"><h2 class="panel-title" id="planT"><i class="ph-fill ph-star" aria-hidden="true"></i> ${T.planTitle}</h2><span class="panel-sub">${S.planOff ? T.planSub : T.sitLabel}</span><button type="button" class="link-btn plan-toggle" data-plan="toggle" aria-pressed="${!S.planOff}">${S.planOff ? T.planShow : T.planHide}</button></div>`;
-    if (S.planOff) {
-      const t = lead[0];
-      return `<section class="plan is-off" aria-labelledby="planT">${head}${t ? `<p class="plan-tip"><span class="panel-sub">${T.planTip}:</span> <strong>${esc(t.strong)}</strong>${esc(t.after)}</p>` : ""}</section>`;
-    }
-    return `<section class="plan" aria-labelledby="planT">${head}
-      <div class="sits" role="group" aria-label="${esc(T.sitLabel)}">${chips}</div>
-      <ul class="plan-list">${lead.map(item).join("")}</ul></section>`;
+    return `<section class="plan is-open" aria-label="${T.adviceLead}">${line}
+      <div class="plan-body" id="planBody">
+        <div class="sits" role="group" aria-label="${T.sitGroup}">${chips}</div>
+        <ul class="plan-list">${lead.map(item).join("")}</ul>
+        <div class="plan-foot">${planMoreHTML()}<button type="button" class="link-btn advice-off" data-advice="off"><i class="ph ph-eye-slash" aria-hidden="true"></i>${T.adviceOff}</button></div>
+      </div></section>`;
   }
   function menuBtn(st) {
     return `<button type="button" class="plan-menu" data-stepmenu="${st.stepId}" aria-label="${esc(T.stepMenu)}: ${esc(st.strong)}" aria-haspopup="true"><i class="ph ph-dots-three" aria-hidden="true"></i></button>`;
   }
   function planMoreHTML() {
-    if (S.planOff) return "";
     const lead = leadSteps();
     const rest = rankedSteps().filter((st) => !lead.includes(st));
     const item = (st) => {
       const card = window.CARDS.find((c) => c.plan === st.stepId);
       const attr = card ? `data-card="${card.id}"` : `data-ex="move"`;
-      return `<li><button type="button" class="plan-item k-${rk(st.shape)} ${st.shape === "reaction" ? "is-trigger" : ""}" ${attr}>${shape(rk(st.shape))}<span class="plan-text"><span>${esc(st.before)}<strong>${esc(st.strong)}</strong>${esc(st.after)}</span>${st.why ? `<span class="plan-why">${esc(fmt(st.why))}</span>` : ""}</span><span class="tag">${S.hiddenSteps.has(st.stepId) ? T.hiddenTag : st.shape === "reaction" ? T.planTrigger : ""}</span></button>${menuBtn(st)}</li>`;
+      return `<li><button type="button" class="plan-item k-${rk(st.shape)} ${st.shape === "reaction" ? "is-trigger" : ""}" ${attr}>${shape(rk(st.shape))}<span class="plan-text"><span>${esc(st.before)}<strong>${esc(st.strong)}</strong>${esc(st.after)}</span>${st.why ? `<span class="plan-why">${esc(fmt(st.why))}</span>` : ""}</span><span class="tag">${S.hiddenSteps.has(st.stepId) ? T.hiddenTag : st.shape === "reaction" ? T.onTrigger : ""}</span></button>${menuBtn(st)}</li>`;
     };
     return rest.length
       ? `<details class="plan-more"><summary>${T.planMore(rest.length)}</summary><ul class="plan-list">${rest.map(item).join("")}</ul></details>`
@@ -468,14 +549,18 @@
     const items = [
       ["ph-shield-slash", T.dmResist],
       ["ph-sparkle", T.dmFey],
-      [
-        S.res.reaction ? "ph-diamond" : "ph-hourglass-simple",
-        S.res.reaction ? T.dmReactionOn : T.dmReactionOff,
-      ],
+      ...(EXPLORE
+        ? []
+        : [
+            [
+              S.res.reaction ? "ph-diamond" : "ph-hourglass-simple",
+              S.res.reaction ? T.dmReactionOn : T.dmReactionOff,
+            ],
+          ]),
       ["ph-brain", T.dmConc],
     ];
     return `<section class="dm-know dm-${where}" aria-labelledby="dmT-${where}"><h2 class="panel-title" id="dmT-${where}">${T.dmKnow}</h2>
-      <ul>${items.map(([i, t]) => `<li><i class="ph ${i}" aria-hidden="true"></i>${esc(t)}</li>`).join("")}</ul></section>`;
+      <ul>${items.map(([i, t]) => `<li><i class="ph ${i}" aria-hidden="true"></i><span>${linkify(t)}</span></li>`).join("")}</ul></section>`;
   }
 
   function gemsHTML() {
@@ -493,16 +578,26 @@
   function boardHTML() {
     return `<section class="board" aria-labelledby="turnT">
       <div class="board-head">
-        <div class="turn-title"><h1 id="turnT">${T.yourTurn}</h1><span class="round"><i class="ph-fill ph-hourglass-simple" aria-hidden="true"></i>${T.round}</span><p class="turn-hint">${T.turnHint} <span class="quiet">${T.tableQuiet}</span></p></div>
+        <div class="turn-title"><h1 id="turnT">${T.yourTurn}</h1><span class="round"><i class="ph-fill ph-hourglass-simple" aria-hidden="true"></i>${T.round}</span></div>
         <div class="board-actions"><button type="button" class="btn btn-ghost" id="reset"><i class="ph ph-arrow-counter-clockwise" aria-hidden="true"></i><span>${T.resetTurn}</span></button></div>
       </div>
       ${S.lastSay ? `<div class="last-say k-${S.lastSay.kind}"><img src="${D20}" alt="" width="20" height="20"><span><b>${T.sayToDm}:</b> ${esc(S.lastSay.text)}</span><button type="button" class="btn btn-ghost" data-undo="${S.lastSay.logId}"><i class="ph ph-arrow-u-up-left" aria-hidden="true"></i>${T.undo}</button></div>` : ""}
+      ${gemsHTML()}
       <div class="board-mid">${planHTML()}
-        <div class="board-foot">${planMoreHTML()}
-</div>
         ${dmKnowHTML("phone")}
       </div>
-      ${gemsHTML()}
+    </section>`;
+  }
+
+  // Out of combat: no turn, no round, no resources; «Cosa tiro?» leads.
+  function exploreBoardHTML() {
+    const chips = introChips("");
+    return `<section class="board is-explore" aria-labelledby="turnT">
+      <div class="board-head"><div class="turn-title"><h1 id="turnT">${T.exploreTitle}</h1></div></div>
+      ${S.lastSay ? `<div class="last-say k-${S.lastSay.kind}"><img src="${D20}" alt="" width="20" height="20"><span><b>${T.sayToDm}:</b> ${esc(S.lastSay.text)}</span><button type="button" class="btn btn-ghost" data-undo="${S.lastSay.logId}"><i class="ph ph-arrow-u-up-left" aria-hidden="true"></i>${T.undo}</button></div>` : ""}
+      <button type="button" class="ask-box" data-checks="open"><img src="${D20}" alt="" width="24" height="24"><span>${T.askRoll}</span><i class="ph ph-magnifying-glass" aria-hidden="true"></i></button>
+      ${chips ? `<div class="quick">${chips}</div>` : ""}
+      <div class="board-mid">${dmKnowHTML("phone")}</div>
     </section>`;
   }
 
@@ -516,8 +611,7 @@
       )
       .join("");
     return `<aside class="log" id="log" aria-labelledby="logT">${dmKnowHTML("desk")}<div class="log-head"><h2 class="panel-title" id="logT">${T.logTitle}</h2></div>
-      <ul class="log-list" aria-live="polite">${items}</ul>
-      <p class="credit">${T.credit.replace("game-icons.net", '<a href="https://game-icons.net">game-icons.net</a>')}</p></aside>`;
+      <ul class="log-list" aria-live="polite">${items}</ul></aside>`;
   }
 
   function handHTML() {
@@ -534,9 +628,8 @@
     return `<section class="hand" id="hand" aria-labelledby="handT">
       <div class="hand-head">
         <h2 class="panel-title" id="handT">${T.handTitle}</h2>
-        <div class="seg filter" role="group" aria-label="${T.filterLabel}">${f("all", T.fAll)}${f("action", T.fAction)}${f("bonus", T.fBonus)}${f("reaction", T.fReaction)}</div>
+        ${EXPLORE ? "" : `<div class="seg filter" role="group" aria-label="${T.filterLabel}">${f("all", T.fAll)}${f("action", T.fAction)}${f("bonus", T.fBonus)}${f("reaction", T.fReaction)}</div>`}
         <span class="spacer"></span>
-        <span class="keys-hint"><kbd>1</kbd>–<kbd>9</kbd> ${T.keysHint.replace(/^\S+ \S+ /, "")}</span>
         <div class="seg" role="group" aria-label="${T.viewLabel}">
           <button type="button" aria-pressed="${S.view === "cards"}" data-view="cards"><i class="ph ph-cards" aria-hidden="true"></i>${T.viewCards}</button>
           <button type="button" aria-pressed="${S.view === "list"}" data-view="list"><i class="ph ph-list" aria-hidden="true"></i>${T.viewList}</button>
@@ -565,7 +658,7 @@
         ? `<button type="button" class="card is-lit k-action" data-card="${x.card}">${inner}</button>`
         : `<div class="card">${inner}</div>`;
     }).join("");
-    return `<section class="deck-view" aria-labelledby="pkT"><h1 id="pkT">${T.packTitle}</h1><p class="panel-sub">${T.packNote}</p><div class="deck-grid" style="margin-top:20px">${it}</div></section>`;
+    return `<section class="deck-view" aria-labelledby="pkT"><h1 id="pkT">${T.packTitle}</h1><div class="deck-grid" style="margin-top:20px">${it}</div></section>`;
   }
 
   function heroSheetHTML() {
@@ -575,13 +668,13 @@
     const ab = Object.entries(d.abilities)
       .map(
         ([k, v]) =>
-          `<div class="ability"><div class="ab-name">${A[k]}</div><div class="ab-mod num">${v.mod}</div><div class="ab-score num">${v.score}</div></div>`
+          `<button type="button" class="ability" data-ability="${k}"><span class="ab-name">${A[k]}</span><span class="ab-mod num">${v.mod}</span><span class="ab-score num">${v.score}</span></button>`
       )
       .join("");
     const saves = Object.entries(d.saves)
       .map(
         ([k, v]) =>
-          `<li><span><span class="dot ${v.proficient ? "p" : ""}" aria-hidden="true"></span>${A[k]}</span><b class="num">${v.bonus}</b></li>`
+          `<li><button type="button" class="kv-btn" data-save="${k}"><span><span class="dot ${v.proficient ? "p" : ""}" aria-hidden="true"></span>${A[k]}</span><b class="num">${v.bonus}</b></button></li>`
       )
       .join("");
     const dotCls = { proficient: "p", expertise: "e", halfProficiency: "h" };
@@ -589,14 +682,14 @@
       .sort((a, b) => SK[a[0]].localeCompare(SK[b[0]], L))
       .map(
         ([k, v]) =>
-          `<li><span><span class="dot ${dotCls[v.proficiency] || ""}" aria-hidden="true"></span>${SK[k]}</span><b class="num">${v.bonus}</b></li>`
+          `<li><button type="button" class="kv-btn" data-skillpop="${k}"><span><span class="dot ${dotCls[v.proficiency] || ""}" aria-hidden="true"></span>${SK[k]}</span><b class="num">${v.bonus}</b></button></li>`
       )
       .join("");
     const pas = Object.entries(d.passives)
       .map(([k, v]) => `<li><span>${SK[k]}</span><b class="num">${v}</b></li>`)
       .join("");
-    return `<section class="deck-view" aria-labelledby="heT"><h1 id="heT">${T.heroBack}</h1><p class="panel-sub">${T.heroBackHint}</p>
-      <div class="digital"><label class="switch"><input type="checkbox" role="switch" disabled><span class="switch-ui" aria-hidden="true"></span><span>${T.digitalRoll}</span></label><span class="panel-sub">${T.digitalRollHint}</span></div>
+    return `<section class="deck-view" aria-labelledby="heT"><img class="sheet-portrait" src="/docs/design/restyle-2026-12/proto/art/lyra.webp" alt="" width="800" height="1200"><h1 id="heT">${T.heroBack}</h1>
+      <div class="digital"><label class="switch"><input type="checkbox" role="switch" data-advice-switch ${S.advice ? "checked" : ""}><span class="switch-ui" aria-hidden="true"></span><span>${T.adviceSwitch}</span></label><label class="switch"><input type="checkbox" role="switch" disabled><span class="switch-ui" aria-hidden="true"></span><span>${T.digitalRoll}</span></label></div>
       <section class="deck-group"><h2>${T.abilities}</h2><div class="sheet-grid">${ab}</div></section>
       <div class="cols">
         <section class="deck-group"><h2>${T.saves}</h2><ul class="kv">${saves}</ul>
@@ -608,15 +701,18 @@
         <section class="deck-group"><h2>${T.skills}</h2><ul class="kv">${sk}</ul>
           <p class="panel-sub" style="margin-top:10px"><span class="dot p"></span>${T.proficient} <span class="dot e" style="margin-left:10px"></span>${T.expertise} <span class="dot h" style="margin-left:10px"></span>${T.half}</p></section>
         <section class="deck-group"><h2>${T.passives}</h2><ul class="kv">${pas}</ul></section>
-      </div></section>`;
+      </div>
+      <p class="credit">${T.credit.replace("game-icons.net", '<a href="https://game-icons.net">game-icons.net</a>')}</p></section>`;
   }
 
   // ---------- Render ----------
   function render() {
     const stage = $("#stage");
     let main;
-    if (S.tab === "hand") main = boardHTML() + logHTML() + handHTML();
+    if (S.tab === "hand")
+      main = (EXPLORE ? exploreBoardHTML() : boardHTML()) + logHTML() + handHTML();
     else main = { spells: spellsHTML, pack: packHTML, hero: heroSheetHTML }[S.tab]();
+    document.body.className = `tab-${S.tab}${EXPLORE ? " mode-explore" : ""}`;
     stage.innerHTML = heroStripHTML() + heroColHTML() + main;
     syncURL();
     const row = $("#handRow");
@@ -644,13 +740,7 @@
   }
 
   function renderChrome() {
-    const qs = (tab) => {
-      const p = new URLSearchParams();
-      if (tab !== "hand") p.set("tab", tab);
-      if (L === "en") p.set("lang", "en");
-      const s = p.toString();
-      return s ? "?" + s : "play.html";
-    };
+    const qs = tabHref;
     const tabs = [
       ["hand", T.tabHand, "ph-cards"],
       ["spells", T.tabSpells, "ph-sparkle"],
@@ -676,7 +766,7 @@
       `<i class="ph ph-magnifying-glass" aria-hidden="true"></i><span class="ct-text">${T.checkPlaceholder}</span><kbd aria-hidden="true">/</kbd>`;
     $("#checkTrigger").setAttribute("aria-label", T.checkTitle);
     $("#checks").setAttribute("aria-label", T.checkTitle);
-    document.querySelector(".sr-only[href='#hand']").textContent = T.skip;
+    document.querySelector(".sr-only[href='#stage']").textContent = T.skip;
   }
 
   // ---------- Detail: the card turned over ----------
@@ -687,23 +777,23 @@
       `<span class="tag-pill k-${c.kind}">${shape(c.kind)}${KIND_WORD[c.kind]}</span>`,
       `<span class="tag-pill">${COST_WORD[c.cost]}</span>`,
     ];
-    if (c.planStep)
+    if (st.flag === "advice")
       tags.push(
-        `<span class="tag-pill is-plan"><i class="ph-fill ph-star" aria-hidden="true"></i>${T.inPlan}</span>`
+        `<span class="tag-pill is-plan"><i class="ph-fill ph-star" aria-hidden="true"></i>${T.adviceMark}</span>`
       );
     if (st.flag === "trigger")
       tags.push(
         `<span class="tag-pill"><i class="ph-fill ph-lightning" aria-hidden="true" style="color:var(--reaction)"></i>${T.onTrigger}</span>`
       );
     const roll = c.roll
-      ? `<div class="roll"><label for="rollIn">${T.rolledLabel}</label><div class="roll-row"><input class="input num" id="rollIn" name="roll" type="number" inputmode="numeric" min="1" max="20" placeholder="${T.rolledPlaceholder}" autocomplete="off"><output class="roll-out num" id="rollOut" for="rollIn" aria-live="polite"></output></div></div>`
+      ? `<div class="roll"><label for="rollIn">${T.rolledLabel}</label><div class="roll-row"><input class="input num" id="rollIn" name="roll" type="number" inputmode="numeric" min="1" max="20" autocomplete="off"><output class="roll-out num" id="rollOut" for="rollIn" aria-live="polite"></output></div></div>`
       : "";
     const facts = [];
     if (c.gistT) facts.push([T.rowWhat, esc(c.gistT)]);
     if (c.rangeT) facts.push([T.rowRange, esc(c.rangeT)]);
     if (c.durationT) facts.push([T.rowDuration, esc(c.durationT)]);
     if (c.mathT) facts.push([T.rowNumber, esc(c.mathT)]);
-    if (c.planStep)
+    if (c.planStep && advising())
       facts.push([
         T.rowWhy,
         `${esc(c.planStep.before)}<b>${esc(c.planStep.strong)}</b>${esc(c.planStep.after)}${c.planStep.why ? `<span class="why-s">${esc(fmt(c.planStep.why))}</span>` : ""}`,
@@ -712,11 +802,11 @@
       <div class="face face-front" aria-hidden="true"><img src="${c.art}" alt="" width="420" height="640"></div>
       <div class="face face-back">
         <div class="back-scroll">
-          <div class="back-head"><img src="${c.art}" alt="" width="64" height="64"><div><h2 class="back-title" id="detailTitle">${esc(c.title)}</h2><div class="back-tags">${tags.join("")}</div></div></div>
+          <div class="back-head"><img src="${c.art}" alt="" width="64" height="64"><div><h2 class="back-title" id="detailTitle"><button type="button" class="name-link" data-sheet="${sheetRefOf(c)}">${esc(c.title)}</button></h2><div class="back-tags">${tags.join("")}</div></div></div>
           <div class="say"><div class="say-label"><img src="${D20}" alt="" width="20" height="20">${T.sayToDm}</div><p class="say-text">${esc(c.sayT)}</p>${roll}</div>
           <dl class="facts">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
         </div>
-        <div class="back-foot"><button type="button" class="btn btn-play" id="playBtn">${T.play}</button><button type="button" class="btn" id="closeBtn"><i class="ph ph-x" aria-hidden="true"></i>${T.close}</button></div>
+        <div class="back-foot"><button type="button" class="btn btn-play" id="playBtn">${T.play}</button><button type="button" class="btn" data-sheet="${sheetRefOf(c)}"><i class="ph ph-book-open-text" aria-hidden="true"></i>${T.details}</button><button type="button" class="btn btn-ghost" id="closeBtn"><i class="ph ph-x" aria-hidden="true"></i><span class="sr-only">${T.close}</span></button></div>
       </div></div>`;
   }
 
@@ -798,10 +888,244 @@
     }
     const before = snapshot();
     S.hp = sign === "-" ? Math.max(0, S.hp - n) : Math.min(S.hpMax, S.hp + n);
-    addLog(sign === "-" ? T.logDamage(n, S.hp) : T.logHeal(n, S.hp), before);
+    const type = sign === "-" ? $("#dmgType")?.value : "";
+    addLog(
+      sign === "-"
+        ? T.logDamage(n, S.hp, type ? T.dmgTypes[type] : "")
+        : T.logHeal(n, S.hp),
+      before
+    );
     closePop();
     render();
   }
+
+  // ---------- Detail sheet: every spell, weapon, feature, condition and rule, one tap away ----------
+  // Data: window.DETAILS (public SRD text) for spells, conditions and rules; weapons and features
+  // have no entry there, so their sheet is built from the card and ENGINE. Bottom sheet on phone,
+  // side panel on desktop; names inside the text link onward and «Indietro» walks back.
+  const DT = window.DETAILS;
+  const FEATURE_OF = {
+    "bardic-inspiration": "bard-bardic-inspiration",
+    "cutting-words": "bard-lore-cutting-words",
+  };
+  const cardById = (id) => window.CARDS.find((c) => c.id === id);
+  const sheetRefOf = (c) => (DT.spell[c.id] ? `spell:${c.id}` : `card:${c.id}`);
+  const ruleCard = (id) => cardById(id.replace(/^action\./, ""));
+  const reEsc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const LINKS = [...DT.links[L]].sort((a, b) => b.term.length - a.term.length);
+  const LINK_RE = new RegExp(
+    `(?<![\\p{L}\\p{N}])(${LINKS.map((l) => reEsc(esc(l.term))).join("|")})(?![\\p{L}\\p{N}])`,
+    "giu"
+  );
+  // Names inside a text become links to their own sheet (longest term first, current locale).
+  function linkify(text, self) {
+    return esc(text).replace(LINK_RE, (m) => {
+      const l = LINKS.find((x) => esc(x.term).toLowerCase() === m.toLowerCase());
+      const ref = `${l.kind}:${l.id}`;
+      return ref === self
+        ? m
+        : `<button type="button" class="lnk" data-sheet="${ref}">${m}</button>`;
+    });
+  }
+  const paras = (text, self) =>
+    String(text)
+      .split(/\n\n+/)
+      .map((p) => `<p>${linkify(p, self)}</p>`)
+      .join("");
+  const firstSentence = (t) => (String(t).match(/^[\s\S]*?[.!?](?=\s|$)/) || [t])[0];
+  const chip = (t, cls = "") => `<span class="sheet-chip ${cls}">${t}</span>`;
+
+  function sheetData(ref) {
+    const [kind, id] = ref.split(/:(.*)/s);
+    if (kind === "spell" && DT.spell[id]) {
+      const sp = DT.spell[id],
+        tx = sp[L],
+        card = cardById(id);
+      const cast = card ? card.kind : sp.castingTime;
+      const chips = [
+        chip(`${T.levelN(sp.level)} · ${T.schools[sp.school]}`),
+        chip(`${shape(cast)}${T.castWord[cast] || cast}`, `k-${cast}`),
+        chip(esc(tx.range)),
+        chip(esc(tx.duration)),
+        chip(sp.components.split("").join(", ")),
+      ];
+      if (sp.save) chips.push(chip(T.saveChip(T.abbr[sp.save])));
+      if (sp.concentration) chips.push(chip(T.concentration));
+      return {
+        name: tx.name,
+        art: `/public/assets/art/spell/${id}.webp`,
+        chips,
+        short: `<p>${linkify(tx.gist || firstSentence(tx.description), ref)}</p>`,
+        full:
+          paras(tx.description, ref) +
+          (tx.higherLevels
+            ? `<h4>${T.higherLevels}</h4>${paras(tx.higherLevels, ref)}`
+            : ""),
+      };
+    }
+    if (kind === "condition" && DT.condition[id]) {
+      const tx = DT.condition[id][L];
+      return {
+        name: tx.name,
+        icon: "ph-warning-diamond",
+        chips: [chip(T.conditionWord)],
+        short: `<ul class="sheet-effects">${tx.effects.map((e) => `<li>${linkify(e, ref)}</li>`).join("")}</ul>`,
+        full: paras(tx.description, ref),
+      };
+    }
+    if (kind === "rule" && DT.rule[id]) {
+      const tx = DT.rule[id][L],
+        card = ruleCard(id);
+      const gl = card && card.glossT ? card.glossT : null;
+      return {
+        name: tx.name,
+        art: card ? card.art : null,
+        icon: "ph-book-open-text",
+        chips: [
+          chip(T.ruleWord),
+          ...(card
+            ? [chip(`${shape(card.kind)}${KIND_WORD[card.kind]}`, `k-${card.kind}`)]
+            : []),
+        ],
+        short: `<p>${linkify(tx.effect, ref)}</p>`,
+        full: gl ? paras(gl, ref) : "",
+      };
+    }
+    if (kind === "card" && cardById(id)) {
+      const c = cardById(id),
+        feat = FEATURE_OF[id] ? E.features[FEATURE_OF[id]][L].gist : null;
+      const short = c.gistT || feat || c.glossT || "";
+      const full = [feat, c.glossT].filter(
+        (t, i, a) => t && t !== short && a.indexOf(t) === i
+      );
+      return {
+        name: c.title,
+        art: c.art,
+        chips: [
+          chip(`${shape(c.kind)}${KIND_WORD[c.kind]}`, `k-${c.kind}`),
+          chip(COST_WORD[c.cost]),
+          ...(c.rangeT ? [chip(esc(c.rangeT))] : []),
+        ],
+        short: `<p>${linkify(short, ref)}</p>`,
+        full:
+          full.map((t) => paras(t, ref)).join("") +
+          (c.mathT ? `<h4>${T.rowNumber}</h4><p class="num">${esc(c.mathT)}</p>` : ""),
+      };
+    }
+    return null;
+  }
+
+  const sheetStack = [];
+  function sheetHTML() {
+    const ref = sheetStack[sheetStack.length - 1],
+      d = sheetData(ref);
+    const media = d.art
+      ? `<img class="sheet-art" src="${d.art}" alt="" width="72" height="72">`
+      : `<span class="sheet-art sheet-icon"><i class="ph ${d.icon}" aria-hidden="true"></i></span>`;
+    const back =
+      sheetStack.length > 1
+        ? `<button type="button" class="btn btn-ghost sheet-back" data-sheetback><i class="ph ph-arrow-left" aria-hidden="true"></i>${T.back}</button>`
+        : "";
+    return `<div class="sheet-grip" data-grip aria-hidden="true"><span></span></div>
+      <div class="sheet-bar" data-grip>${back}<span class="spacer"></span><button type="button" class="btn btn-ghost sheet-x" data-sheetclose aria-label="${T.sheetClose}"><i class="ph ph-x" aria-hidden="true"></i></button></div>
+      <div class="sheet-scroll">
+        <header class="sheet-head">${media}<div><h2 class="sheet-title" id="sheetTitle">${esc(d.name)}</h2><div class="sheet-chips">${d.chips.join("")}</div></div></header>
+        <section class="sheet-sec"><h3>${T.inShort}</h3>${d.short}</section>
+        ${d.full ? `<section class="sheet-sec sheet-full"><h3>${T.fullText}</h3>${d.full}</section>` : ""}
+        <details class="sheet-lore"><summary>${T.lore}</summary><p>—</p></details>
+      </div>`;
+  }
+  function openSheet(ref, push) {
+    if (!sheetData(ref)) return;
+    closePop();
+    closeChecks();
+    if (!push) sheetStack.length = 0;
+    if (sheetStack[sheetStack.length - 1] !== ref) sheetStack.push(ref);
+    drawSheet();
+  }
+  function drawSheet() {
+    const el = $("#sheet");
+    el.innerHTML = sheetHTML();
+    el.style.transform = "";
+    el.classList.add("open");
+    $("#sheetScrim").classList.add("open");
+    el.querySelector(".sheet-scroll").scrollTop = 0;
+    el.focus({ preventScroll: true });
+  }
+  function closeSheet() {
+    const el = $("#sheet");
+    if (!el.classList.contains("open")) return false;
+    el.classList.remove("open");
+    el.style.transform = "";
+    $("#sheetScrim").classList.remove("open");
+    sheetStack.length = 0;
+    return true;
+  }
+  // Phone: drag the handle down to close the sheet.
+  (() => {
+    let y0 = null;
+    const el = () => $("#sheet");
+    document.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("#sheet [data-grip]") && !e.target.closest("button"))
+        y0 = e.clientY;
+    });
+    document.addEventListener("pointermove", (e) => {
+      if (y0 === null) return;
+      const dy = Math.max(0, e.clientY - y0);
+      el().style.transform = `translateY(${dy}px)`;
+    });
+    const end = (e) => {
+      if (y0 === null) return;
+      const dy = e.clientY - y0;
+      y0 = null;
+      if (dy > 90) closeSheet();
+      else el().style.transform = "";
+    };
+    document.addEventListener("pointerup", end);
+    document.addEventListener("pointercancel", end);
+  })();
+
+  // Search index for «Cerca qualunque cosa»: spells, conditions, rules, then the hand's own
+  // weapons and features (spells and basic actions are already covered by their rules entry).
+  const fold = (t) => String(t).normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+  const INDEX = [
+    ...Object.keys(DT.spell).map((id) => ({
+      ref: `spell:${id}`,
+      name: DT.spell[id][L].name,
+      art: `/public/assets/art/spell/${id}.webp`,
+      sub: T.levelN(DT.spell[id].level),
+    })),
+    ...Object.keys(DT.condition).map((id) => ({
+      ref: `condition:${id}`,
+      name: DT.condition[id][L].name,
+      icon: "ph-warning-diamond",
+      sub: T.conditionWord,
+    })),
+    ...Object.keys(DT.rule).map((id) => ({
+      ref: `rule:${id}`,
+      name: DT.rule[id][L].name,
+      art: ruleCard(id) ? ruleCard(id).art : null,
+      icon: "ph-book-open-text",
+      sub: T.ruleWord,
+    })),
+    ...window.CARDS.filter((c) => !DT.spell[c.id] && !DT.rule[`action.${c.id}`]).map(
+      (c) => ({
+        ref: `card:${c.id}`,
+        name: c.title,
+        art: c.art,
+        sub: KIND_WORD[c.kind],
+      })
+    ),
+  ];
+  function searchHits(q) {
+    const f = fold(q.trim());
+    if (f.length < 2) return [];
+    return INDEX.filter((x) => fold(x.name).includes(f))
+      .sort((a, b) => fold(a.name).indexOf(f) - fold(b.name).indexOf(f))
+      .slice(0, 8);
+  }
+  const hitHTML = (x) =>
+    `<li><button type="button" class="hit" data-sheet="${x.ref}">${x.art ? `<img src="${x.art}" alt="" width="36" height="36">` : `<span class="hit-icon"><i class="ph ${x.icon}" aria-hidden="true"></i></span>`}<span class="hit-name">${esc(x.name)}</span><span class="hit-sub">${esc(x.sub)}</span></button></li>`;
 
   // ---------- Explain popover ----------
   let popFor = null;
@@ -813,8 +1137,29 @@
       ex = {
         title: T.saveOf(AB[ab]),
         say: T.rollSay(b),
+        roll: `data-saveroll="${ab}"`,
         math: `${b} = ${partsText(saveParts(ab))}`,
         body: G("savingThrow"),
+      };
+    }
+    if (btn.dataset.ability) {
+      const ab = btn.dataset.ability,
+        v = E.dump.abilities[ab];
+      ex = {
+        title: AB[ab],
+        math: T.abilityMod(v.score, v.mod),
+        body: G("abilityScores"),
+      };
+    }
+    if (btn.dataset.skillpop) {
+      const id = btn.dataset.skillpop,
+        b = E.dump.skills[id].bonus;
+      ex = {
+        title: T.checkOf(window.SKILL_NAMES[id], AB[SKILL_AB[id]]),
+        say: T.rollSay(b),
+        roll: `data-checkroll="${id}"`,
+        math: `${b} = ${partsText(skillParts(id))}`,
+        body: G("skillCheck"),
       };
     }
     if (!ex) return;
@@ -824,14 +1169,16 @@
       return;
     }
     const say = ex.say
-      ? `<p class="pop-say num"><img src="${D20}" alt="" width="18" height="18">${esc(ex.say)}</p>`
+      ? `<div class="say pop-ask"><div class="say-label"><img src="${D20}" alt="" width="20" height="20">${T.sayToDm}</div><p class="say-text num">${esc(ex.say)}</p>
+        <div class="roll"><label for="popRoll">${T.rolledLabel}</label><div class="roll-row"><input class="input num" id="popRoll" name="popRoll" type="number" inputmode="numeric" min="1" max="20" autocomplete="off" ${ex.roll}><output class="roll-out num" for="popRoll" aria-live="polite"></output></div></div></div>`
       : "";
-    const dmg =
-      btn.dataset.ex === "hp"
-        ? `<div class="pop-dmg"><label for="dmgPop">${T.damageHint}</label><div class="dmg-row">${damageHTML("dmgPop")}</div></div>`
-        : "";
+    const dmg = btn.dataset.ex === "hp" ? damageHTML() : "";
     pop.style.width = "";
-    pop.innerHTML = `<h3 id="popTitle">${esc(ex.title)}</h3>${say}${dmg}${ex.math ? `<p class="math num">${esc(ex.math)}</p>` : ""}<p>${esc(ex.body)}</p>`;
+    // The HP popover is for entering damage: the max-HP breakdown and the glossary stay out of it.
+    const explain = dmg
+      ? ""
+      : `${ex.math ? `<p class="math num">${esc(ex.math)}</p>` : ""}<p>${esc(ex.body)}</p>`;
+    pop.innerHTML = `<h3 id="popTitle">${esc(ex.title)}</h3>${say}${dmg}${explain}`;
     const r = btn.getBoundingClientRect();
     const w = Math.min(320, innerWidth - 24);
     let left = Math.min(Math.max(12, r.left), innerWidth - w - 12);
@@ -880,15 +1227,25 @@
 
   // ---------- Events ----------
   document.addEventListener("click", (e) => {
-    const t = e.target.closest("button, a, #scrim");
+    const t = e.target.closest("button, a, #scrim, #sheetScrim");
     if (!t) {
       if (!e.target.closest("#pop")) closePop();
+      return;
+    }
+    if (suppressClick) {
+      suppressClick = false;
       return;
     }
     if (t.id === "scrim") {
       closeChecks();
       return closeCard();
     }
+    if (t.id === "sheetScrim" || t.dataset.sheetclose !== undefined) return closeSheet();
+    if (t.dataset.sheetback !== undefined) {
+      sheetStack.pop();
+      return drawSheet();
+    }
+    if (t.dataset.sheet) return openSheet(t.dataset.sheet, !!t.closest("#sheet"));
     if (t.id === "closeBtn") return closeCard();
     if (t.id === "playBtn") return play(S.open);
     if (t.id === "reset") {
@@ -905,7 +1262,8 @@
       });
       return;
     }
-    if (t.dataset.ex || t.dataset.save) return openPop(t);
+    if (t.dataset.ex || t.dataset.save || t.dataset.ability || t.dataset.skillpop)
+      return openPop(t);
     if (t.dataset.checks === "open") return openChecks("");
     if (t.dataset.checks === "close") return closeChecks();
     if (t.dataset.intent) return openChecks(t.dataset.intent);
@@ -951,7 +1309,11 @@
       return render();
     }
     if (t.dataset.plan) {
-      S.planOff = !S.planOff;
+      S.planOpen = !S.planOpen;
+      return render();
+    }
+    if (t.dataset.advice === "off") {
+      setAdvice(false);
       return render();
     }
     if (t.dataset.undo) {
@@ -969,7 +1331,39 @@
     if (t.dataset.hp) return changeHp(t.dataset.hp, t.dataset.for);
     closePop();
   });
+  document.addEventListener("change", (e) => {
+    if (e.target.matches("[data-advice-switch]")) setAdvice(e.target.checked);
+    if (e.target.id === "dmgType") updateDamage();
+  });
+  // Long-press a card in the hand: open its detail sheet instead of turning it over.
+  let suppressClick = false,
+    pressTimer = null;
+  document.addEventListener("pointerdown", (e) => {
+    const card = e.target.closest(".card[data-card]");
+    if (!card) return;
+    pressTimer = setTimeout(() => {
+      suppressClick = true;
+      openSheet(sheetRefOf(cardById(card.dataset.card)));
+    }, 520);
+  });
+  const cancelPress = () => clearTimeout(pressTimer);
+  ["pointerup", "pointercancel", "pointerleave", "scroll"].forEach((ev) =>
+    document.addEventListener(ev, cancelPress, true)
+  );
+  document.addEventListener("contextmenu", (e) => {
+    if (e.target.closest(".card[data-card]")) e.preventDefault();
+  });
   document.addEventListener("input", (e) => {
+    if (e.target.id === "dmgPop") return updateDamage();
+    const ab = e.target.dataset && e.target.dataset.saveroll;
+    if (ab) {
+      const v = parseInt(e.target.value, 10);
+      e.target.parentElement.querySelector("output").textContent =
+        v >= 1 && v <= 20
+          ? T.saidTotal(v + parseInt(E.dump.saves[ab].bonus.replace("−", "-"), 10))
+          : "";
+      return;
+    }
     const id = e.target.dataset && e.target.dataset.checkroll;
     if (!id) return;
     const v = parseInt(e.target.value, 10),
@@ -985,6 +1379,7 @@
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       if ($("#pop").classList.contains("open")) closePop();
+      else if (closeSheet()) return;
       else if ($("#checks").classList.contains("open")) closeChecks();
       else closeCard();
       return;
@@ -1014,17 +1409,51 @@
   );
   const q = params.get("q");
   if (q !== null) setTimeout(() => openChecks(q), 200);
-  const focusSave = params.get("focus");
-  if (focusSave)
+  // ?pop=<key> opens a number's popover in place (ac, hp, init, speed, dc, atk, slots, bardic,
+  // action, bonus, reaction, move, a save such as DEX); ?focus=DEX is the older spelling.
+  const popKey = params.get("pop") || params.get("focus");
+  if (popKey)
     setTimeout(() => {
-      const btn = [...document.querySelectorAll(`[data-save="${focusSave}"]`)].find(
-        (b) => b.offsetParent
-      );
+      const k = CSS.escape(popKey);
+      const btn = [
+        ...document.querySelectorAll(
+          `[data-ex="${k}"], [data-save="${k.toUpperCase()}"], [data-ability="${k.toUpperCase()}"], [data-skillpop="${k}"]`
+        ),
+      ].find((b) => b.offsetParent);
       if (btn) {
         btn.focus();
         openPop(btn);
       }
     }, 300);
+  // ?ask=save:DEX — the DM asks for a save: its popover opens on the visible save.
+  const ask = params.get("ask");
+  if (ask && ask.startsWith("save:"))
+    setTimeout(() => {
+      const ab = CSS.escape(ask.slice(5).toUpperCase());
+      const btn = [...document.querySelectorAll(`[data-save="${ab}"]`)].find(
+        (b) => b.offsetParent
+      );
+      if (btn) {
+        btn.focus({ preventScroll: true });
+        openPop(btn);
+      }
+    }, 300);
+  // ?damage=8:fire — the DM says «8 fuoco»: the HP popover opens with the amount and type set.
+  const dmgParam = params.get("damage");
+  if (dmgParam)
+    setTimeout(() => {
+      const [n, type] = dmgParam.split(":");
+      const btn = [...document.querySelectorAll('[data-ex="hp"]')].find(
+        (b) => b.offsetParent
+      );
+      if (!btn) return;
+      openPop(btn);
+      $("#dmgPop").value = parseInt(n, 10) || "";
+      if (type && T.dmgTypes[type]) $("#dmgType").value = type;
+      updateDamage();
+    }, 300);
+  const detail = params.get("detail");
+  if (detail) setTimeout(() => openSheet(detail), 250);
   const flip = params.get("flip");
   if (flip) {
     setTimeout(() => {
@@ -1036,5 +1465,5 @@
       }
     }, 200);
   }
-  window.__mano = { S, openCard, closeCard, play, render };
+  window.__mano = { S, openCard, closeCard, play, render, openSheet, closeSheet };
 })();
