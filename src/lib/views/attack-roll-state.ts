@@ -9,7 +9,7 @@
  * - the active conditions' self-side clauses (`resolveConditionEffects`, e.g.
  *   Poisoned → Disadvantage on attack rolls);
  * - armor worn without training (Disadvantage on Str/Dex attacks, a scoped clause).
- * A first-round clause (Assassinate) counts only in round 1, and the turn's «your
+ * A first-round clause (a subclass's opening strike) counts only in round 1, and the turn's «your
  * next attack has Advantage» joins as a blanket clause. Lit situations (Long Range,
  * Underwater) reach each card by its own attack kind.
  *
