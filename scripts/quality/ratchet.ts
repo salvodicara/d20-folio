@@ -6,9 +6,10 @@
  *   node scripts/quality/ratchet.ts <measure>... --update   tighten the baseline
  *   node scripts/quality/ratchet.ts <measure>... --against origin/main
  *
- * `--update` writes today's measurement only when nothing is worse, so the baseline
- * can never grow through it (the very first run writes the first baseline). `--against` also refuses a committed baseline that is
- * looser than the one on the given ref (a hand edit); a file may still move.
+ * Worse fails; better passes with a note. `--update` writes today's measurement only
+ * when nothing is worse, so the baseline never grows through it (the very first run
+ * writes the first baseline). `--against` refuses a committed baseline looser than
+ * the one on the given ref (a hand edit); a file may still move.
  * `dead` needs the private pack composed (`content-pack/`), because the pack uses
  * public exports.
  */
@@ -103,11 +104,14 @@ function checkBaseline(measure: string, current: Baseline, update: boolean): boo
     console.log(`✓ ${measure}: baseline written (${better.length} entries tightened).`);
     return true;
   }
+  // Better is not a failure: with several sessions editing big files at once, a red
+  // CI for every removed line would only add merge conflicts on the baseline.
+  // Cleanup PRs tighten it, and `--against` keeps it from ever loosening.
   report(
-    `✗ ${measure}: better than the baseline. Tighten it: pnpm quality:update`,
+    `ℹ ${measure}: better than the baseline; \`pnpm quality:update\` tightens it.`,
     better
   );
-  return better.length === 0;
+  return true;
 }
 
 /** The committed baseline against the one on `ref`: it may never be looser. */
