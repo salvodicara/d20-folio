@@ -2978,6 +2978,38 @@
   height: 8px;
   border-radius: var(--r-pill);
 }
+/* in a fight the movement slot is a button: tap it to spend movement (#1612) */
+.fui .f-turn-move {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: underline dotted;
+  text-underline-offset: 4px;
+}
+.fui .f-turn-move:hover {
+  color: var(--strong);
+  text-decoration-style: solid;
+}
+/* «Movimento»: what is left, large, above the step buttons */
+.fui .f-move-left {
+  margin: 0 0 12px;
+  font-size: var(--fs-xl);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--strong);
+}
+.fui .f-move-left + .f-acts {
+  margin-bottom: 24px;
+}
+.fui .f-move-left ~ .f-quiet {
+  margin-top: 8px;
+}
 /* a spent resource: hollow, its name struck through */
 .fui .f-turn-slots :is([data-spent], [data-blocked]) {
   color: var(--muted);
@@ -9343,6 +9375,18 @@
 .fui .f-bcrop:active {
   cursor: grabbing;
 }
+/* a portrait's square frame: as wide as a phone allows, never taller than a laptop's */
+.fui .f-bcrop.f-bcrop-square {
+  aspect-ratio: 1;
+  width: min(100%, 320px);
+  margin-inline: auto;
+}
+/* a monster's portrait in its form: the square beside its actions */
+.fui .f-mon-art {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
 .fui .f-bcrop-row {
   display: flex;
   align-items: center;
@@ -9382,4 +9426,150 @@
   display: grid;
   justify-items: center;
   gap: 4px;
+}
+/* the portrait's cropper (Discord's avatar cropper): a square frame, capped so «Salva»
+   stays in view on a phone, with the medal's round window over it; outside the circle
+   the photo dims, so the player sees exactly what the medal will show */
+.fui .f-bcrop[data-shape="square"] {
+  aspect-ratio: 1;
+  width: min(100%, 360px, 44dvh);
+  margin-inline: auto;
+}
+.fui .f-bcrop[data-shape="square"]::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border: 2px solid var(--gold-line);
+  border-radius: 50%;
+  box-shadow: 0 0 0 100vmax var(--scrim);
+  pointer-events: none;
+}
+.fui .f-bcrop:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+/* the zoom row stands clear of the frame; a square's hint and row line up with it */
+.fui .f-bcrop + .f-bcrop-row {
+  margin-top: 12px;
+}
+.fui .f-bcrop-hint[data-shape="square"],
+.fui .f-bcrop[data-shape="square"] + .f-bcrop-row {
+  width: min(100%, 360px, 44dvh);
+  margin-inline: auto;
+}
+.fui .f-bcrop-hint[data-shape="square"] {
+  text-align: center;
+}
+/* Discord's slider: a small and a big mark at its ends */
+.fui .f-bcrop-range {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+}
+.fui .f-bcrop-range > input {
+  flex: 1;
+  min-width: 0;
+}
+/* the medal preview draws the crop as the ring does: the photo placed inside a clip */
+.fui .f-bcrop-preview[data-shape="medal"] {
+  position: relative;
+  background: var(--bg);
+}
+.fui .f-bcrop-preview[data-shape="medal"] > img {
+  position: absolute;
+}
+.fui .f-bcrop-preview[data-size="lg"] {
+  width: 128px;
+  height: 128px;
+}
+/* the sheet's medal, the owner's way into the portrait (D&D Beyond's portrait edit):
+   the ring is the button. The badge sits in the corner outside the ring; it invites a
+   first portrait, then shows only on hover or focus, and turns while a save runs. */
+.fui .f-char-portrait {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.fui .f-char-portrait:disabled {
+  cursor: progress;
+}
+.fui .f-char-portrait:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+.fui .f-char-portrait-badge {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--gold-line);
+  border-radius: 50%;
+  background: var(--panel);
+  color: var(--gold);
+  box-shadow: 0 1px 3px var(--shade);
+}
+.fui .f-char-portrait[data-has] .f-char-portrait-badge {
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.fui .f-char-portrait[data-has]:focus-visible .f-char-portrait-badge,
+.fui .f-char-portrait[aria-busy] .f-char-portrait-badge {
+  opacity: 1;
+}
+@media (hover: hover) {
+  .fui .f-char-portrait[data-has]:hover .f-char-portrait-badge {
+    opacity: 1;
+  }
+  .fui .f-char-portrait:hover .f-char-portrait-badge {
+    border-color: var(--gold);
+    color: var(--gold-hi);
+  }
+}
+.fui .f-char-portrait[aria-busy] .f-char-portrait-badge > .f-ic {
+  display: none;
+}
+.fui .f-char-portrait[aria-busy] .f-char-portrait-badge::after {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: f-btn-spin 0.8s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fui .f-char-portrait[aria-busy] .f-char-portrait-badge::after {
+    animation: none;
+    opacity: 0.6;
+  }
+}
+/* the portrait's pane: the medal as the sheet shows it, then its choices; a narrow
+   pane on a laptop, as its content is */
+.fui .f-portrait-pane {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+}
+.fui .f-portrait-acts {
+  display: grid;
+  width: 100%;
+  gap: 8px;
+}
+@media (min-width: 641px) {
+  .fui dialog.f-dlg:has(.f-portrait-pane) {
+    width: min(400px, calc(100vw - 32px));
+  }
+}
+.fui .f-portrait-ask {
+  text-wrap: pretty;
 }

@@ -1,0 +1,951 @@
+{
+  "src/components/shared/folio-icons.tsx": {
+    "exports FolioTentIcon": [
+      1
+    ]
+  },
+  "src/components/ui/dialog.tsx": {
+    "exports DialogClose": [
+      1
+    ],
+    "exports DialogTrigger": [
+      1
+    ]
+  },
+  "src/components/ui/index.ts": {
+    "exports BrandMark": [
+      1
+    ],
+    "exports D20Mark": [
+      1
+    ],
+    "exports DialogClose": [
+      1
+    ],
+    "exports DialogTrigger": [
+      1
+    ],
+    "exports PopoverAnchor": [
+      1
+    ],
+    "exports PopoverClose": [
+      1
+    ],
+    "exports Spinner": [
+      1
+    ],
+    "types BadgeProps": [
+      1
+    ],
+    "types BadgeSize": [
+      1
+    ],
+    "types BadgeVariant": [
+      1
+    ],
+    "types BrandMarkProps": [
+      1
+    ],
+    "types BrandMarkSize": [
+      1
+    ],
+    "types BrandMarkVariant": [
+      1
+    ],
+    "types ButtonProps": [
+      1
+    ],
+    "types CheckboxProps": [
+      1
+    ],
+    "types D20MarkProps": [
+      1
+    ],
+    "types DialogContentProps": [
+      1
+    ],
+    "types DialogSize": [
+      1
+    ],
+    "types FieldProps": [
+      1
+    ],
+    "types FocusMarkProps": [
+      1
+    ],
+    "types IconProps": [
+      1
+    ],
+    "types IconSize": [
+      1
+    ],
+    "types InputProps": [
+      1
+    ],
+    "types MarkProps": [
+      1
+    ],
+    "types NumberStepperProps": [
+      1
+    ],
+    "types PopoverContentProps": [
+      1
+    ],
+    "types RadioGroupItemProps": [
+      1
+    ],
+    "types RadioGroupProps": [
+      1
+    ],
+    "types RunicEmptyStateProps": [
+      1
+    ],
+    "types SearchInputProps": [
+      1
+    ],
+    "types SegmentedOption": [
+      1
+    ],
+    "types SegmentedProps": [
+      1
+    ],
+    "types SpinnerProps": [
+      1
+    ],
+    "types SpinnerSize": [
+      1
+    ],
+    "types SwitchProps": [
+      1
+    ],
+    "types TextareaProps": [
+      1
+    ],
+    "types TooltipProps": [
+      1
+    ]
+  },
+  "src/data/conjured-items.ts": {
+    "files src/data/conjured-items.ts": [
+      1
+    ]
+  },
+  "src/domains/chronicle/chronicle-editor.ts": {
+    "types Chapter": [
+      1
+    ]
+  },
+  "src/domains/combat/custom-monsters.ts": {
+    "exports customMonsterToInput": [
+      1
+    ]
+  },
+  "src/domains/combat/monster-uses-view.ts": {
+    "exports restoreMonsterUse": [
+      1
+    ],
+    "exports rollMonsterRecharge": [
+      1
+    ],
+    "exports spendMonsterUse": [
+      1
+    ]
+  },
+  "src/domains/play/rest-model.ts": {
+    "types RestReceipt": [
+      1
+    ]
+  },
+  "src/domains/play/ui/PlayFamiliarPicker.tsx": {
+    "duplicates PlayFamiliarPicker = default": [
+      1
+    ]
+  },
+  "src/features/campaigns/combat-lifecycle-io.ts": {
+    "exports addRosterToFight": [
+      1
+    ]
+  },
+  "src/features/campaigns/encounter-edit-log.ts": {
+    "exports sendFailed": [
+      1
+    ]
+  },
+  "src/features/campaigns/item-overlays-io.ts": {
+    "exports subscribeItemReveals": [
+      1
+    ]
+  },
+  "src/features/character/center/tabs/SpellsTab.tsx": {
+    "types SrdSpellData": [
+      1
+    ]
+  },
+  "src/features/character/center/tabs/combat-card-helpers.ts": {
+    "types BlockedReason": [
+      1
+    ],
+    "types CombatCtaState": [
+      1
+    ]
+  },
+  "src/features/character/center/useItemResourceCommands.ts": {
+    "exports createItemResourceBoundaryCycle": [
+      1
+    ]
+  },
+  "src/features/compendium/picker/index.ts": {
+    "exports CompendiumResultList": [
+      1
+    ],
+    "exports useCompendiumPicker": [
+      1
+    ],
+    "types CompendiumPickerApi": [
+      1
+    ],
+    "types FilterGroup": [
+      1
+    ],
+    "types PickerDetailView": [
+      1
+    ],
+    "types PickerMode": [
+      1
+    ],
+    "types PickerRowView": [
+      1
+    ],
+    "types RowState": [
+      1
+    ]
+  },
+  "src/lib/activities/index.ts": {
+    "types DamageTypeFacet": [
+      1
+    ],
+    "types RiderNote": [
+      1
+    ],
+    "types SwallowedFacts": [
+      1
+    ]
+  },
+  "src/lib/auth.ts": {
+    "exports emailLinkSignIn": [
+      1
+    ]
+  },
+  "src/lib/combat-effects.ts": {
+    "exports activeIncomingAttackModeAdjustments": [
+      1
+    ]
+  },
+  "src/lib/combat-outcomes.ts": {
+    "types CombatAttackResult": [
+      1
+    ],
+    "types CombatOutcomeFact": [
+      1
+    ]
+  },
+  "src/lib/combat-state-io.ts": {
+    "types CombatStateParseResult": [
+      1
+    ]
+  },
+  "src/lib/compute.ts": {
+    "exports deathSaveOutcome": [
+      1
+    ]
+  },
+  "src/lib/condition.ts": {
+    "types ConditionInstance": [
+      1
+    ],
+    "types ConditionProvenance": [
+      1
+    ],
+    "types DeterministicConditionEffect": [
+      1
+    ],
+    "types EffectiveCondition": [
+      1
+    ],
+    "types IndependentConditionRequirement": [
+      1
+    ],
+    "types ProjectedConditionEffect": [
+      1
+    ],
+    "types ProjectedConditionRequirement": [
+      1
+    ],
+    "types SourceBoundConditionRequirement": [
+      1
+    ]
+  },
+  "src/lib/creation/draft.ts": {
+    "exports CREATION_STEPS": [
+      1
+    ]
+  },
+  "src/lib/d20-test.ts": {
+    "types D20AttackOutcome": [
+      1
+    ],
+    "types D20DeathSaveOutcome": [
+      1
+    ],
+    "types D20EnteredModifier": [
+      1
+    ],
+    "types D20EnteredModifierRule": [
+      1
+    ],
+    "types D20FaceFloorRule": [
+      1
+    ],
+    "types D20Modifier": [
+      1
+    ],
+    "types D20OrdinaryOutcome": [
+      1
+    ],
+    "types D20Outcome": [
+      1
+    ],
+    "types D20OutcomeBasis": [
+      1
+    ],
+    "types D20OutcomeId": [
+      1
+    ],
+    "types D20OutcomeStatus": [
+      1
+    ],
+    "types D20ReplacementRule": [
+      1
+    ],
+    "types D20ResolutionFact": [
+      1
+    ],
+    "types D20RollMode": [
+      1
+    ],
+    "types D20RollRules": [
+      1
+    ],
+    "types D20SubstitutionObservation": [
+      1
+    ],
+    "types D20SubstitutionRule": [
+      1
+    ],
+    "types D20TableOverride": [
+      1
+    ],
+    "types D20TargetNumber": [
+      1
+    ],
+    "types D20TestKind": [
+      1
+    ],
+    "types D20TotalFloorRule": [
+      1
+    ],
+    "types ResolvedD20EnteredModifier": [
+      1
+    ],
+    "types ResolvedD20EnteredModifierRule": [
+      1
+    ],
+    "types ResolvedD20FaceFloorRule": [
+      1
+    ],
+    "types ResolvedD20Modifier": [
+      1
+    ],
+    "types ResolvedD20ReplacementRule": [
+      1
+    ],
+    "types ResolvedD20SubstitutionRule": [
+      1
+    ],
+    "types ResolvedD20TotalFloorRule": [
+      1
+    ]
+  },
+  "src/lib/damage.ts": {
+    "types DamageAllocationObservation": [
+      1
+    ],
+    "types DamageAllocationRequirement": [
+      1
+    ],
+    "types DamageDefenseSelector": [
+      1
+    ],
+    "types DamageDelivery": [
+      1
+    ],
+    "types DamagePart": [
+      1
+    ],
+    "types DamagePartResolution": [
+      1
+    ],
+    "types DamageRuleApplication": [
+      1
+    ],
+    "types DamageTrait": [
+      1
+    ],
+    "types DamageType": [
+      1
+    ]
+  },
+  "src/lib/dice-formula.ts": {
+    "types DiceAcceptanceRule": [
+      1
+    ],
+    "types DiceAggregateObservation": [
+      1
+    ],
+    "types DiceAggregateRequirement": [
+      1
+    ],
+    "types DiceFormulaTerm": [
+      1
+    ],
+    "types DiceIntegerRequirement": [
+      1
+    ],
+    "types DiceReplacement": [
+      1
+    ],
+    "types DiceReplacementRule": [
+      1
+    ],
+    "types DiceRequiredReroll": [
+      1
+    ],
+    "types DiceTrailObservation": [
+      1
+    ],
+    "types DiceTrailRequirement": [
+      1
+    ],
+    "types DiceTrailStep": [
+      1
+    ],
+    "types DieSides": [
+      1
+    ],
+    "types ResolvedDiceAggregate": [
+      1
+    ],
+    "types ResolvedDiceInteger": [
+      1
+    ]
+  },
+  "src/lib/feat-feat-choices.ts": {
+    "exports listAvailableForFeatSlot": [
+      1
+    ]
+  },
+  "src/lib/firestore.ts": {
+    "exports resetParentWriteForTests": [
+      1
+    ]
+  },
+  "src/lib/grants.ts": {
+    "types EffectBoundAmount": [
+      1
+    ],
+    "types WhileActiveAfterEffect": [
+      1
+    ]
+  },
+  "src/lib/mechanic-occurrence-schema.ts": {
+    "types ProgramStepOccurrenceOriginSchemaShape": [
+      1
+    ]
+  },
+  "src/lib/mechanics-execution.ts": {
+    "exports isAuthenticMechanicsEventEmission": [
+      1
+    ]
+  },
+  "src/lib/mechanics-program-authoring.ts": {
+    "types MechanicsAmountSpec": [
+      1
+    ],
+    "types MechanicsEntitySelector": [
+      1
+    ],
+    "types MechanicsInput": [
+      1
+    ],
+    "types MechanicsItemSelector": [
+      1
+    ],
+    "types MechanicsLifetimeSpec": [
+      1
+    ],
+    "types MechanicsPhaseTrigger": [
+      1
+    ],
+    "types MechanicsPredicate": [
+      1
+    ],
+    "types MechanicsProgramPhase": [
+      1
+    ],
+    "types MechanicsProgramRegister": [
+      1
+    ],
+    "types MechanicsRole": [
+      1
+    ],
+    "types MechanicsStep": [
+      1
+    ]
+  },
+  "src/lib/mechanics-program.ts": {
+    "types ManualInstruction": [
+      1
+    ],
+    "types MechanicsAnswer": [
+      1
+    ],
+    "types MechanicsAnswers": [
+      1
+    ],
+    "types MechanicsD20Requirement": [
+      1
+    ],
+    "types MechanicsDiceRequirement": [
+      1
+    ],
+    "types MechanicsIntent": [
+      1
+    ],
+    "types MechanicsRequirement": [
+      1
+    ],
+    "types MechanicsRequirementActivation": [
+      1
+    ],
+    "types MechanicsRequirementsRejection": [
+      1
+    ],
+    "types MechanicsReviewRejection": [
+      1
+    ],
+    "types MechanicsRoles": [
+      1
+    ],
+    "types MechanicsTriggerEvidence": [
+      1
+    ],
+    "types ResolvedMechanicsAnswer": [
+      1
+    ],
+    "types ReviewedMechanicsPayment": [
+      1
+    ]
+  },
+  "src/lib/on-cast-effects.ts": {
+    "exports applyOnCastSlotRegain": [
+      1
+    ],
+    "exports applyOnCastTrackerRefills": [
+      1
+    ],
+    "exports resolveOnCastSurgeReminder": [
+      1
+    ]
+  },
+  "src/lib/parent-write-modules.ts": {
+    "exports resetParentWriteForTests": [
+      1
+    ]
+  },
+  "src/lib/play/aura-of-protection.ts": {
+    "exports partyAuraSource": [
+      1
+    ]
+  },
+  "src/lib/play/campaign-clock.ts": {
+    "types ClockRead": [
+      1
+    ],
+    "types ProjectedCampaignClock": [
+      1
+    ]
+  },
+  "src/lib/play/clock.ts": {
+    "duplicates DAY = MAX_CLOCK_STEP": [
+      1
+    ]
+  },
+  "src/lib/play/encounter.ts": {
+    "exports endEncounter": [
+      1
+    ],
+    "exports pcEncounter": [
+      1
+    ],
+    "exports pcEncounterCampaignId": [
+      1
+    ],
+    "exports setMonsterHeroicInspiration": [
+      1
+    ]
+  },
+  "src/lib/resources.ts": {
+    "types CountResourceCell": [
+      1
+    ],
+    "types CurrencyDenomination": [
+      1
+    ],
+    "types ResourceCapacity": [
+      1
+    ],
+    "types ResourceCapacityBase": [
+      1
+    ],
+    "types ResourceCapacitySpec": [
+      1
+    ],
+    "types ResourceDie": [
+      1
+    ],
+    "types ResourceInitialSpec": [
+      1
+    ],
+    "types ResourceInitializationObservations": [
+      1
+    ],
+    "types ResourceItemSelector": [
+      1
+    ],
+    "types ResourceOwnerRole": [
+      1
+    ],
+    "types ResourceRecoveryAmount": [
+      1
+    ],
+    "types ResourceRecoverySpec": [
+      1
+    ],
+    "types ResourceTransitionFacts": [
+      1
+    ],
+    "types RolledResourceCell": [
+      1
+    ]
+  },
+  "src/lib/session-log/index.ts": {
+    "exports INFERRED_FIGHT_MIN_BLOWS": [
+      1
+    ],
+    "exports chronicleToPlayEvent": [
+      1
+    ],
+    "exports stableJson": [
+      1
+    ],
+    "types InferFightsOptions": [
+      1
+    ],
+    "types MirrorDraft": [
+      1
+    ],
+    "types ReportRound": [
+      1
+    ],
+    "types RollProvenance": [
+      1
+    ],
+    "types SessionAuthority": [
+      1
+    ]
+  },
+  "src/lib/status.ts": {
+    "exports startingStatusLifetime": [
+      1
+    ],
+    "exports statusEndsOn": [
+      1
+    ],
+    "types StatusTurnPhase": [
+      1
+    ]
+  },
+  "src/lib/views/creation-view.ts": {
+    "exports classOptions": [
+      1
+    ]
+  },
+  "src/lib/views/spells-view.ts": {
+    "exports grantSourceNames": [
+      1
+    ]
+  },
+  "src/lib/views/tracker-view.ts": {
+    "types ConversionOptionVM": [
+      1
+    ]
+  },
+  "src/lib/vitals.ts": {
+    "types CreatureDamageInput": [
+      1
+    ],
+    "types CreatureHealingInput": [
+      1
+    ],
+    "types CreatureMaximumSyncInput": [
+      1
+    ],
+    "types CreatureRevivalInput": [
+      1
+    ],
+    "types CreatureZeroHitPointsInput": [
+      1
+    ],
+    "types DeathSaveOutcome": [
+      1
+    ],
+    "types ObjectHitPointInput": [
+      1
+    ],
+    "types TemporaryHitPoints": [
+      1
+    ],
+    "types TemporaryHitPointsClear": [
+      1
+    ],
+    "types TemporaryHitPointsGrant": [
+      1
+    ],
+    "types VitalsRejection": [
+      1
+    ],
+    "types ZeroHitPointsPolicy": [
+      1
+    ],
+    "types ZeroHitPointsState": [
+      1
+    ]
+  },
+  "src/platform/pack-firebase.ts": {
+    "exports readPackFile": [
+      1
+    ],
+    "exports runtimePackCore": [
+      1
+    ]
+  },
+  "src/types/combat-chronicle.ts": {
+    "types CombatChronicleEventKind": [
+      1
+    ]
+  },
+  "src/types/combat-state.ts": {
+    "types PersistedSession": [
+      1
+    ]
+  },
+  "src/types/d20-test.ts": {
+    "types D20EnteredModifier": [
+      1
+    ],
+    "types D20FaceFloorRule": [
+      1
+    ],
+    "types D20Modifier": [
+      1
+    ],
+    "types D20ReplacementRule": [
+      1
+    ],
+    "types D20SubstitutionObservation": [
+      1
+    ],
+    "types D20SubstitutionRule": [
+      1
+    ],
+    "types D20TestKind": [
+      1
+    ],
+    "types D20TotalFloorRule": [
+      1
+    ]
+  },
+  "src/types/damage.ts": {
+    "types DamageDelivery": [
+      1
+    ],
+    "types DamagePartResolution": [
+      1
+    ],
+    "types DamageTrait": [
+      1
+    ]
+  },
+  "src/types/dice-formula.ts": {
+    "types DiceAcceptanceRule": [
+      1
+    ],
+    "types DiceAggregateObservation": [
+      1
+    ],
+    "types DiceAggregateRequirement": [
+      1
+    ],
+    "types DiceFormulaTerm": [
+      1
+    ],
+    "types DiceIntegerRequirement": [
+      1
+    ],
+    "types DiceReplacementRule": [
+      1
+    ],
+    "types DiceRequiredReroll": [
+      1
+    ],
+    "types DiceTrailRequirement": [
+      1
+    ],
+    "types ResolvedDiceAggregate": [
+      1
+    ],
+    "types ResolvedDiceInteger": [
+      1
+    ]
+  },
+  "src/types/mechanic-occurrence.ts": {
+    "types OccurrenceId": [
+      1
+    ]
+  },
+  "src/types/mechanics-authority-ref.ts": {
+    "types CatalogueKind": [
+      1
+    ]
+  },
+  "src/types/mechanics-command.ts": {
+    "types PhaseExecutionReceipt": [
+      1
+    ]
+  },
+  "src/types/mechanics-execution.ts": {
+    "types AppliedMechanicsOperation": [
+      1
+    ]
+  },
+  "src/types/mechanics-operation.ts": {
+    "types ExhaustionTransition": [
+      1
+    ]
+  },
+  "src/types/mechanics-program-authoring.ts": {
+    "types MechanicsItemSelector": [
+      1
+    ],
+    "types MechanicsProgramRegister": [
+      1
+    ]
+  },
+  "src/types/mechanics-program.ts": {
+    "types MechanicsTriggerEvidence": [
+      1
+    ]
+  },
+  "src/types/mechanics-reference.ts": {
+    "types SelfEntityRef": [
+      1
+    ]
+  },
+  "src/types/resource.ts": {
+    "types ResourceCapacitySpec": [
+      1
+    ],
+    "types ResourceInitialSpec": [
+      1
+    ],
+    "types ResourceItemSelector": [
+      1
+    ],
+    "types ResourceRecoveryAmount": [
+      1
+    ],
+    "types ResourceRecoverySpec": [
+      1
+    ],
+    "types RolledResourceCell": [
+      1
+    ]
+  },
+  "src/types/turn-economy.ts": {
+    "types TurnActionKind": [
+      1
+    ]
+  },
+  "src/types/vitals.ts": {
+    "types CreatureDamageInput": [
+      1
+    ],
+    "types CreatureHealingInput": [
+      1
+    ],
+    "types CreatureMaximumSyncInput": [
+      1
+    ],
+    "types CreatureRevivalInput": [
+      1
+    ],
+    "types CreatureZeroHitPointsInput": [
+      1
+    ],
+    "types DeathSaveOutcome": [
+      1
+    ],
+    "types ObjectHitPointInput": [
+      1
+    ],
+    "types TemporaryHitPoints": [
+      1
+    ],
+    "types TemporaryHitPointsClear": [
+      1
+    ],
+    "types TemporaryHitPointsGrant": [
+      1
+    ],
+    "types ZeroHitPointsPolicy": [
+      1
+    ]
+  },
+  "src/ui/index.ts": {
+    "exports PanelHeader": [
+      1
+    ],
+    "exports artUrl": [
+      1
+    ],
+    "types PanelColor": [
+      1
+    ],
+    "types ShellAction": [
+      1
+    ],
+    "types ShellLink": [
+      1
+    ]
+  }
+}

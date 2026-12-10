@@ -93,11 +93,8 @@ import {
   useHitReactionOfferStore,
   type HitReactionSettle,
 } from "@/features/character/hit-reaction-offer-store";
-import {
-  useCombatStore,
-  type EconomySlot,
-  type SelectedAction,
-} from "@/stores/combatStore";
+import { useCombatStore } from "@/stores/combatStore";
+import type { EconomySlot, SelectedAction } from "@/types/selected-action";
 import {
   restoreCurrentTurn,
   snapshotTurnEconomy,
