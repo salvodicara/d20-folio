@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Merge app PRs onto main, one after the other, the way main's ruleset requires: the
-# branch up to date with main and the 8 CI checks green on that exact head. (A merge
+# branch up to date with main and the 5 CI checks green on that exact head. (A merge
 # queue would do this for us, but GitHub offers it only on organization-owned repos.)
 #
 # For each PR:
@@ -27,12 +27,7 @@ REQUIRED=(
   "unit (SRD-only, shard 1/2)"
   "unit (SRD-only, shard 2/2)"
   "build + budget"
-  "build + budget (composed)"
-  "rules (emulator)"
   "design rules (Linux)"
-  "functions"
-  "partition guards (composed)"
-  "e2e smoke"
 )
 
 say() { printf '%s\n' "$*" >&2; }

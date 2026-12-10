@@ -97,6 +97,23 @@ merge-pr +prs:
 pr-create *args:
     bash scripts/pr-text.sh create "$@"
 
+# Verify (the composed e2e matrix) takes about 8 runners, so a branch gets one only when it
+# touches what e2e can see: src/, tests/e2e/, a Playwright config or the pack
+# (scripts/ci/change-scope.ts). Verify on main always runs on its own.
+# Dispatch Verify on this branch, only when the e2e suite can see the change.
+verify-branch:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    branch="$(git branch --show-current)"
+    git fetch --quiet origin main
+    scope="$(git diff --name-only "$(git merge-base origin/main HEAD)" HEAD | node scripts/ci/change-scope.ts)"
+    if grep -qx "needs_branch_verify=true" <<<"$scope"; then
+      gh workflow run verify.yml --ref "$branch"
+      echo "Verify dispatched on $branch."
+    else
+      echo "No branch Verify: $branch touches nothing the e2e suite sees. Verify on main checks it after the merge."
+    fi
+
 [positional-arguments]
 pr-edit pr *args:
     bash scripts/pr-text.sh edit "$@"
@@ -118,7 +135,7 @@ pack-fresh:
 
 # The bundle budget on the COMPOSED build, the one `deploy.yml` ships. CI's `build +
 # budget` job builds SRD-only, so the private pack's growth (its EN text rides the
-# eager closure) is measured here, in CI's `build + budget (composed)` PR job, in
+# eager closure) is measured here, in the composed steps of CI's `build + budget` job, in
 # Verify's `conformance + budget (composed)` job and at deploy time. Needs `content-pack` linked to the pack's origin/main.
 budget-pack: pack-fresh
     @test -e content-pack/index.ts || { echo "✗ content-pack is not linked: link the pack (its origin/main) first."; exit 1; }

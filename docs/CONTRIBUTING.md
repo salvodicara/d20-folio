@@ -43,12 +43,12 @@ let checks slow development or deployment**. The repo is public, so GitHub Actio
 free — the heavy lanes run REMOTELY on every merge, off the local critical path. Every check still
 runs MANDATORILY before code reaches a USER, each in exactly ONE lane, never twice on one path.
 
-| Lane                       | What it runs                                                                                                                                                                                                                                                 | Cost               | Where                                      |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------ | ------------------------------------------ |
-| **pre-commit**             | doc-guard + `lint-staged` (format)                                                                                                                                                                                                                           | ~5 s               | `.githooks/pre-commit`                     |
-| **per PR — CI** (`ci.yml`) | the SRD-only gate: Functions lint + test + build ∥ typecheck + lint ∥ unit ∥ build + budget ∥ rules (emulator) as **parallel jobs**, every PR + every push to `main`; plus `build + budget (composed)` on PRs (app + the pack's main, the bundle that ships) | ~4 min wall, free  | `.github/workflows/ci.yml`                 |
-| **per merge — Verify**     | the COMPOSED verdict: pack unit suite + the **full Playwright e2e matrix sharded 8×** across parallel runners + the offline proof, every push to `main`                                                                                                      | ~10 min wall, free | `.github/workflows/verify.yml`             |
-| **deploy** (owner-fired)   | **PROMOTES a verified SHA** in Actions: green CI + Verify → build/budget → Firestore export → Functions → Hosting/rules → health gates                                                                                                                       | ~10–15 min         | `deploy.yml` (`just deploy` dispatches it) |
+| Lane                       | What it runs                                                                                                                                                                                                                                                                                                                                                      | Cost               | Where                                      |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ | ------------------------------------------ |
+| **pre-commit**             | doc-guard + `lint-staged` (format)                                                                                                                                                                                                                                                                                                                                | ~5 s               | `.githooks/pre-commit`                     |
+| **per PR — CI** (`ci.yml`) | the SRD-only gate in 5 jobs: typecheck + lint (with Functions and the quality ratchet) ∥ unit ×2 ∥ build + budget (SRD-only build, rules emulator, then the composed build, budget, partition guards and dead-code ratchet) ∥ design rules (with the e2e smoke). A docs-only PR skips what cannot read docs; unit, formatting and the partition guards always run | ~10 min wall, free | `.github/workflows/ci.yml`                 |
+| **per merge — Verify**     | the COMPOSED verdict: pack unit suite + the **full Playwright e2e matrix sharded 8×** across parallel runners + the offline proof, every push to `main`                                                                                                                                                                                                           | ~10 min wall, free | `.github/workflows/verify.yml`             |
+| **deploy** (owner-fired)   | **PROMOTES a verified SHA** in Actions: green CI + Verify → build/budget → Firestore export → Functions → Hosting/rules → health gates                                                                                                                                                                                                                            | ~10–15 min         | `deploy.yml` (`just deploy` dispatches it) |
 
 > **Why `workers: 1` in CI, not 2.** A 2nd Playwright worker was measured and REJECTED: on the
 > 2-vCPU `ubuntu-latest` runner one worker already saturates the cores (a full-page Chromium render
@@ -101,6 +101,13 @@ double-running (golden rule 14). It refuses to promote a composition Verify neve
 **pack-only merge** changes what deploys without moving the public SHA, so after one, re-verify —
 `gh workflow run verify.yml --ref main` (also the fix when a run was superseded/cancelled by a
 newer merge).
+
+**A branch Verify only when it can find something** (coordinator, 2026-12-10). Each dispatched
+Verify takes about 8 runners and makes every other PR wait. Dispatch one on a PR branch with
+`just verify-branch`, which runs it only when the branch touches `src/`, `tests/e2e/`, a
+Playwright config or the pack (`scripts/ci/change-scope.ts`) and says why otherwise. Verify on
+`main` always runs. `merge-pr.sh` never requires a branch Verify; it only waits for one that is
+running on the head.
 
 **The two remote workflows are the two compositions.** `ci.yml` verifies what the public tree IS
 (SRD-only — no secrets, no pack; its independent Functions job runs `npm ci`, lint, test, and build;
@@ -539,7 +546,7 @@ OUT of the plain unit suite (which never boots an emulator).
 - **`pnpm test:rules`** runs the full `/campaigns` matrix against the Firestore emulator on a
   `demo-` project (emulator-only — no real Firebase, no cost). Run it whenever you touch the
   rules.
-- **CI's `rules (emulator)` job is the gate**: it runs the suite on every PR and every push to
+- **CI's `build + budget` job is the gate** (its "Rules tests (emulator)" step): it runs the suite on every PR and every push to
   `main`; `deploy.yml` ships the rules files themselves.
 
 **Requires a JDK** (the Firestore emulator is a JVM process) plus the Firebase CLI. The JDK is
@@ -573,7 +580,7 @@ pnpm test:rules
   canonical census entry (`tests/e2e/surface-census/index.ts` or an owned fragment) plus the
   temporary `surfaces.ts` runtime adapter. The route-coverage guard
   fails CI otherwise. See "I'm adding a new page / form / wizard step / modal" above.
-- **Rules change → emulator tests.** CI's `rules (emulator)` job runs `pnpm test:rules` on
+- **Rules change → emulator tests.** CI's `build + budget` job runs `pnpm test:rules` on
   every PR; run it locally when you touch the rules. See "Firestore security rules".
 
 ---
