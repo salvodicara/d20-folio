@@ -159,7 +159,7 @@
       "computedSlots": "Calcolato: {{value}}",
       "slotsSaved": "Slot incantesimo aggiornati",
       "rollRecorded": "{{name}}: tiro {{slot}} = {{value}}",
-      "rollsHelp": "Scrivi ogni tiro fatto al tavolo, uno per uso rimasto. Usane uno quando un tratto sostituisce un tiro con quello."
+      "rollsHelp": "Un tiro per uso rimasto"
     },
     "unprepared": "non preparato",
     "spells": {

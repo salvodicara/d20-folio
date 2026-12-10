@@ -159,7 +159,7 @@
       "computedSlots": "Computed: {{value}}",
       "slotsSaved": "Spell slots updated",
       "rollRecorded": "{{name}}: roll {{slot}} is {{value}}",
-      "rollsHelp": "Type each roll you made at the table, one per use left. Use one when a feature replaces a roll with it."
+      "rollsHelp": "One roll per use left"
     },
     "unprepared": "not prepared",
     "spells": {
