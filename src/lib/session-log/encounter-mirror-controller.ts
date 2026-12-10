@@ -19,6 +19,13 @@ export function createEncounterMirror(deps: {
   /** A player's device: the fight's markers only (start, rounds, end), each sent after
    *  the one before has landed, so a device joining mid-fight writes them in order. */
   markersOnly?: boolean;
+  /** Called with the fight and the session's lines on every change, after the
+   *  mirror's own writes: the DM's screen applies the players' logged hits there. */
+  onSnapshot?: (
+    encounter: EncounterState | null,
+    entries: readonly SessionEntry[],
+    logged: ReadonlySet<string>
+  ) => void;
 }): { update(encounter: EncounterState | null): void; stop(): void } {
   const now = deps.now ?? (() => new Date());
   let encounter: EncounterState | null = null;
@@ -32,6 +39,7 @@ export function createEncounterMirror(deps: {
   let chain: Promise<void> = Promise.resolve();
   const flush = (): void => {
     if (stopped || entries === null || sessionId === null) return;
+    deps.onSnapshot?.(encounter, entries, written);
     const target = sessionId;
     const drafts = mirrorEncounter(encounter, entries, written, {
       markersOnly: deps.markersOnly === true,

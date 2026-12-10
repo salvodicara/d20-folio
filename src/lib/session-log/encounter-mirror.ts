@@ -28,6 +28,8 @@ export function chronicleToPlayEvent(event: CombatChronicleEvent): PlayEvent | n
       : {};
   switch (event.kind) {
     case "hp-damage":
+      // A player's logged hit the DM's screen applied: the player's line tells it.
+      if (event.fromLine !== undefined) return null;
       return {
         kind: "damage",
         amount: event.amount,

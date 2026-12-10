@@ -23,6 +23,7 @@ import type { LocText } from "@/lib/loc-text";
 import type { ChangeableStat } from "@/types/combat-chronicle";
 import type { RestRecovery, SaveResults } from "@/types/combat-log";
 import type { ConcentrationRef } from "@/types/ids";
+import type { DamageInstance } from "@/lib/damage-intake";
 
 /** A creature at the table: `pc-<uid>` or `monster-<n>` (the encounter's ids). */
 export type CombatantId = string;
@@ -65,6 +66,11 @@ export type PlayEvent =
       outcome?: "hit" | "miss" | "critical";
       /** "Who struck?" answered with "no one": the attacker is deliberately unknown. */
       unattributed?: true;
+      /** A player's hit on a monster: each type before its defenses, for the DM's
+       *  screen to apply (#1628). */
+      parts?: DamageInstance[];
+      /** Dealt to knock out, not kill: the DM's screen leaves it to the DM. */
+      knockOut?: true;
     }
   | {
       /** The Hit Point maximum is reduced by `reduction` in total (0 = restored). */

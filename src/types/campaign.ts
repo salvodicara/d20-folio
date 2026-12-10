@@ -312,6 +312,16 @@ export interface EncounterClock {
   turnsBegun: boolean;
 }
 
+/** One player line the DM's screen applied (`EncounterState.playerHits`). */
+export interface PlayerHitMark {
+  /** The session line's id (`pc:<characterId>:<entryId>`). */
+  line: string;
+  /** The fight's beats the hit added (empty when it changed nothing). */
+  beats: string[];
+  /** The player took the line back and its beats were reversed. */
+  retracted?: true;
+}
+
 export interface EncounterState {
   /** Every combatant at the table (PC refs + individual creatures), insertion order. */
   combatants: EncounterCombatant[];
@@ -389,6 +399,14 @@ export interface EncounterState {
    * starting a fight.) Required: every encounter is started through `startEncounter`.
    */
   epoch: number;
+  /**
+   * The players' logged hits on monsters the DM's screen has applied this fight
+   * (#1628): each session line once, with the beats it added (the player's take-back
+   * reverses them). Present, even empty, only on a fight started since the DM's
+   * screen applies them, so a fight running before never replays a hit the DM
+   * already typed by hand. Written by the DM's device inside the fight's transaction.
+   */
+  playerHits?: PlayerHitMark[];
   /** Lifecycle marker (only "active" today; ending the encounter clears the field). */
   status: "active";
   /**

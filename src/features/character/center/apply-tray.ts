@@ -5,7 +5,8 @@
  *    with the action as source; undoable as ONE step with the monsters' lines;
  *  - another PC in the live encounter → the same peer combat write the campaign PC card
  *    uses, then an `effect-given` log line (its own undo reverts the write);
- *  - a monster → only the `effect-given` log line (players cannot write monster HP).
+ *  - a monster → only the `effect-given` log line (players cannot write monster HP;
+ *    the DM's screen applies it, `player-hit-apply`).
  * An attack's shared result goes onto the use's own log line, and the turn keeps one
  * outcome receipt per target.
  */
@@ -346,7 +347,7 @@ export function applyTray(
           );
         const receiptIds = useCombatStore.getState().recordOutcomes(receipts);
         reversals.push(() => useCombatStore.getState().withdrawOutcomes(receiptIds));
-        for (const { target, amount, conditions, outcome, knockOut } of local) {
+        for (const { target, amount, conditions, outcome, knockOut, parts } of local) {
           if (target.kind === "self") {
             if (effect && amount > 0)
               applySelf(effect, amount, source, reversals, plan.onZeroHp);
@@ -377,6 +378,9 @@ export function applyTray(
               ...(outcome && effect === "damage" ? { outcome } : {}),
               // «Non letale»: the DM's apply leaves it at 1 HP if it would drop to 0.
               ...(knockOut && effect === "damage" ? { knockOut } : {}),
+              // Each type before the monster's defenses: the DM's screen applies them
+              // through its stat block (#1628).
+              ...(parts && effect === "damage" ? { parts: [...parts] } : {}),
             });
           for (const conditionId of conditions)
             store.logEvent({
