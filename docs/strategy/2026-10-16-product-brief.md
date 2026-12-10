@@ -5,7 +5,7 @@ Owner decisions of 2026-10-16, taken in the strategy session. This brief replace
 VISION's "per noi, non commerciale"; `PRODUCT.md` is its design-facing summary for the `impeccable`
 skill. `docs/VISION.md` keeps the
 interaction decisions; `docs/GOLDEN_RULES.md` keeps taste and way of working. The evidence (the
-2026-10-16 research and audit) is in git history.
+2026-10-16 research and audit) is in git history, except the market table below.
 
 ## The decisions
 
@@ -38,6 +38,38 @@ Owlbear and other VTTs. D&D Beyond is a reference website with a paywall, Englis
 recap. VTTs roll the dice for you and assume you play online. Recap tools record audio and charge for
 AI. Folio is free, works in your language, keeps your real dice and builds the session report from
 what the group declares.
+
+## Market (checked 2026-10-16)
+
+Facts are dated and some are unverified. Re-check this table before any launch announcement. Since
+2026-12-07 Folio is a personal project for the owner's groups, and a public launch is a later
+maybe.
+
+| Product                  | Price                                                                     | 2024 rules                   | Table / VTT                           | Italian                                                                           | Gap it leaves                                                                       |
+| ------------------------ | ------------------------------------------------------------------------- | ---------------------------- | ------------------------------------- | --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| D&D Beyond               | free 6 slots; Hero ~$2.17/mo, Master ~$4.58/mo; books sold separately [1] | native                       | both; Maps VTT free since 2025-09 [2] | Italian PHB as a reading compendium only; builder, sheet and app English-only [3] | no Italian sheet; mobile has no combat tracker; users ask for manual dice entry [4] |
+| Sigil (WotC 3D VTT)      | shutting down Oct 2026 [5]                                                | —                            | VTT                                   | —                                                                                 | WotC tools do not always last                                                       |
+| Foundry VTT + dnd5e      | one-time licence (price unverified)                                       | partial 2024 automation [6]  | VTT                                   | unverified                                                                        | setup and hosting are hard for beginners [7]                                        |
+| Roll20 (+ Demiplane)     | Plus $5.99, Pro $10.99/mo [8]                                             | 2024 sheet since 2024-09 [9] | VTT                                   | unverified                                                                        | lag on the D&D sheets through Aug 2026 [10]                                         |
+| Owlbear Rodeo            | free + subscription                                                       | system-agnostic              | VTT                                   | unverified                                                                        | sheets only via extensions that embed D&D Beyond (Sheet from Beyond, Owl20) [11]    |
+| Alchemy, Shard           | Shard tiers; Alchemy no WotC content [12][13]                             | third-party / 2024 pack      | VTT                                   | unverified                                                                        | small                                                                               |
+| DiceCloud                | free, open source [14]                                                    | unverified                   | sheet                                 | no                                                                                | hard to learn                                                                       |
+| Fight Club 5e            | paid app; last update 2023-04 [15]                                        | community XML only           | table, offline                        | unverified                                                                        | looks unmaintained                                                                  |
+| Kanka, World Anvil       | free tiers + paid [16][17]                                                | —                            | prep / wiki                           | —                                                                                 | notes are written by hand                                                           |
+| Archivist, SessionKeeper | paid after trial [18][19]                                                 | —                            | recap                                 | —                                                                                 | recap only by recording audio + AI                                                  |
+
+Sources: [1] https://www.dndbeyond.com/en/subscribe · [2] https://www.wargamer.com/dnd/free-vtt-launch ·
+[3] https://www.dndbeyond.com/it/italian-translation ·
+[4] https://www.dndbeyond.com/forums/d-d-beyond-general/d-d-beyond-feedback/d-d-beyond-mobile-app-feedback ·
+[5] https://www.rascal.news/wizards-of-the-coast-shutters-sigil-virtual-tabletop-project-lays-off-30-staff/ ·
+[6] https://foundryvtt.com/packages/dnd5e · [7] https://reddit.rtrace.io/r/FoundryVTT/comments/1e1l4zz/im_the_opposite_of_tech_savvy_will_foundry_work ·
+[8] https://help.roll20.net/hc/en-us/articles/28498571071255-Roll20-Subscriptions ·
+[9] https://blog.roll20.net/posts/dd-2024-character-sheet-and-builder-now-in-beta-on-roll20/ ·
+[10] https://app.roll20.net/forum/permalink/12805448/ · [11] https://extensions.owlbear.rodeo/sheet-from-beyond ·
+[12] https://www.wargamer.com/dnd/alchemy-rpg-kickstarter · [13] https://www.shardtabletop.com/blog/dampd-2024 ·
+[14] https://github.com/ThaumRystra/DiceCloud · [15] https://apps.apple.com/app/id901057473 ·
+[16] https://kanka.io/features · [17] https://kindlepreneur.com/world-anvil/ ·
+[18] https://myarchivist.ai/dnd-session-recap · [19] https://apps.apple.com/ly/app/sessionkeeper/id6737173822.
 
 ## Three strengths to amplify
 
