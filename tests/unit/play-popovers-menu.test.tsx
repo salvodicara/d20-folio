@@ -79,7 +79,7 @@ describe("the popovers", () => {
     );
     render(<PlayConcentration doc={timed} locale="en" />);
     expect(
-      screen.getByRole("button", { name: "Concentration · Detect Magic · 97 rounds" })
+      screen.getByRole("button", { name: "Concentration · Detect Magic · 10 minutes" })
     ).toBeTruthy();
   });
 

@@ -12,6 +12,7 @@ import {
 } from "@/domains/play/concentration-model";
 import { useSheetReadonly } from "@/hooks/useSheetReadonly";
 import type { Locale } from "@/lib/locale";
+import { remainingOf } from "@/lib/views/effect-chips-view";
 import type { CharacterDoc } from "@/types/character";
 import { Button, Chip, Icon, Panel, PanelClose } from "@/ui";
 import { usePopover } from "./use-popover";
@@ -28,6 +29,13 @@ export function PlayConcentration({
   const { open, setOpen, close, ref } = usePopover();
   const model = concentrationModel(doc, locale);
   if (!model.spell) return null;
+  const remaining = remainingOf(model.roundsLeft ?? undefined);
+  const left =
+    remaining === null
+      ? null
+      : "rounds" in remaining
+        ? t("play.effectsRounds", { count: remaining.rounds })
+        : t("equipment.armorTimeMinutes", { count: remaining.minutes });
   return (
     <div className="f-condwrap" ref={ref}>
       <Chip kind="conc" pressed={open} onClick={() => setOpen((o) => !o)}>
@@ -36,10 +44,8 @@ export function PlayConcentration({
         {[
           t("combat.concentration"),
           model.spell.name,
-          // The time it still holds, as the classic chip counts it down (#1633).
-          ...(model.roundsLeft !== null
-            ? [t("play.effectsRounds", { count: model.roundsLeft })]
-            : []),
+          // The time it still holds, read as «Effects» reads it (#1633).
+          ...(left ? [left] : []),
         ].join(" · ")}
       </Chip>
       {open && (
@@ -52,11 +58,7 @@ export function PlayConcentration({
             <div className="f-cond-row">
               <div className="f-cond-main">
                 <span className="f-row-t">{model.spell.name}</span>
-                {model.roundsLeft !== null && (
-                  <span className="f-row-s">
-                    {t("play.effectsRounds", { count: model.roundsLeft })}
-                  </span>
-                )}
+                {left && <span className="f-row-s">{left}</span>}
               </div>
             </div>
             {model.blockedBy && (
