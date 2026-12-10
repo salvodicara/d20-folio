@@ -89,7 +89,8 @@ export default defineConfig({
           // once per worker, not once per file (about 10× faster). Files that mock
           // modules run in `fast-mocks` below.
           isolate: false,
-          setupFiles: ["./src/test/setup.fast.ts"],
+          // A shared graph keeps store state between files: reset it per file.
+          setupFiles: ["./src/test/setup.fast.ts", "./src/test/setup.shared-stores.ts"],
           include: FAST_INCLUDE,
           // DOM-bound `.test.ts` belong to the slow lane (single source of truth).
           // The P3 bundle-budget guard reads `dist/`, which only exists AFTER
