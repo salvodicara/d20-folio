@@ -1,0 +1,604 @@
+/* Restyle prototype: ONE recipe layer, driven only by --x-* tokens that each look sets.
+   Prefix H = html[data-look] (beats the .fui recipes on specificity). CSS-only, no markup change. */
+
+/* ---------- map the app's own tokens onto the look's ---------- */
+html[data-look] .fui,
+html[data-look] .fui .f-sheet {
+  --font-title: var(--x-font-display);
+  --font-label: var(--x-font-ui);
+  --font-text: var(--x-font-ui);
+  --font-num: var(--x-font-num);
+  --bg: var(--x-bg);
+  --bar: var(--x-bg);
+  --panel: var(--x-surface);
+  --panel-2: var(--x-surface-2);
+  --sunk: var(--x-sunk);
+  --raised: var(--x-surface-2);
+  --line: var(--x-border);
+  --line-soft: var(--x-border-soft);
+  --line-strong: var(--x-border-strong);
+  --divider: var(--x-border-soft);
+  --row-rule: var(--x-border-soft);
+  --text: var(--x-text);
+  --strong: var(--x-text-strong);
+  --text-hi: var(--x-text-strong);
+  --white: var(--x-text-strong);
+  --plate-text: var(--x-text-strong);
+  --cream: var(--x-text-strong);
+  --muted: var(--x-text-muted);
+  --row-meta: var(--x-text-muted);
+  --advice: var(--x-text-muted);
+  --label: var(--x-text-faint);
+  --faint: var(--x-text-faint);
+  --text-3: var(--x-text-faint);
+  --phone-label: var(--x-text-faint);
+  --phone-hp-max: var(--x-text-muted);
+  --gold: var(--x-accent-text);
+  --gold-hi: var(--x-accent-text);
+  --gold-line: var(--x-border-strong);
+  --gold-ini: var(--x-text-strong);
+  --gold-edge: var(--x-border-strong);
+  --frame: var(--x-border);
+  --hover: var(--x-hover);
+  --sheet-bg: var(--x-bg);
+  --card-bg: var(--x-surface);
+  --hp: var(--x-ok);
+  --hp-y: var(--x-warn);
+  --hp-r: var(--x-bad);
+  --heal: var(--x-ok);
+  --temp: var(--x-info);
+  --temp-quiet: var(--x-info);
+  --danger: var(--x-bad);
+  --ring-track: var(--x-ring-track);
+  --scrim: var(--x-scrim);
+  --toast-bg: var(--x-surface-2);
+  --r: var(--x-r-sm);
+  --r-sm: var(--x-r-sm);
+  --r-lg: var(--x-r);
+  --r-frame: var(--x-r-lg);
+  --r-panel: var(--x-r-lg);
+  --r-card: var(--x-r-lg);
+  --btn-r: var(--x-r);
+  --chip-fill: var(--x-fill);
+  --c-res: var(--x-magic);
+  --conc: var(--x-magic);
+  --pick-line: var(--x-accent);
+  --pick-fill: var(--x-accent-soft);
+  --pick-glow: transparent;
+  --pick-glow-in: transparent;
+  --fs-name: var(--x-fs-name);
+  --fs-hp-big: var(--x-fs-hp);
+  --fs-ac: 26px;
+  background: var(--x-bg);
+  color: var(--x-text);
+  font-family: var(--x-font-ui);
+  font-feature-settings: var(--x-ui-features, normal);
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: var(--x-track-ui, 0);
+}
+html[data-look] body {
+  background: var(--x-bg);
+}
+
+/* ---------- the room art: gone unless the look brings its own ambient ---------- */
+html[data-look] .fui .f-room,
+html[data-look] .fui .f-room-dim {
+  display: var(--x-room-display, none);
+}
+
+/* ---------- top bar ---------- */
+html[data-look] .fui .f-tb {
+  background: var(--x-bar-bg);
+  border-bottom: 1px solid var(--x-border-soft);
+  backdrop-filter: var(--x-bar-blur, none);
+  box-shadow: none;
+}
+html[data-look] .fui .f-tb-nav a {
+  font: 500 14px/1 var(--x-font-ui);
+  color: var(--x-text-muted);
+  letter-spacing: var(--x-track-ui, 0);
+}
+html[data-look] .fui .f-tb-nav a[aria-current="page"] {
+  color: var(--x-text-strong);
+  box-shadow: inset 0 -2px 0 var(--x-accent);
+}
+html[data-look] .fui .f-brand {
+  font: 650 17px/1 var(--x-font-display);
+  letter-spacing: var(--x-track-display, -0.01em);
+  color: var(--x-text-strong);
+}
+html[data-look] .fui .f-brand img {
+  filter: var(--x-brand-filter, none);
+}
+html[data-look] .fui .f-srch {
+  background: var(--x-fill);
+  border: 1px solid var(--x-border-soft);
+  border-radius: var(--x-r);
+  color: var(--x-text-muted);
+  font-family: var(--x-font-ui);
+}
+html[data-look] .fui .f-srch-k {
+  background: var(--x-surface-2);
+  border: 1px solid var(--x-border-soft);
+  border-radius: calc(var(--x-r) - 2px);
+  color: var(--x-text-faint);
+  font-family: var(--x-font-ui);
+}
+html[data-look] .fui .f-av {
+  background: var(--x-accent-soft);
+  border: 0;
+  color: var(--x-accent-text);
+  font: 600 14px var(--x-font-ui);
+}
+
+/* ---------- surfaces: hero, panels, notes ---------- */
+html[data-look] .fui .f-hero {
+  border: 1px solid var(--x-border);
+  border-radius: var(--x-r-xl);
+  background: var(--x-hero-bg);
+  box-shadow: var(--x-elev-2);
+  backdrop-filter: var(--x-glass, none);
+}
+html[data-look] .fui .f-hero::before,
+html[data-look] .fui .f-hero::after {
+  display: var(--x-hero-orn, none);
+}
+html[data-look] .fui .f-pn,
+html[data-look] .fui .f-play .f-pn,
+html[data-look] .fui .f-sheet .f-pn {
+  background: var(--x-surface);
+  border: 1px solid var(--x-border);
+  border-radius: var(--x-r-lg);
+  box-shadow: var(--x-elev-1);
+  backdrop-filter: var(--x-glass, none);
+}
+html[data-look] .fui .f-pnh,
+html[data-look] .fui .f-play .f-pnh,
+html[data-look] .fui .f-sheet .f-pnh {
+  min-height: 48px;
+  margin: 0;
+  padding: 12px var(--x-pad, 20px);
+  background: none;
+  border-bottom: 1px solid var(--x-border-soft);
+  font: var(--x-pnh-weight, 600) var(--x-pnh-size, 15px) / 1.2
+    var(--x-pnh-font, var(--x-font-ui));
+  letter-spacing: var(--x-track-display, -0.01em);
+  color: var(--x-text-strong);
+  text-transform: none;
+}
+html[data-look] .fui .f-pnb {
+  padding: 16px var(--x-pad, 20px) 20px;
+}
+html[data-look] .fui .f-pn-foot {
+  border-top: 1px solid var(--x-border-soft);
+}
+html[data-look] .fui .f-note {
+  background: var(--x-accent-soft);
+  border: 1px solid var(--x-accent-line);
+  border-radius: var(--x-r-lg);
+  color: var(--x-text);
+  box-shadow: none;
+}
+html[data-look] .fui .f-note b,
+html[data-look] .fui .f-note strong {
+  color: var(--x-text-strong);
+}
+
+/* ---------- identity ---------- */
+html[data-look] .fui .f-sheet .f-char-id h1,
+html[data-look] .fui .f-char-id h1,
+html[data-look] .fui .f-ph h1,
+html[data-look] .fui h1 {
+  font-family: var(--x-font-display);
+  font-weight: var(--x-display-weight, 650);
+  letter-spacing: var(--x-track-display, -0.02em);
+  color: var(--x-text-strong);
+  text-shadow: none;
+  font-variation-settings: var(--x-display-axes, normal);
+}
+html[data-look] .fui .f-hero-sub,
+html[data-look] .fui .f-sheet .f-char-id .f-hero-sub {
+  font: 400 15px/1.4 var(--x-font-ui);
+  color: var(--x-text-muted);
+}
+html[data-look] .fui .f-lbl,
+html[data-look] .fui .f-sheet .f-lbl,
+html[data-look] .fui .f-sheet .f-char-stats .f-lbl {
+  font: 500 var(--x-lbl-size, 11px) / 1.2 var(--x-font-ui);
+  letter-spacing: var(--x-lbl-track, 0.06em);
+  text-transform: var(--x-lbl-case, uppercase);
+  color: var(--x-text-faint);
+}
+
+/* abilities: six quiet tiles */
+html[data-look] .fui .f-sheet .f-char-abil {
+  gap: 8px;
+}
+html[data-look] .fui .f-sheet .f-ability {
+  padding: 8px 4px 8px;
+  min-width: 64px;
+  background: var(--x-tile);
+  border: 1px solid var(--x-border-soft);
+  border-radius: var(--x-r);
+}
+html[data-look] .fui .f-sheet .f-ability > dd > .f-ab-open > b {
+  font: var(--x-num-weight, 600) 24px/1.1 var(--x-font-num);
+  font-variation-settings: var(--x-num-axes, normal);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--x-text-strong);
+}
+html[data-look] .fui .f-sheet .f-ability > dd > .f-ab-open > span,
+html[data-look] .fui .f-sheet .f-ab-save {
+  font-family: var(--x-font-ui);
+  font-size: 12px;
+  color: var(--x-text-faint);
+}
+
+/* AC, initiative, speed, proficiency: tiles, no heraldry */
+html[data-look] .fui .f-badge-frame > svg {
+  display: none;
+}
+html[data-look] .fui .f-badge-frame,
+html[data-look] .fui .f-sheet .f-char-stats .f-badge[data-shape="hex"] .f-badge-frame,
+html[data-look] .fui .f-sheet .f-badge[data-shape="shield"] .f-badge-frame {
+  width: 64px;
+  height: 64px;
+  margin: 0;
+  transform: none;
+  background: var(--x-tile);
+  border: 1px solid var(--x-border-soft);
+  border-radius: var(--x-r);
+}
+html[data-look] .fui .f-sheet .f-badge[data-shape="shield"] .f-badge-frame {
+  background: var(--x-ac-bg, var(--x-tile));
+  border-color: var(--x-ac-line, var(--x-border));
+}
+html[data-look] .fui .f-badge-frame b,
+html[data-look] .fui .f-sheet .f-badge-frame b,
+html[data-look] .fui .f-sheet .f-badge[data-shape="shield"] .f-badge-frame b {
+  font: var(--x-num-weight, 600) 24px/1 var(--x-font-num);
+  font-variation-settings: var(--x-num-axes, normal);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--x-text-strong);
+}
+html[data-look] .fui .f-badge-frame b small {
+  font: 500 12px var(--x-font-ui);
+  color: var(--x-text-faint);
+}
+
+/* Hit Points */
+html[data-look] .fui .f-sheet .f-char-hp-v {
+  font: 500 20px var(--x-font-num);
+  color: var(--x-text-faint);
+  font-variant-numeric: tabular-nums;
+}
+html[data-look] .fui .f-sheet .f-char-hp-v b {
+  font: var(--x-num-weight, 600) var(--x-fs-hp) / 1 var(--x-font-num);
+  font-variation-settings: var(--x-num-axes, normal);
+  letter-spacing: -0.03em;
+  text-shadow: var(--x-hp-glow, none);
+}
+html[data-look] .fui .f-sheet .f-char-hp-v b[data-hp="ok"] {
+  color: var(--x-hp-text, var(--x-ok));
+}
+html[data-look] .fui .f-sheet .f-char-temp {
+  font: 500 13px var(--x-font-ui);
+  color: var(--x-info);
+}
+
+/* the portrait ring: flat arcs unless the look keeps its glow */
+html[data-look] .fui .f-ring svg circle {
+  filter: var(--x-ring-filter, none);
+}
+html[data-look] .fui .f-sheet {
+  --ring-hp-lo: var(--x-ok);
+  --ring-hp-mid: var(--x-ok);
+  --ring-hp-hi: var(--x-ok);
+  --ring-temp-hi: var(--x-info);
+  --ring-temp-mid: var(--x-info);
+  --ring-temp-lo: var(--x-info);
+  --rim-hi: var(--x-ring-rim);
+  --rim-mid: var(--x-ring-rim);
+  --rim-lo: var(--x-ring-rim);
+}
+html[data-look] .fui .f-ring .f-ring-ini {
+  background: var(--x-tile);
+  color: var(--x-text-strong);
+  font-family: var(--x-font-display);
+  font-weight: 600;
+}
+
+/* ---------- buttons: flat, one fill per kind ---------- */
+html[data-look] .fui .f-btn {
+  min-height: var(--x-btn-h, 36px);
+  padding: 0 14px;
+  border: 1px solid var(--x-btn-line);
+  border-radius: var(--x-r);
+  background: var(--x-btn-bg);
+  box-shadow: var(--x-btn-shadow, none);
+  color: var(--x-text-strong);
+  font: 500 14px/1 var(--x-font-ui);
+  letter-spacing: var(--x-track-ui, 0);
+  text-shadow: none;
+  filter: none;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+html[data-look] .fui .f-btn[data-kind="primary"],
+html[data-look] .fui .f-note > .f-btn[data-kind="primary"]:not([aria-disabled="true"]) {
+  border: 1px solid transparent;
+  background: var(--x-accent);
+  box-shadow: var(--x-primary-shadow, none);
+  color: var(--x-on-accent);
+  font-weight: 600;
+}
+html[data-look] .fui .f-btn[data-kind="quiet"] {
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+  color: var(--x-accent-text);
+}
+html[data-look] .fui .f-btn[data-kind="danger"] {
+  border-color: color-mix(in srgb, var(--x-bad) 35%, transparent);
+  background: color-mix(in srgb, var(--x-bad) 14%, transparent);
+  color: var(--x-bad-text);
+}
+html[data-look] .fui .f-btn[data-kind="heal"] {
+  border-color: color-mix(in srgb, var(--x-ok) 35%, transparent);
+  background: color-mix(in srgb, var(--x-ok) 14%, transparent);
+  color: var(--x-ok-text);
+}
+html[data-look] .fui .f-btn .f-ic {
+  filter: none;
+}
+@media (hover: hover) {
+  html[data-look] .fui .f-btn:not([aria-disabled="true"]):hover {
+    background: var(--x-btn-bg-hover);
+    border-color: var(--x-border-strong);
+    color: var(--x-text-strong);
+  }
+  html[data-look] .fui .f-btn[data-kind="primary"]:not([aria-disabled="true"]):hover {
+    background: var(--x-accent-hover);
+    box-shadow: var(--x-primary-shadow, none);
+    color: var(--x-on-accent);
+  }
+}
+
+/* ---------- chips and filters ---------- */
+html[data-look] .fui .f-chip {
+  min-height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--x-border-soft);
+  border-radius: var(--x-r-chip);
+  background: var(--x-fill);
+  box-shadow: none;
+  color: var(--x-text);
+  font: 500 13px/1 var(--x-font-ui);
+  letter-spacing: var(--x-track-ui, 0);
+  text-shadow: none;
+}
+html[data-look] .fui .f-chip[aria-pressed="true"],
+html[data-look] .fui .f-filters .f-chip[aria-pressed="true"] {
+  border-color: var(--x-accent-line);
+  background: var(--x-accent-soft);
+  box-shadow: none;
+  color: var(--x-text-strong);
+}
+html[data-look] .fui .f-chips-status .f-chip,
+html[data-look] .fui .f-char-chips .f-chip {
+  min-height: 26px;
+  font-size: 12.5px;
+}
+html[data-look] .fui .f-filters {
+  background: none;
+  box-shadow: none;
+  border: 0;
+  padding: 0;
+}
+
+/* ---------- tabs ---------- */
+html[data-look] .fui .f-tabs,
+html[data-look] .fui .f-centre > .f-tabs {
+  min-height: 48px;
+  padding: 0 var(--x-pad, 20px);
+  background: none;
+  border-bottom: 1px solid var(--x-border-soft);
+  box-shadow: none;
+}
+html[data-look] .fui .f-tabs > button,
+html[data-look] .fui .f-centre > .f-tabs > button {
+  font: 500 14px/1 var(--x-font-ui);
+  letter-spacing: var(--x-track-ui, 0);
+  text-transform: none;
+  color: var(--x-text-muted);
+  text-shadow: none;
+}
+html[data-look] .fui .f-tabs > button[aria-selected="true"] {
+  color: var(--x-text-strong);
+  box-shadow: inset 0 -2px 0 var(--x-accent);
+}
+
+/* ---------- the turn strip, advice, search ---------- */
+html[data-look] .fui .f-turn {
+  background: var(--x-sunk);
+  border: 1px solid var(--x-border-soft);
+  border-radius: var(--x-r);
+  margin: 0;
+}
+html[data-look] .fui .f-turn-t {
+  font: 650 16px/1.2 var(--x-font-display);
+  letter-spacing: var(--x-track-display, -0.01em);
+  font-variation-settings: var(--x-display-axes, normal);
+  color: var(--x-text-strong);
+}
+html[data-look] .fui .f-playbook-h {
+  font: 500 14px var(--x-font-ui);
+  color: var(--x-text-muted);
+}
+html[data-look] .fui .f-act-srch {
+  background: var(--x-fill);
+  border-color: var(--x-border-soft);
+}
+
+/* ---------- action table ---------- */
+html[data-look] .fui .f-act-gh {
+  font: 600 13px/1.2 var(--x-font-ui);
+  letter-spacing: var(--x-lbl-track, 0.04em);
+  text-transform: var(--x-lbl-case, uppercase);
+  color: var(--x-text-strong);
+  border-color: var(--x-border-soft);
+  background: none;
+}
+html[data-look] .fui .f-act {
+  border-color: var(--x-border-soft);
+}
+html[data-look] .fui .f-act .f-row-t,
+html[data-look] .fui .f-act:not(.f-act-head) .f-row-t {
+  font: 600 15px/1.3 var(--x-font-ui);
+  letter-spacing: var(--x-track-ui, 0);
+  color: var(--x-text-strong);
+}
+html[data-look] .fui .f-act-c {
+  font-family: var(--x-font-ui);
+  font-variant-numeric: tabular-nums;
+}
+html[data-look] .fui .f-act-slot,
+html[data-look] .fui .f-act-slot img,
+html[data-look] .fui .f-spellart {
+  border-radius: var(--x-r-sm);
+}
+html[data-look] .fui .f-act-slot {
+  background: var(--x-tile);
+  box-shadow: none;
+  border-color: var(--x-border-soft);
+}
+
+/* ---------- resources: pips as soft dots ---------- */
+html[data-look] .fui .f-res-t {
+  font: 500 14px/1.25 var(--x-font-ui);
+  color: var(--x-text);
+}
+html[data-look] .fui .f-res-n {
+  font: 500 12px var(--x-font-ui);
+  font-variant-numeric: tabular-nums;
+  color: var(--x-text-faint);
+}
+html[data-look] .fui .f-pips i,
+html[data-look] .fui .f-pips .f-pip {
+  width: var(--x-pip, 10px);
+  height: var(--x-pip, 10px);
+  transform: none;
+  border-radius: var(--x-pip-r, 50%);
+  border-width: 1.5px;
+}
+
+/* ---------- skills ---------- */
+html[data-look] .fui .f-skill-t {
+  font-family: var(--x-font-ui);
+}
+
+/* ---------- report ---------- */
+html[data-look] .fui .f-tl {
+  font: 400 14px/1.45 var(--x-font-ui);
+  color: var(--x-text);
+}
+
+/* ---------- roster ---------- */
+html[data-look] .fui .f-ccard,
+html[data-look] .fui .f-pn.f-ccard {
+  background: var(--x-surface);
+  border-radius: var(--x-r-lg);
+}
+html[data-look] .fui .f-ccard-name {
+  font: 600 17px/1.25 var(--x-font-display);
+  letter-spacing: var(--x-track-display, -0.01em);
+  font-variation-settings: var(--x-display-axes, normal);
+  color: var(--x-text-strong);
+}
+html[data-look] .fui .f-ccard-class {
+  font: 500 13px var(--x-font-ui);
+  color: var(--x-accent-text);
+}
+html[data-look] .fui .f-ccard-sub,
+html[data-look] .fui .f-ccard-when {
+  font: 400 13px var(--x-font-ui);
+  color: var(--x-text-faint);
+}
+html[data-look] .fui .f-ccard-stats b {
+  font: var(--x-num-weight, 600) 20px/1.1 var(--x-font-num);
+  font-variation-settings: var(--x-num-axes, normal);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+html[data-look] .fui .f-ccard-stats {
+  border-color: var(--x-border-soft);
+}
+html[data-look] .fui .f-tile {
+  background: var(--x-tile);
+  border: 1px dashed var(--x-border-strong);
+  border-radius: var(--x-r-lg);
+  color: var(--x-text-muted);
+}
+html[data-look] .fui .f-ph p {
+  color: var(--x-text-muted);
+  text-shadow: none;
+}
+
+/* ---------- phone section bar, footer, menus ---------- */
+html[data-look] .fui .f-secbar {
+  background: var(--x-bar-bg);
+  border-top: 1px solid var(--x-border-soft);
+  backdrop-filter: var(--x-bar-blur, none);
+  box-shadow: none;
+  font: 500 15px var(--x-font-ui);
+  color: var(--x-text-strong);
+}
+html[data-look] .fui .f-foot {
+  border-color: var(--x-border-soft);
+  color: var(--x-text-faint);
+  font-family: var(--x-font-ui);
+}
+html[data-look] .fui .f-menu {
+  background: var(--x-surface-2);
+  border: 1px solid var(--x-border);
+  border-radius: var(--x-r-lg);
+  box-shadow: var(--x-elev-3);
+}
+
+/* ---------- fixes found on the first pass ---------- */
+html[data-look] .fui .f-act-c,
+html[data-look] .fui .f-act-c.f-act-e {
+  font: 500 14px/1.3 var(--x-font-ui);
+  color: var(--x-text);
+}
+@media (max-width: 640px) {
+  html[data-look] .fui .f-sheet .f-char-abil {
+    gap: 4px;
+  }
+  html[data-look] .fui .f-sheet .f-ability {
+    min-width: 0;
+    padding: 6px 0;
+  }
+  html[data-look] .fui .f-sheet .f-ability > dd > .f-ab-open > b {
+    font-size: 20px;
+  }
+  html[data-look] .fui .f-sheet .f-ab-save {
+    font-size: 11px;
+  }
+}
+html[data-look] .fui .f-sheet .f-centre .f-filters {
+  background: var(--x-surface);
+  box-shadow: none;
+}
+html[data-look] .fui .f-sheet .f-centre .f-filters {
+  background: var(--x-sticky-bg, var(--x-surface));
+}
+html[data-look] .fui .f-sheet {
+  --bar-shadow: var(--x-bar-shadow, rgb(0 0 0 / 0.45));
+  --bar-bottom: var(--x-bar-bg);
+  --bar: var(--x-bar-bg);
+}

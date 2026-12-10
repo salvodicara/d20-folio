@@ -1,0 +1,69 @@
+/* A · «Slate» — neutral modern tool (Linear, Vercel, Raycast): one sans, cool greys in
+   lightness steps, hairline borders, almost no shadow, one indigo accent, dense. */
+html[data-look="slate"] .fui,
+html[data-look="slate"] .fui .f-sheet {
+  --x-font-ui: "Inter V", system-ui, sans-serif;
+  --x-font-display: "Inter V", system-ui, sans-serif;
+  --x-font-num: "Inter V", system-ui, sans-serif;
+  --x-ui-features: "cv11", "ss03", "cv05";
+  --x-track-ui: -0.005em;
+  --x-track-display: -0.022em;
+  --x-display-weight: 620;
+  --x-num-weight: 600;
+  --x-fs-name: 30px;
+  --x-fs-hp: 44px;
+
+  --x-bg: #08090b;
+  --x-bar-bg: rgb(8 9 11 / 0.8);
+  --x-bar-blur: saturate(1.4) blur(12px);
+  --x-surface: #0f1013;
+  --x-surface-2: #15161a;
+  --x-sunk: #0b0c0e;
+  --x-tile: #131418;
+  --x-hero-bg: #0f1013;
+  --x-fill: rgb(255 255 255 / 0.03);
+  --x-hover: rgb(255 255 255 / 0.04);
+  --x-border: rgb(255 255 255 / 0.08);
+  --x-border-soft: rgb(255 255 255 / 0.06);
+  --x-border-strong: rgb(255 255 255 / 0.14);
+  --x-text: #d0d3da;
+  --x-text-strong: #f6f7f9;
+  --x-text-muted: #8b919c;
+  --x-text-faint: #6a707b;
+
+  --x-accent: #6e72f2;
+  --x-accent-hover: #8185f5;
+  --x-accent-text: #a5a8ff;
+  --x-accent-soft: rgb(110 114 242 / 0.12);
+  --x-accent-line: rgb(110 114 242 / 0.35);
+  --x-on-accent: #ffffff;
+  --x-magic: #a78bfa;
+  --x-ok: #3fcf8e;
+  --x-ok-text: #8be8bb;
+  --x-hp-text: #f6f7f9;
+  --x-warn: #f5b84a;
+  --x-bad: #f2555a;
+  --x-bad-text: #ff9b9e;
+  --x-info: #5cb8f5;
+  --x-ring-track: #1c1e23;
+  --x-ring-rim: transparent;
+  --x-scrim: rgb(0 0 0 / 0.6);
+
+  --x-r-sm: 6px;
+  --x-r: 8px;
+  --x-r-lg: 12px;
+  --x-r-xl: 14px;
+  --x-r-chip: 6px;
+  --x-elev-1: none;
+  --x-elev-2: none;
+  --x-elev-3: 0 16px 40px rgb(0 0 0 / 0.5);
+  --x-btn-bg: #17181c;
+  --x-btn-bg-hover: #1e2025;
+  --x-btn-line: rgb(255 255 255 / 0.09);
+  --x-btn-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04);
+  --x-ac-line: rgb(110 114 242 / 0.45);
+  --x-ac-bg: rgb(110 114 242 / 0.08);
+  --x-pip: 9px;
+  --x-pip-r: 50%;
+  --x-brand-filter: grayscale(1) brightness(1.6);
+}

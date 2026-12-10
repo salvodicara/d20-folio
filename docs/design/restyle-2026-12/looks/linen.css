@@ -1,0 +1,101 @@
+/* B · «Linen» — warm, tactile, light (Things 3, Notion Calendar, Arc): white cards that
+   float on warm paper, soft layered shadows instead of borders, generous radius, Geist. */
+html[data-look="linen"] .fui,
+html[data-look="linen"] .fui .f-sheet {
+  --x-font-ui: "Geist V", system-ui, sans-serif;
+  --x-font-display: "Geist V", system-ui, sans-serif;
+  --x-font-num: "Geist V", system-ui, sans-serif;
+  --x-track-ui: -0.005em;
+  --x-track-display: -0.03em;
+  --x-display-weight: 640;
+  --x-num-weight: 600;
+  --x-fs-name: 32px;
+  --x-fs-hp: 46px;
+
+  --x-bg: #f3f0ea;
+  --x-bar-bg: rgb(243 240 234 / 0.82);
+  --x-bar-blur: saturate(1.6) blur(14px);
+  --x-surface: #ffffff;
+  --x-surface-2: #ffffff;
+  --x-sunk: #f7f5f1;
+  --x-tile: #f7f5f1;
+  --x-hero-bg: #ffffff;
+  --x-fill: #f4f2ee;
+  --x-hover: rgb(40 30 10 / 0.04);
+  --x-border: rgb(60 45 20 / 0.08);
+  --x-border-soft: rgb(60 45 20 / 0.07);
+  --x-border-strong: rgb(60 45 20 / 0.16);
+  --x-text: #3a3631;
+  --x-text-strong: #1c1a17;
+  --x-text-muted: #7a746b;
+  --x-text-faint: #9a948b;
+
+  --x-accent: #2b6ef2;
+  --x-accent-hover: #1f5fe0;
+  --x-accent-text: #2160dc;
+  --x-accent-soft: rgb(43 110 242 / 0.08);
+  --x-accent-line: rgb(43 110 242 / 0.25);
+  --x-on-accent: #ffffff;
+  --x-magic: #8b5cf6;
+  --x-ok: #1f9d5b;
+  --x-ok-text: #15804a;
+  --x-hp-text: #1c1a17;
+  --x-warn: #d98a00;
+  --x-bad: #e0453a;
+  --x-bad-text: #c4352b;
+  --x-info: #1b8fd6;
+  --x-ring-track: #ece8e1;
+  --x-ring-rim: transparent;
+  --x-scrim: rgb(30 25 15 / 0.35);
+
+  --x-r-sm: 8px;
+  --x-r: 10px;
+  --x-r-lg: 16px;
+  --x-r-xl: 20px;
+  --x-r-chip: 999px;
+  --x-pad: 22px;
+  --x-elev-1:
+    0 0 0 1px rgb(60 45 20 / 0.05), 0 1px 2px rgb(60 45 20 / 0.06),
+    0 6px 16px -4px rgb(60 45 20 / 0.08);
+  --x-elev-2:
+    0 0 0 1px rgb(60 45 20 / 0.05), 0 2px 4px rgb(60 45 20 / 0.05),
+    0 16px 40px -12px rgb(60 45 20 / 0.14);
+  --x-elev-3: 0 0 0 1px rgb(60 45 20 / 0.06), 0 20px 50px -10px rgb(60 45 20 / 0.25);
+  --x-btn-h: 38px;
+  --x-btn-bg: #ffffff;
+  --x-btn-bg-hover: #f7f5f1;
+  --x-btn-line: rgb(60 45 20 / 0.12);
+  --x-btn-shadow: 0 1px 2px rgb(60 45 20 / 0.08);
+  --x-primary-shadow:
+    0 1px 2px rgb(20 60 160 / 0.3), inset 0 1px 0 rgb(255 255 255 / 0.18);
+  --x-ac-line: rgb(43 110 242 / 0.3);
+  --x-ac-bg: rgb(43 110 242 / 0.06);
+  --x-pip: 10px;
+  --x-pip-r: 50%;
+  --x-lbl-case: none;
+  --x-lbl-track: 0;
+  --x-lbl-size: 12px;
+  --x-brand-filter: grayscale(1) brightness(0.2);
+  --x-bar-shadow: rgb(60 45 20 / 0.1);
+  color-scheme: light;
+}
+/* light paper: borders go, cards float */
+html[data-look="linen"] .fui .f-pn,
+html[data-look="linen"] .fui .f-play .f-pn,
+html[data-look="linen"] .fui .f-sheet .f-pn,
+html[data-look="linen"] .fui .f-hero {
+  border-color: transparent;
+}
+html[data-look="linen"] .fui .f-pnh,
+html[data-look="linen"] .fui .f-sheet .f-pnh {
+  border-bottom: 0;
+  padding-top: 18px;
+  font-size: 16px;
+}
+html[data-look="linen"] .fui .f-sheet .f-ability,
+html[data-look="linen"] .fui .f-badge-frame {
+  border-color: transparent;
+}
+html[data-look="linen"] .fui .f-tb {
+  border-bottom-color: transparent;
+}

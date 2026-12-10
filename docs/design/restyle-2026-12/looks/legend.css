@@ -1,0 +1,144 @@
+/* C · «Legend» — light fantasy, the 2026 way (Apple Games, current D&D Beyond): deep night
+   blue with an aurora of colour behind frosted glass, pill controls, Inter for the working UI
+   and one soft display serif (Fraunces) for the name and the big numbers. Gold survives only
+   as a 1px marker (Inspiration). The glow is kept for magic and life: the HP ring. */
+html[data-look="legend"] .fui,
+html[data-look="legend"] .fui .f-sheet {
+  --x-font-ui: "Inter V", system-ui, sans-serif;
+  --x-font-display: "Fraunces V", Georgia, serif;
+  --x-font-num: "Fraunces V", Georgia, serif;
+  --x-ui-features: "cv11", "ss03";
+  --x-display-axes: "opsz" 96, "SOFT" 60, "WONK" 0;
+  --x-num-axes: "opsz" 48, "SOFT" 40;
+  --x-track-ui: -0.005em;
+  --x-track-display: -0.015em;
+  --x-display-weight: 600;
+  --x-num-weight: 600;
+  --x-fs-name: 40px;
+  --x-fs-hp: 54px;
+
+  --x-bg: #090a14;
+  --x-bar-bg: rgb(12 13 26 / 0.55);
+  --x-bar-blur: saturate(1.8) blur(24px);
+  --x-surface: rgb(255 255 255 / 0.045);
+  --x-surface-2: #161829;
+  --x-sunk: rgb(0 0 0 / 0.22);
+  --x-tile: rgb(255 255 255 / 0.05);
+  --x-hero-bg:
+    radial-gradient(120% 140% at 0% 0%, rgb(124 92 255 / 0.22), transparent 55%),
+    radial-gradient(90% 120% at 100% 0%, rgb(255 120 90 / 0.12), transparent 60%),
+    rgb(255 255 255 / 0.04);
+  --x-glass: saturate(1.6) blur(28px);
+  --x-fill: rgb(255 255 255 / 0.06);
+  --x-hover: rgb(255 255 255 / 0.06);
+  --x-border: rgb(255 255 255 / 0.1);
+  --x-border-soft: rgb(255 255 255 / 0.07);
+  --x-border-strong: rgb(255 255 255 / 0.18);
+  --x-text: #d9dbec;
+  --x-text-strong: #ffffff;
+  --x-text-muted: #9a9dba;
+  --x-text-faint: #7a7d99;
+
+  --x-accent: #ffffff;
+  --x-accent-hover: #e8e8f4;
+  --x-accent-text: #b9a8ff;
+  --x-accent-soft: rgb(150 125 255 / 0.14);
+  --x-accent-line: rgb(170 150 255 / 0.35);
+  --x-on-accent: #0b0c18;
+  --x-magic: #b18cff;
+  --x-ok: #4ee08f;
+  --x-ok-text: #9af0c0;
+  --x-hp-text: #ffffff;
+  --x-hp-glow: 0 0 28px rgb(120 255 180 / 0.25);
+  --x-warn: #ffc24a;
+  --x-bad: #ff5d6c;
+  --x-bad-text: #ffb3ba;
+  --x-info: #6cc8ff;
+  --x-ring-track: rgb(255 255 255 / 0.08);
+  --x-ring-rim: rgb(255 255 255 / 0.18);
+  --x-ring-filter: drop-shadow(0 0 5px rgb(110 255 170 / 0.55));
+  --x-scrim: rgb(5 5 15 / 0.6);
+
+  --x-r-sm: 8px;
+  --x-r: 12px;
+  --x-r-lg: 20px;
+  --x-r-xl: 28px;
+  --x-r-chip: 999px;
+  --x-pad: 22px;
+  --x-elev-1: inset 0 1px 0 rgb(255 255 255 / 0.07), 0 10px 30px -10px rgb(0 0 0 / 0.5);
+  --x-elev-2: inset 0 1px 0 rgb(255 255 255 / 0.1), 0 30px 60px -20px rgb(0 0 0 / 0.6);
+  --x-elev-3: inset 0 1px 0 rgb(255 255 255 / 0.1), 0 24px 60px rgb(0 0 0 / 0.6);
+  --x-btn-h: 38px;
+  --x-btn-bg: rgb(255 255 255 / 0.08);
+  --x-btn-bg-hover: rgb(255 255 255 / 0.13);
+  --x-btn-line: rgb(255 255 255 / 0.1);
+  --x-btn-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
+  --x-primary-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.4), 0 8px 24px -6px rgb(160 140 255 / 0.55);
+  --x-ac-line: rgb(255 255 255 / 0.22);
+  --x-ac-bg: linear-gradient(160deg, rgb(150 125 255 / 0.3), rgb(255 255 255 / 0.05));
+  --x-pip: 10px;
+  --x-pip-r: 50%;
+  --x-lbl-track: 0.08em;
+}
+/* the aurora: one fixed light behind the whole page (no room photo) */
+html[data-look="legend"] body,
+html[data-look="legend"] .fui {
+  background:
+    radial-gradient(60vw 50vh at 12% -8%, rgb(108 76 255 / 0.32), transparent 70%),
+    radial-gradient(50vw 45vh at 92% 2%, rgb(255 105 80 / 0.16), transparent 70%),
+    radial-gradient(70vw 60vh at 50% 110%, rgb(40 120 255 / 0.12), transparent 70%),
+    #090a14;
+  background-attachment: fixed;
+}
+/* the HP ring keeps its living gradient and glow */
+html[data-look="legend"] .fui .f-sheet {
+  --ring-hp-lo: #18b86a;
+  --ring-hp-mid: #4ee08f;
+  --ring-hp-hi: #c8ffd9;
+  --ring-temp-hi: #d4f1ff;
+  --ring-temp-mid: #6cc8ff;
+  --ring-temp-lo: #2a74ff;
+}
+/* pills everywhere a finger presses */
+html[data-look="legend"] .fui .f-btn {
+  border-radius: 999px;
+  padding: 0 18px;
+  backdrop-filter: blur(12px);
+}
+html[data-look="legend"] .fui .f-tabs > button[aria-selected="true"] {
+  box-shadow: inset 0 -2px 0 var(--x-text-strong);
+}
+html[data-look="legend"] .fui .f-tb-nav a[aria-current="page"] {
+  box-shadow: none;
+  background: rgb(255 255 255 / 0.1);
+  border-radius: 999px;
+}
+html[data-look="legend"] .fui .f-tb {
+  border-bottom-color: transparent;
+}
+/* the only gold: Inspiration's 1px edge */
+html[data-look="legend"] .fui .f-char-chips .f-chip:has(use[href$="inspiration"]),
+html[data-look="legend"] .fui .f-char-chips .f-chip:has(use[href*="insp"]) {
+  border-color: rgb(240 200 110 / 0.6);
+  color: #ffe2a3;
+}
+html[data-look="legend"] .fui .f-sheet .f-pn .f-pnh {
+  font: 600 19px/1.2 var(--x-font-display);
+  font-variation-settings: var(--x-display-axes);
+  letter-spacing: -0.01em;
+}
+html[data-look="legend"] .fui .f-ring .f-ring-ini {
+  background: linear-gradient(160deg, rgb(150 125 255 / 0.35), rgb(20 20 40 / 0.9));
+}
+html[data-look="legend"] .fui .f-brand img {
+  filter: brightness(0) invert(1);
+}
+html[data-look="legend"] .fui .f-sheet {
+  --x-sticky-bg: transparent;
+}
+@media (max-width: 640px) {
+  html[data-look="legend"] .fui .f-sheet {
+    --x-sticky-bg: #131427;
+  }
+}
