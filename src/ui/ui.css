@@ -3143,6 +3143,12 @@
 .fui .f-playbook-h[aria-expanded="true"] .f-ic:last-child {
   transform: rotate(180deg);
 }
+/* the features list's filter box, over its groups */
+.fui .f-srch.f-feat-srch {
+  width: 100%;
+  max-width: 360px;
+  margin: 0 0 8px;
+}
 /* «Privilegi e tratti» (D&D Beyond's Features & Traits): a row is the name over its
    source, the uses left on the right; a tap opens the rules text under it */
 .fui .f-feat {
