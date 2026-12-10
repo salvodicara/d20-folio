@@ -68,7 +68,7 @@ const SUMMONS: ReadonlyArray<[string, RegExp, (t: string) => number]> = [
     "horn-of-valhalla",
     /Each spirit uses the ([A-Z]\w+) stat block/,
     // The table's first (most common) horn, Silver, calls 2 spirits.
-    (t) => Number(/01-40 Silver (\d+)/.exec(t)?.[1]),
+    (t) => Number(/01-40 \| Silver \| (\d+)/.exec(t)?.[1]),
   ],
   ["ring-of-djinni-summoning", /summon a particular ([A-Z]\w+) from/, () => 1],
   ["efreeti-bottle", /an ([A-Z]\w+) appears in an unoccupied space/, () => 1],
@@ -110,7 +110,9 @@ describe("items that call a bestiary creature", () => {
   );
 
   it("Horn of Valhalla: a Bronze horn's 4 spirits each keep their own Hit Points", () => {
-    const spirits = Number(/76-90 Bronze (\d+)/.exec(text("horn-of-valhalla"))?.[1]);
+    const spirits = Number(
+      /76-90 \| Bronze \| (\d+)/.exec(text("horn-of-valhalla"))?.[1]
+    );
     expect(spirits).toBe(4);
     const key = "magic-item:horn-of-valhalla-copy";
     const [group] = buildItemSummonGroups(
