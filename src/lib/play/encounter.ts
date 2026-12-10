@@ -404,8 +404,6 @@ export function startEncounter(
     currentCombatantId: null,
     epoch,
     status: "active",
-    // The DM's screen applies the players' logged hits in this fight (#1628).
-    playerHits: [],
   };
 }
 

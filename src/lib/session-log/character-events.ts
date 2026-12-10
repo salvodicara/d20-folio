@@ -131,6 +131,7 @@ export function combatEventToPlayEvent(
               : {}),
             ...(event.effect === "damage" && event.parts ? { parts: event.parts } : {}),
             ...(event.effect === "damage" && event.knockOut ? { knockOut: true } : {}),
+            ...(event.effect === "damage" && event.dmApplies ? { dmApplies: true } : {}),
           };
     case "concentration-save":
       return {

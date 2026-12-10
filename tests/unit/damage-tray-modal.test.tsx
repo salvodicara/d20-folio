@@ -337,6 +337,7 @@ describe("Fireball on three goblins", () => {
         // Before the monster's defenses (#1628): the resistant one's line carries the
         // full 28, and the DM's screen halves it through the stat block.
         parts: [{ amount: [28, 14, 28][i], type: "fire", delivery: "save" }],
+        dmApplies: true,
       }))
     );
 
@@ -534,6 +535,7 @@ describe("a Longsword attack on a goblin: Hit · Miss · Critical", () => {
       provenance: "manual",
       outcome: "critical",
       parts: [{ amount: 14, type: "slashing", delivery: "attack" }],
+      dmApplies: true,
     });
     // The turn keeps the reviewed fact, bound to this use's occurrence.
     const receipts = useCombatStore.getState().outcomeReceipts;

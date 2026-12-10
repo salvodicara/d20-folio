@@ -3,7 +3,7 @@
  * 2026-12-10, Foundry midi-qol's auto-apply). The player's sheet logs the hit; the DM's
  * device reads the session log and lands each line on the monster exactly once, through
  * the monster's own defenses, with the DM's Undo. A line the player takes back gives the
- * HP back; a line the DM undid never comes back. Fights started before this existed are
+ * HP back; a line the DM undid never comes back. A line written before this existed is
  * left alone, so a hit the DM already typed by hand is never applied twice.
  */
 import { describe, expect, it } from "vitest";
@@ -72,6 +72,7 @@ const line = (
     target: "monster-1",
     actor: "pc-ana",
     provenance: "manual",
+    dmApplies: true,
     ...event,
   },
   ...over,
@@ -103,15 +104,13 @@ describe("which player lines the DM's screen applies (#1628)", () => {
     ["a hit on a hero", line({}, { target: "pc-bo" })],
     ["a heal", line({}, { kind: "heal" })],
     ["a non-lethal hit (left for the DM)", line({}, { knockOut: true })],
+    [
+      "a line written before the DM's screen applied hits",
+      line({}, { dmApplies: undefined }),
+    ],
     ["a hit on a creature not in the fight", line({}, { target: "monster-9" })],
   ])("ignores %s", (_, entry) => {
     expect(pendingPlayerHits(fight(), [entry])).toEqual([]);
-  });
-
-  it("leaves a fight started before auto-apply alone (a hand-typed hit stays single)", () => {
-    const old = { ...fight() };
-    delete old.playerHits;
-    expect(pendingPlayerHits(old, [line()])).toEqual([]);
   });
 
   it("the player's typed parts travel with the hit", () => {
@@ -202,9 +201,16 @@ describe("the record of an applied hit (#1628)", () => {
         amount: 10,
         parts,
         knockOut: true,
+        dmApplies: true,
       },
       "pc-ana"
     );
-    expect(event).toMatchObject({ kind: "damage", amount: 10, parts, knockOut: true });
+    expect(event).toMatchObject({
+      kind: "damage",
+      amount: 10,
+      parts,
+      knockOut: true,
+      dmApplies: true,
+    });
   });
 });

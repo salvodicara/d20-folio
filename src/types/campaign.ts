@@ -402,9 +402,8 @@ export interface EncounterState {
   /**
    * The players' logged hits on monsters the DM's screen has applied this fight
    * (#1628): each session line once, with the beats it added (the player's take-back
-   * reverses them). Present, even empty, only on a fight started since the DM's
-   * screen applies them, so a fight running before never replays a hit the DM
-   * already typed by hand. Written by the DM's device inside the fight's transaction.
+   * reverses them). Written only by the DM's device, inside the fight's transaction;
+   * absent until the first one.
    */
   playerHits?: PlayerHitMark[];
   /** Lifecycle marker (only "active" today; ending the encounter clears the field). */

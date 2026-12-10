@@ -381,6 +381,7 @@ export function applyTray(
               // Each type before the monster's defenses: the DM's screen applies them
               // through its stat block (#1628).
               ...(parts && effect === "damage" ? { parts: [...parts] } : {}),
+              ...(effect === "damage" ? { dmApplies: true as const } : {}),
             });
           for (const conditionId of conditions)
             store.logEvent({

@@ -207,6 +207,10 @@ export type CombatEvent =
        *  (`rowDamageParts`), so the DM's screen applies them through its stat block
        *  (#1628). Absent when the tray's own number stands. */
       parts?: DamageInstance[];
+      /** Written since the DM's screen applies a hit on a monster by itself (#1628).
+       *  An older line has none: its DM typed the damage by hand, so it is never
+       *  replayed. */
+      dmApplies?: true;
     }
   /** A condition was lost / removed. */
   | { kind: "condition-loss"; conditionId: string }

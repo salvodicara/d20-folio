@@ -71,6 +71,9 @@ export type PlayEvent =
       parts?: DamageInstance[];
       /** Dealt to knock out, not kill: the DM's screen leaves it to the DM. */
       knockOut?: true;
+      /** The DM's screen applies this hit on a monster by itself (#1628); absent on a
+       *  line written before it did, which the DM typed by hand. */
+      dmApplies?: true;
     }
   | {
       /** The Hit Point maximum is reduced by `reduction` in total (0 = restored). */

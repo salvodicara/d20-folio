@@ -12,8 +12,8 @@
  * comes back. A line the player takes back reverses the beats it added.
  *
  * Only damage, and only lines stamped with this fight: a non-lethal hit is left to the
- * DM (the engine path has no knock-out yet), and a fight started before this existed
- * carries no marks, so a hit the DM already typed by hand is never replayed.
+ * DM (the engine path has no knock-out yet), and a line written before this existed
+ * carries no `dmApplies`, so a hit the DM already typed by hand is never replayed.
  *
  * Pure: the planners return the fight's patch; `combat-lifecycle-io` runs them in the
  * campaign transaction.
@@ -46,7 +46,7 @@ export function pendingPlayerHits(
   encounter: EncounterState | null,
   entries: ReadonlyArray<SessionEntry>
 ): PlayerHit[] {
-  if (!encounter?.playerHits) return [];
+  if (!encounter) return [];
   const fightId = String(encounter.epoch);
   const monsters = new Set(
     encounter.combatants.filter((c) => c.kind === "monster").map((c) => c.id)
@@ -57,6 +57,7 @@ export function pendingPlayerHits(
       !isSheetLine(entry.id) ||
       entry.encounterId !== fightId ||
       event.kind !== "damage" ||
+      !event.dmApplies ||
       event.knockOut ||
       event.target === undefined ||
       !monsters.has(event.target) ||
@@ -96,7 +97,7 @@ export function planPlayerHit(
   input: Who & { hit: PlayerHit }
 ): CombatPatch | null {
   const fight = campaign.encounter;
-  if (!fight?.playerHits || input.uid !== campaign.dmUid) return null;
+  if (!fight || input.uid !== campaign.dmUid) return null;
   if (marked(fight, input.hit.line)) return null;
   const before = new Set((fight.events ?? []).map((event) => event.id));
   const hit = applyAdversaryDamageParts(
