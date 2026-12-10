@@ -2978,6 +2978,38 @@
   height: 8px;
   border-radius: var(--r-pill);
 }
+/* in a fight the movement slot is a button: tap it to spend movement (#1612) */
+.fui .f-turn-move {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: underline dotted;
+  text-underline-offset: 4px;
+}
+.fui .f-turn-move:hover {
+  color: var(--strong);
+  text-decoration-style: solid;
+}
+/* «Movimento»: what is left, large, above the step buttons */
+.fui .f-move-left {
+  margin: 0 0 12px;
+  font-size: var(--fs-xl);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--strong);
+}
+.fui .f-move-left + .f-acts {
+  margin-bottom: 24px;
+}
+.fui .f-move-left ~ .f-quiet {
+  margin-top: 8px;
+}
 /* a spent resource: hollow, its name struck through */
 .fui .f-turn-slots :is([data-spent], [data-blocked]) {
   color: var(--muted);
@@ -9342,6 +9374,18 @@
 }
 .fui .f-bcrop:active {
   cursor: grabbing;
+}
+/* a portrait's square frame: as wide as a phone allows, never taller than a laptop's */
+.fui .f-bcrop.f-bcrop-square {
+  aspect-ratio: 1;
+  width: min(100%, 320px);
+  margin-inline: auto;
+}
+/* a monster's portrait in its form: the square beside its actions */
+.fui .f-mon-art {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 .fui .f-bcrop-row {
   display: flex;

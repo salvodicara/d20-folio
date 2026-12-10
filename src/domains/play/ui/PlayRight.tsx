@@ -18,6 +18,7 @@ import { fightRows } from "@/domains/combat/fight-rows-view";
 import { fightControls } from "@/domains/combat/fight-controls";
 import { moves, useFightMove } from "@/domains/combat/ui/fight-moves";
 import { playInitiativeRows } from "@/domains/play/play-initiative-view";
+import { clearOwnLog } from "@/domains/play/play-log-clear";
 import { playZonesView } from "@/domains/play/play-zones-view";
 import { PlayZoneHits } from "@/domains/play/ui/PlayZoneHits";
 import { useSessionReports } from "@/features/campaigns/useSessionReports";
@@ -340,6 +341,7 @@ function OwnReport({
   const { t } = useTranslation();
   const log = useCharacterStore((s) => s.character?.session.logEntries);
   const name = useCharacterStore((s) => s.character?.character.name ?? "");
+  const readonly = useCharacterStore((s) => s.readonly);
   // The fight's creatures by the names the tray and the initiative rail show.
   const fight = useSheetCombat();
   const roster = useMemo(
@@ -364,9 +366,20 @@ function OwnReport({
       color="log"
       title={t("play.report")}
       foot={
-        <Button kind="quiet" icon="u-copy" onClick={copy}>
-          {t("diary.copyReport")}
-        </Button>
+        <>
+          <Button kind="quiet" icon="u-copy" onClick={copy}>
+            {t("diary.copyReport")}
+          </Button>
+          {readonly ? null : (
+            <Button
+              kind="quiet"
+              icon="u-delete"
+              onClick={() => clearOwnLog(t("play.reportCleared"))}
+            >
+              {t("actionLog.clear")}
+            </Button>
+          )}
+        </>
       }
     >
       <ReportBlocks
