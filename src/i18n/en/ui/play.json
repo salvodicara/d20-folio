@@ -571,6 +571,10 @@
         "cp": "100 cp = 1 gp"
       }
     },
+    "move": {
+      "spend": "Move {{step}}",
+      "back": "Take back {{step}}"
+    },
     "number": {
       "jumpValue": "{{running}} · {{standing}} standing",
       "abilityMod": "Modifier {{mod}} = ({{score}} − 10) ÷ 2, rounded down",

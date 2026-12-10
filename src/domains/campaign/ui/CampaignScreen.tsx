@@ -35,6 +35,7 @@ import { saveNextSession } from "@/domains/chronicle/session-moves";
 import { ManageCampaignDialog } from "./ManageCampaignDialog";
 import { crestImageStyle } from "../banner-crop";
 import { LastTimeCard } from "@/domains/chronicle/ui/LastTimeCard";
+import { useActsAsDm } from "../dm-access";
 
 type Tab = "party" | "fight" | "journal" | "treasure" | "notes" | "rules";
 
@@ -95,7 +96,6 @@ function Campaign({ campaignId }: { campaignId: string }) {
           campaign={campaign}
           locale={locale}
           onCopyInvite={copyInvite}
-          isDm={uid === campaign.dmUid}
           compact={tab !== "party"}
         />
         <Tabs
@@ -151,19 +151,18 @@ export function Header({
   campaign,
   locale,
   onCopyInvite,
-  isDm = false,
   compact = false,
 }: {
   campaign: CampaignDoc;
   locale: Locale;
   onCopyInvite: () => void;
-  /** The DM sets the next session and manages the campaign; players only read. */
-  isDm?: boolean;
   /** A tab page past the landing one: on a phone the header shrinks to the crest and
    *  the name, so the tab's content starts on the first screen (a working page). */
   compact?: boolean;
 }) {
   const { t } = useTranslation();
+  // The DM (or an app admin) sets the next session and manages the campaign; players only read.
+  const isDm = useActsAsDm(campaign);
   const dm = campaign.memberDetails[campaign.dmUid]?.displayName;
   const characters = Object.values(campaign.memberDetails).filter(
     (m) => m.character
@@ -254,7 +253,9 @@ function PartyTab({
 }) {
   const { t } = useTranslation();
   const { characters: roster } = useCharacters();
+  // The DM's own seat (the DMPC); the whole-party table is also an admin's, as on the classic.
   const isDm = uid !== undefined && uid === campaign.dmUid;
+  const managing = useActsAsDm(campaign);
   // My own character in the campaign: attach, swap or let it go (the DM's is the DMPC)
   const me = uid !== undefined ? campaign.memberDetails[uid] : undefined;
   const mine =
@@ -326,7 +327,7 @@ function PartyTab({
         </div>
       </div>
       {/* the DM's whole-party table, the screen's full width: every column fits */}
-      {isDm && (table.rows.length > 0 || table.loading > 0) && (
+      {managing && (table.rows.length > 0 || table.loading > 0) && (
         <Panel color="grp" title={t("campaignHub.partySummary")}>
           <PartyTable view={table} locale={locale} />
         </Panel>

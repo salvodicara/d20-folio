@@ -82,6 +82,12 @@ jobs:
         env:
           NODE_OPTIONS: --max-old-space-size=7168
         run: pnpm lint --max-warnings 0
+      # Size, complexity and copied code: new code stays inside scripts/quality/limits.ts,
+      # and the legacy baseline may only go down (scripts/quality/ratchet.ts).
+      - name: Quality ratchet (size, copies)
+        run: |
+          git fetch --no-tags --depth=1 origin main
+          node scripts/quality/ratchet.ts size clones --against FETCH_HEAD
       # The pre-commit hook formats, but a commit made around it reached main unformatted
       # (2026-11-12). The files a change touches are checked here, where it cannot be skipped.
       - name: Formatting (the files this change touches)
@@ -215,6 +221,12 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Partition guards (against the pack's private list)
         run: pnpm exec vitest run --project fast tests/unit/content-pack-partition.guard.test.ts
+      # Unused files, exports and dependencies (knip). Composed, because the pack
+      # uses public exports; the legacy baseline may only go down.
+      - name: Quality ratchet (dead code)
+        run: |
+          git fetch --no-tags --depth=1 origin main
+          node scripts/quality/ratchet.ts dead --against FETCH_HEAD
 
   # The design rules of the new UI (tests/e2e/ui-*.spec.ts) on every pull request,
   # on Linux: text width and wrapping depend on the OS's font rendering, so a Mac-only

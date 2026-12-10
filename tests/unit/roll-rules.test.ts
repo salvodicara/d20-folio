@@ -237,6 +237,42 @@ describe("roll rules: rerolls, floors and dice on a roll compile to roll clauses
     ]);
   });
 
+  it("a weapon attack bonus is a clause on the weapons, read back with its source and toggle", () => {
+    expect(
+      compileGrant({ type: "weapon-attack-bonus", amount: 2, scope: "ranged" })
+    ).toEqual([
+      { op: "clause", target: "weapon:attack-bonus", amount: 2, scope: "ranged" },
+    ]);
+    const out = evaluateGrants(
+      [
+        source("archery", [{ type: "weapon-attack-bonus", amount: 2, scope: "ranged" }]),
+        source("sacred-weapon", [
+          {
+            type: "while-active",
+            activeKey: "sacred-weapon-lit",
+            grants: [
+              {
+                type: "weapon-attack-bonus",
+                amount: { ability: "CHA", min: 1 },
+                scope: "any",
+              },
+            ],
+          },
+        ]),
+      ],
+      new Set(["sacred-weapon-lit"])
+    );
+    expect(out.weaponAttackBonuses).toEqual([
+      { amount: 2, scope: "ranged", sourceId: "archery" },
+      {
+        amount: { ability: "CHA", min: 1 },
+        scope: "any",
+        sourceId: "sacred-weapon",
+        whileActiveKey: "sacred-weapon-lit",
+      },
+    ]);
+  });
+
   it("a die added to or taken from a roll is a clause on that roll", () => {
     expect(
       compileGrant({

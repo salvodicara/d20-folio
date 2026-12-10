@@ -52,12 +52,18 @@ test-watch:
 lint:
     pnpm lint --max-warnings 0
 
+# Quality ratchet: size, complexity, copied code and dead exports, against a
+# baseline that may only go down (scripts/quality/ratchet.ts). `just quality --update`
+# tightens the baseline after a cleanup.
+quality *args:
+    node scripts/quality/ratchet.ts size clones dead {{args}}
+
 # Format code
 fmt:
     pnpm format
 
 # Full CI check (typecheck + lint + app tests + Functions tests + build)
-ci: check lint test test-functions build
+ci: check lint quality test test-functions build
 
 # The SRD-only lane — the composition the public repo snapshot builds:
 # `@pack` pinned to the typed-empty stub (VITE_CONTENT_PACK=0), pack suites
