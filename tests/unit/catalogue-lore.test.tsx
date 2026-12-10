@@ -9,7 +9,9 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { LoreSection } from "@/components/shared/LoreSection";
 import { MONSTERS } from "@/data/monsters";
 import { monsterSpec } from "@/features/compendium/picker/specs/monster";
-import i18n, { ensureLocale, ensureSrdKind } from "@/i18n";
+import i18n, { ensureEnProse, ensureLocale, ensureSrdKind } from "@/i18n";
+import publicRacesEn from "@/i18n/en/srd/races.json";
+import publicSubclassesEn from "@/i18n/en/srd/subclasses.json";
 import publicMonstersEn from "@/i18n/en/srd/monsters.json";
 import { hasSrd } from "@/i18n/resolver";
 
@@ -70,5 +72,28 @@ describe("LoreSection", () => {
   it("draws nothing when an entry has no lore", () => {
     const { container } = render(<LoreSection text={undefined} />);
     expect(container.innerHTML).toBe("");
+  });
+});
+
+/** Species and subclasses carry their lore as data until their detail page lands. */
+describe("species and subclass lore", () => {
+  beforeAll(async () => {
+    await ensureLocale("it");
+    await ensureEnProse();
+  });
+
+  const cases = [
+    ["race", publicRacesEn],
+    ["subclass", publicSubclassesEn],
+  ] as const;
+
+  it.each(
+    cases.flatMap(([kind, catalogue]) =>
+      (["en", "it"] as const).map((locale) => [kind, locale, catalogue] as const)
+    )
+  )("every public %s has its lore in %s", (kind, locale, catalogue) => {
+    const ids = Object.keys(catalogue).filter((id) => !id.includes("."));
+    expect(ids.length).toBeGreaterThan(5);
+    expect(ids.filter((id) => !hasSrd(kind, id, "lore", locale))).toEqual([]);
   });
 });
