@@ -184,7 +184,11 @@ describe("the comparison names the sheet and the section", () => {
 
   it("a passive rule moves the grants section, and only the attack line it shows on", async () => {
     const ON_THE_ATTACK_LINE = new Set(["spell-damage-outcome", "cantrip-effect-rider"]);
-    const documents = await fixtures();
+    // Only the homebrew wizard's documents: each kind digests them twice, and the
+    // other sheets cannot move when only the wizard's grants change.
+    const documents = (await fixtures()).filter((d) =>
+      d.path.includes("/wizard-5-homebrew")
+    );
     const before = await digestDocuments(documents, false);
     for (const kind of [
       "component-waiver",
