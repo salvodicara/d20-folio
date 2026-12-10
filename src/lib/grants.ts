@@ -29,8 +29,6 @@ import type {
   FeatCategory,
   ReactionTrigger,
   SpellSchool,
-  WeaponCategory,
-  WeaponType,
 } from "@/data/types";
 import {
   AC_BONUS_CONDITIONS,
@@ -57,9 +55,12 @@ import {
   compileActivity,
   pushAttackRow,
   type AttackRows,
+  type FormAttack,
   type ManifestedWeapon,
   type WeaponBonusAttack,
 } from "@/lib/rules/attack-activities";
+// The private pack's tests read this row type from here.
+export type { FormAttack } from "@/lib/rules/attack-activities";
 import { ABILITY_CODES } from "@/types/ability";
 import type { DamageType } from "@/types/damage";
 import {
@@ -974,45 +975,6 @@ export interface GrantedAction {
   requiresActionThisTurn?: string;
   /** What using it does, as structured effects. */
   effects?: ReadonlyArray<CatalogueEffect>;
-}
-
-/**
- * A natural-weapon attack row a TRANSFORMATION form grants while active (Wild
- * Shape beast bite, Starry Form Archer attack, Armorer Thunder Pulse). The
- * normalised aggregate view the attack-row consumer (`resolveFormAttacks`)
- * reads — `activeKey` is the wrapping `while-active` toggle (so the UI can name
- * the form), `sourceId` the originating feature (so the UI can attribute it).
- * Only present in the aggregate while its form toggle is lit (the evaluator
- * collects it inside the active `while-active` branch). Distinct from a
- * `ManifestedWeapon` (always-on once the feature is owned) — a form attack
- * retracts the moment the form is toggled off.
- */
-export interface FormAttack {
-  sourceId: string;
-  /** The wrapping `while-active` toggle id (the lit form). */
-  activeKey: string;
-  id: string;
-  name: LocText;
-  category: WeaponCategory;
-  weaponType: WeaponType;
-  damageDie: string;
-  /** S12b — the form-attack die keyed by threshold level (Stars Archer
-   *  `{ 3: "1d8", 10: "2d8" }`); `resolveFormAttacks` resolves it at the
-   *  character's level, falling back to `damageDie`. Omit for a flat die. */
-  damageDieByLevel?: Readonly<Record<number, string>>;
-  damageType: DamageType;
-  properties: ReadonlyArray<string>;
-  /** Fixed attack/damage ability (Armorer INT); omitted → derive from STR/DEX. */
-  attackAbility?: AbilityCode;
-  /** Whether the form attack is wielded with proficiency (default true). */
-  proficient: boolean;
-  /** A once-per-turn extra-damage rider on a hit (Infiltrator Lightning Launcher
-   *  +1d6 Lightning). `resolveFormAttacks` folds it into `summary.extraDamage`. */
-  oncePerTurnExtra?: { dice: string; damageType: DamageType };
-  /** An on-hit self-side reminder ({@link LocText} ref — Guardian Disadvantage,
-   *  Dreadnaught push/pull), sourced from the grant's `<ref>.note` catalogue key.
-   *  Omitted when the form weapon carries no reminder. Routed to `summary.effect`. */
-  note?: LocText;
 }
 
 /**
@@ -2661,12 +2623,15 @@ export function evaluateGrants(
   const grantedActions: GrantedAction[] = [];
 
   // Manifested weapons (Soulknife Psychic Blades) — deduped by id.
-  const attackRows: AttackRows = { weaponBonusAttacks: [], manifestedWeapons: [] };
+  const attackRows: AttackRows = {
+    weaponBonusAttacks: [],
+    manifestedWeapons: [],
+    formAttacks: [],
+  };
 
   // Form-swap attack rows (Wild Shape / Arcane Armor / Starry Form) — only the
   // rows from ACTIVE forms land here (collected inside the active `while-active`
   // branch). Deduped by id.
-  const formAttacks: FormAttack[] = [];
 
   // Conjured pact weapons (Pact of the Blade) — deduped by sourceId.
   const pactWeapons: PactWeapon[] = [];
@@ -3605,36 +3570,19 @@ export function evaluateGrants(
         break;
       }
 
-      // ── Form attack (Wild Shape / Arcane Armor / Starry Form) ──────────
-      case "form-attack":
-        // A form attack is meaningful ONLY while its form toggle is lit — it
-        // MUST sit inside a `while-active` block, so `activeKey` is the wrapping
-        // toggle the evaluator stamped on recursion. An always-on `form-attack`
-        // (no wrapping toggle, `activeKey === undefined`) is a data error: skip
-        // it rather than leak a permanent natural weapon. Dedupe by id (first
-        // source wins, keeping attribution).
-        if (activeKey !== undefined && !formAttacks.some((f) => f.id === g.id)) {
-          formAttacks.push({
-            sourceId,
-            activeKey,
-            id: g.id,
-            name: grantField(gref, "name", g.name),
-            category: g.category,
-            weaponType: g.weaponType,
-            damageDie: g.damageDie,
-            ...(g.damageDieByLevel ? { damageDieByLevel: g.damageDieByLevel } : {}),
-            damageType: g.damageType,
-            properties: g.properties,
-            ...(g.attackAbility ? { attackAbility: g.attackAbility } : {}),
-            proficient: g.proficient ?? true,
-            ...(g.oncePerTurnExtra ? { oncePerTurnExtra: g.oncePerTurnExtra } : {}),
-            // A localizable on-hit reminder is carried iff the catalogue has the
-            // `<ref>.note` key (mirrors how `granted-action` emits its catalogue
-            // `description` from presence, not an inline value — GR7).
-            ...(hasGrantField(gref, "note") ? { note: grantField(gref, "note") } : {}),
-          });
-        }
+      // Migrated to the Activity half of the compiler (`rules/attack-activities`).
+      // A form attack needs the lit toggle it sits in: `activeKey`.
+      case "form-attack": {
+        const piece = compileActivity(g);
+        if (!piece) break;
+        const names = {
+          name: grantField(gref, "name", g.name),
+          // The on-hit reminder is carried iff the catalogue has `<ref>.note`.
+          ...(hasGrantField(gref, "note") ? { note: grantField(gref, "note") } : {}),
+        };
+        pushAttackRow(attackRows, piece, sourceId, names, activeKey);
         break;
+      }
 
       // ── Pact weapon (Warlock Pact of the Blade) ───────────────────────
       case "pact-weapon":
@@ -4040,7 +3988,7 @@ export function evaluateGrants(
     grantedActions,
     manifestedWeapons: attackRows.manifestedWeapons,
     weaponBonusAttacks: attackRows.weaponBonusAttacks,
-    formAttacks,
+    formAttacks: attackRows.formAttacks,
     pactWeapons,
     pactWeaponRiders,
     familiarEnhancements,

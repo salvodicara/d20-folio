@@ -9,7 +9,13 @@
  * the row the attack readers take today. The readers move onto the `Activity` type
  * in a later step, once every attack-row kind compiles here.
  */
-import type { ActionType, WeaponCategory, WeaponMastery, WeaponType } from "@/data/types";
+import type {
+  AbilityCode,
+  ActionType,
+  WeaponCategory,
+  WeaponMastery,
+  WeaponType,
+} from "@/data/types";
 import type { Grant } from "@/lib/grant-schema";
 import type { LocText } from "@/lib/loc-text";
 import type { DamageType } from "@/types/damage";
@@ -42,7 +48,26 @@ export interface ManifestedWeaponPiece {
   bonusAction?: { slot: ActionType; damageDie: string };
 }
 
-export type AttackActivityPiece = WeaponBonusAttackPiece | ManifestedWeaponPiece;
+/** A natural weapon a form grants while its toggle is lit (a beast's bite). */
+export interface FormAttackPiece {
+  piece: "activity";
+  target: "attack-row:form";
+  id: string;
+  category: WeaponCategory;
+  weaponType: WeaponType;
+  damageDie: string;
+  damageDieByLevel?: Readonly<Record<number, string>>;
+  damageType: DamageType;
+  properties: ReadonlyArray<string>;
+  attackAbility?: AbilityCode;
+  proficient: boolean;
+  oncePerTurnExtra?: { dice: string; damageType: DamageType };
+}
+
+export type AttackActivityPiece =
+  | WeaponBonusAttackPiece
+  | ManifestedWeaponPiece
+  | FormAttackPiece;
 
 /** The Activity a Grant compiles to, or `null` when the kind is not an Activity here. */
 export function compileActivity(grant: Grant): AttackActivityPiece | null {
@@ -77,6 +102,21 @@ export function compileActivity(grant: Grant): AttackActivityPiece | null {
               },
             }
           : {}),
+      };
+    case "form-attack":
+      return {
+        piece: "activity",
+        target: "attack-row:form",
+        id: grant.id,
+        category: grant.category,
+        weaponType: grant.weaponType,
+        damageDie: grant.damageDie,
+        ...(grant.damageDieByLevel ? { damageDieByLevel: grant.damageDieByLevel } : {}),
+        damageType: grant.damageType,
+        properties: grant.properties,
+        ...(grant.attackAbility ? { attackAbility: grant.attackAbility } : {}),
+        proficient: grant.proficient ?? true,
+        ...(grant.oncePerTurnExtra ? { oncePerTurnExtra: grant.oncePerTurnExtra } : {}),
       };
     default:
       return null;
@@ -119,6 +159,36 @@ export interface ManifestedWeapon {
   bonusAction?: { name: LocText; slot: ActionType; damageDie: string };
 }
 
+/**
+ * A natural-weapon attack row a form grants while active (a beast's bite, a
+ * starlit bow). Only in the aggregate while its toggle is lit: `activeKey` names
+ * the form, `sourceId` the feature. Unlike a manifested weapon, it retracts the
+ * moment the form ends.
+ */
+export interface FormAttack {
+  sourceId: string;
+  /** The wrapping `while-active` toggle id (the lit form). */
+  activeKey: string;
+  id: string;
+  name: LocText;
+  category: WeaponCategory;
+  weaponType: WeaponType;
+  damageDie: string;
+  /** The die keyed by threshold level (`{ 3: "1d8", 10: "2d8" }`); the reader
+   *  resolves it at the character's level, falling back to `damageDie`. */
+  damageDieByLevel?: Readonly<Record<number, string>>;
+  damageType: DamageType;
+  properties: ReadonlyArray<string>;
+  /** A fixed attack and damage ability; omitted, the reader derives STR or DEX. */
+  attackAbility?: AbilityCode;
+  /** Whether the form attack is wielded with proficiency (default true). */
+  proficient: boolean;
+  /** A once-per-turn extra damage on a hit, folded into the row's extra damage. */
+  oncePerTurnExtra?: { dice: string; damageType: DamageType };
+  /** An on-hit reminder from the grant's `<ref>.note` catalogue key, when it has one. */
+  note?: LocText;
+}
+
 /** The names the evaluator resolves through the grant's catalogue reference. */
 export interface AttackRowNames {
   name: LocText;
@@ -126,23 +196,29 @@ export interface AttackRowNames {
   nameEn?: string;
   /** The name of a manifested weapon's Bonus Action attack. */
   bonusActionName?: LocText;
+  /** A form attack's on-hit reminder. */
+  note?: LocText;
 }
 
 /** The attack readers' rows, each in grant order. */
 export interface AttackRows {
   weaponBonusAttacks: WeaponBonusAttack[];
   manifestedWeapons: ManifestedWeapon[];
+  formAttacks: FormAttack[];
 }
 
 /**
  * Add a compiled piece's row. The same id from a second source adds nothing: the
- * first source wins and keeps the attribution.
+ * first source wins and keeps the attribution. `activeKey` is the `while-active`
+ * toggle the grant sits in, if any: a form attack outside one is a data error and
+ * adds no row, so a natural weapon never leaks onto the sheet for good.
  */
 export function pushAttackRow(
   rows: AttackRows,
   piece: AttackActivityPiece,
   sourceId: string,
-  names: AttackRowNames
+  names: AttackRowNames,
+  activeKey?: string
 ): void {
   switch (piece.target) {
     case "attack-row:weapon-bonus":
@@ -150,6 +226,10 @@ export function pushAttackRow(
       return;
     case "attack-row:manifested-weapon":
       pushManifestedWeapon(rows.manifestedWeapons, piece, sourceId, names);
+      return;
+    case "attack-row:form":
+      if (activeKey !== undefined)
+        pushFormAttack(rows.formAttacks, piece, sourceId, names, activeKey);
   }
 }
 
@@ -193,5 +273,31 @@ function pushManifestedWeapon(
     ...(piece.bonusAction && names.bonusActionName
       ? { bonusAction: { name: names.bonusActionName, ...piece.bonusAction } }
       : {}),
+  });
+}
+
+function pushFormAttack(
+  rows: FormAttack[],
+  piece: FormAttackPiece,
+  sourceId: string,
+  names: AttackRowNames,
+  activeKey: string
+): void {
+  if (rows.some((row) => row.id === piece.id)) return;
+  rows.push({
+    sourceId,
+    activeKey,
+    id: piece.id,
+    name: names.name,
+    category: piece.category,
+    weaponType: piece.weaponType,
+    damageDie: piece.damageDie,
+    ...(piece.damageDieByLevel ? { damageDieByLevel: piece.damageDieByLevel } : {}),
+    damageType: piece.damageType,
+    properties: piece.properties,
+    ...(piece.attackAbility ? { attackAbility: piece.attackAbility } : {}),
+    proficient: piece.proficient,
+    ...(piece.oncePerTurnExtra ? { oncePerTurnExtra: piece.oncePerTurnExtra } : {}),
+    ...(names.note ? { note: names.note } : {}),
   });
 }
