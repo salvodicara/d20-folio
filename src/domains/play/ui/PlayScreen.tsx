@@ -18,6 +18,9 @@ import {
 import { hpTone, stripShown } from "@/domains/play/play-strip";
 import { PlayCentre, type CentreTab } from "@/domains/play/ui/PlayCentre";
 import { PlayEffects } from "./PlayEffects";
+import { PlayMedal } from "./PlayMedal";
+import { useSheetPortrait, type SheetPortrait } from "./PlayPortrait";
+import { useUndoMenuActions } from "./use-undo-menu-actions";
 import { PlayAbilitySave } from "./PlayAbilitySave";
 import { PlayNumberPane } from "./PlayNumberPane";
 import type { SheetNumberKey } from "@/domains/play/play-number-view";
@@ -61,9 +64,6 @@ import { asLocale, type Locale } from "@/lib/locale";
 import { localeDistance } from "@/lib/utils";
 import { useCombatStatusStore } from "@/features/campaigns/global-combat-context";
 import { useAuthStore } from "@/stores/authStore";
-import { useUndoStore } from "@/stores/undoStore";
-import { useToasts } from "@/hooks/useToasts";
-import { useUndoActions } from "@/hooks/useUndoActions";
 import { useUndoRedoShortcut } from "@/hooks/useUndoRedoShortcut";
 import { useCharacterStore } from "@/stores/characterStore";
 import { useCombatStore } from "@/stores/combatStore";
@@ -71,7 +71,6 @@ import type { CharacterDoc } from "@/types/character";
 import {
   Button,
   Chip,
-  HpRing,
   Icon,
   ICON_NAMES,
   type IconName,
@@ -149,18 +148,6 @@ function sectionIcon(id: Section, classId: string): IconName {
 
 const signed = (n: number) => (n >= 0 ? `+${n}` : `−${Math.abs(n)}`);
 
-/** The undo and redo keys, as a menu entry's trailing hint, on a device with a
- *  keyboard and a fine pointer only (a phone has neither). */
-function undoKeyHints(): { undo: string; redo: string } {
-  const fine =
-    typeof window.matchMedia === "function" &&
-    window.matchMedia("(pointer: fine)").matches;
-  if (!fine) return { undo: "", redo: "" };
-  return /Mac|iPhone|iPad/.test(navigator.platform)
-    ? { undo: " · ⌘Z", redo: " · ⌘⇧Z" }
-    : { undo: " · Ctrl+Z", redo: " · Ctrl+Shift+Z" };
-}
-
 export function PlayScreen() {
   const { characterId } = useParams<{ characterId: string }>();
   const { t } = useTranslation();
@@ -229,36 +216,12 @@ export function PlaySheet({
   const [xpOpen, setXpOpen] = useState(false);
   const sheetExport = useSheetExport();
   const owner = !!doc && doc.id === characterId && !readonly && !!uid;
-  // undo and redo past the toast (every editor's Edit menu, and ⌘Z / ⌘⇧Z), naming
-  // what they take back or put again
+  // the portrait's add / change / reposition / remove, the owner's only (classic parity)
+  const portrait = useSheetPortrait(owner);
+  // undo and redo past the toast (every editor's Edit menu, and ⌘Z / ⌘⇧Z)
   // the new UI's windows are native <dialog>s: no ⌘Z while any is open
   useUndoRedoShortcut(readonly, { anyDialog: true });
-  const { triggerUndo, triggerRedo } = useUndoActions();
-  const { toastMessage } = useToasts();
-  const undoTop = useUndoStore((s) => s.past.at(-1));
-  const redoTop = useUndoStore((s) => s.future.at(-1));
-  // a keyboard's shortcut beside the entry, so it can be learned (not on touch)
-  const keys = undoKeyHints();
-  const undoActions: PageMenuAction[] = owner
-    ? [
-        ...(undoTop
-          ? [
-              {
-                label: `${t("combat.undoControl", { action: toastMessage(undoTop.label) })}${keys.undo}`,
-                onSelect: () => void triggerUndo(),
-              },
-            ]
-          : []),
-        ...(redoTop
-          ? [
-              {
-                label: `${t("combat.redoControl", { action: toastMessage(redoTop.label) })}${keys.redo}`,
-                onSelect: () => void triggerRedo(),
-              },
-            ]
-          : []),
-      ]
-    : [];
+  const undoActions = useUndoMenuActions(owner);
   // The phone keeps its hero compact (#1473, D&D Beyond's phone header): the two rests
   // stay in the header, passing time joins «Sali di livello» in the ⋮ menu.
   const phone = useMediaQuery("(max-width: 800px)");
@@ -323,6 +286,8 @@ export function PlaySheet({
           },
         ]
       : []),
+    // the portrait's entries last: rarely used, and the medal is their first way in
+    ...portrait.actions,
   ];
   usePageMenuActions(sheetActions);
 
@@ -441,7 +406,9 @@ export function PlaySheet({
         rests={rests}
         actions={sheetActions}
         onXp={() => setXpOpen(true)}
+        portrait={portrait}
       />
+      {portrait.ui}
       {/* an XP table that reached the next level: the note, its one action */}
       {levelUp && view.levelUpCue === "xp-ready" && (
         <div className="f-note f-save-due" data-c="res" role="status">
@@ -547,6 +514,7 @@ function PlayHeader({
   rests,
   actions,
   onXp,
+  portrait,
 }: {
   doc: CharacterDoc;
   view: PlayHeaderView;
@@ -557,6 +525,8 @@ function PlayHeader({
   actions: PageMenuAction[];
   /** opens «Experience points» from the XP line */
   onXp: () => void;
+  /** The owner's portrait controls: the medal opens them. */
+  portrait?: SheetPortrait;
 }) {
   const { t } = useTranslation();
   const readonly = useSheetReadonly();
@@ -603,15 +573,10 @@ function PlayHeader({
         aria-label={view.name}
       >
         <div className="f-char-medal">
-          <HpRing
-            hp={view.hp.current}
-            max={view.hp.max}
-            temp={view.hp.temp}
+          <PlayMedal
+            view={view}
             size={tiny ? 86 : narrow ? 88 : 120}
-            portrait={view.portraitUrl ?? undefined}
-            crop={view.portraitCrop}
-            name={view.name}
-            ornate
+            portrait={portrait}
           />
         </div>
         <div className="f-char-id">
