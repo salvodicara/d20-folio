@@ -69,7 +69,7 @@ export function PlaySenses({
                   ) : (
                     <button
                       type="button"
-                      className="f-range-open"
+                      className="f-link"
                       aria-haspopup="dialog"
                       aria-label={`${name}: ${shown}`}
                       onClick={() => setSense(s)}

@@ -20,7 +20,7 @@
  *   the computed one back. Both undoable. Speed is typed in the player's units (metres
  *   in Italian) and stored in feet. A read-only sheet shows the number alone.
  */
-import { useId, useState } from "react";
+import { Fragment, useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import {
@@ -301,33 +301,37 @@ function MovementList({
         {speeds.map((s) => {
           const name = t(`character.speed_${s.kind}`);
           return (
-            <li key={s.kind} className="f-range-row">
-              <span>{name}</span>
-              {readonly ? (
-                <b>{ft(s.ft)}</b>
-              ) : (
-                <button
-                  type="button"
-                  className="f-range-open"
-                  aria-expanded={editing === s.kind}
-                  aria-label={`${name}: ${ft(s.ft)}`}
-                  onClick={() => setEditing(editing === s.kind ? null : s.kind)}
-                >
-                  {ft(s.ft)}
-                </button>
-              )}
+            <Fragment key={s.kind}>
+              <li>
+                <span>{name}</span>
+                {readonly ? (
+                  <b>{ft(s.ft)}</b>
+                ) : (
+                  <button
+                    type="button"
+                    className="f-link"
+                    aria-expanded={editing === s.kind}
+                    aria-label={`${name}: ${ft(s.ft)}`}
+                    onClick={() => setEditing(editing === s.kind ? null : s.kind)}
+                  >
+                    {ft(s.ft)}
+                  </button>
+                )}
+              </li>
               {editing === s.kind && (
-                <PlayRangeField
-                  doc={doc}
-                  field="speedOverrides"
-                  kind={s.kind}
-                  name={name}
-                  computedFt={computedRanges(doc).speeds[s.kind] ?? s.ft}
-                  locale={locale}
-                  onDone={() => setEditing(null)}
-                />
+                <li>
+                  <PlayRangeField
+                    doc={doc}
+                    field="speedOverrides"
+                    kind={s.kind}
+                    name={name}
+                    computedFt={computedRanges(doc).speeds[s.kind] ?? s.ft}
+                    locale={locale}
+                    onDone={() => setEditing(null)}
+                  />
+                </li>
               )}
-            </li>
+            </Fragment>
           );
         })}
         <li>

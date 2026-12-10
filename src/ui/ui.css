@@ -2517,28 +2517,6 @@
 .fui .f-ab-parts b {
   color: var(--strong);
 }
-/* a sense's or another speed's range is a button: tap it to set it by hand (#1608) */
-.fui .f-range-open {
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  font-weight: 600;
-  color: var(--strong);
-  cursor: pointer;
-  text-decoration: underline dotted;
-  text-underline-offset: 4px;
-}
-.fui .f-range-open:hover {
-  text-decoration-style: solid;
-}
-/* the speed's range field opens under its row, the full width */
-.fui .f-ab-parts > li.f-range-row {
-  flex-wrap: wrap;
-}
-.fui .f-range-row > .f-num-field {
-  flex-basis: 100%;
-}
 /* on a phone the label sits under the number, the save under the label */
 @media (max-width: 800px) {
   .fui .f-sheet .f-ab-save {
