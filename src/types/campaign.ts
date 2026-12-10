@@ -671,7 +671,8 @@ export interface ChronicleDoc {
   lastEditedBy: string;
   /** Timestamp of last edit */
   lastEditedAt: Date;
-  /** Version history (capped at ~50 entries) */
+  /** Version history, newest first: at most 10 entries and a UTF-8 byte budget
+   *  (`capVersions` in chronicle-versions.ts) */
   versions: ChronicleVersion[];
 }
 
