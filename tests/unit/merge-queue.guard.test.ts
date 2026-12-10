@@ -25,13 +25,17 @@ describe("the merge queue can run CI's checks", () => {
 
   it("no CI job is skipped in the queue by an if: that ignores merge_group", () => {
     const gated = [...CI.matchAll(/^ {4}if: (.*)$/gm)].map((m) => m[1] ?? "");
-    expect(gated.filter((condition) => !condition.includes("merge_group"))).toEqual([]);
+    const skippable = gated.filter(
+      (condition) => !condition.includes("merge_group") && condition !== "always()"
+    );
+    expect(skippable).toEqual([]);
   });
 });
 
 /**
- * scripts/merge-pr.sh waits for the checks main's ruleset requires, by name. A CI job
- * renamed without the script would leave it waiting forever (or merging without it).
+ * scripts/merge-pr.sh waits for the one check main's ruleset requires, `CI gate`, by name.
+ * The gate passes only when every other CI job succeeded, so a job left out of its
+ * `needs` would merge unchecked.
  */
 describe("merge-pr.sh waits for CI's real check names", () => {
   const script = readFileSync(join(__dirname, "..", "..", "scripts/merge-pr.sh"), "utf8");
@@ -43,15 +47,20 @@ describe("merge-pr.sh waits for CI's real check names", () => {
       )
       .matchAll(/"([^"]+)"/g),
   ].map((m) => m[1] ?? "");
-  const jobNames = [...CI.matchAll(/^ {4}name: (.+)$/gm)].map((m) => m[1] ?? "");
-  const expand = (name: string) =>
-    name.includes("${{ matrix.shard }}")
-      ? [1, 2].map((n) => name.replace("${{ matrix.shard }}", String(n)))
-      : [name];
+  const jobIds = [
+    ...CI.slice(CI.indexOf("\njobs:\n")).matchAll(/^ {2}([\w-]+):\n/gm),
+  ].map((m) => m[1] ?? "");
+  const gate = CI.slice(CI.indexOf("\n  gate:\n"));
+  const needs = (/^ {4}needs: \[(.+)\]$/m.exec(gate)?.[1] ?? "").split(", ");
 
-  it("each required check is a CI job, and every CI job is required", () => {
-    expect(required.length).toBeGreaterThan(0);
-    expect([...required].sort()).toEqual(jobNames.flatMap(expand).sort());
+  it("requires only the CI gate", () => {
+    expect(required).toEqual(["CI gate"]);
+    expect(gate).toMatch(/^ {4}name: CI gate$/m);
+  });
+
+  it("the gate waits for every other CI job and runs even when one fails", () => {
+    expect([...needs].sort()).toEqual(jobIds.filter((id) => id !== "gate").sort());
+    expect(gate).toMatch(/^ {4}if: always\(\)$/m);
   });
 });
 

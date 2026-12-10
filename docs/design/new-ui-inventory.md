@@ -61,18 +61,18 @@ Which build: rows assume a player who turned the new UI on in Settings. Two thin
 | Number panes: AC, initiative, speed, HP max, saves, skills, passives                | present |                                                                          |
 | Proficiency bonus pane                                                              | present |                                                                          |
 | Abilities                                                                           | partial | A fixed override only; the base score cannot be edited                   |
-| Skill and save proficiency dots                                                     | missing |                                                                          |
+| Skill and save proficiency dots                                                     | present | #1516                                                                    |
 | Senses                                                                              | partial | Shown; ranges cannot be edited                                           |
 | Other speeds (fly, swim, climb), jumps                                              | partial | Shown in the Speed pane; ranges cannot be edited                         |
 | Spend a slot or use; slot→tracker refill                                            | present |                                                                          |
 | Restore a slot or use by hand; Font of Magic conversions                            | present |                                                                          |
 | Item charges on the Resources rail                                                  | present | A charge not rolled yet stays a display                                  |
 | Items: quantity, equip, remove, attune, Wild Shape gear, scrolls                    | present |                                                                          |
-| Items: add from the catalogue                                                       | partial | Free only; cannot buy and pay gold                                       |
-| Items: custom item                                                                  | partial | Created, then cannot be edited                                           |
-| Items: edit a row, sell, search                                                     | missing |                                                                          |
+| Items: add from the catalogue                                                       | present | Buy and pay gold, or free (#1579)                                        |
+| Items: custom item                                                                  | present | Editable after creation (#1579)                                          |
+| Items: edit a row, sell, search                                                     | present | #1579                                                                    |
 | Coins                                                                               | present |                                                                          |
-| Spells: add, custom, Wizard spellbook copy                                          | partial | Only for a prepared class caster; others cannot add any spell            |
+| Spells: add, custom, Wizard spellbook copy                                          | present | Every caster adds and removes (#1511)                                    |
 | Spells: prepare                                                                     | present |                                                                          |
 | Spells: slot max override                                                           | present |                                                                          |
 | Spells: remove, edit a custom spell                                                 | missing |                                                                          |
@@ -80,20 +80,20 @@ Which build: rows assume a player who turned the new UI on in Settings. Two thin
 | Features: read, uses left, rules text; companions and summons                       | present |                                                                          |
 | Features: notes, homebrew add, re-pick, feat spell repair, search                   | partial | No search; a homebrew feature cannot be edited or removed yet            |
 | Defenses: show, temporary add, chosen resistance                                    | present |                                                                          |
-| Defenses: permanent edits                                                           | missing |                                                                          |
-| Proficiencies: armor, weapons, tools, languages                                     | partial | Read-only                                                                |
+| Defenses: permanent edits                                                           | present | «Gestisci difese» (#1516)                                                |
+| Proficiencies: armor, weapons, tools, languages                                     | present | «Gestisci competenze» (#1516)                                            |
 | Bio: portrait, story, personality, appearance, alignment, player name, quote        | missing |                                                                          |
 | Build edits (species, class, subclass, background) outside level-up                 | missing |                                                                          |
 | Character name                                                                      | missing | Cannot rename                                                            |
 | XP                                                                                  | present |                                                                          |
 | Level-up entry                                                                      | present |                                                                          |
-| Personal notes post-it                                                              | missing |                                                                          |
-| Undo                                                                                | partial | Toast undo only; no redo, no ⌘Z / ⌘⇧Z                                    |
+| Personal notes post-it                                                              | present | #1529                                                                    |
+| Undo                                                                                | present | Restore by hand, redo, ⌘Z / ⌘⇧Z (#1528)                                  |
 | Playbook                                                                            | partial | Read-only; no edit, reorder or JSON import                               |
 | Situational rules reference (cover, mounted, underwater, pace)                      | missing |                                                                          |
 | Session log and report                                                              | present |                                                                          |
 | PDF and JSON export, snapshots                                                      | present | From the sheet's ⋯ menu                                                  |
-| Share link: create, copy, revoke                                                    | missing | A shared sheet can be viewed, not shared                                 |
+| Share link: create, copy, revoke                                                    | present | «Condividi» in the sheet menu (#1522)                                    |
 | Versatile two-handed damage; action pins and search                                 | partial | Versatile damage shown; no action pins or search                         |
 
 ## Roster
@@ -102,9 +102,9 @@ Which build: rows assume a player who turned the new UI on in Settings. Two thin
 | ---------------------------------------- | ------- | ------------------------------------------------------- |
 | Open, clone, JSON export, import, delete | present | Delete asks to type the name                            |
 | Sorting, empty state                     | present |                                                         |
-| Load error and Retry                     | missing | A failed load shows the first-run tiles                 |
-| Search; multi-select and bulk actions    | missing |                                                         |
-| Retire and restore                       | missing | Retired characters show the tag but cannot come back    |
+| Load error and Retry                     | present | «Riprova» (#1575)                                       |
+| Search; multi-select and bulk actions    | present | #1576                                                   |
+| Retire and restore                       | present | #1576                                                   |
 | PDF from the card                        | partial | Only from the sheet                                     |
 | Free-plan cap (20)                       | missing | Not enforced or explained (the cap is client-side only) |
 
@@ -115,7 +115,7 @@ Which build: rows assume a player who turned the new UI on in Settings. Two thin
 | Class, background, species and lineage, abilities, equipment, name    | present |                                                                                                                                                    |
 | Level-1 class picks (Fighting Style, Mastery, invocations, Expertise) | present | Classic leaves these for later                                                                                                                     |
 | Exit confirmation                                                     | present |                                                                                                                                                    |
-| Class skills, cantrips and spells, languages, tools, feat spells      | missing | Auto-filled from the ready-made template                                                                                                           |
+| Class skills, cantrips and spells, languages, tools, feat spells      | present | «Scelte» step (parity #3)                                                                                                                          |
 | Start above level 1, subclass, rolled HP                              | present | Quick create stays at level 1; the starting level and level answers are lost on a page reload (accepted, 12-09); single-class only, as the classic |
 | Alignment                                                             | present | «Non allineato» only from the Bio tab                                                                                                              |
 | Quick create                                                          | partial | No Randomize, no editable one-page preset                                                                                                          |

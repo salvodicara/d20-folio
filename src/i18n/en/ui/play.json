@@ -29,6 +29,7 @@
     "dc": "DC {{dc}}",
     "healing": "{{amount}} HP",
     "report": "Report",
+    "reportCleared": "Log cleared",
     "ask": {
       "whichSlot": "Which slot?",
       "onWhomMany": "On whom? (up to {{count}})",
@@ -567,6 +568,10 @@
         "sp": "10 sp = 1 gp",
         "cp": "100 cp = 1 gp"
       }
+    },
+    "move": {
+      "spend": "Move {{step}}",
+      "back": "Take back {{step}}"
     },
     "number": {
       "jumpValue": "{{running}} · {{standing}} standing",
