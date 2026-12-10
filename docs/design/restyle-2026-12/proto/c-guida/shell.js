@@ -30,7 +30,7 @@
     return `
     <aside class="sidebar" aria-label="${esc(S.appName)}">
       <a class="brand" href="${withLang("roster.html")}"><span class="brand-mark">${icon("book-open-text")}</span><span translate="no">${esc(S.appName)}</span></a>
-      <button class="search" type="button" data-focus-ask aria-keyshortcuts="Meta+K">${icon("search")}<span>${esc(S.searchHint)}</span><kbd>⌘K</kbd></button>
+      <button class="search" type="button" data-focus-ask aria-keyshortcuts="Meta+K">${icon("search")}<span>${esc(S.searchHint)}</span></button>
       <nav class="nav" aria-label="${esc(S.appName)}">
         <a href="${withLang("roster.html")}" ${current === "roster" || current === "play" ? 'aria-current="page"' : ""}>${icon("users")}${esc(S.navCharacters)}</a>
         <div class="nav-sub">

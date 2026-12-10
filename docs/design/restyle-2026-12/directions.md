@@ -53,7 +53,16 @@ Every direction carries the 2026-12 requirements in the same places: a personal 
 three moves, each with two reasons, one-tap situations that reset each round, pin, hide, and a
 global off switch), «Il DM deve sapere», «Di' al DM: tira 1d20 + 4», typed damage, no hit
 chance, and a «Cosa tiro?» box. What differs is where the player lives and how a turn is taken.
-The sections below describe what was built, not what was planned.
+The sections below describe what was built, not what was planned. On 2026-12-10 the owner set
+the eight [principles](PRINCIPLES.md), and all three directions were revised against them:
+
+- the plan became one «Consiglio» line;
+- the captions that explained the app went;
+- numbers open popovers;
+- names open a detail sheet;
+- one search reaches everything.
+
+Where a line below disagrees with the principles, the principles win.
 
 ## A · Diretta: the session is the home, told like a live broadcast
 
@@ -86,13 +95,13 @@ The sections below describe what was built, not what was planned.
 
 - **Where the player lives.** A light app with a sidebar on desktop (Personaggi · Campagne ·
   Compendio · Cosa tiro?) and the same four items as a bottom bar on phone. The character page
-  is one calm board where every number carries a plain label («13 Classe Armatura: quanto è
-  difficile colpirti»).
+  is one calm board. Each number shows its short name and value («CA 13»); a tap opens a popover
+  with its meaning and how it is built.
 - **The turn.** In a fight the phone opens on «Il tuo turno»: the four resources, «Il DM deve
-  sapere», the plan with «Spegni il piano», then the moves. A tap on any number opens a note
-  (desktop: a right column «Il mio numero»; phone: a half-height sheet) with how it is built.
-- **Its own idea.** Learn by reading the sheet itself. Out of a fight the page becomes
+  sapere», the «Consiglio» line, then every move. On desktop the right column holds the saves
+  and the most asked checks.
+- **Its own idea.** The calmest sheet: learn by tapping what you see. Out of a fight the page becomes
   «Esplorazione» (second frame on the board).
-- **Veteran path:** an «Esperto» switch folds the labels into a dense grid; ⌘K on desktop.
+- **Veteran path:** with no labels to hide, the «Esperto» switch is gone; advice off; ⌘K on desktop.
 - **Look:** light, white ground, ink text, one cobalt colour for «you can do this», Newsreader
   for explanations with Inter for numbers, Lucide icons.
