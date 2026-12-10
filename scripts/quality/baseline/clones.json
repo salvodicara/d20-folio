@@ -36,6 +36,12 @@
       14
     ]
   },
+  "scripts/migrate-character-parents.ts | src/lib/combat-state-io.ts": {
+    "clone": [
+      17,
+      10
+    ]
+  },
   "scripts/migrate-custom-identity.ts | scripts/migrate-statuses.ts": {
     "clone": [
       15
@@ -485,10 +491,87 @@
       13
     ]
   },
+  "src/features/character/rest-world-boundary.ts | src/lib/play/rests.ts": {
+    "clone": [
+      22
+    ]
+  },
   "src/features/compendium/picker/specs/items.tsx | src/features/compendium/picker/specs/magic-item.tsx": {
     "clone": [
       37,
       35
+    ]
+  },
+  "src/lib/combat-state-codec.ts | src/lib/public-character-projection.ts": {
+    "clone": [
+      10,
+      8
+    ]
+  },
+  "src/lib/d20-test.ts | src/lib/mechanic-occurrences.ts": {
+    "clone": [
+      11
+    ]
+  },
+  "src/lib/damage-intake.ts | src/lib/damage-intake.ts": {
+    "clone": [
+      11
+    ]
+  },
+  "src/lib/dice-formula.ts | src/lib/dice-formula.ts": {
+    "clone": [
+      17,
+      12
+    ]
+  },
+  "src/lib/material-resource.ts | src/lib/material-resource.ts": {
+    "clone": [
+      26,
+      24,
+      13
+    ]
+  },
+  "src/lib/mechanics-action.ts | src/lib/public-character-projection.ts": {
+    "clone": [
+      14,
+      7
+    ]
+  },
+  "src/lib/mechanics-event-selection.ts | src/lib/mechanics-transaction-projection.ts": {
+    "clone": [
+      15
+    ]
+  },
+  "src/lib/mechanics-program-authoring-schema.ts | src/lib/mechanics-program-authoring-schema.ts": {
+    "clone": [
+      12
+    ]
+  },
+  "src/lib/play/recoveries.ts | src/lib/play/recoveries.ts": {
+    "clone": [
+      11,
+      8,
+      7
+    ]
+  },
+  "src/lib/play/rests.ts | src/lib/status.ts": {
+    "clone": [
+      13
+    ]
+  },
+  "src/lib/play/vitals.ts | src/lib/play/vitals.ts": {
+    "clone": [
+      11
+    ]
+  },
+  "src/lib/play/world-commit.ts | src/lib/play/world-commit.ts": {
+    "clone": [
+      13
+    ]
+  },
+  "src/lib/reconcile-build.ts | src/lib/reconcile-build.ts": {
+    "clone": [
+      12
     ]
   },
   "src/stores/combatStore.ts | src/stores/combatStore.ts": {

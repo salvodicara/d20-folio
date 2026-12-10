@@ -63,6 +63,10 @@ export async function measureSize(): Promise<Finding[]> {
     errorOnUnmatchedPattern: false,
   });
   const results = await eslint.lintFiles(SOURCE_GLOBS);
+  const broken = results.filter((result) => result.messages.some((m) => m.fatal));
+  if (broken.length > 0) {
+    throw new Error(`Cannot parse: ${broken.map((r) => r.filePath).join(", ")}`);
+  }
   return results.flatMap((result) =>
     result.messages
       .filter((message) => message.ruleId !== null)
@@ -87,11 +91,14 @@ export function measureClones(): Finding[] {
     const run = spawnSync(
       path.join(BIN, "jscpd"),
       [
-        ...SOURCE_GLOBS.map((glob) => glob.split("/")[0] ?? glob),
+        // One root and one pattern: given several root folders, jscpd 4 missed
+        // clones (a planted 60-line copy went unseen, 2026-12-10).
+        ".",
         "--pattern",
-        "**/*.{ts,tsx,mjs}",
+        `{${SOURCE_GLOBS.map((glob) => glob.split("/**")[0]).join(",")}}/**/*.{ts,tsx,mjs}`,
         "--ignore",
-        [...IGNORED_GLOBS, ...DATA_GLOBS.map((g) => `**/${g}`)].join(","),
+        ["**/node_modules/**", ...IGNORED_GLOBS, ...DATA_GLOBS].join(","),
+        "--gitignore",
         "--min-tokens",
         String(MIN_CLONE_TOKENS),
         "--reporters",

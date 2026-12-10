@@ -125,9 +125,9 @@ async function runMeasure(
   against: string | null
 ): Promise<boolean> {
   const current = await measureNow(measure);
-  const ok =
-    checkBaseline(measure, current, update) &&
-    (!against || checkAgainst(measure, against));
+  const withinBaseline = checkBaseline(measure, current, update);
+  const notLooser = against === null || checkAgainst(measure, against);
+  const ok = withinBaseline && notLooser;
   if (ok && !update) console.log(`✓ ${measure}: within the baseline.`);
   return ok;
 }
