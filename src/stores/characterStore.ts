@@ -53,7 +53,6 @@ import {
 import {
   amendLogEntry as amendLogEntryEvent,
   appendLogEntry,
-  MAX_LOG,
   removeLogEntry as removeLogEntryById,
 } from "@/lib/play/log";
 import { takeDamage } from "@/lib/play/damage";
@@ -924,9 +923,8 @@ interface CharacterState {
   /** Complete or fix an own log line after the fact (e.g. the cast's target). Returns
    *  an inverse that restores the previous event. */
   amendLogEntry: (id: string, event: CombatEvent) => (() => void) | null;
-  /** Clear all log entries (the manual trash button + log persistence reset). Returns
-   *  an inverse that puts the cleared entries back, on this character only. */
-  clearLog: () => (() => void) | null;
+  /** Clear all log entries (the manual trash button + log persistence reset). */
+  clearLog: () => void;
 }
 
 /**
@@ -4123,25 +4121,11 @@ const createCharacterState: StateCreator<CharacterState> = (set, get) => ({
 
   clearLog: () => {
     const { character } = get();
-    if (!character) return null;
-    const { id, session } = character;
-    const cleared = session.logEntries;
+    if (!character) return;
     set({
-      character: { ...character, session: { ...session, logEntries: [] } },
+      character: { ...character, session: { ...character.session, logEntries: [] } },
     });
-    void clearLogFromIDB(id);
-    return () => {
-      // Only the same character gets its lines back: after a switch the inverse is stale.
-      const cur = get().character;
-      if (!cur || cur.id !== id) return;
-      // The entry outlives its toast (⌘Z later): keep any line logged since the
-      // clear, after the restored ones, under the usual cap.
-      const restored = [...cleared, ...cur.session.logEntries].slice(-MAX_LOG);
-      set({ character: { ...cur, session: { ...cur.session, logEntries: restored } } });
-      // IndexedDB serialises readwrite transactions on one store in the order they
-      // were opened, so this put lands after the clear's delete.
-      void saveLogToIDB(id, restored);
-    };
+    void clearLogFromIDB(character.id);
   },
 });
 export const useCharacterStore = create<CharacterState>()(
