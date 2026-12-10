@@ -18,6 +18,14 @@
 import type { Grant } from "@/lib/grant-schema";
 import type { AbilityCode, LocaleText } from "@/data/types";
 import type { DamageType } from "@/types/damage";
+import { fieldsOf, type Fields } from "./clause-fields";
+import {
+  emptyWeaponRows,
+  isWeaponClause,
+  pushWeaponRow,
+  type WeaponClauseRule,
+  type WeaponRows,
+} from "./weapon-clauses";
 
 type GrantOf<K extends Grant["type"]> = Extract<Grant, { type: K }>;
 type VerdictGrant = GrantOf<"advantage-on" | "disadvantage-on">;
@@ -133,15 +141,6 @@ export interface Round1DoubleClauseRule {
   saveDcAbility: AbilityCode;
 }
 
-/** A bonus to the damage of the character's weapons, its amount resolved by the reader. */
-export interface WeaponDamageBonusClauseRule {
-  op: "clause";
-  target: "weapon:damage-bonus";
-  amount?: number | "PB";
-  sourceKey?: string;
-  scope: GrantOf<"weapon-damage-bonus">["scope"];
-}
-
 /** How a save's damage resolves (Evasion: none on a success, half on a failure). */
 export interface SaveDamageClauseRule {
   op: "clause";
@@ -244,16 +243,6 @@ export interface CopyToTargetClauseRule {
   appliesToFeature?: string;
 }
 
-/** The character's Unarmed Strike deals this die (the reader picks the best). */
-export interface UnarmedStrikeDieClauseRule {
-  op: "clause";
-  target: "unarmed-strike:die";
-  die: string;
-  attackAbility?: GrantOf<"unarmed-strike-die">["attackAbility"];
-  damageAbility?: GrantOf<"unarmed-strike-die">["damageAbility"];
-  damageType: DamageType;
-}
-
 /** Medium armor lets more DEX into AC: up to `cap`, at a DEX score of `minDex` or more. */
 export interface MediumArmorDexCapClauseRule {
   op: "clause";
@@ -271,15 +260,6 @@ export interface SpellDieAugmentClauseRule {
   toDie: number;
 }
 
-/** The character's melee weapons reach farther; some also gain Weapon Masteries. */
-export interface WeaponReachBonusClauseRule {
-  op: "clause";
-  target: "weapon:reach-bonus";
-  bonusFt: number;
-  appliesTo: GrantOf<"weapon-reach-bonus">["appliesTo"];
-  extraMasteries: readonly string[];
-}
-
 /** Extra damage on one cantrip (the picked one, resolved before compiling). */
 export interface CantripDamageClauseRule {
   op: "clause";
@@ -288,16 +268,6 @@ export interface CantripDamageClauseRule {
   ability?: AbilityCode;
   value: "modifier" | number;
   min: number;
-}
-
-/** An ability the character's weapons may use in place of STR or DEX. */
-export interface WeaponAttackAbilityClauseRule {
-  op: "clause";
-  target: "weapon:attack-ability";
-  ability: AbilityCode;
-  magicOnly: boolean;
-  weaponScope?: "monk-melee";
-  dieUpgrade?: string;
 }
 
 /** One cantrip's range grows with a class level. */
@@ -340,14 +310,6 @@ export interface SelfHealOnOtherClauseRule {
   scope: SpellScope;
 }
 
-/** A to-hit bonus on the character's weapon attacks, its amount resolved by the reader. */
-export interface WeaponAttackBonusClauseRule {
-  op: "clause";
-  target: "weapon:attack-bonus";
-  amount: GrantOf<"weapon-attack-bonus">["amount"];
-  scope: GrantOf<"weapon-attack-bonus">["scope"];
-}
-
 /** The character's healing spells heal their maximum. */
 export interface MaximizeHealingClauseRule {
   op: "clause";
@@ -357,6 +319,7 @@ export interface MaximizeHealingClauseRule {
 }
 
 export type RollClauseRule =
+  | WeaponClauseRule
   | SpellDamageBonusClauseRule
   | SpellDamageTypeClauseRule
   | SpellDamageOutcomeClauseRule
@@ -366,18 +329,14 @@ export type RollClauseRule =
   | AcFormulaClauseRule
   | DefenseNoteClauseRule
   | CopyToTargetClauseRule
-  | UnarmedStrikeDieClauseRule
   | MediumArmorDexCapClauseRule
   | SpellDieAugmentClauseRule
-  | WeaponReachBonusClauseRule
   | CantripDamageClauseRule
   | CantripEffectRiderClauseRule
   | CantripRangeClauseRule
-  | WeaponAttackAbilityClauseRule
   | HealBonusClauseRule
   | SelfHealOnOtherClauseRule
   | MaximizeHealingClauseRule
-  | WeaponAttackBonusClauseRule
   | VerdictClauseRule
   | RerollClauseRule
   | FloorClauseRule
@@ -387,7 +346,6 @@ export type RollClauseRule =
   | DieReductionClauseRule
   | FlatReductionClauseRule
   | Round1DoubleClauseRule
-  | WeaponDamageBonusClauseRule
   | SaveDamageClauseRule
   | HitDieFloorClauseRule;
 
@@ -410,7 +368,6 @@ type RollGrant = GrantOf<
   | "flat-damage-reduction"
   | "damage-penetration"
   | "round1-damage-double"
-  | "weapon-damage-bonus"
   | "save-damage-rule"
   | "hit-die-floor"
   | "spell-damage-bonus"
@@ -422,18 +379,14 @@ type RollGrant = GrantOf<
   | "ac-formula"
   | "defense-note"
   | "copy-to-2nd-target"
-  | "unarmed-strike-die"
   | "medium-armor-dex-cap"
   | "spell-die-augment"
-  | "weapon-reach-bonus"
   | "cantrip-damage-bonus"
   | "cantrip-range-bonus"
-  | "weapon-attack-ability"
   | "heal-bonus"
   | "self-heal-on-other"
   | "cantrip-effect-rider"
   | "maximize-spell-healing"
-  | "weapon-attack-bonus"
 >;
 
 const textOf = (description: LocaleText | undefined) =>
@@ -569,16 +522,6 @@ export function compileRollGrant(
           saveDcAbility: grant.saveDcAbility,
         },
       ];
-    case "weapon-damage-bonus":
-      return [
-        {
-          op: "clause",
-          target: "weapon:damage-bonus",
-          ...(grant.amount !== undefined ? { amount: grant.amount } : {}),
-          ...(grant.sourceKey ? { sourceKey: grant.sourceKey } : {}),
-          scope: grant.scope,
-        },
-      ];
     case "spell-damage-bonus":
       return [
         {
@@ -645,17 +588,6 @@ export function compileRollGrant(
           ...(grant.appliesToFeature ? { appliesToFeature: grant.appliesToFeature } : {}),
         },
       ];
-    case "unarmed-strike-die":
-      return [
-        {
-          op: "clause",
-          target: "unarmed-strike:die",
-          die: grant.die,
-          ...(grant.attackAbility ? { attackAbility: grant.attackAbility } : {}),
-          ...(grant.damageAbility ? { damageAbility: grant.damageAbility } : {}),
-          damageType: grant.damageType,
-        },
-      ];
     case "ac-formula":
       return [
         {
@@ -695,16 +627,6 @@ export function compileRollGrant(
           toDie: grant.toDie,
         },
       ];
-    case "weapon-reach-bonus":
-      return [
-        {
-          op: "clause",
-          target: "weapon:reach-bonus",
-          bonusFt: grant.bonusFt,
-          appliesTo: grant.appliesTo,
-          extraMasteries: grant.extraMasteries ?? [],
-        },
-      ];
     case "cantrip-damage-bonus": {
       // The evaluator puts the player's pick in `spellId`; else the default.
       const spellId = grant.spellId ?? grant.defaultSpellId;
@@ -720,17 +642,6 @@ export function compileRollGrant(
         },
       ];
     }
-    case "weapon-attack-ability":
-      return [
-        {
-          op: "clause",
-          target: "weapon:attack-ability",
-          ability: grant.ability,
-          magicOnly: grant.magicOnly ?? false,
-          ...(grant.weaponScope ? { weaponScope: grant.weaponScope } : {}),
-          ...(grant.dieUpgrade ? { dieUpgrade: grant.dieUpgrade } : {}),
-        },
-      ];
     case "cantrip-range-bonus": {
       const spellId = grant.spellId ?? grant.defaultSpellId;
       if (!spellId) return [];
@@ -788,15 +699,6 @@ export function compileRollGrant(
           target: "roll:spell-heal:maximize",
           minSpellLevel: grant.minSpellLevel ?? 0,
           scope: grant.scope ?? "all",
-        },
-      ];
-    case "weapon-attack-bonus":
-      return [
-        {
-          op: "clause",
-          target: "weapon:attack-bonus",
-          amount: grant.amount,
-          scope: grant.scope,
         },
       ];
     case "save-damage-rule":
@@ -895,10 +797,6 @@ export interface CopyToTargetRow<Text> {
   effect: Text;
 }
 
-export type UnarmedStrikeDieRow = Omit<UnarmedStrikeDieClauseRule, "op" | "target"> & {
-  sourceId: string;
-};
-
 export type DieModifierRow = { sourceId: string } & Omit<
   DieModifierClauseRule,
   "op" | "target"
@@ -916,9 +814,7 @@ export type SaveDamageRow = { sourceId: string } & Omit<
   "op" | "target"
 >;
 
-type Fields<R extends RollClauseRule> = Omit<R, "op" | "target">;
-
-export interface RollRows<Text> {
+export interface RollRows<Text> extends WeaponRows {
   advantages: ClauseRow<Text>[];
   disadvantages: ClauseRow<Text>[];
   incomingAttackAdvantages: IncomingAttackRow<Text>[];
@@ -932,11 +828,6 @@ export interface RollRows<Text> {
   /** The flat reductions of attack damage, each with its source, in grant order. */
   flatDamageReductions: (Fields<FlatReductionClauseRule> & { sourceId: string })[];
   round1DamageDoubles: Round1DoubleRow[];
-  /** The weapon damage bonuses in grant order, each with its source and its toggle. */
-  weaponDamageBonuses: (Fields<WeaponDamageBonusClauseRule> & {
-    sourceId: string;
-    whileActiveKey?: string;
-  })[];
   saveDamageRules: SaveDamageRow[];
   /** The highest Hit Die floor (the first one on a tie); absent without one. */
   hitDieFloor?: Fields<HitDieFloorClauseRule>;
@@ -954,27 +845,16 @@ export interface RollRows<Text> {
   defenseNotes: IncomingAttackRow<Text>[];
   /** One row per source; `effect` is the clause's text. */
   copyToTargets: CopyToTargetRow<Text>[];
-  /** One row per source, in grant order: the die and the source it came from. */
-  unarmedStrikeDice: UnarmedStrikeDieRow[];
   /** The Medium armor DEX cap: the larger cap wins, then the lower DEX score. */
   mediumArmorDexCap: Fields<MediumArmorDexCapClauseRule> | null;
   /** One row per spell: the largest die wins, in the place the spell first appeared. */
   spellDieAugments: Fields<SpellDieAugmentClauseRule>[];
-  /** The melee reach bonuses, in grant order. */
-  weaponReachBonuses: Fields<WeaponReachBonusClauseRule>[];
   cantripDamageBonuses: Fields<CantripDamageClauseRule>[];
   cantripRangeBonuses: Fields<CantripRangeClauseRule>[];
-  /** The weapon attack abilities, each with its source, in grant order. */
-  weaponAttackAbilities: (Fields<WeaponAttackAbilityClauseRule> & { sourceId: string })[];
   healBonuses: Fields<HealBonusClauseRule>[];
   selfHealOnOther: Fields<SelfHealOnOtherClauseRule>[];
   cantripEffectRiders: Fields<CantripEffectRiderClauseRule>[];
   maximizeSpellHealing: Fields<MaximizeHealingClauseRule>[];
-  /** The weapon to-hit bonuses in grant order, each with its source and its toggle. */
-  weaponAttackBonuses: (Fields<WeaponAttackBonusClauseRule> & {
-    sourceId: string;
-    whileActiveKey?: string;
-  })[];
 }
 
 /** Where each spell-target clause lands, by its `roll:<roll>:<what>` pair. */
@@ -991,14 +871,6 @@ const SPELL_ROWS = {
   "spell-heal:maximize": "maximizeSpellHealing",
 } as const satisfies Record<string, keyof RollRows<unknown>>;
 
-/** The clause's own fields, without the rule's `op` and `target`. */
-function fieldsOf<R extends RollClauseRule>(rule: R): Omit<R, "op" | "target"> {
-  const fields: Record<string, unknown> = { ...rule };
-  delete fields.op;
-  delete fields.target;
-  return fields as Omit<R, "op" | "target">;
-}
-
 // A clause on a roll is `roll:<roll>:<what>`; a clause that is not about a roll (a
 // spell being cast, damage being taken) drops the `roll:` prefix.
 const ROLL_TARGET = /^(?:roll:)?([a-z0-9-]+):([a-z0-9-]+)$/;
@@ -1012,6 +884,7 @@ export function rollRows<Text>(
   contextOf: (index: number) => ClauseContext<Text>
 ): RollRows<Text> {
   const rows: RollRows<Text> = {
+    ...emptyWeaponRows(),
     advantages: [],
     disadvantages: [],
     incomingAttackAdvantages: [],
@@ -1024,7 +897,6 @@ export function rollRows<Text>(
     damageDieReductions: [],
     flatDamageReductions: [],
     round1DamageDoubles: [],
-    weaponDamageBonuses: [],
     saveDamageRules: [],
     spellDamageBonuses: [],
     spellDamageTypeOverrides: [],
@@ -1035,18 +907,14 @@ export function rollRows<Text>(
     acFormulas: [],
     defenseNotes: [],
     copyToTargets: [],
-    unarmedStrikeDice: [],
     mediumArmorDexCap: null,
     spellDieAugments: [],
-    weaponReachBonuses: [],
     cantripDamageBonuses: [],
     cantripRangeBonuses: [],
-    weaponAttackAbilities: [],
     healBonuses: [],
     selfHealOnOther: [],
     cantripEffectRiders: [],
     maximizeSpellHealing: [],
-    weaponAttackBonuses: [],
   };
   rules.forEach((rule, index) => {
     if (rule.op !== "clause") return;
@@ -1061,6 +929,10 @@ export function rollRows<Text>(
       return;
     }
     const { sourceId, description, whileActiveKey } = contextOf(index);
+    if (isWeaponClause(clause)) {
+      pushWeaponRow(rows, clause, sourceId, whileActiveKey);
+      return;
+    }
     const active = whileActiveKey ? { whileActiveKey } : {};
     const key = `${roll}:${what}`;
     if (key === "hit-die:floor") {
@@ -1069,21 +941,9 @@ export function rollRows<Text>(
         rows.hitDieFloor = floor;
       return;
     }
-    if (key === "weapon:attack-bonus") {
-      rows.weaponAttackBonuses.push({
-        ...fieldsOf(clause as WeaponAttackBonusClauseRule),
-        sourceId,
-        ...active,
-      });
-      return;
-    }
     if (key in SPELL_ROWS) {
       const spellRow = SPELL_ROWS[key as keyof typeof SPELL_ROWS];
       (rows[spellRow] as unknown[]).push(fieldsOf(clause));
-      return;
-    }
-    if (key === "weapon:reach-bonus") {
-      rows.weaponReachBonuses.push(fieldsOf(clause as WeaponReachBonusClauseRule));
       return;
     }
     if (what === "die-augment") {
@@ -1091,13 +951,6 @@ export function rollRows<Text>(
       const existing = rows.spellDieAugments.find((e) => e.spellId === augment.spellId);
       if (!existing) rows.spellDieAugments.push(augment);
       else if (augment.toDie > existing.toDie) Object.assign(existing, augment);
-      return;
-    }
-    if (key === "weapon:attack-ability") {
-      rows.weaponAttackAbilities.push({
-        ...fieldsOf(clause as WeaponAttackAbilityClauseRule),
-        sourceId,
-      });
       return;
     }
     if (key === "ac:formula") {
@@ -1117,11 +970,6 @@ export function rollRows<Text>(
         copyId: copy.copyId,
         ...(copy.appliesToFeature ? { appliesToFeature: copy.appliesToFeature } : {}),
         effect: description,
-      });
-    } else if (key === "unarmed-strike:die") {
-      rows.unarmedStrikeDice.push({
-        ...fieldsOf(clause as UnarmedStrikeDieClauseRule),
-        sourceId,
       });
     } else if (what === "zero-hp-floor") {
       if (whileActiveKey)
@@ -1146,12 +994,6 @@ export function rollRows<Text>(
       rows.flatDamageReductions.push({
         ...fieldsOf(clause as FlatReductionClauseRule),
         sourceId,
-      });
-    else if (key === "weapon:damage-bonus")
-      rows.weaponDamageBonuses.push({
-        ...fieldsOf(clause as WeaponDamageBonusClauseRule),
-        sourceId,
-        ...active,
       });
     else if (what === "round1-double")
       rows.round1DamageDoubles.push({
