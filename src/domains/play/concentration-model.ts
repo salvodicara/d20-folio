@@ -8,7 +8,7 @@ import { vitalConcentration } from "@/lib/character-vitals";
 import { resolveConditionEffects } from "@/lib/condition-effects";
 import { conditionFactsFor, type ConditionEncounter } from "@/lib/condition-sources";
 import type { Locale } from "@/lib/locale";
-import { deriveStatuses, heldConcentrationRoundsLeft } from "@/lib/status";
+import { heldConcentrationRoundsOf } from "@/lib/status";
 import { concentrationLabel } from "@/lib/views/concentration-label";
 import { conditionLabel } from "@/lib/views/tracker-view";
 import { useCharacterStore } from "@/stores/characterStore";
@@ -38,7 +38,7 @@ export function concentrationModel(
     : undefined;
   return {
     spell: { id: held, name: concentrationLabel(held, locale) },
-    roundsLeft: heldConcentrationRoundsLeft(doc.session, deriveStatuses(doc)) ?? null,
+    roundsLeft: heldConcentrationRoundsOf(doc) ?? null,
     blockedBy: blocking ? { id: blocking, name: conditionLabel(blocking, locale) } : null,
   };
 }

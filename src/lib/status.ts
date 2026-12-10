@@ -211,6 +211,11 @@ export function heldConcentrationRoundsLeft(
   return held === undefined ? own : Math.min(own, held);
 }
 
+/** {@link heldConcentrationRoundsLeft} for a whole sheet. */
+export function heldConcentrationRoundsOf(doc: CharacterDoc): number | undefined {
+  return heldConcentrationRoundsLeft(doc.session, deriveStatuses(doc));
+}
+
 // ─── Concentration: a flag on the statuses it holds ─────────────────────────
 
 /**
