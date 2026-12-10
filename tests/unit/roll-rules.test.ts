@@ -215,6 +215,58 @@ describe("roll rules: rerolls, floors and dice on a roll compile to roll clauses
     ]);
   });
 
+  it("a weapon damage bonus is a clause on the weapons, read back with its source and toggle", () => {
+    expect(
+      compileGrant({ type: "weapon-damage-bonus", amount: "PB", scope: "melee" })
+    ).toEqual([
+      { op: "clause", target: "weapon:damage-bonus", amount: "PB", scope: "melee" },
+    ]);
+    expect(
+      compileGrant({
+        type: "weapon-damage-bonus",
+        sourceKey: "rage-damage",
+        scope: "strength",
+      })
+    ).toEqual([
+      {
+        op: "clause",
+        target: "weapon:damage-bonus",
+        sourceKey: "rage-damage",
+        scope: "strength",
+      },
+    ]);
+    const out = evaluateGrants(
+      [
+        source("one-hand-focus", [
+          { type: "weapon-damage-bonus", amount: 2, scope: "melee" },
+        ]),
+        source("rage", [
+          {
+            type: "while-active",
+            activeKey: "rage-lit",
+            grants: [
+              {
+                type: "weapon-damage-bonus",
+                sourceKey: "rage-damage",
+                scope: "strength",
+              },
+            ],
+          },
+        ]),
+      ],
+      new Set(["rage-lit"])
+    );
+    expect(out.weaponDamageBonuses).toEqual([
+      { amount: 2, scope: "melee", sourceId: "one-hand-focus" },
+      {
+        sourceKey: "rage-damage",
+        scope: "strength",
+        sourceId: "rage",
+        whileActiveKey: "rage-lit",
+      },
+    ]);
+  });
+
   it("a floor is a clause on its roll, with its reach", () => {
     expect(
       compileGrant({
