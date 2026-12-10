@@ -711,11 +711,10 @@ export function PlayTab() {
     const order: EconomySlot[] = ["action", "bonus", "free"];
     return order
       .map((slot) => {
-        const raw = filteredRegular.filter((a) => {
-          if (slot === "action") return a.type === "action";
-          if (slot === "bonus") return a.type === "bonus";
-          return a.type !== "action" && a.type !== "bonus";
-        });
+        // Action and Bonus keep their own type; Free gathers every other one.
+        const raw = filteredRegular.filter((a) =>
+          slot === "free" ? a.type !== "action" && a.type !== "bonus" : a.type === slot
+        );
         // D8 — sort within each group through the ONE shared comparator:
         // weapons → cantrips → leveled spells (asc by level) → features → other.
         return { slot, actions: sortActions(raw) };
