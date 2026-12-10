@@ -435,7 +435,7 @@ describe("Bard: a weapon they are not proficient with (#1650)", () => {
     classId: "bard",
     subclassId: "college-of-lore",
     level: 3,
-    background: "entertainer",
+    background: "acolyte",
     abilityScores: { STR: 8, DEX: 16, CON: 14, INT: 10, WIS: 12, CHA: 16 },
     weapons: [
       { srdId: "rapier", quantity: 1 },
