@@ -178,7 +178,6 @@ const NOT_COMPILED_YET = {
     "context: the picked weapon and the cast level of its lit state",
   ],
   "weapon-bonus-attack": ["activity", "an extra Bonus Action weapon attack row"],
-  "weapon-damage-bonus": ["rule", "context: the toggle marker and a scaling amount"],
   "while-active": [
     "status",
     "a toggled state; its inner grants apply only while it is lit",
