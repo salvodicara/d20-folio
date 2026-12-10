@@ -13,7 +13,9 @@ export function LoreSection({ text }: { text: string | undefined }) {
   if (!text) return null;
   return (
     <details className="md-lore">
-      <summary>{t("compendium.lore")}</summary>
+      <summary>
+        <span className="beast-ref-label">{t("compendium.lore")}</span>
+      </summary>
       <InlineMarkdown text={text} />
     </details>
   );

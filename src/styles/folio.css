@@ -12794,16 +12794,15 @@ button.uc-chevron::before {
   font-family: var(--font-numeric);
   white-space: nowrap;
 }
-/* An entry's lore (LoreSection): collapsed last, its summary a quiet rubric the
-   reader opens on request. */
+/* An entry's lore (LoreSection): collapsed last, its summary the stat block's own
+   section rubric (`.beast-ref-label`), opened on request. */
 .md-lore {
   margin-top: var(--sp-3);
+  padding-top: var(--sp-3);
+  border-top: 1px solid color-mix(in oklab, var(--border-accent) 55%, transparent);
 }
 .md-lore > summary {
   cursor: pointer;
-  color: var(--text-secondary);
-  font-weight: 600;
-  font-size: var(--text-sm);
 }
 .md-lore[open] > summary {
   margin-bottom: var(--sp-2);
