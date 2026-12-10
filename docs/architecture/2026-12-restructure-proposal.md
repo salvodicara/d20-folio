@@ -115,17 +115,34 @@ required checks): `scripts/merge-pr.sh` brings each PR up to date with `main`, w
 CI run on that head, and merges. So `main` takes at most one merge per CI run, and a CI run is
 13–29 minutes, mostly waiting for a runner.
 
-| Option                                                                                                                               | Merges per hour                                                                        | Gate                                                                                                  | Cost                                                                                                                                                                                              |
-| ------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Today: one PR per CI run                                                                                                             | 2.2 measured                                                                           | Fail-closed                                                                                           | —                                                                                                                                                                                                 |
-| **GitHub merge queue** (`merge_group`; `ci.yml` and its guard already handle it)                                                     | up to 5 per CI run with a group of 5, so about 10 at today's 25 minutes per run        | Fail-closed: the queue tests `main` plus the group, and drops a red entry                             | **Organization-owned repositories only.** This repository belongs to a personal account, so it needs a transfer to a free organization (owner decision; GitHub redirects the old URLs)            |
-| **A train in our merge script**: a temporary PR of `main` plus the next N green PRs, merged with a merge commit once its CI is green | about 4 per run with N = 4, so about 9                                                 | Fail-closed: `CI gate` judges exactly the merged result; a red train drops its last PR and runs again | Our own glue in `merge-pr.sh`, and the constituent PRs close as "merged in the train"                                                                                                             |
-| Fewer runs competing for runners                                                                                                     | each run shorter: 13 minutes on a quiet queue (#1661) against 29 on a busy one (#1663) | Unchanged                                                                                             | Never update a waiting PR before its turn (each update is a full CI run); dispatch Verify only when a PR touches what end-to-end tests cover; group docs-only PRs into one PR per session per day |
+| Option                                                                                                                                                               | Merges per hour                                                                        | Gate                                                                                                  | Cost                                                                                                                                                                                              |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Today: one PR per CI run                                                                                                                                             | 2.2 measured                                                                           | Fail-closed                                                                                           | —                                                                                                                                                                                                 |
+| **GitHub merge queue** (`merge_group`; `ci.yml` and its guard already handle it)                                                                                     | up to 5 per CI run with a group of 5, so about 10 at today's 25 minutes per run        | Fail-closed: the queue tests `main` plus the group, and drops a red entry                             | **Organization-owned repositories only.** This repository belongs to a personal account, so it needs a transfer to a free organization (owner decision; GitHub redirects the old URLs)            |
+| **A train in our merge script**: a temporary PR of `main` plus the next N green PRs, landed by rebase once its CI is green (design: `2026-12-merge-train-design.md`) | about 4 per run with N = 4, so about 9                                                 | Fail-closed: `CI gate` judges exactly the merged result; a red train drops its last PR and runs again | Our own glue in `merge-pr.sh`, the constituent PRs show "Closed" with a link to their commit, and rebase merges must be allowed for train PRs                                                     |
+| Fewer runs competing for runners                                                                                                                                     | each run shorter: 13 minutes on a quiet queue (#1661) against 29 on a busy one (#1663) | Unchanged                                                                                             | Never update a waiting PR before its turn (each update is a full CI run); dispatch Verify only when a PR touches what end-to-end tests cover; group docs-only PRs into one PR per session per day |
 
 **Recommendation.** Move the repository to a free organization and turn on the GitHub merge queue.
 It is the maintained tool for this exact problem, and our CI is already ready for it. Until the
-owner decides, cut the competing runs (last row). Build the train only if the transfer is
-refused.
+owner decides, cut the competing runs (last row). If the transfer is refused, try Mergify's free
+merge queue for open-source projects (a third-party app with write access: also the owner's
+call), and build the train only if that is refused too.
+
+**What a transfer touches.**
+
+- **Redirects:** the web, git and REST addresses redirect, so local clones and `gh` remotes keep
+  working. Run `git remote set-url` once.
+- **GitHub Actions:** secrets, webhooks and deploy keys stay with the repository, according to
+  GitHub's documentation.
+- **The Firebase deploy:** it signs in with a stored service-account key (`FIREBASE_SERVICE_ACCOUNT`),
+  not with an identity bound to the repository's name, so it keeps working.
+- **What may break:** the two GitHub tokens, `CONTENT_PACK_TOKEN` (which reads the pack repository)
+  and the bug-report function's `GITHUB_TOKEN` (in Secret Manager). If they are fine-grained tokens
+  scoped to the personal account, the owner regenerates them for the organization. If the pack
+  repository moves too, the pack token needs the organization as its resource owner.
+- **Hard-coded names:** `salvodicara/d20-folio` and `-content` appear about 30 times in scripts,
+  workflows, `package.json`, tests and the app's issue-state reader. They redirect, but one
+  follow-up PR renames them so nothing relies on a redirect.
 
 ## 5. The end state an intern sees
 
