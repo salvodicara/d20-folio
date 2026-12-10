@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Phase 2 steps 3–4 (PREPARED, NOT RUN): backfill `statuses` beside today's status
- * fields in every character's play state (docs/ARCHITECTURE_MAP.md, "Phase 2").
+ * fields in every character's play state (ADR-0010, step M3: statuses).
  *
  * Today a character's statuses live in five play-state fields of its
  * `users/{uid}/characters/{id}/combat/state` child (`playState.state`):
