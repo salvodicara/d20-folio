@@ -36,13 +36,38 @@ export function initiativeRollModel(
   doc: CharacterDoc,
   /** The fight around the sheet (its conditions' rows), when there is one. */
   encounter?: Parameters<typeof sheetConditionEffects>[1]
-): RollModel & { readonly surprised: boolean } {
+): RollModel & {
+  readonly surprised: boolean;
+  /** The classic sheet's stored override, pre-selected as the dialog's chip. */
+  readonly preset?: "advantage" | "disadvantage";
+} {
+  // The new sheet asks the table's Advantage per roll (D&D Beyond's roll buttons) and
+  // never writes the classic override; a stored Advantage or Disadvantage arrives as
+  // the chosen chip, and «off» still turns the sheet's own sources off.
+  const override = doc.character.initiativeAdvantageOverride;
   const mode = initiativeRollState(
     aggregateCharacterGrants(doc.character, doc.session),
-    doc.character.initiativeAdvantageOverride,
+    override === "off" ? "off" : undefined,
     sheetConditionEffects(doc, encounter)
   );
-  return { mode, faces: facesOf(mode), surprised: isSurprised(doc.session) };
+  const preset =
+    override === "advantage" || override === "disadvantage" ? override : undefined;
+  return {
+    mode,
+    faces: facesOf(mode),
+    surprised: isSurprised(doc.session),
+    ...(preset ? { preset } : {}),
+  };
+}
+
+/** A roll's mode with the table's Advantage or Disadvantage on this roll: the same
+ *  one stays, the other cancels to a plain roll (2024 D20 Tests). */
+export function withTableMode(
+  mode: RollMode,
+  table: "advantage" | "disadvantage" | null
+): RollMode {
+  if (!table || mode === table) return table ?? mode;
+  return mode === "none" ? table : "none";
 }
 
 /** Light or clear Surprise on the open sheet, with the classic undo toast. */

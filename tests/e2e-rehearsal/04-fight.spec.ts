@@ -38,7 +38,9 @@ async function seat(browser: Browser, email?: string): Promise<Page> {
  * shows, then press Cast, until the dialog closes.
  */
 async function cast(page: Page, spell: string, targets: string[]): Promise<void> {
-  await actionRow(page, spell).getByRole("button").click();
+  await actionRow(page, spell)
+    .getByRole("button", { name: /^Cast:/ })
+    .click();
   const dialog = page
     .locator("dialog[open]")
     .filter({ hasText: new RegExp(`Cast\\s${spaced(spell)}`, "i") });

@@ -56,6 +56,29 @@ const open = () =>
   );
 
 describe("the DM's own monsters", () => {
+  it("a monster with the DM's portrait shows it in its row, with its crop", () => {
+    useLibraryStore.setState({
+      entries: [
+        {
+          id: "lib-2",
+          kind: "monster",
+          savedAt: 2,
+          item: {
+            name: "Mire Witch",
+            ac: 12,
+            maxHp: 30,
+            portraitUrl: "https://example.test/mire-witch.png",
+            portraitCrop: { x: 10, y: 5, width: 50, height: 50 },
+          },
+        },
+      ],
+    });
+    open();
+    const img = document.querySelector('img[src="https://example.test/mire-witch.png"]');
+    expect(img).not.toBeNull();
+    expect(img?.closest(".f-crop")).not.toBeNull();
+  });
+
   it("«New monster» saves one to the library", () => {
     open();
     fireEvent.click(screen.getByRole("button", { name: "New monster" }));

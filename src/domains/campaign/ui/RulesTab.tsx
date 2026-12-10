@@ -13,10 +13,10 @@ import {
   type RulePath,
   type TableRuleRow,
 } from "@/domains/campaign/table-rules-view";
+import { useActsAsDm } from "@/domains/campaign/dm-access";
 import { setCampaignTableRules } from "@/features/campaigns/campaign-io";
 import { useCampaignStore } from "@/features/campaigns/campaignStore";
 import type { TableRulesOverrides } from "@/lib/table-rules";
-import { useAuthStore } from "@/stores/authStore";
 import type { CampaignDoc } from "@/types/campaign";
 import { Button, Chip, Panel, Stepper } from "@/ui";
 
@@ -53,8 +53,7 @@ export function RulesTab({
   onToast: Toaster;
 }) {
   const { t } = useTranslation();
-  const uid = useAuthStore((s) => s.user?.uid);
-  const isDm = uid === campaign.dmUid;
+  const isDm = useActsAsDm(campaign);
   const overrides = campaign.tableRules ?? {};
   const view = tableRulesView(overrides);
   const save = (next: TableRulesOverrides, message: string) => {
