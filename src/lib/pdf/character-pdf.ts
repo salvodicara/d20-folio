@@ -30,6 +30,7 @@ import type { CharacterPdfViewModel, PdfTrackerVM } from "./character-pdf-view";
 import { SHEET_FONT_BYTES } from "./fonts";
 import { winAnsi } from "./pdf-text";
 import { TRACKER_PIP_MAX } from "@/lib/tracker-display";
+import { BRAND_NAME } from "@/lib/brand";
 import {
   PAGE,
   FRAME,
@@ -300,10 +301,8 @@ function panelHeader(
   const ruleEnd = cx - half - 8;
   if (ruleEnd - (box.x + 16) > 16) {
     const ry = top - bandH / 2 - 0.5;
-    const lOut = box.x + 16;
-    const rOut = box.x + box.w - 16;
-    hairline(page, lOut + 2, ruleEnd, ry);
-    hairline(page, cx + half + 8, rOut - 2, ry);
+    hairline(page, box.x + 18, ruleEnd, ry);
+    hairline(page, cx + half + 8, box.x + box.w - 18, ry);
     // Plain rules only («Lume», owner 2026-11-03: no ornament beside a title).
   }
 }
@@ -316,9 +315,9 @@ export async function renderCharacterPdf(
 ): Promise<Uint8Array> {
   const doc = await PDFDocument.create();
   doc.registerFontkit(fontkit);
-  doc.setTitle(`${vm.name} — d20 Folio`);
-  doc.setCreator("d20 Folio");
-  doc.setProducer("d20 Folio");
+  doc.setTitle(`${vm.name} — ${BRAND_NAME}`);
+  doc.setCreator(BRAND_NAME);
+  doc.setProducer(BRAND_NAME);
 
   const fonts: Fonts = {
     sans: await doc.embedFont(SHEET_FONT_BYTES.sansRegular, { subset: true }),
