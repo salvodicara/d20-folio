@@ -9,6 +9,7 @@
  * the row the attack readers take today. The readers move onto the `Activity` type
  * in a later step, once every attack-row kind compiles here.
  */
+import type { ActionType, WeaponCategory, WeaponMastery, WeaponType } from "@/data/types";
 import type { Grant } from "@/lib/grant-schema";
 import type { LocText } from "@/lib/loc-text";
 import type { DamageType } from "@/types/damage";
@@ -25,7 +26,23 @@ export interface WeaponBonusAttackPiece {
   damageType: DamageType;
 }
 
-export type AttackActivityPiece = WeaponBonusAttackPiece;
+/** A weapon a feature conjures, with its optional second attack (a Bonus Action). */
+export interface ManifestedWeaponPiece {
+  piece: "activity";
+  target: "attack-row:manifested-weapon";
+  id: string;
+  category: WeaponCategory;
+  weaponType: WeaponType;
+  damageDie: string;
+  damageType: DamageType;
+  properties: ReadonlyArray<string>;
+  mastery?: WeaponMastery;
+  masteryIsFree: boolean;
+  proficient: boolean;
+  bonusAction?: { slot: ActionType; damageDie: string };
+}
+
+export type AttackActivityPiece = WeaponBonusAttackPiece | ManifestedWeaponPiece;
 
 /** The Activity a Grant compiles to, or `null` when the kind is not an Activity here. */
 export function compileActivity(grant: Grant): AttackActivityPiece | null {
@@ -38,6 +55,28 @@ export function compileActivity(grant: Grant): AttackActivityPiece | null {
         weapons: grant.weapons,
         damageDie: grant.damageDie,
         damageType: grant.damageType,
+      };
+    case "manifested-weapon":
+      return {
+        piece: "activity",
+        target: "attack-row:manifested-weapon",
+        id: grant.id,
+        category: grant.category,
+        weaponType: grant.weaponType,
+        damageDie: grant.damageDie,
+        damageType: grant.damageType,
+        properties: grant.properties,
+        ...(grant.mastery ? { mastery: grant.mastery } : {}),
+        masteryIsFree: grant.masteryIsFree ?? false,
+        proficient: grant.proficient ?? true,
+        ...(grant.bonusAction
+          ? {
+              bonusAction: {
+                slot: grant.bonusAction.slot,
+                damageDie: grant.bonusAction.damageDie,
+              },
+            }
+          : {}),
       };
     default:
       return null;
@@ -57,9 +96,42 @@ export interface WeaponBonusAttack {
   damageType: DamageType;
 }
 
+/**
+ * A weapon a feature manifests, as the attack readers take it. `sourceId` names the
+ * feature for attribution; the defaults are resolved (`masteryIsFree`, `proficient`).
+ */
+export interface ManifestedWeapon {
+  sourceId: string;
+  id: string;
+  name: LocText;
+  /** Canonical English name: a fact the weapon-proficiency match reads. */
+  nameEn: string;
+  category: WeaponCategory;
+  weaponType: WeaponType;
+  damageDie: string;
+  damageType: DamageType;
+  properties: ReadonlyArray<string>;
+  mastery?: WeaponMastery;
+  /** True when the mastery use does not count against Weapon Mastery picks. */
+  masteryIsFree: boolean;
+  /** Whether the manifested weapon is wielded with proficiency (default true). */
+  proficient: boolean;
+  bonusAction?: { name: LocText; slot: ActionType; damageDie: string };
+}
+
+/** The names the evaluator resolves through the grant's catalogue reference. */
+export interface AttackRowNames {
+  name: LocText;
+  /** The English name, for a manifested weapon's proficiency match. */
+  nameEn?: string;
+  /** The name of a manifested weapon's Bonus Action attack. */
+  bonusActionName?: LocText;
+}
+
 /** The attack readers' rows, each in grant order. */
 export interface AttackRows {
   weaponBonusAttacks: WeaponBonusAttack[];
+  manifestedWeapons: ManifestedWeapon[];
 }
 
 /**
@@ -70,15 +142,56 @@ export function pushAttackRow(
   rows: AttackRows,
   piece: AttackActivityPiece,
   sourceId: string,
+  names: AttackRowNames
+): void {
+  switch (piece.target) {
+    case "attack-row:weapon-bonus":
+      pushWeaponBonusAttack(rows.weaponBonusAttacks, piece, sourceId, names.name);
+      return;
+    case "attack-row:manifested-weapon":
+      pushManifestedWeapon(rows.manifestedWeapons, piece, sourceId, names);
+  }
+}
+
+function pushWeaponBonusAttack(
+  rows: WeaponBonusAttack[],
+  piece: WeaponBonusAttackPiece,
+  sourceId: string,
   name: LocText
 ): void {
-  if (rows.weaponBonusAttacks.some((row) => row.id === piece.id)) return;
-  rows.weaponBonusAttacks.push({
+  if (rows.some((row) => row.id === piece.id)) return;
+  rows.push({
     sourceId,
     id: piece.id,
     name,
     weapons: piece.weapons,
     damageDie: piece.damageDie,
     damageType: piece.damageType,
+  });
+}
+
+function pushManifestedWeapon(
+  rows: ManifestedWeapon[],
+  piece: ManifestedWeaponPiece,
+  sourceId: string,
+  names: AttackRowNames
+): void {
+  if (rows.some((row) => row.id === piece.id)) return;
+  rows.push({
+    sourceId,
+    id: piece.id,
+    name: names.name,
+    nameEn: names.nameEn ?? "",
+    category: piece.category,
+    weaponType: piece.weaponType,
+    damageDie: piece.damageDie,
+    damageType: piece.damageType,
+    properties: piece.properties,
+    ...(piece.mastery ? { mastery: piece.mastery } : {}),
+    masteryIsFree: piece.masteryIsFree,
+    proficient: piece.proficient,
+    ...(piece.bonusAction && names.bonusActionName
+      ? { bonusAction: { name: names.bonusActionName, ...piece.bonusAction } }
+      : {}),
   });
 }

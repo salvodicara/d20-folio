@@ -122,7 +122,6 @@ const NOT_COMPILED_YET = {
     "rule",
     "context: a per-item target, a damage clause on its own weapon",
   ],
-  "manifested-weapon": ["activity", "a conjured weapon attack row"],
   "on-crit-movement-rider": [
     "activity",
     "on a crit, an optional move the player decides",
