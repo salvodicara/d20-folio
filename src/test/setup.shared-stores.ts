@@ -11,6 +11,7 @@
  * Never add this file to `fast-mocks`: it loads the real stores before a test file's
  * `vi.mock` can replace their dependencies, and those mocks would then do nothing.
  */
+import type { StoreApi } from "zustand";
 import { useCharacterStore } from "@/stores/characterStore";
 import { useCombatStore } from "@/stores/combatStore";
 import { useConfirmStore } from "@/stores/confirmStore";
@@ -18,12 +19,14 @@ import { useLibraryStore } from "@/stores/libraryStore";
 import { useToastStore } from "@/stores/toastStore";
 import { useUndoStore } from "@/stores/undoStore";
 
-for (const store of [
-  useCharacterStore,
-  useCombatStore,
-  useConfirmStore,
-  useLibraryStore,
-  useToastStore,
-  useUndoStore,
-])
+/** Puts one store back to the state it was created with. */
+function resetStore<State>(store: StoreApi<State>): void {
   store.setState(store.getInitialState(), true);
+}
+
+resetStore(useCharacterStore);
+resetStore(useCombatStore);
+resetStore(useConfirmStore);
+resetStore(useLibraryStore);
+resetStore(useToastStore);
+resetStore(useUndoStore);
