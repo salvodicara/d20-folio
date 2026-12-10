@@ -20,12 +20,11 @@
  *   the computed one back. Both undoable. Speed is typed in the player's units (metres
  *   in Italian) and stored in feet. A read-only sheet shows the number alone.
  */
-import { Fragment, useId, useState } from "react";
+import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import {
   PASSIVE_LABEL,
-  playMovementView,
   playNumberView,
   playProficiencyView,
   type ProficiencyLevel,
@@ -42,9 +41,7 @@ import { usesMetric } from "@/lib/locale";
 import type { CharacterDoc } from "@/types/character";
 import { Button, Chip, Dialog, Field, Icon } from "@/ui";
 
-import { computedRanges } from "@/features/character/range-overrides";
-
-import { PlayRangeField } from "./PlayRangeField";
+import { MovementList } from "./PlayMovementList";
 
 const PROF_RANK: Record<ProficiencyLevel, number> = {
   none: 0,
@@ -271,90 +268,6 @@ export function PlayNumberPane({
         )}
       </div>
     </Dialog>
-  );
-}
-
-/** The other speeds the character has and its jumps, read-only (gap #15). */
-function MovementList({
-  doc,
-  locale,
-  readonly,
-}: {
-  doc: CharacterDoc;
-  locale: Locale;
-  readonly: boolean;
-}) {
-  const { t } = useTranslation();
-  const id = useId();
-  // the speed whose hand-set range is open under its row (#1608)
-  const [editing, setEditing] = useState<string | null>(null);
-  const { speeds, jump } = playMovementView(doc);
-  const ft = (n: number) => localeDistance(n, locale);
-  const jumpValue = (running: number, standing: number) =>
-    t("play.number.jumpValue", { running: ft(running), standing: ft(standing) });
-  return (
-    <div className="f-stack f-num-move">
-      <span className="f-lbl" id={id}>
-        {t("combat.movement")}
-      </span>
-      <ul className="f-ab-parts" aria-labelledby={id}>
-        {speeds.map((s) => {
-          const name = t(`character.speed_${s.kind}`);
-          return (
-            <Fragment key={s.kind}>
-              <li>
-                <span>{name}</span>
-                {readonly ? (
-                  <b>{ft(s.ft)}</b>
-                ) : (
-                  <button
-                    type="button"
-                    className="f-link"
-                    aria-expanded={editing === s.kind}
-                    aria-label={`${name}: ${ft(s.ft)}`}
-                    onClick={() => setEditing(editing === s.kind ? null : s.kind)}
-                  >
-                    {ft(s.ft)}
-                  </button>
-                )}
-              </li>
-              {editing === s.kind && (
-                <li>
-                  <PlayRangeField
-                    doc={doc}
-                    field="speedOverrides"
-                    kind={s.kind}
-                    name={name}
-                    computedFt={computedRanges(doc).speeds[s.kind] ?? s.ft}
-                    locale={locale}
-                    onDone={() => setEditing(null)}
-                  />
-                </li>
-              )}
-            </Fragment>
-          );
-        })}
-        <li>
-          <span>{t("abilities.longJump")}</span>
-          <b>{jumpValue(jump.long, jump.standingLong)}</b>
-        </li>
-        <li>
-          <span>{t("abilities.highJump")}</span>
-          <b>{jumpValue(jump.high, jump.standingHigh)}</b>
-        </li>
-        {jump.leap && (
-          <li>
-            <span>{t("abilities.leap")}</span>
-            <b>
-              {t("abilities.leapValue", {
-                distance: ft(jump.leap.distanceFt),
-                cost: ft(jump.leap.movementCostFt),
-              })}
-            </b>
-          </li>
-        )}
-      </ul>
-    </div>
   );
 }
 
