@@ -86,11 +86,14 @@ after it ran (a pack-only merge), re-verify first: `gh workflow run verify.yml -
 
 ### Before you deploy: stored data and the live client (ADR-0009)
 
-**The next version's draft** lives in `docs/release/vX.Y.Z-draft.md` (now `v0.26.2-draft.md`): the
+**The next version's draft** lives in `docs/release/vX.Y.Z-draft.md` (now `v0.26.3-draft.md`; `v0.26.2-draft.md` is deployed and
+waits for its release): the
 player-facing notes and the "Dati e compatibilità" list (migrations, writers held off until old
 clients are gone, what an old client sees). Sessions add to it through PRs; the release starts from it.
 The deploy's commands in order, with their expected output, sit beside it in
-`docs/release/vX.Y.Z-deploy-checklist.md` (now `v0.26.2-deploy-checklist.md`).
+`docs/release/vX.Y.Z-deploy-checklist.md` (the latest, `v0.26.2-deploy-checklist.md`, is the
+template for the next deploy). A draft is deleted once its version is released: the CHANGELOG
+and git history keep it.
 
 **Pending migrations: none (2026-11-13).** `deploy.yml` runs four read-only checks after composing
 the pack: `migrate-custom-identity.ts`, `migrate-character-parents.ts`, `migrate-item-resources.ts`

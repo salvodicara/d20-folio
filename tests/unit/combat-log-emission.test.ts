@@ -53,13 +53,27 @@ describe("combat-log emission at the state-seam", () => {
   it("applyDamage emits hp-damage with the TOTAL amount + resulting current/max", () => {
     load({ hp: { current: 30, temp: 0 } });
     store().applyDamage(12);
-    expect(last()).toEqual({ kind: "hp-damage", amount: 12, current: 18, max: 40 });
+    // `applied`: what striking the line gives back (#1631).
+    expect(last()).toEqual({
+      kind: "hp-damage",
+      amount: 12,
+      current: 18,
+      max: 40,
+      applied: 12,
+    });
   });
 
   it("applyDamage counts the temp-absorbed slice in the logged amount (RAW)", () => {
     load({ hp: { current: 30, temp: 5 } });
     store().applyDamage(8); // 5 to temp, 3 to current → current 27
-    expect(last()).toEqual({ kind: "hp-damage", amount: 8, current: 27, max: 40 });
+    expect(last()).toEqual({
+      kind: "hp-damage",
+      amount: 8,
+      current: 27,
+      max: 40,
+      applied: 8,
+      tempAbsorbed: 5,
+    });
   });
 
   it("applyHealing emits hp-heal with the amount + resulting current/max", () => {
@@ -164,7 +178,8 @@ describe("combat-log emission at the state-seam", () => {
     load({ hp: { current: 5, temp: 0 }, concentration: conc("bless") });
     store().applyDamage(10); // → 0 HP, concentration auto-drops
     expect(events()).toEqual([
-      { kind: "hp-damage", amount: 10, current: 0, max: 40 },
+      // A standing hero dropped: striking the line gives back the 5 HP and ends Unconscious.
+      { kind: "hp-damage", amount: 10, current: 0, max: 40, applied: 5, downed: true },
       // RA-10 — the knockout auto-applies Unconscious (SRD "Falling Unconscious").
       { kind: "condition-gain", conditionId: "unconscious" },
       { kind: "concentration-end", spell: conc("bless") },

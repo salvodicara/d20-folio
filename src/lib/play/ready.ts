@@ -7,7 +7,7 @@
  */
 import { getSpellById } from "@/data/spells";
 import type { ResolvedAction } from "@/lib/smart-tracker";
-import type { SelectedAction } from "@/stores/combatStore";
+import type { SelectedAction } from "@/types/selected-action";
 import type { CharacterDoc, SessionState } from "@/types/character";
 
 /** The Ready base action's id. */

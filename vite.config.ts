@@ -6,6 +6,7 @@ import { execSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import path from "path";
 import { runI18nChecks } from "./scripts/i18n/check-i18n.ts";
+import { BRAND_NAME } from "./src/lib/brand.ts";
 import {
   fsAllowRoots,
   packAliases,
@@ -127,8 +128,8 @@ export default defineConfig({
       // icons in the precache manifest a second time.
       includeManifestIcons: false,
       manifest: {
-        name: "d20 Folio",
-        short_name: "d20 Folio",
+        name: BRAND_NAME,
+        short_name: BRAND_NAME,
         description:
           "A modern D&D 2024 character sheet manager with SRD database, cloud sync, and party features.",
         theme_color: "#0c0a07",

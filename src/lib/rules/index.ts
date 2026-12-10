@@ -32,6 +32,7 @@ import {
   type RollClauseRule,
 } from "./roll-rules";
 import { compileSheetNumberGrant, type SheetNumberTarget } from "./sheet-number-kinds";
+import { compileWeaponGrant, isWeaponGrant } from "./weapon-clauses";
 
 /** The sense kinds, in display order (the i18n coverage guard reads this list). */
 export const SENSE_KINDS = [
@@ -251,6 +252,7 @@ const WALKING_MULTIPLE = { "equal-to-walking": 1, "twice-walking": 2 } as const;
 
 /** Compile one leaf Grant to rules; `null` for a kind not migrated yet. */
 export function compileGrant(grant: Grant): Rule[] | null {
+  if (isWeaponGrant(grant)) return compileWeaponGrant(grant);
   switch (grant.type) {
     case "darkvision":
       return [
@@ -500,6 +502,7 @@ export function compileGrant(grant: Grant): Rule[] | null {
     case "roll-floor":
     case "roll-die-adjustment":
     case "concentration-damage-proof":
+    case "hp-flat":
     case "damage-die-modifier":
     case "damage-die-reduction":
     case "flat-damage-reduction":
@@ -511,21 +514,18 @@ export function compileGrant(grant: Grant): Rule[] | null {
     case "spell-damage-type-override":
     case "spell-damage-outcome":
     case "component-waiver":
+    case "always-prepared-spell":
     case "form-casting":
     case "zero-hp-floor":
     case "ac-formula":
     case "defense-note":
     case "copy-to-2nd-target":
-    case "unarmed-strike-die":
     case "medium-armor-dex-cap":
     case "spell-die-augment":
-    case "weapon-reach-bonus":
     case "cantrip-damage-bonus":
     case "cantrip-range-bonus":
-    case "weapon-attack-ability":
     case "heal-bonus":
     case "self-heal-on-other":
-    case "weapon-attack-bonus":
     case "maximize-spell-healing":
     case "cantrip-effect-rider":
       return compileRollGrant(grant);

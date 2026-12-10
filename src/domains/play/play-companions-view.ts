@@ -40,7 +40,12 @@ export interface PlayCompanionAttack {
 }
 
 export interface PlayCompanion {
+  /** Its own HP entry: the feature id, or the instance key of one of several ("x#2"). */
   key: string;
+  /** The source the count and the form are kept on (equals `key` for one creature). */
+  groupId: string;
+  /** How many creatures one cast fields (Animate Objects); absent for one creature. */
+  count?: number;
   name: string;
   kind?: string;
   /** The summoning spell, when a spell brought it (Giant Insect). */
@@ -126,6 +131,8 @@ export function playCompanions(
         : undefined;
       return {
         key: card.featureId,
+        groupId: sourceId,
+        ...(card.count !== undefined ? { count: card.count } : {}),
         name: card.label,
         ...(card.kind ? { kind: card.kind } : {}),
         spellId: getSpellById(sourceId) ? sourceId : null,
@@ -192,4 +199,14 @@ export function companionHitEffects(
     attack: attack.catalogue,
     ...hit,
   });
+}
+
+/** A companion's hit points after `amount` of damage or healing, from 0 to its max. */
+export function companionHpAfter(
+  hp: { current: number; max: number },
+  amount: number,
+  intent: "damage" | "heal"
+): number {
+  const next = intent === "damage" ? hp.current - amount : hp.current + amount;
+  return Math.min(hp.max, Math.max(0, next));
 }
