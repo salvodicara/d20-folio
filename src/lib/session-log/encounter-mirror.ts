@@ -87,8 +87,21 @@ export function chronicleToPlayEvent(event: CombatChronicleEvent): PlayEvent | n
 /** Every item id already in the raw log, retracted lines included: an id is never
  *  written twice (the fold keeps only the first), so the mirror never re-adds a line
  *  someone retracted while its beat still stands. */
+/** A beat as the mirror records it. A player's logged hit the DM's screen applied is
+ *  not recorded again: the player's own line tells it. */
+function mirroredEvent(beat: CombatChronicleEvent): PlayEvent | null {
+  if (beat.kind === "hp-damage" && beat.fromLine !== undefined) return null;
+  return chronicleToPlayEvent(beat);
+}
+
 export function loggedIds(items: readonly LogItem[]): Set<string> {
   return new Set(items.map((item) => item.id));
+}
+
+/** The lines someone took out of the record: the player's own take-back (`:x`) or the
+ *  DM's strike (`:struck`) alike, by the line each retraction names. */
+export function retractedTargets(items: readonly LogItem[]): Set<string> {
+  return new Set(items.flatMap((item) => (item.type === "retract" ? [item.target] : [])));
 }
 
 /**
@@ -191,7 +204,7 @@ export function mirrorEncounter(
 
   const present = new Set<string>();
   for (const beat of encounter.events ?? []) {
-    const event = chronicleToPlayEvent(beat);
+    const event = mirroredEvent(beat);
     if (!event) continue;
     markUpTo(Math.min(beat.round, encounter.round));
     // The encounter numbers beats from its live array, so a beat appended after the
