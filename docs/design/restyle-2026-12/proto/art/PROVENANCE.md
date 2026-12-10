@@ -7,8 +7,7 @@
   characters and name no artist, studio or franchise. No third-party image was given to the
   generator. `lyra.png` was generated first with no reference; the other three used it as the
   only style reference.
-- Shared style block: [style.txt](style.txt). Subjects: Lyra Voss (elf bard), Sister Beatrice of
-  the Everlasting Dawn (human cleric), Borin Ashforge (dwarf fighter), Nyx Calder (tiefling wizard).
+- Shared style block: [style.txt](style.txt). Subjects: Lyra Voss (elf bard), Sister Beatrice Hale (human cleric), Borin Ashforge (dwarf fighter), Nyx Calder (tiefling wizard).
   All are fixture characters, not real players' characters.
 - Shipped form: 800×1200 WebP q82, from 1024×1536 PNG masters (kept outside the repo).
 - Status: prototype art for the three style directions. The chosen direction defines the final

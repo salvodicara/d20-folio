@@ -15,7 +15,7 @@ window.ROSTER = [
   },
   {
     id: "beatrice",
-    name: "Sister Beatrice of the Everlasting Dawn",
+    name: "Sister Beatrice Hale",
     art: "beatrice",
     cls: { it: "Chierico 5 · Dominio della Vita", en: "Cleric 5 · Life Domain" },
     race: { it: "Umano", en: "Human" },
