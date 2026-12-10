@@ -12,7 +12,7 @@ import {
   struckOwnEntries,
   watchStruckLines,
   type HeroVitals,
-} from "@/features/character/strike-reversal";
+} from "@/lib/play/strike-reversal";
 import { createMemorySessionLogStore } from "@/lib/session-log/recorder";
 import type { CombatEvent } from "@/types/combat-log";
 

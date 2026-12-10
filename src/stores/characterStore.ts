@@ -56,7 +56,7 @@ import {
   removeLogEntry as removeLogEntryById,
 } from "@/lib/play/log";
 import { takeDamage } from "@/lib/play/damage";
-import { strikeRecord } from "@/features/character/strike-reversal";
+import { strikeRecord } from "@/lib/play/strike-reversal";
 import { resourceLogEvents } from "@/lib/play/resource-log";
 import type { DamageTransfer } from "@/lib/combat-transition";
 import { spendZeroHpSaver, type ZeroHpSaveResult } from "@/lib/play/zero-hp-savers";

@@ -1,7 +1,7 @@
 /**
  * The open sheet's side of a struck line (#1631): when the session's record loses one
  * of this sheet's damage lines, the sheet gives the hero back what that hit took (see
- * `strike-reversal.ts`) and drops the line, with the Unconscious line the same hit
+ * `src/lib/play/strike-reversal.ts`) and drops the line, with the Unconscious line the same hit
  * wrote. Dropping the line is what makes a second snapshot of the same strike do
  * nothing. A line that recorded nothing to give back is only dropped.
  */
@@ -13,7 +13,7 @@ import { effectiveMaxHp } from "@/lib/aggregate-character";
 import { diagnosticsLog } from "@/lib/diagnostics";
 import { useCharacterStore } from "@/stores/characterStore";
 
-import { strikeReversal, watchStruckLines } from "./strike-reversal";
+import { strikeReversal, watchStruckLines } from "@/lib/play/strike-reversal";
 
 function reverseStruckEntry(entryId: string): void {
   const store = useCharacterStore.getState();
