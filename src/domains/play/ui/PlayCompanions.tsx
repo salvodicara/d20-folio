@@ -16,7 +16,7 @@ import {
   type ReviveOffer,
 } from "@/domains/play/play-companions-view";
 import { pickSummonForm } from "@/domains/play/forms-defenses-view";
-import { PlayCompanionHp } from "@/domains/play/ui/PlayCompanionHp";
+import { CompanionVitals } from "@/domains/play/ui/PlayCompanionHp";
 import { useCombatStatusStore } from "@/features/campaigns/global-combat-context";
 import { isDead } from "@/features/character/center/target-step";
 import { useDamageTrayStore } from "@/features/character/center/damage-tray-store";
@@ -40,13 +40,9 @@ export function PlayCompanions({ doc, locale }: { doc: CharacterDoc; locale: Loc
     companion: PlayCompanion;
     attack: PlayCompanionAttack;
   } | null>(null);
-  // the companion whose hit points are open
-  const [tending, setTending] = useState<PlayCompanion | null>(null);
   // the attacks whose rules are open (a tap on the name, as a feature row opens)
   const [shown, setShown] = useState<ReadonlySet<string>>(() => new Set());
   if (companions.length === 0) return null;
-  const vitals = (c: PlayCompanion) =>
-    t("play.companions.vitals", { current: c.hp.current, max: c.hp.max, ac: c.ac });
   const toggle = (key: string) =>
     setShown((prev) => {
       const next = new Set(prev);
@@ -110,19 +106,7 @@ export function PlayCompanions({ doc, locale }: { doc: CharacterDoc; locale: Loc
           <h3 className="f-act-gh">
             {c.name}
             {/* a tap on the vitals: damage, healing, and a group's count (#1614) */}
-            {readonly ? (
-              <span className="f-gh-slots">{vitals(c)}</span>
-            ) : (
-              <button
-                type="button"
-                className="f-gh-slots f-link"
-                aria-haspopup="dialog"
-                aria-label={`${t("play.companions.hpAria", { name: c.name })}: ${vitals(c)}`}
-                onClick={() => setTending(c)}
-              >
-                {vitals(c)}
-              </button>
-            )}
+            <CompanionVitals companion={c} readonly={readonly} />
           </h3>
           {c.forms && <CompanionForms forms={c.forms} readonly={readonly} />}
           {c.fallen && !c.revive && (
@@ -179,12 +163,6 @@ export function PlayCompanions({ doc, locale }: { doc: CharacterDoc; locale: Loc
           })}
         </section>
       ))}
-      {tending && (
-        <PlayCompanionHp
-          companion={companions.find((c) => c.key === tending.key) ?? tending}
-          onClose={() => setTending(null)}
-        />
-      )}
       {aiming && (
         <CompanionTarget
           name={`${aiming.companion.name}: ${aiming.attack.name}`}
