@@ -364,6 +364,7 @@
       "waitSubclassChoices": "Finish the subclass choices to save",
       "waitPick": "Make a choice to save",
       "abilityNote": "Species spellcasting ability: it uses {{ability}} today. Choose the right one.",
+      "skillShortNote": "{{name}}: you have {{have}} skills, your build gives at least {{need}}. Choose the missing one.",
       "featAbilityNote": "{{feats}}: choose the ability (+1 not applied yet).",
       "featAbilityLabel": "Ability increased by {{feat}}",
       "classBody": "Missing: {{items}}.",
@@ -609,7 +610,14 @@
     "features": {
       "species": "Species traits",
       "none": "No features yet.",
-      "uses": "{{left}} of {{max}} uses left"
+      "uses": "{{left}} of {{max}} uses left",
+      "addCustom": "Add a homebrew feature",
+      "customAdd": "Add feature",
+      "customAdded": "{{name}} added",
+      "customTotalHelp": "A number, or PB, CHA…",
+      "changeFor": "Change {{name}}",
+      "rePicked": "{{name}} updated",
+      "choicesSaved": "{{name}}: spells added"
     },
     "notes": {
       "label": "Personal notes",

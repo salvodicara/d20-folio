@@ -210,6 +210,16 @@ export interface ZeroHpFloorClauseRule {
   hitPoints: number;
 }
 
+/** A candidate AC formula: the AC reader takes the highest one whose condition holds. */
+export interface AcFormulaClauseRule {
+  op: "clause";
+  target: "ac:formula";
+  base: number;
+  bonuses: readonly AbilityCode[];
+  condition: GrantOf<"ac-formula">["condition"];
+  shieldBonus: number;
+}
+
 /** A line on the character's defenses: prose only, the engine computes nothing. */
 export interface DefenseNoteClauseRule {
   op: "clause";
@@ -321,6 +331,14 @@ export interface SelfHealOnOtherClauseRule {
   scope: SpellScope;
 }
 
+/** A to-hit bonus on the character's weapon attacks, its amount resolved by the reader. */
+export interface WeaponAttackBonusClauseRule {
+  op: "clause";
+  target: "weapon:attack-bonus";
+  amount: GrantOf<"weapon-attack-bonus">["amount"];
+  scope: GrantOf<"weapon-attack-bonus">["scope"];
+}
+
 /** The character's healing spells heal their maximum. */
 export interface MaximizeHealingClauseRule {
   op: "clause";
@@ -336,6 +354,7 @@ export type RollClauseRule =
   | ComponentWaiverClauseRule
   | FormCastingClauseRule
   | ZeroHpFloorClauseRule
+  | AcFormulaClauseRule
   | DefenseNoteClauseRule
   | CopyToTargetClauseRule
   | UnarmedStrikeDieClauseRule
@@ -349,6 +368,7 @@ export type RollClauseRule =
   | HealBonusClauseRule
   | SelfHealOnOtherClauseRule
   | MaximizeHealingClauseRule
+  | WeaponAttackBonusClauseRule
   | VerdictClauseRule
   | RerollClauseRule
   | FloorClauseRule
@@ -388,6 +408,7 @@ type RollGrant = GrantOf<
   | "component-waiver"
   | "form-casting"
   | "zero-hp-floor"
+  | "ac-formula"
   | "defense-note"
   | "copy-to-2nd-target"
   | "unarmed-strike-die"
@@ -401,6 +422,7 @@ type RollGrant = GrantOf<
   | "self-heal-on-other"
   | "cantrip-effect-rider"
   | "maximize-spell-healing"
+  | "weapon-attack-bonus"
 >;
 
 const textOf = (description: LocaleText | undefined) =>
@@ -613,6 +635,17 @@ export function compileRollGrant(
           damageType: grant.damageType,
         },
       ];
+    case "ac-formula":
+      return [
+        {
+          op: "clause",
+          target: "ac:formula",
+          base: grant.base,
+          bonuses: grant.bonuses,
+          condition: grant.condition,
+          shieldBonus: grant.shieldBonus ?? 0,
+        },
+      ];
     case "zero-hp-floor":
       return [
         {
@@ -734,6 +767,15 @@ export function compileRollGrant(
           target: "roll:spell-heal:maximize",
           minSpellLevel: grant.minSpellLevel ?? 0,
           scope: grant.scope ?? "all",
+        },
+      ];
+    case "weapon-attack-bonus":
+      return [
+        {
+          op: "clause",
+          target: "weapon:attack-bonus",
+          amount: grant.amount,
+          scope: grant.scope,
         },
       ];
     case "save-damage-rule":
@@ -880,6 +922,8 @@ export interface RollRows<Text> {
   formCasting: FormCastingRow[];
   /** One row per lit toggle: a floor outside a toggle gives no row. */
   zeroHpFloors: ZeroHpFloorRow[];
+  /** The AC formula candidates in grant order, each with its source and its toggle. */
+  acFormulas: (Fields<AcFormulaClauseRule> & { sourceId: string; activeKey?: string })[];
   /** The defense notes, with their source and state. */
   defenseNotes: IncomingAttackRow<Text>[];
   /** One row per source; `effect` is the clause's text. */
@@ -900,6 +944,11 @@ export interface RollRows<Text> {
   selfHealOnOther: Fields<SelfHealOnOtherClauseRule>[];
   cantripEffectRiders: Fields<CantripEffectRiderClauseRule>[];
   maximizeSpellHealing: Fields<MaximizeHealingClauseRule>[];
+  /** The weapon to-hit bonuses in grant order, each with its source and its toggle. */
+  weaponAttackBonuses: (Fields<WeaponAttackBonusClauseRule> & {
+    sourceId: string;
+    whileActiveKey?: string;
+  })[];
 }
 
 /** Where each spell-target clause lands, by its `roll:<roll>:<what>` pair. */
@@ -956,6 +1005,7 @@ export function rollRows<Text>(
     componentWaivers: [],
     formCasting: [],
     zeroHpFloors: [],
+    acFormulas: [],
     defenseNotes: [],
     copyToTargets: [],
     unarmedStrikeDice: [],
@@ -969,6 +1019,7 @@ export function rollRows<Text>(
     selfHealOnOther: [],
     cantripEffectRiders: [],
     maximizeSpellHealing: [],
+    weaponAttackBonuses: [],
   };
   rules.forEach((rule, index) => {
     if (rule.op !== "clause") return;
@@ -991,6 +1042,14 @@ export function rollRows<Text>(
         rows.hitDieFloor = floor;
       return;
     }
+    if (key === "weapon:attack-bonus") {
+      rows.weaponAttackBonuses.push({
+        ...fieldsOf(clause as WeaponAttackBonusClauseRule),
+        sourceId,
+        ...active,
+      });
+      return;
+    }
     if (key in SPELL_ROWS) {
       const spellRow = SPELL_ROWS[key as keyof typeof SPELL_ROWS];
       (rows[spellRow] as unknown[]).push(fieldsOf(clause));
@@ -1011,6 +1070,14 @@ export function rollRows<Text>(
       rows.weaponAttackAbilities.push({
         ...fieldsOf(clause as WeaponAttackAbilityClauseRule),
         sourceId,
+      });
+      return;
+    }
+    if (key === "ac:formula") {
+      rows.acFormulas.push({
+        sourceId,
+        ...fieldsOf(clause as AcFormulaClauseRule),
+        ...(whileActiveKey ? { activeKey: whileActiveKey } : {}),
       });
       return;
     }

@@ -1,16 +1,15 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { FEATS_BY_ID } from "@/data/feats";
 import { ModalShell } from "@/components/shared/ModalShell";
 import { ModalBody, ModalFoot } from "@/components/ui/modal-head";
 import { Button } from "@/components/ui/button";
 import { FeatSpellChoicesPicker } from "@/components/sheet/FeatSpellChoicesPicker";
+import { isSpellChoicesComplete, type SpellChoicePicks } from "@/lib/feat-spell-choices";
 import {
-  applySpellChoicePicks,
-  isSpellChoicesComplete,
-  pendingSpellChoicesForFeat,
-  type SpellChoicePicks,
-} from "@/lib/feat-spell-choices";
+  applyFeatSpellRepair,
+  featSpellRepairSlots,
+  featSpellRepairUnavailable,
+} from "@/lib/feature-choice-repair";
 import { useCharacterStore } from "@/stores/characterStore";
 
 export function FeatSpellChoiceRepairModal({
@@ -25,40 +24,17 @@ export function FeatSpellChoiceRepairModal({
   const { t } = useTranslation();
   const character = useCharacterStore((state) => state.character);
   const [picks, setPicks] = useState<SpellChoicePicks>({});
-  const slots = useMemo(
-    () => pendingSpellChoicesForFeat(FEATS_BY_ID.get(featId) ?? {}),
-    [featId]
+  const slots = useMemo(() => featSpellRepairSlots(featId), [featId]);
+  const unavailableSpellIds = useMemo(
+    () => featSpellRepairUnavailable(character?.character.spells ?? [], slots),
+    [character?.character.spells, slots]
   );
-  const unavailableSpellIds = useMemo(() => {
-    const ownSources = new Set(
-      slots.flatMap((slot) => (slot.freeCastSource ? [slot.freeCastSource.sourceId] : []))
-    );
-    return new Set(
-      (character?.character.spells ?? []).flatMap((spell) => {
-        if ("custom" in spell || !spell.freeCastSource) return [];
-        const sourceId = spell.freeCastSource.sourceId;
-        const belongsHere = [...ownSources].some(
-          (own) => sourceId === own || sourceId.startsWith(`${own}:`)
-        );
-        return belongsHere ? [] : [spell.srdId];
-      })
-    );
-  }, [character?.character.spells, slots]);
 
   const save = (): void => {
     const current = useCharacterStore.getState().character;
-    if (!current || !isSpellChoicesComplete(slots, picks)) return;
-    const spells = applySpellChoicePicks(
-      current.character.spells,
-      picks,
-      // Each new pick names the feat that granted it.
-      slots.map((slot) => ({ ...slot, sourceId: featId })),
-      current.character.abilityScores
-    );
-    useCharacterStore.getState().setCharacter({
-      ...current,
-      character: { ...current.character, spells },
-    });
+    const next = current && applyFeatSpellRepair(current, featId, picks);
+    if (!next) return;
+    useCharacterStore.getState().setCharacter(next);
     onClose();
   };
 

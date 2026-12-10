@@ -138,12 +138,15 @@ describe("playFeaturesView", () => {
         {
           id: "custom-h1",
           name: "Piede marino",
+          nameEn: "Sea Legs",
           source: "Ship life",
           description: "You never lose your footing on deck.",
           uses: null,
           // a homebrew feature has no stored note field: nothing to write
           notes: "",
           noteIdx: null,
+          // its stored row, which the owner edits and removes
+          customIdx: 0,
         },
       ],
     });
