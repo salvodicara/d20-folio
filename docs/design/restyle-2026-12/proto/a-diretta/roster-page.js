@@ -64,7 +64,7 @@
       </div>
       <div class="lead-live" role="img" aria-label="${S.liveNow}">
         <span class="lead-turn">${S.yourTurn}</span>
-        <span class="lead-init">${S.round} · ${S.init} <b class="num">14</b></span>
+        <span class="lead-init">${S.round} · ${S.init} <b class="num">16</b></span>
       </div>
     </article>`;
 

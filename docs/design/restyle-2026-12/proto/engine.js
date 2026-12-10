@@ -574,7 +574,7 @@ window.ENGINE = {
       acEffective: 13,
       hpMaxStored: 24,
       hpMaxComputed: 24,
-      initiative: 2,
+      initiative: 4,
       attacksPerAction: 1,
       walkingSpeedFt: 30,
       carryingCapacityLb: 120,
