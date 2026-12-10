@@ -103,19 +103,27 @@ decision 3).
 Filed with the `lane:rules` label. Ordered by level first (the player alone comes first), then by
 how often the moment happens. The issue says which UI.
 
-| Order | Issue | Gap                                                                                   | Level | Moments |
-| ----- | ----- | ------------------------------------------------------------------------------------- | ----- | ------- |
-| 1     | #1644 | No one tells the player what they can do this turn: the playbook gets no facts        | 1     | 7, 8    |
-| 2     | #1630 | No disadvantage from conditions on checks (both UIs) or on attacks (new UI, PR #1641) | 1     | 3       |
-| 3     | #1646 | No «tell the DM» line for a DM on paper, and no «DM should know» line                 | 1     | 1, 5, 6 |
-| 4     | #1633 | New sheet: the concentration chip shows no time left                                  | 1     | 10      |
-| 5     | #1634 | The AC breakdown names «Armor», not the armor worn                                    | 1     | 4       |
-| 6     | #1637 | New custom item: no effects (bonus, attunement, charges)                              | 1     | 26      |
-| 7     | #1628 | A player's hit on a monster is only logged; the DM retypes it (PR #1643: auto-apply)  | 3     | 1, 6    |
-| 8     | #1629 | New fight screen: no monster stat block, attacks, saves or limited uses               | 3     | 15      |
-| 9     | #1631 | Striking a log line does not recompute HP or conditions                               | 3     | 17      |
-| 10    | #1632 | The DM cannot record an action for a member with no app (both UIs)                    | 3     | 16      |
-| 11    | #1645 | A player's hit the DM's screen did not apply by itself has no one-tap Apply           | 3     | 1, 6    |
+| Order | Issue | Gap                                                                                               | Level | Moments |
+| ----- | ----- | ------------------------------------------------------------------------------------------------- | ----- | ------- |
+| 1     | #1644 | No one tells the player what they can do this turn: the playbook gets no facts (engine: PR #1664) | 1     | 7, 8    |
+| 2     | #1630 | No disadvantage from conditions on checks (both UIs); attacks fixed on the new UI (#1641, merged) | 1     | 3       |
+| 3     | #1646 | No «tell the DM» line for a DM on paper, and no «DM should know» line (slice 1: PR #1665)         | 1     | 1, 5, 6 |
+| 4     | #1633 | New sheet: the concentration chip shows no time left (PR #1652)                                   | 1     | 10      |
+| 5     | #1634 | The AC breakdown names «Armor», not the armor worn                                                | 1     | 4       |
+| 6     | #1637 | New custom item: no effects (bonus, attunement, charges)                                          | 1     | 26      |
+| 7     | #1628 | A player's hit on a monster is only logged; the DM retypes it (PR #1643: auto-apply)              | 3     | 1, 6    |
+| 8     | #1629 | New fight screen: no monster stat block, attacks, saves or limited uses                           | 3     | 15      |
+| 9     | #1631 | Striking a log line does not recompute HP or conditions (PR #1648, on top of PR #1643)            | 3     | 17      |
+| 10    | #1632 | The DM cannot record an action for a member with no app (both UIs)                                | 3     | 16      |
+| 11    | #1645 | A player's hit the DM's screen did not apply by itself has no one-tap Apply                       | 3     | 1, 6    |
+| 12    | #1650 | The playbook's Attack step suggests a weapon the hero is not proficient with (PR #1664)           | 1     | 1, 8    |
+| 13    | #1607 | New sheet: an ability's base score cannot be edited, only overridden                              | 1     | 4       |
+| 14    | #1608 | New sheet: a sense or a special speed has no range set by hand                                    | 1     | 4, 7    |
+| 15    | #1609 | New sheet: no reference for the situational rules (cover, mounted, underwater, pace)              | 1     | 7       |
+| 16    | #1649 | Private spell data: comments claim automation that does not exist; the real gap is not recorded   | 1     | 5       |
+
+Rows 12 to 16 were added on 2026-12-10, from the audit that compared the new sheet with the
+classic one. #1607, #1608, #1609 and #1615 have finished branches waiting for a CI slot.
 
 Already in flight, linked instead of duplicated: movement and Difficult Terrain #1612 (PR #1622),
 damage in several types #1613 (PR #1623), companions #1614 and #1621 (PR #1625), rare resources
