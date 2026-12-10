@@ -569,6 +569,10 @@
         "cp": "100 mr = 1 mo"
       }
     },
+    "move": {
+      "spend": "Muovi di {{step}}",
+      "back": "Torna indietro di {{step}}"
+    },
     "number": {
       "jumpValue": "{{running}} · {{standing}} da fermo",
       "abilityMod": "Modificatore {{mod}} = ({{score}} − 10) ÷ 2, arrotondato per difetto",

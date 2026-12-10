@@ -45,7 +45,7 @@ export default tseslint.config(
       // effect · …), so render purity stays enforced even though the build-time
       // React Compiler is intentionally off (see docs/CONTRIBUTING.md).
       ...reactHooks.configs.recommended.rules,
-      "react-refresh/only-export-components": ["warn", { allowConstantExport: true }],
+      "react-refresh/only-export-components": ["error", { allowConstantExport: true }],
       // Strict: no non-null assertions anywhere
       "@typescript-eslint/no-non-null-assertion": "error",
       "@typescript-eslint/restrict-template-expressions": "off",
