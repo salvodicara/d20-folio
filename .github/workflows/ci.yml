@@ -296,6 +296,9 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
+          # The container runs as another user than the checkout's owner, so git refuses
+          # the folder ("dubious ownership") until it is marked safe.
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
           git fetch --no-tags --depth=1 origin "$BASE_SHA"
           git diff --name-only "$BASE_SHA" HEAD | node scripts/ci/change-scope.ts | tee -a "$GITHUB_OUTPUT"
       - run: pnpm install --frozen-lockfile
