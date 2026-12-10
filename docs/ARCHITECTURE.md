@@ -5,6 +5,11 @@ in `docs/strategy/2026-10-16-product-brief.md`; the ADRs in `docs/adr/` and the 
 `docs/architecture/` describe decisions and designs, and say themselves when they are a target
 rather than today's code. Where this file and the code disagree, the code wins: fix this file.
 
+Diagrams (open in a browser): the [module map](architecture/module-map.html), [a player acts
+during play](architecture/player-acts.html), [how a rule becomes a number](architecture/rule-to-number.html),
+the [Folio Core API](architecture/core-api.html) and the [rules model](architecture/rules-model.html).
+The [2026-12 audit](architecture/2026-12-audit.md) measures sizes, duplication, tests and CI time.
+
 ## What the app is
 
 d20 Folio is a digital character sheet and session companion for D&D 2024, used live by the

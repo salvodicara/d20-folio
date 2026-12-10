@@ -182,7 +182,7 @@
   "src/lib/fighting-style.ts": 1,
   "src/lib/form-casting.ts": 1,
   "src/lib/grant-schema.ts": 41,
-  "src/lib/grants.ts": 77,
+  "src/lib/grants.ts": 69,
   "src/lib/level-up-choices.ts": 1,
   "src/lib/level-up-commit.ts": 1,
   "src/lib/maneuver-pick.ts": 8,

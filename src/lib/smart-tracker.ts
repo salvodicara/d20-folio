@@ -134,7 +134,6 @@ import {
   type AggregatedGrants,
   type AdvantageClause,
   type DamageDieModifierEntry,
-  type FormAttack,
   type PactWeapon,
   type PactWeaponRider,
   type MarkedTargetScope,
@@ -152,7 +151,7 @@ import {
   hasGrantField,
   topGrantRef,
 } from "@/lib/grants";
-import type { ManifestedWeapon } from "@/lib/rules/attack-activities";
+import type { FormAttack, ManifestedWeapon } from "@/lib/rules/attack-activities";
 import {
   resolveGrantSourcesForFeatures,
   resolveGrantSourcesForRace,

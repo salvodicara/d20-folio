@@ -8,6 +8,12 @@
  * Only a hit that started above 0 Hit Points records what it took; a hit at 0 (a
  * death-save failure, instant death) and a line from before this existed are a record
  * only, so nothing is ever guessed back.
+ *
+ * A struck heal takes back the Hit Points it gave, but never to 0: a correction does
+ * not knock a hero out (the DM's hit does), nor raise one who is down again. A heal
+ * from 0 is a record only, since it also reset the death saves. Temporary Hit Points
+ * are a record only: the pool they replaced is not in the line. Conditions:
+ * {@link struckCondition}.
  */
 import type { PcDamageTransitionResult } from "@/lib/combat-transition";
 import { nextSessionId, type SessionLogStore } from "@/lib/session-log/recorder";
@@ -34,7 +40,55 @@ export function strikeReversal(
   now: HeroVitals,
   event: CombatEvent
 ): RestoredVitals | null {
-  if (event.kind !== "hp-damage" || event.applied === undefined) return null;
+  // Everything as it is now, but what the struck line changed.
+  const keep = (over: Partial<RestoredVitals>): RestoredVitals => ({
+    current: now.current,
+    temp: now.temp,
+    deathSucc: now.deathSucc,
+    deathFail: now.deathFail,
+    conditions: [...now.conditions],
+    ...over,
+  });
+  switch (event.kind) {
+    case "hp-damage":
+      return damageBack(now, event);
+    case "hp-heal": {
+      // A heal from 0 also reset the death saves and shed Unconscious: not exact.
+      if (event.current - event.amount <= 0) return null;
+      // A hero down again since: taking a heal back never raises them.
+      if (now.current <= 0) return null;
+      // A correction never knocks the hero out: a hit since keeps them at 1 at least.
+      return keep({ current: Math.max(1, now.current - event.amount) });
+    }
+    default:
+      return null;
+  }
+}
+
+/**
+ * What a struck condition line changes: a gain comes off, a loss comes back. The
+ * store applies it through its own condition paths (sources, effects, Hide's find-DC).
+ * Unconscious follows the Hit Points, never a line; a condition already as the
+ * strike would leave it changes nothing.
+ */
+export function struckCondition(
+  event: CombatEvent,
+  conditions: readonly string[]
+): { remove: string } | { add: string } | null {
+  if (event.kind !== "condition-gain" && event.kind !== "condition-loss") return null;
+  const id = event.conditionId;
+  if (id === UNCONSCIOUS) return null;
+  const has = conditions.includes(id);
+  if (event.kind === "condition-gain") return has ? { remove: id } : null;
+  return has ? null : { add: id };
+}
+
+/** A hit gives back what it recorded it took; a line without the record gives nothing. */
+function damageBack(
+  now: HeroVitals,
+  event: Extract<CombatEvent, { kind: "hp-damage" }>
+): RestoredVitals | null {
+  if (event.applied === undefined) return null;
   const temp = event.tempAbsorbed ?? 0;
   const current = Math.min(now.max, now.current + event.applied - temp);
   const standing = current > 0;
