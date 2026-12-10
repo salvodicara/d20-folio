@@ -573,10 +573,8 @@ function hpPerLevelGrantParts(
   // Origin / background feat Tough taken at creation, before it is wrapped into a
   // `features[]` ref — the same fallback `hpPerLevelGrantBonus` applies, so the
   // computed max matches the stored one for a brand-new Tough character.
-  if (
-    !toughViaFeature &&
-    (character.humanOriginFeat === "tough" || character.bgFeat === "tough")
-  ) {
+  // A background that implies Tough counts with no `bgFeat` stored (#1509).
+  if (!toughViaFeature && characterHoldsFeat("tough", character)) {
     parts.push(locPart(srdText("feat", "tough", "name"), 2 * level));
   }
   return parts;
