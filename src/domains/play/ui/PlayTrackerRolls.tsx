@@ -78,7 +78,7 @@ export function PlayTrackerRolls({
       closeLabel={t("common.close")}
     >
       <p className="f-help">{t("play.res.rollsHelp")}</p>
-      <ul className="f-rolls" aria-label={t("combat.recordedRolls", { name })}>
+      <ul className="f-ab-parts" aria-label={t("combat.recordedRolls", { name })}>
         {Array.from({ length: left }, (_, index) => {
           const roll = rolls[index] ?? null;
           return (
