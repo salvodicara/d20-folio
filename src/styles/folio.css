@@ -1781,7 +1781,7 @@ textarea.input::-webkit-resizer {
    one-tap clear clears WCAG 2.5.5 (matches .pr-dot / .uc-prep / fchips).
    NOTE the /-2: a NEGATIVE inset grows the hit box outward (the original /2
    SHRANK it — the dead-circle defect family, fixed 2026-06-11; pinned by
-   tests/unit/touch-target-inset.guard.test.ts). */
+   touch-target-inset.guard in tests/unit/source-scan.guard.test.ts). */
 .search .clear-btn::before {
   content: "";
   position: absolute;

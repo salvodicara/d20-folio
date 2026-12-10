@@ -12,7 +12,7 @@
 
 import type { WeaponAddress } from "@/lib/weapon-binding";
 import { createContext, useContext } from "react";
-import type { EconomySlot } from "@/stores/combatStore";
+import type { EconomySlot } from "@/types/selected-action";
 import type { ResolvedAction, ActiveMaintainedEffect } from "@/lib/smart-tracker";
 import type { RiderVM } from "@/lib/views/rider-view";
 import type { CunningStrikeVM } from "@/lib/views/cunning-strike-view";

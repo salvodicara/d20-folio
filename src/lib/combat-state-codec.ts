@@ -22,7 +22,8 @@ import {
   ACTION_ECONOMY_CATEGORIES,
   TURN_TRIGGER_EVENTS as TRIGGER_EVENTS,
 } from "@/data/types";
-import { diagnosticsLog } from "@/lib/diagnostics/logger";
+import { reportUnknownTurnValues } from "@/lib/combat-state-unknown-report";
+import { isRecord } from "@/lib/is-record";
 
 /** The economy categories the saved turn's reader keeps (the type's own list). */
 export const TURN_ECONOMY_CATEGORIES: ReadonlyArray<
@@ -42,10 +43,6 @@ const STRICT_V1_FIELDS = [
 /** Whether a stored value is one of a closed list's members. */
 function isOneOf<T extends string>(list: ReadonlyArray<T>, value: unknown): value is T {
   return (list as ReadonlyArray<unknown>).includes(value);
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
 function isPlainJson(value: unknown, ancestors = new WeakSet<object>()): boolean {
@@ -336,7 +333,6 @@ function parsePendingConcentrationSaves(value: unknown): PendingConcentrationSav
 }
 
 const SLOTS = ["action", "bonus", "free"] as const;
-const reportedUnknownTurnValues = new Set<string>();
 
 /**
  * The stored document with the turn values this build doesn't know taken out: an
@@ -382,12 +378,7 @@ function withoutUnknownTurnValues(
     });
   }
   if (dropped.length === 0) return data;
-  for (const path of dropped) {
-    if (reportedUnknownTurnValues.has(path)) continue;
-    reportedUnknownTurnValues.add(path);
-    console.warn(`[combat-state] dropped unknown turn value: ${path}`);
-    diagnosticsLog("warn", "combat-state.unknown-turn-value", { path });
-  }
+  reportUnknownTurnValues(dropped);
   return { ...data, turnEconomy: { ...turn, selected } };
 }
 

@@ -1,0 +1,367 @@
+/* Roster ("Squadra") for direction A. Cards take their ground from the portrait's own
+   background colour, so the painted figure reads as a cut-out with no mask. */
+
+.wordmark {
+  font-weight: 850;
+  font-stretch: 80%;
+  font-size: 20px;
+  letter-spacing: -0.01em;
+  padding-left: 4px;
+}
+.roster-main {
+  max-width: 1392px;
+  margin: 0 auto;
+  padding: 32px 24px 48px;
+}
+.roster-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.roster-head h1 {
+  font-size: 40px;
+  font-weight: 850;
+  font-stretch: 80%;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+.btn-new {
+  min-height: 44px;
+}
+
+/* the live character leads the lineup */
+.lead {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr) auto;
+  min-height: 260px;
+  border-radius: var(--r-sheet);
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(90deg, var(--card) 0, var(--card) 260px, var(--hue) 100%);
+}
+.lead-art {
+  position: relative;
+  overflow: hidden;
+}
+.lead-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 12%;
+}
+.lead-art::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 80px;
+  background: linear-gradient(90deg, transparent, var(--card));
+}
+.lead-body {
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+.live-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: #fff;
+  font-size: 15px;
+}
+.live-line .ti {
+  font-size: 20px;
+}
+.lead-name {
+  font-size: 56px;
+  line-height: 1;
+  font-weight: 850;
+  font-stretch: 78%;
+  letter-spacing: -0.01em;
+}
+.lead-cls {
+  color: #d4ece9;
+  font-size: 15px;
+}
+.lead-stats {
+  display: flex;
+  align-items: end;
+  gap: 32px;
+  margin-top: 12px;
+  max-width: 520px;
+}
+.lead-stats .r-hp {
+  flex: 1;
+}
+.lead-ac {
+  display: grid;
+  gap: 2px;
+}
+.lead-ac .stat-label {
+  color: #d4ece9;
+}
+.lead-ac .num {
+  font-size: 40px;
+  font-weight: 850;
+  font-stretch: 75%;
+  line-height: 1;
+}
+.lead-cta {
+  align-self: flex-start;
+  margin-top: 16px;
+  min-height: 44px;
+  padding: 0 18px;
+  text-decoration: none;
+  background: #0b0e0e;
+  color: #fff;
+  font-size: 15px;
+}
+.lead-cta:hover {
+  background: #000;
+}
+
+.lead-live {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 2px;
+  padding: 28px 36px;
+  text-align: right;
+  border-left: 1px solid rgb(255 255 255 / 0.16);
+}
+.lead-round {
+  font-size: 17px;
+  font-weight: 700;
+  color: #d4ece9;
+}
+.lead-turn {
+  font-size: 56px;
+  line-height: 0.95;
+  font-weight: 850;
+  font-stretch: 75%;
+}
+.lead-init {
+  font-size: 15px;
+  color: #d4ece9;
+  margin-top: 6px;
+}
+.lead-init b {
+  color: #fff;
+  font-size: 17px;
+}
+.r-hp {
+  display: grid;
+  gap: 6px;
+}
+.r-hp-num {
+  font-size: 15px;
+  font-weight: 700;
+  color: rgb(255 255 255 / 0.85);
+}
+.r-hp-num b {
+  font-size: 30px;
+  font-weight: 850;
+  font-stretch: 75%;
+  color: #fff;
+}
+.r-hp-lbl {
+  font-weight: 600;
+  font-size: 13px;
+}
+.r-hp .bar {
+  height: 8px;
+}
+
+/* the lineup */
+.lineup {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+.card {
+  border-radius: var(--r-sheet);
+  overflow: hidden;
+  background: var(--card);
+}
+.card-link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: #fff;
+  text-decoration: none;
+  border-radius: inherit;
+}
+.card-link:hover .card-img {
+  transform: scale(1.02);
+}
+.card-art {
+  position: relative;
+  aspect-ratio: 4 / 3.4;
+  overflow: hidden;
+}
+.card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 14%;
+  transition: transform 300ms var(--ease-std);
+}
+.card-art::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 45%;
+  background: linear-gradient(180deg, transparent, var(--card));
+}
+.card-art:has(.mono)::after {
+  display: none;
+}
+.mono {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--hue) 70%, #fff 8%),
+    var(--card)
+  );
+  font-size: 120px;
+  font-weight: 850;
+  font-stretch: 75%;
+  color: rgb(255 255 255 / 0.92);
+  letter-spacing: -0.02em;
+}
+.card-body {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 6px;
+  padding: 0 18px 18px;
+  margin-top: -28px;
+}
+.card-name {
+  font-size: 22px;
+  line-height: 1.08;
+  font-weight: 800;
+  font-stretch: 82%;
+  text-wrap: balance;
+}
+.card-cls {
+  font-size: 14px;
+  color: rgb(255 255 255 / 0.82);
+}
+.card-body .r-hp {
+  margin-top: 6px;
+}
+.card-status {
+  font-size: 13px;
+  color: rgb(255 255 255 / 0.78);
+  margin-top: 4px;
+}
+.card-link:focus-visible {
+  outline-offset: 3px;
+}
+.bar {
+  background: rgb(0 0 0 / 0.45);
+}
+
+@media (max-width: 1100px) {
+  .lineup {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .roster-main {
+    padding: 16px 12px 32px;
+  }
+  .roster-head {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .roster-head h1 {
+    font-size: 30px;
+  }
+  .lead-live {
+    display: none;
+  }
+  .lead {
+    grid-template-columns: 120px minmax(0, 1fr);
+    min-height: 0;
+    background: linear-gradient(90deg, var(--card) 0, var(--card) 120px, var(--hue) 100%);
+  }
+  .lead-art::after {
+    width: 36px;
+  }
+  .lead-body {
+    padding: 16px;
+    gap: 4px;
+  }
+  .live-line {
+    font-size: 13px;
+  }
+  .lead-name {
+    font-size: 30px;
+  }
+  .lead-cls {
+    font-size: 14px;
+  }
+  .lead-stats {
+    gap: 16px;
+    margin-top: 8px;
+  }
+  .lead-ac .num {
+    font-size: 30px;
+  }
+  .lead-cta {
+    align-self: stretch;
+    justify-content: center;
+    margin-top: 12px;
+  }
+  .lineup {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .card-link {
+    flex-direction: row;
+  }
+  .card-art {
+    width: 104px;
+    flex: none;
+    aspect-ratio: auto;
+  }
+  .card-art::after {
+    inset: 0 0 0 auto;
+    width: 30px;
+    height: auto;
+    background: linear-gradient(90deg, transparent, var(--card));
+  }
+  .card-art:has(.mono)::after {
+    display: none;
+  }
+  .mono {
+    font-size: 44px;
+  }
+  .card-body {
+    margin-top: 0;
+    padding: 14px 16px;
+    flex: 1;
+    min-width: 0;
+  }
+  .card-name {
+    font-size: 20px;
+  }
+  .r-hp-num b {
+    font-size: 22px;
+  }
+}
