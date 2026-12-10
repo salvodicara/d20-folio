@@ -259,11 +259,11 @@ export function Party() {
   // DM-only — promote the attached party members into a fresh encounter (pure
   // REFERENCES, no statline copy — every stat reads live). Initiative starts blank
   // (currentCombatantId = null, the "gathering initiative" phase) and the
-  // `encounterInit` roll table RESETS to {} in the SAME atomic immediate write
-  // (`persistStartEncounter`), so every player starts un-rolled and a roll landing
-  // seconds later can never be clobbered (the debounced structural writer never
-  // touches the sibling table). Each player then rolls in their own cockpit / the
-  // global pip / the card; the DM may roll for anyone. "Begin turns" starts the order.
+  // `encounterInit` roll table RESETS to {} in the same write (`persistStartEncounter`).
+  // That write is a transaction: a fight a player's roll started seconds earlier stays,
+  // with its roll (#1525), and the screen shows it from the live snapshot. Each player
+  // then rolls in their own cockpit / the global pip / the card; the DM may roll for
+  // anyone. "Begin turns" starts the order.
   function startCombat(): void {
     if (!campaign) return;
     const seeds: Record<string, EncounterPcSeed> = {};
@@ -275,15 +275,6 @@ export function Party() {
       }
     }
     const fresh = startEncounter(seeds, uids, Date.now());
-    // Optimistic: encounter + table reset land together locally too (dev-bypass's only
-    // update). The immediate write is the durable one; the debounced writer the store
-    // update arms re-lands the same encounter content (harmless).
-    setCampaign({
-      ...campaign,
-      encounter: fresh,
-      encounterInit: {},
-      encounterSkipped: {},
-    });
     void persistStartEncounter(campaign.id, fresh).catch((e: unknown) => {
       console.error("Start-encounter write failed", e);
     });
