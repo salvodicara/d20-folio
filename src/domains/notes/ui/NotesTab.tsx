@@ -13,6 +13,7 @@ import {
   type NoteFilter,
   type NoteRow,
 } from "@/domains/notes/notes-view";
+import { useActsAsDm } from "@/domains/campaign/dm-access";
 import { NoteDialog } from "@/domains/notes/ui/NoteDialog";
 import { removeNote, saveNote } from "@/domains/notes/ui/note-moves";
 import { useCampaignStore } from "@/features/campaigns/campaignStore";
@@ -33,7 +34,7 @@ export function NotesTab({
   const { t } = useTranslation();
   useCampaignNotesSubscription();
   const uid = useAuthStore((s) => s.user?.uid) ?? "";
-  const isDm = uid === campaign.dmUid;
+  const isDm = useActsAsDm(campaign);
   const stored = useCampaignStore((s) => s.notes);
   const [filter, setFilter] = useState<NoteFilter>("all");
   const [query, setQuery] = useState("");
