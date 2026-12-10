@@ -29,6 +29,7 @@
     "dc": "CD {{dc}}",
     "healing": "{{amount}} PF",
     "report": "Resoconto",
+    "reportCleared": "Registro cancellato",
     "ask": {
       "whichSlot": "Con quale slot?",
       "onWhomMany": "Su chi? (fino a {{count}})",
