@@ -573,11 +573,6 @@ h3 {
   margin-top: 2px;
   font-variation-settings: "wdth" 90;
 }
-.turn-hint {
-  color: var(--text-2);
-  font-size: 14px;
-  margin-top: 6px;
-}
 .board-actions {
   display: flex;
   gap: 8px;
@@ -799,13 +794,6 @@ h3 {
 }
 .hand-head .spacer {
   flex: 1;
-}
-.keys-hint {
-  font-size: 12.5px;
-  color: var(--text-3);
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
 }
 kbd {
   font-family: var(--font-ui);
@@ -1595,9 +1583,6 @@ kbd {
   .hand-head {
     gap: 10px;
   }
-  .hand-head .keys-hint {
-    display: none;
-  }
   .seg {
     width: 100%;
   }
@@ -1650,7 +1635,7 @@ kbd {
     bottom: 0;
     z-index: 30;
     padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
-    background: rgb(16 14 30 / 0.94);
+    background: rgb(16 14 30);
     border-top: 1px solid var(--hairline);
   }
   .tabbar a {
@@ -1724,13 +1709,6 @@ kbd {
   }
   .back-foot {
     padding: 12px 18px calc(16px + env(safe-area-inset-bottom));
-  }
-  .pop {
-    left: 12px !important;
-    right: 12px;
-    bottom: 96px;
-    top: auto !important;
-    width: auto;
   }
   .deck-view {
     padding: 16px 0 0;
@@ -2521,9 +2499,6 @@ kbd {
     min-height: 48px;
     padding: 0;
   }
-  .turn-hint {
-    display: none;
-  }
   .board h1 {
     font-size: 26px;
   }
@@ -2585,9 +2560,6 @@ kbd {
   }
   .check-bonus {
     font-size: 34px;
-  }
-  .pop {
-    bottom: 12px;
   }
 }
 
@@ -2697,9 +2669,6 @@ a.sr-only:focus {
 .board h1 {
   font-size: 36px;
 }
-.turn-hint {
-  margin-top: 4px;
-}
 .board-mid {
   grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
 }
@@ -2754,14 +2723,6 @@ a.sr-only:focus {
   font-size: 12px;
   font-weight: 650;
   color: color-mix(in oklab, var(--move) 55%, white);
-}
-.plan-tip {
-  margin: 0;
-  font-size: 14px;
-  color: var(--text-2);
-}
-.plan-tip strong {
-  color: var(--text);
 }
 .chip-flag.is-sit i {
   color: var(--move);
@@ -2966,9 +2927,6 @@ a.sr-only:focus {
   flex-wrap: wrap;
   gap: 2px 14px;
 }
-.turn-title .turn-hint {
-  width: 100%;
-}
 .board-head {
   align-items: center;
 }
@@ -3009,9 +2967,6 @@ a.sr-only:focus {
     display: block;
   }
   .board-foot .table-zone {
-    display: none;
-  }
-  .turn-title .turn-hint {
     display: none;
   }
 }
@@ -3260,9 +3215,6 @@ a.sr-only:focus {
   min-height: 28px;
   padding: 2px 0;
 }
-.quiet {
-  color: var(--text-3);
-}
 .digital {
   margin-top: 8px;
 }
@@ -3387,9 +3339,6 @@ a.sr-only:focus {
 
 /* Phone: an art-led hero. The portrait bleeds across the top, cropped on her face; the scrim is
    tinted from the portrait's own teal backdrop, and the six saves follow directly under it. */
-.hero-banner {
-  display: none;
-}
 @media (max-width: 760px) {
   .hero-strip {
     display: flex;
@@ -3397,57 +3346,8 @@ a.sr-only:focus {
     gap: 10px;
     padding: 0;
   }
-  .hero-banner {
-    display: block;
-    position: relative;
-    height: 168px;
-    margin: 0 -16px;
-    overflow: hidden;
-    background: #13252a;
-  }
-  .hero-banner > img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 17%;
-    border-radius: 0;
-  }
-  .hero-banner::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: linear-gradient(
-      to top,
-      rgb(12 10 22) 0%,
-      rgb(13 28 32 / 0.9) 30%,
-      rgb(19 37 42 / 0.35) 62%,
-      rgb(19 37 42 / 0) 80%
-    );
-  }
-  .banner-info {
-    position: absolute;
-    left: 16px;
-    right: 16px;
-    bottom: 10px;
-    z-index: 1;
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 12px;
-  }
   .banner-id {
     min-width: 0;
-  }
-  .hero-banner .hero-name {
-    font-size: 26px;
-    text-shadow: 0 1px 12px rgb(0 0 0 / 0.5);
-  }
-  .hero-banner .hero-class {
-    font-size: 13px;
-    color: var(--text-2);
   }
   .strip-stats {
     gap: 16px;
@@ -3488,11 +3388,6 @@ a.sr-only:focus {
   .hero-strip {
     align-items: stretch;
     grid-template-columns: none;
-  }
-  .hero-strip .hero-banner > img {
-    width: 100%;
-    height: 100%;
-    border-radius: 0;
   }
   .strip-saves {
     width: 100%;
@@ -3547,4 +3442,801 @@ a.sr-only:focus {
 .tile-stats i.hp-icon,
 .stat-label i.hp-icon {
   color: var(--hpc, var(--hp-ok));
+}
+
+/* ---------- Round 6: principles pass ----------
+   Advice is one quiet line that expands in place; the hand rises under it. Numbers explain
+   themselves in a small popover; names open a detail sheet (side panel on desktop, bottom sheet
+   on phone). This block is the last word over the earlier rounds. */
+
+/* Desktop grid: the board takes only what it needs, the hand follows directly under it at full
+   width, and «Il DM deve sapere» sits beside the log underneath. */
+@media (min-width: 761px) {
+  .stage {
+    grid-template-columns: 312px minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr);
+    grid-template-areas:
+      "hero board"
+      "hero hand"
+      "hero log";
+    align-content: start;
+    gap: 18px 28px;
+  }
+  .deck-view {
+    grid-column: 2;
+    grid-row: 1 / 4;
+  }
+  .log {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 0 28px;
+    padding-top: 16px;
+    border-top: 1px solid var(--hairline);
+  }
+  .log .dm-desk {
+    grid-row: 1 / 3;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .log-list {
+    overflow: auto;
+    min-height: 0;
+  }
+}
+.board {
+  gap: 14px;
+}
+.board-mid {
+  display: block;
+}
+.hand {
+  align-self: start;
+}
+:root {
+  --cw: 176px;
+}
+
+/* The advice line. */
+.plan {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.advice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px 0 14px;
+  border: 0;
+  border-radius: var(--r-ctl);
+  background: rgb(255 255 255 / 0.035);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  color: var(--text-2);
+  font-size: 14.5px;
+  text-align: left;
+}
+.advice:hover {
+  background: rgb(255 255 255 / 0.06);
+  color: var(--text);
+}
+.advice > .ph-star {
+  color: var(--move);
+  font-size: 15px;
+  flex: none;
+}
+.advice-text {
+  flex: 1;
+  min-width: 0;
+}
+.advice-lead {
+  color: var(--text-3);
+}
+.advice strong {
+  color: var(--text);
+  font-weight: 650;
+}
+.advice .caret {
+  flex: none;
+  color: var(--text-3);
+  transition: transform 200ms var(--ease-out);
+}
+.advice[aria-expanded="true"] .caret {
+  transform: rotate(180deg);
+}
+.plan-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.plan > .plan-body > .plan-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.plan-body .plan-list .plan-item {
+  height: 100%;
+  background: var(--surface);
+  border-radius: 14px;
+  padding: 10px 44px 10px 12px;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 10px;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.06),
+    var(--shadow-card);
+}
+.plan-body .plan-list .plan-item.is-sit {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, var(--move) 55%, transparent),
+    var(--shadow-card);
+}
+.plan-foot {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  position: relative;
+}
+.plan-foot .plan-more summary {
+  min-height: 40px;
+}
+.advice-off {
+  min-height: 40px;
+  flex: none;
+}
+.chip-advice {
+  bottom: 8px;
+  left: 8px;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  justify-content: center;
+}
+.chip-advice i {
+  color: var(--move);
+  font-size: 13px;
+}
+
+/* Card back: the name opens the detail sheet; «Dettagli» sits beside «Gioca». */
+.name-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: rgb(255 255 255 / 0.28);
+  text-underline-offset: 4px;
+}
+.name-link:hover {
+  text-decoration-color: currentColor;
+}
+.back-foot .btn-ghost {
+  flex: none;
+  min-width: 44px;
+  padding: 0 12px;
+}
+
+/* Hero tab: every number is a button; the tips switch sits beside the digital-roll one. */
+.ability {
+  border: 0;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.ability:hover,
+.kv-btn:hover {
+  background: var(--surface-2);
+}
+.kv li {
+  padding: 0;
+}
+.kv-btn {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 36px;
+  padding: 7px 6px;
+  margin: 0 -6px;
+  width: calc(100% + 12px);
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--text-2);
+  font-size: 14px;
+  text-align: left;
+}
+.kv-btn b {
+  color: var(--text);
+}
+.digital {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  margin: 14px 0 6px;
+}
+.switch {
+  cursor: pointer;
+  min-height: 36px;
+}
+.switch input:checked + .switch-ui {
+  background: color-mix(in oklab, var(--action) 70%, var(--surface-3));
+}
+.switch input:checked + .switch-ui::after {
+  left: 17px;
+  background: var(--on-color);
+}
+.switch input:focus-visible + .switch-ui {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+.switch input:disabled ~ span {
+  opacity: 0.6;
+}
+.switch-ui::after {
+  transition: left 180ms var(--ease-out);
+}
+.sheet-portrait {
+  display: none;
+}
+.deck-view .credit {
+  margin-top: 28px;
+}
+
+/* Search results. */
+.hits {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.hit {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--text);
+  text-align: left;
+}
+.hit:hover {
+  background: rgb(255 255 255 / 0.06);
+}
+.hit img,
+.hit-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+.hit-icon {
+  display: grid;
+  place-items: center;
+  background: var(--surface-3);
+  color: var(--text-2);
+  font-size: 18px;
+}
+.hit-name {
+  font-weight: 600;
+}
+.hit-sub {
+  font-size: 13px;
+  color: var(--text-3);
+}
+
+/* ---------- Detail sheet ---------- */
+.sheet-scrim {
+  display: none;
+}
+.sheet:focus {
+  outline: none;
+}
+.sheet {
+  position: fixed;
+  z-index: 50;
+  top: 68px;
+  right: 12px;
+  bottom: 12px;
+  width: 420px;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-radius: 18px;
+  box-shadow:
+    var(--shadow-float),
+    inset 0 1px 0 rgb(255 255 255 / 0.12);
+  opacity: 0;
+  transform: translateX(16px);
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 220ms var(--ease-out),
+    transform 260ms var(--ease-out),
+    visibility 0s 260ms;
+}
+.sheet.open {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    opacity 220ms var(--ease-out),
+    transform 260ms var(--ease-out);
+}
+.sheet-grip {
+  display: none;
+}
+.sheet-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 10px 0;
+  min-height: 54px;
+}
+.sheet-bar .spacer {
+  flex: 1;
+}
+.sheet-x {
+  min-width: 44px;
+  padding: 0;
+  justify-content: center;
+}
+.sheet-back {
+  gap: 6px;
+}
+.sheet-scroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 4px 22px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.sheet-head {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.sheet-art {
+  width: 72px;
+  height: 72px;
+  border-radius: 14px;
+  object-fit: cover;
+  box-shadow: var(--shadow-card);
+}
+.sheet-icon {
+  display: grid;
+  place-items: center;
+  background: var(--surface-3);
+  color: var(--text-2);
+  font-size: 30px;
+}
+.sheet-title {
+  margin: 2px 0 8px;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.sheet-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.sheet-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 26px;
+  padding: 0 10px;
+  border-radius: var(--r-chip);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  color: var(--text-2);
+  font-size: 12.5px;
+  font-weight: 550;
+}
+.sheet-chip .shape {
+  font-size: 10px;
+  color: var(--rc, var(--text-3));
+}
+.sheet-chip.k-action {
+  --rc: var(--action);
+}
+.sheet-chip.k-bonus {
+  --rc: var(--bonus);
+}
+.sheet-chip.k-reaction {
+  --rc: var(--reaction);
+}
+.sheet-sec h3,
+.sheet-lore summary {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 650;
+  color: var(--text);
+}
+.sheet-sec h4 {
+  margin: 14px 0 4px;
+  font-size: 13.5px;
+  font-weight: 650;
+  color: var(--text-2);
+}
+.sheet-sec p,
+.sheet-effects li {
+  margin: 0 0 10px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text-2);
+  max-width: 68ch;
+}
+.sheet-sec:first-of-type p,
+.sheet-effects li {
+  color: var(--text);
+}
+.sheet-effects {
+  margin: 0;
+  padding-left: 18px;
+}
+.sheet-full {
+  padding-top: 16px;
+  border-top: 1px solid var(--hairline);
+}
+.sheet-lore {
+  padding-top: 14px;
+  border-top: 1px solid var(--hairline);
+}
+.sheet-lore summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  margin: 0;
+  cursor: pointer;
+}
+.sheet-lore summary::-webkit-details-marker {
+  display: none;
+}
+.sheet-lore summary::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin-left: 4px;
+  border-right: 2px solid var(--text-3);
+  border-bottom: 2px solid var(--text-3);
+  transform: rotate(45deg) translateY(-3px);
+  transition: transform 180ms var(--ease-out);
+}
+.sheet-lore[open] summary::after {
+  transform: rotate(-135deg) translateY(-1px);
+}
+.sheet-lore p {
+  margin: 4px 0 0;
+  color: var(--text-3);
+}
+.lnk {
+  display: inline;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: color-mix(in oklab, var(--reaction) 70%, white);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.lnk:hover {
+  color: #fff;
+}
+.dm-know li .lnk {
+  color: inherit;
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 760px) {
+  /* Compact hero strip: the portrait shrinks to a round thumbnail; the full art is on the Hero tab. */
+  .hero-strip {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 12px;
+  }
+  .strip-row {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+  }
+  .strip-face {
+    display: block;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #13252a;
+    box-shadow:
+      0 0 0 2px rgb(255 255 255 / 0.12),
+      var(--shadow-card);
+  }
+  .hero-strip .strip-face img {
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    object-fit: cover;
+    object-position: 50% 12%;
+    transform: scale(1.9);
+    transform-origin: 50% 14%;
+  }
+  .hero-strip .hero-name {
+    font-size: 20px;
+    line-height: 1.1;
+  }
+  .hero-strip .hero-class {
+    font-size: 12.5px;
+    color: var(--text-3);
+  }
+  .strip-stats {
+    gap: 14px;
+  }
+  .strip-stats .stat {
+    min-width: 0;
+    min-height: 44px;
+  }
+  .strip-stats .stat-value {
+    font-size: 22px;
+  }
+  .strip-saves .save {
+    min-height: 44px;
+    padding: 3px 2px;
+  }
+  .strip-more {
+    min-height: 44px;
+  }
+  .stage {
+    gap: 12px;
+  }
+  .board h1 {
+    font-size: 22px;
+  }
+  .board-mid {
+    display: contents;
+  }
+  .plan {
+    order: 4;
+  }
+  .advice {
+    font-size: 14px;
+  }
+  .plan > .plan-body > .plan-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .plan-foot .plan-more {
+    order: 0;
+  }
+  .plan-foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .advice-off {
+    align-self: flex-start;
+    min-height: 44px;
+  }
+  .hand-row {
+    padding-top: 10px;
+  }
+  .hand-head {
+    margin-bottom: 0;
+  }
+  /* Hero tab on phone: the full portrait heads the sheet. */
+  .sheet-portrait {
+    display: block;
+    width: calc(100% + 32px);
+    margin: 0 -16px 4px;
+    height: 300px;
+    object-fit: cover;
+    object-position: 50% 14%;
+    -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent);
+    mask-image: linear-gradient(to bottom, #000 60%, transparent);
+  }
+  .tab-hero .hero-strip {
+    display: none;
+  }
+  .digital {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .switch {
+    min-height: 44px;
+  }
+
+  /* The detail sheet is a bottom sheet, about 85% of the screen, with a drag handle. */
+  .sheet-scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 49;
+    background: rgb(6 5 12 / 0.6);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 220ms var(--ease-out);
+  }
+  .sheet-scrim.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .sheet {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    height: 85vh;
+    height: 85dvh;
+    border-radius: 22px 22px 0 0;
+    transform: translateY(100%);
+    opacity: 1;
+    padding-bottom: env(safe-area-inset-bottom);
+    transition:
+      transform 320ms var(--ease-out),
+      visibility 0s 320ms;
+  }
+  .sheet.open {
+    transition: transform 320ms var(--ease-out);
+  }
+  .sheet-grip {
+    display: grid;
+    place-items: center;
+    height: 20px;
+    touch-action: none;
+    cursor: grab;
+  }
+  .sheet-grip span {
+    width: 40px;
+    height: 5px;
+    border-radius: 5px;
+    background: var(--hairline-strong);
+  }
+  .sheet-bar {
+    padding-top: 0;
+    min-height: 48px;
+    touch-action: none;
+  }
+  .sheet-scroll {
+    padding: 0 18px 28px;
+  }
+  .sheet-title {
+    font-size: 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet,
+  .sheet.open,
+  .advice .caret {
+    transition: none;
+  }
+}
+
+/* ---------- Same five moments: the save asked by the DM, typed damage, out of combat ---------- */
+.pop .say.pop-ask {
+  --rc: var(--move);
+  margin-top: 10px;
+  padding: 12px 14px;
+}
+.pop .say.pop-ask .say-text {
+  font-size: 19px;
+  font-weight: 650;
+  margin-top: 4px;
+  color: var(--text);
+}
+.pop .roll {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  padding-top: 10px;
+}
+.pop .roll .input {
+  width: 76px;
+}
+.pop .dmg-type {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 550;
+  color: var(--text);
+  color-scheme: dark;
+}
+.dmg-preview {
+  margin: 2px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+.dmg-preview b {
+  color: var(--text);
+  font-weight: 700;
+}
+.dmg-preview:empty,
+.dmg-note:empty {
+  display: none;
+}
+.pop p.dmg-note {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--text-2);
+}
+.pop p.dmg-preview {
+  margin: 2px 0 0;
+  font-size: 17px;
+  color: var(--text-2);
+}
+.ask-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 64px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--r-card);
+  background: color-mix(in oklab, var(--move) 10%, var(--surface-2));
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--move) 40%, transparent);
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  text-align: left;
+}
+.ask-box span {
+  flex: 1;
+}
+.ask-box i {
+  font-size: 22px;
+  color: var(--text-2);
+}
+.ask-box:hover {
+  background: color-mix(in oklab, var(--move) 16%, var(--surface-2));
+}
+.board.is-explore .quick {
+  padding-top: 0;
+}
+@media (max-width: 760px) {
+  .board.is-explore .ask-box {
+    order: 3;
+    min-height: 58px;
+    font-size: 20px;
+  }
+  .board.is-explore .quick {
+    order: 4;
+  }
 }

@@ -1,6 +1,7 @@
-// Direction A (Diretta): Lyra's live turn. Renders the score strip, the "Adesso" panel built
-// around the engine playbook, the damage input, the play-by-play feed and the explain caption.
-// Prototype only: the state lives in memory and resets on reload.
+// Direction A (Diretta): Lyra's live turn. Renders the score strip, the turn panel (resources,
+// one quiet advice line that opens the engine playbook, and the full action list), the
+// play-by-play feed, the number popover and the detail sheet (spells, conditions, rules).
+// Prototype only: the state lives in memory and resets on reload, except the advice switch.
 (() => {
   const L = window.LANG;
   const S = window.STR[L];
@@ -20,24 +21,44 @@
 
   // ---- state -------------------------------------------------------------------------------
   const HP_MAX = 24;
+  // The advice switch is the only remembered choice. Precedence: ?advice= (or the older ?tips=)
+  // param for this view only, then storage, then on.
+  const TIPS_KEY = "folio.diretta.tips";
+  function readTips() {
+    const p = q.get("advice") ?? q.get("tips");
+    if (p === "off" || p === "0") return false;
+    if (p === "on" || p === "1") return true;
+    try {
+      return localStorage.getItem(TIPS_KEY) !== "off";
+    } catch {
+      return true;
+    }
+  }
+  function saveTips(on) {
+    try {
+      localStorage.setItem(TIPS_KEY, on ? "on" : "off");
+    } catch {
+      // Storage blocked (private mode): the choice lasts for this visit only.
+    }
+  }
+  const isStep = (k) => !!k && k in window.STEP_OPTION;
   const state = {
     hp: 15,
     slots: { 1: 3, 2: 2 },
     insp: 2,
     used: { action: null, bonus: null, reaction: null, move: false },
-    open:
-      q.get("open") ||
-      (matchMedia("(min-width: 1024px)").matches ? "action:default-attack" : null),
+    open: isStep(q.get("open")) ? q.get("open") : null,
+    planOpen: q.get("plan") === "open" || isStep(q.get("open")),
+    stack: [],
     pinned: new Set(),
     hidden: new Set(),
     menu: null,
     sits: new Set((q.get("sit") ?? "adjacent").split(",").filter(Boolean)),
-    tips: q.get("tips") !== "0",
+    tips: readTips(),
     mode: q.get("mode") === "explore" ? "explore" : "fight",
     query: q.get("q") || "",
     rolled: {},
     log: [],
-    allOpen: q.get("all") === "1",
     tab: q.get("tab") || "live",
   };
 
@@ -67,6 +88,47 @@
       return false;
     return true;
   }
+  // Detail-sheet key for an option: spells and common actions have public SRD entries in
+  // DETAILS; the dagger and class features are built from ENGINE data ("opt:").
+  const RULE_OF = {
+    "base-dodge": "action.dodge",
+    "base-dash": "action.dash",
+    "base-disengage": "action.disengage",
+    "base-hide": "action.hide",
+    "base-opportunity-attack": "action.opportunity-attack",
+  };
+  function detailKeyOf(o) {
+    if (o.spell) return "spell:" + o.id;
+    if (RULE_OF[o.gloss]) return "rule:" + RULE_OF[o.gloss];
+    return "opt:" + o.id;
+  }
+
+  // Wiki links: spell and condition names inside any text open their sheet. Longest term
+  // first, whole words only, case-insensitive (Italian text capitalises names inconsistently).
+  const LINKS = (window.DETAILS.links[L] || [])
+    .slice()
+    .sort((a, b) => b.term.length - a.term.length);
+  const LINK_RE = new RegExp(
+    `(?<!\\p{L})(${LINKS.map((l) => l.term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?!\\p{L})`,
+    "giu"
+  );
+  function linkify(text, self) {
+    if (!text) return "";
+    let out = "";
+    let i = 0;
+    for (const m of String(text).matchAll(LINK_RE)) {
+      const l = LINKS.find((x) => x.term.toLowerCase() === m[0].toLowerCase());
+      const key = `${l.kind}:${l.id}`;
+      out += esc(text.slice(i, m.index));
+      out +=
+        key === self
+          ? esc(m[0])
+          : `<button type="button" class="xref" data-detail="${key}">${esc(m[0])}</button>`;
+      i = m.index + m[0].length;
+    }
+    return out + esc(text.slice(i));
+  }
+
   const RES = ["action", "bonus", "reaction", "move"];
   const SHAPE = {
     // BG3's cost language: circle = Action, triangle = Bonus Action, diamond = Reaction.
@@ -91,8 +153,9 @@
       const v = el.dataset.s.split(".").reduce((o, k) => o[k], S);
       el.textContent = v;
     });
-    $("#palette-input").setAttribute("placeholder", S.cmdHint + "…");
+    $("#palette-input").setAttribute("placeholder", S.cmdHint);
     $("#palette-input").setAttribute("aria-label", S.cmdHint);
+    $(".cmdk").setAttribute("aria-label", S.cmdHint);
     $(".skip").textContent = L === "it" ? "Vai al contenuto" : "Skip to content";
     document
       .querySelectorAll("[data-aria]")
@@ -167,7 +230,7 @@
         </button>
         <div class="stats">
           ${stat("armorClass", S.ac, "13", "stat-ac")}
-          ${stat("initiative", S.init, "+2")}
+          ${stat("initiative", S.init, "+4")}
           ${stat("speed", S.speed, sp(L === "it" ? 9 : 30))}
           ${stat("spellSaveDc", S.dc, "13")}
           ${stat("spellAttack", S.spAtk, "+5", "stat-spatk")}
@@ -241,22 +304,28 @@
     </li>`;
   }
 
-  function sayBlock(o, key) {
+  function rolledField(o, key) {
     const r = state.rolled[key];
     const total = r ? Number(r) + o.d20 : null;
-    return `<div class="say">
-      <p class="say-line"><span class="say-label"><i class="ti ti-message-2" aria-hidden="true"></i>${S.sayLabel}</span>
-      <span class="say-text">${esc(o.say[L])}</span></p>
-      ${
-        o.d20
-          ? `<div class="rolled">
+    return `<div class="rolled">
         <label for="roll-${key}">${S.rolledLabel}</label>
         <input id="roll-${key}" class="num" inputmode="numeric" type="number" min="1" max="20" autocomplete="off" name="d20" data-roll="${key}" value="${r || ""}">
         <output for="roll-${key}" class="rolled-out" aria-live="polite">${total ? esc(S.rolledSay(total)) + (Number(r) === 20 ? `<span class="crit">${S.rolledCrit}</span>` : "") : ""}</output>
-      </div>`
-          : ""
-      }
+      </div>`;
+  }
+  function sayBlock(o, key) {
+    return `<div class="say">
+      <p class="say-line"><span class="say-label"><i class="ti ti-message-2" aria-hidden="true"></i>${S.sayLabel}</span>
+      <span class="say-text">${esc(o.say[L])}</span></p>
+      ${o.d20 ? rolledField(o, key) : ""}
     </div>`;
+  }
+
+  // One name button: options open their detail sheet, movement opens its popover.
+  function nameButton(id, label) {
+    return id === "move"
+      ? `<button type="button" class="term" data-explain="speedMove">${esc(label)}</button>`
+      : `<button type="button" class="term" data-detail="${detailKeyOf(opt(id))}">${esc(label)}</button>`;
   }
 
   function playRow(step, top = true) {
@@ -265,12 +334,11 @@
     const o = isMove ? null : opt(id);
     const res = isMove ? "move" : o.res;
     const open = state.open === step.stepId;
-    const explainKey = isMove ? "speedMove" : id;
     const hasSay = !isMove;
     return `<li class="play-row ${open ? "is-open" : ""} ${top ? "" : "is-compact"}" data-step="${step.stepId}">
       <span class="glyph g-${res}" title="${S.res[res]}">${SHAPE[res]}</span>
       <div class="play-main">
-        <p class="play-text">${state.pinned.has(step.stepId) ? `<i class="ti ti-pin pin-mark" role="img" aria-label="${S.pinned}"></i> ` : ""}<button type="button" class="term" data-explain="${explainKey}">${esc(step.strong)}</button>${esc(step.after)}</p>
+        <p class="play-text">${state.pinned.has(step.stepId) ? `<i class="ti ti-pin pin-mark" role="img" aria-label="${S.pinned}"></i> ` : ""}${nameButton(id, step.strong)}${esc(step.after)}</p>
         ${top ? `<ul class="play-why">${step.why ? `<li>${esc(step.why)}</li>` : ""}<li>${esc(window.STEP_COST[step.stepId][L])}</li></ul>` : ""}
         ${open && hasSay ? sayBlock(o, step.stepId) : ""}
       </div>
@@ -298,33 +366,31 @@
     </li>`;
   }
 
-  function allOptions() {
+  // The complete list, grouped by the resource it spends. Always rendered: a hint never gates.
+  function optRow(o) {
+    const art = o.art || (o.spell ? `/public/assets/art/spell/${o.id}.webp` : null);
+    return `<li class="opt ${playable(o) ? "" : "is-spent"}">
+      <button type="button" class="opt-open" data-detail="${detailKeyOf(o)}">
+        ${art ? `<img class="opt-art" src="${art}" alt="" width="36" height="36" loading="lazy">` : `<span class="opt-art"></span>`}
+        <span class="opt-main"><span class="opt-name">${esc(optName(o))}</span><span class="opt-tag">${esc(o.tag[L])}</span></span>
+      </button>
+      <button type="button" class="btn btn-neutral btn-sm opt-done" data-done-opt="${o.id}" aria-label="${esc(S.doneLine(optName(o)))}"><i class="ti ti-check" aria-hidden="true"></i><span>${S.done}</span></button>
+    </li>`;
+  }
+  function actionList() {
     const groups = ["action", "bonus", "reaction"]
       .map((r) => {
-        const list = window.OPTIONS.filter((o) => o.res === r); // complete: a hint never gates
-        if (!list.length) return "";
+        const list = window.OPTIONS.filter((o) => o.res === r);
         return `<div class="opt-group">
-        <h3 class="opt-head"><span class="glyph g-${r}">${SHAPE[r]}</span>${S.res[r]}<span class="count num">${list.length}</span></h3>
-        <ul class="opt-list">${list
-          .map(
-            (o) => `<li class="opt">
-          ${o.spell || o.art ? `<img class="opt-art" src="${o.art || "/public/assets/art/spell/" + o.id + ".webp"}" alt="" width="40" height="40" loading="lazy">` : ""}
-          <div class="opt-main">
-            <button type="button" class="term" data-explain="${o.id}">${esc(optName(o))}</button>
-            <span class="opt-tag">${esc(o.tag[L])}</span>
-            <p class="opt-say">${esc(o.say[L])}</p>
-          </div>
-          <button type="button" class="btn btn-neutral btn-sm" data-done-opt="${o.id}"><i class="ti ti-check" aria-hidden="true"></i><span>${S.done}</span></button>
-        </li>`
-          )
-          .join("")}</ul></div>`;
+        <h4 class="opt-head"><span class="glyph g-${r}">${SHAPE[r]}</span>${S.res[r]}<span class="count num">${list.length}</span></h4>
+        <ul class="opt-list">${list.map(optRow).join("")}</ul></div>`;
       })
       .join("");
-    const n = window.OPTIONS.length;
-    return `<details class="all" ${state.allOpen ? "open" : ""}>
-      <summary><span>${S.allOptions}</span><span class="count num">${S.allOptionsCount(n)}</span><i class="ti ti-chevron-down" aria-hidden="true"></i></summary>
-      <div class="all-body">${groups}</div>
-    </details>`;
+    return `<section class="acts" id="acts" aria-labelledby="acts-title">
+      <div class="acts-head"><h3 id="acts-title">${S.actionsTitle}</h3>
+        <button type="button" class="btn btn-quiet btn-sm" data-search><i class="ti ti-search" aria-hidden="true"></i><span>${S.search}</span></button></div>
+      <div class="acts-body">${groups}</div>
+    </section>`;
   }
 
   function stepPlayable(step) {
@@ -367,7 +433,7 @@
   }
   function situations() {
     return `<div class="sits" role="group" aria-labelledby="sit-label">
-      <p id="sit-label" class="sits-label">${S.sitLabel} <span>${S.sitNote}</span></p>
+      <p id="sit-label" class="sits-label">${S.sitLabel}</p>
       <div class="sits-chips">${window.SITUATIONS.map(
         (
           x
@@ -377,6 +443,38 @@
     </div>`;
   }
 
+  // The advice: one quiet line with the plan's first move. A tap opens the whole plan; the
+  // x turns advice off for good (remembered). With advice off, none of this renders.
+  function advice(top, rest) {
+    if (!state.tips || !top.length) return "";
+    const first = top[0];
+    const open = state.planOpen;
+    return `<section class="advice ${open ? "is-open" : ""}" aria-label="${S.topMoves}">
+      <div class="tip">
+        <button type="button" class="tip-line" data-plan aria-expanded="${open}" ${open ? 'aria-controls="plan"' : ""}>
+          <i class="ti ti-bulb tip-ico" aria-hidden="true"></i>
+          <span class="tip-text"><span class="tip-lead">${S.tipLead}</span> ${esc(first.strong + first.after)}</span>
+          <i class="ti ti-chevron-down tip-chev" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="tip-off" data-tips-off aria-label="${S.tipsOff}" title="${S.tipsOff}"><i class="ti ti-x" aria-hidden="true"></i></button>
+      </div>
+      ${
+        open
+          ? `<div class="plan" id="plan">
+        ${situations()}
+        <ol class="plays">${top.map((st) => playRow(st, true)).join("")}</ol>
+        ${
+          rest.length
+            ? `<details class="others"><summary><span>${S.otherMoves(rest.length)}</span><i class="ti ti-chevron-down" aria-hidden="true"></i></summary>
+          <ol class="plays">${rest.map((st) => playRow(st, false)).join("")}</ol></details>`
+            : ""
+        }
+      </div>`
+          : ""
+      }
+    </section>`;
+  }
+
   function renderNow() {
     if (state.mode === "explore") return renderAsk();
     const steps = E.playbook[L].filter((s) => s.status === "ready" && stepPlayable(s));
@@ -384,10 +482,7 @@
     const anyUsed = state.log.length > 0;
     $("#now").innerHTML = `
       <header class="now-head">
-        <div>
-          <h2 id="now-title" class="now-title">${S.yourTurn} <span class="now-round">· ${S.round}</span></h2>
-          <p class="now-note">${S.turnNote}</p>
-        </div>
+        <h2 id="now-title" class="now-title">${S.yourTurn} <span class="now-round">· ${S.round}</span></h2>
         <div class="now-ctl">
           <button type="button" class="btn btn-quiet" data-reset ${anyUsed ? "" : "disabled"}><i class="ti ti-refresh" aria-hidden="true"></i><span>${S.resetTurn}</span></button>
           <button type="button" class="btn btn-neutral" data-end><i class="ti ti-player-track-next" aria-hidden="true"></i><span>${S.endTurn}</span></button>
@@ -395,41 +490,55 @@
       </header>
       <ul class="segs">${RES.map(resSegment).join("")}</ul>
       ${lastDone()}
-      <section class="playbook" aria-labelledby="pb-title">
-        <div class="pb-head">
-          <h3 id="pb-title">${S.playbookTitle}</h3>
-          <label class="switch"><input type="checkbox" data-tips ${state.tips ? "checked" : ""}><span class="switch-ui" aria-hidden="true"></span><span>${S.tipsSwitch}</span></label>
-        </div>
-        ${
-          state.tips
-            ? `${situations()}
-        ${top.length ? `<ol class="plays">${top.map((st) => playRow(st, true)).join("")}</ol>` : `<p class="empty">${S.emptyPlaybook}</p>`}
-        ${
-          rest.length
-            ? `<details class="others"><summary><span>${S.otherMoves(rest.length)}</span><i class="ti ti-chevron-down" aria-hidden="true"></i></summary>
-          <ol class="plays">${rest.map((st) => playRow(st, false)).join("")}</ol></details>`
-            : ""
-        }`
-            : ""
-        }
-      </section>
-      ${allOptions()}`;
+      ${advice(top, rest)}
+      ${actionList()}`;
   }
 
   // ---- damage + feed -----------------------------------------------------------------------
-  function damageForm() {
+  // Typed damage: the amount is the only required input. The type is optional and only turns
+  // the resistance line into a fact about that type; the preview shows the HP it leads to.
+  function damageForm(pre = {}) {
+    const type = pre.type || "";
     return `<div class="dmg">
-      <h3 class="dmg-title"><i class="ti ti-heart" aria-hidden="true"></i>${S.dmgTitle} <span>${S.dmgNote}</span></h3>
+      <h3 class="dmg-title"><i class="ti ti-heart" aria-hidden="true"></i>${S.dmgTitle}</h3>
       <form class="dmg-form" novalidate>
         <label class="dmg-field"><span>${S.dmgLabel}</span>
-          <input class="num" name="pts" type="number" inputmode="numeric" min="0" max="99" autocomplete="off"></label>
+          <input class="num" name="pts" type="number" inputmode="numeric" min="0" max="99" autocomplete="off" value="${pre.pts || ""}"></label>
+        <label class="dmg-field dmg-type"><span>${S.dmgType}</span>
+          <select name="type"><option value="">—</option>${Object.entries(
+            window.DAMAGE_TYPES
+          )
+            .map(
+              ([id, t]) =>
+                `<option value="${id}" ${id === type ? "selected" : ""}>${esc(t[L])}</option>`
+            )
+            .join("")}</select></label>
         <fieldset class="segctl"><legend class="sr">${S.dmgKind}</legend>
           <label><input type="radio" name="kind" value="dmg" checked><span>${S.dmgDamage}</span></label>
           <label><input type="radio" name="kind" value="heal"><span>${S.dmgHeal}</span></label>
         </fieldset>
-        <button class="btn btn-neutral" type="submit">${S.dmgApply}</button>
+        <div class="dmg-go">
+          <output class="dmg-prev num" name="prev" aria-live="polite">${dmgPreview(pre.pts, false)}</output>
+          <button class="btn btn-neutral" type="submit">${S.dmgApply}</button>
+        </div>
       </form>
-      <p class="dmg-note"><i class="ti ti-shield" aria-hidden="true"></i>${S.dmgResist}</p></div>`;
+      <p class="dmg-note"><i class="ti ti-shield" aria-hidden="true"></i><span class="dmg-res">${resistLine(type)}</span></p></div>`;
+  }
+  function dmgPreview(pts, heal) {
+    const p = Math.max(0, Math.floor(Number(pts) || 0));
+    if (!p) return "";
+    const to = heal ? Math.min(HP_MAX, state.hp + p) : Math.max(0, state.hp - p);
+    return `${state.hp} → <b>${to}</b> ${S.hpShort}`;
+  }
+  const resistLine = (type) =>
+    type ? S.noResistTo(window.DAMAGE_TYPES[type]) : S.dmgResist;
+  function syncDamageForm(form) {
+    const heal = form.elements.kind.value === "heal";
+    form.querySelector(".dmg-type").hidden = heal;
+    form.elements.prev.innerHTML = dmgPreview(form.elements.pts.value, heal);
+    const note = form.parentElement.querySelector(".dmg-note");
+    note.hidden = heal;
+    note.querySelector(".dmg-res").textContent = resistLine(form.elements.type.value);
   }
 
   const FEED_ICON = {
@@ -455,7 +564,6 @@
     $("#feed").innerHTML = `
       <div class="feed-head">
         <h2 id="feed-title" class="panel-title"><i class="ti ti-history" aria-hidden="true"></i>${S.feedTitle}</h2>
-        <p class="panel-note">${S.feedNote}</p>
       </div>
       <ol class="feed-list">${items
         .map(
@@ -463,7 +571,7 @@
         <li class="fi fi-${f.kind} ${f.live ? "is-live" : ""}">
           <span class="fi-t num">${f.live ? S.now : f.t}</span>
           <span class="fi-ico"><i class="ti ti-${FEED_ICON[f.kind] || "point"}" aria-hidden="true"></i></span>
-          <span class="fi-text">${esc(f.text)}</span>
+          <span class="fi-text">${linkify(f.text)}</span>
           ${f.undo ? `<button type="button" class="btn btn-quiet btn-sm" data-undo="${f.undo}"><i class="ti ti-arrow-back-up" aria-hidden="true"></i><span>${S.undo}</span></button>` : ""}
         </li>`
         )
@@ -629,15 +737,17 @@
             ([k, p]) => `<li><span>${SK[L][k]}</span><span class="num">${p}</span></li>`
           )
           .join("")}</ul></section>
+      <section class="panel prefs"><h2 class="panel-title">${S.prefs}</h2>
+        <label class="switch"><input type="checkbox" data-tips ${state.tips ? "checked" : ""}><span class="switch-ui" aria-hidden="true"></span><span>${S.tipsPref}</span></label></section>
     </div>`;
   }
   function renderDiary() {
     $('[data-view="diary"]').innerHTML =
-      `<section class="panel diary"><h2 class="panel-title">${S.diaryTitle}</h2><p class="panel-note">${S.diaryNote}</p>
+      `<section class="panel diary"><h2 class="panel-title">${S.diaryTitle}</h2>
       <ol class="feed-list">${feedItems()
         .map(
           (f) =>
-            `<li class="fi fi-${f.kind}"><span class="fi-t num">${f.t}</span><span class="fi-ico"><i class="ti ti-${FEED_ICON[f.kind] || "point"}" aria-hidden="true"></i></span><span class="fi-text">${esc(f.text)}</span></li>`
+            `<li class="fi fi-${f.kind}"><span class="fi-t num">${f.t}</span><span class="fi-ico"><i class="ti ti-${FEED_ICON[f.kind] || "point"}" aria-hidden="true"></i></span><span class="fi-text">${linkify(f.text)}</span></li>`
         )
         .join("")}</ol></section>`;
   }
@@ -676,7 +786,7 @@
       SK[L][a[0]].localeCompare(SK[L][b[0]], L)
     );
     return `
-      <h3 class="rolls-sub"><button type="button" class="term" data-explain="savingThrow">${S.savesShort}</button> · ${S.skillsHint}</h3>
+      <h3 class="rolls-sub"><button type="button" class="term" data-explain="savingThrow">${S.savesShort}</button></h3>
       <ul class="saves">${Object.entries(d.saves)
         .map(
           ([a, sv]) => `<li>
@@ -703,8 +813,7 @@
   function renderRolls() {
     $("#rolls").innerHTML = `
       <div class="panel-row"><h2 id="rolls-title" class="panel-title"><i class="ti ti-dice-5" aria-hidden="true"></i>${S.rollsTitle}</h2>
-        <button type="button" class="btn btn-quiet btn-sm" data-explore><i class="ti ti-search" aria-hidden="true"></i><span>${state.mode === "explore" ? S.backToFight : S.toExplore}</span></button></div>
-      <p class="panel-note">${S.rollsNote}</p>
+        ${state.mode === "explore" ? "" : `<button type="button" class="btn btn-quiet btn-sm" data-explore><i class="ti ti-search" aria-hidden="true"></i><span>${S.toExplore}</span></button>`}</div>
       ${rollsBody()}`;
   }
   function openRollsSheet(hl) {
@@ -714,7 +823,7 @@
     cap.innerHTML = `
       <div class="cap-band">
         <span class="cap-glyph glyph"><i class="ti ti-dice-5" aria-hidden="true"></i></span>
-        <div class="cap-titles"><h2 class="cap-title" id="cap-title">${S.rollsTitle}</h2><p class="cap-kind">${S.rollsNote}</p></div>
+        <div class="cap-titles"><h2 class="cap-title" id="cap-title">${S.rollsTitle}</h2></div>
         <button type="button" class="cap-close" data-close aria-label="${S.close}"><i class="ti ti-x" aria-hidden="true"></i></button>
       </div>
       <div class="cap-body rolls-sheet">${rollsBody()}</div>`;
@@ -750,7 +859,7 @@
         <p class="say-line"><span class="say-label"><i class="ti ti-message-2" aria-hidden="true"></i>${S.sayLabel}</span>
           <span class="say-text">${L === "it" ? `Prova di ${SK[L][k]}: ` : `${SK[L][k]} check: `}${S.rollSay(sk.bonus).replace(/^T/, "t").replace(/^R/, "r")}</span></p>
         ${parts ? `<p class="ans-built"><span class="cap-k">${S.built}</span>${esc(partsText(parts))} = ${sk.bonus}</p>` : ""}
-        ${jack ? `<p class="ans-help"><i class="ti ti-sparkles" aria-hidden="true"></i><span><b>${S.helps}:</b> ${esc(S.jackText)}</span></p>` : ""}
+        ${jack ? `<p class="ans-help"><i class="ti ti-sparkles" aria-hidden="true"></i><button type="button" class="term" data-explain="jack">${S.jack}</button></p>` : ""}
       </div>
     </article>`;
   }
@@ -769,25 +878,26 @@
     const others = window.INTENTS.filter(
       (i) => !i.words.some((w) => state.query.toLowerCase().includes(w))
     );
+    // Example questions are advice: experts (advice off) get the bare field.
+    const chips = state.tips
+      ? `<p class="chips"><span>${S.askTry}</span>${others.map((i) => `<button type="button" class="chip" data-ask="${esc(i.q[L])}">${esc(i.q[L])} <span class="chip-res">→ ${i.skills.map((k) => `${SK[L][k]}\u00a0${E.dump.skills[k].bonus}`).join(" / ")}</span></button>`).join("")}</p>`
+      : "";
     $("#now").innerHTML = `
       <header class="now-head now-head-explore">
-        <div>
-          <h2 id="now-title" class="now-title">${S.askTitle} <span class="now-round">· ${S.explore}</span></h2>
-          <p class="now-note">${S.askNote}</p>
-        </div>
+        <h2 id="now-title" class="now-title">${S.askTitle} <span class="now-round">· ${S.explore}</span></h2>
         <div class="now-ctl"><button type="button" class="btn btn-neutral" data-explore><i class="ti ti-swords" aria-hidden="true"></i><span>${S.backToFight}</span></button></div>
       </header>
       <form class="ask" role="search" novalidate>
         <label for="ask-input" class="ask-label">${S.askLabel}</label>
         <div class="ask-field"><i class="ti ti-search" aria-hidden="true"></i>
-          <input id="ask-input" name="q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" value="${esc(state.query)}" placeholder="${esc(S.askPlaceholder)}" aria-label="${esc(S.askPlaceholder)}"></div>
-        <p class="chips"><span>${S.askTry}</span>${others.map((i) => `<button type="button" class="chip" data-ask="${esc(i.q[L])}">${esc(i.q[L])} <span class="chip-res">→ ${i.skills.map((k) => `${SK[L][k]}\u00a0${E.dump.skills[k].bonus}`).join(" / ")}</span></button>`).join("")}</p>
+          <input id="ask-input" name="q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" value="${esc(state.query)}"></div>
+${chips}
       </form>
       <div id="ask-out" class="ask-out" aria-live="polite"></div>`;
     renderAnswer();
   }
 
-  // ---- explain caption (lower third) -------------------------------------------------------
+  // ---- explain data for numbers and terms (popover, search) -------------------------------------------------------
   function captionFor(key) {
     if (key.startsWith("save:")) {
       const a = key.slice(5),
@@ -846,106 +956,319 @@
         form: key === "hitPoints",
       };
     }
-    const o = opt(key);
-    if (!o) return null;
-    const sp = o.spell ? E.spells[o.id][L] : null;
-    const kind = o.cantrip
-      ? L === "it"
-        ? "Trucchetto"
-        : "Cantrip"
-      : o.slot
-        ? L === "it"
-          ? `Incantesimo di ${o.slot}° livello`
-          : `Level ${o.slot} spell`
-        : o.tag[L];
-    return {
-      title: optName(o),
-      kind,
-      res: o.res,
-      body: optGist(o),
-      extraGloss: o.gloss && o.spell ? null : null,
-      facts: [
-        sp && [S.range, sp.range],
-        sp && [S.duration, sp.duration],
-        o.dice && o.dice !== "—" && [S.dice, o.dice],
-      ].filter(Boolean),
-      say: o.say[L],
-      art: o.art || (o.spell ? `/public/assets/art/spell/${o.id}.webp` : null),
-    };
+    return null;
   }
+  // ---- number popover: meaning + how Lyra's number is built, anchored to the tapped number ---
   let lastTrigger = null;
-  function openCaption(key, trigger) {
+  const pop = { key: null, anchor: null };
+  function visibleAnchor(key) {
+    return [...document.querySelectorAll(`[data-explain="${key}"]`)].find(
+      (e) => e.offsetParent !== null && !e.closest("#pop")
+    );
+  }
+  function openPop(key, anchor, opts = {}) {
     const c = captionFor(key);
     if (!c) return;
-    lastTrigger = trigger || null;
-    const cap = $("#caption");
-    const long = c.body && c.body.length > 240;
-    cap.innerHTML = `
-      <div class="cap-band">
-        ${c.art ? `<img class="cap-art" src="${c.art}" alt="" width="56" height="56">` : c.glyph ? `<span class="cap-glyph glyph g-${c.glyph}">${SHAPE[c.glyph]}</span>` : c.big ? `<span class="cap-big num">${esc(c.big)}</span>` : ""}
-        <div class="cap-titles">
-          <h2 class="cap-title" id="cap-title">${esc(c.title)}</h2>
-          ${c.kind ? `<p class="cap-kind">${c.res ? `<span class="glyph g-${c.res}">${SHAPE[c.res]}</span>${S.res[c.res]} · ` : ""}${esc(c.kind)}</p>` : ""}
-        </div>
-        <button type="button" class="cap-close" data-close aria-label="${S.close}"><i class="ti ti-x" aria-hidden="true"></i></button>
+    const el = $("#pop");
+    if (pop.key === key && !el.hidden && anchor === pop.anchor) return closePop();
+    pop.key = key;
+    pop.anchor = anchor || visibleAnchor(key) || null;
+    lastTrigger = pop.anchor;
+    const long = c.body && c.body.length > 200;
+    el.innerHTML = `
+      <div class="pop-head">
+        ${c.glyph ? `<span class="glyph g-${c.glyph}">${SHAPE[c.glyph]}</span>` : c.big ? `<span class="pop-big num">${esc(c.big)}</span>` : ""}
+        <h2 class="pop-title" id="pop-title">${esc(c.title)}</h2>
+        <button type="button" class="pop-x" data-pop-close aria-label="${S.close}"><i class="ti ti-x" aria-hidden="true"></i></button>
       </div>
-      <div class="cap-body">
+      ${c.mine ? `<p class="pop-mine">${linkify(c.mine)}</p>` : ""}
+      ${
+        c.body && !opts.roll && !opts.damage
+          ? `<p class="pop-text ${long ? "is-clamped" : ""}" id="pop-text">${linkify(c.body)}</p>
+        ${long ? `<button type="button" class="link" data-more aria-controls="pop-text" aria-expanded="false">${S.more}</button>` : ""}`
+          : ""
+      }
+      ${c.form ? damageForm(opts.damage) : ""}
+      ${c.say ? `<p class="say-line pop-say"><span class="say-label"><i class="ti ti-message-2" aria-hidden="true"></i>${S.sayLabel}</span><span class="say-text">${esc(c.say)}</span></p>` : ""}
+      ${opts.roll && c.big ? askRollField(key, c.big) : ""}`;
+    el.hidden = false;
+    placePop();
+    el.focus({ preventScroll: true });
+    document
+      .querySelectorAll(".is-explained")
+      .forEach((e) => e.classList.remove("is-explained"));
+    pop.anchor?.classList.add("is-explained");
+  }
+  // The d20 field under an asked save or check: the player types the die, the total is what
+  // they say to the DM.
+  function askRollField(key, bonus) {
+    const id = "roll-ask";
+    return `<div class="rolled pop-roll">
+        <label for="${id}">${S.rolledLabel}</label>
+        <input id="${id}" class="num" inputmode="numeric" type="number" min="1" max="20" autocomplete="off" name="d20" data-roll-ask="${n(bonus)}">
+        <output for="${id}" class="rolled-out" aria-live="polite"></output>
+      </div>`;
+  }
+  // Below the number when it fits, above it otherwise; always inside the viewport.
+  function placePop() {
+    const el = $("#pop");
+    if (el.hidden) return;
+    if (pop.anchor && !document.contains(pop.anchor)) pop.anchor = visibleAnchor(pop.key);
+    const w = Math.min(340, innerWidth - 16);
+    el.style.width = w + "px";
+    const r = pop.anchor
+      ? pop.anchor.getBoundingClientRect()
+      : { left: (innerWidth - w) / 2, top: 64, bottom: 64 };
+    const bottomLimit =
+      innerHeight - 8 - (parseFloat(getComputedStyle(document.body).paddingBottom) || 0);
+    const h = el.offsetHeight;
+    let top = r.bottom + 8;
+    if (top + h > bottomLimit) top = Math.max(8, r.top - h - 8);
+    el.style.left = Math.max(8, Math.min(r.left, innerWidth - w - 8)) + "px";
+    el.style.top = top + "px";
+  }
+  function closePop(restore = true) {
+    const el = $("#pop");
+    if (el.hidden) return;
+    el.hidden = true;
+    pop.anchor?.classList.remove("is-explained");
+    if (restore && pop.anchor && document.contains(pop.anchor)) pop.anchor.focus();
+    pop.key = null;
+    pop.anchor = null;
+  }
+  addEventListener("scroll", placePop, { passive: true, capture: true });
+  addEventListener("resize", placePop);
+
+  // ---- detail sheet: every spell, weapon, feature, condition and rule, like a wiki --------
+  const firstSentence = (t) => (t ? t.split(/(?<=[.!?])\s/)[0] : "");
+  const paras = (t, self) =>
+    String(t)
+      .split(/\n\n+/)
+      .map((p) => `<p>${linkify(p, self)}</p>`)
+      .join("");
+  function detailData(key) {
+    const i = key.indexOf(":");
+    const kind = key.slice(0, i);
+    const id = key.slice(i + 1);
+    const D = window.DETAILS;
+    if (kind === "spell") {
+      const sp = D.spell[id];
+      if (!sp) return null;
+      const t = sp[L];
+      const o = opt(id);
+      // DETAILS spells "action" | "bonus action" | "reaction"; we key resources by short id.
+      const cast =
+        { action: "action", "bonus action": "bonus", reaction: "reaction" }[
+          sp.castingTime
+        ] || o?.res;
+      return {
+        title: t.name,
+        res: cast,
+        art: `/public/assets/art/spell/${id}.webp`,
+        chips: [
+          sp.level
+            ? `${S.levelN(sp.level)} · ${S.schools[sp.school]}`
+            : `${S.cantripK} · ${S.schools[sp.school]}`,
+          S.cast[cast] || cast,
+          t.range,
+          t.duration,
+          sp.components.split("").join(", "),
+          sp.concentration && S.concK,
+        ],
+        short: t.gist || firstSentence(t.description),
+        full: t.description,
+        higher: t.higherLevels,
+        o,
+      };
+    }
+    if (kind === "condition") {
+      const c = D.condition[id]?.[L];
+      if (!c) return null;
+      return {
+        title: c.name,
+        icon: "alert-circle",
+        chips: [S.kinds.condition],
+        shortList: c.effects,
+        full: c.description,
+      };
+    }
+    if (kind === "rule") {
+      const r = D.rule[id]?.[L];
+      if (!r) return null;
+      const o = window.OPTIONS.find((x) => RULE_OF[x.gloss] === id);
+      const g = Object.keys(RULE_OF).find((k) => RULE_OF[k] === id);
+      return {
+        title: r.name,
+        res: o?.res,
+        icon: o ? null : "book",
+        art: o?.art,
+        chips: [S.kinds.rule, o && S.cast[o.res]],
+        short: r.effect,
+        full: g ? E.glossary[g][L] : null,
+        o,
+      };
+    }
+    if (kind === "opt") {
+      const o = opt(id);
+      if (!o) return null;
+      const gist = optGist(o);
+      const short = o.feature ? firstSentence(gist) : null;
+      return {
+        title: optName(o),
+        res: o.res,
+        art: o.art,
+        chips: [
+          o.feature ? S.kinds.feature : S.kinds.weapon,
+          S.cast[o.res],
+          o.feature && o.tag[L],
+          o.dice,
+        ],
+        short: short || o.say[L],
+        full: gist !== short ? gist : null,
+        o,
+        noSay: !short,
+      };
+    }
+    if (kind === "term") {
+      const c = captionFor(id);
+      if (!c) return null;
+      return {
+        title: c.title,
+        res: c.glyph,
+        icon: c.glyph ? null : "info-circle",
+        chips: [S.kinds.term, c.big],
+        short: c.mine,
+        full: c.body,
+        say: c.say,
+      };
+    }
+    return null;
+  }
+  function renderDetail() {
+    const key = state.stack[state.stack.length - 1];
+    const d = detailData(key);
+    const el = $("#detail");
+    const say = d.say || (d.o && !d.noSay ? d.o.say[L] : null);
+    el.innerHTML = `
+      <div class="dt-grip" data-grip aria-hidden="true"><span></span></div>
+      <header class="dt-bar">
+        ${state.stack.length > 1 ? `<button type="button" class="btn btn-quiet btn-sm dt-back" data-back><i class="ti ti-arrow-left" aria-hidden="true"></i><span>${S.back}</span></button>` : ""}
+        <button type="button" class="dt-x" data-detail-close aria-label="${S.close}"><i class="ti ti-x" aria-hidden="true"></i></button>
+      </header>
+      <div class="dt-scroll">
+        <div class="dt-head">
+          ${d.art ? `<img class="dt-art" src="${d.art}" alt="" width="64" height="64">` : `<span class="dt-art dt-ico">${d.res ? `<span class="glyph g-${d.res}">${SHAPE[d.res]}</span>` : `<i class="ti ti-${d.icon}" aria-hidden="true"></i>`}</span>`}
+          <h2 class="dt-title" id="dt-title" tabindex="-1">${esc(d.title)}</h2>
+        </div>
+        <ul class="dt-chips">${d.chips
+          .filter((c) => c && c !== "—")
+          .map(
+            (c, i) =>
+              `<li ${i === 0 && d.res ? `class="has-glyph"` : ""}>${i === 0 && d.res ? `<span class="glyph g-${d.res}">${SHAPE[d.res]}</span>` : ""}${esc(c)}</li>`
+          )
+          .join("")}</ul>
+        <section class="dt-sec" aria-labelledby="dt-short">
+          <h3 id="dt-short">${S.inShort}</h3>
+          ${d.shortList ? `<ul class="dt-list">${d.shortList.map((x) => `<li>${linkify(x, key)}</li>`).join("")}</ul>` : `<p class="dt-short">${linkify(d.short, key)}</p>`}
+          ${say ? `<div class="say"><p class="say-line"><span class="say-label"><i class="ti ti-message-2" aria-hidden="true"></i>${S.sayLabel}</span><span class="say-text">${esc(say)}</span></p>${d.o?.d20 ? rolledField(d.o, "sheet-" + d.o.id) : ""}</div>` : d.o?.d20 ? rolledField(d.o, "sheet-" + d.o.id) : ""}
+        </section>
         ${
-          c.body
-            ? `<p class="cap-text ${long ? "is-clamped" : ""}" id="cap-text">${esc(c.body)}</p>
-          ${long ? `<button type="button" class="link" data-more aria-controls="cap-text" aria-expanded="false">${S.more}</button>` : ""}`
+          d.full
+            ? `<section class="dt-sec dt-full" aria-labelledby="dt-full"><h3 id="dt-full">${S.fullText}</h3>${paras(d.full, key)}
+          ${d.higher ? `<p><b>${S.higher}.</b> ${linkify(d.higher, key)}</p>` : ""}</section>`
             : ""
         }
-        ${c.mine ? `<p class="cap-mine"><span class="cap-k">${S.yourNumber}</span>${esc(c.mine)}</p>` : ""}
-        ${c.facts && c.facts.length ? `<dl class="cap-facts">${c.facts.map(([k, v]) => `<div><dt>${k}</dt><dd class="num">${esc(v)}</dd></div>`).join("")}</dl>` : ""}
-        ${c.form ? damageForm() : ""}
-        ${c.say ? `<p class="say-line cap-say"><span class="say-label"><i class="ti ti-message-2" aria-hidden="true"></i>${S.sayLabel}</span><span class="say-text">${esc(c.say)}</span></p>` : ""}
+        <details class="dt-lore"><summary><span>${S.lore}</span><i class="ti ti-chevron-down" aria-hidden="true"></i></summary><p class="dt-muted">—</p></details>
       </div>`;
-    cap.setAttribute("aria-labelledby", "cap-title");
-    cap.hidden = false;
-    requestAnimationFrame(() => cap.classList.add("is-in"));
-    document
-      .querySelectorAll("[data-explain].is-explained")
-      .forEach((e) => e.classList.remove("is-explained"));
-    document
-      .querySelectorAll(`[data-explain="${key}"]`)
-      .forEach((e) => e.classList.add("is-explained"));
+    el.setAttribute("aria-labelledby", "dt-title");
+    el.querySelector(".dt-scroll").scrollTop = 0;
   }
+  function openDetail(key, push = false) {
+    if (!detailData(key)) return;
+    closePop(false);
+    const el = $("#detail");
+    if (el.hidden) lastTrigger = document.activeElement;
+    state.stack = push ? [...state.stack, key] : [key];
+    renderDetail();
+    el.hidden = false;
+    document.body.classList.add("has-detail");
+    requestAnimationFrame(() => el.classList.add("is-in"));
+    $("#dt-title").focus({ preventScroll: true });
+  }
+  function closeDetail() {
+    const el = $("#detail");
+    if (el.hidden) return;
+    el.classList.remove("is-in");
+    el.style.transform = "";
+    document.body.classList.remove("has-detail");
+    setTimeout(() => (el.hidden = true), reduced ? 0 : 220);
+    state.stack = [];
+    if (lastTrigger && document.contains(lastTrigger)) lastTrigger.focus();
+  }
+  // Phone: drag the handle down to dismiss the sheet.
+  (() => {
+    let y0 = null;
+    document.addEventListener("pointerdown", (ev) => {
+      if (!ev.target.closest("[data-grip]")) return;
+      y0 = ev.clientY;
+      ev.target.setPointerCapture?.(ev.pointerId);
+    });
+    document.addEventListener("pointermove", (ev) => {
+      if (y0 == null) return;
+      const dy = Math.max(0, ev.clientY - y0);
+      $("#detail").style.transform = `translateY(${dy}px)`;
+    });
+    document.addEventListener("pointerup", (ev) => {
+      if (y0 == null) return;
+      const dy = ev.clientY - y0;
+      y0 = null;
+      if (dy > 120) closeDetail();
+      else $("#detail").style.transform = "";
+    });
+  })();
+
+  // ---- rolls sheet (phone) -------------------------------------------------------------------
   function closeCaption() {
     const cap = $("#caption");
     if (cap.hidden) return;
     cap.classList.remove("is-in");
-    document
-      .querySelectorAll(".is-explained")
-      .forEach((e) => e.classList.remove("is-explained"));
     setTimeout(() => (cap.hidden = true), reduced ? 0 : 220);
     if (lastTrigger && document.contains(lastTrigger)) lastTrigger.focus();
   }
 
-  // ---- command palette (veteran path): every option and term in one searchable list ---
+  // ---- global search «Cerca qualunque cosa»: options, spells, conditions, rules, numbers ----
   function paletteItems() {
-    const opts = window.OPTIONS.map((o) => ({
-      key: o.id,
-      name: optName(o),
-      res: o.res,
-      hint: o.tag[L],
-    }));
-    const terms = Object.entries(window.TERMS).map(([k, t]) => ({
-      key: k,
-      name: t.name[L],
-      hint: t.big,
-    }));
-    const saves = Object.entries(E.dump.saves).map(([a, sv]) => ({
-      key: "save:" + a,
-      name: S.saveOf(AB[L][a]),
-      hint: sv.bonus,
-    }));
-    const skills = Object.entries(E.dump.skills).map(([k, sk]) => ({
-      key: "skill:" + k,
-      name: SK[L][k],
-      hint: sk.bonus,
-    }));
-    return [...saves, ...skills, ...opts, ...terms];
+    const D = window.DETAILS;
+    const k = S.kinds;
+    const items = [];
+    window.OPTIONS.forEach((o) =>
+      items.push({ key: detailKeyOf(o), name: optName(o), res: o.res, hint: o.tag[L] })
+    );
+    Object.entries(D.spell).forEach(([id, sp]) =>
+      items.push({ key: "spell:" + id, name: sp[L].name, icon: "wand", hint: k.spell })
+    );
+    Object.entries(D.condition).forEach(([id, c]) =>
+      items.push({
+        key: "condition:" + id,
+        name: c[L].name,
+        icon: "alert-circle",
+        hint: k.condition,
+      })
+    );
+    Object.entries(D.rule).forEach(([id, r]) =>
+      items.push({ key: "rule:" + id, name: r[L].name, icon: "book", hint: k.rule })
+    );
+    Object.entries(E.dump.saves).forEach(([a, sv]) =>
+      items.push({ key: "term:save:" + a, name: S.saveOf(AB[L][a]), hint: sv.bonus })
+    );
+    Object.entries(E.dump.skills).forEach(([id, sk]) =>
+      items.push({ key: "term:skill:" + id, name: SK[L][id], hint: sk.bonus })
+    );
+    Object.entries(window.TERMS).forEach(([id, t]) =>
+      items.push({ key: "term:" + id, name: t.name[L], hint: t.big })
+    );
+    const seen = new Set();
+    return items.filter((x) => !seen.has(x.key) && seen.add(x.key));
   }
   function renderPalette(filter = "") {
     const f = filter.trim().toLowerCase();
@@ -953,7 +1276,7 @@
     $("#palette-list").innerHTML = items
       .map(
         (i) => `<li><button type="button" class="pal-item" data-pick="${i.key}">
-      ${i.res ? `<span class="glyph g-${i.res}">${SHAPE[i.res]}</span>` : `<span class="glyph"><i class="ti ti-info-circle" aria-hidden="true"></i></span>`}
+      ${i.res ? `<span class="glyph g-${i.res}">${SHAPE[i.res]}</span>` : `<span class="glyph"><i class="ti ti-${i.icon || "info-circle"}" aria-hidden="true"></i></span>`}
       <span class="pal-name">${esc(i.name)}</span><span class="pal-hint num">${esc(i.hint)}</span></button></li>`
       )
       .join("");
@@ -961,6 +1284,7 @@
   function openPalette() {
     const d = $("#palette");
     if (d.open) return;
+    closePop(false);
     $("#palette-input").value = "";
     renderPalette();
     d.showModal();
@@ -971,14 +1295,37 @@
 
   // ---- events ------------------------------------------------------------------------------
   document.addEventListener("click", (ev) => {
+    if (ev.target.closest("[data-scrim]")) return closeDetail();
     if (state.menu && !ev.target.closest(".more-wrap")) {
       state.menu = null;
       renderNow();
     }
+    // A tap outside the popover closes it (a tap on another number moves it there).
+    if (!$("#pop").hidden && !ev.target.closest("#pop, [data-explain]")) closePop(false);
     const t = ev.target.closest("button, [data-tab]");
     if (!t) return;
     if (t.dataset.tab) return setTab(t.dataset.tab);
-    if (t.dataset.explain) return openCaption(t.dataset.explain, t);
+    if (t.dataset.explain) return openPop(t.dataset.explain, t);
+    if (t.dataset.detail) return openDetail(t.dataset.detail, !!t.closest("#detail"));
+    if (t.hasAttribute("data-back")) {
+      state.stack.pop();
+      renderDetail();
+      return $("#dt-title").focus({ preventScroll: true });
+    }
+    if (t.hasAttribute("data-detail-close")) return closeDetail();
+    if (t.hasAttribute("data-pop-close")) return closePop();
+    if (t.hasAttribute("data-plan")) {
+      state.planOpen = !state.planOpen;
+      renderNow();
+      return $("[data-plan]")?.focus();
+    }
+    if (t.hasAttribute("data-tips-off")) {
+      state.tips = false;
+      saveTips(false);
+      renderNow();
+      return $("#acts-title")?.focus?.();
+    }
+    if (t.hasAttribute("data-search")) return openPalette();
     if (t.hasAttribute("data-rolls")) {
       if (matchMedia("(max-width: 720px)").matches) return openRollsSheet();
       const r = $("#rolls");
@@ -1014,6 +1361,7 @@
     if (t.hasAttribute("data-explore")) {
       state.mode = state.mode === "explore" ? "fight" : "explore";
       renderNow();
+      renderRolls();
       renderFeed();
       return $("#now").scrollIntoView({ block: "start" });
     }
@@ -1023,11 +1371,11 @@
     }
     if (t.hasAttribute("data-close")) return closeCaption();
     if (t.hasAttribute("data-more")) {
-      const x = $("#cap-text");
+      const x = $("#pop-text");
       const on = x.classList.toggle("is-clamped");
       t.textContent = on ? S.more : S.less;
       t.setAttribute("aria-expanded", String(!on));
-      return;
+      return placePop();
     }
     if (t.dataset.toggle) {
       state.open = state.open === t.dataset.toggle ? null : t.dataset.toggle;
@@ -1051,14 +1399,16 @@
     if (t.classList.contains("cmdk")) return openPalette();
     if (t.dataset.pick) {
       $("#palette").close();
-      return openCaption(t.dataset.pick);
+      return openDetail(t.dataset.pick);
     }
   });
   document.addEventListener("change", (ev) => {
+    const form = ev.target.closest(".dmg-form");
+    if (form) return syncDamageForm(form);
     if (ev.target.matches("[data-tips]")) {
       state.tips = ev.target.checked;
+      saveTips(state.tips);
       renderNow();
-      $("[data-tips]").focus();
     }
   });
   document.addEventListener(
@@ -1068,23 +1418,25 @@
     },
     true
   );
-  document.addEventListener(
-    "toggle",
-    (ev) => {
-      if (ev.target.matches("details.all")) state.allOpen = ev.target.open;
-    },
-    true
-  );
   document.addEventListener("input", (ev) => {
     if (ev.target.id === "ask-input") {
       state.query = ev.target.value;
       return renderAnswer();
     }
+    const form = ev.target.closest(".dmg-form");
+    if (form) return syncDamageForm(form);
+    if (ev.target.dataset.rollAsk) {
+      const d = Number(ev.target.value);
+      ev.target.parentElement.querySelector("output").textContent =
+        d >= 1 && d <= 20 ? S.askTotal(d + Number(ev.target.dataset.rollAsk)) : "";
+      return;
+    }
     const k = ev.target.dataset.roll;
     if (!k) return;
     const n = Number(ev.target.value);
     state.rolled[k] = n >= 1 && n <= 20 ? n : null;
-    const o = opt(window.STEP_OPTION[k]);
+    // Plan rows key the roll by step id, the detail sheet by "sheet-<option id>".
+    const o = opt(k.startsWith("sheet-") ? k.slice(6) : window.STEP_OPTION[k]);
     const out = ev.target.parentElement.querySelector("output");
     out.innerHTML = state.rolled[k]
       ? esc(S.rolledSay(state.rolled[k] + o.d20)) +
@@ -1122,11 +1474,13 @@
     renderStrip();
     renderFeed();
     tickHp(before, state.hp);
-    openCaption("hitPoints");
+    openPop("hitPoints");
   });
   document.addEventListener("keydown", (ev) => {
     if (ev.key === "Escape") {
-      if (state.menu) {
+      if (!$("#pop").hidden) closePop();
+      else if (!$("#detail").hidden) closeDetail();
+      else if (state.menu) {
         const k = state.menu;
         state.menu = null;
         renderNow();
@@ -1177,7 +1531,28 @@
   document.body.classList.add("is-entering");
   tickHp(HP_MAX, state.hp);
   setTimeout(() => document.body.classList.remove("is-entering"), 900);
-  if (q.get("explain")) openCaption(q.get("explain"));
+  // Screenshot hooks: ?pop=<term> opens a number popover, ?detail=<kind:id> a detail sheet,
+  // ?open=<step> the plan with that move, ?open=<option id> that option's sheet.
+  // ?ask=save:DEX opens that number with the d20 field (the DM asks for a roll);
+  // ?damage=8:fire opens the damage entry with the amount and type already typed.
+  const popKey = q.get("pop") || q.get("explain");
+  const dmg = q.get("damage");
+  if (q.get("ask")) {
+    // On a phone "my number" lives in the rolls sheet: open it and anchor the number there.
+    const ask = q.get("ask");
+    if (matchMedia("(max-width: 720px)").matches) openRollsSheet(ask);
+    const inSheet = $(`#caption:not([hidden]) [data-explain="${ask}"]`);
+    openPop(ask, inSheet || undefined, { roll: true });
+  } else if (dmg) {
+    const [pts, type] = dmg.split(":");
+    openPop("hitPoints", undefined, {
+      damage: { pts, type: type in window.DAMAGE_TYPES ? type : "" },
+    });
+  } else if (popKey) openPop(popKey);
+  if (q.get("detail")) openDetail(q.get("detail"));
+  else if (q.get("open") && !isStep(q.get("open")) && opt(q.get("open")))
+    openDetail(detailKeyOf(opt(q.get("open"))));
+  if (q.get("all") === "1") $("#acts")?.scrollIntoView({ block: "start" });
   if (q.get("rolls")) openRollsSheet(q.get("hl"));
   else if (q.get("hl"))
     document
