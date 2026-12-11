@@ -47,7 +47,8 @@
     "changeset": "changeset",
     "changeset:status": "changeset status",
     "changeset:version": "changeset version && pnpm install --lockfile-only",
-    "art:coverage": "node --import ./scripts/alias-loader.mjs scripts/art/coverage.ts"
+    "art:coverage": "node --import ./scripts/alias-loader.mjs scripts/art/coverage.ts",
+    "spec:validate": "openspec validate --all --strict"
   },
   "dependencies": {
     "@fontsource-variable/alegreya": "^5.2.8",
@@ -85,6 +86,7 @@
     "@changesets/cli": "^2.31.0",
     "@eslint/js": "^10.0.1",
     "@firebase/rules-unit-testing": "^5.0.1",
+    "@fission-ai/openspec": "2.3.0",
     "@playwright/test": "^1.60.0",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.2",

@@ -1,0 +1,35 @@
+# OpenSpec configuration for d20 Folio (adopted 2026-12-11, owner decision).
+# openspec/specs/ is the single source of truth for what the app does;
+# every behaviour change starts as a change in openspec/changes/.
+schema: spec-driven
+
+context: |
+  Product: d20 Folio, a digital character sheet and session companion for the
+  owner's two D&D 2024 groups (at the table or on Owlbear). Built to product
+  quality, with monetization intended later (owner, 2026-12-11; see
+  specs/product). Target: ready for the groups' next campaign.
+  Language: Italian. All artifacts must be written in Italian, in plain words
+  the owner (not a developer) understands at first read. Keep OpenSpec
+  structural headings and SHALL/MUST keywords in English. Code stays English.
+  The repository is PUBLIC: never name private-pack content (non-SRD classes,
+  subclasses, spells, items, monsters) or real people; describe them generically.
+  Guiding rule (owner, 2026-12-11): follow the rules, with flexibility for the
+  table; automate as much as possible; whatever the app does on its own it
+  explains, in the fewest and clearest words, with full transparency. Players
+  only decide what they want to do and see clearly what they can do; the app
+  does all the rest of the work.
+  Owner principles: essentials at a glance, details on request; ask the player
+  the minimum and derive the rest; the app supports and never constrains
+  (every computed value can be overridden by hand); every user-visible string
+  ships in Italian and English.
+
+rules:
+  proposal:
+    - Keep proposals under 400 words; the owner must read one in two minutes
+    - Always state what is out of scope
+    - Say what the player will see, with one concrete example
+  specs:
+    - Every requirement has at least one concrete scenario (WHEN/THEN)
+    - Describe behaviour the player sees, never implementation details
+  tasks:
+    - Behaviour changes are test-first; each task names the test that proves it
