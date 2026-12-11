@@ -47,7 +47,8 @@
     "changeset": "changeset",
     "changeset:status": "changeset status",
     "changeset:version": "changeset version && pnpm install --lockfile-only",
-    "art:coverage": "node --import ./scripts/alias-loader.mjs scripts/art/coverage.ts"
+    "art:coverage": "node --import ./scripts/alias-loader.mjs scripts/art/coverage.ts",
+    "spec:validate": "openspec validate --all --strict"
   },
   "dependencies": {
     "@fontsource-variable/alegreya": "^5.2.8",

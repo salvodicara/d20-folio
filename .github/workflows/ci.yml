@@ -76,6 +76,11 @@ jobs:
         env:
           NODE_OPTIONS: --max-old-space-size=7168
         run: pnpm lint --max-warnings 0
+      # The OpenSpec specs are the single source of truth for behaviour; keep them well-formed.
+      - name: Specs
+        env:
+          OPENSPEC_TELEMETRY: '0'
+        run: pnpm spec:validate
       # Size, complexity and copied code: new code stays inside scripts/quality/limits.ts,
       # and the legacy baseline may only go down (scripts/quality/ratchet.ts).
       - name: Quality ratchet (size, copies)

@@ -5,8 +5,9 @@ schema: spec-driven
 
 context: |
   Product: d20 Folio, a digital character sheet and session companion for the
-  owner's two D&D 2024 groups (at the table or on Owlbear). Personal project,
-  not a product to sell. Target: ready for the groups' next campaign.
+  owner's two D&D 2024 groups (at the table or on Owlbear). Built to product
+  quality, with monetization intended later (owner, 2026-12-11; see
+  specs/product). Target: ready for the groups' next campaign.
   Language: Italian. All artifacts must be written in Italian, in plain words
   the owner (not a developer) understands at first read. Keep OpenSpec
   structural headings and SHALL/MUST keywords in English. Code stays English.
