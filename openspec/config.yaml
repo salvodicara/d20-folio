@@ -12,6 +12,11 @@ context: |
   structural headings and SHALL/MUST keywords in English. Code stays English.
   The repository is PUBLIC: never name private-pack content (non-SRD classes,
   subclasses, spells, items, monsters) or real people; describe them generically.
+  Guiding rule (owner, 2026-12-11): follow the rules, with flexibility for the
+  table; automate as much as possible; whatever the app does on its own it
+  explains, in the fewest and clearest words, with full transparency. Players
+  only decide what they want to do and see clearly what they can do; the app
+  does all the rest of the work.
   Owner principles: essentials at a glance, details on request; ask the player
   the minimum and derive the rest; the app supports and never constrains
   (every computed value can be overridden by hand); every user-visible string
