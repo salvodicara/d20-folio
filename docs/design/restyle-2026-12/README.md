@@ -1,5 +1,10 @@
 # Restyle 2026-12: three directions for the owner to pick
 
+> **Round 2 (2026-12-10, current).** The owner rejected A, B and C below as cold. The next round
+> starts from modern game clients: read [game-client-research.md](game-client-research.md), then
+> open the two clickable variations of «Il mio turno» in [proto/game/](proto/game/README.md) and
+> their stills in [boards/game/](boards/game/). Everything below is round 1, kept for the record.
+
 The owner judged today's UI ugly and asked to rethink everything (2026-12-10). These are three
 different products, not three themes. Each one changes the information architecture and the
 turn model first, then the look. They are built on the
