@@ -6,9 +6,9 @@ d20 Folio è la scheda digitale e il compagno di sessione per giocare a D&D 2024
 
 ## Requirements
 
-### Requirement: Giocatori prima, il DM è un di più
+### Requirement: Giocatore, tavolo e DM, tutti pronti per la prossima campagna
 
-Folio SHALL essere ottimo per un solo giocatore che lo usa da solo, con un DM che gioca con carta e penna, e SHALL migliorare a ogni persona del tavolo che lo usa: chiunque può fare da aiutante e gestire iniziativa e mostri, e un DM dentro l'app ha tutto (scontro condiviso, schede dei mostri, danni applicati ai mostri).
+Folio SHALL essere ottimo per un solo giocatore che lo usa da solo, con un DM che gioca con carta e penna, e SHALL migliorare a ogni persona del tavolo che lo usa. Tre livelli SHALL essere completi dal primo giorno della prossima campagna (proprietario, 2026-12-11): la scheda del giocatore (creare, giocare, salire di livello); l'aiutante del tavolo (scontro condiviso, iniziativa, danni fra personaggi, diario comune); il DM dentro l'app (tutte le schede, mostri e scontri, danni applicati ai mostri).
 
 #### Scenario: Giocatore da solo
 
@@ -20,9 +20,14 @@ Folio SHALL essere ottimo per un solo giocatore che lo usa da solo, con un DM ch
 - **WHEN** in uno scontro mancano i nemici o un compagno non tira l'iniziativa
 - **THEN** gli altri continuano a giocare e nessuna schermata resta bloccata
 
+#### Scenario: Compagno con la scheda di carta
+
+- **WHEN** al tavolo c'è un giocatore senza app
+- **THEN** il DM, o chiunque, lo aggiunge allo scontro con nome, iniziativa e PF indicativi; compare nei turni e nel diario, senza scheda completa
+
 ### Requirement: Compagno, non tavolo virtuale
 
-Folio SHALL accompagnare il gioco al tavolo vero e accanto a qualsiasi tavolo virtuale, senza legarsi a un prodotto: mappe, segnalini e video restano agli altri strumenti. Il testo dell'app MUST NOT nominare prodotti di terzi.
+Folio SHALL accompagnare il gioco al tavolo vero e accanto a qualsiasi tavolo virtuale, senza legarsi a un prodotto: mappe, segnalini e video restano agli altri strumenti. Folio MUST NOT avere una mappa propria nella prossima versione (proprietario, 2026-12-11). Il testo dell'app MUST NOT nominare prodotti di terzi.
 
 #### Scenario: Gruppo online
 
@@ -46,6 +51,15 @@ Folio SHALL seguire le regole 2024 come sono scritte e SHALL lasciare al tavolo 
 
 - **WHEN** il DM concede +1 alla CA per una regola della casa
 - **THEN** il giocatore corregge la CA, il valore resta finché lui non lo toglie e la scheda mostra che è stato cambiato a mano
+
+### Requirement: Homebrew dentro la campagna
+
+Il DM o un giocatore SHALL poter creare oggetti, incantesimi e mostri con un modulo semplice. Un contenuto homebrew è visibile solo nella sua campagna e funziona come quello ufficiale, calcoli compresi.
+
+#### Scenario: Spada inventata
+
+- **WHEN** il DM crea «Spada del gelo», +1 al colpire e 1d6 danni da freddo in più, e la dà a un giocatore
+- **THEN** la scheda di quel giocatore la tratta come un'arma ufficiale e somma bonus e danni da sola
 
 ### Requirement: Automazione massima, il giocatore decide solo
 
@@ -128,6 +142,15 @@ Il contenuto SRD 5.2.1 SHALL essere pubblico e incluso. Tutto il resto delle reg
 - **WHEN** una persona fuori dai gruppi apre l'app
 - **THEN** vede solo contenuto SRD e i propri contenuti homebrew
 
+### Requirement: Nessuna IA dentro l'app
+
+Folio MUST NOT chiamare servizi di intelligenza artificiale nella prossima versione (proprietario, 2026-12-11): nessun costo e nessun dato inviato fuori. Il resoconto della sessione si copia con un tocco per usarlo in un'IA esterna, se il giocatore vuole.
+
+#### Scenario: Riassunto con un'IA
+
+- **WHEN** il giocatore vuole un riassunto in prosa della sessione
+- **THEN** copia il resoconto e lo incolla nell'assistente che preferisce, fuori da Folio
+
 ### Requirement: I personaggi salvati non si perdono mai
 
 I personaggi e le campagne dei giocatori veri SHALL restare intatti a ogni aggiornamento. Ogni cambio ai dati salvati passa da copia di sicurezza, prova a secco, sì del proprietario, applicazione ripetibile e verifica. La versione in uso resta stabile finché la nuova non è completa.
@@ -137,9 +160,18 @@ I personaggi e le campagne dei giocatori veri SHALL restare intatti a ogni aggio
 - **WHEN** esce la versione per la prossima campagna
 - **THEN** ogni personaggio esistente si apre con livello, inventario e note di prima
 
+### Requirement: Per chi, oggi e dopo
+
+Folio SHALL avere la qualità di un prodotto pubblico, chiaro anche a chi non conosce D&D, ma fino alla fine della prossima campagna lo usano solo i due gruppi del proprietario; l'apertura ad altri si decide dopo (proprietario, 2026-12-11). Il nome resta «d20 Folio» fino a un eventuale lancio. Un'API pubblica del motore è fuori dalla prossima campagna: il motore resta un modulo pulito che potrebbe diventarlo.
+
+#### Scenario: Persona esterna
+
+- **WHEN** qualcuno fuori dai gruppi chiede di provare Folio prima della fine della prossima campagna
+- **THEN** la risposta è no finché il proprietario non decide l'apertura
+
 ### Requirement: Guadagnare un giorno, entro i limiti di licenza
 
-Folio SHALL costare il meno possibile oggi (piano gratuito dei servizi, nessuna spesa senza il sì del proprietario) e SHALL poter diventare un prodotto che guadagna. Si può vendere solo ciò che è SRD o originale; il pacchetto privato MUST NOT stare mai dietro un pagamento né essere distribuito.
+Folio SHALL costare il meno possibile oggi (piano gratuito dei servizi, nessuna spesa senza il sì del proprietario) e SHALL poter diventare un prodotto che guadagna. Il modello (abbonamento, acquisto, chi paga) si decide dopo la prossima campagna (proprietario, 2026-12-11). Prima di qualsiasi apertura pubblica o a pagamento la consegna protetta del pacchetto privato SHALL essere accesa. Si può vendere solo ciò che è SRD o originale; il pacchetto privato MUST NOT stare mai dietro un pagamento né essere distribuito.
 
 #### Scenario: Offerta pubblica
 
