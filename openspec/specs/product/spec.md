@@ -8,7 +8,7 @@ d20 Folio è la scheda digitale e il compagno di sessione per giocare a D&D 2024
 
 ### Requirement: Giocatore, tavolo e DM, tutti pronti per la prossima campagna
 
-Folio SHALL essere ottimo per un solo giocatore che lo usa da solo, con un DM che gioca con carta e penna, e SHALL migliorare a ogni persona del tavolo che lo usa. Tre livelli SHALL essere completi dal primo giorno della prossima campagna (proprietario, 2026-12-11): la scheda del giocatore (creare, giocare, salire di livello); l'aiutante del tavolo (scontro condiviso, iniziativa, danni fra personaggi, diario comune); il DM dentro l'app (tutte le schede, mostri e scontri, danni applicati ai mostri).
+Folio SHALL essere ottimo anche per un solo giocatore che lo usa da solo, e SHALL migliorare a ogni persona del tavolo che lo usa. Tre livelli SHALL essere completi dal primo giorno della prossima campagna (proprietario, 2026-12-11): la scheda del giocatore (creare, giocare, salire di livello); l'aiutante del tavolo (scontro condiviso, iniziativa, diario comune); il DM dentro l'app (tutte le schede, mostri e scontri).
 
 #### Scenario: Giocatore da solo
 
@@ -171,7 +171,7 @@ Folio SHALL avere la qualità di un prodotto pubblico, chiaro anche a chi non co
 
 ### Requirement: Guadagnare un giorno, entro i limiti di licenza
 
-Folio SHALL costare il meno possibile oggi (piano gratuito dei servizi, nessuna spesa senza il sì del proprietario) e SHALL poter diventare un prodotto che guadagna. Il modello (abbonamento, acquisto, chi paga) si decide dopo la prossima campagna (proprietario, 2026-12-11). Prima di qualsiasi apertura pubblica o a pagamento la consegna protetta del pacchetto privato SHALL essere accesa. Si può vendere solo ciò che è SRD o originale; il pacchetto privato MUST NOT stare mai dietro un pagamento né essere distribuito.
+Folio SHALL costare il meno possibile oggi (piano gratuito dei servizi, nessuna spesa senza il sì del proprietario) e SHALL poter diventare un prodotto che guadagna. Il modello (abbonamento, acquisto, chi paga) si decide dopo la prossima campagna (proprietario, 2026-12-11). Si può vendere solo ciò che è SRD o originale; il pacchetto privato MUST NOT stare mai dietro un pagamento né essere distribuito, e la sua consegna protetta SHALL essere accesa prima di qualsiasi apertura.
 
 #### Scenario: Offerta pubblica
 
