@@ -35,7 +35,7 @@ La scheda SHALL mostrare il bonus di iniziativa con il suo dettaglio e un segno 
 
 ### Requirement: Caratteristiche, tiri salvezza e abilità
 
-La scheda SHALL mostrare le sei caratteristiche con modificatore, punteggio e tiro salvezza, le 18 abilità con competenza o maestria, e la Percezione, Intuizione e Indagine passive. Passando o toccando un tiro salvezza si apre il suo dettaglio.
+La scheda SHALL mostrare le sei caratteristiche con modificatore, punteggio e tiro salvezza, le 18 abilità con competenza o Maestria, e la Percezione, Intuizione e Indagine passive. Passando o toccando un tiro salvezza si apre il suo dettaglio.
 
 > Nota: le abilità non hanno un dettaglio in modalità gioco, e il dettaglio di un tiro salvezza semplice mostra parole inglesi («mod», «PB») anche in italiano.
 
@@ -44,14 +44,14 @@ La scheda SHALL mostrare le sei caratteristiche con modificatore, punteggio e ti
 - **WHEN** il personaggio di 5° livello ha FOR 14 ed è competente nei tiri salvezza su Forza
 - **THEN** il tiro salvezza su Forza è +5
 
-#### Scenario: Maestria
+#### Scenario: Maestria in un'abilità
 
-- **WHEN** il personaggio di 5° livello ha DES 14 e maestria in Furtività
+- **WHEN** il personaggio di 5° livello ha DES 14 e Maestria in Furtività
 - **THEN** Furtività è +8
 
 ### Requirement: Modalità modifica e valori a mano
 
-In modalità modifica (la matita) il giocatore SHALL poter scrivere a mano CA, iniziativa, velocità, tiri salvezza e valori passivi, e cambiare la competenza nelle abilità; una freccia riporta il valore calcolato.
+In modalità modifica (la matita) il giocatore SHALL poter scrivere a mano CA, iniziativa, velocità (in metri in italiano), tiri salvezza e valori passivi, e cambiare la competenza nelle abilità; una freccia riporta il valore calcolato.
 
 > Nota: lo sfinimento tocca i valori scritti a mano in modo incoerente, e in gioco un valore a mano non ha alcun segno.
 
@@ -63,4 +63,4 @@ In modalità modifica (la matita) il giocatore SHALL poter scrivere a mano CA, i
 #### Scenario: Competenza data dalla classe
 
 - **WHEN** una competenza in un'abilità viene dalla classe
-- **THEN** il giocatore può alzarla a maestria ma non toglierla
+- **THEN** il giocatore può alzarla a Maestria ma non toglierla

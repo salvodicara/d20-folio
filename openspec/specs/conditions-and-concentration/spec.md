@@ -2,20 +2,20 @@
 
 ## Purpose
 
-La scheda tiene le condizioni del personaggio (Prono, Avvelenato…), lo sfinimento e la concentrazione, e mostra che effetto hanno sui tiri. Chiede i tiri salvezza quando servono.
+La scheda tiene le condizioni del personaggio (Prono, Avvelenato…), l'Indebolimento e la concentrazione, e mostra che effetto hanno sui tiri. Chiede i tiri salvezza quando servono.
 
 ## Requirements
 
 ### Requirement: Aggiungere e togliere condizioni
 
-Dal pannello delle risorse il giocatore SHALL poter aggiungere una condizione da un elenco e toglierla con la ×, con «Annulla». Le condizioni che derivano da un'altra (Prono e Incapacitato da Privo di sensi) mostrano «da …» e non si tolgono da sole. Una condizione a cui il personaggio è immune resta nascosta.
+Dal pannello delle risorse il giocatore SHALL poter aggiungere una condizione da un elenco e toglierla con la ×, con «Annulla». Le condizioni che derivano da un'altra (Prono e Incapacitato da Privo di Sensi) indicano da dove vengono e non si tolgono da sole. Una condizione a cui il personaggio è immune resta nascosta.
 
 > Nota: aggiungere una condizione non mostra l'avviso con «Annulla», toglierla sì.
 
-#### Scenario: Privo di sensi
+#### Scenario: Privo di Sensi
 
-- **WHEN** il personaggio diventa Privo di sensi
-- **THEN** compaiono anche Prono e Incapacitato con «da Privo di sensi», senza ×
+- **WHEN** il personaggio diventa Privo di Sensi
+- **THEN** compaiono anche Prono e Incapacitato, segnati come derivati e senza ×
 
 ### Requirement: Effetti delle condizioni
 
@@ -24,31 +24,31 @@ La scheda SHALL applicare gli effetti delle condizioni e mostrarli come etichett
 #### Scenario: Avvelenato
 
 - **WHEN** il personaggio è Avvelenato
-- **THEN** i suoi attacchi e le prove di caratteristica mostrano «Svantaggio»
+- **THEN** i suoi attacchi e le prove di caratteristica mostrano lo svantaggio
 
-### Requirement: Sfinimento
+### Requirement: Indebolimento
 
-Lo sfinimento SHALL essere una fila di 6 pallini: toccarne uno imposta quel livello. Ogni livello toglie 2 ai tiri di d20 e 5 piedi alla velocità; il livello 6 è «Morto». Ogni cambio va nel diario e si può annullare.
+L'Indebolimento (sfinimento) SHALL essere una fila di 6 pallini: toccarne uno imposta quel livello. Ogni livello toglie 2 ai tiri di d20 e 1,5 metri alla velocità; il livello 6 è la morte. Ogni cambio va nel diario e si può annullare.
 
-#### Scenario: Sfinimento 2
+#### Scenario: Indebolimento 2
 
-- **WHEN** il personaggio con velocità 30 piedi arriva a sfinimento 2
-- **THEN** i tiri di d20 hanno −4 e la velocità è 20 piedi
+- **WHEN** il personaggio con velocità 9 metri arriva a Indebolimento 2
+- **THEN** i tiri di d20 hanno −4 e la velocità è 6 metri
 
 ### Requirement: Durate e tiri salvezza ripetuti
 
-Le durate in round SHALL scendere a ogni «Fine turno». In solitario, a fine turno la scheda chiede «Salvato» o «Fallito» per le condizioni con un tiro salvezza ripetuto e una fonte nota; «Salvato» toglie la condizione.
+Le durate in round SHALL scendere a ogni «Fine Turno». In solitario, a fine turno la scheda chiede se il tiro è riuscito o fallito per le condizioni con un tiro salvezza ripetuto e una fonte nota; un tiro riuscito toglie la condizione.
 
 > Nota: queste richieste vivono solo in memoria: ricaricando la pagina si perdono.
 
 #### Scenario: Spaventato con tiro ripetuto
 
-- **WHEN** a fine turno il personaggio è Spaventato da un incantesimo e il giocatore tocca «Salvato»
+- **WHEN** a fine turno il personaggio è Spaventato da un incantesimo e il giocatore segna il tiro come riuscito
 - **THEN** la condizione Spaventato viene tolta
 
 ### Requirement: Inizio e cambio della concentrazione
 
-Lanciare un incantesimo a concentrazione SHALL avviare la concentrazione. Lanciarne un altro chiede prima conferma («questo terminerà …»); dopo il cambio un avviso permette di annullare e riavere il primo.
+Lanciare un incantesimo a concentrazione SHALL avviare la concentrazione. Lanciarne un altro chiede prima conferma, dicendo quale incantesimo terminerà; dopo il cambio un avviso permette di annullare e riavere il primo.
 
 #### Scenario: Secondo incantesimo a concentrazione
 

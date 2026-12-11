@@ -44,7 +44,7 @@ Il pannello delle risorse SHALL mostrare gli slot come gemme, una riga per livel
 #### Scenario: Slot speso a mano
 
 - **WHEN** il personaggio ha 3 slot di 1° livello e il giocatore tocca una gemma piena
-- **THEN** restano 2 slot e il diario registra «slot speso»
+- **THEN** restano 2 slot e il registro scrive una riga per lo slot speso
 
 ### Requirement: Uno slot per turno in combattimento
 

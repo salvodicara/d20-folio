@@ -1,16 +1,16 @@
-# Diario della sessione
+# Registro della sessione
 
 ## Purpose
 
-In fondo alla scheda «Combattimento» il diario elenca quello che il personaggio ha fatto: incantesimi, usi, condizioni, colpi, tiri salvezza. Serve a ricordare e a correggere.
+In fondo alla scheda «Combattimento» il «Registro Azioni» elenca quello che il personaggio ha fatto: incantesimi, usi, condizioni, colpi, tiri salvezza. Serve a ricordare e a correggere.
 
 ## Requirements
 
 ### Requirement: Cosa finisce nel diario
 
-La scheda SHALL scrivere nel diario lanci e usi, condizioni prese o perse, concentrazione, sfinimento, slot e risorse spesi o ripristinati, ispirazione, tiri contro la morte ed esiti degli attacchi. Mostra le ultime 30 righe e ne conserva fino a 200; i riposi non lo cancellano.
+La scheda SHALL scrivere nel diario lanci e usi, condizioni prese o perse, concentrazione, Indebolimento, slot e risorse spesi o ripristinati, ispirazione, tiri contro la morte ed esiti degli attacchi. Mostra le ultime 30 righe e ne conserva fino a 200; i riposi non lo cancellano.
 
-> Nota: «Pulisci» cancella tutto il diario subito, senza conferma e senza «Annulla».
+> Nota: «Cancella Registro» cancella tutto subito, senza conferma e senza «Annulla».
 
 #### Scenario: Uno slot speso
 
@@ -28,9 +28,9 @@ Annullare un'azione (avviso, pulsante in alto o ⌘Z) SHALL togliere insieme la 
 
 ### Requirement: Diario condiviso in campagna
 
-In una campagna il pannello SHALL mostrare il diario condiviso del tavolo, senza «Pulisci». Barrare una riga di colpo, cura o condizione nella Cronaca della campagna annulla il suo effetto sulla scheda.
+In una campagna il pannello SHALL mostrare il diario condiviso del tavolo, senza «Cancella Registro». Barrare una riga di colpo, cura o condizione nella Cronaca della campagna annulla il suo effetto sulla scheda.
 
 #### Scenario: Colpo barrato
 
-- **WHEN** il master barra la riga «prende 8 danni» di un personaggio che aveva 15 PF su 24 e ora ne ha 7
+- **WHEN** il master barra la riga di un colpo da 8 danni subito da un personaggio che aveva 15 PF su 24 e ora ne ha 7
 - **THEN** il personaggio torna a 15/24

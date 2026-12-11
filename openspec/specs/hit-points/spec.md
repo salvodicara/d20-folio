@@ -13,11 +13,11 @@ La scheda SHALL mostrare in testata i PF come «attuali/massimi», con una barra
 #### Scenario: Personaggio ferito
 
 - **WHEN** il personaggio ha 10 PF su 24
-- **THEN** la testata mostra «10/24», la barra è nel colore «ferito» e compare «Sanguinante»
+- **THEN** la testata mostra «10/24», la barra è nel colore intermedio (ferito) e compare «Sanguinante»
 
 ### Requirement: Danni e PF temporanei
 
-Toccando i PF il giocatore SHALL poter scrivere un numero e premere «Danni», «Cura» o «Temp». I PF temporanei assorbono i danni per primi, i PF non scendono mai sotto 0 e i PF temporanei non si sommano: vale il valore più alto.
+Toccando i PF il giocatore SHALL poter scrivere un numero e premere «Danno», «Cura» o «Temp». I PF temporanei assorbono i danni per primi, i PF non scendono mai sotto 0 e i PF temporanei non si sommano: vale il valore più alto.
 
 > Nota: il tasto Invio da solo non applica nulla; serve sempre toccare un pulsante.
 
@@ -33,16 +33,16 @@ Toccando i PF il giocatore SHALL poter scrivere un numero e premere «Danni», �
 
 ### Requirement: Resistenze, immunità e vulnerabilità
 
-Se il personaggio ha difese contro un tipo di danno, la scheda SHALL proporre il tipo del colpo e mostrare il calcolo prima di applicarlo: prima le riduzioni fisse, poi la metà (arrotondata per difetto), poi il doppio; l'immunità porta a 0. Un danno senza tipo ignora le difese.
+Se il personaggio ha difese contro un tipo di danno, la scheda SHALL proporre il tipo del colpo e mostrare il calcolo prima di applicarlo (per esempio 12 → 6): prima le riduzioni fisse, poi la metà (arrotondata per difetto), poi il doppio; l'immunità porta a 0. Un danno senza tipo ignora le difese.
 
 #### Scenario: Colpo tagliente in Ira
 
 - **WHEN** il personaggio con resistenza ai danni taglienti prende 12 danni taglienti
-- **THEN** la scheda mostra «12 → 6 · Resistenza» e toglie 6 PF
+- **THEN** la scheda mostra il calcolo 12 → 6 e toglie 6 PF
 
 ### Requirement: Cure
 
-La cura SHALL fermarsi al massimo dei PF. Curare un personaggio a 0 PF lo risveglia: toglie «Privo di sensi» e azzera i tiri contro la morte.
+La cura SHALL fermarsi al massimo dei PF. Curare un personaggio a 0 PF lo risveglia: toglie Privo di Sensi e azzera i tiri contro la morte.
 
 #### Scenario: Cura oltre il massimo
 
@@ -51,7 +51,7 @@ La cura SHALL fermarsi al massimo dei PF. Curare un personaggio a 0 PF lo risveg
 
 ### Requirement: Riduzione del massimo dei PF
 
-Il giocatore SHALL poter ridurre il massimo dei PF («Max PF −»); i PF attuali scendono per starci dentro. «Ripristina» riporta il massimo ma non cura. Il riposo lungo toglie la riduzione, il riposo breve no.
+Il giocatore SHALL poter ridurre il massimo dei PF («PF max −»); i PF attuali scendono per starci dentro. Un pulsante riporta il massimo ma non cura. Il riposo lungo toglie la riduzione, il riposo breve no.
 
 #### Scenario: Massimo ridotto
 

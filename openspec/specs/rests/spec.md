@@ -17,16 +17,16 @@ Nel riposo breve il giocatore SHALL scegliere quanti Dadi Vita spendere e scrive
 
 ### Requirement: Riposo lungo
 
-Il riposo lungo SHALL riportare i PF al massimo, azzerare i PF temporanei, restituire tutti i Dadi Vita, gli slot e le risorse, azzerare i tiri contro la morte, terminare la concentrazione, togliere un livello di sfinimento e la riduzione del massimo dei PF. Le condizioni restano.
+Il riposo lungo SHALL riportare i PF al massimo, azzerare i PF temporanei, restituire tutti i Dadi Vita, gli slot e le risorse, azzerare i tiri contro la morte, terminare la concentrazione, togliere un livello di Indebolimento e la riduzione del massimo dei PF. Le condizioni restano.
 
 #### Scenario: Dopo una giornata dura
 
-- **WHEN** il personaggio di 8° livello ha speso 5 Dadi Vita, ha 12 PF su 60 ed è Avvelenato con sfinimento 2
-- **THEN** dopo il riposo lungo ha 60/60, 8 Dadi Vita, sfinimento 1 ed è ancora Avvelenato
+- **WHEN** il personaggio di 8° livello ha speso 5 Dadi Vita, ha 12 PF su 60 ed è Avvelenato con Indebolimento 2
+- **THEN** dopo il riposo lungo ha 60/60, 8 Dadi Vita, Indebolimento 1 ed è ancora Avvelenato
 
 ### Requirement: Limiti ed effetti del riposo
 
-La scheda SHALL rifiutare il riposo a 0 PF o da morto («Devi essere vivo e avere almeno 1 PF per riposare»). Un riposo chiude il combattimento in corso, fa avanzare l'orologio della campagna (1 ora o 8 ore) e non si può annullare.
+La scheda SHALL rifiutare il riposo a 0 PF o da morto («Per riposare devi essere in vita e avere almeno 1 PF.»). Un riposo chiude il combattimento in corso, fa avanzare l'orologio della campagna (1 ora o 8 ore) e non si può annullare.
 
 > Nota: senza un'ora del giorno impostata il riposo lungo conta sempre come alba e ricarica anche gli oggetti all'alba.
 
