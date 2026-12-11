@@ -1,0 +1,24 @@
+# Domande aperte sulla visione (2026-12-11)
+
+Conflitti fra le fonti e decisioni mai prese. Una per volta, dalla più importante. Ogni voce: il conflitto, le fonti con la data, la mia raccomandazione. La specifica `specs/product` applica già la raccomandazione dove la frase più recente del proprietario basta.
+
+1. **Spiegare ciò che l'app fa da sola?** Principio 4 «l'app non spiega e non giustifica ciò che fa» (proprietario, 2026-12-10) contro la regola guida «ogni cosa che fa da sola la spiega» (2026-12-11). _Raccomando:_ una riga breve che dice regola e risultato («Concentrazione persa: 0 PF»), mai istruzioni sull'app. È ciò che la specifica scrive oggi.
+2. **Monetizzazione: chi paga, per cosa, cosa resta gratis?** Tutto gratis, donazioni, forse ~1,50 €/mese più avanti (2026-10-16); «progetto personale, non da vendere» (2026-12-07, 2026-12-10); «vorrei monetizzarci» (2026-12-11). `openspec/config.yaml` dice ancora «not a product to sell». _Raccomando:_ il giocatore usa gratis tutto lo SRD per sempre; prima le donazioni, poi un piccolo abbonamento «sostenitore» per extra originali (illustrazioni, strumenti del DM, archivio campagne); niente pubblicità durante il gioco. Si decide dopo la prossima campagna; intanto si corregge `config.yaml`.
+3. **Cosa deve essere pronto per la prossima campagna?** Tre livelli: giocatore da solo, aiutante del tavolo, DM nell'app (piano 2026-12-10); la nuova interfaccia si accende solo quando è completa (2026-12-07). _Raccomando:_ livelli 1 e 2 completi e restilizzati; il livello DM solo se il DM della prossima campagna userà l'app.
+4. **Chi farà il DM, e i compagni senza app compaiono nel registro?** Il DM dichiara per chi non usa l'app (brief 2026-10-16) contro «chi non usa l'app semplicemente non c'è» (requisiti 2026-12-10); prossimo DM forse il proprietario (2026-12-10). _Raccomando:_ chi non usa l'app resta fuori dal registro; l'aiutante può aggiungere un nome e PF indicativi nello scontro.
+5. **Direzione visiva.** BG3 come modello di tutta l'app (2026-11-05, 2026-11-26) smentito (2026-12-10); restyle proposto bocciato come freddo (2026-12-10); riferimenti MTG Arena e LoL dati «senza esserne sicuro» (2026-12-10); solo tema scuro (2026-11-11). _Raccomando:_ due prototipi cliccabili e animati ispirati a quei client, sulla stessa schermata di gioco, telefono e computer; tema scuro solo.
+6. **Per chi è, oggi?** Principianti ovunque, prodotto per tutti (2026-10-16); solo i due gruppi (2026-10-23, 2026-12-07); «un prodotto che abbia senso» (2026-12-11). _Raccomando:_ qualità da prodotto pubblico, utenti solo i gruppi fino alla fine della prossima campagna; poi si decide il lancio.
+7. **Il pacchetto privato raggiunge ancora chiunque?** La consegna protetta è pronta ma spenta (brief 2026-10-16); il piano 2026-12 la elenca ancora come da fare. _Raccomando:_ accenderla prima di qualsiasi passo pubblico o a pagamento; per i gruppi non cambia niente.
+8. **Nome: d20 Folio o d20 Studio?** «Folio» tiepido (2026-10-16); preferisce «d20 Studio», «decidi tu» (2026-12-10). _Raccomando:_ tenere «d20 Folio» fino al lancio, poi controllo collisioni e scelta finale.
+9. **Mai un tavolo virtuale?** Mappa integrata valutata per lasciare l'altro strumento (2026-09-03); «mai un VTT» (2026-10-16); strato 3D in tempo reale «scordatelo per ora» (2026-12-10). _Raccomando:_ nessuna mappa in questa versione; il codice resta pronto per uno strato futuro.
+10. **IA dentro l'app?** «Mai chiamate IA nell'app» (2026-10-16); curiosità per un'IA che fa il DM (2026-11-11); il consigliere di turno è deterministico (2026-12-10). _Raccomando:_ nessuna IA dentro l'app; il resoconto si copia per un'IA esterna.
+11. **API pubblica del motore.** Ambizione (2026-10-08), «non è una priorità» (2026-10-10), dubbi su dati incorporati o API (2026-11-25). _Raccomando:_ fuori dalla prossima campagna; il motore resta un modulo pulito che potrebbe diventarlo.
+12. **Homebrew condiviso e «porta il tuo pacchetto».** Previsti dal brief (2026-10-16), mai ripresi. _Raccomando:_ homebrew privato per account e campagna sì; importazione di pacchetti personali solo per un lancio pubblico.
+
+## Già risolte dalla frase più recente (da togliere dai vecchi documenti)
+
+- Dadi: «solo dadi veri» (GOLDEN_RULES 13, 2026-10-08; brief 2026-10-16) → entrambi (D1, 2026-12-11).
+- Automazione: «obiettivo di automatizzare tutto abbandonato» (GOLDEN_RULES, 2026-10-08) → automatizzare il più possibile (2026-10-23, 2026-12-10, 2026-12-11).
+- Dispositivi: «laptop prima» (2026-09-05, GOLDEN_RULES 12) → telefono principale in gioco, entrambi completi (2026-12-10).
+- Approvazioni: ogni cambio visibile approvato (GOLDEN_RULES lavoro 5, 2026-10-08) → dettagli delegati, lui sceglie solo la direzione (2026-11-27, 2026-12-10).
+- Deploy: parola esplicita ogni volta (GOLDEN_RULES sicurezza 2) → autorizzazione settimanale con controlli verdi (2026-11-25); i dati vivi restano col suo sì.
