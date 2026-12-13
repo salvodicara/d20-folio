@@ -227,6 +227,7 @@ export {
   toCampaignDoc,
 } from "@/features/campaigns/campaign-codec";
 import { toCampaignDoc } from "@/features/campaigns/campaign-codec";
+import { planStart } from "@/features/campaigns/combat-lifecycle";
 
 /**
  * Create a campaign owned by `uid` (A13 invariants: the creator is in `members`,
@@ -1948,33 +1949,43 @@ export async function setEncounterInitiative(
 }
 
 /**
- * Start a fresh encounter IMMEDIATELY (never via the 2s debounced writer), resetting
- * the `encounterInit` table to `{}` IN THE SAME atomic write — the per-fight
- * invalidation: a new fight starts with every PC un-rolled, without the DM touching
- * any player-owned document (this replaced the per-character `initiativeEpoch`
- * stamp). Immediate for the same reason as {@link persistBeginTurns}: a player may
- * roll within seconds of the DM starting the fight, and their per-key roll write must
- * land on a doc that already carries the reset (the debounced whole-`encounter`
- * writer never touches the SIBLING `encounterInit`, so it can never clobber rolls
- * afterwards). DM/admin-only at the call site AND in the rules (the unconstrained
- * `isDm()` branch). The caller ALSO updates the store optimistically; the debounced
- * structural writer it arms re-lands the same `encounter` content — harmless.
+ * The DM's «Run encounter»: start a fresh encounter and RESET the `encounterInit` table
+ * to `{}` in the same write, so a new fight starts with every PC un-rolled, without the
+ * DM touching any player-owned document. A transaction reads the campaign first
+ * (`planStart`): when a fight already runs — a player's roll may have started it seconds
+ * before the DM's screen showed it — nothing is written and that fight, with its roll,
+ * stays (#1525); the DM's screen then shows it from the live snapshot. `true` when this
+ * start wrote the fight. DM/admin-only at the call site AND in the rules.
  */
 export async function persistStartEncounter(
   campaignId: string,
   encounter: EncounterState
-): Promise<void> {
+): Promise<boolean> {
+  const now = Date.now();
   if (import.meta.env.DEV && DEV_BYPASS) {
+    const campaign = useCampaignStore.getState().campaign;
+    if (campaign?.id !== campaignId) return false;
+    const patch = planStart(campaign, { fresh: encounter, now });
+    if (!patch) return false;
+    useCampaignStore.getState().setCampaign({ ...campaign, ...patch });
     writeDevFight(campaignId);
-    return;
+    return true;
   }
-  await updateDoc(campaignDoc(campaignId), {
-    encounter: stripUndefined(
-      encounterForWrite(encounter) as unknown as Record<string, unknown>
-    ),
-    encounterInit: {},
-    encounterSkipped: {},
-    updatedAt: serverTimestamp(),
+  const ref = campaignDoc(campaignId);
+  return runTransaction(db, async (txn) => {
+    const snap = await txn.get(ref);
+    if (!snap.exists()) return false;
+    const stored = toCampaignDoc(snap.id, snap.data());
+    if (!planStart(stored, { fresh: encounter, now })) return false;
+    txn.update(ref, {
+      encounter: stripUndefined(
+        encounterForWrite(encounter) as unknown as Record<string, unknown>
+      ),
+      encounterInit: {},
+      encounterSkipped: {},
+      updatedAt: serverTimestamp(),
+    });
+    return true;
   });
 }
 
