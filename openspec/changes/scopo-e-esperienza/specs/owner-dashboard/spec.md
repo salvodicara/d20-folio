@@ -103,7 +103,7 @@ Google Analytics MUST NOT caricarsi finché non c'è una scelta valida: nessuna 
 
 ### Requirement: Dove vale la scelta sulle statistiche
 
-La scelta SHALL valere per l'account quando la persona ha fatto l'accesso, e per il dispositivo quando non l'ha fatto. Ogni scelta SHALL essere salvata con la scelta stessa, la versione dell'avviso e la data.
+La scelta SHALL valere per l'account quando la persona ha fatto l'accesso, e per il dispositivo quando non l'ha fatto; una revoca fatta su un dispositivo SHALL spegnere anche la scelta di quel dispositivo. Ogni scelta SHALL essere salvata con la scelta stessa, la versione dell'avviso e la data.
 
 #### Scenario: Altro dispositivo
 
@@ -114,6 +114,11 @@ La scelta SHALL valere per l'account quando la persona ha fatto l'accesso, e per
 
 - **WHEN** sul tablet di famiglia Anna, che aveva accettato, esce e Marco, che aveva rifiutato, entra con il suo account
 - **THEN** per Marco Google Analytics resta spento; dopo l'uscita di Marco vale di nuovo la scelta del dispositivo
+
+#### Scenario: Revoca e poi uscita
+
+- **WHEN** sul telefono il giocatore aveva accettato senza accesso, poi entra, revoca il consenso nelle impostazioni ed esce dall'account
+- **THEN** Google Analytics resta spento anche dopo l'uscita, perché una revoca su un dispositivo spegne anche la scelta di quel dispositivo
 
 ### Requirement: Quando l'avviso chiede di nuovo
 
@@ -131,22 +136,31 @@ Una versione editoriale dell'avviso (correzione del testo, traduzione, nuova imp
 
 ### Requirement: La scelta si verifica prima di partire
 
-A ogni apertura dell'app e a ogni cambio di account Google Analytics SHALL restare spento finché l'app non ha verificato la scelta che vale in quel momento (dell'account, o del dispositivo senza accesso); una scelta vecchia conservata sul dispositivo non basta. Se la verifica non riesce o non esiste una scelta, Google Analytics SHALL restare spento e l'avviso SHALL comparire al massimo una volta per sessione.
-
-#### Scenario: La verifica non riesce
-
-- **WHEN** il telefono del giocatore conserva un vecchio «Accetta», l'app si apre senza rete e non riesce a leggere la scelta dell'account
-- **THEN** Google Analytics resta spento per tutta la sessione, e l'avviso non compare più di una volta
-
-#### Scenario: Nessuna scelta salvata
-
-- **WHEN** un giocatore entra con un account che non ha mai risposto all'avviso
-- **THEN** Google Analytics resta spento, l'avviso compare una sola volta in quella sessione anche se il giocatore cambia schermata o ricarica la pagina, e la scheda si usa senza rispondere
+A ogni apertura dell'app e a ogni cambio di account Google Analytics SHALL restare spento finché l'app non ha verificato la scelta che vale in quel momento (dell'account, o del dispositivo senza accesso); una scelta vecchia conservata sul dispositivo non basta.
 
 #### Scenario: Cambio di account prima della verifica
 
 - **WHEN** sul tablet di famiglia Anna, che aveva accettato, esce e Marco entra con il suo account
 - **THEN** Google Analytics resta spento dal momento del cambio finché l'app non ha letto la scelta di Marco, e non manda dati con la scelta di Anna
+
+### Requirement: Scelta che non si riesce a leggere
+
+Se la verifica non riesce, Google Analytics SHALL restare spento e l'avviso MUST NOT ricomparire: una scelta illeggibile non è una scelta mancante, e le impostazioni dicono «Preferenza non disponibile». Solo se la scelta non esiste l'avviso SHALL comparire, al massimo una volta per sessione.
+
+#### Scenario: La verifica non riesce
+
+- **WHEN** il telefono del giocatore conserva un vecchio «Accetta», l'app si apre senza rete e non riesce a leggere la scelta dell'account
+- **THEN** Google Analytics resta spento per tutta la sessione e l'avviso non compare
+
+#### Scenario: Rifiuto salvato e rete instabile
+
+- **WHEN** il giocatore aveva rifiutato e l'app, con rete instabile, non riesce a leggere la sua scelta
+- **THEN** nessun nuovo avviso compare, Google Analytics resta spento e le impostazioni mostrano «Preferenza non disponibile»
+
+#### Scenario: Nessuna scelta salvata
+
+- **WHEN** un giocatore entra con un account che non ha mai risposto all'avviso
+- **THEN** Google Analytics resta spento, l'avviso compare una sola volta in quella sessione anche se il giocatore cambia schermata o ricarica la pagina, e la scheda si usa senza rispondere
 
 ### Requirement: Una revoca altrove ferma la raccolta
 
