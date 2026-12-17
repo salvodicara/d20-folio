@@ -1,0 +1,23 @@
+# Case 1 - Alert (feat, 2024)
+# dnd5e ships: HARD-CODED FLAG `flags.dnd5e.initiativeAlert`, read in module/data/actor/templates/attributes.mjs:503
+#   (+prof in 2024, +5 when the WORLD setting is legacy, not the item's own rules). The swap is text only.
+#   By the task's rule this is a new kind in dnd5e.
+# Ours: initiative bonus = NATIVE change (no flag). Swap = NEW GENERIC PRIMITIVES (trigger `initiative.rolled`,
+#   op `swap`); `swap` needs an initiative order the engine owns, else it degrades to a reminder.
+# Engine needs: phase derived (@prof); trigger; choice of one willing ally; state filter on both creatures' statuses.
+id: feat.alert.2024
+type: feat
+source: { book: SRD 5.2.1, rules: '2024', license: CC-BY-4.0 }
+system: { type: { value: feat, subtype: origin } }
+effects:
+  - id: alert-initiative
+    transfer: true
+    changes:
+      - { key: attributes.init.bonus, type: add, value: '@prof', phase: derived }
+activities:
+  - id: initiative-swap
+    type: utility
+    activation: { type: trigger, on: initiative.rolled }
+    target: { affects: { type: ally, count: 1, willing: true } }
+    conditions: { o: NOR, v: [ { k: self.statuses, o: has, v: incapacitated }, { k: target.statuses, o: has, v: incapacitated } ] }
+    apply: [ { op: swap, a: self.initiative, b: target.initiative } ]

@@ -1,8 +1,12 @@
 # Spike: hard cases in the Foundry dnd5e shape (2026-12-17)
 
-Read-only spike. Eleven cases are encoded in this folder, one YAML file each: `01-alert.yml` to `11-scaling.yml`,
-with case 10 split into `10a`/`10b`. `kinds-map.yml` holds the denominator for the verdict. Every file parses with
-`yaml@2.9.0`. Each case file opens with three lines: what dnd5e ships, our classification, and what the engine needs.
+Read-only spike. The cases are in [`spike-cases/`](spike-cases/), one YAML file each: `01-alert.yml` to
+`11-scaling.yml`. Cases 10a and 10b encode two private-pack features, so they stay out of this public repository
+(see [`spike-cases/README.md`](spike-cases/README.md)). [`spike-cases/kinds-map.yml`](spike-cases/kinds-map.yml)
+holds the denominator for the verdict: 47 Grant kinds and 25 rare spell fields. Every file parses with `yaml@2.9.0`;
+that is the only execution so far. The mapping is by hand and no engine has run these cases: the sufficiency claim
+below stays unproven until the vocabulary contract runs on them (`../tasks.md`, group 4). Each case file opens with
+three lines: what dnd5e ships, our classification, and what the engine needs.
 Evidence comes from `foundryvtt/dnd5e` (default branch 6.2.x; the rules features below are already in
 `release-6.1.2`), read with `gh api`: `packs/_source/{spells24,classes24,actors24}`, `module/filter.mjs`,
 `module/documents/{active-effect,applied-rules}.mjs`, `module/data/activity/*`, `module/config.mjs` and

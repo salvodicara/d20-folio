@@ -1,0 +1,30 @@
+# Case 3 - Sneak Attack (Rogue 1, 2024)
+# dnd5e ships: `damage` activity with `@scale.rogue.sneak-attack` (dice 1d6..10d6), uses 1/turn. The firing condition
+#   is TEXT ONLY. dnd5e's native rule conditions (module/documents/applied-rules.mjs, `filterWith`) see the roll data
+#   (`roll.ability`, `roll.attack.mode|type|classification`, `roll.damage.type`, the item) - enough for
+#   "finesse or ranged" - but NOT the roll's final advantage state (advantage is an OUTPUT of the same rules) nor
+#   anything about allies near the target.
+# Ours: FITS WITH THE PREDICATE EXTENSION - only two context keys are new: `roll.advantage` (resolved mode) and
+#   `target.alliesWithin5` (from a map, or a player-asserted toggle). Everything else is dnd5e filter syntax.
+# Engine needs: resolved-advantage stage before damage; target surroundings or a toggle; `turn` recovery; scale.
+id: feature.rogue.sneak-attack.2024
+type: feat
+source: { book: SRD 5.2.1, rules: '2024', license: CC-BY-4.0 }
+system:
+  uses: { max: 1, recovery: [ { period: turn, type: recoverAll } ] }
+# class advancement: ScaleValue sneak-attack, dice, {1: 1d6, 3: 2d6, 5: 3d6, ... 19: 10d6} (on the Rogue document)
+activities:
+  - id: sneak-attack
+    type: damage
+    consumption: { targets: [ { type: itemUses, value: 1 } ] }
+    conditions:                                   # dnd5e {k,v,o} filter + two new context keys
+      - { k: roll.type, v: attack }
+      - { o: OR, v: [ { k: item.properties, o: has, v: fin }, { k: roll.attack.type, v: ranged } ] }
+      - o: OR
+        v:
+          - { k: roll.advantage, v: 1 }                                          # NEW key
+          - [ { k: target.alliesWithin5.notIncapacitated, o: gte, v: 1 },        # NEW key
+              { o: NOT, v: { k: roll.advantage, v: -1 } } ]
+    damage:
+      parts: [ { custom: { enabled: true, formula: '@scale.rogue.sneak-attack' }, types: ['@item.damage.type'] } ]
+      critical: { allow: true }

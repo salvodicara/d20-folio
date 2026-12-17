@@ -1,0 +1,21 @@
+# Case 11 - the audit's "scales with slot level" shapes (8 fields + cast.level tables; Wall of Fire adds a tenth,
+#   `followUp.attack.dicePerUpcast`), each mapped to ONE scaling expression.
+# The expression: any numeric or dice field is a formula over closed paths. `@scaling` = cast level - spell level
+#   (dnd5e's `@scaling` and `scaling: {mode: whole, number|formula}`). Non-linear tiers use one lookup function,
+#   `step(x, {k: v})` = the value of the highest key <= x (our `dice-table` / `bonusByCastLevel` rows).
+# dnd5e ships: linear upcasts as data (Fireball, False Life, Heal, Ice Knife's 2d6 save part). Magic Missile counts
+#   darts as `count: 2 + @item.level`. Scorching Ray's ray count and Hex's longer durations are TEXT ONLY. Magic
+#   Weapon's +1/+2/+3 tiers are three copied enchantments gated by slot-level windows.
+# Ours: linear shapes FIT AS-IS (native); tiered shapes need NEW GENERIC PRIMITIVE `step()`.
+# Engine needs: cast-time snapshot of @scaling / @cast.level into applied effects.
+shapes:
+  - { field: damageDicePerUpcast, example: Fireball, expr: '(8 + @scaling)d6', label: native }
+  - { field: healDicePerUpcast, example: Cure Wounds, expr: '(2 + 2 * @scaling)d8 + @mod', label: native }
+  - { field: instancesPerUpcast, example: Scorching Ray, path: activity.instances, expr: '3 + @scaling', label: native-path }
+  - { field: targeting.maxTargetsPerUpcast, example: Bless, path: target.affects.count, expr: '3 + @scaling', label: native }
+  - { field: tempHpRoll.bonusPerUpcast, example: False Life, expr: '2d4 + 4 + 5 * @scaling', label: native }
+  - { field: secondaryDamage.dicePerUpcast, example: Ice Knife, path: activities.burst.damage, expr: '(2 + @scaling)d6', label: native }
+  - { field: followUp.attack.dicePerUpcast, example: Wall of Fire, path: activities.wall.damage, expr: '(5 + @scaling)d8', label: native }
+  - { field: bonusByCastLevel, example: Magic Weapon, expr: 'step(@cast.level, {2: 1, 3: 2, 6: 3})', label: step }
+  - { field: duration.byCastLevel, example: Hex, path: duration.minutes, expr: 'step(@cast.level, {1: 60, 2: 240, 3: 480, 5: 1440})', label: step }
+  - { field: cast.level dice-table, example: Conjure Minor Elementals, expr: '(2 + @scaling)d8', label: native }

@@ -1,0 +1,42 @@
+# Case 2 - Wish (spell, 2024)
+# dnd5e ships: one utility that rolls 2d4[days] and applies "Wish Stress" (Str downgrade to 3; the rolled days are
+#   not bound to the duration). Spell duplication, per-cast necrotic damage, the 33% loss: TEXT ONLY.
+# Ours: NEW GENERIC PRIMITIVES - `cast` with the spell chosen from a filtered pool (dnd5e `cast` takes one uuid),
+#   triggers (`on: applied`, `on: spell.cast`), op `reroll`, op `disable`. Reshape Reality / object creation /
+#   spell immunity / feat swap stay `narrative: true` by design (GM ruling), not a gap.
+# Engine needs: use-time choice; trigger on every later cast until long rest; rolled-days duration; percentile roll.
+id: spell.wish.2024
+type: spell
+source: { book: SRD 5.2.1, rules: '2024', license: CC-BY-4.0 }
+system: { level: 9, school: con, properties: [vocal], activation: { type: action } }
+activities:
+  - id: duplicate
+    type: cast
+    spell: { choose: { pool: spell, filter: { k: level, o: lte, v: 8 } }, ignoreRequirements: true }
+  - id: instant-health
+    type: heal
+    target: { affects: { type: creature, count: 21 } }
+    healing: { formula: '@target.attributes.hp.max' }
+    removeStatuses: { preset: greater-restoration }
+    effects: [ stress ]
+  - id: resistance
+    type: utility
+    target: { affects: { type: creature, count: 10 } }
+    choose: { key: damageType, pool: damage-types, count: 1 }
+    effects: [ { id: wish-resistance, changes: [ { key: traits.dr.value, type: add, value: '@choice.damageType' } ] } ]
+  - id: roll-redo
+    type: utility
+    apply: [ { op: reroll, scope: last-round, mode: { choose: [normal, advantage, disadvantage] }, keep: choose } ]
+    effects: [ stress ]
+  - { id: other-effects, type: utility, narrative: true, effects: [ stress ] }
+effects:
+  - id: stress
+    duration: { until: rest.long }
+    triggers:
+      - on: spell.cast
+        damage: { formula: '(@trigger.spell.level)d10', types: [necrotic], unpreventable: true }
+      - on: applied
+        apply:
+          - { op: effect, id: wish-weak, duration: { formula: 2d4, units: day },
+              changes: [ { key: abilities.str.value, type: override, value: 3 } ] }
+          - { op: roll, formula: 1d100, onResult: { k: total, o: lte, v: 33 }, then: { op: disable, target: origin.item } }
