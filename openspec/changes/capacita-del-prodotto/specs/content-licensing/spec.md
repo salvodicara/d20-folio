@@ -11,12 +11,40 @@ Il contenuto SRD 5.2.1 SHALL essere disponibile a tutti. Il contenuto del pacche
 
 ### Requirement: Accesso tolto
 
-Quando una persona perde l'accesso al pacchetto privato, l'app SHALL smettere di mostrarle il contenuto privato e il suo testo dalla prima volta che si collega dopo la revoca, anche dalle copie salvate sul suo dispositivo.
+Quando una persona perde l'accesso al pacchetto privato, il server MUST rifiutarle ogni download del pacchetto dalla richiesta successiva, anche con una sessione già aperta; l'app SHALL smettere di mostrarle il contenuto privato e il suo testo dalla prima volta che si collega dopo la revoca, anche dalle copie salvate sul suo dispositivo.
 
 #### Scenario: Accesso revocato
 
 - **WHEN** una persona che aveva accesso lo perde e riapre l'app con la connessione
 - **THEN** non vede più il testo del contenuto privato, nemmeno dalle copie sul dispositivo, e vede solo il nome del libro
+
+#### Scenario: Revoca con la sessione aperta
+
+- **WHEN** l'accesso di una persona è revocato mentre ha l'app aperta, e l'app prova a scaricare una nuova versione del pacchetto senza un nuovo accesso
+- **THEN** il server rifiuta il download
+
+### Requirement: Pacchetto scaricato dopo l'accesso
+
+Per una persona dei gruppi con accesso, il pacchetto privato SHALL scaricarsi da solo subito dopo l'accesso, senza passi in più, e restare sul dispositivo per giocare senza connessione.
+
+#### Scenario: Primo avvio di un amico
+
+- **WHEN** un giocatore del gruppo con accesso entra con il suo account su un telefono nuovo
+- **THEN** il contenuto del pacchetto è disponibile senza che lui faccia altro, e resta disponibile quando il telefono è senza connessione
+
+#### Scenario: Accesso appena concesso
+
+- **WHEN** il proprietario concede l'accesso a un giocatore che ha già l'app aperta, e il giocatore riapre la schermata del pacchetto
+- **THEN** il pacchetto si scarica senza che il giocatore debba uscire e rientrare
+
+### Requirement: Accesso mancante
+
+Una persona dei gruppi senza accesso al pacchetto SHALL vedere un messaggio chiaro e un pulsante «Richiedi accesso»; la richiesta SHALL arrivare al proprietario.
+
+#### Scenario: Richiesta di accesso
+
+- **WHEN** un amico entra con un account che non ha l'accesso e tocca «Richiedi accesso»
+- **THEN** l'app gli dice che la richiesta è partita, e il proprietario la vede con il nome dell'account
 
 ### Requirement: Ricerca senza contenuto privato
 
@@ -29,9 +57,14 @@ La ricerca SHALL trovare il contenuto privato solo per chi ha accesso al pacchet
 
 ### Requirement: Diario e resoconto condivisi
 
-Nel diario e nel resoconto condivisi, una riga che riguarda contenuto privato SHALL mostrarsi a chi non ha accesso solo con una descrizione generica e il nome del libro.
+Nel diario e nel resoconto condivisi, una riga che riguarda contenuto privato SHALL mostrarsi a chi non ha accesso solo con una descrizione generica e il nome del libro. Il suo effetto sulle schede (danni, PF, risorse, condizioni) SHALL essere lo stesso per chi ha l'accesso e per chi non lo ha.
 
 #### Scenario: Riga di un incantesimo privato
 
 - **WHEN** in una campagna un personaggio lancia un incantesimo del pacchetto privato e un membro senza accesso apre il diario
 - **THEN** quel membro vede «incantesimo da un manuale» con il nome del libro, e non il nome né il testo dell'incantesimo
+
+#### Scenario: Stesso effetto senza il pacchetto
+
+- **WHEN** un incantesimo del pacchetto privato toglie 9 PF a un goblin, e un membro senza accesso apre lo scontro
+- **THEN** quel membro vede il goblin con gli stessi PF che vede chi ha l'accesso

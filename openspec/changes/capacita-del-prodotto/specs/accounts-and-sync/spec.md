@@ -39,7 +39,7 @@ Due cambi allo stesso personaggio SHALL applicarsi nell'ordine in cui arrivano a
 
 ### Requirement: Cambi fuori linea
 
-Senza connessione, i cambi di un giocatore al proprio personaggio SHALL restare in coda e, al ritorno della connessione, aggiungersi dopo i cambi che la scheda condivisa ha già, nell'ordine in cui il giocatore li ha fatti. Se così cambia un esito già mostrato, tutti vedono cosa è cambiato.
+Senza connessione, i cambi di un giocatore al proprio personaggio SHALL restare in coda, anche durante uno scontro, e, al ritorno della connessione, aggiungersi dopo i cambi che la scheda condivisa ha già, nell'ordine in cui il giocatore li ha fatti. Se così cambia un esito già mostrato, tutti vedono cosa è cambiato.
 
 #### Scenario: Partita senza rete
 
@@ -54,3 +54,63 @@ Quando due cambi scrivono lo stesso valore (per esempio una CA scritta a mano), 
 
 - **WHEN** il giocatore fuori linea scrive 17 come CA e intanto il DM scrive 18, poi la connessione torna
 - **THEN** il 17 arriva dopo il 18: l'app mostra 17 e 18, tiene 17 e il 18 si può riprendere annullando
+
+### Requirement: Azioni condivise senza rete
+
+Senza connessione, un'azione che tocca un altro personaggio o lo scontro condiviso (colpire un compagno, curarlo, passare il turno) MUST NOT partire: l'app SHALL dire «Serve la connessione per lo scontro condiviso» e non salvare nulla. I cambi al proprio personaggio restano possibili.
+
+#### Scenario: Il DM senza rete
+
+- **WHEN** il DM è senza connessione durante uno scontro e tocca «Passa il turno»
+- **THEN** il turno non cambia, l'app mostra «Serve la connessione per lo scontro condiviso», e appena la connessione torna il DM può passare il turno
+
+#### Scenario: Il proprio personaggio senza rete durante lo scontro
+
+- **WHEN** il giocatore senza connessione segna 4 danni al proprio personaggio durante uno scontro
+- **THEN** la sua scheda mostra subito i 4 danni, e al ritorno della connessione il danno entra nel diario dello scontro dopo gli eventi che il tavolo ha già
+
+### Requirement: Un'azione resta intera nell'ordine
+
+Le righe di una stessa azione (per esempio un incantesimo ad area su più bersagli) SHALL stare insieme nel diario, nell'ordine dei loro passi, anche quando un'altra azione arriva nello stesso istante.
+
+#### Scenario: Palla di fuoco e colpo nello stesso istante
+
+- **WHEN** il mago lancia Palla di fuoco su due goblin e nello stesso istante il guerriero segna un colpo a uno dei due
+- **THEN** il diario mostra i due danni della Palla di fuoco uno dopo l'altro, e il colpo del guerriero prima o dopo entrambi, mai in mezzo, uguale su ogni dispositivo
+
+### Requirement: Ordine provvisorio e ordine definitivo
+
+Un cambio SHALL vedersi subito su chi lo fa e, appena salvato, sugli altri dispositivi. Finché il server non gli ha dato il suo posto definitivo, l'app SHALL segnarlo come provvisorio; se il server tarda, la scheda dice «Ordine in attesa del server». Quando il posto definitivo cambia un esito già mostrato, tutti vedono cosa è cambiato.
+
+#### Scenario: Due ultimi slot quasi insieme
+
+- **WHEN** il telefono mostra lo slot di 3° livello speso da un lancio segnato come provvisorio, e il server mette prima un lancio fatto dal computer
+- **THEN** su entrambi i dispositivi il lancio del computer spende lo slot, quello del telefono resta nel diario come eccezione («lo slot non c'era più») e la scheda lo mostra tra ciò che è cambiato
+
+#### Scenario: Server dell'ordine fermo
+
+- **WHEN** il servizio che mette in ordine i cambi è fermo durante una sessione
+- **THEN** i cambi si vedono comunque su tutti i dispositivi segnati come provvisori, la scheda mostra «Ordine in attesa del server», e al ritorno del servizio prendono il loro posto senza perdere nessun cambio
+
+### Requirement: Cambi non salvati
+
+Un cambio in coda che il server rifiuta (per esempio dopo che l'accesso alla campagna è stato tolto) MUST NOT sparire: l'app SHALL mostrarlo come non salvato, con «Riprova» e «Scarta».
+
+#### Scenario: Campagna lasciata con cambi in coda
+
+- **WHEN** un giocatore fa tre cambi senza connessione nel diario di una campagna, e intanto il DM lo toglie dalla campagna
+- **THEN** al ritorno della connessione l'app mostra «3 cambi non salvati» con «Riprova» e «Scarta», e nessun cambio sparisce senza una scelta del giocatore
+
+#### Scenario: Conferma persa
+
+- **WHEN** un cambio arriva al server ma la conferma si perde perché la connessione cade, e poi l'app si riapre
+- **THEN** il cambio compare una volta sola nel diario e non come non salvato
+
+### Requirement: Account bloccato
+
+Un account bloccato dall'amministratore SHALL perdere ogni lettura e scrittura dalla sua richiesta successiva al server, anche con una sessione già aperta e senza un nuovo accesso.
+
+#### Scenario: Blocco con l'app aperta
+
+- **WHEN** l'amministratore blocca un account mentre quella persona ha l'app aperta in una campagna
+- **THEN** il suo cambio successivo è rifiutato dal server e l'app le mostra che l'account è bloccato
