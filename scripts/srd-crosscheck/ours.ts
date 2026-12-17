@@ -38,7 +38,10 @@ export const OUR_SCHEMA: OurSchema = {
     armor: ["category", "ac", "dex", "strength", "stealthDisadvantage", "cost", "weight"],
   },
   mechanics: {
-    spell: ["attack", "save", "damage", "heal", "conditionsApplied", "conditionsEnded"],
+    spell: [
+      ...["attack", "save", "damage", "damageMod", "damageTypes", "damageUpcast"],
+      ...["heal", "healMod", "healUpcast", "conditionsApplied", "conditionsEnded"],
+    ],
   },
 };
 

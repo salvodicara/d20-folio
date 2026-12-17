@@ -85,11 +85,15 @@ const ENDS = new RegExp(
   `\\b(?:ends?|ending|removes?) (?:the |one |all |any |either )?${CONDITION_LIST}\\b`,
   "g"
 );
-const ENDS_ANY = new RegExp(ENDS.source);
+/** "... also have the Blinded, Deafened, and Poisoned conditions removed from them." */
+const REMOVED = new RegExp(`\\bthe ${CONDITION_LIST} removed\\b`, "g");
+const ENDS_ANY = new RegExp(`${ENDS.source}|${REMOVED.source}`);
 const IMPOSES = new RegExp(
   `\\b(?:has|have|gains?|becomes?) the ${CONDITION_LIST}\\b`,
   "g"
 );
+/** "can't end the Prone condition", "an effect that would end ...": not an ending. */
+const NEGATED = /\b(?:can't|cannot|would|doesn't|unless)\b/i;
 const CONDITIONAL = /\b(?:if|while|unless|whether|immune|immunity|can't|advantage)\b/i;
 
 function conditionWords(matches: IterableIterator<RegExpMatchArray>): string[] {
@@ -98,7 +102,13 @@ function conditionWords(matches: IterableIterator<RegExpMatchArray>): string[] {
 
 /** The conditions a spell ends ("This spell also ends the Blinded, ... conditions"). */
 export function conditionsEndedFromText(text: string): string[] | undefined {
-  return idList(conditionWords(text.matchAll(ENDS)));
+  const found = sentences(text)
+    .filter((sentence) => !NEGATED.test(sentence))
+    .flatMap((sentence) => [
+      ...conditionWords(sentence.matchAll(ENDS)),
+      ...conditionWords(sentence.matchAll(REMOVED)),
+    ]);
+  return idList(found);
 }
 
 /** The conditions a spell imposes ("... or have the Paralyzed condition"). */

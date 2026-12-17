@@ -15,14 +15,18 @@ Limits: our spells have no range or area-size fields yet (always not modeled).
 Foundry stores monster weapon attacks without their to-hit and damage bonus; the
 check derives them from ability scores and Proficiency Bonus, as Foundry does at roll
 time. 5e-bits has no structured bonuses for magic items, feats or class features.
+Monster size comes from 5e-bits only (Foundry holds a single size). A spell's
+damage compares the first damage part only, so a spell with several types (Storm of
+Vengeance) can differ by construction. The alias table maps each of our ids to one
+slug; where the references name a record differently, one of them may be dropped.
 Records one side lacks are listed in full in `srd-crosscheck.json` (`kinds`).
 
 ## By kind
 
 | Kind | Compared | Ours only | Missing from ours | Ours wrong | Disputed | Unconfirmed | Not modeled |
 |---|---|---|---|---|---|---|---|
-| spell | 339 | 0 | 3 | 41 | 9 | 14 | 454 |
-| monster | 330 | 0 | 18 | 1 | 54 | 79 | 0 |
+| spell | 339 | 0 | 3 | 35 | 9 | 8 | 464 |
+| monster | 330 | 0 | 18 | 1 | 24 | 73 | 0 |
 | weapon | 38 | 0 | 2 | 0 | 0 | 0 | 0 |
 | armor | 13 | 0 | 0 | 0 | 1 | 0 | 0 |
 | magic-item | 258 | 0 | 102 | 7 | 1 | 2 | 0 |
@@ -48,21 +52,20 @@ Records one side lacks are listed in full in `srd-crosscheck.json` (`kinds`).
 | monster.*.save | 0 | 2 | 6 | 0 |
 | monster.*.toHit | 1 | 2 | 12 | 0 |
 | monster.ac | 0 | 1 | 0 | 0 |
-| monster.size | 0 | 30 | 6 | 0 |
 | monster.speed | 0 | 1 | 0 | 0 |
 | monster.type | 0 | 0 | 1 | 0 |
 | spell.area | 0 | 0 | 0 | 94 |
 | spell.attack | 0 | 0 | 0 | 2 |
 | spell.castingTime | 1 | 0 | 0 | 0 |
 | spell.concentration | 0 | 1 | 0 | 0 |
-| spell.conditionsApplied | 14 | 2 | 4 | 7 |
-| spell.conditionsEnded | 3 | 0 | 0 | 0 |
+| spell.conditionsApplied | 13 | 2 | 4 | 7 |
+| spell.conditionsEnded | 2 | 0 | 0 | 0 |
 | spell.damage | 6 | 1 | 0 | 7 |
-| spell.damageMod | 3 | 0 | 2 | 0 |
-| spell.damageTypes | 10 | 4 | 4 | 0 |
-| spell.damageUpcast | 1 | 0 | 0 | 0 |
+| spell.damageMod | 3 | 0 | 1 | 1 |
+| spell.damageTypes | 7 | 4 | 0 | 7 |
+| spell.damageUpcast | 0 | 0 | 0 | 1 |
 | spell.heal | 1 | 0 | 1 | 5 |
-| spell.healUpcast | 1 | 0 | 1 | 0 |
+| spell.healUpcast | 1 | 0 | 0 | 1 |
 | spell.range | 0 | 0 | 0 | 339 |
 | spell.ritual | 0 | 1 | 0 | 0 |
 | spell.save | 1 | 0 | 2 | 0 |
@@ -75,32 +78,32 @@ Records one side lacks are listed in full in `srd-crosscheck.json` (`kinds`).
 | spell | bestow-curse | damageTypes | — | necrotic |
 | spell | control-water | damage | — | 2d8 |
 | spell | control-water | damageTypes | — | bludgeoning |
-| spell | dimension-door | damageTypes | — | force |
 | spell | dream | damage | — | 3d6 |
 | spell | dream | damageTypes | — | psychic |
 | spell | earthquake | damage | — | 12d6 |
 | spell | earthquake | damageTypes | — | bludgeoning |
 | spell | guards-and-wards | castingTime | 10min | 1hr |
-| spell | meld-into-stone | damageTypes | — | force |
 | spell | searing-smite | save | — | con |
 | spell | storm-of-vengeance | damageTypes | acid, bludgeoning, cold, lightning, thunder | thunder |
 | spell | symbol | damage | — | 10d10 |
 | spell | symbol | damageTypes | — | necrotic |
 | spell | web | damage | — | 2d4 |
 | spell | web | damageTypes | — | fire |
-| spell | conjure-minor-elementals | damageUpcast | — | 1d8 (text) |
 | spell | flame-blade | damageMod | — | true (text) |
 | spell | heal | healUpcast | — | 10 (text) |
 | spell | mordenkainens-sword | damageMod | — | true (text) |
 | spell | regenerate | heal | 4d8 | 4d8+15 (text) |
 | spell | spiritual-weapon | damageMod | — | true (text) |
-| spell | wish | damageTypes | — | necrotic (text) |
 | spell | antipathy-sympathy | conditionsApplied | — | charmed, frightened (text) |
 | spell | command | conditionsApplied | — | prone (text) |
 | spell | compulsion | conditionsApplied | — | charmed (text) |
 | spell | contact-other-plane | conditionsApplied | — | incapacitated (text) |
-| spell | contagion | conditionsEnded | — | poisoned (text) |
 | spell | dispel-evil-and-good | conditionsApplied | — | charmed, frightened (text) |
+| spell | divine-word | conditionsApplied | — | blinded, deafened, stunned (text) |
+| spell | heal | conditionsEnded | blinded, deafened | blinded, deafened, poisoned (text) |
+| spell | holy-aura | conditionsApplied | — | blinded (text) |
+| spell | mass-heal | conditionsEnded | blinded, deafened | blinded, deafened, poisoned (text) |
+| spell | mass-suggestion | conditionsApplied | — | charmed (text) |
 | monster | roper | tentacle.toHit | — | 7 |
 | magic-item | potion-of-invisibility | rarity | very-rare | rare |
 | magic-item | arrow-catching-shield | acBonus | — | 2 (text) |
@@ -114,4 +117,4 @@ Records one side lacks are listed in full in `srd-crosscheck.json` (`kinds`).
 | feat | magic-initiate-wizard | repeatable | false | true |
 | class | monk | focusPoints | 1:1 2:2 3:3 4:4 5:5 6:6 7:7 8:8 9:9 10:10 11:11 12:12 13:13 14:14 15:15 16:16 17:17 18:18 19:19 20:20 | 2:2 3:3 4:4 5:5 6:6 7:7 8:8 9:9 10:10 11:11 12:12 13:13 14:14 15:15 16:16 17:17 18:18 19:19 20:20 |
 
-…and 11 more in `srd-crosscheck.json`.
+…and 5 more in `srd-crosscheck.json`.

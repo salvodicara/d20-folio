@@ -2,7 +2,8 @@
  * Foundry dnd5e `actors24` NPCs → cross-check monster records. Foundry derives a
  * weapon attack's to-hit and damage bonus from the ability scores and the Proficiency
  * Bonus at roll time; this file does the same arithmetic, so the record holds the
- * printed stat-block numbers.
+ * printed stat-block numbers. Size is left out: Foundry holds one size where the SRD
+ * prints "Medium or Small" for many humanoids, which would read as a disagreement.
  */
 import type { FoundryDoc } from "./foundry-spells.ts";
 import type { CrosscheckRecord } from "./model.ts";
@@ -13,15 +14,6 @@ import {
   proficiencyForCr,
   type MonsterAction,
 } from "./monster-shape.ts";
-
-const SIZES: Record<string, string> = {
-  tiny: "tiny",
-  sm: "small",
-  med: "medium",
-  lg: "large",
-  huge: "huge",
-  grg: "gargantuan",
-};
 
 interface Part {
   number?: number | null;
@@ -149,7 +141,6 @@ interface NpcSystem {
     spellcasting?: string;
   };
   details: { cr: number; type: { value: string } };
-  traits: { size: string };
 }
 
 export function foundryMonster(doc: FoundryDoc): CrosscheckRecord {
@@ -175,7 +166,6 @@ export function foundryMonster(doc: FoundryDoc): CrosscheckRecord {
     hp: system.attributes.hp.max,
     hpFormula: system.attributes.hp.formula,
     cr: system.details.cr,
-    size: SIZES[system.traits.size],
     type: system.details.type.value,
     speeds,
     abilities: scores,
