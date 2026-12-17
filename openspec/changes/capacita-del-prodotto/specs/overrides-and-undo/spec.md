@@ -30,7 +30,7 @@ Annullare un'azione registrata, subito o più tardi, anche dopo aver ricaricato,
 
 ### Requirement: Finestra d'annullamento
 
-Annullare o ripristinare SHALL riuscire solo dentro la finestra di ogni personaggio cambiato: nello scontro aperto, quello scontro dall'ingresso del personaggio; fuori, dal più recente tra l'inizio della sessione in corso (`session-log` «Diario per sessione») e l'uscita o la chiusura dell'ultimo scontro. Fuori finestra l'app MUST rifiutare tutto l'annullamento, dire perché e offrire «Correggi». Approvato dal proprietario il 2026-12-17 («Fino a fine scontro»).
+Annullare o ripristinare SHALL riuscire solo dentro la finestra di ogni personaggio cambiato: nello scontro aperto, quello scontro dall'ingresso del personaggio; fuori, dal più recente tra l'inizio della sessione in corso e la fine dell'ultimo scontro. Fuori finestra l'app MUST rifiutare tutto l'annullamento, dire perché e offrire «Correggi». Approvato dal proprietario il 2026-12-17 («Fino a fine scontro»); il limite dell'ultimo scontro è una derivazione del coordinatore, da confermare.
 
 #### Scenario: Annullare dentro uno scontro aperto
 
@@ -62,6 +62,24 @@ Annullare o ripristinare SHALL riuscire solo dentro la finestra di ogni personag
 - **WHEN** il DM prova ad annullare un danno ad area su tre personaggi, e uno dei tre è uscito dallo scontro, poi chiuso, dopo quel danno
 - **THEN** l'app rifiuta l'annullamento per tutti e tre e offre «Correggi» per ciascuno
 
+### Requirement: Confine della sessione
+
+Fuori dagli scontri, la sessione in corso SHALL finire solo dopo 12 ore senza azioni registrate sul personaggio, mai a mezzanotte: una serata che passa la mezzanotte resta una sola sessione per la finestra d'annullamento. Derivazione del coordinatore, da confermare dal proprietario.
+
+#### Scenario: Serata oltre la mezzanotte
+
+- **WHEN** alle 00:30 il giocatore annulla una cura registrata alle 22:00 della stessa serata, fuori dagli scontri
+- **THEN** l'annullamento riesce, perché la sessione non è finita
+
+#### Scenario: Dopo 12 ore senza azioni
+
+- **WHEN** il giorno dopo, più di 12 ore dopo l'ultima azione, il giocatore prova ad annullare una cura della sera prima
+- **THEN** l'app mostra «La sessione è finita: usa Correggi»
+
+### Requirement: Chiudere uno scontro con un tiro in sospeso
+
+Lo scontro SHALL chiudersi solo quando nessun tiro chiesto da un annullamento è in sospeso, così nessun valore resta provvisorio in uno scontro chiuso. Derivazione del coordinatore, da confermare dal proprietario.
+
 #### Scenario: Chiudere uno scontro con un tiro chiesto dal rigioco
 
 - **WHEN** un annullamento nello scontro ha chiesto un nuovo tiro su concentrazione, ancora senza risultato, e il DM prova a chiudere lo scontro
@@ -69,7 +87,7 @@ Annullare o ripristinare SHALL riuscire solo dentro la finestra di ogni personag
 
 ### Requirement: «Correggi»
 
-«Correggi» SHALL registrare nel diario un'azione nuova che cambia un valore del personaggio, con il motivo scritto dal giocatore (per esempio «+5 PF, cura annullata»), senza riscrivere né rigiocare nessuna azione passata: scontri chiusi e sessioni passate restano come sono stati giocati. È diversa dalla correzione a mano di un valore calcolato, che resta finché il giocatore non la toglie. Approvato dal proprietario il 2026-12-17.
+«Correggi» SHALL registrare un'azione nuova che cambia un valore del personaggio, con il motivo scritto (per esempio «+5 PF, cura annullata»), senza riscrivere né rigiocare azioni passate: scontri chiusi e sessioni passate restano come giocati. La usano il giocatore del personaggio e il DM; si annulla come ogni azione, dentro la finestra. Non è la correzione a mano di un valore calcolato, che resta finché non si toglie. Approvato dal proprietario il 2026-12-17.
 
 #### Scenario: Correggere dopo uno scontro chiuso
 

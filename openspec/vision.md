@@ -42,7 +42,7 @@ Ogni schermata è completa e curata sia su telefono sia su computer, con composi
 
 ## Regole fedeli, flessibilità del tavolo
 
-Folio segue le regole 2024 come sono scritte e lascia al tavolo l'ultima parola: ogni valore calcolato si può correggere a mano, nulla è obbligatorio, ogni azione si annulla anche più tardi, e l'homebrew usa gli stessi meccanismi del contenuto ufficiale. Quando la regola limiterebbe una scelta, l'app avvisa e lascia fare («lancia comunque»), e lo scrive nel diario.
+Folio segue le regole 2024 come sono scritte e lascia al tavolo l'ultima parola: ogni valore calcolato si può correggere a mano, nulla è obbligatorio, ogni azione si annulla fino alla fine dello scontro o della sessione e dopo si corregge con «Correggi», e l'homebrew usa gli stessi meccanismi del contenuto ufficiale. Quando la regola limiterebbe una scelta, l'app avvisa e lascia fare («lancia comunque»), e lo scrive nel diario.
 
 ## Homebrew dell'autore, condiviso nei tavoli
 
