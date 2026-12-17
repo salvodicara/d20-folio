@@ -8,7 +8,7 @@ Prima di qualsiasi schermata nuova vedrai un flusso di immagini in stile Figma d
 
 ## Why
 
-I giocatori chiedevano spesso al proprietario dove trovare un valore e da quale regola venisse: è lì che l'app di oggi ha fallito. La visione ora si apre con lo scopo (`openspec/vision.md`, «Scopo»). Le spiegazioni con la regola ufficiale esistono già in `rule-explanations`; mancano le regole per **trovare** le cose nel contesto, il pannello del proprietario e le email.
+I giocatori chiedevano spesso al proprietario dove trovare un valore e da quale regola venisse: è lì che l'app di oggi ha fallito. Le spiegazioni con la regola ufficiale esistono già in `rule-explanations`; mancano le regole per **trovare** le cose nel contesto, il pannello del proprietario e le email.
 
 ## What Changes
 
