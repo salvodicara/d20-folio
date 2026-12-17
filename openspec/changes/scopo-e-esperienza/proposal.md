@@ -13,7 +13,7 @@ I giocatori chiedevano spesso al proprietario dove trovare un valore e da quale 
 ## What Changes
 
 - **`findable-values`**: il valore che il DM chiede si trova in al massimo 2 tocchi dalla scheda; una ricerca dalla scheda porta al valore del personaggio; ogni valore dice anche quando si usa; gli incantesimi già lanciati e gli slot rimasti si vedono senza tocchi; toccare il nome di una cosa ne mostra il testo breve sul posto.
-- **`owner-dashboard`**: statistiche d'uso in parole semplici, solo conteggi aggregati, nessuno strumento di tracciamento di terzi.
+- **`owner-dashboard`**: statistiche d'uso in parole semplici, solo conteggi aggregati, più Google Analytics 4 gratuito solo dopo consenso (banner discreto, scelta salvata nell'account).
 - **`owner-emails`**: ogni email che l'app manda è leggibile, con il marchio, in italiano o in inglese, con un riassunto in cima e un modo per non riceverla più.
 - **Compiti**: una ricerca su come altri prodotti rendono i valori trovabili, criteri misurabili per chi gioca la prima volta, il flusso di schermate da approvare.
 

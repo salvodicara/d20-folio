@@ -10,3 +10,9 @@ Tre domande, ognuna con la scelta consigliata. Basta rispondere con il numero e 
 
 3. **Il DM vede le statistiche della sua campagna, o il pannello è solo tuo?**
    Per esempio: «In questa campagna 5 giocatori su 5 hanno aperto la scheda in sessione». Consiglio: **solo tuo, per ora**; le statistiche per il DM si decidono quando arrivano gli strumenti del DM.
+
+## Risposte del proprietario (2026-12-17)
+
+1. **Google Analytics sì**, se gratuito (GA4 via Firebase lo è), con un banner dei cookie non invasivo che chi ha un account non rivede di continuo. Deciso: GA4 solo dopo consenso, scelta salvata nell'account, cifre principali del pannello dai conteggi dell'app (esatti anche con i blocchi pubblicità).
+2. **Email solo al proprietario**, per ora.
+3. **Statistiche per il DM: non ancora.**

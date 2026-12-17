@@ -23,14 +23,24 @@ Le statistiche SHALL essere solo conteggi aggregati (per esempio persone attive,
 - **WHEN** il proprietario tocca la cifra «12 personaggi creati questo mese»
 - **THEN** vede come si divide nel tempo, ma non i nomi delle persone né dei personaggi
 
-### Requirement: Nessuno strumento di tracciamento di terzi
+### Requirement: Google Analytics solo con consenso
 
-L'app MUST NOT caricare strumenti di analisi o tracciamento di terzi né mandare dati d'uso fuori dai servizi che già la ospitano, finché il proprietario non lo decide con una modifica approvata.
+L'app SHALL usare Google Analytics 4 (gratuito, tramite Firebase) solo dopo il consenso della persona, chiesto con un banner discreto in basso che non copre la scheda; senza consenso MUST NOT caricarlo. Per chi ha un account la scelta SHALL restare salvata nell'account e il banner MUST NOT ricomparire su altri dispositivi. Le cifre principali del pannello SHALL venire dai conteggi dell'app, esatti anche quando un blocco pubblicità ferma Google Analytics.
 
-#### Scenario: Un giocatore apre l'app
+#### Scenario: Primo accesso
 
-- **WHEN** un giocatore apre la scheda
-- **THEN** l'app non contatta nessun servizio di analisi di terzi, e le statistiche si ricavano solo dai dati che l'app già tiene
+- **WHEN** un giocatore apre l'app per la prima volta
+- **THEN** vede in basso «Statistiche anonime per migliorare l'app? Accetta / No grazie», può usare la scheda senza rispondere, e Google Analytics parte solo se tocca «Accetta»
+
+#### Scenario: Altro dispositivo
+
+- **WHEN** lo stesso giocatore, che aveva già risposto, entra con il suo account dal tablet
+- **THEN** il banner non compare e vale la scelta salvata
+
+#### Scenario: Cambiare idea
+
+- **WHEN** il giocatore apre le impostazioni
+- **THEN** trova «Statistiche anonime» e può accenderle o spegnerle con un tocco
 
 ### Requirement: A prova di errore e solo per il proprietario
 
