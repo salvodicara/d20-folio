@@ -16,7 +16,7 @@ La scheda SHALL scrivere nel diario lanci e usi, condizioni prese o perse, conce
 
 ### Requirement: Annullare dal diario
 
-Qualsiasi riga del diario, non solo l'ultima, SHALL potersi annullare subito o più tardi, con il comportamento stabilito da `overrides-and-undo`: la riga resta leggibile e barrata, il suo effetto sparisce dalla scheda e una riga barrata si può ripristinare, rimettendo l'effetto.
+Qualsiasi riga del diario, non solo l'ultima, SHALL potersi annullare subito o più tardi, dentro la finestra d'annullamento e con il comportamento stabilito da `overrides-and-undo`: la riga resta leggibile e barrata, il suo effetto sparisce dalla scheda e una riga barrata si può ripristinare, rimettendo l'effetto.
 
 #### Scenario: Lancio annullato
 

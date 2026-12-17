@@ -11,11 +11,11 @@ Ogni valore calcolato SHALL potersi correggere a mano; la correzione resta finch
 
 ### Requirement: Annullare come se non fosse mai successo
 
-Annullare un'azione registrata, subito o più tardi, anche dopo aver ricaricato o in un'altra sessione, SHALL toglierla dal calcolo e rigiocare in ordine le azioni registrate dopo: la scheda diventa quella che sarebbe stata senza quell'azione. La riga resta nel diario, barrata, e si può ripristinare: ripristinarla la rimette nel calcolo e rigioca di nuovo le azioni dopo. Questa è l'unica regola per annullare; le altre capacità aggiungono solo i loro scenari.
+Annullare un'azione registrata, subito o più tardi, anche dopo aver ricaricato, SHALL toglierla dal calcolo e rigiocare in ordine le azioni registrate dopo: la scheda diventa quella che sarebbe stata senza quell'azione. La riga resta nel diario, barrata, e si può ripristinare, rigiocando di nuovo le azioni dopo. Valgono i limiti dei requisiti sotto: la finestra d'annullamento e le riduzioni già registrate. Questa è l'unica regola per annullare; le altre capacità aggiungono solo i loro scenari.
 
-#### Scenario: Annullare il giorno dopo
+#### Scenario: Annullare più tardi nella stessa sessione
 
-- **WHEN** il giocatore annulla una cura registrata nella sessione precedente
+- **WHEN** fuori dagli scontri il giocatore annulla una cura registrata un'ora prima, nella stessa sessione
 - **THEN** i PF tornano come se la cura non fosse avvenuta e la riga resta barrata
 
 #### Scenario: Cura fermata dal massimo
@@ -27,6 +27,77 @@ Annullare un'azione registrata, subito o più tardi, anche dopo aver ricaricato 
 
 - **WHEN** il giocatore annulla un danno subito prima di un riposo lungo
 - **THEN** dopo il riposo i PF restano al massimo, perché il riposo rigiocato li riporta al massimo comunque
+
+### Requirement: Finestra d'annullamento
+
+Annullare o ripristinare SHALL riuscire solo dentro la finestra di ogni personaggio cambiato: nello scontro aperto, quello scontro dall'ingresso del personaggio; fuori, dal più recente tra l'inizio della sessione in corso e la fine dell'ultimo scontro. Fuori finestra l'app MUST rifiutare tutto l'annullamento, dire perché e offrire «Correggi». Approvato dal proprietario il 2026-12-17 («Fino a fine scontro»); il limite dell'ultimo scontro è una derivazione del coordinatore, da confermare.
+
+#### Scenario: Annullare dentro uno scontro aperto
+
+- **WHEN** durante uno scontro ancora aperto il DM annulla un danno da 8 inflitto al personaggio tre turni prima, dopo il quale il personaggio aveva ricevuto 5 di cura
+- **THEN** l'app rigioca lo scontro da quel danno: la cura e i turni dopo si ricalcolano, e la riga del danno resta barrata
+
+#### Scenario: Scontro chiuso: «Correggi» al posto di «Annulla»
+
+- **WHEN** dopo la chiusura dello scontro il giocatore prova ad annullare una cura ricevuta durante lo scontro
+- **THEN** l'app non annulla, mostra «Lo scontro è chiuso: usa Correggi» e, con «Correggi», il giocatore registra «−5 PF, cura annullata»: i PF scendono di 5, lo scontro chiuso resta com'era e il diario mostra la correzione come azione nuova
+
+#### Scenario: Cura prima di uno scontro poi chiuso
+
+- **WHEN** il personaggio riceve una cura fuori dagli scontri, poi gioca uno scontro che si chiude, e nella stessa sessione il giocatore prova ad annullare quella cura
+- **THEN** l'app rifiuta, perché l'annullamento cambierebbe lo scontro chiuso, e offre «Correggi»
+
+#### Scenario: Fuori dagli scontri, nella sessione in corso
+
+- **WHEN** fuori dagli scontri il giocatore annulla un incantesimo lanciato all'inizio della sessione in corso, senza scontri giocati dopo
+- **THEN** l'annullamento riesce: lo slot torna e le azioni dopo si rigiocano
+
+#### Scenario: Sessione finita
+
+- **WHEN** nella sessione della settimana dopo il giocatore prova ad annullare una cura della sessione precedente
+- **THEN** l'app non annulla, mostra «La sessione è finita: usa Correggi» e offre «Correggi»; la riga della sessione precedente resta com'era
+
+#### Scenario: Azione su più personaggi con uno fuori finestra
+
+- **WHEN** il DM prova ad annullare un danno ad area su tre personaggi, e uno dei tre è uscito dallo scontro, poi chiuso, dopo quel danno
+- **THEN** l'app rifiuta l'annullamento per tutti e tre e offre «Correggi» per ciascuno
+
+### Requirement: Confine della sessione
+
+Fuori dagli scontri, la sessione in corso SHALL finire solo dopo 12 ore senza azioni registrate sul personaggio, mai a mezzanotte: una serata che passa la mezzanotte resta una sola sessione per la finestra d'annullamento. Derivazione del coordinatore, da confermare dal proprietario.
+
+#### Scenario: Serata oltre la mezzanotte
+
+- **WHEN** alle 00:30 il giocatore annulla una cura registrata alle 22:00 della stessa serata, fuori dagli scontri
+- **THEN** l'annullamento riesce, perché la sessione non è finita
+
+#### Scenario: Dopo 12 ore senza azioni
+
+- **WHEN** il giorno dopo, più di 12 ore dopo l'ultima azione, il giocatore prova ad annullare una cura della sera prima
+- **THEN** l'app mostra «La sessione è finita: usa Correggi»
+
+### Requirement: Chiudere uno scontro con un tiro in sospeso
+
+Lo scontro SHALL chiudersi solo quando nessun tiro chiesto da un annullamento è in sospeso e nessuna azione è a metà (in attesa di un tiro o di una scelta), così nessun valore resta provvisorio. Il DM può annullare l'azione a metà di chiunque; l'app MUST dire «azione annullata» solo quando l'annullamento è salvato, e mostrare un errore se è rifiutato. Derivazione del coordinatore, da confermare dal proprietario.
+
+#### Scenario: Chiudere uno scontro con un tiro chiesto dal rigioco
+
+- **WHEN** un annullamento nello scontro ha chiesto un nuovo tiro su concentrazione, ancora senza risultato, e il DM prova a chiudere lo scontro
+- **THEN** l'app non chiude e mostra il tiro in sospeso da risolvere prima della chiusura
+
+#### Scenario: Chiudere uno scontro con un'azione a metà
+
+- **WHEN** il mago ha lanciato Palla di fuoco, ha già colpito il primo goblin e aspetta il tiro dei danni per il secondo, e il DM prova a chiudere lo scontro
+- **THEN** l'app non chiude e mostra l'azione del mago con «Completa o annulla prima di chiudere»; se il DM la annulla, il danno al primo goblin sparisce, lo slot del mago torna libero, l'app dice «azione annullata» e lo scontro si chiude
+
+### Requirement: «Correggi»
+
+«Correggi» SHALL registrare un'azione nuova che cambia un valore del personaggio, con il motivo scritto (per esempio «+5 PF, cura annullata»), senza riscrivere né rigiocare azioni passate: scontri chiusi e sessioni passate restano come giocati. La usano il giocatore del personaggio e il DM; si annulla come ogni azione, dentro la finestra. Non è la correzione a mano di un valore calcolato, che resta finché non si toglie. Approvato dal proprietario il 2026-12-17.
+
+#### Scenario: Correggere dopo uno scontro chiuso
+
+- **WHEN** dopo la chiusura di uno scontro il giocatore usa «Correggi» per togliere 5 PF di una cura data per errore nello scontro
+- **THEN** i PF scendono di 5, il diario mostra «−5 PF, cura annullata» come azione nuova e lo scontro chiuso mostra ancora i valori di allora
 
 ### Requirement: Ciò che cambia rigiocando
 
@@ -51,6 +122,15 @@ Quando rigiocare le azioni dopo quella annullata cambia l'esito di una di esse, 
 
 - **WHEN** alla richiesta di pagamento il giocatore sceglie di togliere il lancio
 - **THEN** il lancio e i suoi effetti spariscono dalla storia, gli eventi successivi si rigiocano senza di essi e il diario lo registra
+
+### Requirement: Riduzioni registrate dopo un annullamento
+
+Un annullamento o un ripristino MUST NOT cambiare da solo una riduzione o un tiro registrati dopo. Quando cambia di una creatura qualcosa oltre ai PF e ai PF temporanei (effetto, condizione, modificatore, resistenza, concentrazione), ogni azione dopo che la tocca SHALL restare com'era, segnata «da rivedere», e il DM o l'autore la sistemano con «Correggi»; il segno torna se un annullamento dopo cambia di nuovo la creatura o se la correzione si annulla. Da confermare dal proprietario.
+
+#### Scenario: Resistenza annullata: il danno dopo è da rivedere
+
+- **WHEN** nello scontro aperto il DM annulla l'incantesimo che dava Resistenza al fuoco al personaggio, che dopo aveva preso 8 danni da fuoco, dimezzati da 16
+- **THEN** il danno resta di 8, segnato «da rivedere» con «La Resistenza al fuoco usata qui è stata annullata: il danno registrato era dimezzato»; il DM o l'autore lo sistemano con «Correggi» e il segno sparisce
 
 ### Requirement: Richieste nate dall'azione annullata
 
