@@ -30,9 +30,11 @@ one at a time onto `main`, never a base to resume. Its docs describe that branch
   the title and body pass the private-text scan first, because GitHub keeps every revision of a PR's
   text. Describe private-pack content generically in public text (code, comments, changesets, PRs).
 - **Spec-driven (owner, 2026-12-11).** `openspec/specs/` is the single source of truth for what the
-  app does, written in Italian for the owner. Every behaviour change starts as an OpenSpec change
-  (`openspec-propose`): proposal, spec deltas, tasks. No code until the owner approves the proposal;
-  archive the change when it merges. This replaces the `to-spec`/`to-tickets` steps.
+  app does, in Italian. Every change starts as an OpenSpec change (`openspec-propose`) whose proposal
+  opens with a short plain-Italian summary. The owner approves changes to what the player sees, cost,
+  privacy or anything irreversible; the coordinator approves the rest. No code outside an agreed
+  change. A bug fix that restores specified behaviour is a small change with tasks and no delta
+  (`skip_specs`). The change is archived in the same landing as its code.
 - Behaviour changes are test-first (`tdd`); bugs go through `diagnosing-bugs`. A test takes its
   cases from the thing it checks and is proven by breaking the code on purpose.
 - UI is verified in a real browser (`playwright-cli`), with before/after screenshots shown in chat.

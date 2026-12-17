@@ -117,7 +117,7 @@ Tutto ciò che i personaggi di una campagna fanno nell'app SHALL finire in ordin
 
 ### Requirement: Bello, coinvolgente, coerente
 
-Folio SHALL sembrare un client di gioco moderno, curato, rapido e divertente, con un solo sistema visivo. Stile: i client di MTG Arena e League of Legends; D&D Beyond vale per le funzioni, non per l'aspetto; Roll20 e Foundry sono da evitare. Ogni schermata copia uno schema già provato. Illustrazioni generate in un solo stile, icone da una libreria professionale.
+Folio SHALL sembrare un client di gioco moderno, curato, rapido e divertente, con un solo sistema visivo. Tema scuro. Lo stile si decide nella fase stile, da prototipi animati ispirati ai client di MTG Arena e League of Legends; D&D Beyond vale per le funzioni, non per l'aspetto; Roll20 e Foundry sono da evitare. Ogni schermata copia uno schema già provato. Illustrazioni generate in un solo stile, icone da una libreria professionale.
 
 #### Scenario: Prova a prima vista
 
@@ -171,7 +171,7 @@ Folio SHALL avere la qualità di un prodotto pubblico, chiaro anche a chi non co
 
 ### Requirement: Guadagnare un giorno, entro i limiti di licenza
 
-Folio SHALL costare il meno possibile oggi (piano gratuito dei servizi, nessuna spesa senza il sì del proprietario) e SHALL poter diventare un prodotto che guadagna. Il modello (abbonamento, acquisto, chi paga) si decide dopo la prossima campagna (proprietario, 2026-12-11). Si può vendere solo ciò che è SRD o originale; il pacchetto privato MUST NOT stare mai dietro un pagamento né essere distribuito, e la sua consegna protetta SHALL essere accesa prima di qualsiasi apertura.
+Folio SHALL costare il meno possibile oggi (piano gratuito dei servizi, nessuna spesa senza il sì del proprietario) e SHALL poter diventare un prodotto che guadagna. Il modello di guadagno si decide dopo la prossima campagna (proprietario, 2026-12-11). Si può vendere solo ciò che è SRD o originale; il pacchetto privato MUST NOT stare mai dietro un pagamento né essere distribuito, e la sua consegna protetta SHALL essere accesa prima di qualsiasi apertura, senza cambiare nulla per i gruppi.
 
 #### Scenario: Offerta pubblica
 
