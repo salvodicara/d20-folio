@@ -2015,14 +2015,6 @@ const GRANT_SCHEMA_DEFINITION = discriminatedUnionSchema("type", {
       spellId: stringSchema,
     }
   ),
-  "weapon-attack-cantrip": objectSchema({
-    damageTypeChoice: DAMAGE_TYPE_SCHEMA,
-    extraDamageByLevel: recordSchema("number", stringSchema),
-    extraDamageType: DAMAGE_TYPE_SCHEMA,
-    spellId: stringSchema,
-    type: literalSchema("weapon-attack-cantrip"),
-    useSpellcastingAbility: booleanSchema,
-  }),
   /**
    * Attacker-side: damage of these types from the source ignores the target's
    * Resistance (immunity still applies). Elemental Adept: spells you cast.

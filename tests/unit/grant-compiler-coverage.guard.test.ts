@@ -167,7 +167,6 @@ const NOT_COMPILED_YET = {
     "rule",
     "context: read from the lifecycle sources, not the aggregate; moves with the M2/M3 Status work",
   ],
-  "weapon-attack-cantrip": ["activity", "a cantrip that makes a weapon attack"],
   "weapon-binding": [
     "rule",
     "context: the picked weapon and the cast level of its lit state",
@@ -207,7 +206,6 @@ const ACTIVITY_KINDS: readonly GrantKind[] = [
   "replace-attack-with-cast",
   "temp-hp",
   "trigger",
-  "weapon-attack-cantrip",
   "weapon-bonus-attack",
 ];
 

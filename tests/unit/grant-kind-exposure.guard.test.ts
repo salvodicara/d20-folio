@@ -405,10 +405,6 @@ const EXPOSURE: Record<string, Exposure> = {
   "form-attack": { via: "formAttacks", consumer: "src/lib/smart-tracker.ts" },
   "pact-weapon": { via: "pactWeapons", consumer: "src/lib/smart-tracker.ts" },
   "pact-weapon-rider": { via: "pactWeaponRiders", consumer: "src/lib/smart-tracker.ts" },
-  "weapon-attack-cantrip": {
-    plumbing:
-      "dormant duplicate seam: no data emitter — the live True-Strike path is SrdSpellData.weaponAttackCantrip, consumed by resolveWeaponAttackCantrip in smart-tracker",
-  },
   "item-bound-bonus": {
     via: "enchantOptions",
     consumer: "src/features/character/center/tabs/inventory/WeaponCard.tsx",

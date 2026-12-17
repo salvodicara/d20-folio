@@ -1935,17 +1935,6 @@ export interface AggregatedGrants {
    * `cantripEffectRiders`, for the range clause rather than forced movement.
    */
   cantripRangeBonuses: ReadonlyArray<CantripRangeBonusEntry>;
-  /**
-   * Feature-GRANTED weapon-attack cantrips (`weapon-attack-cantrip`) — known
-   * cantrips (True Strike) whose effect is a spellcasting-ability weapon attack
-   * with a Radiant/weapon damage-type choice + level-scaled extra Radiant.
-   * Deduped by `spellId` (first source wins). The smart-tracker action-summary
-   * consumer reads these (and the `weaponAttackCantrip` field on the SRD spell
-   * data of cantrips the character knows normally) so the combat card surfaces
-   * the spellcasting-ability attack bonus, the damage-type options, and the
-   * scaled extra damage instead of a stale melee spell attack.
-   */
-  weaponAttackCantrips: ReadonlyArray<WeaponAttackCantripEntry>;
 
   // Proficiencies / expertise / languages / tools
   saveProficiencies: ReadonlySet<AbilityCode>;
@@ -2227,22 +2216,6 @@ export interface AggregatedGrants {
   pendingChoices: ReadonlyArray<PendingChoice>;
 }
 
-/**
- * An aggregated `weapon-attack-cantrip` grant — a feature-granted known cantrip
- * (True Strike) that resolves to a spellcasting-ability weapon attack with a
- * Radiant/weapon damage-type choice + level-scaled extra Radiant. The consumer
- * (`resolveWeaponAttackCantrip`) reads the same shape whether it comes from this
- * aggregate or from the SRD spell's `weaponAttackCantrip` field.
- */
-export interface WeaponAttackCantripEntry {
-  sourceId: string;
-  spellId: string;
-  useSpellcastingAbility: boolean;
-  damageTypeChoice: DamageType;
-  extraDamageByLevel: Readonly<Record<number, string>>;
-  extraDamageType: DamageType;
-}
-
 /** Identity / empty aggregate — useful for the no-grants base case. */
 export function emptyAggregate(): AggregatedGrants {
   return {
@@ -2339,7 +2312,6 @@ export function emptyAggregate(): AggregatedGrants {
     cantripDamageBonuses: [],
     cantripEffectRiders: [],
     cantripRangeBonuses: [],
-    weaponAttackCantrips: [],
     saveProficiencies: new Set(),
     skillProficiencies: new Set(),
     expertiseSkills: new Set(),
@@ -2576,7 +2548,6 @@ export function evaluateGrants(
   const extraActions: AggregatedGrants["extraActions"][number][] = [];
   // Save, concentration, initiative and spell DC/attack bonuses fold through `lib/rules`.
   const damageRiders: AggregatedGrants["damageRiders"][number][] = [];
-  const weaponAttackCantrips: WeaponAttackCantripEntry[] = [];
 
   // Proficiencies
   const companionMods: CompanionMod[] = [];
@@ -3050,20 +3021,6 @@ export function evaluateGrants(
       // Migrated to the generic rules grammar (`rules/sheet-number-kinds`).
       case "unarmed-strike-damage-type-option":
         rules.push(...(compileGrant(g) ?? []));
-        break;
-      case "weapon-attack-cantrip":
-        // Dedupe by spellId — the same weapon-attack cantrip granted by two
-        // sources resolves identically; first source wins (keeps attribution).
-        if (!weaponAttackCantrips.some((w) => w.spellId === g.spellId)) {
-          weaponAttackCantrips.push({
-            sourceId,
-            spellId: g.spellId,
-            useSpellcastingAbility: g.useSpellcastingAbility,
-            damageTypeChoice: g.damageTypeChoice,
-            extraDamageByLevel: g.extraDamageByLevel,
-            extraDamageType: g.extraDamageType,
-          });
-        }
         break;
 
       // ── Proficiencies ───────────────────────────────────────────────
@@ -3937,7 +3894,6 @@ export function evaluateGrants(
     cantripDamageBonuses: clauses.cantripDamageBonuses,
     cantripEffectRiders: clauses.cantripEffectRiders,
     cantripRangeBonuses: clauses.cantripRangeBonuses,
-    weaponAttackCantrips,
     saveProficiencies: new Set(ruleFlagIds(values, "prof:save:") as AbilityCode[]),
     skillProficiencies: new Set(ruleFlagIds(values, "prof:skill:")),
     expertiseSkills: new Set(ruleFlagIds(values, "prof:expertise:")),

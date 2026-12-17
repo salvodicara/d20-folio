@@ -99,6 +99,38 @@ describe("homebrew feature grants", () => {
     expect(homebrewFeatureGrants(feature)).toEqual([darkvision]);
   });
 
+  it("load a grant of a retired kind like an unknown one: stored, and out of play", () => {
+    // `weapon-attack-cantrip` left the Grant schema (ADR-0010 M2): no data authored it
+    // and nothing read it. A copy of it written by hand must still load.
+    const retired = {
+      type: "weapon-attack-cantrip",
+      spellId: "true-strike",
+      useSpellcastingAbility: true,
+      damageTypeChoice: "radiant",
+      extraDamageByLevel: { 5: "1d6" },
+      extraDamageType: "radiant",
+    } as unknown as Grant;
+    const darkvision: Grant = { type: "darkvision", range: 90 };
+    const feature: CustomFeature = { ...fury, grants: [retired, darkvision] };
+
+    const doc = makeCharacterDoc({ classId: "fighter", level: 1, features: [feature] });
+    const stored = JSON.parse(JSON.stringify(serializeCharacterEnvelope(doc))) as {
+      build: Record<string, unknown>;
+      state: Record<string, unknown>;
+    };
+    const parsed = parseCharacterEnvelope(stored.build, stored.state);
+    if (!parsed.ok) throw new Error(parsed.error);
+    const back = parsed.character.features.find(
+      (f): f is CustomFeature => "custom" in f && f.instanceId === feature.instanceId
+    );
+
+    expect(back?.grants).toEqual([retired, darkvision]);
+    expect(homebrewFeatureGrants(feature)).toEqual([darkvision]);
+    expect(aggregateCharacterGrants(doc.character, doc.session)).not.toHaveProperty(
+      "weaponAttackCantrips"
+    );
+  });
+
   it("leave an older homebrew feature (no grants) out of the grant sources", () => {
     const older: CustomFeature = { ...fury };
     delete older.grants;
