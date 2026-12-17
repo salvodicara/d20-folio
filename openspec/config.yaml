@@ -17,6 +17,16 @@ context: |
   and may stay in English.
   The repository is PUBLIC: never name private-pack content (non-SRD classes,
   subclasses, spells, items, monsters) or real people; describe them generically.
+  Purpose (owner, 2026-12-17): a newcomer-first table companion. Everything
+  is findable in context (no player ever asks "where do I find this?"),
+  explained on request with the official rule (never "why is this value
+  here?"), automated with the calculation shown, and overridable by the DM.
+  Few things on screen, the rest on tap; idiot-proof, never lost. UI is
+  redesigned as Figma-style screen and transition flows the owner approves
+  before any build. Clean rebuild: keep what can be saved, simplify; opening to
+  more users needs no rewrite up to the verified load (20 groups, ten times
+  today's, under 1 USD a month per the cost model in architettura-dell-app);
+  any higher load needs a new measurement before opening.
   Guiding rule (owner, 2026-12-11): follow the rules, with flexibility for the
   table; automate as much as possible; whatever the app does on its own it
   explains, in the fewest and clearest words, with full transparency. Players
