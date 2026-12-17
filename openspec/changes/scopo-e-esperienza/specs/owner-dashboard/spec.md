@@ -180,16 +180,29 @@ Le cifre principali del pannello SHALL venire dai conteggi dell'app, non da Goog
 - **WHEN** un giocatore attivo ha rifiutato le statistiche o usa un blocco pubblicità
 - **THEN** il pannello lo conta comunque tra le persone attive
 
-### Requirement: A prova di errore e solo per il proprietario
+### Requirement: Solo il proprietario vede il pannello
 
-Solo il proprietario SHALL vedere il pannello. Le statistiche SHALL essere solo da leggere: nessuna cifra o grafico SHALL avere un'azione che cambia dati. Il pannello SHALL essere completo su telefono e su computer.
+Solo il proprietario SHALL vedere il pannello e le sue statistiche.
 
 #### Scenario: Un giocatore prova ad aprire il pannello
 
 - **WHEN** un giocatore senza il ruolo di proprietario apre l'indirizzo del pannello
 - **THEN** non vede nessuna statistica
 
+### Requirement: Statistiche solo da leggere
+
+Nessuna cifra o grafico del pannello SHALL avere un'azione che cambia dati.
+
 #### Scenario: Tocco per sbaglio
 
 - **WHEN** il proprietario tocca per sbaglio un grafico sul telefono
 - **THEN** al massimo si apre il dettaglio di quella cifra; nessun dato cambia
+
+### Requirement: Pannello completo su telefono e computer
+
+Il pannello SHALL mostrare le stesse cifre e offrire le stesse funzioni su telefono e su computer.
+
+#### Scenario: Stesse cifre sui due dispositivi
+
+- **WHEN** il proprietario apre il pannello prima sul telefono e poi sul computer, nello stesso minuto
+- **THEN** vede le stesse cifre e può aprire gli stessi dettagli, impaginati per ciascuno schermo
