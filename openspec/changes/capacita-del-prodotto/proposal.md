@@ -6,6 +6,8 @@ Ordine se il tempo non basta: prima la scheda del giocatore, poi lo scontro cond
 
 **Stato:** da approvare dal proprietario (cambia ciò che il giocatore vede). Le regole su annullare, eccezioni del tavolo e gioco condiviso sono decisioni del coordinatore del 2026-12-17, dalla regola guida.
 
+**Approvato dal proprietario (2026-12-17):** `accounts-and-sync` «Scontri giocati dopo una rimozione», con la risposta «Sì, solo gli scontri»: dopo che il DM toglie un giocatore, i compagni vedono ancora i risultati dei suoi personaggi negli scontri già giocati, ma non la loro scheda né la loro storia.
+
 ## Why
 
 La visione (`openspec/vision.md`) chiede giocatore, tavolo e DM per la prossima campagna, ma 16 capacità non hanno nessuna specifica. La lamentela principale del gruppo, «non si capisce da dove vengono i valori», diventa una capacità a sé.
