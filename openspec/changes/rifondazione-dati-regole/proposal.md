@@ -1,14 +1,14 @@
 ## In breve (per il proprietario)
 
-Riscriviamo tutte le regole di D&D in un unico formato pulito, preso da Foundry, invece dei 5-6 formati di oggi.
-Ogni regola porta la sua fonte ufficiale e un testo breve, così l'app spiega ogni numero; l'autorità è il testo ufficiale SRD 5.2.1.
+Riscriviamo tutte le regole di D&D in un unico formato preso da Foundry invece dei 5-6 formati di oggi.
+Ogni regola porta la sua fonte ufficiale e un testo breve; l'autorità è il testo SRD 5.2.1.
 Nessun personaggio salvato si perde; ogni tipo di dato rifatto va in produzione appena verificato.
 
 **Stato:** approvata dal proprietario il 2026-12-17 («copia da formati già esistenti… e fai anche di meglio»). Due fasi: subito il contratto, provato sui casi difficili; il catalogo si converte solo dopo la revisione del contratto (coordinatore e GPT).
 
 ## Why
 
-Il controllo del 2026-12-17 (`research/audit.md`): dati quasi tutti giusti, ma in 5-6 «dialetti»: 161 tipi di regola, fatti duplicati, circa 90 incantesimi solo testo, nessun confronto con il manuale né fonte per spiegare un numero.
+Il controllo del 2026-12-17 (`research/audit.md`): dati quasi tutti giusti, ma in 5-6 «dialetti», con fatti duplicati, circa 90 incantesimi solo testo e nessuna fonte per spiegare un numero.
 
 ## What Changes
 
@@ -32,6 +32,6 @@ Nessuna.
 
 ## Impact
 
-Il giocatore vede le stesse schede, con alcuni numeri corretti (Guarigione con slot di 7° cura 80, non 70) e l'etichetta «Legacy». Codice: `src/lib`, `src/data`, il pacchetto privato. Dati salvati: solo le regole homebrew dei personaggi (`live-data-migration`).
+Stesse schede, con numeri corretti (Guarigione con slot di 7° cura 80, non 70) e l'etichetta «Legacy». Codice: `src/lib`, `src/data`, il pacchetto privato. Dati salvati: le regole homebrew dei personaggi (`live-data-migration`) e dati nuovi (eventi, tracce, attività in attesa, ordine del server), salvati o rilasciati solo dopo il tuo sì sulla stima di spazio e costo (compito 0.2).
 
 Fuori ambito: la nuova interfaccia e lo stile; le regole nuove della scheda (`sessione-prossima-campagna`); la spiegazione mostrata al giocatore (`capacita-del-prodotto`).

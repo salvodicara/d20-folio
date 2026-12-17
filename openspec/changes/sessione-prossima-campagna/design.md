@@ -33,7 +33,7 @@ Ogni limite di gioco è un avviso con «… comunque», scritto nel diario come 
 
 ### 4. Prerequisiti e approvazioni
 
-Ogni gruppo di compiti nomina il passo di `rifondazione-dati-regole` e la modifica di capacità che lo precedono (`tasks.md`). La stima dei costi (compito 0.1) precede ogni compito che cambia i dati salvati, perché il diario per eventi li cambia tutti.
+Ogni gruppo di compiti nomina il passo di `rifondazione-dati-regole` e la modifica di capacità che lo precedono (`tasks.md`). La stima dei costi è una sola, quella di `rifondazione-dati-regole` (compito 0.2, richiamato dal nostro 0.1): precede ogni compito che cambia i dati salvati, perché il diario per eventi li cambia tutti.
 
 ### 5. Revisione della base: ogni requisito e nota
 

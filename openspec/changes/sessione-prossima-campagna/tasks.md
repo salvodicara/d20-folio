@@ -4,7 +4,7 @@ Ogni compito è test-first: il test porta l'identificatore qualificato dello sce
 
 ## 0. Prima di costruire
 
-- [ ] 0.1 Stima di dimensione e costo del diario per eventi tenuto per sempre, delle righe barrate e dei tiri ripetuti in attesa, sul piano gratuito, con i numeri di una campagna di 30 sessioni. Approva: il proprietario, prima di qualsiasi compito che cambia i dati salvati (gruppi 4–8). Test: la stima è scritta in `design.md`.
+- [ ] 0.1 La stima di spazio e costo è quella di `rifondazione-dati-regole` 0.2 (un solo cancello): copre il diario per eventi tenuto per sempre, le righe barrate e i tiri ripetuti in attesa, con una campagna di 30 sessioni sul piano gratuito. Approva: il proprietario, una volta sola, prima di qualsiasi compito che cambia i dati salvati (gruppi 4–8). Test: rifo 0.2 è chiuso con il sì del proprietario.
 - [ ] 0.2 I controlli di `cancelli-spec` sono attivi. Approva: il coordinatore. Test: quelli di `cancelli-spec`.
 
 ## 1. Dadi al tavolo (`dice-entry`)

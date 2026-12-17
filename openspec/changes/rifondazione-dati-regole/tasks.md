@@ -5,6 +5,7 @@ Ogni compito nomina il test che lo prova. Ogni gruppo dal 6 in poi si chiude con
 ## 0. Prima di qualsiasi codice
 
 - [ ] 0.1 I controlli di `cancelli-spec` sono attivi in CI e nel controllo dei commit. Test: quelli di `cancelli-spec`.
+- [ ] 0.2 Stima di spazio e costo sul piano gratuito dei dati nuovi: eventi del diario tenuti per sempre, tracce degli eventi, attività in attesa, ordine del server, righe barrate e tiri ripetuti in attesa di `sessione-prossima-campagna`, con i numeri di una campagna di 30 sessioni. È l'unica stima: `sessione-prossima-campagna` 0.1 rimanda qui. Approva: il proprietario, prima che il sistema degli eventi si colleghi al database vero o vada in produzione (4.2, 4.4, 4.5, 4.6 nella parte sul database vero). Il lavoro sintetico (fase A, personaggi di prova, test) non la aspetta. Test: la stima è scritta in `design.md` con il sì del proprietario.
 
 ## 1. Misurare prima di toccare
 
@@ -24,7 +25,7 @@ Ogni compito nomina il test che lo prova. Ogni gruppo dal 6 in poi si chiude con
 
 ## 4. Fetta verticale: il primo passo di costruzione
 
-Costruisce solo lo schema, la grammatica e l'esecutore che servono a questa fetta; il resto arriva nel gruppo 5.
+Costruisce solo lo schema, la grammatica e l'esecutore che servono a questa fetta; il resto arriva nel gruppo 5. Prima di collegare gli eventi al database vero o di rilasciarli serve lo 0.2; il lavoro su personaggi di prova non lo aspetta.
 
 - [ ] 4.1 Un attacco con arma e un incantesimo con tiro salvezza, su un personaggio di prova, dall'inizio alla fine: attività → risultato scritto dal giocatore → danno tipizzato → resistenze e immunità → PF temporanei e PF → tiro su concentrazione e tiri contro la morte → diario → annullamento con nuova esecuzione. Test: scenari `hit-points` «Danni assorbiti in parte dai temporanei», `death-saves` «Colpo critico a terra», `overrides-and-undo` «Senza la cura il colpo porta a 0».
 - [ ] 4.2 Sicurezza degli eventi (design, punti 4.4 e 4.6). Test: ricaricare durante un'attività in attesa la riprende; un evento consegnato due volte si applica una volta; un ciclo di trigger senza guardia di termine è rifiutato alla validazione con gli ID della catena, una ricorrenza limitata (una volta per turno) è accettata e si ferma; atomicità: un fallimento dopo una pausa salvata aggiunge eventi compensativi solo per gli eventi dell'azione e libera le risorse riservate; un danno di un altro dispositivo arrivato in mezzo resta applicato dopo l'annullamento; ricaricare e poi «Riprova» rifà l'azione da capo con una nuova riserva; una risoluzione che supera il budget di eventi si annulla allo stesso modo; due effetti simultanei il cui ordine cambia l'esito chiedono l'ordine a chi ha il turno; Scudo dopo un colpo si risolve prima del danno; rinominare l'ID di un record non cambia nessun esito.
