@@ -67,7 +67,7 @@ A homebrew feature stores its rules as `Grant[]` inside the character document (
 ### Negative
 
 - Three stored-shape steps, each with a release, a forced reload and an owner-gated live run.
-- The compiler must cover every Grant kind before the old layers can be deleted.
+- (Historical, superseded by ADR-0011: old readers are now removed per data kind, with unconverted stored homebrew kept on the old evaluator; see change `rifondazione-dati-regole`.) The compiler must cover every Grant kind before the old layers can be deleted.
 
 ### Risks
 
