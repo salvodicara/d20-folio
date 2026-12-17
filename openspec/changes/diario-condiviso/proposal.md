@@ -8,6 +8,8 @@ Esempio: hai 18 PF su 20, perdi la rete e segni 8 danni. Intanto il DM ti cura d
 
 Cosa cambia per chi gioca: gli altri vedono un cambio già al suo posto definitivo; se la rete cade mentre il DM passa il turno, l'azione resta «in verifica» finché l'app non sa se è arrivata, così il turno non passa due volte; se il DM ti toglie dalla campagna, vale subito per tutti i tuoi personaggi e i tuoi cambi in coda si salvano.
 
+Annullare vale fino a fine scontro, come hai deciso: dentro lo scontro aperto si annulla tutto e l'app ricalcola; fuori dagli scontri fino a fine sessione; dopo si usa «Correggi», una riga nuova che non cambia la storia.
+
 **Stato:** da approvare dal coordinatore; i comportamenti visibili sono requisiti di `capacita-del-prodotto` (`accounts-and-sync`), da approvare dal proprietario.
 
 ## Why
