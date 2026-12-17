@@ -1,37 +1,39 @@
 ## In breve (per il proprietario)
 
-Fissiamo nelle specifiche il tuo scopo del 17 dicembre: chi non ha mai giocato apre Folio e trova tutto, senza chiedere a nessuno «dove lo trovo?» o «perché vale così?».
-Aggiungiamo quattro capacità: trovare ogni valore in pochi tocchi, il tuo pannello, le email rifatte e lo stile dell'app ovunque (anche le anteprime dei link).
-Prima di qualsiasi schermata nuova vedrai un flusso di immagini in stile Figma da approvare.
+Fissiamo nelle specifiche il tuo scopo del 17 dicembre: chi non ha mai giocato apre Folio e trova tutto, senza chiedere «dove lo trovo?» o «perché vale così?».
+Sei capacità nuove: trovare ogni valore in poche azioni, il primo accesso guidato, l'accessibilità, il tuo pannello, le email e lo stile dell'app ovunque.
+Prima di qualsiasi schermata nuova vedrai un flusso di immagini da approvare.
 
-**Stato:** domande risposte il 17 dicembre (`research/owner-questions.md`); resta il sì finale del proprietario.
+**Stato:** domande risposte il 17 dicembre (`research/owner-questions.md`); resta il sì finale.
 
 ## Why
 
-I giocatori chiedevano spesso al proprietario dove trovare un valore e da quale regola venisse: è lì che l'app di oggi ha fallito. Le spiegazioni con la regola ufficiale esistono già in `rule-explanations`; mancano le regole per **trovare** le cose nel contesto, il pannello del proprietario e le email.
+I giocatori chiedevano spesso dove trovare un valore e da quale regola venisse: lì l'app di oggi ha fallito. Le spiegazioni esistono già in `rule-explanations`; mancano le regole per **trovare** le cose nel contesto, il primo accesso, l'accessibilità, il pannello e le email.
 
 ## What Changes
 
-- **`findable-values`**: il valore che il DM chiede si trova in al massimo 2 tocchi dalla scheda; una ricerca dalla scheda porta al valore del personaggio; ogni valore dice anche quando si usa; gli incantesimi già lanciati e gli slot rimasti si vedono senza tocchi; toccare il nome di una cosa ne mostra il testo breve sul posto.
-- **`brand-touchpoints`**: lo stesso stile dell'app ovunque si veda d20 Folio: email, anteprime dei link condivisi su chat e social, icone, pagine di errore.
-- **`owner-dashboard`**: statistiche d'uso in parole semplici, solo conteggi aggregati, più Google Analytics 4 gratuito solo dopo consenso (banner discreto, scelta salvata nell'account).
-- **`owner-emails`**: ogni email che l'app manda è leggibile, con il marchio, in italiano o in inglese, con un riassunto in cima e un modo per non riceverla più.
-- **Compiti**: ricerca sui prodotti simili, criteri per chi gioca la prima volta, flusso di schermate da approvare.
+- **`findable-values`**: il valore che il DM chiede si legge con al massimo 2 azioni dalla scheda, anche da tastiera; la ricerca unica trova i valori del personaggio; slot e concentrazione si vedono senza azioni, gli incantesimi lanciati con una.
+- **`first-steps`**: primo accesso, personaggio, prima azione; aiuto facoltativo, si riprende da dove si era.
+- **`accessibility`**: WCAG 2.2 AA ovunque, email e pannello compresi.
+- **`brand-touchpoints`**: lo stile dell'app in email, anteprime dei link, icone e pagine di errore.
+- **`owner-dashboard`**: poche cifre definite con precisione, solo aggregate; Google Analytics 4 solo con «Statistiche d'uso facoltative» accettate.
+- **`owner-emails`**: riassunto in cima, nella lingua di chi legge, disiscrizione dai riassunti facoltativi.
+- **Compiti**: solo ricerca e criteri; costruzione e prove nelle modifiche successive.
 
-Esempio: il DM chiede «Che Saggezza (Percezione) hai?». Il giocatore la vede sulla scheda; se tocca «+4» legge «Saggezza +2, competenza +2» e «la usi quando il DM chiede se noti qualcosa».
+Esempio: il DM chiede «Che Saggezza (Percezione) hai?». Il giocatore la vede sulla scheda; se attiva «+4» legge «Saggezza +2, competenza +2» e «la usi quando il DM chiede se noti qualcosa».
 
-Fuori ambito: costruire le schermate, il pannello e le email (modifiche successive); la gestione degli account nel pannello di oggi, che resta com'è; lo stile visivo; email ai giocatori (per ora no).
+Fuori ambito: costruire schermate, pannello ed email; la gestione degli account nel pannello di oggi; lo stile visivo; email ai giocatori.
 
 ## Capabilities
 
 ### New Capabilities
 
-- `findable-values`, `brand-touchpoints`, `owner-dashboard`, `owner-emails`
+- `findable-values`, `first-steps`, `accessibility`, `brand-touchpoints`, `owner-dashboard`, `owner-emails`
 
 ### Modified Capabilities
 
-Nessuna. Le spiegazioni restano in `rule-explanations` (`capacita-del-prodotto`); `design.md` dice cosa si aggiunge e dove.
+Nessuna.
 
 ## Impact
 
-Solo specifiche e visione: nessun codice, nessun dato salvato.
+Solo specifiche e visione: nessun codice, nessun dato salvato. La riga «quando si usa» va direttamente in `rule-explanations` della modifica `capacita-del-prodotto`, non ancora archiviata. Privacy: GA4 manda dati d'uso a Google solo dopo il consenso.
