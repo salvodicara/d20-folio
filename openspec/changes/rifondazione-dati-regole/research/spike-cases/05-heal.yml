@@ -1,0 +1,17 @@
+# Case 5 - Heal (spell 6, 2024)
+# dnd5e ships: `heal` activity, bonus 70, scaling formula 10 per slot level above 6 (correct). Ending Blinded,
+#   Deafened and Poisoned is TEXT ONLY: activities have no status-removal field.
+# Ours: NEW GENERIC PRIMITIVE `removeStatuses` (reused by Lesser/Greater Restoration, Lay On Hands, Wish).
+# Engine needs: @scaling (slot level - 6); status removal on the target; instantaneous.
+id: spell.heal.2024
+type: spell
+source: { book: SRD 5.2.1, rules: "2024", license: CC-BY-4.0 }
+system:
+  { level: 6, school: abj, range: { value: 60, units: ft }, properties: [vocal, somatic] }
+activities:
+  - id: heal
+    type: heal
+    activation: { type: action }
+    target: { affects: { type: creature, count: 1 } }
+    healing: { bonus: "70", types: [healing], scaling: { mode: whole, formula: "10" } } # native, as shipped
+    removeStatuses: [blinded, deafened, poisoned] # NEW

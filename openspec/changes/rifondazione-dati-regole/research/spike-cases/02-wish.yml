@@ -1,0 +1,123 @@
+# Case 2 - Wish (spell, 2024)
+# dnd5e ships: one utility that rolls 2d4[days] and applies "Wish Stress" (Str downgrade to 3; the rolled days are
+#   not bound to the duration). Spell duplication, per-cast necrotic damage, the 33% loss: TEXT ONLY.
+# Ours: NEW GENERIC PRIMITIVES - `cast` with the spell chosen from a filtered pool (dnd5e `cast` takes one uuid),
+#   triggers (`on: applied`, `on: spell.cast`), op `reroll`, op `disable`, op `replace` (feat swap), a rolled
+#   duration that shortens on resting days.
+# SRD 5.2.1 rules this case must keep: stress follows EVERY branch except duplication; the Str 3 weakness lasts 2d4
+#   days and each day spent resting with only light activity cuts the remaining time by 2 days; Spell Immunity
+#   (10 creatures, one spell, 8 hours) and Sudden Learning (an eligible feat, never a prerequisite of another feat
+#   or feature) are deterministic and automated. Only Object Creation and Reshape Reality stay narrative
+#   (dm-adjudication), and so does a "magical effect" that is not a spell record.
+# Engine needs: use-time choice; trigger on every later cast until long rest; rolled-days duration with rest
+#   recovery; percentile roll; feat eligibility check.
+id: spell.wish.2024
+type: spell
+source: { book: SRD 5.2.1, rules: "2024", license: CC-BY-4.0 }
+system: { level: 9, school: con, properties: [vocal], activation: { type: action } }
+activities:
+  - id: duplicate # the only branch without stress
+    type: cast
+    spell:
+      {
+        choose: { pool: spell, filter: { k: level, o: lte, v: 8 } },
+        ignoreRequirements: true,
+      }
+  - id: object-creation
+    type: utility
+    narrative:
+      { reason: dm-adjudication, note: "one non-magic object up to 25,000 GP, 300 ft" }
+    effects: [stress]
+  - id: instant-health
+    type: heal
+    target: { affects: { type: creature, count: 21 } }
+    healing: { formula: "@target.attributes.hp.max" }
+    removeStatuses: { preset: greater-restoration }
+    effects: [stress]
+  - id: resistance
+    type: utility
+    target: { affects: { type: creature, count: 10 } }
+    choose: { key: damageType, pool: damage-types, count: 1 }
+    effects:
+      [
+        stress,
+        {
+          id: wish-resistance,
+          duration: { units: permanent },
+          changes: [{ key: traits.dr.value, type: add, value: "@choice.damageType" }],
+        },
+      ]
+  - id: spell-immunity
+    type: utility
+    target: { affects: { type: creature, count: 10 } }
+    choose: { key: spell, pool: spell, count: 1 }
+    narrative:
+      { reason: dm-adjudication, when: "a magical effect that is not a spell record" }
+    effects:
+      [
+        stress,
+        {
+          id: wish-spell-immunity,
+          duration: { value: 8, units: hour },
+          changes: [{ key: traits.spellImmunity, type: add, value: "@choice.spell" }],
+        },
+      ]
+  - id: sudden-learning
+    type: utility
+    choose:
+      - {
+          key: oldFeat,
+          pool: own-feat,
+          filter: { k: isPrerequisiteOfOwned, o: eq, v: false },
+        }
+      - { key: newFeat, pool: feat, filter: { k: eligibleFor, o: eq, v: "@actor" } }
+    apply: [{ op: replace, from: "@choice.oldFeat", to: "@choice.newFeat" }]
+    effects: [stress]
+  - id: roll-redo
+    type: utility
+    apply:
+      [
+        {
+          op: reroll,
+          scope: last-round,
+          mode: { choose: [normal, advantage, disadvantage] },
+          keep: choose,
+        },
+      ]
+    effects: [stress]
+  - id: reshape-reality
+    type: utility
+    narrative: { reason: dm-adjudication }
+    effects: [stress]
+effects:
+  - id: stress
+    duration: { until: rest.long }
+    triggers:
+      - on: spell.cast
+        damage:
+          { formula: "(@trigger.spell.level)d10", types: [necrotic], unpreventable: true }
+      - on: applied
+        apply:
+          - {
+              op: effect,
+              id: wish-weak,
+              duration:
+                {
+                  formula: 2d4,
+                  units: day,
+                  recovery: { on: day.restedLightActivity, reduceBy: 2 },
+                },
+              changes: [{ key: abilities.str.value, type: override, value: 3 }],
+            }
+          - {
+              op: roll,
+              formula: 1d100,
+              onResult: { k: total, o: lte, v: 33 },
+              then: { op: disable, target: origin.item },
+            }
+# Golden cases (task 5.6), one per branch, from the SRD 5.2.1 text:
+#   duplicate -> the chosen spell resolves; NO stress, a later cast deals no necrotic damage, Str unchanged.
+#   every other branch -> stress: a later 3rd-level cast deals 3d10 necrotic that resistance cannot reduce;
+#     Str is 3; a 2d4 result of 6 with 2 resting days ends after 2 days; the 1d100 roll of 33 disables Wish.
+#   resistance -> permanent, survives a long rest. spell-immunity -> lasts 8 hours. sudden-learning -> a feat
+#     that is a prerequisite of another is not offered; an ineligible new feat is not offered.

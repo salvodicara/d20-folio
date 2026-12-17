@@ -1,0 +1,68 @@
+# Case 4 - Rage (Barbarian 1, 2024)
+# dnd5e ships: uses `@scale.barbarian.rages` ({1:2,3:3,6:4,12:5,17:6}), LR all + SR 1; one effect with DR b/p/s,
+#   Str check/save advantage, concentration limit 0, and damage bonus on key `system.rolls.damage.mwak.bonus` - all
+#   melee weapon attacks, so a Dex finesse attack wrongly gets it. The bonus-action extension, early end, "can't
+#   cast spells" and the heavy-armor gate are TEXT ONLY.
+# Ours: the damage bonus FITS AS-IS with dnd5e's own roll-time rule (`damage:bonus` + condition roll.ability=str,
+#   the pattern Reckless Attack already ships); the heavy-armor gate is the native filter Fast Movement ships.
+#   Renewal/end of the duration = NEW GENERIC PRIMITIVE (`renewOn`/`endsOn`); `spellcasting.blocked` = a new closed key.
+# Engine needs: rounds duration with renewal events and a 10-minute cap; end events; two recovery rules.
+id: feature.barbarian.rage.2024
+type: feat
+source: { book: SRD 5.2.1, rules: "2024", license: CC-BY-4.0 }
+system:
+  uses:
+    max: "@scale.barbarian.rages"
+    recovery:
+      [{ period: lr, type: recoverAll }, { period: sr, type: formula, formula: "1" }]
+activities:
+  - id: enter-rage
+    type: utility
+    activation: { type: bonus }
+    conditions: {
+        o: NOT,
+        v: { k: attributes.ac.equippedArmor.system.type.value, v: heavy },
+      } # native filter
+    consumption: { targets: [{ type: itemUses, value: 1 }] }
+    effects: [rage]
+  - id: extend-rage
+    type: utility
+    activation: { type: bonus }
+    conditions: { k: effects.active, o: has, v: rage }
+effects:
+  - id: rage
+    duration:
+      rounds: 1
+      renewOn: [attack.roll.vsEnemy, save.forced.enemy, activity.extend-rage] # NEW
+      max: { value: 10, units: minute }
+      endsOn: [status.incapacitated, armor.heavy.donned] # NEW
+    changes:
+      - {
+          key: system.traits.dr.value,
+          type: add,
+          value: [bludgeoning, piercing, slashing],
+          phase: initial,
+        }
+      - {
+          key: check,
+          type: dnd5e.advantage,
+          value: 1,
+          conditions: { k: roll.ability, v: str },
+        }
+      - {
+          key: save,
+          type: dnd5e.advantage,
+          value: 1,
+          conditions: { k: roll.ability, v: str },
+        }
+      - {
+          key: system.attributes.concentration.limit,
+          type: override,
+          value: 0,
+          phase: initial,
+        }
+      - { key: spellcasting.blocked, type: override, value: true, phase: initial } # NEW closed key
+      - key: damage
+        type: dnd5e.bonus
+        value: "@scale.barbarian.rage-damage" # {1:2, 9:3, 16:4}
+        conditions: [{ k: roll.ability, v: str }, { k: roll.type, v: attack }]

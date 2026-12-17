@@ -1,7 +1,7 @@
 # ADR-0003: The `mechanics-*` kernel is salvaged, not adopted
 
 **Date**: 2026-09-02
-**Status**: proposed
+**Status**: accepted (confirmed by ADR-0010, 2026-11-25; deletion scheduled as the first step of ADR-0011's rebuild)
 **Deciders**: owner (D3 free review), architecture round
 
 ## Context

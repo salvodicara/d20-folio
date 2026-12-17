@@ -6,13 +6,13 @@ d20 Folio is a digital character sheet and session companion for the owner's two
 who play at the table or on Owlbear. **`main` is the product and is live**: friends play on it
 with real characters. Read before product work:
 
-- [docs/strategy/2026-10-16-product-brief.md](docs/strategy/2026-10-16-product-brief.md) — who
-  Folio is for, the promise, licensing and money (owner, 2026-10-16); the
-  [re-foundation plan](docs/strategy/2026-10-16-refoundation-plan.md) sequences the work.
-- [docs/VISION.md](docs/VISION.md) — the session log, minimal declaration and the interaction
-  decisions.
-- [docs/GOLDEN_RULES.md](docs/GOLDEN_RULES.md) — the owner's taste and the way of working. The
-  newest dated owner line wins.
+- [openspec/vision.md](openspec/vision.md) — where the product goes: who it is for, the promise,
+  dice at the table, every value explained with its official rule, data first, licensing and money.
+- `openspec/specs/` — what the app does today (the classic app, marked as such), and
+  `openspec/changes/` — the agreed changes that take it toward the vision. These are the only
+  truth about behaviour; the older strategy docs (`docs/strategy/`, `docs/VISION.md`,
+  `docs/GOLDEN_RULES.md`) are being retired by the change `ritira-vecchi-documenti` and lose to
+  OpenSpec wherever they disagree.
 
 The `v2` rewrite is archived (tag `archive/2026-10-08-v2`): a quarry for specific parts, recovered
 one at a time onto `main`, never a base to resume. Its docs describe that branch, not this one.
@@ -29,11 +29,19 @@ one at a time onto `main`, never a base to resume. Its docs describe that branch
 - Open and edit PRs with `just pr-create` / `just pr-edit <N>`, never bare `gh pr create` / `gh pr edit`:
   the title and body pass the private-text scan first, because GitHub keeps every revision of a PR's
   text. Describe private-pack content generically in public text (code, comments, changesets, PRs).
+- **Spec-driven (owner, 2026-12-11).** `openspec/specs/` is the single source of truth for what the
+  app does, in Italian. Every change starts as an OpenSpec change (`openspec-propose`) whose proposal
+  opens with a short plain-Italian summary. The owner says yes to changes that alter what the player sees,
+  cost, privacy or anything irreversible, from that summary (with before/after pictures for visual
+  ones); the coordinator approves the rest. No code outside an agreed
+  change. A bug fix that restores specified behaviour is a small change with tasks and no delta
+  (`skip_specs`). The change is archived in the same landing as its code.
 - Behaviour changes are test-first (`tdd`); bugs go through `diagnosing-bugs`. A test takes its
   cases from the thing it checks and is proven by breaking the code on purpose.
 - UI is verified in a real browser (`playwright-cli`), with before/after screenshots shown in chat.
-  Every UI change names the product screen it copies ("Pattern source") next to our build. A visible
-  change with no such precedent reaches `main` only after the owner approves it.
+  Every UI change names the product screen it copies ("Pattern source") next to our build: D&D
+  Beyond for function, the MTG Arena and League of Legends clients for look and feel; Foundry and
+  Roll20 are not visual models (`openspec/vision.md`).
 
 ## Finishing work
 
@@ -46,9 +54,7 @@ list below, a guardrail, access withheld on purpose): leave it alone and say pla
 
 These steps need no approval: retrying a failed command or CI job, rebasing or updating a branch,
 `just merge-pr` on a green PR, fixing red CI on your own PR, closing a superseded PR, local and
-emulator checks, and building a screen or control that follows a proven pattern from D&D Beyond,
-Baldur's Gate 3, Foundry, Roll20 or Solasta (owner, 2026-11-12: build it, then show it; ask first
-only when no precedent exists or two established patterns would change how the player works).
+emulator checks, and implementing the tasks of an approved OpenSpec change.
 
 ## Owner-gated, always
 
@@ -65,4 +71,4 @@ Each of these has a skill holding its steps; follow it.
 The production-code docs describe today's code: `docs/ARCHITECTURE.md` (with the architecture
 diagrams and the 2026-12 audit), `docs/MECHANICS.md` and `DESIGN.md`. When they disagree with the
 documents above, those win and the code doc gets fixed in the same change. `PRODUCT.md` is the design brief the `impeccable`
-skill reads; it follows the product brief.
+skill reads; it follows `openspec/vision.md`.

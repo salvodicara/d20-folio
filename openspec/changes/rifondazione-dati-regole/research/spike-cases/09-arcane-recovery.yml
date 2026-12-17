@@ -1,0 +1,25 @@
+# Case 9 - Arcane Recovery (Wizard 1, 2024)
+# dnd5e ships: a `utility` activity (activation `shortRest`) that only spends the 1/long-rest use. Its own Foundry
+#   note says the player must adjust slots by hand. TEXT ONLY for the slot choice.
+# Ours: NEW GENERIC PRIMITIVE (dnd5e: text only, so a new kind by the task's rule) - a "restore resource within a budget" op with a choice. It is not one-off: the
+#   same shape serves Natural Recovery, Font of Magic (points <-> slots) and Pact/other slot conversions (audit kinds
+#   `resource-conversion`, `spell-slot-tracker-recovery`).
+# Engine needs: rest phase (offered when a short rest finishes); a choice whose cost is a sum constrained by a budget
+#   and a per-item cap; resource restore of spell slots; 1/long-rest use.
+id: feature.wizard.arcane-recovery.2024
+type: feat
+source: { book: SRD 5.2.1, rules: "2024", license: CC-BY-4.0 }
+system:
+  uses: { max: 1, recovery: [{ period: rest.long, type: recoverAll }] }
+activities:
+  - id: recover
+    type: utility
+    activation: { type: trigger, on: rest.short.finished }
+    consumption: [{ type: itemUses, value: 1 }]
+    apply:
+      - op: restore
+        resource: spellSlots
+        choose:
+          budget: "ceil(@classes.wizard.levels / 2)" # sum of slot levels
+          cost: "@slot.level"
+          filter: [{ k: slot.level, o: lte, v: 5 }, { k: slot.expended, o: gt, v: 0 }]

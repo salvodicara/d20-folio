@@ -1,0 +1,83 @@
+# Case 8 - Wild Shape (Druid 2, 2024); Polymorph uses the same primitive with another `keep` list.
+# dnd5e ships: a `transform` activity with CR/movement profiles by level and `preset: wildshape`. The preset (what is
+#   kept/merged, temp HP, minimum AC) is HARD-CODED in module/config.mjs and its formulas name a subclass
+#   (a non-SRD subclass id inside `minimumAC`/`tempFormula`). Known-form choice and replacement are TEXT ONLY ("select in the browser").
+#   The stat swap itself is a large engine routine (Actor5e.transformInto).
+#   By the task's rule (hard-coded preset) this is a new kind in dnd5e.
+# Ours: NEEDS ENGINE CODE, but ONE GENERIC routine: `transform` (stat-block merge) with keep/merge/tempHp moved from
+#   config into data, so no per-feature code. Choosing known forms = native ItemChoice-style advancement + filter.
+# Engine needs: a choice pool of stat blocks (filter CR/fly, count by scale, re-pick on long rest); transform with
+#   keep/merge; temp HP on apply; duration hours = floor(level/2); endsOn; spellcasting blocked; uses + recovery.
+id: feature.druid.wild-shape.2024
+type: feat
+source: { book: SRD 5.2.1, rules: "2024", license: CC-BY-4.0 }
+system:
+  uses:
+    max: "@scale.druid.wild-shape-uses" # {2:2, 6:3, 17:4}
+    recovery:
+      [
+        { period: rest.long, type: recoverAll },
+        { period: rest.short, type: formula, formula: 1 },
+      ]
+advancement:
+  - { type: ScaleValue, identifier: forms, scale: { 2: 4, 4: 6, 8: 8 } }
+  - { type: ScaleValue, identifier: max-cr, scale: { 2: 0.25, 4: 0.5, 8: 1 } }
+  - type: ItemChoice # known forms
+    pool:
+      {
+        kind: statblock,
+        filter:
+          [
+            { k: type, v: beast },
+            { k: cr, o: lte, v: "@scale.druid.max-cr" },
+            {
+              o: NOT,
+              v: { k: speed.fly, o: gt, v: 0 },
+              unless: { k: "@classes.druid.levels", o: gte, v: 8 },
+            },
+          ],
+      }
+    count: "@scale.druid.forms"
+    replace: { period: rest.long, count: 1 }
+activities:
+  - id: shift
+    type: transform
+    activation: { type: bonus }
+    consumption: [{ type: itemUses, value: 1 }]
+    choose: { from: advancement.known-forms }
+    transform:
+      keep:
+        [
+          creatureType,
+          hp,
+          hitDice,
+          abilities.int,
+          abilities.wis,
+          abilities.cha,
+          classFeatures,
+          languages,
+          feats,
+          proficiencies,
+          prof,
+        ]
+      merge: { saves: highest, skills: highest }
+      tempHp: "@classes.druid.levels"
+    duration:
+      {
+        formula: "floor(@classes.druid.levels / 2)",
+        units: hour,
+        endsOn: [self:condition:incapacitated, self:dead, { activity: shift }],
+      }
+    effects: [{ changes: [{ key: spellcasting.blocked, type: override, value: true }] }]
+  - {
+      id: revert,
+      type: utility,
+      activation: { type: bonus },
+      apply: [{ op: end-transform }],
+    }
+# Polymorph (spell 4): same `transform`, target a creature (Wis save), keep: [alignment, personality, creatureType,
+#   hp, hitDice], tempHp: '@form.attributes.hp.max' (the chosen Beast form's HP, not the target's)
+#   pool filter: beast, cr <= (target.cr if the target has a CR, else target.level); concentration 1 hour;
+#   ends when the granted temp HP reach 0.
+#   Goldens: target HP 40 vs Beast HP 30 -> 30 temp HP; a target with both a CR and class levels uses its CR;
+#   losing all the granted temp HP ends the transformation.

@@ -1,0 +1,79 @@
+# Denominator for the verdict: every Grant kind our rules compiler still leaves out (47 today; the audit said 50, from
+# tests/unit/grant-compiler-coverage.guard.test.ts NOT_COMPILED_YET) and every top-level spell field used by <= 2
+# spells (25, counted in src/data/spells + the pack spells), mapped by hand onto the primitive list in ../spike.md.
+# Legend: native = dnd5e shape as shipped; pred = needs the predicate extension; gen = a new generic primitive from
+# the list; ENGINE = needs engine code beyond the primitives.
+grant_kinds:
+  action-outcome-rider: gen trigger + pred
+  at-will-cast-spell: native cast, unlimited uses
+  at-zero-hp-interrupt: gen trigger hp.zero + heal
+  choice-ability-score: native advancement ASI
+  choice-cantrip: native ItemChoice
+  choice-expertise: native Trait
+  choice-feat: native ItemChoice
+  choice-grant-bundle: native ItemChoice
+  choice-language: native Trait
+  choice-resistance: native Trait
+  choice-skill-or-tool-proficiency: native Trait
+  choice-skill-proficiency: native Trait
+  choice-spell: native ItemChoice
+  choice-tool-proficiency: native Trait
+  companion-mod: native effect on summon profile
+  cunning-strike-option: native damage consumption scaling + save + gen statuses
+  damage-absorb-pool: ENGINE damage pipeline (pool before HP)
+  damage-retaliation: gen trigger damage.taken + damage
+  damage-rider: native damage:bonus rule + pred
+  damage-transfer: ENGINE damage pipeline (redirect)
+  ends-concentration: native change concentration.limit
+  extra-action: gen closed key actions.count
+  familiar-enhancement: native effect on summon profile
+  free-cast-from-list: native cast + gen choice
+  free-cast-spell: native cast + uses
+  granted-action: native activity
+  incoming-damage-scale: gen trigger damage.taken + native damage.downgrade rule
+  initiative-tracker-topup: gen trigger initiative.rolled + restore
+  item-bound-bonus: native enchant
+  item-bound-damage-rider: native enchant + damage:bonus rule
+  on-crit-movement-rider: gen trigger attack.crit
+  pact-weapon: ENGINE create-item
+  pact-weapon-rider: native enchant
+  permanent-ability-increase: native change
+  regen-at-turn-start: gen trigger turn.start + heal
+  replace-attack-with-cast: ENGINE action economy
+  resource-conversion: gen restore (budget)
+  rest-expertise: gen choice with re-pick period
+  scoped-extra-spell-slot: native uses + pred on cast
+  spell-slot-tracker-recovery: gen restore
+  state-condition: gen statuses
+  temp-hp: native heal (temp)
+  tracker-alt-recovery: gen restore paid by consumption
+  upkeep-waiver: native change + pred
+  weapon-attack-cantrip: native attack with weapon
+  weapon-binding: native enchant
+  while-active: native effect + gen duration
+rare_spell_fields:
+  appliesOnSuccess: native save effects
+  bonusDamageAgainst: pred target type
+  budget: gen restore/choice budget
+  cantripInstances: gen step()
+  consumableItem: ENGINE create-item
+  counter: ENGINE observer hook on another creature's cast
+  damageDieIfHurt: pred target hp
+  damageNotVsCreatureTypes: pred target type
+  damageOnMiss: native activity field
+  healingPool: gen restore budget
+  onEnd: gen trigger effect.ended
+  onReduceToZero: gen trigger target.hp.zero
+  perTargetChoice: gen choice
+  stabilizes: gen statuses
+  suppressesMagic: ENGINE antimagic - dnd5e uses region-behavior code
+  tempHpPool: native heal temp
+  weaponAttackCantrip: native attack
+  damageAddsCastMod: native formula @mod
+  endsOnSuccessfulSave: gen duration endsOn
+  healingMode: native heal type
+  instancesPerUpcast: gen formula @scaling
+  primaryTargetOnly: native target
+  selfHealingFromDamage: gen trigger damage.dealt
+  summonedMonsters: native summon
+  targetStates: gen statuses
