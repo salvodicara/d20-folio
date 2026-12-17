@@ -25,9 +25,14 @@ Un link a d20 Folio condiviso su WhatsApp, Telegram, Discord o un social SHALL m
 
 ### Requirement: Le email hanno lo stile dell'app
 
-Ogni email dell'app SHALL usare l'impaginazione, il logo e i colori dell'app, con un modello unico condiviso da tutte le email, e SHALL restare leggibile nei principali programmi di posta (Gmail, Apple Mail, Outlook) su telefono e computer.
+Ogni email dell'app SHALL usare l'impaginazione, il logo e i colori dell'app, con un modello unico condiviso da tutte le email, e SHALL restare leggibile e completa nei principali programmi di posta (Gmail, Apple Mail, Outlook) su telefono e su computer, anche con le immagini bloccate. Questa è l'unica regola sull'aspetto delle email; `owner-emails` ne fissa il contenuto.
 
 #### Scenario: Email di errore del giorno
 
 - **WHEN** il proprietario apre in Gmail l'email giornaliera degli errori
 - **THEN** vede l'intestazione con il logo di d20 Folio, il riassunto in una frase e gli errori in blocchi ordinati, non testo grezzo o tabelle sformattate
+
+#### Scenario: Immagini bloccate
+
+- **WHEN** il programma di posta non mostra le immagini
+- **THEN** l'email resta leggibile e completa, con il nome d20 Folio in testo
