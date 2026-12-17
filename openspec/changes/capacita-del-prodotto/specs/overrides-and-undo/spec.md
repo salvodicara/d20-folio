@@ -40,7 +40,17 @@ Quando rigiocare le azioni dopo quella annullata cambia l'esito di una di esse, 
 #### Scenario: Uno slot che ora manca
 
 - **WHEN** il mago annulla un Recupero arcano e uno slot recuperato era stato speso dopo per un incantesimo
-- **THEN** il lancio resta nel diario, segnato come eccezione alla regola perché lo slot non c'era, e la scheda lo mostra tra ciò che è cambiato
+- **THEN** il lancio diventa provvisorio e la scheda chiede come pagarlo: con un altro slot disponibile, come eccezione del tavolo (registrata), oppure togliendo il lancio; gli eventi che ne dipendono restano provvisori finché il giocatore sceglie
+
+#### Scenario: Eccezione già registrata
+
+- **WHEN** il lancio che ora non ha slot era già stato fatto come eccezione del tavolo registrata («fai comunque»)
+- **THEN** rigiocando resta un'eccezione registrata, senza nuove domande, e compare tra ciò che è cambiato
+
+#### Scenario: Il giocatore toglie il lancio
+
+- **WHEN** alla richiesta di pagamento il giocatore sceglie di togliere il lancio
+- **THEN** il lancio e i suoi effetti spariscono dalla storia, gli eventi successivi si rigiocano senza di essi e il diario lo registra
 
 ### Requirement: Richieste nate dall'azione annullata
 
