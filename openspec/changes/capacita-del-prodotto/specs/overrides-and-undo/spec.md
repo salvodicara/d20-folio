@@ -96,12 +96,17 @@ Lo scontro SHALL chiudersi solo quando nessun tiro chiesto da un annullamento è
 
 ### Requirement: Ciò che cambia rigiocando
 
-Quando rigiocare le azioni dopo quella annullata cambia l'esito di una di esse, la scheda SHALL mostrare cosa è cambiato e scriverlo nel diario.
+Quando rigiocare le azioni dopo quella annullata cambia l'esito di una di esse, la scheda SHALL mostrare cosa è cambiato e scriverlo nel diario. Una riduzione già registrata in un'azione dopo (per esempio un danno dimezzato da una Resistenza data dall'azione annullata) MUST NOT cambiare da sola: quell'azione resta come registrata, segnata «da rivedere» con la spiegazione, e il DM o l'autore la sistemano con «Correggi».
 
 #### Scenario: Senza la cura il colpo porta a 0
 
 - **WHEN** il personaggio con 10 PF su 20 riceve 6 di cura (16), poi prende 12 danni (4), e il giocatore annulla la cura
 - **THEN** rigiocando, il colpo da 12 porta il personaggio a 0 PF, Privo di Sensi e morente; la scheda mostra «Senza la cura, il colpo da 12 porta a 0 PF» e il diario lo registra
+
+#### Scenario: Resistenza annullata: il danno dopo è da rivedere
+
+- **WHEN** nello scontro aperto il DM annulla l'incantesimo che dava Resistenza al fuoco al personaggio, che dopo aveva preso 8 danni da fuoco, dimezzati da 16
+- **THEN** il danno resta di 8, segnato «da rivedere» con «La Resistenza al fuoco usata qui è stata annullata: il danno registrato era dimezzato»; il DM o l'autore lo sistemano con «Correggi» e il segno sparisce
 
 #### Scenario: Uno slot che ora manca
 
