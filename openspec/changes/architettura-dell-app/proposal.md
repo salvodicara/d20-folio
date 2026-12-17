@@ -2,9 +2,9 @@
 
 Abbiamo controllato tutta l'architettura e fissato dove deve arrivare, con strumenti maturi invece di codice nostro.
 Restiamo su Firebase: ogni cosa che succede in gioco diventa un evento salvato, ordinato dal server e utilizzabile anche senza rete, così nessun cambio si perde.
-Per te nell'app non cambia niente subito; tre scelte restano a te (`research/owner-questions.md`).
+Per te nell'app non cambia niente subito; due scelte restano a te (`research/owner-questions.md`).
 
-**Stato:** da approvare dal coordinatore (non cambia ciò che il giocatore vede). Tre domande al proprietario: licenza, coda di merge, azioni senza rete.
+**Stato:** da approvare dal coordinatore (non cambia ciò che il giocatore vede). Due domande al proprietario: licenza e azioni senza rete.
 
 ## Why
 
@@ -13,8 +13,8 @@ Intorno al motore, che ha già il suo piano (`rifondazione-dati-regole`), l'app 
 ## What Changes
 
 - **Repository in quattro parti** con confini controllati dalle macchine: dati delle regole, motore, app, funzioni del server.
-- **Interfaccia come vista**: tre tipi di stato in tre posti (dati condivisi, valori calcolati dal motore, stato dello schermo); React Compiler; prima schermata sotto 250 KB.
-- **Diario di eventi su Firestore**: un documento per evento, ordinato dall'ora del server, scritture in coda fuori linea; nessuno scrive più nella scheda di un altro giocatore. Corregge il punto 4.6 di `rifondazione-dati-regole`.
+- **Interfaccia come vista**: tre tipi di stato in tre posti (dati condivisi, valori calcolati dal motore, stato dello schermo); React Compiler; prima schermata molto più leggera (oggi 743 KB).
+- **Diario di eventi su Firestore**: un documento per evento, ordinato dall'ora del server, scritture in coda fuori linea; i cambi agli altri passano da diari condivisi. Corregge il punto 4.6 di `rifondazione-dati-regole`.
 - **Motore sul telefono**, pronto per un Web Worker quando la misura lo chiede.
 - **Qualità, sicurezza e anteprime**: progetto di prova per le anteprime, deploy senza chiavi salvate, intestazioni di sicurezza, log leggibili dagli agenti.
 - Cinque ADR proposti (0012–0016).

@@ -23,7 +23,7 @@ re-measured, not copied, unless marked "(audit)".
 | `src/app`         | 4,734   | shells, router (one route tree per UI)                                  |
 | `src/hooks`       | 3,372   |                                                                         |
 | `src/ui`          | 1,514   | new-UI primitives                                                       |
-| `functions/src`   | ~3,000  | 7 Functions, no gameplay (ADR-0004)                                     |
+| `functions/src`   | 2,733   | 7 Functions, no gameplay (ADR-0004)                                     |
 | `firestore.rules` | 1,592   | 23 `match` blocks; encounter and effect-op structure validated in rules |
 
 - 1,488 production files; **197 are over 400 lines**.
@@ -115,23 +115,24 @@ Constraints: (a) no always-on server or Postgres to pay for or run; (b) no re-ho
 characters out of Firestore; (c) security rules and the `pack` claim keep working; (d) offline
 writes; (e) server-ordered events per character and per encounter.
 
-| Option                                                          | What it needs                                                      | a       | b   | c   | d                                 | e                                | Verdict                        |
-| --------------------------------------------------------------- | ------------------------------------------------------------------ | ------- | --- | --- | --------------------------------- | -------------------------------- | ------------------------------ |
-| **Firestore + event journal** (plain writes, commit-time order) | nothing new                                                        | yes     | yes | yes | yes (offline queue)               | yes (`serverAt == request.time`) | **Chosen**                     |
-| Firestore + transaction counter (rifo §4.6 as written)          | nothing new                                                        | yes     | yes | yes | **no**: transactions fail offline | yes                              | Amend                          |
-| Zero (Rocicorp) 1.0                                             | Postgres + `zero-cache` service                                    | no      | no  | no  | partial                           | yes                              | Reject                         |
-| Replicache                                                      | own push/pull backend                                              | no      | no  | no  | yes                               | yes                              | Reject (Zero is its successor) |
-| ElectricSQL                                                     | Postgres + Electric service; writes via own API                    | no      | no  | no  | read path only                    | via API                          | Reject                         |
-| PowerSync                                                       | Postgres/Mongo/MySQL + service; free tier pauses after 1 week idle | no      | no  | no  | yes                               | via API                          | Reject                         |
-| Triplit                                                         | team joined Supabase (2025); no product roadmap                    | —       | no  | no  | yes                               | yes                              | Reject                         |
-| Jazz                                                            | CRDT CoValues, Jazz Cloud or self-host                             | partial | no  | no  | yes                               | **no** (CRDT merge)              | Reject                         |
-| Automerge / Yjs                                                 | CRDT library + relay                                               | partial | no  | no  | yes                               | **no**                           | Reject                         |
+| Option                                                                  | What it needs                                                      | a       | b   | c   | d                                 | e                                | Verdict                        |
+| ----------------------------------------------------------------------- | ------------------------------------------------------------------ | ------- | --- | --- | --------------------------------- | -------------------------------- | ------------------------------ |
+| **Firestore + event journal** (plain writes, server arrival-time order) | nothing new                                                        | yes     | yes | yes | yes (offline queue)               | yes (`serverAt == request.time`) | **Chosen**                     |
+| Firestore + transaction counter (rifo §4.6 as written)                  | nothing new                                                        | yes     | yes | yes | **no**: transactions fail offline | yes                              | Amend                          |
+| Zero (Rocicorp) 1.0                                                     | Postgres + `zero-cache` service                                    | no      | no  | no  | partial                           | yes                              | Reject                         |
+| Replicache                                                              | own push/pull backend                                              | no      | no  | no  | yes                               | yes                              | Reject (Zero is its successor) |
+| ElectricSQL                                                             | Postgres + Electric service; writes via own API                    | no      | no  | no  | read path only                    | via API                          | Reject                         |
+| PowerSync                                                               | Postgres/Mongo/MySQL + service; free tier pauses after 1 week idle | no      | no  | no  | yes                               | via API                          | Reject                         |
+| Triplit                                                                 | team joined Supabase (2025); no product roadmap                    | —       | no  | no  | yes                               | yes                              | Reject                         |
+| Jazz                                                                    | CRDT CoValues, Jazz Cloud or self-host                             | partial | no  | no  | yes                               | **no** (CRDT merge)              | Reject                         |
+| Automerge / Yjs                                                         | CRDT library + relay                                               | partial | no  | no  | yes                               | **no**                           | Reject                         |
 
 Sources:
 
 - Firestore transactions fail offline: [Firebase docs, Transactions and batched writes](https://firebase.google.com/docs/firestore/manage-data/transactions).
 - Offline persistence queues plain writes and syncs them on reconnect: [Firebase docs, enable offline](https://firebase.google.com/docs/firestore/manage-data/enable-offline).
-- Single-document sustained write rate (about 1/s, workload-dependent) and sharded counters: [Firestore best practices](https://firebase.google.com/docs/firestore/best-practices), [distributed counters](https://firebase.google.com/docs/firestore/solutions/counters).
+- Single-document write rate depends on the workload; frequent increments of one counter document contend, hence sharded counters: [Firestore best practices](https://firebase.google.com/docs/firestore/best-practices), [distributed counters](https://firebase.google.com/docs/firestore/solutions/counters).
+- `request.time` is "when the request was received by the service" and equals the server timestamp of writes that use one: [rules reference, Request](https://firebase.google.com/docs/reference/rules/rules.firestore.Request). It is receipt time, not commit time.
 - `getAfter()` and access-call limits in rules: [rules reference](https://firebase.google.com/docs/reference/rules/rules.firestore), [rules conditions](https://firebase.google.com/docs/firestore/security/rules-conditions).
 - Free quotas (Firestore 50k reads / 20k writes / day, 1 GiB; Functions 2M invocations / month on Blaze): [Firebase pricing plans](https://firebase.google.com/docs/projects/billing/firebase-pricing-plans), [Firestore pricing](https://cloud.google.com/firestore/pricing).
 - Zero 1.0 and its Postgres + zero-cache architecture: [InfoQ, Zero version 1](https://infoq.com/news/2026/06/zero-version-1), [Zero docs](https://zero.rocicorp.dev/llms.txt).
@@ -145,7 +146,7 @@ Sources:
 - React Compiler 1.0 is stable and production-ready, with incremental adoption: [React blog, 2025-10-07](https://react.dev/blog/2025/10/07/react-compiler-1).
 - Long tasks over 50 ms hurt INP; workers move non-DOM work off the main thread: [web.dev, Optimize long tasks](https://web.dev/articles/optimize-long-tasks), [web.dev, off main thread](https://web.dev/articles/off-main-thread).
 - `useSyncExternalStore` is React's API for subscribing to external stores (Firestore listeners, journal stores): [react.dev](https://react.dev/reference/react/useSyncExternalStore).
-- Design tokens: the W3C Design Tokens Community Group format reached its first stable version in 2025: [DTCG](https://www.designtokens.org/).
+- Design tokens: the W3C Design Tokens Community Group format: [DTCG](https://www.designtokens.org/).
 
 ### 2.3 Repo, boundaries, quality
 
@@ -159,13 +160,11 @@ Sources:
 
 - Firebase Hosting preview channels per PR, with the caveat that previews talk to the real
   backend of their project: [Firebase Hosting GitHub integration](https://firebase.google.com/docs/hosting/github-integration), [action-hosting-deploy](https://github.com/FirebaseExtended/action-hosting-deploy).
+- Cloud Storage for Firebase (default buckets included) requires the Blaze plan for projects without a bucket provisioned before 2024-10-30: [Storage FAQ](https://firebase.google.com/docs/storage/faqs-storage-changes-announced-sept-2024).
 - Keyless deploys from GitHub Actions with Workload Identity Federation: [google-github-actions/auth](https://github.com/google-github-actions/auth).
 - App Check enforcement rollout (monitor verified-request metrics, then enforce): [Firebase App Check docs](https://firebase.google.com/docs/app-check/enable-enforcement).
 
 ## 3. What this review could not verify
 
-- That `serverTimestamp()` resolves to the same instant as `request.time` for every write of an
-  offline-queued batch, and that snapshot listeners never deliver a later commit before an
-  earlier one in the same query. The session-log items already rely on the first; task 1.2 of
-  the change proves both on the emulator and with a read-only production probe.
+- How often, and by how much, two writes become visible in an order different from their `serverAt` (receipt time, so concurrent writes can commit out of order). The design therefore lets the fold accept late inserts and keeps checkpoints behind a settle window; change task 1.2 measures the window on the emulator and with a read-only production probe.
 - Composed-build bundle sizes (the private pack is not available to this review).

@@ -10,7 +10,8 @@
 The rules design asks for an event journal per character and per encounter, with a server order and offline
 changes appended after the events the server already has (`accounts-and-sync`, "Partita senza rete"). It assigns
 the order with a Firestore transaction that increments a counter. Firestore transactions fail when the client is
-offline, and a single counter document per encounter sustains only about one write per second. Today
+offline, and one counter document per encounter would funnel every table event through contended
+transactions. Today
 `combat/state` and the encounter are written whole in places (last writer wins), and peers write into other users'
 subtrees. Evidence and sources: `openspec/changes/architettura-dell-app/research/architecture-review.md` §2.1.
 
@@ -20,13 +21,19 @@ subtrees. Evidence and sources: `openspec/changes/architettura-dell-app/research
 - **One document per event**, the event id as the document id, create-only in rules: a second delivery is refused,
   so an event applies once.
 - **Order = server arrival time**: `serverAt` must equal `request.time` (rules), as the session-log items already
-  do; ties inside one batched write break by batch index, then id. An offline-queued write gets its time when it
+  do; ties inside one batched write break by batch index, then id. `request.time` is when the server received the
+  request, not when it committed, so two near-simultaneous writes can become visible out of `serverAt` order: the
+  fold accepts a late insert at its place and replays, as for an undo. An offline-queued write gets its time when it
   arrives, so it lands after what the server already has, in the device's order.
 - **An action is one batched write** (works offline, all or nothing). No counter, no transaction on the play path.
-- **Checkpoints** every 100 events (Firestore and IndexedDB); with arrival-time order a checkpoint up to time T is
-  final. Events are kept for good (past explanations read them).
-- **Shared actions go to the encounter journal** (`campaigns/{id}/encounters/{encId}/events`); a sheet folds its own
-  journal plus the encounter events that target it. Nobody writes into another user's subtree.
+- **Checkpoints** every 100 events (Firestore and IndexedDB), covering only events older than a settle window
+  (10 minutes, fixed by the change's measurement). Events are kept for good (past explanations read them).
+- **Changes by someone other than the character's player go to a shared journal**: the encounter journal
+  (`campaigns/{id}/encounters/{encId}/events`) while a fight is open, otherwise the campaign journal
+  (`campaigns/{id}/events`). A sheet folds its own journal plus the shared events that target it. Nobody writes into
+  another user's subtree. Rules refuse an undo of another author's event unless the writer is the DM. A shared event
+  never carries a private-pack id in clear: it carries an opaque reference resolvable only with the pack, and the
+  book name.
 
 ## Alternatives Considered
 
@@ -67,5 +74,5 @@ subtrees. Evidence and sources: `openspec/changes/architettura-dell-app/research
 
 ### Risks
 
-- `serverAt` equality or listener ordering behaves differently than documented → change task 1.2 proves it on the
-  emulator and with a read-only production probe before any use.
+- Out-of-order visibility is more frequent or larger than the settle window → change task 1.2 measures it on the
+  emulator and with a read-only production probe before the engine design is amended.

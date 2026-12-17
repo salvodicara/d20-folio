@@ -4,6 +4,8 @@ Only decisions that change cost, licensing or privacy, something hard to undo, o
 Everything else in `design.md` is decided by the coordinator. Each question is written in Italian for
 the owner; the recommendation comes first.
 
+Not asked, on purpose: the GitHub merge queue (it needs moving the repository to an organization). With one agent at a time (owner, 2026-12-11) the merge wait matters less; the option stays open in `docs/architecture/2026-12-restructure-proposal.md` §4b.
+
 ## 1. Azioni condivise senza rete
 
 **Domanda.** Senza rete, un giocatore può già segnare cambi al **proprio** personaggio (specifica `accounts-and-sync`). Può anche fare azioni che toccano **altri** (colpire il personaggio di un compagno, far avanzare il turno dello scontro)?
@@ -13,21 +15,11 @@ the owner; the recommendation comes first.
 
 Perché A: al tavolo la rete torna in pochi secondi, e un turno rimescolato confonde più di un messaggio. Il sistema degli eventi supporta anche B: si può cambiare idea dopo.
 
-## 2. Coda di merge: spostare il repository in un'organizzazione GitHub gratuita
+## 2. Quando accendere la consegna protetta del pacchetto privato
 
-**Domanda.** Le PR aspettano fino a 8 ore prima di entrare, perché ogni merge rifà tutta la CI. La coda di merge di GitHub, che risolve questo, esiste solo per i repository di un'organizzazione.
+**Domanda.** Il pacchetto privato può arrivare ai giocatori in due modi: dentro il codice del sito, o scaricato solo dopo l'accesso, da un account autorizzato (il modo protetto, già pronto e provato). Oggi il modo protetto va chiesto a ogni rilascio; il rilascio predefinito non lo usa. La visione dice di accendere il modo protetto prima di aprire l'app ad altri.
 
-- **A (consigliata): spostare il repository** in un'organizzazione gratuita e accendere la coda di merge. Costo zero; i vecchi indirizzi vengono reindirizzati; forse vanno rigenerati due token. Difficile da annullare.
-- **B: restare sul tuo account** e togliere la regola «ramo aggiornato» (più veloce, ma un errore può entrare in `main` e si corregge dopo).
-- **C: restare così** e costruire un nostro «treno» di merge (circa 150 righe di codice nostro da mantenere).
-
-Dettagli: `docs/architecture/2026-12-restructure-proposal.md` §4b.
-
-## 3. Quando accendere la consegna protetta del pacchetto privato
-
-**Domanda.** Il pacchetto privato può arrivare ai giocatori in due modi: dentro il codice del sito (come avviene di default oggi) o scaricato solo dopo l'accesso, da un account autorizzato (il modo protetto, già pronto e provato). La visione dice di accendere il modo protetto prima di aprire l'app ad altri.
-
-- **A (consigliata): accenderlo adesso**, prima della prossima campagna. Il sito è pubblico su internet già oggi. Per i gruppi cambia solo il primo avvio dopo l'accesso: un download, poi funziona anche senza rete.
+- **A (consigliata): renderlo l'unico modo adesso**, prima della prossima campagna, perché il sito è già raggiungibile da chiunque su internet. Per i gruppi cambia solo il primo avvio dopo l'accesso: un download, poi funziona anche senza rete.
 - **B: accenderlo all'apertura**, come scritto nella visione.
 
 Costo: zero in entrambi i casi.

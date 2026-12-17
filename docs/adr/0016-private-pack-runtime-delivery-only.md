@@ -8,7 +8,7 @@
 
 Private content may reach only authorised members of the owner's groups (`content-licensing`). A runtime mode
 already exists and is tested: after sign-in, an account with the `pack` claim downloads the versioned pack from
-Storage and caches it for offline use. The deploy uses it only when asked (`runtime_pack` input, default off).
+Storage and caches it for offline use. Today a deploy uses it only when asked (`runtime_pack` input).
 
 ## Decision
 
@@ -22,7 +22,7 @@ Storage and caches it for offline use. The deploy uses it only when asked (`runt
 ### Alternative 1: Keep the pack in the bundle until a public opening
 
 - **Pros**: no extra download at first start.
-- **Cons**: anyone who loads the public site can read the bundle.
+- **Cons**: the bundle of a public site can be read by anyone who loads it.
 - **Why not**: licensing exposure without benefit; the runtime mode is ready.
 
 ## Consequences
