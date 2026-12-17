@@ -13,9 +13,9 @@ allowBuilds:
 # Remove an entry once every dependent's own range floats past the patched
 # version on its own.
 overrides:
-  "websocket-driver@<0.7.5": "0.7.5"
+  "websocket-driver@<0.8.3": "0.8.3"
   "form-data@<2.5.6": "2.5.6"
-  "protobufjs@<7.6.5": "7.6.5"
+  "protobufjs@<7.6.6": "7.6.6"
   "undici@<7.30.1": "7.30.1"
   "@babel/core@<7.29.1": "7.29.7"
   "uuid@<11.1.1": "11.1.1"
@@ -23,7 +23,10 @@ overrides:
   "js-yaml@>=4.0.0 <4.3.2": "4.3.2"
   "brace-expansion@>=3.0.0 <5.0.12": "5.0.12"
   "jake>filelist": "2.0.2"
-  "rimraf>glob": "14.0.4"
+  "rimraf>glob": "14.0.9"
+  # Cross-major on purpose: glob 11 has no patched release. glob 14 keeps the
+  # glob() API workbox-build calls; the built precache manifest is unchanged.
+  "workbox-build>glob": "14.0.9"
   "fast-uri@<3.1.9": "3.1.9"
   "fast-xml-parser@<5.12.0": "5.12.0"
   "@fastify/busboy@<3.2.2": "3.2.2"
@@ -33,3 +36,12 @@ overrides:
   "nanoid@<3.3.18": "3.3.18"
   "serialize-javascript@<7.1.3": "7.1.3"
   "source-map-js@<1.2.2": "1.2.2"
+  "cross-spawn@>=7.0.0 <7.1.1": "7.1.2"
+  "terser@<5.51.3": "5.51.4"
+  # Cross-major on purpose: minimatch 10 has no patched release, and current
+  # eslint and typescript-eslint already depend on minimatch 11. Lint checks the
+  # same files with the same results.
+  "minimatch@>=7.0.0 <11.0.10": "11.0.13"
+  # Parent form: skills 1.9 needs tar 7, which has no patched release; skills
+  # 1.11 depends on the patched tar 8 and keeps the API openspec calls.
+  "@fission-ai/openspec>skills": "1.11.0"
