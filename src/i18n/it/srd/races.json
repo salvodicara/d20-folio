@@ -1,6 +1,7 @@
 {
   "dragonborn": {
-    "name": "Dragonide"
+    "name": "Dragonide",
+    "lore": "Un popolo fiero e coperto di scaglie, che porta nel sangue l'eredità dei draghi e il soffio che ne deriva. Sono alti, con teste draconiche e pelli che richiamano il colore di un antenato. I loro clan stimano l'onore e l'abilità sopra ogni cosa, e la parola di un dragonide, una volta data, raramente viene infranta."
   },
   "dragonborn.traits.breath-weapon": {
     "description": "Quando effettui l'azione di Attacco nel tuo turno, puoi sostituire uno dei tuoi attacchi con un'esalazione di energia distruttiva in un Cono di 4,5 metri o una Linea di 9 metri larga 1,5 metri (a tua scelta ogni volta). Ogni creatura in quell'area deve effettuare un tiro salvezza su Destrezza (CD = 8 + il tuo modificatore di Costituzione + il tuo Bonus di Competenza). Se fallisce, la creatura subisce 1d10 danni del tipo associato alla tua Discendenza Draconica. Se riesce, subisce metà dei danni. I danni aumentano a 2d10 al 5° livello, 3d10 all'11° livello e 4d10 al 17° livello. Puoi usare il tuo Soffio un numero di volte pari al tuo Bonus di Competenza, e recuperi tutti gli usi spesi quando completi un Riposo Lungo.",
@@ -66,7 +67,8 @@
     "summary": "Ali spettrali: Velocità di Volo = Velocità per 10 min"
   },
   "dwarf": {
-    "name": "Nano"
+    "name": "Nano",
+    "lore": "Un popolo robusto e barbuto, plasmato, si dice, dalle ossa stesse della terra. Vivono a lungo, ricordano ancora più a lungo e scavano sale di pietra nel cuore delle montagne. L'arte, la famiglia e i vecchi rancori contano per loro più dell'oro, anche se amano pure quello."
   },
   "dwarf.traits.darkvision": {
     "description": "Possiedi Scurovisione con un raggio di 36 metri.",
@@ -94,7 +96,8 @@
     "description": "Ottieni Percezione delle Vibrazioni 18 m per 10 min"
   },
   "elf": {
-    "name": "Elfo"
+    "name": "Elfo",
+    "lore": "Un popolo aggraziato e longevo, i cui antenati vennero dalla Selva Fatata e che ne conserva ancora la stranezza. Non dormono, ma scivolano in una trance silenziosa. I secoli li hanno visti assistere all'ascesa e alla caduta dei regni, così scelgono gli amici con calma e li tengono per sempre."
   },
   "elf.traits.darkvision": {
     "description": "Possiedi Scurovisione con un raggio di 18 metri.",
@@ -132,7 +135,8 @@
     "name": "Trance"
   },
   "gnome": {
-    "name": "Gnomo"
+    "name": "Gnomo",
+    "lore": "Un popolo piccolo dagli occhi vivaci, traboccante di curiosità e di amore per le cose ingegnose. Alcuni armeggiano con ingranaggi e congegni, altri sussurrano con le creature del bosco e giocano scherzi innocui. Vivono a lungo, ridono spesso e considerano ogni enigma un regalo."
   },
   "gnome.traits.darkvision": {
     "description": "Possiedi Scurovisione con un raggio di 18 metri.",
@@ -165,7 +169,8 @@
     "label": "Gnomo della Roccia"
   },
   "goliath": {
-    "name": "Goliath"
+    "name": "Goliath",
+    "lore": "Un popolo gigantesco dalla pelle grigia, chiazzata come la roccia, con la forza delle vette più alte, lontani parenti dei giganti. Vivono secondo le imprese e non secondo la nascita, mettendosi alla prova contro tempeste, pareti di roccia e gli uni contro gli altri. Il gioco leale e i meriti personali conquistano il loro rispetto."
   },
   "goliath.traits.giant-ancestry": {
     "description": "Discendi dai Giganti. Scegli uno dei seguenti benefici — un beneficio legato ai Giganti delle Nuvole, del Fuoco, del Gelo, delle Colline, della Pietra o della Tempesta: Balzo delle Nuvole (teletrasporto 9 m come Azione Bonus, usi pari a BC/Riposo Lungo), Bruciatura del Fuoco (1d10 danni da Fuoco quando colpisci con un attacco, usi pari a BC/Riposo Lungo), Gelo del Ghiaccio (1d6 freddo + riduce la Velocità del bersaglio di 3 m quando colpisci con un attacco, usi pari a BC/Riposo Lungo), Spinta della Collina (rendi Prono un bersaglio di taglia Grande o inferiore quando colpisci con un attacco, usi pari a BC/Riposo Lungo), Resistenza della Pietra (riduci i danni di 1d12+mod COS come Reazione, usi pari a BC/Riposo Lungo), Tuono della Tempesta (1d8 danni da Tuono all'attaccante come Reazione quando subisci danni da una creatura entro 18 m, usi pari a BC/Riposo Lungo).",
@@ -244,7 +249,8 @@
     "description": "Prove di caratteristica per terminare la condizione Afferrato"
   },
   "halfling": {
-    "name": "Halfling"
+    "name": "Halfling",
+    "lore": "Un popolo piccolo e agile, con il talento di scansare i guai e di inciampare nella fortuna. Amano il buon cibo, le case calde e le comunità unite. Eppure molti sentono un richiamo silenzioso verso la strada aperta e affrontano il pericolo con un coraggio sorprendente."
   },
   "halfling.traits.brave": {
     "description": "Hai Vantaggio ai tiri salvezza per evitare o terminare la condizione Spaventato.",
@@ -266,7 +272,8 @@
     "name": "Furtività Innata"
   },
   "human": {
-    "name": "Umano"
+    "name": "Umano",
+    "lore": "Il popolo più giovane e diffuso tra quelli comuni, presente in ogni terra e in ogni ambiente. Le loro vite sono brevi, così inseguono le proprie ambizioni con urgenza. Ciò che manca loro in longevità lo compensano con determinazione, adattabilità e un'enorme varietà."
   },
   "human.traits.resourceful": {
     "description": "Ottieni Ispirazione Eroica ogni volta che completi un Riposo Lungo.",
@@ -281,7 +288,8 @@
     "name": "Versatile"
   },
   "orc": {
-    "name": "Orco"
+    "name": "Orco",
+    "lore": "Un popolo alto e possente, con zanne sporgenti e una resistenza che non si arrende mai. Hanno il dono di vedere nel buio e di andare avanti molto dopo che altri sarebbero crollati. Molti viaggiano lontano e danno valore alla forza, alla lealtà e ai legami della famiglia che si sono scelti."
   },
   "orc.traits.adrenaline-rush": {
     "description": "Puoi effettuare l'azione Scatto come Azione Bonus. Quando lo fai, ottieni un numero di Punti Ferita Temporanei pari al tuo Bonus di Competenza. Puoi usare questo tratto un numero di volte pari al tuo Bonus di Competenza, e recuperi tutti gli usi spesi quando completi un Riposo Breve o Lungo.",
@@ -299,7 +307,8 @@
     "name": "Resistenza Implacabile"
   },
   "tiefling": {
-    "name": "Tiefling"
+    "name": "Tiefling",
+    "lore": "Persone segnate dai Piani Inferiori, con corna, code e occhi che a volte brillano. La loro eredità immonda raramente è stata una scelta, e gli altri li accolgono spesso con sospetto. Quasi tutti imparano presto a contare su sé stessi e a costruirsi da soli la propria reputazione."
   },
   "tiefling.traits.darkvision": {
     "description": "Possiedi Scurovisione con un raggio di 18 metri.",

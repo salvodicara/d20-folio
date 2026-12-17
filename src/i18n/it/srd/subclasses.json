@@ -1,38 +1,50 @@
 {
   "berserker": {
-    "name": "Cammino del Berserker"
+    "name": "Cammino del Berserker",
+    "lore": "Guerrieri che si abbandonano del tutto alla furia, lasciando che l'ira soffochi il dolore e la paura. Per loro la battaglia è una tempesta da cavalcare, non un problema da risolvere. Aspettati cariche sconsiderate, colpi incessanti e un corpo che continua a menare fendenti oltre la stanchezza."
   },
   "champion": {
-    "name": "Campione"
+    "name": "Campione",
+    "lore": "Combattenti che inseguono la perfezione fisica con un allenamento senza fine e un talento naturale. Si fidano delle braccia, delle gambe e dell'istinto più che di qualsiasi trucco. In gioco colpiscono nel segno più spesso di chiunque altro e semplicemente si rifiutano di restare a terra."
   },
   "circle-of-the-land": {
-    "name": "Circolo della Terra"
+    "name": "Circolo della Terra",
+    "lore": "Druidi che custodiscono l'antica saggezza di un paesaggio preciso, che sia deserto, foresta, prateria o tundra gelata. Traggono forza dal luogo che amano e ne portano lo spirito ovunque vadano. La loro magia cambia con la terra che chiamano casa."
   },
   "college-of-lore": {
-    "name": "Collegio della Sapienza"
+    "name": "Collegio della Sapienza",
+    "lore": "Bardi che raccolgono il sapere come altri raccolgono monete: canzoni, segreti, storie e incantesimi da ogni angolo del mondo. Credono che la parola giusta al momento giusto possa vincere qualsiasi scontro. In gioco deridono i nemici, sostengono gli alleati e sembrano sempre sapere qualcosa di utile."
   },
   "draconic-sorcery": {
-    "name": "Stregoneria Draconica"
+    "name": "Stregoneria Draconica",
+    "lore": "Stregoni la cui magia nasce da un drago nascosto da qualche parte nella loro discendenza. Scaglie possono punteggiare la pelle e la loro presenza ha un peso draconico. Man mano che crescono, il drago interiore emerge: pelle più dura, furia elementale e, col tempo, ali tutte loro."
   },
   "evoker": {
-    "name": "Invocatore"
+    "name": "Invocatore",
+    "lore": "Maghi che studiano le forze primordiali di fuoco, gelo, fulmine e tuono, e imparano a modellarle con precisione. Più di ogni altra cosa apprezzano la potenza sotto controllo. In gioco scatenano esplosioni devastanti, lasciando però spazi sicuri per i propri alleati."
   },
   "fiend-patron": {
-    "name": "Patrono Immondo"
+    "name": "Patrono Immondo",
+    "lore": "Warlock che hanno stretto un patto con un essere dei Piani Inferiori, cedendo qualcosa di prezioso in cambio di un potere oscuro. Alcuni rimpiangono l'accordo, altri lo abbracciano del tutto. I doni del patrono favoriscono la distruzione, e i nemici abbattuti sembrano nutrire la loro resistenza."
   },
   "hunter": {
-    "name": "Cacciatore"
+    "name": "Cacciatore",
+    "lore": "Ranger che si frappongono tra la civiltà e gli orrori delle terre selvagge. Studiano la preda, ne imparano le abitudini e colpiscono dove è più debole. In gioco adattano la tattica al nemico che hanno davanti, che sia un gigante solitario o un branco brulicante."
   },
   "life-domain": {
-    "name": "Dominio della Vita"
+    "name": "Dominio della Vita",
+    "lore": "Chierici devoti alla forza vibrante che sostiene ogni essere vivente. Curano le ferite, confortano i morenti e si oppongono con fermezza ai non morti. In gioco le loro cure sono più potenti di chiunque altro e tengono in piedi l'intero gruppo."
   },
   "oath-of-devotion": {
-    "name": "Giuramento di Devozione"
+    "name": "Giuramento di Devozione",
+    "lore": "Paladini votati agli ideali più alti di onestà, coraggio, compassione e dovere. Aspirano a essere l'esempio luminoso che gli altri seguono. In gioco benedicono le armi con luce sacra, proteggono gli alleati da paura e ammaliamento e respingono le tenebre."
   },
   "open-hand": {
-    "name": "Guerriero della Mano Aperta"
+    "name": "Guerriero della Mano Aperta",
+    "lore": "Monaci che padroneggiano il combattimento a mani nude, trasformando ogni colpo in una lezione di equilibrio. Non hanno bisogno di armi, perché il loro corpo è già un'arma. In gioco le loro raffiche di colpi atterrano i nemici, li respingono o li lasciano incapaci di reagire."
   },
   "thief": {
-    "name": "Furfante"
+    "name": "Furfante",
+    "lore": "Ladri che vivono di mani veloci e di ingegno ancora più rapido: scassinatori, borseggiatori e cercatori di tesori. Serrature, trappole e finestre alte sono enigmi che adorano risolvere. In gioco si muovono in fretta, si arrampicano ovunque e sfruttano con astuzia gli oggetti che trovano."
   }
 }

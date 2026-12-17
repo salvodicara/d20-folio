@@ -19,6 +19,7 @@ import { localizeSrd, hasSrd } from "@/i18n/resolver";
 import { srdKey } from "@/i18n/srd-key";
 import { cn, fmtXp, formatCr } from "@/lib/utils";
 import { monsterXp } from "@/lib/monster";
+import { LoreSection } from "@/components/shared/LoreSection";
 import { MonsterStatBlockCard } from "@/components/shared/MonsterStatBlockCard";
 import { MonsterArtHeader } from "@/components/shared/MonsterArtHeader";
 import { monsterIdentity, monsterRowMeta } from "@/components/shared/monster-identity";
@@ -43,6 +44,12 @@ const CR_BANDS: ReadonlyArray<{ id: string; range: [number, number]; label: stri
   { id: "11-16", range: [11, 16], label: "11–16" },
   { id: "17-up", range: [17, 30], label: "17+" },
 ];
+
+/** A monster's lore, our own short text, when it has one yet (principle 7). */
+const monLore = (m: MonsterStatBlock, locale: Locale) =>
+  hasSrd("monster", m.id, "lore", locale)
+    ? localizeSrd("monster", m.id, "lore", locale)
+    : undefined;
 
 /** Resolve a monster's localized display name (top-level catalogue key). */
 const monName = (m: MonsterStatBlock, locale: Locale) =>
@@ -233,15 +240,19 @@ export const monsterSpec: CompendiumPickerSpec<MonsterStatBlock> = {
     // full reading order, so the scaffold meta grid is omitted (one home per fact,
     // §4.15 / golden rule 6).
     eyebrow: monsterIdentity(m, t),
+    // Part B — the user's per-monster portrait override, seated in the stat block's
+    // top-right (beside the ability table); editable in place, copied onto every
+    // future encounter add. The seal is the affordance (no caption). The lore closes
+    // the entry, collapsed.
     extras: (
-      // Part B — the user's per-monster portrait override, seated in the stat block's
-      // top-right (beside the ability table); editable in place, copied onto every
-      // future encounter add. The seal is the affordance (no caption).
-      <MonsterStatBlockCard
-        monster={m}
-        locale={locale}
-        portrait={<MonsterArtHeader srdId={m.id} name={monName(m, locale)} />}
-      />
+      <>
+        <MonsterStatBlockCard
+          monster={m}
+          locale={locale}
+          portrait={<MonsterArtHeader srdId={m.id} name={monName(m, locale)} />}
+        />
+        <LoreSection text={monLore(m, locale)} />
+      </>
     ),
   }),
 };
