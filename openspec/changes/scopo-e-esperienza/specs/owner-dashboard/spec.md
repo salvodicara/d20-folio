@@ -89,7 +89,7 @@ Google Analytics MUST NOT caricarsi finché non c'è una scelta valida: nessuna 
 #### Scenario: Rifiuto
 
 - **WHEN** la persona sceglie «No grazie»
-- **THEN** Google Analytics non si carica e l'avviso non si ripresenta finché non cambia versione
+- **THEN** Google Analytics non si carica e l'avviso non si ripresenta finché l'avviso non cambia in modo sostanziale
 
 #### Scenario: Nessuna risposta
 
@@ -103,7 +103,7 @@ Google Analytics MUST NOT caricarsi finché non c'è una scelta valida: nessuna 
 
 ### Requirement: Dove vale la scelta sulle statistiche
 
-La scelta SHALL valere per l'account quando la persona ha fatto l'accesso, e per il dispositivo quando non l'ha fatto. Ogni scelta SHALL essere salvata con la scelta stessa, la versione dell'avviso e la data. Un avviso con una versione nuova o uno scopo nuovo SHALL chiedere di nuovo; finché la persona non risponde, Google Analytics resta spento. Un cambio fatto da un dispositivo SHALL valere sugli altri appena ricevono la scelta aggiornata, al più tardi alla loro prossima apertura.
+La scelta SHALL valere per l'account quando la persona ha fatto l'accesso, e per il dispositivo quando non l'ha fatto. Ogni scelta SHALL essere salvata con la scelta stessa, la versione dell'avviso e la data. Una versione editoriale dell'avviso (correzione del testo, traduzione, nuova impaginazione) SHALL conservare la scelta già fatta, accettazione o rifiuto. Solo un cambiamento sostanziale di scopo, di destinatari o del trattamento SHALL chiedere di nuovo; finché la persona non risponde, Google Analytics resta spento.
 
 #### Scenario: Altro dispositivo
 
@@ -115,15 +115,39 @@ La scelta SHALL valere per l'account quando la persona ha fatto l'accesso, e per
 - **WHEN** sul tablet di famiglia Anna, che aveva accettato, esce e Marco, che aveva rifiutato, entra con il suo account
 - **THEN** per Marco Google Analytics resta spento; dopo l'uscita di Marco vale di nuovo la scelta del dispositivo
 
-#### Scenario: Revoca da un altro dispositivo
+#### Scenario: Avviso con uno scopo nuovo
 
-- **WHEN** il giocatore spegne le statistiche dal telefono mentre il computer è chiuso
-- **THEN** il computer, appena riceve la scelta aggiornata e al più tardi alla prossima apertura, non manda più dati a Google Analytics
-
-#### Scenario: Avviso aggiornato
-
-- **WHEN** l'avviso cambia versione perché le statistiche hanno uno scopo nuovo
+- **WHEN** l'avviso cambia in modo sostanziale perché le statistiche hanno uno scopo nuovo
 - **THEN** chi aveva accettato la versione precedente rivede l'avviso, e Google Analytics resta spento finché non risponde
+
+#### Scenario: Una correzione del testo conserva il rifiuto
+
+- **WHEN** l'avviso esce in una versione editoriale che corregge un errore di battitura e la traduzione inglese, e il giocatore aveva scelto «No grazie»
+- **THEN** l'avviso non si ripresenta, il rifiuto resta valido e Google Analytics resta spento
+
+### Requirement: La scelta si verifica prima di partire
+
+A ogni apertura dell'app e a ogni cambio di account Google Analytics SHALL restare spento finché l'app non ha verificato la scelta che vale in quel momento (quella dell'account, o quella del dispositivo senza accesso); una scelta vecchia conservata sul dispositivo non basta per farlo partire. Se la verifica non riesce o non esiste una scelta, Google Analytics SHALL restare spento e l'avviso SHALL comparire al massimo una volta per sessione. Un dispositivo già aperto quando la scelta viene ritirata altrove SHALL fermare la raccolta appena riceve il cambio; finché non lo riceve non SHALL far ripartire Google Analytics senza una nuova verifica, che avviene a ogni apertura.
+
+#### Scenario: La verifica non riesce
+
+- **WHEN** il telefono del giocatore conserva un vecchio «Accetta», l'app si apre senza rete e non riesce a leggere la scelta dell'account
+- **THEN** Google Analytics resta spento per tutta la sessione, e l'avviso non compare più di una volta
+
+#### Scenario: Nessuna scelta salvata
+
+- **WHEN** un giocatore entra con un account che non ha mai risposto all'avviso
+- **THEN** Google Analytics resta spento, l'avviso compare una sola volta in quella sessione anche se il giocatore cambia schermata o ricarica la pagina, e la scheda si usa senza rispondere
+
+#### Scenario: Cambio di account prima della verifica
+
+- **WHEN** sul tablet di famiglia Anna, che aveva accettato, esce e Marco entra con il suo account
+- **THEN** Google Analytics resta spento dal momento del cambio finché l'app non ha letto la scelta di Marco, e non manda dati con la scelta di Anna
+
+#### Scenario: Revoca mentre un altro dispositivo è aperto
+
+- **WHEN** il giocatore spegne le statistiche dal telefono mentre la scheda è aperta anche sul computer
+- **THEN** il computer ferma la raccolta appena riceve il cambio; se non lo riceve, alla sua prossima apertura verifica la scelta e Google Analytics non riparte
 
 ### Requirement: Le cifre del pannello vengono dall'app
 
