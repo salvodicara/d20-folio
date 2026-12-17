@@ -1,6 +1,6 @@
 # ADR-0013: Stay on Firestore; one event journal per subject, numbered by rules-checked transactions
 
-**Date**: 2026-12-17 (revised three times the same day after independent reviews)
+**Date**: 2026-12-17 (revised four times the same day after independent reviews)
 **Status**: proposed (OpenSpec change `diario-condiviso`). Keeps point 4.6 of `rifondazione-dati-regole` (a
 transaction increments a counter) and narrows it to one journal per subject; supersedes ADR-0002 when accepted;
 completes ADR-0005.
@@ -39,9 +39,15 @@ commitId`; a head update needs `next + 1` and `getAfter(entry lastCommit).n == o
 - **Order of acceptance.** A subject's order is the order in which the server accepts the transactions that touch it.
   Offline own-character commits wait in the outbox and are accepted, in local order, when the network returns.
   Shared commits are never queued: offline, the button says the network is needed. Every commit is stored on the
-  device before it is sent. A commit whose acknowledgement is lost stays "in verifica" (unknown outcome): never
-  resent automatically (each send carries a deadline that rules and function check, so "not accepted" is final after it), and the device starts no other shared action until a server read of the same commit id says
-  accepted or not accepted; then the user retries with the same id or discards.
+  device before it is sent. A shared commit whose acknowledgement is lost stays "in verifica" (unknown outcome) and is
+  never resent automatically; the device starts no other shared action until the outcome is known.
+- **Outcome document.** Every shared commit, through the client transaction or the callable, has an outcome document
+  `commitOutcomes/{commitId}`, create-only, with state `accepted` or `cancelled`. The transaction that writes the
+  entries creates it `accepted`; rules and function reject the entries of a commit whose outcome is `cancelled`. After
+  60 s without an answer the client asks for cancellation: a transaction that creates the outcome `cancelled` if it is
+  still missing. Acceptance and cancellation compete on the same document, so exactly one wins; time alone never
+  decides. The app shows "not accepted" only when the cancellation is confirmed, and shows the commit as accepted
+  when the outcome says so. A retry after a confirmed cancellation is a new commit with a new id.
 - **Encounter.** While a character's head names an open encounter, every commit that touches it also writes an
   encounter entry (rules enforce it). The rules check the reference before and after the commit, so entering,
   leaving and moving between encounters write an entry in every encounter involved; every referenced head must be an
