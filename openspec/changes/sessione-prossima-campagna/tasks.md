@@ -46,6 +46,7 @@ Prima: rifo 4 (fetta verticale e recinto delle versioni, 4.5), la modifica di `o
 - [ ] 4.6 Caduta a 0 PF e danni a 0 PF: i successi restano, danno enorme, critico entro 1,5 m (difetto: il danno azzerava i successi). Test: `death-saves` «Colpo che manda a 0», «Colpo critico a terra», «I successi restano», «Danno enorme a 0 PF», «Colpo da stabile».
 - [ ] 4.7 Tiro contro la morte con i bonus dei tiri salvezza e una soglia unica (difetti: dado che partiva da 10; conteggio fisso a 3 con altre regole di campagna). Test: `death-saves` «Venti naturale», «Uno naturale», «Tiro con Benedizione», «Uno naturale con bonus», «Campo vuoto», «Soglia della casa».
 - [ ] 4.8 «Stabilizzato», risveglio dopo 1d4 ore e ritorno dalla morte solo con «Riporta in vita» (difetto: un morto tornava in vita con un tocco). Test: `death-saves` «Un alleato stabilizza il personaggio», «Risveglio dopo qualche ora», «Il DM anticipa il risveglio», «Azzerare i tiri da morto», «Riportato in vita».
+- [ ] 4.9 Cura e risveglio: solo un vero recupero sopra 0 PF toglie il Privo di Sensi dei 0 PF; un Privo di Sensi da un altro effetto resta. Test: `hit-points` «Cura oltre il massimo», «Cura che non fa recuperare PF», «Privo di Sensi da un altro effetto».
 
 ## 5. Condizioni (`conditions-and-concentration`)
 

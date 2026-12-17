@@ -39,58 +39,58 @@ Ogni gruppo di compiti nomina il passo di `rifondazione-dati-regole` e la modifi
 
 «Resta» = il requisito della base resta com'è. Ogni nota della base sparisce con il requisito che la contiene.
 
-| Capacità                       | Requisito della base                       | Decisione                                                                 |
-| ------------------------------ | ------------------------------------------ | ------------------------------------------------------------------------- |
-| `actions-and-turn`             | Elenco delle azioni (e nota)               | Rinominato «Ricerca delle azioni»; gruppi e preferite separati            |
-| `actions-and-turn`             | Scheda di un'azione                        | Cambiato: azione vietata con «Usa comunque»                               |
-| `actions-and-turn`             | Attacco senza bersagli (e nota)            | Cambiato: si annulla, d20 facoltativo                                     |
-| `actions-and-turn`             | Attacco con bersagli                       | Tolto: passa a `shared-combat`                                            |
-| `actions-and-turn`             | Contatore del turno (e nota)               | Rinominato «Economia del turno»; inizio, fine e round separati            |
-| `actions-and-turn`             | Situazioni del turno                       | Resta                                                                     |
-| `actions-and-turn`             | Reazioni (e nota)                          | Cambiato: tutte «Usata», «Usa comunque»                                   |
-| `character-numbers`            | Classe armatura con dettaglio              | Cambiato: spiegazione sempre, un solo calcolo base                        |
-| `character-numbers`            | Copertura                                  | Cambiato: contro un attacco, senza scadenza a turno                       |
-| `character-numbers`            | Iniziativa                                 | Resta                                                                     |
-| `character-numbers`            | Caratteristiche, tiri salvezza (e nota)    | Cambiato: cosa tirare; spiegazione in `rule-explanations`                 |
-| `character-numbers`            | Modalità modifica e valori a mano (nota)   | Rinominato «Valori scritti a mano»; competenza di classe con conferma     |
-| `class-resources`              | Usi come pallini o contatori               | Rinominato «Usi limitati», senza forma grafica                            |
-| `class-resources`              | Riserve spese a quantità e conversioni     | Cambiato: senza forma grafica, nel diario                                 |
-| `class-resources`              | Recupero arcano (e nota)                   | Cambiato: nel riposo breve, fuori con «Usa comunque»                      |
-| `class-resources`              | Privilegi da accendere                     | Cambiato: si accendono usandoli                                           |
-| `class-resources`              | Ispirazione Eroica                         | Cambiato: senza forma grafica                                             |
-| `class-resources`              | Ricarica all'alba                          | Cambiato: alba chiesta se l'ora non è impostata                           |
-| `conditions-and-concentration` | Aggiungere e togliere condizioni (e nota)  | Cambiato: entrambi annullabili, derivate                                  |
-| `conditions-and-concentration` | Effetti delle condizioni                   | Cambiato: «Fai comunque», senza forma grafica                             |
-| `conditions-and-concentration` | Indebolimento                              | Cambiato: vale su ogni d20, senza forma grafica                           |
-| `conditions-and-concentration` | Durate e tiri salvezza ripetuti (e nota)   | Cambiato: tempi ed esiti dall'effetto; durate di altri in un requisito    |
-| `conditions-and-concentration` | Inizio e cambio della concentrazione       | Resta                                                                     |
-| `conditions-and-concentration` | Tiro salvezza su concentrazione            | Resta                                                                     |
-| `death-saves`                  | Caduta a 0 PF                              | Cambiato: senza forma grafica                                             |
-| `death-saves`                  | Tiro contro la morte (e nota)              | Cambiato: bonus dei tiri salvezza, soglia unica                           |
-| `death-saves`                  | Danni mentre si è a 0 PF (e nota)          | Cambiato: i successi restano                                              |
-| `death-saves`                  | Morte istantanea                           | Resta                                                                     |
-| `death-saves`                  | Nessun pulsante «Stabilizza» (e nota)      | Tolto: «Stabilizzato», «Soglia», «Ritorno dalla morte»                    |
-| `dice-entry`                   | La scheda non tira i dadi (e nota)         | Cambiato: chiede solo quando serve; campo e Nascondersi a parte           |
-| `dice-entry`                   | Vantaggio e svantaggio con due dadi        | Cambiato: anche per gli attacchi                                          |
-| `dice-entry`                   | Iniziativa scritta dal giocatore (nota)    | Cambiato: limitata a 1–20                                                 |
-| `hit-points`                   | PF sempre visibili                         | Cambiato: senza soglie di colore                                          |
-| `hit-points`                   | Danni e PF temporanei (e nota)             | Cambiato: scelta dei PF temporanei; Invio in «Inserire un cambio di PF»   |
-| `hit-points`                   | Resistenze, immunità e vulnerabilità       | Resta                                                                     |
-| `hit-points`                   | Cure                                       | Resta                                                                     |
-| `hit-points`                   | Riduzione del massimo dei PF               | Cambiato: eccezioni dichiarate dall'effetto                               |
-| `hit-points`                   | Annullare un cambio di PF                  | Cambiato: segue `overrides-and-undo`                                      |
-| `hit-points`                   | Reazione dopo un colpo (e nota)            | Rinominato «Reazioni a un colpo»: solo se usabili                         |
-| `rests`                        | Riposo breve                               | Cambiato: un dado alla volta, taglie diverse                              |
-| `rests`                        | Riposo lungo                               | Cambiato: caratteristiche, sonno, condizioni; ricarica a parte            |
-| `rests`                        | Limiti ed effetti del riposo (e nota)      | Rinominato «Inizio del riposo»; interruzioni, orologio e alba a parte     |
-| `session-log`                  | Cosa finisce nel diario (e nota)           | Cambiato: eccezioni alla regola, niente cancellazione                     |
-| `session-log`                  | Annullare dal diario                       | Cambiato: segue `overrides-and-undo`, riga barrata e ripristinabile       |
-| `session-log`                  | Diario condiviso in campagna               | Cambiato: chi può annullare cosa                                          |
-| `spellcasting`                 | Lanciare e scegliere il livello (e nota)   | Cambiato: slot più alto detto e annullabile; senza slot «Lancia comunque» |
-| `spellcasting`                 | Incantesimi preparati                      | Cambiato: «Lancia comunque» invece del pulsante disattivato               |
-| `spellcasting`                 | Rituali                                    | Cambiato: anche dal libro del mago                                        |
-| `spellcasting`                 | Slot sul pannello delle risorse (e nota)   | Rinominato «Slot spesi e ripristinati a mano»                             |
-| `spellcasting`                 | Uno slot per turno in combattimento (nota) | Cambiato: avviso e «Lancia comunque», spende l'elemento del turno         |
+| Capacità                       | Requisito della base                       | Decisione                                                                                         |
+| ------------------------------ | ------------------------------------------ | ------------------------------------------------------------------------------------------------- |
+| `actions-and-turn`             | Elenco delle azioni (e nota)               | Rinominato «Ricerca delle azioni»; gruppi e preferite separati                                    |
+| `actions-and-turn`             | Scheda di un'azione                        | Cambiato: azione vietata con «Usa comunque»                                                       |
+| `actions-and-turn`             | Attacco senza bersagli (e nota)            | Cambiato: si annulla, d20 facoltativo                                                             |
+| `actions-and-turn`             | Attacco con bersagli                       | Tolto: passa a `shared-combat`                                                                    |
+| `actions-and-turn`             | Contatore del turno (e nota)               | Rinominato «Economia del turno»; inizio, fine e round separati                                    |
+| `actions-and-turn`             | Situazioni del turno                       | Resta                                                                                             |
+| `actions-and-turn`             | Reazioni (e nota)                          | Cambiato: tutte «Usata», «Usa comunque»                                                           |
+| `character-numbers`            | Classe armatura con dettaglio              | Cambiato: spiegazione sempre, un solo calcolo base                                                |
+| `character-numbers`            | Copertura                                  | Cambiato: contro un attacco, senza scadenza a turno                                               |
+| `character-numbers`            | Iniziativa                                 | Resta                                                                                             |
+| `character-numbers`            | Caratteristiche, tiri salvezza (e nota)    | Cambiato: cosa tirare; spiegazione in `rule-explanations`                                         |
+| `character-numbers`            | Modalità modifica e valori a mano (nota)   | Rinominato «Valori scritti a mano»; competenza di classe con conferma                             |
+| `class-resources`              | Usi come pallini o contatori               | Rinominato «Usi limitati», senza forma grafica                                                    |
+| `class-resources`              | Riserve spese a quantità e conversioni     | Cambiato: senza forma grafica, nel diario                                                         |
+| `class-resources`              | Recupero arcano (e nota)                   | Cambiato: nel riposo breve, fuori con «Usa comunque»                                              |
+| `class-resources`              | Privilegi da accendere                     | Cambiato: si accendono usandoli                                                                   |
+| `class-resources`              | Ispirazione Eroica                         | Cambiato: senza forma grafica                                                                     |
+| `class-resources`              | Ricarica all'alba                          | Cambiato: alba chiesta se l'ora non è impostata                                                   |
+| `conditions-and-concentration` | Aggiungere e togliere condizioni (e nota)  | Cambiato: entrambi annullabili, derivate                                                          |
+| `conditions-and-concentration` | Effetti delle condizioni                   | Cambiato: «Fai comunque», senza forma grafica                                                     |
+| `conditions-and-concentration` | Indebolimento                              | Cambiato: vale su ogni d20, senza forma grafica                                                   |
+| `conditions-and-concentration` | Durate e tiri salvezza ripetuti (e nota)   | Cambiato: tempi ed esiti dall'effetto; durate di altri in un requisito                            |
+| `conditions-and-concentration` | Inizio e cambio della concentrazione       | Resta                                                                                             |
+| `conditions-and-concentration` | Tiro salvezza su concentrazione            | Resta                                                                                             |
+| `death-saves`                  | Caduta a 0 PF                              | Cambiato: senza forma grafica                                                                     |
+| `death-saves`                  | Tiro contro la morte (e nota)              | Cambiato: bonus dei tiri salvezza, soglia unica                                                   |
+| `death-saves`                  | Danni mentre si è a 0 PF (e nota)          | Cambiato: i successi restano                                                                      |
+| `death-saves`                  | Morte istantanea                           | Resta                                                                                             |
+| `death-saves`                  | Nessun pulsante «Stabilizza» (e nota)      | Tolto: «Stabilizzato», «Soglia», «Ritorno dalla morte»                                            |
+| `dice-entry`                   | La scheda non tira i dadi (e nota)         | Cambiato: chiede solo quando serve; campo e Nascondersi a parte                                   |
+| `dice-entry`                   | Vantaggio e svantaggio con due dadi        | Cambiato: anche per gli attacchi                                                                  |
+| `dice-entry`                   | Iniziativa scritta dal giocatore (nota)    | Cambiato: limitata a 1–20                                                                         |
+| `hit-points`                   | PF sempre visibili                         | Cambiato: senza soglie di colore                                                                  |
+| `hit-points`                   | Danni e PF temporanei (e nota)             | Cambiato: scelta dei PF temporanei; Invio in «Inserire un cambio di PF»                           |
+| `hit-points`                   | Resistenze, immunità e vulnerabilità       | Resta                                                                                             |
+| `hit-points`                   | Cure                                       | Cambiato: risveglia solo un vero recupero sopra 0 PF; un Privo di Sensi da un altro effetto resta |
+| `hit-points`                   | Riduzione del massimo dei PF               | Cambiato: eccezioni dichiarate dall'effetto                                                       |
+| `hit-points`                   | Annullare un cambio di PF                  | Cambiato: segue `overrides-and-undo`                                                              |
+| `hit-points`                   | Reazione dopo un colpo (e nota)            | Rinominato «Reazioni a un colpo»: solo se usabili                                                 |
+| `rests`                        | Riposo breve                               | Cambiato: un dado alla volta, taglie diverse                                                      |
+| `rests`                        | Riposo lungo                               | Cambiato: caratteristiche, sonno, condizioni; ricarica a parte                                    |
+| `rests`                        | Limiti ed effetti del riposo (e nota)      | Rinominato «Inizio del riposo»; interruzioni, orologio e alba a parte                             |
+| `session-log`                  | Cosa finisce nel diario (e nota)           | Cambiato: eccezioni alla regola, niente cancellazione                                             |
+| `session-log`                  | Annullare dal diario                       | Cambiato: segue `overrides-and-undo`, riga barrata e ripristinabile                               |
+| `session-log`                  | Diario condiviso in campagna               | Cambiato: chi può annullare cosa                                                                  |
+| `spellcasting`                 | Lanciare e scegliere il livello (e nota)   | Cambiato: slot più alto detto e annullabile; senza slot «Lancia comunque»                         |
+| `spellcasting`                 | Incantesimi preparati                      | Cambiato: «Lancia comunque» invece del pulsante disattivato                                       |
+| `spellcasting`                 | Rituali                                    | Cambiato: anche dal libro del mago                                                                |
+| `spellcasting`                 | Slot sul pannello delle risorse (e nota)   | Rinominato «Slot spesi e ripristinati a mano»                                                     |
+| `spellcasting`                 | Uno slot per turno in combattimento (nota) | Cambiato: avviso e «Lancia comunque», spende l'elemento del turno                                 |
 
 Restano da cambiare all'archiviazione le righe «Stato: app classica» e i paragrafi «Purpose» che descrivono l'interfaccia classica (compito 9.1).
 

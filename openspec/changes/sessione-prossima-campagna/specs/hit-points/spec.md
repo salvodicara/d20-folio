@@ -62,6 +62,25 @@ Un danno SHALL togliere prima i PF temporanei e poi i PF; i PF non scendono mai 
 - **WHEN** il personaggio ha 8 PF temporanei, ne riceve 5 e accetta la proposta della scheda
 - **THEN** restano 8 PF temporanei
 
+### Requirement: Cure
+
+La cura SHALL fermarsi al massimo dei PF. Solo un vero recupero sopra 0 PF risveglia il personaggio: toglie il Privo di Sensi che viene dall'essere a 0 PF e azzera i tiri contro la morte. Una cura che non fa recuperare PF (per esempio per un effetto che lo vieta) non cambia nulla. Un Privo di Sensi che viene da un altro effetto resta, con la sua fonte, finché quell'effetto non finisce.
+
+#### Scenario: Cura oltre il massimo
+
+- **WHEN** il personaggio ha 18 PF su 20 e riceve 10 di cura
+- **THEN** arriva a 20/20
+
+#### Scenario: Cura che non fa recuperare PF
+
+- **WHEN** il personaggio è a 0 PF, Privo di Sensi e con un fallimento contro la morte, è stato colpito da Tocco gelido (non può recuperare PF fino alla fine del prossimo turno di chi l'ha lanciato) e riceve 7 di cura
+- **THEN** resta a 0 PF, Privo di Sensi e con il fallimento; la scheda dice che Tocco gelido impedisce la cura
+
+#### Scenario: Privo di Sensi da un altro effetto
+
+- **WHEN** il personaggio è a 0 PF e Privo di Sensi anche per un effetto che dura 1 minuto, e riceve 4 di cura
+- **THEN** sale a 4 PF e i tiri contro la morte si azzerano; Privo di Sensi resta, segnato come dovuto a quell'effetto, finché l'effetto non finisce
+
 ### Requirement: Riduzione del massimo dei PF
 
 Il giocatore SHALL poter ridurre il massimo dei PF; i PF attuali scendono per starci dentro. Riportare il massimo non cura. Il riposo lungo riporta il massimo al normale, salvo un effetto la cui descrizione dice che la riduzione dura di più (per esempio finché una maledizione non viene tolta); il riposo breve no.
