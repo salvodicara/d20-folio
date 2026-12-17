@@ -2,7 +2,7 @@
 
 ### Requirement: Cosa finisce nel diario
 
-La scheda SHALL scrivere nel diario lanci e usi, condizioni prese o perse, concentrazione, Indebolimento, slot e risorse spesi o ripristinati, ispirazione, monete del turno, riposi, tiri contro la morte ed esiti degli attacchi. Ogni riga resta salvata; non esiste un pulsante per cancellare il diario.
+La scheda SHALL scrivere nel diario lanci e usi, condizioni prese o perse, concentrazione, Indebolimento, slot e risorse spesi o ripristinati, ispirazione, Azione, Azione bonus e Reazione spese o ridate, riposi, tiri contro la morte ed esiti degli attacchi. Ogni riga resta salvata e apre la spiegazione del cambio; il diario non si cancella.
 
 #### Scenario: Uno slot speso
 
@@ -11,8 +11,17 @@ La scheda SHALL scrivere nel diario lanci e usi, condizioni prese o perse, conce
 
 #### Scenario: Niente cancellazione
 
-- **WHEN** il giocatore apre il diario
-- **THEN** non trova nessun «Cancella Registro»
+- **WHEN** il giocatore cerca un modo di svuotare il diario
+- **THEN** non lo trova: il diario si può solo correggere barrando righe
+
+### Requirement: Annullare dal diario
+
+Annullare un'azione, subito o più tardi, SHALL barrare la sua riga nel diario e togliere il suo effetto dalla scheda. La riga barrata resta leggibile e si può ripristinare, e ripristinarla rimette l'effetto.
+
+#### Scenario: Lancio annullato
+
+- **WHEN** il giocatore lancia Dardo incantato e poi lo annulla
+- **THEN** lo slot torna disponibile e la riga resta nel diario, barrata
 
 ## ADDED Requirements
 
@@ -27,9 +36,9 @@ Il diario SHALL essere diviso per sessione di gioco. Si vede l'ultima sessione; 
 
 ### Requirement: Righe sbagliate barrate
 
-Una riga sbagliata SHALL essere barrata, non cancellata: resta leggibile e annulla il suo effetto sulla scheda. Una riga barrata si può ripristinare.
+Qualsiasi riga sbagliata, non solo l'ultima, SHALL potersi barrare: resta leggibile e il suo effetto sparisce dalla scheda. Una riga barrata si può ripristinare.
 
 #### Scenario: Cura registrata per errore
 
-- **WHEN** il giocatore barra una cura da 6 PF registrata per errore
+- **WHEN** il giocatore barra una cura da 6 PF registrata per errore tre azioni prima
 - **THEN** la riga resta visibile barrata e il personaggio perde quei 6 PF

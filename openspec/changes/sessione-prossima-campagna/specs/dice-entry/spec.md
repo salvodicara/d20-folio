@@ -1,34 +1,38 @@
-## RENAMED Requirements
+## ADDED Requirements
 
-- FROM: `### Requirement: La scheda non tira i dadi`
-- TO: `### Requirement: Dado nell'app o dado vero`
-- FROM: `### Requirement: Iniziativa scritta dal giocatore`
-- TO: `### Requirement: Tiro di iniziativa`
+### Requirement: Esito calcolato dal d20
+
+Per attacchi e prove scrivere il d20 SHALL essere facoltativo. Se il giocatore lo scrive, la scheda calcola il totale e l'esito contro una CA o una CD nota, lo spiega e lo mette nel diario.
+
+#### Scenario: Attacco contro una CA nota
+
+- **WHEN** il bersaglio ha CA 15, il personaggio attacca con +5 e il giocatore scrive 9
+- **THEN** la scheda mostra «14: mancato» e lo scrive nel diario
 
 ## MODIFIED Requirements
 
-### Requirement: Dado nell'app o dado vero
+### Requirement: La scheda non tira i dadi
 
-Ogni tiro della scheda (prove, tiri salvezza, attacchi, tiri contro la morte, concentrazione, Nascondersi e simili) SHALL offrire due strade: il dado animato nell'app con un tocco, oppure la faccia del dado vero scritta dal giocatore. Il campo parte vuoto con la tastiera numerica aperta e si conferma solo con un numero da 1 a 20. Poi la scheda aggiunge il bonus e mostra l'esito in un avviso e nel diario.
+I dadi si tirano al tavolo o sul tavolo virtuale; la scheda SHALL dire sempre cosa tirare e cosa sommare (per esempio «1d20+5» o «2d6+3 taglienti») e MUST NOT tirare al posto del giocatore. La scheda chiede il risultato solo quando le serve per aggiornare il personaggio: tiri contro la morte, tiri salvezza su concentrazione, Dadi Vita in un riposo, danni presi, cure ricevute. Il campo parte vuoto e si conferma solo con un numero da 1 a 20.
 
 #### Scenario: Nascondersi
 
 - **WHEN** il personaggio ha Furtività +5, sceglie Nascondersi e il giocatore scrive 11
-- **THEN** il totale 16 supera la CD 15 e il personaggio diventa Invisibile, con un avviso per annullare
+- **THEN** il totale 16 supera la CD 15 e il personaggio diventa Invisibile, e l'azione si può annullare
 
-#### Scenario: Tiro nell'app
+#### Scenario: Prova senza d20
 
-- **WHEN** il giocatore tocca Furtività +5 e sceglie il dado dell'app, che fa 9
-- **THEN** la scheda mostra il dado animato, poi il totale 14 nell'avviso e nel diario
+- **WHEN** il DM chiede una prova di Atletica e il personaggio ha +4
+- **THEN** la scheda mostra «1d20+4» e non chiede nessun numero
 
 #### Scenario: Numero fuori dal d20
 
 - **WHEN** il giocatore scrive 25 nel campo del d20
-- **THEN** il pulsante di conferma resta spento finché il numero non è tra 1 e 20
+- **THEN** la scheda non lo accetta finché il numero non è tra 1 e 20
 
-### Requirement: Tiro di iniziativa
+### Requirement: Iniziativa scritta dal giocatore
 
-Il giocatore SHALL tirare l'iniziativa nell'app o scrivere il d20 grezzo, da 1 a 20; la scheda mostra il bonus e il totale. Il primo tiro di iniziativa apre un combattimento in solitario, oppure scrive nella tabella di iniziativa della campagna.
+La scheda SHALL dire cosa tirare per l'iniziativa (per esempio «1d20+3») e chiedere il d20 grezzo, da 1 a 20; mostra il bonus e il totale. Il primo tiro di iniziativa apre un combattimento in solitario, oppure scrive nell'ordine di iniziativa della campagna.
 
 #### Scenario: Tiro di iniziativa
 
