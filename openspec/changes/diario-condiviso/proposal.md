@@ -1,12 +1,12 @@
 ## In breve (per il proprietario)
 
 Ogni cosa che succede in gioco diventa una riga numerata nel diario del personaggio o dello scontro.
-Il numero lo dà il database stesso quando accetta il cambio, senza costi in più. Solo un incantesimo ad area su più di 5 personaggi passa da una piccola funzione del server.
+Il numero lo dà il database stesso quando accetta il cambio, senza costi in più. Solo un'azione su più di 2 personaggi (per esempio una Palla di fuoco sul gruppo) passa da una piccola funzione del server.
 Senza rete funzionano solo i cambi al tuo personaggio, come hai deciso: aspettano sul telefono e prendono il numero quando la rete torna.
 
 Esempio: hai 18 PF su 20, perdi la rete e segni 8 danni. Intanto il DM ti cura di 5, ma conta solo 2. Quando la rete torna, il danno arriva dopo la cura e tutti vedono 12 PF, con la spiegazione.
 
-Cosa cambia per chi gioca: gli altri vedono un cambio già al suo posto definitivo; se la rete cade mentre il DM passa il turno, l'azione resta «in verifica» finché l'app sa se è arrivata, così il turno non passa due volte; se il DM ti toglie dalla campagna, vale subito per tutti i tuoi personaggi e i tuoi cambi in coda si salvano.
+Cosa cambia per chi gioca: gli altri vedono un cambio già al suo posto definitivo; se la rete cade mentre il DM passa il turno, l'azione resta «in verifica» finché l'app non sa se è arrivata, così il turno non passa due volte; se il DM ti toglie dalla campagna, vale subito per tutti i tuoi personaggi e i tuoi cambi in coda si salvano.
 
 **Stato:** da approvare dal coordinatore; i comportamenti visibili sono requisiti di `capacita-del-prodotto` (`accounts-and-sync`), da approvare dal proprietario.
 
@@ -36,4 +36,4 @@ Nessuna (`skip_specs`): i comportamenti visibili sono requisiti di `accounts-and
 
 ## Impact
 
-Codice: `src/sync/journal/`, `firestore.rules`. Dati: scala `live-data-migration`. Costo: zero in un giorno di sessione, meno di un centesimo nel giorno peggiore (stima, poi misura).
+Codice: `src/sync/journal/`, `firestore.rules`, `functions/`. Dati: scala `live-data-migration`. Costo: zero in un giorno di sessione, meno di un centesimo nel giorno peggiore (stima, poi misura).

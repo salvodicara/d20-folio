@@ -40,12 +40,12 @@ commitId`; a head update needs `next + 1` and `getAfter(entry lastCommit).n == o
   Offline own-character commits wait in the outbox and are accepted, in local order, when the network returns.
   Shared commits are never queued: offline, the button says the network is needed. Every commit is stored on the
   device before it is sent. A commit whose acknowledgement is lost stays "in verifica" (unknown outcome): never
-  resent automatically, and the device starts no other shared action until a server read of the same commit id says
+  resent automatically (each send carries a deadline that rules and function check, so "not accepted" is final after it), and the device starts no other shared action until a server read of the same commit id says
   accepted or not accepted; then the user retries with the same id or discards.
 - **Encounter.** While a character's head names an open encounter, every commit that touches it also writes an
   encounter entry (rules enforce it). The rules check the reference before and after the commit, so entering,
   leaving and moving between encounters write an entry in every encounter involved; every referenced head must be an
-  encounter of the character's campaign. Encounter rules check the author once (campaign and user documents) for the
+  encounter of the character's campaign; a reference to a closed encounter needs no entry and is cleared by the next write. Encounter rules check the author once (campaign and user documents) for the
   whole commit. The encounter journal is the single gapless order of the fight; a participant's
   state is always its character sheet.
 - **Snapshots are a device cache** in IndexedDB, keyed by subject, `n`, engine version and an input hash; invalidated
@@ -54,8 +54,7 @@ commitId`; a head update needs `next + 1` and `getAfter(entry lastCommit).n == o
   encounter where the player has characters). Revocation is immediate because every rule reads membership there; the
   owner's devices clear the stale `campaignId` and `encounterId` on each character's next send.
 - **Rules budget.** Rules allow 20 document accesses per transaction and 10 per single-document request, with no
-  guaranteed cache. Counted without cache, the client transaction covers up to 5 characters plus the encounter,
-  undo included. A commit over 20 accesses (an area action on 6 to 8 characters, the functional maximum) goes to one
+  guaranteed cache, and do not say whether a transaction's reads share the 20. Counted without cache and with the reads, the client transaction covers up to 2 characters plus the encounter, undo included. A commit over 20 accesses (for example an area action on 3 to 8 characters; 8 is the functional maximum) goes to one
   callable function that runs the same transaction with the Admin SDK and its own authorization checks, read live
   from the same documents; one table of negative tests runs against both writers.
 - **Shared entries are self-sufficient**: mechanical results for replay; a private-pack record only as an opaque
