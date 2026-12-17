@@ -11,8 +11,8 @@ mostly copy Firestore or store data into components; derived numbers are compute
 
 ## Decision
 
-- **Shared state** (characters, campaigns, journals): journal stores in `src/sync/`, one per subscribed stream,
-  holding server-confirmed and locally queued events, read with `useSyncExternalStore`.
+- **Shared state** (characters, campaigns, journals): journal stores in `src/sync/`, one per subject journal
+  (ADR-0013), holding accepted entries and the device's queued commits, read with `useSyncExternalStore`.
 - **Engine-derived state** (the sheet, actions, explanations): pure memoized `derive(...)` selectors keyed as in
   `rifondazione-dati-regole` §4.7; never copied into a store.
 - **UI state**: local React state, or a small Zustand store when several screens share it.

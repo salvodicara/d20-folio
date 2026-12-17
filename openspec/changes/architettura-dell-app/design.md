@@ -91,7 +91,7 @@ I confini si controllano con **eslint-plugin-boundaries** (errore subito nell'ed
 
 - **React 19 e React Router 8 restano**: sono maturi e già in uso. Le rotte restano in modalità dati (`createBrowserRouter`) con un caricamento pigro per area.
 - **Tre tipi di stato, tre posti** (ADR-0014):
-  1. _stato condiviso_ (personaggi, campagne, diari): negozi del diario in `src/sync/`, uno per flusso sottoscritto, letti con `useSyncExternalStore`. Un negozio tiene gli eventi confermati dal server e quelli ancora in coda sul dispositivo;
+  1. _stato condiviso_ (personaggi, campagne, diari): negozi del diario in `src/sync/`, uno per diario di soggetto (`diario-condiviso`), letti con `useSyncExternalStore`. Un negozio tiene le righe accettate dal server e i commit ancora in coda sul dispositivo;
   2. _stato derivato dal motore_ (la scheda, le azioni, le spiegazioni): selettori puri `derive(…)` memorizzati con la chiave del punto 4.7 di `rifondazione-dati-regole`; non si copia mai in uno store;
   3. _stato dell'interfaccia_ (pannello aperto, filtro scelto): stato React locale, o un piccolo store Zustand quando più schermate lo condividono.
      `characterStore`, `combatStore` e `undoStore` spariscono: il diario sostituisce le loro azioni, l'annullamento è un evento.

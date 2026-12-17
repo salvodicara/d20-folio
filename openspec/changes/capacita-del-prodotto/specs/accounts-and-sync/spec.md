@@ -96,9 +96,14 @@ Un cambio SHALL vedersi subito sul dispositivo di chi lo fa. Finché il server n
 
 Un cambio in coda che il server rifiuta (per esempio perché nel frattempo l'account è stato bloccato) MUST NOT sparire: l'app SHALL mostrarlo come non salvato, con «Riprova» e «Scarta».
 
+#### Scenario: Campagna lasciata con cambi in coda
+
+- **WHEN** un giocatore fa tre cambi al proprio personaggio senza connessione, e intanto il DM lo toglie dalla campagna
+- **THEN** al ritorno della connessione i tre cambi si salvano nel diario del suo personaggio e nessuno sparisce; il tavolo della campagna non vede più quel personaggio
+
 #### Scenario: Account bloccato con cambi in coda
 
-- **WHEN** un giocatore fa tre cambi al proprio personaggio senza connessione, e intanto l'amministratore blocca per errore il suo account e poi lo sblocca
+- **WHEN** un giocatore fa tre cambi al proprio personaggio senza connessione, e intanto l'amministratore blocca il suo account
 - **THEN** al ritorno della connessione l'app mostra «3 cambi non salvati» con «Riprova» e «Scarta», e nessun cambio sparisce senza una scelta del giocatore
 
 #### Scenario: Conferma persa

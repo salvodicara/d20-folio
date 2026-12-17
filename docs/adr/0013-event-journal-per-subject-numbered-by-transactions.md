@@ -31,8 +31,10 @@ own character work offline. The sequencer existed mainly so that any write could
   per subject with `n = next`, and set each head to `next + 1` and `lastCommit = commitId`.
 - **Rules prove the number.** An entry needs `getAfter(head).next == n + 1` and `getAfter(head).lastCommit ==
 commitId`; a head update needs `next + 1` and `getAfter(entry lastCommit).n == old next`. No repeat, no gap, no entry
-  without its head. Writers: the character's owner or a member of the campaign in the head; for an encounter, a member
-  of its campaign. Entries are create-only.
+  without its head. Authority comes from documents the rules read: a character head is created only by the owner of the
+  character document, an encounter head only by the campaign's DM; the owner never changes. Writers: the character's
+  owner, or a member of the head's campaign while the owner is still a member; for an encounter, a member of its
+  campaign. Entries are create-only.
 - **Order of acceptance.** A subject's order is the order in which the server accepts the transactions that touch it.
   Offline own-character commits wait in the outbox and are accepted, in local order, when the network returns.
   Shared commits are never queued: offline, the button says the network is needed.
@@ -95,7 +97,9 @@ commitId`; a head update needs `next + 1` and `getAfter(entry lastCommit).n == o
 ### Negative
 
 - Our own outbox (about 150 lines over the state ledger every option needed) instead of the SDK write queue.
-- A commit can touch at most 9 subjects (rules allow 20 document reads per transaction); the table's largest case is 7.
+- Rules count document reads per write and sum them (10 per write, 20 per transaction); without the cache the docs
+  only say "may" apply, a commit is guaranteed for the encounter plus 3 characters. The prototype measures the real
+  bound; the fallback copies writers into each head (`diario-condiviso`, design point 3).
 
 ### Risks
 

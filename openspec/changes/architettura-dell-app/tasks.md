@@ -6,7 +6,7 @@ Ogni compito nomina il test o il controllo che lo prova. L'ordine segue il punto
 
 I compiti del diario degli eventi (prima 1.1–1.3 e 4.2–4.12) sono nella modifica `diario-condiviso`.
 
-- [ ] 1.4 ADR 0012–0016 passano da «proposed» ad «accepted» quando il coordinatore approva questa modifica; ADR-0002 si segna «superseded by 0013» quando 0013 è accettato. Controllo: l'indice `docs/adr/README.md` e gli stati coincidono.
+- [ ] 1.4 ADR 0012, 0014, 0015 e 0016 passano da «proposed» ad «accepted» quando il coordinatore approva questa modifica (ADR-0013 appartiene a `diario-condiviso`, compito 1.5). Controllo: l'indice `docs/adr/README.md` e gli stati coincidono.
 - [ ] 1.5 Requisiti di comportamento in `capacita-del-prodotto`, approvati prima del codice del gruppo 6 e di `diario-condiviso`: `accounts-and-sync` «Cambi fuori linea», «Azioni condivise senza rete», «Un'azione resta intera nell'ordine», «Ordine provvisorio e ordine definitivo», «Cambi non salvati», «Account bloccato»; `content-licensing` «Accesso tolto», «Pacchetto scaricato dopo l'accesso», «Accesso mancante», «Diario e resoconto condivisi». Approva: il proprietario (cambiano ciò che il giocatore vede; risposte del 2026-12-17). Controllo: `openspec validate capacita-del-prodotto --strict` verde.
 
 ## 2. Confini e sicurezza (subito, senza toccare il motore)
