@@ -26,7 +26,7 @@ Nel riposo breve il giocatore SHALL spendere i Dadi Vita uno alla volta: la sche
 
 ### Requirement: Riposo lungo
 
-Alla fine del riposo lungo la scheda SHALL riportare i PF al massimo, togliere i PF temporanei, restituire tutti i Dadi Vita, riportare al normale il massimo dei PF e le caratteristiche ridotte (salvo un effetto che dica altrimenti) e togliere un livello di Indebolimento. Durante il riposo il personaggio dorme ed è Privo di Sensi, quindi la concentrazione finisce. Le condizioni con una fine nota che scade durante il riposo finiscono da sole; la scheda chiede solo di quelle senza una fine nota.
+Alla fine del riposo lungo la scheda SHALL riportare i PF al massimo, togliere i PF temporanei, restituire tutti i Dadi Vita, riportare al normale il massimo dei PF e le caratteristiche ridotte (salvo un effetto che dica altrimenti) e togliere un livello di Indebolimento. Le condizioni con una fine nota che scade durante il riposo finiscono da sole; la scheda chiede solo di quelle senza una fine nota.
 
 #### Scenario: Dopo una giornata dura
 
@@ -37,11 +37,6 @@ Alla fine del riposo lungo la scheda SHALL riportare i PF al massimo, togliere i
 
 - **WHEN** il personaggio è Affascinato da un effetto senza durata nota e fa un riposo lungo
 - **THEN** la scheda chiede se togliere Affascinato
-
-#### Scenario: Concentrazione e sonno
-
-- **WHEN** il personaggio è concentrato su un incantesimo e fa un riposo lungo
-- **THEN** la concentrazione finisce e la spiegazione cita il sonno (Privo di Sensi, quindi Incapacitato)
 
 ### Requirement: Inizio del riposo
 
@@ -58,6 +53,20 @@ Per iniziare un riposo SHALL servire almeno 1 PF; un riposo lungo SHALL iniziare
 - **THEN** la scheda spiega che servono 16 ore tra due riposi lunghi e offre «Riposa comunque»
 
 ## ADDED Requirements
+
+### Requirement: Sonno e concentrazione nel riposo lungo
+
+Quando il personaggio dorme durante il riposo lungo SHALL avere la condizione Privo di Sensi, quindi la concentrazione finisce. Chi riposa senza dormire (come con Trance) non perde la concentrazione per il sonno.
+
+#### Scenario: Concentrazione e sonno
+
+- **WHEN** il personaggio è concentrato su un incantesimo e fa un riposo lungo dormendo
+- **THEN** la concentrazione finisce e la spiegazione cita il sonno (Privo di Sensi, quindi Incapacitato)
+
+#### Scenario: Riposo in trance
+
+- **WHEN** un elfo concentrato su un incantesimo fa un riposo lungo in trance
+- **THEN** la concentrazione non finisce per il sonno
 
 ### Requirement: Ricarica delle risorse nel riposo
 

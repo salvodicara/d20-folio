@@ -1,6 +1,6 @@
 # Tasks
 
-Ogni compito è test-first: il test porta il nome qualificato dello scenario che prova (`capacità` + «scenario»). Ogni gruppo dice cosa deve esistere prima (il passo di `rifondazione-dati-regole`, indicato come «rifo N», o un'altra modifica) e chi approva.
+Ogni compito è test-first: il test porta l'identificatore qualificato dello scenario che prova (`capacità/scenario`, come in `cancelli-spec`). Ogni gruppo dice cosa deve esistere prima (il passo di `rifondazione-dati-regole`, indicato come «rifo N», o un'altra modifica) e chi approva.
 
 ## 0. Prima di costruire
 
@@ -9,7 +9,7 @@ Ogni compito è test-first: il test porta il nome qualificato dello scenario che
 
 ## 1. Dadi al tavolo (`dice-entry`)
 
-Prima: rifo 5 (fetta verticale). Approva: il coordinatore.
+Prima: rifo 4 (fetta verticale). Approva: il coordinatore.
 
 - [ ] 1.1 La scheda dice cosa tirare e chiede il d20 solo quando serve; campo vuoto e limitato a 1–20 (difetti: il campo partiva da 10; l'iniziativa accettava 25 o 99). Test: `dice-entry` «Nascondersi», «Prova senza d20», «Numero fuori dal d20», «Tiro di iniziativa», «Iniziativa fuori dal d20».
 - [ ] 1.2 Esito dal d20, con 1 e 20 naturali solo per gli attacchi, e vantaggio. Test: `dice-entry` «Attacco contro una CA nota», «Uno naturale contro una CA bassa», «Venti naturale contro una CA alta», «Prova con venti naturale», «Tiro salvezza con vantaggio», «Attacco con vantaggio», «Vantaggio e svantaggio insieme».
@@ -26,7 +26,7 @@ Prima: rifo 6 (regole di calcolo come record, `derive` con le parti) e la modifi
 
 ## 3. Turno, attacchi e critici (`actions-and-turn`)
 
-Prima: rifo 5. Approva: il coordinatore.
+Prima: rifo 4. Approva: il coordinatore.
 
 - [ ] 3.1 Gruppi, ricerca e preferite (difetto: le reazioni non si potevano fissare). Test: `actions-and-turn` «Filtro per tipo», «Ricerca in inglese», «Reazione preferita».
 - [ ] 3.2 Inizio, fine del turno e round (difetto: la Reazione tornava a fine turno). Test: `actions-and-turn` «Reazione usata nel turno dei nemici», «Reazione usata nel proprio turno», «Fine del turno», «Durata che scade a fine turno», «Round in solitario», «Azione ridata a mano».
@@ -36,7 +36,7 @@ Prima: rifo 5. Approva: il coordinatore.
 
 ## 4. PF, reazioni e morte (`hit-points`, `death-saves`)
 
-Prima: rifo 5, la modifica di `overrides-and-undo` e lo 0.1. Approva: il coordinatore; i dati salvati passano da `live-data-migration` con il sì del proprietario.
+Prima: rifo 4 (fetta verticale e recinto delle versioni, 4.5), la modifica di `overrides-and-undo` e lo 0.1. Approva: il coordinatore; i dati salvati passano da `live-data-migration` con il sì del proprietario.
 
 - [ ] 4.1 Cambio di PF con Invio e PF sempre visibili (difetto: Invio non faceva nulla). Test: `hit-points` «Invio applica il danno», «Personaggio ferito», «Danni assorbiti in parte dai temporanei».
 - [ ] 4.2 PF temporanei a scelta. Test: `hit-points` «Nuovi PF temporanei più bassi», «Sostituire con un valore più basso».
@@ -60,7 +60,7 @@ Prima: rifo 6 (condizioni migrate). Approva: il coordinatore.
 Prima: rifo 7 (classi e risorse). Approva: il coordinatore.
 
 - [ ] 6.1 Riposo breve un dado alla volta. Test: `rests` «Due Dadi Vita», «Minimo di 1 PF per dado», «Dadi Vita di taglie diverse».
-- [ ] 6.2 Riposo lungo e ricarica secondo la descrizione (difetto: il riposo lungo contava sempre come alba). Test: `rests` «Dopo una giornata dura», «Condizione senza fine nota», «Concentrazione e sonno», «Recupero arcano nel riposo», «Ira nel riposo breve»; `class-resources` «Arriva l'alba», «Alba sconosciuta».
+- [ ] 6.2 Riposo lungo e ricarica secondo la descrizione (difetto: il riposo lungo contava sempre come alba). Test: `rests` «Dopo una giornata dura», «Condizione senza fine nota», «Concentrazione e sonno», «Riposo in trance», «Recupero arcano nel riposo», «Ira nel riposo breve»; `class-resources` «Arriva l'alba», «Alba sconosciuta».
 - [ ] 6.3 Inizio, interruzione e annullamento del riposo. Test: `rests` «Riposo da stabile», «Riposo lungo troppo presto», «Riposo breve interrotto», «Riposo lungo interrotto dopo tre ore», «Riposo lungo ripreso», «Riposo annullato».
 - [ ] 6.4 Usi, riserve e Ispirazione nel diario. Test: `class-resources` «Risorsa con 3 usi», «Imposizione delle mani», «Punti stregoneria in slot», «Spendere l'ispirazione».
 - [ ] 6.5 Recupero arcano nel riposo breve (difetto: si usava in qualsiasi momento). Test: `class-resources` «Mago di 6° livello», «Fuori dal riposo».
@@ -77,7 +77,7 @@ Prima: rifo 9 (incantesimi). Approva: il coordinatore.
 
 ## 8. Diario e annullamento (`session-log`)
 
-Prima: rifo 5, la modifica di `overrides-and-undo`, lo 0.1 e il recinto delle versioni (rifo 13). Approva: il proprietario per la migrazione dei dati salvati (`live-data-migration`).
+Prima: rifo 4 (con il recinto delle versioni, 4.5), la modifica di `overrides-and-undo` e lo 0.1. Approva: il proprietario per la migrazione dei dati salvati (`live-data-migration`).
 
 - [ ] 8.1 Diario per sessione, mai cancellato, con le eccezioni alla regola (difetti: «cancella tutto» senza conferma; cronologia persa ricaricando). Test: `session-log` «Uno slot speso», «Niente cancellazione», «Sessione della settimana scorsa».
 - [ ] 8.2 Annullare e ripristinare righe. Test: `session-log` «Lancio annullato», «Cura registrata per errore», «Riga ripristinata».

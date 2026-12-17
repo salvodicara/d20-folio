@@ -5,7 +5,7 @@ Read-only spike. The cases are in [`spike-cases/`](spike-cases/), one YAML file 
 (see [`spike-cases/README.md`](spike-cases/README.md)). [`spike-cases/kinds-map.yml`](spike-cases/kinds-map.yml)
 holds the denominator for the verdict: 47 Grant kinds and 25 rare spell fields. Every file parses with `yaml@2.9.0`;
 that is the only execution so far. The mapping is by hand and no engine has run these cases: the sufficiency claim
-below stays unproven until the vocabulary contract runs on them (`../tasks.md`, group 4). Each case file opens with
+below stays unproven until the vocabulary contract runs on them (`../tasks.md`, group 5). Each case file opens with
 three lines: what dnd5e ships, our classification, and what the engine needs.
 Evidence comes from `foundryvtt/dnd5e` (default branch 6.2.x; the rules features below are already in
 `release-6.1.2`), read with `gh api`: `packs/_source/{spells24,classes24,actors24}`, `module/filter.mjs`,

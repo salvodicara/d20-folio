@@ -4,9 +4,9 @@ Questa modifica si costruisce prima di qualsiasi codice delle altre modifiche at
 
 ## 1. Scenario con il suo test
 
-- [ ] 1.1 Convenzione: ogni scenario ha l'identificatore qualificato `capacità/requisito/scenario`; un test lo cita per intero. Test: un esempio documentato in `CLAUDE.md`.
+- [ ] 1.1 Convenzione: ogni scenario ha l'identificatore qualificato `capacità/scenario`, unico nella sua capacità (resta lo stesso se il requisito cambia nome); un test lo cita per intero. Test: un esempio documentato in `CLAUDE.md`; due scenari con lo stesso nome nella stessa capacità fanno fallire il controllo.
 - [ ] 1.2 Mappa scenario-test registrata nel repository, generata dai test e rivista: ogni cambio della mappa nella pull request richiede una riga di revisione. Test: una mappa cambiata senza revisione fa fallire la CI.
-- [ ] 1.3 Controllo in CI: fallisce quando uno scenario di `openspec/specs/` o di una modifica attiva non ha nessun test, o quando un test cita uno scenario che non esiste. Le specifiche dell'app classica partono da un elenco di eccezioni che può solo scendere. Test: togliere apposta il test di uno scenario fa fallire il controllo; un test con un identificatore inventato lo fa fallire.
+- [ ] 1.3 Controllo in CI: fallisce quando uno scenario di `openspec/specs/` non ha nessun test; quando lo scenario di una modifica attiva non ha test ma il compito che lo nomina è segnato fatto; o quando un test cita uno scenario che non esiste. Gli scenari di compiti non ancora fatti, e quelli di una modifica di sole specifiche, non bloccano. Le specifiche dell'app classica partono da un elenco di eccezioni che può solo scendere. Test: togliere apposta il test di uno scenario fa fallire il controllo; segnare fatto un compito senza il test del suo scenario lo fa fallire; un test con un identificatore inventato lo fa fallire.
 
 ## 2. Commit con la sua modifica
 

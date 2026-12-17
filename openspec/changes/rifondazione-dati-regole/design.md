@@ -49,7 +49,7 @@ rules-data/                     (pubblico, solo SRD 5.2.1)
 content-pack/rules-data/        (privato, stesso albero, stesso schema)
 ```
 
-Un record d'esempio per tipo (ID e campi illustrativi; i nomi esatti li fissano i compiti 4.1 e 6.1). Ogni record ha anche `source` e `ruleText`, mostrati per intero solo nel primo:
+Un record d'esempio per tipo (ID e campi illustrativi; i nomi esatti li fissano i compiti 5.1 e 6.1). Ogni record ha anche `source` e `ruleText`, mostrati per intero solo nel primo:
 
 ```yaml
 # rules/armor-class.yaml: regola di calcolo
@@ -134,7 +134,7 @@ Ogni elemento e **ogni regola di calcolo del motore** (formula della CA, Difesa 
 ### 3. I 18 mattoni (lista canonica)
 
 1. `activity`, di dieci tipi: attack, save, check, damage, heal (con PF temporanei), utility, cast, summon, transform, enchant.
-2. `change {key, type, value, phase}`: tipi add, override, upgrade, downgrade, multiply e regole di tiro; chiavi da una lista chiusa e tipizzata (punto 4, compito 4.1).
+2. `change {key, type, value, phase}`: tipi add, override, upgrade, downgrade, multiply e regole di tiro; chiavi da una lista chiusa e tipizzata (punto 4, compito 5.1).
 3. `conditions`: il filtro `{k, v, o}` di dnd5e, più `roll.advantage`, `target.*` e interruttori del giocatore.
 4. `advancement`: HitPoints, ItemGrant, ItemChoice, ScaleValue, Trait, ASI, Subclass.
 5. `uses` e `consumption`, con periodi di ricarica: turno, round, riposo breve, riposo lungo, alba, salita di livello.
@@ -152,17 +152,17 @@ Ogni elemento e **ogni regola di calcolo del motore** (formula della CA, Difesa 
 17. operazione `swap`;
 18. `narrative`, con una ragione rivista (punto 14).
 
-La spike contava le cinque operazioni come una voce sola (14 voci); qui ciascuna è un mattone. Ogni mattone nuovo richiede una modifica a questo design; la guardia del compito 14.4 lo impone.
+La spike contava le cinque operazioni come una voce sola (14 voci); qui ciascuna è un mattone. Ogni mattone nuovo richiede una modifica a questo design; la guardia del compito 14.3 lo impone.
 
 **Quota «solo dati»: 157 dei 161 tipi di regola di oggi (97%)**, contata a mano per tipo; si riconta per elemento dopo il primo tipo migrato (`research/spike.md`).
 
 ### 4. Contratto del vocabolario
 
-I 18 mattoni sono un contratto solo quando ogni campo ha un tipo, ogni operazione ha ingressi e uscite e ogni regola di rifiuto è scritta. Il contratto si scrive come schemi Zod versionati e discriminati (`schemaVersion` su ogni record), esportati come JSON Schema, prima di convertire il catalogo (compito 4.1).
+I 18 mattoni sono un contratto solo quando ogni campo ha un tipo, ogni operazione ha ingressi e uscite e ogni regola di rifiuto è scritta. Il contratto si scrive come schemi Zod versionati e discriminati (`schemaVersion` su ogni record), esportati come JSON Schema, prima di convertire il catalogo (compito 5.1).
 
 **4.1 Operandi tipizzati.** Ogni chiave di `change.key` sta in una lista chiusa, registrata come artefatto, che per ogni chiave dice: il tipo del valore (numero, formula `Numero`, booleano, ID di un tipo dato, tipo di danno), i modi permessi (add, override, upgrade, downgrade, multiply), la fase e i contesti in cui vale (personaggio, oggetto, mostro, evocazione, tiro). Ogni percorso `@…` delle formule ha la stessa lista: ciò che oggi è `FIELD` diventa un elenco chiuso per percorso. Una chiave, un modo o un contesto fuori lista rifiuta il record con un errore che lo nomina.
 
-**4.2 Fasi e precedenza.** `derive` applica i cambi per fase: base → caratteristiche → valori derivati (competenza, tiri salvezza, abilità, CA, iniziativa, velocità) → finale. Dentro una fase l'ordine è quello di Foundry dnd5e: multiply, add, downgrade, upgrade, override; poi la `priority` dichiarata; a parità, l'ID del record. Ogni divisione e moltiplicazione arrotonda per difetto, salvo una regola che dica di arrotondare per eccesso (SRD 5.2.1, «Round Down»).
+**4.2 Fasi e precedenza.** `derive` applica i cambi per fase: base → caratteristiche → valori derivati (competenza, tiri salvezza, abilità, CA, iniziativa, velocità) → finale. Dentro una fase l'ordine è: multiply, add, downgrade, upgrade, override; poi la `priority` dichiarata; a parità, l'ID del record. Ogni divisione e moltiplicazione arrotonda per difetto, salvo una regola che dica di arrotondare per eccesso (SRD 5.2.1, «Round Down»).
 
 **4.3 Identità di cumulo.** Ogni effetto ha una chiave di cumulo, di base l'ID della sua fonte. Effetti con la stessa chiave non si sommano: vale il più forte e, a parità, il più recente (SRD 5.2.1, «Combining Spell Effects»). Restano regole fisse: un solo calcolo della CA base (il più alto, il giocatore può sceglierne un altro); la competenza si aggiunge una sola volta a un tiro; Maestria raddoppia la competenza solo se un altro privilegio non la raddoppia già; la resistenza vale una volta per danno; la copertura più protettiva vale da sola; vantaggio e svantaggio contano una volta.
 
@@ -170,7 +170,7 @@ I 18 mattoni sono un contratto solo quando ogni campo ha un tipo, ogni operazion
 
 **4.5 Formule: calcoli e richieste di dadi.** Una formula ha uno di due tipi. `Numero`: interi, percorsi, aritmetica e funzioni; il motore la calcola. `Dadi`: termini di dadi più una parte `Numero`; il motore non la tira mai, semplifica la parte fissa e mostra cosa tirare («2d6+3»); il risultato arriva da fuori, scritto dal giocatore. Ogni campo dichiara quale tipo accetta; dadi in un campo `Numero` sono rifiutati (grammatica al punto 5).
 
-**4.6 Eventi: ordine, causa e limiti.** Ogni evento ha un ID, la sua causa (l'azione del giocatore o l'evento che l'ha prodotto) e un numero d'ordine per personaggio. Le azioni del giocatore si applicano in ordine; gli eventi che scattano da un'azione si applicano in ampiezza, nell'ordine dei trigger per ID del record. Una catena si ferma a profondità 8: l'evento in più non si applica, va nel diario degli errori e la scheda mostra «regola non completata». Un evento consegnato due volte si applica una volta sola (stesso ID). Un'attività che aspetta un risultato esterno (un d20, un danno) è salvata come richiesta in attesa e riprende dopo un ricaricamento. Spendere le risorse di un'attività e applicarne il primo effetto è un solo evento: o tutto o niente. Annullare segue `overrides-and-undo`: l'evento esce dal calcolo e i successivi si rigiocano.
+**4.6 Eventi: ordine, causa e limiti.** Ogni evento ha un ID, la sua causa (l'azione del giocatore o l'evento che l'ha prodotto) e un numero d'ordine per personaggio. Le azioni del giocatore si applicano in ordine; gli eventi che scattano da un'azione si applicano in ampiezza, nell'ordine dei trigger per ID del record. Una catena si ferma a profondità 8: l'evento in più non si applica, va nel diario degli errori e la scheda mostra «regola non completata». Un evento consegnato due volte si applica una volta sola (stesso ID). Un'attività che aspetta un risultato esterno (un d20, un danno) è salvata come richiesta in attesa e riprende dopo un ricaricamento. Spendere le risorse di un'attività e applicarne il primo effetto è un solo evento: o tutto o niente. Ogni evento salva la sua traccia: la revisione della regola applicata, i dati di partenza, i risultati scritti dal giocatore, le alternative scelte e il risultato; la spiegazione di un evento passato legge questa traccia, non il catalogo di oggi. Annullare segue `overrides-and-undo`: l'evento esce dal calcolo e i successivi si rigiocano riusando i risultati, le scelte e le revisioni salvati nelle loro tracce; cambia solo lo stato da cui partono.
 
 **4.7 Identità della cache.** `derive` è memorizzato per: revisione del personaggio, hash del catalogo pubblico, revisione del pacchetto privato caricato, revisioni dell'homebrew usato e contesto della campagna (regole della casa, ora del giorno, fatti dello scontro). Cambiare uno di questi ricalcola la scheda, anche senza modifiche al personaggio.
 
@@ -180,7 +180,7 @@ I 18 mattoni sono un contratto solo quando ogni campo ha un tipo, ogni operazion
 
 **4.10 Testo con parametri.** Il testo breve di una regola nei cataloghi usa segnaposto legati ai campi del record (`{damage}`, `{range}`, `{dc}`): i numeri si mostrano dai dati e non si ripetono nel testo. Una guardia segnala un numero scritto nel testo che ripete un campo del record.
 
-**4.11 Prova prima della conversione.** Il contratto è accettato solo quando esegue i casi della spike (`research/spike-cases/`, i casi del pacchetto nei test del pacchetto) e i loro esempi d'oro, scritti dal testo SRD, passano (compito 4.3). Un caso che il contratto non esprime ferma la conversione finché il design non cambia.
+**4.11 Prova prima della conversione.** Il contratto è accettato solo quando esegue i casi della spike (`research/spike-cases/`, i casi del pacchetto nei test del pacchetto) e i loro esempi d'oro, scritti dal testo SRD, passano (compito 5.4). I casi che hanno bisogno di codice (trasformazione, oggetti creati, reazioni ai tiri altrui) girano sui loro `engine-hooks/`, costruiti nello stesso gruppo. Un caso che il contratto non esprime ferma la conversione finché il design non cambia.
 
 ### 5. Grammatica e tipi delle formule
 
@@ -268,8 +268,8 @@ L'ordine segue le dipendenze:
 2. il confronto con l'oracolo;
 3. la base fissata: le uscite del corpus e di `derived-digest` registrate e immutabili, e l'harness riscritto provato sul codice di oggi, senza toccare il motore;
 4. solo dopo, la cancellazione del kernel `mechanics-*`, confrontata con quella base;
-5. il contratto del vocabolario, eseguito sui casi della spike;
-6. una **fetta verticale** eseguibile: attività → risultato esterno → danno tipizzato → resistenze e immunità → PF → concentrazione e morte → diario → annullamento;
+5. il primo passo di costruzione: una **fetta verticale** eseguibile (attività → risultato esterno → danno tipizzato → resistenze e immunità → PF → concentrazione e morte → diario → annullamento), con il recinto delle versioni dei dati salvati;
+6. il contratto del vocabolario completo, eseguito su tutti i casi della spike, prima di qualsiasi conversione ampia;
 7. il resto dello scheletro (schema completo, caricatore, `derive`, condizioni ed equipaggiamento), poi classi, specie, background e talenti, incantesimi, oggetti, mostri, pacchetto privato, homebrew salvato.
 
 Ogni tipo va in produzione appena verificato (proprietario, 2026-12-17), come correzione: personaggi identici tranne le correzioni elencate.
@@ -278,7 +278,7 @@ Ogni tipo va in produzione appena verificato (proprietario, 2026-12-17), come co
 
 ### 13. Homebrew salvato e recinto delle versioni
 
-Oggi un privilegio homebrew salva le sue regole come `Grant[]` dentro il personaggio (`CustomFeature.grants`). Questi dati cambiano forma con la disciplina di ADR-0010, che ADR-0011 conserva:
+Oggi un privilegio homebrew salva le sue regole come `Grant[]` dentro il personaggio (`CustomFeature.grants`). Questi dati cambiano forma con la disciplina di ADR-0010, che ADR-0011 conserva. Versione dei dati, ricaricamento forzato e recinto si costruiscono con la fetta verticale (compito 4.5), prima di qualsiasi cambio di forma dei dati salvati, anche quelli di `sessione-prossima-campagna`:
 
 - **Versione dei dati**: ogni documento salvato porta la versione del suo schema.
 - **Un rilascio, ricaricamento forzato**: il cambio di forma esce in un solo rilascio che obbliga ogni scheda aperta a ricaricarsi.

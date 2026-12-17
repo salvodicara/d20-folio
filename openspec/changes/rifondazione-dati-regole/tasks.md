@@ -22,17 +22,22 @@ Ogni compito nomina il test che lo prova. Ogni gruppo dal 6 in poi si chiude con
 
 - [ ] 3.1 Cancellare il kernel `mechanics-*` (~25.700 righe) e i suoi 2 punti d'uso. Test: suite completa verde; corpus e `derived-digest` identici alla base di 2.1.
 
-## 4. Contratto del vocabolario
+## 4. Fetta verticale: il primo passo di costruzione
 
-- [ ] 4.1 Il contratto del design (punto 4) come schemi Zod versionati e discriminati: lista chiusa e tipizzata delle chiavi e dei percorsi, ingressi e uscite di ogni operazione, contesti permessi, regole di rifiuto, fasi, precedenza e identità di cumulo. Test: per ogni regola di rifiuto un record d'esempio violato apposta è rifiutato con un errore che lo nomina.
-- [ ] 4.2 Parser e tipi delle formule (design, punto 5): `Numero` e `Dadi`, meno unario, divisione per difetto, arità, `step`, dadi validi, percorsi sconosciuti. Test: ogni formula del corpus si analizza; un esempio per ogni errore è rifiutato.
-- [ ] 4.3 Il contratto eseguito sui casi della spike prima di qualsiasi conversione ampia: ogni caso di `research/spike-cases/` (e i due del pacchetto, nei test del pacchetto) gira nell'esecutore del contratto, con un esempio d'oro scritto dal testo SRD. Test: ogni caso passa; un caso che il contratto non esprime fa fallire il compito.
+Costruisce solo lo schema, la grammatica e l'esecutore che servono a questa fetta; il resto arriva nel gruppo 5.
 
-## 5. Fetta verticale
+- [ ] 4.1 Un attacco con arma e un incantesimo con tiro salvezza, su un personaggio di prova, dall'inizio alla fine: attività → risultato scritto dal giocatore → danno tipizzato → resistenze e immunità → PF temporanei e PF → tiro su concentrazione e tiri contro la morte → diario → annullamento con nuova esecuzione. Test: scenari `hit-points` «Danni assorbiti in parte dai temporanei», `death-saves` «Colpo critico a terra», `overrides-and-undo` «Senza la cura il colpo porta a 0».
+- [ ] 4.2 Sicurezza degli eventi (design, punto 4.6). Test: ricaricare durante un'attività in attesa la riprende; un evento consegnato due volte si applica una volta; una catena di trigger oltre la profondità 8 si ferma con «regola non completata»; una spesa di risorse a metà non resta applicata.
+- [ ] 4.3 Identità della cache (design, punto 4.7). Test: correggere un numero del catalogo, senza toccare il personaggio, cambia la scheda.
+- [ ] 4.4 Traccia degli eventi (design, punto 4.6). Test: scenario `rule-explanations` «Regola corretta dopo l'evento»; annullare un evento rigioca i successivi con i risultati e le revisioni salvati.
+- [ ] 4.5 Versione dei dati salvati, ricaricamento forzato e recinto di scrittura (design, punto 13), prima di qualsiasi cambio di forma dei dati salvati. Test: una scheda rimasta aperta con la versione vecchia non sovrascrive la forma nuova; un cambio in coda fuori linea è rifiutato e si riapplica dopo il ricaricamento, senza perdite (scenario `data-safety` «Scheda rimasta aperta»).
 
-- [ ] 5.1 Un attacco con arma e un incantesimo con tiro salvezza, su un personaggio di prova, dall'inizio alla fine: attività → risultato scritto dal giocatore → danno tipizzato → resistenze e immunità → PF temporanei e PF → tiro su concentrazione e tiri contro la morte → diario → annullamento con nuova esecuzione. Test: scenari `hit-points` «Danni assorbiti in parte dai temporanei», `death-saves` «Colpo critico a terra», `overrides-and-undo` «Senza la cura il colpo porta a 0».
-- [ ] 5.2 Sicurezza degli eventi (design, punto 4.6). Test: ricaricare durante un'attività in attesa la riprende; un evento consegnato due volte si applica una volta; una catena di trigger oltre la profondità 8 si ferma con «regola non completata»; una spesa di risorse a metà non resta applicata.
-- [ ] 5.3 Identità della cache (design, punto 4.7). Test: correggere un numero del catalogo, senza toccare il personaggio, cambia la scheda.
+## 5. Contratto del vocabolario, prima di ogni conversione ampia
+
+- [ ] 5.1 Il contratto del design (punto 4) come schemi Zod versionati e discriminati: lista chiusa e tipizzata delle chiavi e dei percorsi, ingressi e uscite di ogni operazione, contesti permessi, regole di rifiuto, fasi, precedenza e identità di cumulo. Test: per ogni regola di rifiuto un record d'esempio violato apposta è rifiutato con un errore che lo nomina.
+- [ ] 5.2 Parser e tipi delle formule (design, punto 5): `Numero` e `Dadi`, meno unario, divisione per difetto, arità, `step`, dadi validi, percorsi sconosciuti. Test: ogni formula del corpus si analizza; un esempio per ogni errore è rifiutato.
+- [ ] 5.3 I casi con codice in `engine-hooks/`: trasformazione, oggetti creati, reazioni ai tiri altrui, scambio d'azione (la pipeline del danno è già nella fetta). Test: uno scenario per caso.
+- [ ] 5.4 Il contratto eseguito sui casi della spike: ogni caso di `research/spike-cases/` (e i due del pacchetto, nei test del pacchetto) gira nell'esecutore, con un esempio d'oro scritto dal testo SRD. Test: ogni caso passa; un caso che il contratto non esprime fa fallire il compito e ferma i gruppi dal 6 in poi.
 
 ## 6. Scheletro completo
 
@@ -75,17 +80,15 @@ Ogni compito nomina il test che lo prova. Ogni gruppo dal 6 in poi si chiude con
 - [ ] 12.1 Pacchetto privato nello stesso formato, con la sua licenza, il testo delle regole solo dentro il pacchetto. Test: validazione dello schema su tutto il pacchetto; la guardia `srd-boundary` non trova testo privato nel repository.
 - [ ] 12.2 Esempi d'oro del pacchetto controllati a mano sui libri del proprietario, insieme a lui. Test: un esempio d'oro per ogni classe e sottoclasse del pacchetto.
 
-## 13. Homebrew salvato e recinto delle versioni
+## 13. Homebrew salvato
 
 - [ ] 13.1 Lo stesso schema Zod valida l'homebrew a runtime. Test: scenario `rules-data` «Homebrew malformato».
-- [ ] 13.2 Versione dei dati, ricaricamento forzato e recinto di scrittura (design, punto 13). Test: una scheda rimasta aperta con la versione vecchia non sovrascrive la forma nuova; un cambio in coda fuori linea è rifiutato e si riapplica dopo il ricaricamento, senza perdite (scenario `data-safety` «Scheda rimasta aperta»).
-- [ ] 13.3 Migrare `CustomFeature.grants` (e ogni meccanica di oggetti salvata nei personaggi) con la scala `live-data-migration`: copia, prova a secco, sì del proprietario, applicazione ripetibile, verifica. Test: la prova a secco sulle copie dà schede identiche prima e dopo ed elenca i record «da rivedere»; una migrazione interrotta a metà si completa rilanciandola; un record che lo schema non esprime resta com'era, segnato, e il personaggio si apre (scenario `rules-data` «Privilegio homebrew salvato»).
+- [ ] 13.2 Migrare `CustomFeature.grants` (e ogni meccanica di oggetti salvata nei personaggi) con la scala `live-data-migration`: copia, prova a secco, sì del proprietario, applicazione ripetibile, verifica. Test: la prova a secco sulle copie dà schede identiche prima e dopo ed elenca i record «da rivedere»; una migrazione interrotta a metà si completa rilanciandola; un record che lo schema non esprime resta com'era, segnato, e il personaggio si apre (scenario `rules-data` «Privilegio homebrew salvato»).
 
 ## 14. Motore e guardie permanenti
 
-- [ ] 14.1 I casi con codice in `engine-hooks/`: trasformazione, oggetti creati, reazioni ai tiri altrui, pipeline del danno, scambio d'azione. Test: uno scenario per caso.
-- [ ] 14.2 Catalogo e testi caricati a richiesta; bundle di folio-core senza il catalogo inglese, sotto 150 KB gzip. Test: la guardia del budget del bundle.
-- [ ] 14.3 Il confronto SRD (1.1) gira in CI a ogni modifica, sui riferimenti fissati e mai scaricati. Test: un numero SRD sbagliato fa fallire la CI.
-- [ ] 14.4 Test di estensione e guardie della definizione di «fatto» (design, punto 8): un incantesimo SRD nuovo, un talento con un trigger e un oggetto homebrew si aggiungono senza codice; nessun mattone fuori dai 18; 0 rami per ID di entità; tracciabilità di ogni valore derivato; segnali di righe. Test: ogni test di estensione passa; ogni guardia fallisce se violata apposta.
-- [ ] 14.5 Prestazioni misurate in un browser vero (design, punto 8). Test: `derive` di un personaggio di 20° livello e la ripetizione di una sessione di diario restano sotto il limite scritto alla prima misura.
-- [ ] 14.6 Rapporto delle parti `narrative`, per ragione e per tipo. Test: il rapporto è generato in CI; il numero non sale senza una modifica a questo design e `unsupported` resta 0 nell'SRD.
+- [ ] 14.1 Catalogo e testi caricati a richiesta; bundle di folio-core senza il catalogo inglese, sotto 150 KB gzip. Test: la guardia del budget del bundle.
+- [ ] 14.2 Il confronto SRD (1.1) gira in CI a ogni modifica, sui riferimenti fissati e mai scaricati. Test: un numero SRD sbagliato fa fallire la CI.
+- [ ] 14.3 Test di estensione e guardie della definizione di «fatto» (design, punto 8): un incantesimo SRD nuovo, un talento con un trigger e un oggetto homebrew si aggiungono senza codice; nessun mattone fuori dai 18; 0 rami per ID di entità; tracciabilità di ogni valore derivato; segnali di righe. Test: ogni test di estensione passa; ogni guardia fallisce se violata apposta.
+- [ ] 14.4 Prestazioni misurate in un browser vero (design, punto 8). Test: `derive` di un personaggio di 20° livello e la ripetizione di una sessione di diario restano sotto il limite scritto alla prima misura.
+- [ ] 14.5 Rapporto delle parti `narrative`, per ragione e per tipo. Test: il rapporto è generato in CI; il numero non sale senza una modifica a questo design e `unsupported` resta 0 nell'SRD.

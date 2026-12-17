@@ -82,8 +82,8 @@ Ogni danno, cura o cambio di PF temporanei o del massimo SHALL potersi annullare
 
 #### Scenario: Annullare un colpo che manda a 0
 
-- **WHEN** il personaggio ha 5 PF, 4 temporanei e 1 successo / 2 fallimenti, prende un colpo che lo porta a 0 e il giocatore annulla
-- **THEN** tornano 5 PF, 4 temporanei e 1 successo / 2 fallimenti
+- **WHEN** il personaggio ha 5 PF e 4 temporanei, prende 12 danni che lo portano a 0 PF, Privo di Sensi e morente, e il giocatore annulla il colpo
+- **THEN** tornano 5 PF e 4 temporanei, senza Privo di Sensi e senza tiri contro la morte
 
 #### Scenario: Annullare dopo aver ricaricato
 
