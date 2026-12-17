@@ -5,20 +5,52 @@
 
 ## ADDED Requirements
 
+### Requirement: Inserire un cambio di PF
+
+Il giocatore SHALL poter scrivere un numero e applicarlo come danno, cura o PF temporanei; il danno è la scelta predefinita, si vede come tale e si applica anche con Invio.
+
+#### Scenario: Invio applica il danno
+
+- **WHEN** il giocatore scrive 7 e preme Invio
+- **THEN** la scheda toglie 7 PF come danno
+
+### Requirement: PF temporanei non cumulabili
+
+I PF temporanei SHALL non sommarsi. Quando il personaggio ne ha già e ne riceve altri, il giocatore sceglie se tenere quelli che ha o prendere i nuovi; la scheda propone il valore più alto e dice che la scelta è sua. I PF temporanei finiscono quando si esauriscono o con un riposo lungo, e riceverli a 0 PF non risveglia il personaggio.
+
+#### Scenario: Sostituire con un valore più basso
+
+- **WHEN** il personaggio ha 10 PF temporanei da un effetto e ne riceve 6 da un altro, e il giocatore sceglie i nuovi
+- **THEN** il personaggio ha 6 PF temporanei, dal secondo effetto, e il diario registra la scelta
+
 ### Requirement: Colpo annullato da una reazione
 
-Quando una reazione alza la CA dopo che il personaggio è stato colpito (come Scudo), la scheda SHALL confrontare la nuova CA con il totale dell'attacco detto dal DM: se il totale è inferiore, il colpo diventa mancato e nessun danno si applica.
+Quando una reazione alza la CA dopo che il personaggio è stato colpito (come Scudo), la scheda SHALL confrontare la nuova CA con il totale dell'attacco detto dal DM: se il totale è inferiore, il colpo diventa mancato e nessun danno si applica. Un colpo con un 20 naturale resta a segno qualunque sia la CA, e la scheda lo dice prima che il giocatore spenda la reazione.
 
 #### Scenario: Scudo prima del danno
 
 - **WHEN** il mago con CA 13 segna di essere colpito da un attacco con totale 16 e accetta Scudo
 - **THEN** la CA diventa 18, il colpo è mancato, nessun danno si applica e la Reazione è spesa
 
+#### Scenario: Scudo contro un 20 naturale
+
+- **WHEN** il mago con CA 13 segna di essere colpito da un attacco con 20 naturale
+- **THEN** la scheda dice che Scudo non trasforma il colpo in un mancato; se il giocatore usa Scudo lo stesso, la CA sale a 18 fino al suo prossimo turno e il danno si applica
+
 ## MODIFIED Requirements
+
+### Requirement: PF sempre visibili
+
+La scheda SHALL mostrare sempre i PF come «attuali/massimi», insieme ai PF temporanei quando ci sono, e il segno «Sanguinante» quando i PF sono a metà del massimo o meno.
+
+#### Scenario: Personaggio ferito
+
+- **WHEN** il personaggio ha 10 PF su 24
+- **THEN** la scheda mostra «10/24» e «Sanguinante»
 
 ### Requirement: Danni e PF temporanei
 
-Il giocatore SHALL poter scrivere un numero e applicarlo come danno, cura o PF temporanei; il danno è la scelta predefinita, si vede come tale e si applica anche con Invio. I PF temporanei assorbono i danni per primi, i PF non scendono mai sotto 0 e i PF temporanei non si sommano: vale il valore più alto. Ogni cambio apre a richiesta la sua spiegazione.
+Un danno SHALL togliere prima i PF temporanei e poi i PF; i PF non scendono mai sotto 0. Ricevere PF temporanei segue «PF temporanei non cumulabili».
 
 #### Scenario: Danni assorbiti in parte dai temporanei
 
@@ -27,17 +59,45 @@ Il giocatore SHALL poter scrivere un numero e applicarlo come danno, cura o PF t
 
 #### Scenario: Nuovi PF temporanei più bassi
 
-- **WHEN** il personaggio ha 8 PF temporanei e ne riceve 5
+- **WHEN** il personaggio ha 8 PF temporanei, ne riceve 5 e accetta la proposta della scheda
 - **THEN** restano 8 PF temporanei
 
-#### Scenario: Invio applica il danno
+### Requirement: Riduzione del massimo dei PF
 
-- **WHEN** il giocatore scrive 7 e preme Invio
-- **THEN** la scheda toglie 7 PF come danno
+Il giocatore SHALL poter ridurre il massimo dei PF; i PF attuali scendono per starci dentro. Riportare il massimo non cura. Il riposo lungo riporta il massimo al normale, salvo un effetto la cui descrizione dice che la riduzione dura di più (per esempio finché una maledizione non viene tolta); il riposo breve no.
+
+#### Scenario: Massimo ridotto
+
+- **WHEN** il personaggio ha 120 PF su 120 e il massimo viene ridotto di 20
+- **THEN** la scheda mostra 100/100
+
+#### Scenario: Riduzione che resta dopo il riposo
+
+- **WHEN** il massimo è ridotto di 10 da un effetto che dura finché non viene tolto e il personaggio finisce un riposo lungo
+- **THEN** il massimo resta ridotto di 10 e la spiegazione cita l'effetto
+
+### Requirement: Annullare un cambio di PF
+
+Ogni danno, cura o cambio di PF temporanei o del massimo SHALL potersi annullare subito e anche più tardi, dal diario, pure dopo aver ricaricato la pagina, con il comportamento stabilito da `overrides-and-undo`: il risultato è la scheda come se il cambio non fosse mai avvenuto.
+
+#### Scenario: Annullare un colpo che manda a 0
+
+- **WHEN** il personaggio ha 5 PF, 4 temporanei e 1 successo / 2 fallimenti, prende un colpo che lo porta a 0 e il giocatore annulla
+- **THEN** tornano 5 PF, 4 temporanei e 1 successo / 2 fallimenti
+
+#### Scenario: Annullare dopo aver ricaricato
+
+- **WHEN** il giocatore ricarica la pagina e poi annulla dal diario una cura di 6 PF di dieci minuti prima, senza altri cambi di PF dopo
+- **THEN** il personaggio perde quei 6 PF e la riga resta nel diario, barrata
+
+#### Scenario: Annullare una cura fermata dal massimo
+
+- **WHEN** il personaggio con 18 PF su 20 riceve 10 di cura (arriva a 20), poi prende 5 danni (15) e il giocatore annulla la cura
+- **THEN** il personaggio ha 13 PF, cioè 18 − 5, come se la cura non ci fosse mai stata
 
 ### Requirement: Reazioni a un colpo
 
-La scheda SHALL proporre solo le reazioni davvero usabili in quel momento, e solo se la Reazione e le risorse sono libere. Le reazioni che scattano quando il personaggio è colpito (come Scudo) si propongono prima di scrivere il danno; quelle che cambiano il danno (come Schivata prodigiosa) dopo. La proposta MUST essere un piccolo suggerimento che si può ignorare, mai una finestra che blocca la scheda.
+La scheda SHALL proporre solo le reazioni davvero usabili in quel momento, e solo se la Reazione e le risorse sono libere. Le reazioni che scattano quando il personaggio è colpito (come Scudo) si propongono prima di scrivere il danno; quelle che cambiano il danno (come Schivata prodigiosa) dopo. Il giocatore può ignorare la proposta e continuare a usare la scheda.
 
 #### Scenario: Schivata prodigiosa
 
@@ -52,18 +112,4 @@ La scheda SHALL proporre solo le reazioni davvero usabili in quel momento, e sol
 #### Scenario: Reazione già spesa
 
 - **WHEN** il personaggio ha già usato la Reazione in questo round e prende un colpo
-- **THEN** non compare nessun suggerimento di reazione
-
-### Requirement: Annullare un cambio di PF
-
-Ogni danno, cura o cambio di PF temporanei o del massimo SHALL potersi annullare subito e anche più tardi, dal diario, pure dopo aver ricaricato la pagina. Annullare riporta PF, PF temporanei e tiri contro la morte com'erano prima di quel cambio.
-
-#### Scenario: Annullare un colpo che manda a 0
-
-- **WHEN** il personaggio ha 5 PF, 4 temporanei e 1 successo / 2 fallimenti, prende un colpo che lo porta a 0 e il giocatore annulla
-- **THEN** tornano 5 PF, 4 temporanei e 1 successo / 2 fallimenti
-
-#### Scenario: Annullare dopo aver ricaricato
-
-- **WHEN** il giocatore ricarica la pagina e poi annulla dal diario una cura di 6 PF di dieci minuti prima
-- **THEN** il personaggio perde quei 6 PF e la riga resta nel diario, barrata
+- **THEN** non compare nessuna proposta di reazione

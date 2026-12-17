@@ -7,7 +7,7 @@
 
 ### Requirement: Lanciare e scegliere il livello
 
-Lanciando un incantesimo, la scheda SHALL lanciare subito se c'è un solo modo di pagare, altrimenti chiedere il livello dello slot dal livello base in su, con gli slot rimasti e cosa tirare per danni o cure a quel livello. Se resta un solo slot di livello più alto, lancia con quello, lo dice e il lancio si può annullare. I trucchetti non spendono slot. Senza slot rimasti la scheda lo dice e non spende nulla.
+Lanciando un incantesimo, la scheda SHALL lanciare subito se c'è un solo modo di pagare, altrimenti chiedere il livello dello slot dal livello base in su, con gli slot rimasti e cosa tirare per danni o cure a quel livello. Se resta un solo slot di livello più alto, lancia con quello, lo dice e il lancio si può annullare. I trucchetti non spendono slot. Senza slot rimasti la scheda lo dice e offre «Lancia comunque», che non spende nulla e che il diario segna come eccezione alla regola.
 
 #### Scenario: Due livelli disponibili
 
@@ -18,6 +18,20 @@ Lanciando un incantesimo, la scheda SHALL lanciare subito se c'è un solo modo d
 
 - **WHEN** il mago non ha più slot di 1° livello, ha 1 slot di 2° e lancia Dardo incantato
 - **THEN** la scheda dice «Slot di 2° livello usato» e il lancio si può annullare
+
+#### Scenario: Senza slot
+
+- **WHEN** il mago non ha più slot e prova a lanciare Dardo incantato
+- **THEN** la scheda dice che non restano slot e offre «Lancia comunque»; se il giocatore lo sceglie, il diario segna il lancio come eccezione alla regola
+
+### Requirement: Incantesimi preparati
+
+Per le classi che preparano gli incantesimi, un incantesimo non preparato SHALL essere segnato come tale; lanciarlo mostra la regola e offre «Lancia comunque», che il diario segna come eccezione alla regola. Superare il numero di incantesimi preparati mostra solo un avviso e non blocca nulla.
+
+#### Scenario: Incantesimo non preparato
+
+- **WHEN** il chierico non ha preparato Cura ferite e prova a lanciarlo
+- **THEN** la scheda dice che l'incantesimo non è preparato e offre «Lancia comunque»
 
 ### Requirement: Rituali
 
@@ -49,7 +63,7 @@ Il giocatore SHALL vedere gli slot rimasti per livello (quelli del patto a parte
 
 ### Requirement: Uno slot per turno in combattimento
 
-In combattimento ogni incantesimo SHALL spendere l'elemento del turno del suo tempo di lancio (Azione, Azione bonus o Reazione). Quando il giocatore prova un secondo incantesimo con slot nello stesso turno, la scheda SHALL avvisare con la regola e offrire «Lancia comunque»; il lancio forzato va nel diario come eccezione alla regola. Fuori combattimento non c'è limite e nulla del turno si spende.
+In combattimento ogni incantesimo SHALL spendere l'elemento del turno del suo tempo di lancio (Azione, Azione bonus o Reazione). Quando il giocatore prova un secondo incantesimo con slot nello stesso turno, la scheda SHALL avvisare con la regola («in un turno si spende un solo slot») e offrire «Lancia comunque»; il lancio forzato va nel diario come eccezione alla regola. Fuori combattimento non c'è limite e nulla del turno si spende.
 
 #### Scenario: Secondo incantesimo nel turno
 

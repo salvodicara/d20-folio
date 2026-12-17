@@ -2,28 +2,30 @@
 
 Le regole nuove della scheda in sessione per la prossima campagna, dalle tue risposte dell'11 e del 17 dicembre.
 I dadi si tirano al tavolo: l'app dice cosa tirare, chiede il risultato solo quando serve e spiega ogni valore con la sua regola.
-Riposi e «Stabilizzato» come da regole 2024, critici automatici, diario per sessione, e tutti i difetti di oggi corretti.
+Regole controllate sul testo ufficiale; ogni limite di gioco diventa un avviso con «… comunque», e annullare dà la scheda come se l'azione non fosse mai successa.
 
-**Stato:** D1–D9 sono risposte del proprietario (2026-12-11, D1 e D7 corrette il 2026-12-17). I difetti li ha corretti il coordinatore.
+**Stato:** D1–D9 sono risposte del proprietario (2026-12-11, D1 e D7 corrette il 2026-12-17). Correzioni di regole e avvisi: coordinatore, dalla revisione del 2026-12-17.
 
 ## Why
 
-Le specifiche di oggi descrivono l'app classica. Qui sta come la scheda deve comportarsi nella prossima campagna.
+Le specifiche di oggi descrivono l'app classica, con i suoi difetti.
 
 ## What Changes
 
-- **D1 Dadi al tavolo**: l'app non tira; dice cosa tirare («1d20+5») e chiede il risultato solo quando le serve. Toccare un numero o il suo nome apre la spiegazione con la regola citata.
-- **D2 Turno**: ogni incantesimo spende l'Azione, l'Azione bonus o la Reazione; un secondo incantesimo con slot nello stesso turno dà un avviso e «Lancia comunque», scritto nel diario.
-- **D3 Riposo lungo**: le condizioni con una fine nota scadono da sole; si chiede solo per quelle senza fine.
-- **D4 Critici**: da soli con l'intervallo di critico del personaggio e contro un bersaglio Privo di Sensi entro 1,5 m.
-- **D5 Reazioni**: solo se usabili; Scudo prima del danno.
-- **D7 «Stabilizzato»**: si segna a mano; nessun riposo a 0 PF; 1 PF dopo 1d4 ore, prima se il DM lo decide.
-- **D8 e D9**: Recupero arcano nel riposo breve; diario per sessione, annullare barra la riga.
-- Ira si accende usandola; copertura totale, danno enorme a 0 PF, rituali dal libro del mago.
+- **D1 Dadi al tavolo**: l'app non tira; dice cosa tirare («1d20+5») e chiede il risultato solo quando le serve.
+- **Turno**: Azione, Azione bonus e Reazione tornano all'inizio del proprio turno; il round avanza quando tutti hanno giocato.
+- **D2 Incantesimi**: ogni lancio spende l'elemento del turno; un secondo slot nello stesso turno dà un avviso e «Lancia comunque».
+- **Flessibilità**: ogni limite di gioco è un avviso con «… comunque», scritto nel diario.
+- **D3 Riposi**: Dadi Vita uno alla volta; interruzioni e 16 ore tra riposi lunghi; ogni risorsa si ricarica come dice la sua descrizione.
+- **D4–D5 Critici e reazioni**: critici da soli; Scudo prima del danno, mai contro un 20 naturale.
+- **PF temporanei**: scegli se tenere i vecchi o prendere i nuovi.
+- **D7 «Stabilizzato»** e ritorno dalla morte solo con «Riporta in vita».
+- **Copertura e Nascondersi** con le condizioni della regola.
+- **D8–D9**: Recupero arcano nel riposo breve; diario per sessione, annullare barra la riga.
 
 Esempio: il mago segna un colpo con totale 16 e usa Scudo: la CA passa da 13 a 18 e il colpo manca.
 
-Fuori ambito: aspetto grafico, creazione, strumenti del DM e mappa (`capacita-del-prodotto`). Si costruisce sui dati di `rifondazione-dati-regole`.
+Fuori ambito: aspetto grafico, creazione, scontro condiviso, strumenti del DM e mappa (`capacita-del-prodotto`). Si costruisce sui dati e sul motore di `rifondazione-dati-regole`.
 
 ## Capabilities
 
@@ -37,4 +39,4 @@ Nessuna.
 
 ## Impact
 
-La scheda in sessione e il diario. **Dati salvati e costi**: il diario per sessione tenuto per sempre, le righe barrate e i tiri ripetuti in attesa cambiano la forma dei dati salvati e la fanno crescere. Prima: stima di dimensione e costo sul piano gratuito, migrazione con la scala `live-data-migration` e il sì del proprietario.
+**Dati salvati e costi**: il diario per eventi, tenuto per sempre, cambia la forma dei dati salvati e li fa crescere. Prima la stima di costo sul piano gratuito e il tuo sì, poi la migrazione con `live-data-migration`.

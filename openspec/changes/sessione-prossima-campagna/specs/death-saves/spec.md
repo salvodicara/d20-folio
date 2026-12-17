@@ -1,18 +1,37 @@
 ## MODIFIED Requirements
 
+### Requirement: Caduta a 0 PF
+
+Quando i PF arrivano a 0 e il personaggio non muore subito, la scheda SHALL aggiungere Privo di Sensi, azzerare i tiri contro la morte, mostrare «0 PF · Morente» accanto ai PF e tenere visibili i tiri contro la morte finché il personaggio è a 0 PF.
+
+#### Scenario: Colpo che manda a 0
+
+- **WHEN** il personaggio ha 6 PF su 24 e prende 9 danni
+- **THEN** ha 0 PF, è Privo di Sensi, mostra «0 PF · Morente» e 0 successi e 0 fallimenti
+
 ### Requirement: Tiro contro la morte con il dado vero
 
-La scheda SHALL dire «1d20, CD 10» e chiedere la faccia del d20 tirato al tavolo; il campo parte vuoto e accetta solo da 1 a 20. Un 1 vale due fallimenti, un 20 ridà 1 PF. Tanti successi quanti ne chiede la regola della campagna (3 di base) rendono stabile, altrettanti fallimenti morto; il conteggio segue quel numero e si corregge a mano.
+All'inizio del turno a 0 PF la scheda SHALL dire cosa tirare: «1d20, CD 10» più bonus, dadi e vantaggio che valgono per i tiri salvezza (per esempio «1d20+1d4, CD 10» con Benedizione). Il giocatore scrive la faccia del d20 e, se ci sono, gli altri dadi. Un 1 sulla faccia del d20 vale due fallimenti e un 20 ridà 1 PF, qualunque siano i bonus; altrimenti un totale di 10 o più è un successo. I conteggi seguono la soglia della campagna e si correggono a mano.
 
 #### Scenario: Venti naturale
 
-- **WHEN** il personaggio morente ha 1 successo e 2 fallimenti e il giocatore scrive 20
+- **WHEN** con la soglia di base 3 il personaggio morente ha 1 successo e 2 fallimenti e il giocatore scrive 20
 - **THEN** il personaggio torna a 1 PF ed è sveglio
 
 #### Scenario: Uno naturale
 
-- **WHEN** il personaggio morente ha 0 successi e 1 fallimento e il giocatore scrive 1
-- **THEN** il personaggio è morto
+- **WHEN** con la soglia di base 3 il personaggio morente ha 0 successi e 1 fallimento e il giocatore scrive 1
+- **THEN** il personaggio ha 3 fallimenti ed è morto
+
+#### Scenario: Tiro con Benedizione
+
+- **WHEN** il personaggio morente è sotto Benedizione, la scheda chiede «1d20+1d4, CD 10» e il giocatore scrive 8 sul d20 e 3 sul d4
+- **THEN** il totale 11 è un successo e la spiegazione cita Benedizione
+
+#### Scenario: Uno naturale con bonus
+
+- **WHEN** il personaggio morente è sotto Benedizione e il giocatore scrive 1 sul d20 e 4 sul d4
+- **THEN** il tiro vale due fallimenti, perché conta la faccia del d20
 
 #### Scenario: Campo vuoto
 
@@ -52,9 +71,18 @@ Un danno preso a 0 PF SHALL aggiungere un fallimento, o due se il colpo è criti
 
 ## ADDED Requirements
 
+### Requirement: Soglia dei tiri contro la morte
+
+La soglia dei tiri contro la morte SHALL essere una sola per la campagna e valere sia per i successi (stabile) sia per i fallimenti (morto). La soglia di base è 3, come nella regola ufficiale; una soglia diversa è una regola della casa della campagna, segnata come tale nella spiegazione.
+
+#### Scenario: Soglia della casa
+
+- **WHEN** la campagna usa la soglia 5 e il personaggio morente arriva a 3 fallimenti
+- **THEN** è ancora morente, mostra 3 fallimenti su 5 e la spiegazione segna la soglia come regola della casa
+
 ### Requirement: Stabilizzato
 
-Il giocatore SHALL poter segnare il personaggio morente come stabilizzato, per quando un alleato o un effetto lo stabilizza al tavolo; tre successi lo rendono stabile allo stesso modo. Il personaggio smette di tirare, resta a 0 PF Privo di Sensi e la scheda mostra «0 PF · Stabile»; il cambio si può annullare.
+Il giocatore SHALL poter segnare il personaggio morente come stabilizzato, per quando un alleato o un effetto lo stabilizza al tavolo; raggiungere la soglia di successi lo rende stabile allo stesso modo. Il personaggio smette di tirare, resta a 0 PF Privo di Sensi, i successi e i fallimenti tornano a zero e la scheda mostra «0 PF · Stabile»; il cambio si può annullare.
 
 #### Scenario: Un alleato stabilizza il personaggio
 
@@ -77,9 +105,14 @@ Un personaggio stabile a 0 PF SHALL recuperare 1 PF dopo 1d4 ore, come dice la r
 
 ### Requirement: Ritorno dalla morte
 
-Un personaggio morto SHALL tornare in vita solo con una scelta esplicita (un incantesimo che riporta in vita o una correzione a mano), sempre con conferma e con la possibilità di annullare. Nessuna azione singola, come azzerare i tiri contro la morte, riporta in vita un morto.
+Un personaggio morto SHALL tornare in vita solo con un'azione apposita, «Riporta in vita», che dice come (un incantesimo che riporta in vita o una decisione del DM), chiede conferma e si può annullare. Ogni altra azione, come azzerare i tiri contro la morte, lascia il personaggio morto.
 
 #### Scenario: Azzerare i tiri da morto
 
 - **WHEN** il personaggio è morto e il giocatore azzera i tiri contro la morte
-- **THEN** la scheda chiede conferma prima di riportarlo in vita, e il ritorno si può annullare
+- **THEN** i tiri tornano a zero e il personaggio resta morto
+
+#### Scenario: Riportato in vita
+
+- **WHEN** il personaggio è morto e il giocatore sceglie «Riporta in vita», indica l'incantesimo lanciato su di lui e conferma
+- **THEN** il personaggio torna in vita con i PF che l'incantesimo indica, e il ritorno si può annullare
