@@ -13,3 +13,12 @@ Un giocatore o il DM SHALL poter creare oggetti, incantesimi e mostri homebrew c
 
 - **WHEN** l'autore apre una sua seconda campagna
 - **THEN** ritrova la «Spada del gelo» e può condividerla anche lì
+
+### Requirement: Revisioni dell'homebrew
+
+Ogni modifica a un contenuto homebrew SHALL creare una nuova revisione con il suo autore; le spiegazioni citano autore e revisione, e il testo resta nella lingua in cui l'autore l'ha scritto (`rule-explanations`).
+
+#### Scenario: Spada modificata
+
+- **WHEN** il DM porta la «Spada del gelo» da +1 a +2
+- **THEN** la spiegazione del bonus cita la revisione 2 del DM, e gli eventi passati restano spiegati con la revisione 1

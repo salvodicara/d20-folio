@@ -9,11 +9,67 @@ Ogni valore calcolato SHALL potersi correggere a mano; la correzione resta finch
 - **WHEN** il DM concede +1 alla CA e il giocatore la corregge
 - **THEN** la CA resta corretta, segnata come scritta a mano, finché lui non la toglie
 
-### Requirement: Ogni azione si annulla, anche più tardi
+### Requirement: Annullare come se non fosse mai successo
 
-Ogni azione registrata SHALL potersi annullare subito o più tardi, anche dopo aver ricaricato; annullare toglie il suo effetto e lascia la riga barrata nel diario.
+Annullare un'azione registrata, subito o più tardi, anche dopo aver ricaricato o in un'altra sessione, SHALL toglierla dal calcolo e rigiocare in ordine le azioni registrate dopo: la scheda diventa quella che sarebbe stata senza quell'azione. La riga resta nel diario, barrata, e si può ripristinare: ripristinarla la rimette nel calcolo e rigioca di nuovo le azioni dopo. Questa è l'unica regola per annullare; le altre capacità aggiungono solo i loro scenari.
 
 #### Scenario: Annullare il giorno dopo
 
 - **WHEN** il giocatore annulla una cura registrata nella sessione precedente
 - **THEN** i PF tornano come se la cura non fosse avvenuta e la riga resta barrata
+
+#### Scenario: Cura fermata dal massimo
+
+- **WHEN** il personaggio con 18 PF su 20 riceve 10 di cura (arriva a 20), poi prende 5 danni e il giocatore annulla la cura
+- **THEN** il personaggio ha 13 PF (18 − 5), non 5 (15 − 10)
+
+#### Scenario: Riposo lungo dopo l'azione annullata
+
+- **WHEN** il giocatore annulla un danno subito prima di un riposo lungo
+- **THEN** dopo il riposo i PF restano al massimo, perché il riposo rigiocato li riporta al massimo comunque
+
+### Requirement: Ciò che cambia rigiocando
+
+Quando rigiocare le azioni dopo quella annullata cambia l'esito di una di esse, la scheda SHALL mostrare cosa è cambiato e scriverlo nel diario.
+
+#### Scenario: Senza la cura il colpo porta a 0
+
+- **WHEN** il personaggio con 10 PF su 20 riceve 6 di cura (16), poi prende 12 danni (4), e il giocatore annulla la cura
+- **THEN** rigiocando, il colpo da 12 porta il personaggio a 0 PF, Privo di Sensi e morente; la scheda mostra «Senza la cura, il colpo da 12 porta a 0 PF» e il diario lo registra
+
+#### Scenario: Uno slot che ora manca
+
+- **WHEN** il mago annulla un Recupero arcano e uno slot recuperato era stato speso dopo per un incantesimo
+- **THEN** il lancio resta nel diario, segnato come eccezione alla regola perché lo slot non c'era, e la scheda lo mostra tra ciò che è cambiato
+
+### Requirement: Richieste nate dall'azione annullata
+
+Le richieste che esistevano solo per l'azione annullata (un tiro salvezza su concentrazione chiesto da un danno, un tiro contro la morte dopo una caduta a 0 PF) SHALL sparire con essa. I risultati che il giocatore aveva scritto per quelle richieste restano nel diario, barrati, e compaiono tra ciò che è cambiato.
+
+#### Scenario: Tiro su concentrazione di un danno annullato
+
+- **WHEN** il personaggio concentrato prende 14 danni, scrive il tiro salvezza su concentrazione e fallisce, e poi il giocatore annulla il danno
+- **THEN** la concentrazione torna attiva, il tiro salvezza resta nel diario barrato e la scheda lo mostra tra ciò che è cambiato
+
+### Requirement: Annullare un'azione che ha cambiato più personaggi
+
+Annullare un'azione che ha cambiato più personaggi (per esempio un danno ad area applicato dal DM a tre personaggi) SHALL toglierne l'effetto da ciascuno, rigiocando le azioni successive di ognuno.
+
+#### Scenario: Danno ad area annullato
+
+- **WHEN** il DM annulla un danno da fuoco applicato a tre personaggi
+- **THEN** ognuno dei tre torna come se quel danno non ci fosse stato, e la riga resta barrata nei loro diari
+
+### Requirement: Eccezioni del tavolo
+
+Ogni limite di gioco SHALL essere un avviso che dice la regola e offre «… comunque» («Usa comunque», «Lancia comunque», «Riposa comunque»); la scelta va nel diario come eccezione alla regola. Solo i limiti di sicurezza, privacy e licenza MUST restare rigidi.
+
+#### Scenario: Riposo concesso dal DM
+
+- **WHEN** il personaggio a 0 PF prova un riposo breve e il giocatore sceglie «Riposa comunque»
+- **THEN** il riposo avviene e il diario lo segna come eccezione alla regola
+
+#### Scenario: Limite di privacy
+
+- **WHEN** un giocatore prova a cambiare il personaggio di un altro giocatore
+- **THEN** l'app non lo permette e non offre nessun «… comunque»
