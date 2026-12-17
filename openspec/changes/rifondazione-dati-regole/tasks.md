@@ -32,12 +32,19 @@ Costruisce solo lo schema, la grammatica e l'esecutore che servono a questa fett
 - [ ] 4.4 Traccia degli eventi (design, punto 4.6). Test: scenario `rule-explanations` «Regola corretta dopo l'evento»; annullare un evento rigioca i successivi con i risultati e le revisioni salvati.
 - [ ] 4.5 Versione dei dati salvati, ricaricamento forzato e recinto di scrittura (design, punto 13), prima di qualsiasi cambio di forma dei dati salvati. Test: una scheda rimasta aperta con la versione vecchia non sovrascrive la forma nuova; un cambio in coda fuori linea è rifiutato e si riapplica dopo il ricaricamento, senza perdite (scenario `data-safety` «Scheda rimasta aperta»).
 
-## 5. Contratto del vocabolario, prima di ogni conversione ampia
+## 5. Fase A: contratto del vocabolario e prototipo limitato
 
-- [ ] 5.1 Il contratto del design (punto 4) come schemi Zod versionati e discriminati: lista chiusa e tipizzata delle chiavi e dei percorsi, ingressi e uscite di ogni operazione, contesti permessi, regole di rifiuto, fasi, precedenza e identità di cumulo. Test: per ogni regola di rifiuto un record d'esempio violato apposta è rifiutato con un errore che lo nomina.
+Autorizzata con questa modifica (design, punto 4). Nessuna conversione del catalogo prima che 5.5 sia chiuso.
+
+- [ ] 5.1 Gli artefatti versionati del contratto (design, punto 4), come schemi Zod esportati in JSON Schema: il registro degli operandi (ogni chiave e ogni percorso `@…` con tipo, modi, fase e contesti), le firme di ogni operazione (ingressi e uscite), gli schemi dei contesti (personaggio, oggetto, mostro, evocazione, tiro, trigger), le finestre di tempo e le regole di ordine (punto 4.6), le regole di rifiuto e i gruppi di cumulo con la loro potenza (punto 4.3). Test: per ogni regola di rifiuto un record d'esempio violato apposta è rifiutato con un errore che lo nomina.
 - [ ] 5.2 Parser e tipi delle formule (design, punto 5): `Numero` e `Dadi`, meno unario, calcoli intermedi esatti con arrotondamento solo in `floor`, `ceil`, `round` e alla fine della derivazione, arità, `step`, dadi validi, percorsi sconosciuti. Test: ogni formula del corpus si analizza; un esempio per ogni errore è rifiutato; `ceil(@classes.wizard.levels / 2)` dà 1, 2, 3 e 10 ai livelli 1, 3, 5 e 19; `@classes.wizard.levels / 2` dà 1 al livello 3; il modificatore di 9 e di 1 dà −1 e −5; `-7 / 2` dà −4 e `ceil(-7 / 2)` dà −3; `round(5 / 2)` dà 3.
 - [ ] 5.3 I casi con codice in `engine-hooks/`: trasformazione, oggetti creati, reazioni ai tiri altrui, scambio d'azione (la pipeline del danno è già nella fetta). Test: uno scenario per caso.
-- [ ] 5.4 Il contratto eseguito sui casi della spike: ogni caso di `research/spike-cases/` (e i due del pacchetto, nei test del pacchetto) gira nell'esecutore, con un esempio d'oro scritto dal testo SRD. Test: ogni caso passa; un caso che il contratto non esprime fa fallire il compito e ferma i gruppi dal 6 in poi.
+- [ ] 5.4 Prototipo limitato: ogni caso di `research/spike-cases/` (e i due del pacchetto, nei test del pacchetto) gira nell'esecutore sul contratto di 5.1, con un esempio d'oro scritto dal testo SRD. Il rapporto di esecuzione pubblica insieme il denominatore (161 tipi), la mappa tipo → caso e l'esito di ogni caso; solo allora la quota del 97% smette di essere una stima. Test: ogni caso passa; il rapporto è generato dal test stesso; un caso che il contratto non esprime fa fallire il compito.
+- [ ] 5.5 Revisione del contratto: il coordinatore e una revisione GPT indipendente leggono gli artefatti di 5.1 e il rapporto di 5.4; ogni punto è risolto o respinto con la sua ragione. Approva: il coordinatore. Test: le due revisioni e le risposte sono scritte in `research/contract-review.md` e l'approvazione nella proposta.
+
+## Fase B: conversione del catalogo
+
+Parte solo dopo 5.5.
 
 ## 6. Scheletro completo
 

@@ -154,11 +154,17 @@ Ogni elemento e **ogni regola di calcolo del motore** (formula della CA, Difesa 
 
 La spike contava le cinque operazioni come una voce sola (14 voci); qui ciascuna è un mattone. Ogni mattone nuovo richiede una modifica a questo design; la guardia del compito 14.3 lo impone.
 
-**Quota «solo dati»: 157 dei 161 tipi di regola di oggi (97%)**, contata a mano per tipo; si riconta per elemento dopo il primo tipo migrato (`research/spike.md`).
+**Quota «solo dati»: 157 dei 161 tipi di regola di oggi (97%) è una stima di classificazione non ancora validata**, contata a mano per tipo (`research/spike.md`). Diventa un numero valido solo con il rapporto di esecuzione della fase A (compito 5.4), che pubblica insieme il denominatore (i 161 tipi), la mappa tipo → caso (`research/spike-cases/kinds-map.yml`) e l'esito di ogni caso eseguito. Si riconta per elemento dopo il primo tipo migrato.
 
 ### 4. Contratto del vocabolario
 
-I 18 mattoni sono un contratto solo quando ogni campo ha un tipo, ogni operazione ha ingressi e uscite e ogni regola di rifiuto è scritta. Il contratto si scrive come schemi Zod versionati e discriminati (`schemaVersion` su ogni record), esportati come JSON Schema, prima di convertire il catalogo (compito 5.1).
+I 18 mattoni sono un contratto solo quando ogni campo ha un tipo, ogni operazione ha ingressi e uscite e ogni regola di rifiuto è scritta. Il contratto si scrive come schemi Zod versionati e discriminati (`schemaVersion` su ogni record), esportati come JSON Schema, prima di convertire il catalogo.
+
+L'autorizzazione è divisa in due fasi dentro questa modifica:
+
+- **Fase A (autorizzata)**: si scrivono gli artefatti versionati del contratto (registro degli operandi, firme delle operazioni, schemi dei contesti, finestre di tempo del punto 4.6) e si eseguono sui casi della spike in un prototipo limitato: solo quei casi, nessuna conversione del catalogo (compiti 5.1–5.4).
+- **Revisione**: il coordinatore e una revisione GPT indipendente leggono il contratto e il rapporto di esecuzione (compito 5.5).
+- **Fase B (dopo la revisione)**: la conversione del catalogo, dal gruppo 6 in poi.
 
 **4.1 Operandi tipizzati.** Ogni chiave di `change.key` sta in una lista chiusa, registrata come artefatto, che per ogni chiave dice: il tipo del valore (numero, formula `Numero`, booleano, ID di un tipo dato, tipo di danno), i modi permessi (add, override, upgrade, downgrade, multiply), la fase e i contesti in cui vale (personaggio, oggetto, mostro, evocazione, tiro). Ogni percorso `@…` delle formule ha la stessa lista: ciò che oggi è `FIELD` diventa un elenco chiuso per percorso. Una chiave, un modo o un contesto fuori lista rifiuta il record con un errore che lo nomina.
 
@@ -180,7 +186,7 @@ I 18 mattoni sono un contratto solo quando ogni campo ha un tipo, ogni operazion
 
 **4.10 Testo con parametri.** Il testo breve di una regola nei cataloghi usa segnaposto legati ai campi del record (`{damage}`, `{range}`, `{dc}`): i numeri si mostrano dai dati e non si ripetono nel testo. Una guardia segnala un numero scritto nel testo che ripete un campo del record.
 
-**4.11 Prova prima della conversione.** Il contratto è accettato solo quando esegue i casi della spike (`research/spike-cases/`, i casi del pacchetto nei test del pacchetto) e i loro esempi d'oro, scritti dal testo SRD, passano (compito 5.4). I casi che hanno bisogno di codice (trasformazione, oggetti creati, reazioni ai tiri altrui) girano sui loro `engine-hooks/`, costruiti nello stesso gruppo. Un caso che il contratto non esprime ferma la conversione finché il design non cambia.
+**4.11 Prova prima della conversione.** Il contratto è accettato solo quando esegue i casi della spike (`research/spike-cases/`, i casi del pacchetto nei test del pacchetto), i loro esempi d'oro, scritti dal testo SRD, passano (compito 5.4) e le due revisioni lo approvano (compito 5.5). I casi che hanno bisogno di codice (trasformazione, oggetti creati, reazioni ai tiri altrui) girano sui loro `engine-hooks/`, costruiti nello stesso gruppo. Un caso che il contratto non esprime ferma la conversione finché il design non cambia.
 
 ### 5. Grammatica e tipi delle formule
 
@@ -269,7 +275,7 @@ L'ordine segue le dipendenze:
 3. la base fissata: le uscite del corpus e di `derived-digest` registrate e immutabili, e l'harness riscritto provato sul codice di oggi, senza toccare il motore;
 4. solo dopo, la cancellazione del kernel `mechanics-*`, confrontata con quella base;
 5. il primo passo di costruzione: una **fetta verticale** eseguibile (attività → risultato esterno → danno tipizzato → resistenze e immunità → PF → concentrazione e morte → diario → annullamento), con il recinto delle versioni dei dati salvati;
-6. il contratto del vocabolario completo, eseguito su tutti i casi della spike, prima di qualsiasi conversione ampia;
+6. la fase A: il contratto del vocabolario completo, eseguito su tutti i casi della spike in un prototipo limitato, e la sua revisione; solo dopo, la fase B;
 7. il resto dello scheletro (schema completo, caricatore, `derive`, condizioni ed equipaggiamento), poi classi, specie, background e talenti, incantesimi, oggetti, mostri, pacchetto privato, homebrew salvato.
 
 Ogni tipo va in produzione appena verificato (proprietario, 2026-12-17), come correzione: personaggi identici tranne le correzioni elencate.
@@ -294,7 +300,7 @@ Oggi un privilegio homebrew salva le sue regole come `Grant[]` dentro il persona
 
 ## Risks / Trade-offs
 
-- La quota del 97% è contata per tipo, a mano → il contratto si prova sui casi della spike prima della conversione, e la quota si riconta per elemento dopo il primo tipo.
+- La quota del 97% è una stima per tipo, contata a mano e non validata → la fase A la prova sui casi della spike e ne pubblica denominatore, mappa ed esiti; la quota si riconta per elemento dopo il primo tipo.
 - Le formule Foundry usano percorsi `@...` → si mappano sulla grammatica chiusa del punto 5.
 - Il corpus di 304 casi chiama l'API del motore di oggi → si riscrive il suo harness e lo si prova sul codice di oggi, prima di cancellare il kernel.
 - Ogni tipo rilasciato cambia numeri visibili prima della nuova interfaccia → solo correzioni elencate, ognuna con la sua regola citata.
