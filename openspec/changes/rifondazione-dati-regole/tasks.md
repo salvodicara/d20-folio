@@ -10,7 +10,7 @@ Ogni compito nomina il test che lo prova. Ogni gruppo dal 6 in poi si chiude con
 
 - [ ] 1.1 Controllo automatico: confronta tutti i numeri SRD (incantesimi, privilegi, talenti, oggetti, mostri) con i riferimenti fissati del design (punto 10: Foundry `75750bf`, 5e-bits `ed73ede`) e produce l'elenco delle differenze. Test: il controllo trova gli errori noti (Guarigione, Rigenerazione, Arma Spirituale).
 - [ ] 1.2 Tabella di corrispondenza degli ID, elenco «nessun equivalente» e rapporto di copertura per ciascun riferimento. Test: il rapporto è generato e ogni nostro record SRD compare in una corrispondenza o nell'elenco.
-- [ ] 1.3 Rivedere l'elenco contro il testo ufficiale SRD 5.2.1: errori nostri da correggere, differenze di lettura decise sul testo, eccezioni accettate con ragione e revisore. Decide il coordinatore; al proprietario solo le scelte di gusto. Test: ogni differenza ha uno stato (corretta, eccezione con ragione).
+- [ ] 1.3 Rivedere l'elenco contro il testo ufficiale SRD 5.2.1: errori nostri da correggere, differenze di lettura decise sul testo, eccezioni accettate con ragione e revisore. Decide il coordinatore; al proprietario solo le scelte di gusto. Test: ogni differenza ha uno stato (corretta, eccezione con ragione); scenari `rules-data` «Differenza non spiegata», «Riferimento in errore».
 
 ## 2. Base fissata e harness, sul codice di oggi
 
@@ -40,11 +40,11 @@ Ogni compito nomina il test che lo prova. Ogni gruppo dal 6 in poi si chiude con
 - [ ] 6.2 Codemod generato da letterali TypeScript a YAML, un file per elemento, nell'albero per tipo del design (punto 1b); build in JSON con hash registrato. Test: il JSON generato è identico ai dati di oggi, campo per campo.
 - [ ] 6.3 Caricatore che valida a runtime anche il pacchetto privato (oggi viene solo convertito di tipo). Test: un pacchetto con un record malformato è rifiutato con un errore leggibile.
 - [ ] 6.4 Mappa degli ID registrata e guardia: nessun ID esistente cambia; un ID nuovo prende `-legacy` solo in caso di nome uguale. Test: rinominare un ID fa fallire la guardia.
-- [ ] 6.5 Regole di calcolo come record con fonte e testo: formula della CA, Difesa senza armatura, competenza, CD degli incantesimi, tiri contro la morte, riposi. Test: ognuna ha fonte e testo in italiano e inglese.
+- [ ] 6.5 Regole di calcolo come record con fonte e testo: formula della CA, Difesa senza armatura, competenza, CD degli incantesimi, tiri contro la morte, riposi. Test: ognuna ha fonte e testo in italiano e inglese; scenario `rules-data` «Fonte di una regola di calcolo».
 - [ ] 6.6 `derive` puro a fasi e memorizzato; ogni valore derivato ha le sue parti e ogni parte punta a un record con fonte. Test: la CA di un personaggio di prova si spiega come «cotta di maglia 16 + scudo 2», con «Regole base 2024 · Classe Armatura»; un ciclo di dipendenze messo apposta è rifiutato; una guardia fallisce se un valore derivato non ha fonte.
 - [ ] 6.7 Condizioni ed equipaggiamento (armature e armi) migrati sullo scheletro, dalla scheda vera all'interfaccia di oggi. Test: esempi d'oro scritti dal testo SRD per ogni condizione e per la CA con ogni armatura; `derived-digest` senza differenze impreviste.
-- [ ] 6.8 Ponte verso i vecchi lettori, con limite di righe. Test: le schede di oggi si aprono identiche leggendo i dati nuovi attraverso il ponte.
-- [ ] 6.9 Integrità dei collegamenti tipizzati (design, punto 4.8). Test, uno per caso: un ID che non esiste; un ID del tipo sbagliato; un ciclo; un record pubblico che punta a un record privato; un collegamento a contenuto non disponibile mostrato come tale.
+- [ ] 6.8 Ponte verso i vecchi lettori, con limite di righe. Test: le schede di oggi si aprono identiche leggendo i dati nuovi attraverso il ponte; scenario `rules-data` «Personaggio della campagna in corso».
+- [ ] 6.9 Integrità dei collegamenti tipizzati (design, punto 4.8). Test, uno per caso: un ID che non esiste; un ID del tipo sbagliato; un ciclo; un record pubblico che punta a un record privato; un collegamento a contenuto non disponibile mostrato come tale; scenario `rules-data` «Privilegio che dà un incantesimo».
 - [ ] 6.10 Guardie dei dati: nessun dato delle regole nel codice TypeScript fuori dallo schema; nessun fatto duplicato dove un controllo lo può vedere (stessa tabella in due record, etichette tradotte dentro i dati, numeri ripetuti nel testo di una regola). Test: ogni guardia fallisce su un esempio violato apposta.
 - [ ] 6.11 Modifiche con ambito (design, punto 4.9). Test: scenario `rules-data` «Incantesimo dato in due modi».
 
@@ -60,7 +60,7 @@ Ogni compito nomina il test che lo prova. Ogni gruppo dal 6 in poi si chiude con
 
 ## 9. Incantesimi
 
-- [ ] 9.1 Incantesimi SRD: una sola espressione di scalatura, gittata e area come campi, i ~90 incantesimi solo testo resi meccanici, con le parti miste automatizzate e il resto `narrative` con ragione. Test: esempi d'oro dal testo SRD; scenari `rules-data` «Guarigione lanciata con uno slot superiore», «Effetto in parte deciso dal DM»; il confronto SRD senza differenze non spiegate.
+- [ ] 9.1 Incantesimi SRD: una sola espressione di scalatura, gittata e area come campi, i ~90 incantesimi solo testo resi meccanici, con le parti miste automatizzate e il resto `narrative` con ragione. Test: esempi d'oro dal testo SRD; scenari `rules-data` «Guarigione lanciata con uno slot superiore», «Fonte di un incantesimo SRD», «Effetto deciso dal DM», «Effetto in parte deciso dal DM»; il confronto SRD senza differenze non spiegate.
 
 ## 10. Oggetti
 
