@@ -4,7 +4,7 @@ Le specifiche di oggi coprono solo la scheda in sessione; qui fissiamo le altre 
 Ognuna avrà poi una sua modifica, con le tue domande, prima di qualsiasi codice; qui stanno già le regole decise: annullare, spiegazioni, gioco condiviso, contenuti privati.
 Ordine se il tempo non basta: prima la scheda del giocatore, poi lo scontro condiviso, poi il DM.
 
-**Stato:** da approvare dal proprietario (cambia ciò che il giocatore vede). Le regole su annullare, eccezioni del tavolo e gioco condiviso sono decisioni del coordinatore del 2026-12-17, dalla regola guida. La finestra d'annullamento («Fino a fine scontro»: dentro lo scontro aperto, fuori fino a fine sessione, poi «Correggi») è approvata dal proprietario il 2026-12-17.
+**Stato:** da approvare dal proprietario (cambia ciò che il giocatore vede). Le regole su annullare, eccezioni del tavolo e gioco condiviso sono decisioni del coordinatore del 2026-12-17, dalla regola guida. La finestra d'annullamento («Fino a fine scontro»: dentro lo scontro aperto, fuori fino a fine sessione, poi «Correggi») è approvata dal proprietario il 2026-12-17. Da confermare dal proprietario: «Riduzioni registrate dopo un annullamento» (se l'azione annullata aveva dato una Resistenza usata dopo, quel danno resta come registrato, segnato «da rivedere», e il DM lo sistema con «Correggi»).
 
 **Approvato dal proprietario (2026-12-17):** `accounts-and-sync` «Scontri giocati dopo una rimozione», con la risposta «Sì, solo gli scontri»: dopo che il DM toglie un giocatore, i compagni vedono ancora i risultati dei suoi personaggi negli scontri già giocati, ma non la loro scheda né la loro storia.
 

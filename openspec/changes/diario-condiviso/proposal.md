@@ -10,7 +10,7 @@ Cosa cambia per chi gioca: gli altri vedono un cambio già al suo posto definiti
 
 Annullare vale fino a fine scontro, come hai deciso: dentro lo scontro aperto si annulla tutto e l'app ricalcola; fuori dagli scontri fino a fine sessione; dopo si usa «Correggi», una riga nuova che non cambia la storia.
 
-Annullare scrive una riga «riga N annullata» e ogni telefono ricalcola senza quella riga. Esempio: 18 PF su 20, 8 danni, cura 5, annulli il danno: 20 PF. Se l'azione annullata aveva dato una protezione usata dopo (per esempio Resistenza al fuoco), il danno dopo resta com'era registrato, segnato «da rivedere» con la spiegazione, e il DM o chi l'ha segnato lo sistema con «Correggi».
+Annullare scrive una riga «riga N annullata» e ogni telefono ricalcola senza quella riga. Esempio: 18 PF su 20, 8 danni, cura 5, annulli il danno: 20 PF. Se l'azione annullata aveva dato una protezione usata dopo (per esempio Resistenza al fuoco), il danno dopo resta com'era registrato, segnato «da rivedere» con la spiegazione, e il DM o chi aveva registrato quel danno lo sistema con «Correggi».
 
 **Stato:** da approvare dal coordinatore; i comportamenti visibili sono requisiti di `capacita-del-prodotto` (`accounts-and-sync`), da approvare dal proprietario.
 
