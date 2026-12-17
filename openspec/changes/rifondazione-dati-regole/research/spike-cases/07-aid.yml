@@ -7,17 +7,28 @@
 # Engine needs: up to 3 targets; cast-time snapshot of the formula into the applied effect; 8-hour duration.
 id: spell.aid.2024
 type: spell
-source: { book: SRD 5.2.1, rules: '2024', license: CC-BY-4.0 }
-system: { level: 2, school: abj, range: { value: 30, units: ft }, duration: { value: 8, units: hour } }
+source: { book: SRD 5.2.1, rules: "2024", license: CC-BY-4.0 }
+system:
+  {
+    level: 2,
+    school: abj,
+    range: { value: 30, units: ft },
+    duration: { value: 8, units: hour },
+  }
 activities:
   - id: aid
     type: heal
     activation: { type: action }
     target: { affects: { type: creature, count: 3 } }
-    healing: { bonus: '5', types: [healing], scaling: { mode: whole, formula: '5' } }
-    effects: [ aid ]
+    healing: { bonus: "5", types: [healing], scaling: { mode: whole, formula: "5" } }
+    effects: [aid]
 effects:
   - id: aid
     duration: { value: 8, units: hour }
     changes:
-      - { key: system.attributes.hp.tempmax, type: add, value: '5 * (1 + @scaling.increase)', replacement: origin }
+      - {
+          key: system.attributes.hp.tempmax,
+          type: add,
+          value: "5 * (1 + @scaling.increase)",
+          replacement: origin,
+        }

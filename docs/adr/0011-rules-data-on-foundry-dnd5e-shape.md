@@ -1,7 +1,7 @@
 # ADR-0011: Rules data on the Foundry dnd5e document shape
 
 **Date**: 2026-12-17
-**Status**: accepted 2026-12-17 (OpenSpec change `rifondazione-dati-regole`); amended 2026-12-17 (YAML + Zod, provenance and rule text on every record). Supersedes the storage-format part of [ADR-0010](0010-five-piece-runtime-and-grant-storage.md).
+**Status**: accepted 2026-12-17 (OpenSpec change `rifondazione-dati-regole`); amended 2026-12-17 (YAML + Zod, provenance and rule text on every record; official SRD 5.2.1 text as the authority, oracle revisions pinned). Supersedes the storage-format part of [ADR-0010](0010-five-piece-runtime-and-grant-storage.md).
 **Deciders**: owner (direction: "data first, a small generic engine"), coordinator (model choice)
 
 ## Context
@@ -13,8 +13,8 @@ The rules catalogue (~1,500 SRD + ~1,140 private records) is mostly correct but 
 Re-declare our rules data on the Foundry VTT dnd5e document shape (items with `activities`, `advancement`, effect `changes`, `source {book, page, rules, license}`), plus a closed set of extensions (event triggers, use-time choices, budgeted restore, `step()` formulas, roll ops, `narrative`): **18 primitives** in total, listed in the change's `design.md`.
 
 - **Format.** One YAML file per record, as in Foundry's and pf2e's sources. The schema is written once in Zod (it replaces `grant-schema.ts` and reuses the ideas of `exact-schema.ts`), exported as JSON Schema for editors, and used at runtime to validate the private pack and homebrew. The YAML compiles to JSON at build time. The engine stays in TypeScript.
-- **Provenance and rule text.** Every record, and every derivation rule of the engine (the AC formula, Unarmored Defense, proficiency, the death-save rule…), carries `source {book, section, page, rules, license}` and a short rule text in Italian and English, so the app can explain every value with the official rule it comes from. Private-pack rule text stays in the pack; public data cites a private book by name only.
-- **Base and oracle.** Keep our catalogue, IDs and i18n as the base. Foundry's and 5e-bits' SRD 5.2 data are only a pinned, attributed cross-check, never fetched in CI.
+- **Provenance and rule text.** Every official record, and every derivation rule of the engine (the AC formula, Unarmored Defense, proficiency, the death-save rule…), carries `source {book, section, page, rules, license}` and a short rule text in Italian and English, so the app can explain every value with the official rule it comes from. Private-pack rule text stays in the pack; public data cites a private book by name only. Homebrew records carry author and revision instead; hand overrides carry who and when.
+- **Base, authority and oracle.** Keep our catalogue, IDs and i18n as the base. The official SRD 5.2.1 text (CC-BY-4.0) is the authority: golden examples are written from it, and it wins when a reference disagrees. Foundry dnd5e (`release-6.1.2`, commit `75750bf`) and 5e-bits 5e-srd-api (commit `ed73ede`) are pinned, attributed secondary cross-checks, vendored as prose-free extracts and never fetched in CI. Agreement between them is evidence, not proof; the mapping, coverage and reviewed exceptions live with the change's design.
 - **Edition.** Edition is a tag (`source.rules`, `reprintedAs`), not an ID change. 2014 content enters only when no 2024 version exists and runs on 2024 mechanics.
 - **Supersedes ADR-0010's "Grant is the single compiled storage format".** ADR-0010 rejected a new format because homebrew Grants are stored inside characters (`CustomFeature.grants`). That objection now has an answer: a planned live-data migration of those stored Grants, run through the live-data ladder (snapshot, dry-run, owner's yes, idempotent apply, verify). ADR-0010's five runtime pieces, the client engine and its migration discipline stand.
 

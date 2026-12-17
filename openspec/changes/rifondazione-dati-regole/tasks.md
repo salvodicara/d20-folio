@@ -1,68 +1,91 @@
 # Tasks
 
-Ogni compito nomina il test che lo prova. Ogni gruppo si chiude con test verdi, `derived-digest` sulle schede vere senza differenze impreviste e il vecchio codice di quel passo cancellato. Ogni tipo rifatto va in produzione appena verificato (design, punto 11).
+Ogni compito nomina il test che lo prova. Ogni gruppo dal 6 in poi si chiude con test verdi, `derived-digest` sulle schede vere senza differenze impreviste e il vecchio codice di quel passo cancellato. Ogni tipo rifatto va in produzione appena verificato (design, punto 12). L'ordine dei gruppi è quello del punto 12: nessun gruppo parte prima che il precedente sia chiuso, salvo dove è scritto.
+
+## 0. Prima di qualsiasi codice
+
+- [ ] 0.1 I controlli di `cancelli-spec` sono attivi in CI e nel controllo dei commit. Test: quelli di `cancelli-spec`.
 
 ## 1. Misurare prima di toccare
 
-- [ ] 1.1 Controllo automatico: confronta tutti i numeri SRD (incantesimi, privilegi, talenti, oggetti, mostri) con i dati SRD 5.2 di Foundry e di 5e-bits; produce l'elenco delle differenze. Test: il controllo trova gli errori noti (Guarigione, Rigenerazione, Arma Spirituale).
-- [ ] 1.2 Rivedere l'elenco: errori nostri da correggere, differenze di lettura da decidere. Decide il coordinatore; al proprietario solo le scelte di gusto.
+- [ ] 1.1 Controllo automatico: confronta tutti i numeri SRD (incantesimi, privilegi, talenti, oggetti, mostri) con i riferimenti fissati del design (punto 10: Foundry `75750bf`, 5e-bits `ed73ede`) e produce l'elenco delle differenze. Test: il controllo trova gli errori noti (Guarigione, Rigenerazione, Arma Spirituale).
+- [ ] 1.2 Tabella di corrispondenza degli ID, elenco «nessun equivalente» e rapporto di copertura per ciascun riferimento. Test: il rapporto è generato e ogni nostro record SRD compare in una corrispondenza o nell'elenco.
+- [ ] 1.3 Rivedere l'elenco contro il testo ufficiale SRD 5.2.1: errori nostri da correggere, differenze di lettura decise sul testo, eccezioni accettate con ragione e revisore. Decide il coordinatore; al proprietario solo le scelte di gusto. Test: ogni differenza ha uno stato (corretta, eccezione con ragione).
 
-## 2. Cancellare il kernel
+## 2. Base fissata e harness, sul codice di oggi
 
-- [ ] 2.1 Cancellare il kernel `mechanics-*` (~25.700 righe) e i suoi 2 punti d'uso. Test: suite completa verde e `derived-digest` senza differenze.
-- [ ] 2.2 Riscrivere l'harness del corpus di 304 casi perché non dipenda dall'API del motore di oggi. Test: 304/304 verdi con il nuovo harness sul motore di oggi.
-- [ ] 2.3 Diagramma `archify` dell'architettura obiettivo (design, punto 5) in `docs/`, linkato dal README. Test: il link al diagramma risponde nel controllo dei link.
+- [ ] 2.1 Registrare la base: le uscite dei 304 casi del corpus e il `derived-digest` delle schede sintetiche e delle schede vere (solo conteggi), con hash, in file immutabili. Test: rigenerare la base sul codice di oggi dà lo stesso hash.
+- [ ] 2.2 Riscrivere l'harness del corpus perché non dipenda dall'API del motore di oggi, senza toccare il motore. Test: con il nuovo harness, sul codice di oggi, le uscite coincidono con la base di 2.1 (294 verdi e 10 in attesa, come oggi).
+- [ ] 2.3 Diagramma `archify` dell'architettura obiettivo (design, punto 6) in `docs/`, linkato dal README. Test: il link al diagramma risponde nel controllo dei link.
 
-## 3. Scheletro completo: schema, caricatore, derive
+## 3. Cancellare il kernel
 
-- [ ] 3.1 Schema Zod dei 18 mattoni con `source {book, section, page, rules, license}` e la chiave `ruleText` obbligatori, con il testo presente in `i18n/it` e `i18n/en`, esportato come JSON Schema. Test: un record senza fonte o senza testo è rifiutato con un errore che nomina il record.
-- [ ] 3.2 Lista chiusa delle chiavi di `change.key`, ricavata dai dati di oggi e scritta come artefatto controllato. Test: una chiave fuori lista fa fallire la validazione.
-- [ ] 3.3 Parser della grammatica delle formule (design, punto 4). Test: ogni formula del corpus si analizza; una formula fuori grammatica è rifiutata.
-- [ ] 3.4 Codemod generato da letterali TypeScript a YAML, un file per elemento, nell'albero per tipo del design (punto 1b); build in JSON con hash registrato. Test: il JSON generato è identico ai dati di oggi, campo per campo.
-- [ ] 3.5 Caricatore che valida a runtime anche il pacchetto privato (oggi viene solo convertito di tipo). Test: un pacchetto con un record malformato è rifiutato con un errore leggibile.
-- [ ] 3.6 Mappa degli ID registrata e guardia: nessun ID esistente cambia; un ID nuovo prende `-legacy` solo in caso di nome uguale. Test: rinominare un ID fa fallire la guardia.
-- [ ] 3.7 Regole di calcolo come record con fonte e testo: formula della CA, Difesa senza armatura, competenza, CD degli incantesimi, tiri contro la morte, riposi. Test: ognuna ha fonte e testo in italiano e inglese.
-- [ ] 3.8 `derive` puro a fasi e memorizzato; ogni valore derivato ha le sue parti e ogni parte punta a un record con fonte. Test: la CA di un personaggio di prova si spiega come «cotta di maglia 16 + scudo 2», con «Regole base 2024 · Classe Armatura»; una guardia fallisce se un valore derivato non ha fonte.
-- [ ] 3.9 Condizioni ed equipaggiamento (armature e armi) migrati sullo scheletro, dalla scheda vera all'interfaccia di oggi. Test: esempi d'oro scritti dal testo SRD per ogni condizione e per la CA con ogni armatura; `derived-digest` senza differenze impreviste.
-- [ ] 3.10 Ponte verso i vecchi lettori, con limite di righe. Test: le schede di oggi si aprono identiche leggendo i dati nuovi attraverso il ponte.
-- [ ] 3.11 Integrità dei collegamenti: ogni ID citato da un record (classe di una sottoclasse, incantesimo dato da un privilegio, condizione di un mostro, chiave di traduzione) esiste. Test: un collegamento rotto messo apposta fa fallire il test.
-- [ ] 3.12 Guardie dei dati: nessun dato delle regole nel codice TypeScript fuori dallo schema; nessun fatto duplicato dove un controllo lo può vedere (stessa tabella in due record, etichette tradotte dentro i dati). Test: ogni guardia fallisce su un esempio violato apposta.
+- [ ] 3.1 Cancellare il kernel `mechanics-*` (~25.700 righe) e i suoi 2 punti d'uso. Test: suite completa verde; corpus e `derived-digest` identici alla base di 2.1.
 
-## 4. Classi e avanzamento
+## 4. Contratto del vocabolario
 
-- [ ] 4.1 Classi e sottoclassi SRD: tabelle come `ScaleValue`, i 54 privilegi SRD vuoti completati o marcati `narrative`. Test: esempi d'oro dal testo SRD per livello 1, 5, 11 e 20 di ogni classe; il confronto SRD senza differenze non spiegate.
-- [ ] 4.2 Cancellare i lettori dedicati delle classi in `smart-tracker` e `grants` e la loro parte di ponte. Test: `derived-digest` senza differenze impreviste.
+- [ ] 4.1 Il contratto del design (punto 4) come schemi Zod versionati e discriminati: lista chiusa e tipizzata delle chiavi e dei percorsi, ingressi e uscite di ogni operazione, contesti permessi, regole di rifiuto, fasi, precedenza e identità di cumulo. Test: per ogni regola di rifiuto un record d'esempio violato apposta è rifiutato con un errore che lo nomina.
+- [ ] 4.2 Parser e tipi delle formule (design, punto 5): `Numero` e `Dadi`, meno unario, divisione per difetto, arità, `step`, dadi validi, percorsi sconosciuti. Test: ogni formula del corpus si analizza; un esempio per ogni errore è rifiutato.
+- [ ] 4.3 Il contratto eseguito sui casi della spike prima di qualsiasi conversione ampia: ogni caso di `research/spike-cases/` (e i due del pacchetto, nei test del pacchetto) gira nell'esecutore del contratto, con un esempio d'oro scritto dal testo SRD. Test: ogni caso passa; un caso che il contratto non esprime fa fallire il compito.
 
-## 5. Specie, background e talenti
+## 5. Fetta verticale
 
-- [ ] 5.1 Specie, background e talenti SRD senza etichette inglesi nei dati. Test: esempi d'oro dal testo SRD; una guardia rifiuta un'etichetta al posto di un ID.
+- [ ] 5.1 Un attacco con arma e un incantesimo con tiro salvezza, su un personaggio di prova, dall'inizio alla fine: attività → risultato scritto dal giocatore → danno tipizzato → resistenze e immunità → PF temporanei e PF → tiro su concentrazione e tiri contro la morte → diario → annullamento con nuova esecuzione. Test: scenari `hit-points` «Danni assorbiti in parte dai temporanei», `death-saves` «Colpo critico a terra», `overrides-and-undo` «Senza la cura il colpo porta a 0».
+- [ ] 5.2 Sicurezza degli eventi (design, punto 4.6). Test: ricaricare durante un'attività in attesa la riprende; un evento consegnato due volte si applica una volta; una catena di trigger oltre la profondità 8 si ferma con «regola non completata»; una spesa di risorse a metà non resta applicata.
+- [ ] 5.3 Identità della cache (design, punto 4.7). Test: correggere un numero del catalogo, senza toccare il personaggio, cambia la scheda.
 
-## 6. Incantesimi
+## 6. Scheletro completo
 
-- [ ] 6.1 Incantesimi SRD: una sola espressione di scalatura, gittata e area come campi, i ~90 incantesimi solo testo resi meccanici o `narrative`. Test: esempi d'oro dal testo SRD (Guarigione con slot di 7° cura 80); il confronto SRD senza differenze non spiegate.
+- [ ] 6.1 Schema Zod completo dei 18 mattoni con le tre forme di fonte (design, punto 2), esportato come JSON Schema. Test: un record ufficiale senza fonte o senza testo è rifiutato con un errore che nomina il record; un record homebrew senza autore o revisione è rifiutato.
+- [ ] 6.2 Codemod generato da letterali TypeScript a YAML, un file per elemento, nell'albero per tipo del design (punto 1b); build in JSON con hash registrato. Test: il JSON generato è identico ai dati di oggi, campo per campo.
+- [ ] 6.3 Caricatore che valida a runtime anche il pacchetto privato (oggi viene solo convertito di tipo). Test: un pacchetto con un record malformato è rifiutato con un errore leggibile.
+- [ ] 6.4 Mappa degli ID registrata e guardia: nessun ID esistente cambia; un ID nuovo prende `-legacy` solo in caso di nome uguale. Test: rinominare un ID fa fallire la guardia.
+- [ ] 6.5 Regole di calcolo come record con fonte e testo: formula della CA, Difesa senza armatura, competenza, CD degli incantesimi, tiri contro la morte, riposi. Test: ognuna ha fonte e testo in italiano e inglese.
+- [ ] 6.6 `derive` puro a fasi e memorizzato; ogni valore derivato ha le sue parti e ogni parte punta a un record con fonte. Test: la CA di un personaggio di prova si spiega come «cotta di maglia 16 + scudo 2», con «Regole base 2024 · Classe Armatura»; un ciclo di dipendenze messo apposta è rifiutato; una guardia fallisce se un valore derivato non ha fonte.
+- [ ] 6.7 Condizioni ed equipaggiamento (armature e armi) migrati sullo scheletro, dalla scheda vera all'interfaccia di oggi. Test: esempi d'oro scritti dal testo SRD per ogni condizione e per la CA con ogni armatura; `derived-digest` senza differenze impreviste.
+- [ ] 6.8 Ponte verso i vecchi lettori, con limite di righe. Test: le schede di oggi si aprono identiche leggendo i dati nuovi attraverso il ponte.
+- [ ] 6.9 Integrità dei collegamenti tipizzati (design, punto 4.8). Test, uno per caso: un ID che non esiste; un ID del tipo sbagliato; un ciclo; un record pubblico che punta a un record privato; un collegamento a contenuto non disponibile mostrato come tale.
+- [ ] 6.10 Guardie dei dati: nessun dato delle regole nel codice TypeScript fuori dallo schema; nessun fatto duplicato dove un controllo lo può vedere (stessa tabella in due record, etichette tradotte dentro i dati, numeri ripetuti nel testo di una regola). Test: ogni guardia fallisce su un esempio violato apposta.
+- [ ] 6.11 Modifiche con ambito (design, punto 4.9). Test: scenario `rules-data` «Incantesimo dato in due modi».
 
-## 7. Oggetti
+## 7. Classi e avanzamento
 
-- [ ] 7.1 Oggetti e oggetti magici SRD, senza `properties` che ripetono gli effetti. Test: esempi d'oro dal testo SRD; confronto SRD.
+- [ ] 7.1 Classi e sottoclassi SRD: tabelle come `ScaleValue`, i 54 privilegi SRD vuoti completati o marcati `narrative` con una ragione rivista. Test: esempi d'oro dal testo SRD per livello 1, 5, 11 e 20 di ogni classe; il confronto SRD senza differenze non spiegate; nessun `unsupported` nell'SRD.
+- [ ] 7.2 Cancellare i lettori dedicati delle classi in `smart-tracker` e `grants` e la loro parte di ponte. Test: `derived-digest` senza differenze impreviste.
+- [ ] 7.3 Adattamento dei contenuti Legacy (design, punto 9). Test: scenari `rules-data` «Sottoclasse 2014 senza versione 2024», «Esiste la versione 2024», «Scelta Legacy già salvata».
 
-## 8. Mostri
+## 8. Specie, background e talenti
 
-- [ ] 8.1 Mostri e bestie SRD in un solo formato. Test: esempi d'oro dal testo SRD su 10 blocchi statistiche scelti per varietà; confronto SRD.
+- [ ] 8.1 Specie, background e talenti SRD senza etichette inglesi nei dati. Test: esempi d'oro dal testo SRD; una guardia rifiuta un'etichetta al posto di un ID.
 
-## 9. Pacchetto privato
+## 9. Incantesimi
 
-- [ ] 9.1 Pacchetto privato nello stesso formato, con la sua licenza, il testo delle regole solo dentro il pacchetto. Test: validazione dello schema su tutto il pacchetto; la guardia `srd-boundary` non trova testo privato nel repository.
-- [ ] 9.2 Esempi d'oro del pacchetto controllati a mano sui libri del proprietario, insieme a lui. Test: un esempio d'oro per ogni classe e sottoclasse del pacchetto.
+- [ ] 9.1 Incantesimi SRD: una sola espressione di scalatura, gittata e area come campi, i ~90 incantesimi solo testo resi meccanici, con le parti miste automatizzate e il resto `narrative` con ragione. Test: esempi d'oro dal testo SRD; scenari `rules-data` «Guarigione lanciata con uno slot superiore», «Effetto in parte deciso dal DM»; il confronto SRD senza differenze non spiegate.
 
-## 10. Homebrew salvato
+## 10. Oggetti
 
-- [ ] 10.1 Lo stesso schema Zod valida l'homebrew a runtime. Test: un homebrew malformato è rifiutato senza perdere il resto del personaggio.
-- [ ] 10.2 Migrare `CustomFeature.grants` (e ogni meccanica di oggetti salvata nei personaggi) al nuovo formato con la scala `live-data-migration`: copia, prova a secco, sì del proprietario, applicazione ripetibile, verifica. Test: la prova a secco sulle copie dà schede identiche prima e dopo.
+- [ ] 10.1 Oggetti e oggetti magici SRD, senza `properties` che ripetono gli effetti. Test: esempi d'oro dal testo SRD; confronto SRD.
 
-## 11. Motore e guardie permanenti
+## 11. Mostri
 
-- [ ] 11.1 I casi con codice in `engine-hooks/`: trasformazione, oggetti creati, reazioni ai tiri altrui, pipeline del danno, scambio d'azione. Test: uno scenario per caso.
-- [ ] 11.2 Catalogo e testi caricati a richiesta; bundle di folio-core senza il catalogo inglese, sotto 150 KB gzip. Test: la guardia del budget del bundle.
-- [ ] 11.3 Il confronto SRD (1.1) gira in CI a ogni modifica, sul riferimento fissato e mai scaricato. Test: un numero SRD sbagliato fa fallire la CI.
-- [ ] 11.4 Guardie della definizione di «fatto» (design, punto 7): nessun mattone fuori dai 18, nessun file del motore sopra 600 righe, motore sotto 10.000 righe, 0 rami per ID di entità, un incantesimo SRD nuovo aggiunto senza codice. Test: ogni guardia fallisce se violata apposta.
-- [ ] 11.5 Rapporto: quanti elementi restano `narrative`, per tipo. Test: il rapporto è generato in CI e il numero non sale senza una modifica a questo design.
+- [ ] 11.1 Mostri e bestie SRD in un solo formato. Test: esempi d'oro dal testo SRD su 10 blocchi statistiche scelti per varietà; confronto SRD.
+
+## 12. Pacchetto privato
+
+- [ ] 12.1 Pacchetto privato nello stesso formato, con la sua licenza, il testo delle regole solo dentro il pacchetto. Test: validazione dello schema su tutto il pacchetto; la guardia `srd-boundary` non trova testo privato nel repository.
+- [ ] 12.2 Esempi d'oro del pacchetto controllati a mano sui libri del proprietario, insieme a lui. Test: un esempio d'oro per ogni classe e sottoclasse del pacchetto.
+
+## 13. Homebrew salvato e recinto delle versioni
+
+- [ ] 13.1 Lo stesso schema Zod valida l'homebrew a runtime. Test: scenario `rules-data` «Homebrew malformato».
+- [ ] 13.2 Versione dei dati, ricaricamento forzato e recinto di scrittura (design, punto 13). Test: una scheda rimasta aperta con la versione vecchia non sovrascrive la forma nuova; un cambio in coda fuori linea è rifiutato e si riapplica dopo il ricaricamento, senza perdite (scenario `data-safety` «Scheda rimasta aperta»).
+- [ ] 13.3 Migrare `CustomFeature.grants` (e ogni meccanica di oggetti salvata nei personaggi) con la scala `live-data-migration`: copia, prova a secco, sì del proprietario, applicazione ripetibile, verifica. Test: la prova a secco sulle copie dà schede identiche prima e dopo ed elenca i record «da rivedere»; una migrazione interrotta a metà si completa rilanciandola; un record che lo schema non esprime resta com'era, segnato, e il personaggio si apre (scenario `rules-data` «Privilegio homebrew salvato»).
+
+## 14. Motore e guardie permanenti
+
+- [ ] 14.1 I casi con codice in `engine-hooks/`: trasformazione, oggetti creati, reazioni ai tiri altrui, pipeline del danno, scambio d'azione. Test: uno scenario per caso.
+- [ ] 14.2 Catalogo e testi caricati a richiesta; bundle di folio-core senza il catalogo inglese, sotto 150 KB gzip. Test: la guardia del budget del bundle.
+- [ ] 14.3 Il confronto SRD (1.1) gira in CI a ogni modifica, sui riferimenti fissati e mai scaricati. Test: un numero SRD sbagliato fa fallire la CI.
+- [ ] 14.4 Test di estensione e guardie della definizione di «fatto» (design, punto 8): un incantesimo SRD nuovo, un talento con un trigger e un oggetto homebrew si aggiungono senza codice; nessun mattone fuori dai 18; 0 rami per ID di entità; tracciabilità di ogni valore derivato; segnali di righe. Test: ogni test di estensione passa; ogni guardia fallisce se violata apposta.
+- [ ] 14.5 Prestazioni misurate in un browser vero (design, punto 8). Test: `derive` di un personaggio di 20° livello e la ripetizione di una sessione di diario restano sotto il limite scritto alla prima misura.
+- [ ] 14.6 Rapporto delle parti `narrative`, per ragione e per tipo. Test: il rapporto è generato in CI; il numero non sale senza una modifica a questo design e `unsupported` resta 0 nell'SRD.

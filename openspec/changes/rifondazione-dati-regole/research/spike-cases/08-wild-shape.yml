@@ -10,34 +10,71 @@
 #   keep/merge; temp HP on apply; duration hours = floor(level/2); endsOn; spellcasting blocked; uses + recovery.
 id: feature.druid.wild-shape.2024
 type: feat
-source: { book: SRD 5.2.1, rules: '2024', license: CC-BY-4.0 }
+source: { book: SRD 5.2.1, rules: "2024", license: CC-BY-4.0 }
 system:
   uses:
-    max: '@scale.druid.wild-shape-uses'    # {2:2, 6:3, 17:4}
-    recovery: [ { period: rest.long, type: recoverAll }, { period: rest.short, type: formula, formula: 1 } ]
+    max: "@scale.druid.wild-shape-uses" # {2:2, 6:3, 17:4}
+    recovery:
+      [
+        { period: rest.long, type: recoverAll },
+        { period: rest.short, type: formula, formula: 1 },
+      ]
 advancement:
   - { type: ScaleValue, identifier: forms, scale: { 2: 4, 4: 6, 8: 8 } }
   - { type: ScaleValue, identifier: max-cr, scale: { 2: 0.25, 4: 0.5, 8: 1 } }
-  - type: ItemChoice                        # known forms
-    pool: { kind: statblock, filter: [ { k: type, v: beast }, { k: cr, o: lte, v: '@scale.druid.max-cr' },
-            { o: NOT, v: { k: speed.fly, o: gt, v: 0 }, unless: { k: '@classes.druid.levels', o: gte, v: 8 } } ] }
-    count: '@scale.druid.forms'
+  - type: ItemChoice # known forms
+    pool:
+      {
+        kind: statblock,
+        filter:
+          [
+            { k: type, v: beast },
+            { k: cr, o: lte, v: "@scale.druid.max-cr" },
+            {
+              o: NOT,
+              v: { k: speed.fly, o: gt, v: 0 },
+              unless: { k: "@classes.druid.levels", o: gte, v: 8 },
+            },
+          ],
+      }
+    count: "@scale.druid.forms"
     replace: { period: rest.long, count: 1 }
 activities:
   - id: shift
     type: transform
     activation: { type: bonus }
-    consumption: [ { type: itemUses, value: 1 } ]
+    consumption: [{ type: itemUses, value: 1 }]
     choose: { from: advancement.known-forms }
     transform:
-      keep: [creatureType, hp, hitDice, abilities.int, abilities.wis, abilities.cha, classFeatures, languages, feats,
-             proficiencies, prof]
+      keep:
+        [
+          creatureType,
+          hp,
+          hitDice,
+          abilities.int,
+          abilities.wis,
+          abilities.cha,
+          classFeatures,
+          languages,
+          feats,
+          proficiencies,
+          prof,
+        ]
       merge: { saves: highest, skills: highest }
-      tempHp: '@classes.druid.levels'
-    duration: { formula: 'floor(@classes.druid.levels / 2)', units: hour,
-                endsOn: [ self:condition:incapacitated, self:dead, { activity: shift } ] }
-    effects: [ { changes: [ { key: spellcasting.blocked, type: override, value: true } ] } ]
-  - { id: revert, type: utility, activation: { type: bonus }, apply: [ { op: end-transform } ] }
+      tempHp: "@classes.druid.levels"
+    duration:
+      {
+        formula: "floor(@classes.druid.levels / 2)",
+        units: hour,
+        endsOn: [self:condition:incapacitated, self:dead, { activity: shift }],
+      }
+    effects: [{ changes: [{ key: spellcasting.blocked, type: override, value: true }] }]
+  - {
+      id: revert,
+      type: utility,
+      activation: { type: bonus },
+      apply: [{ op: end-transform }],
+    }
 # Polymorph (spell 4): same `transform`, target a creature (Wis save), keep: [alignment, personality, creatureType,
 #   hp, hitDice], tempHp: '@target.attributes.hp.max'
 #   pool filter: beast, cr <= max(target.cr, target.level); concentration 1 hour; ends at 0 temp HP.

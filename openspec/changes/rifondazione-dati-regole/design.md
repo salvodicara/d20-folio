@@ -2,17 +2,20 @@
 
 ## Context
 
-Fonti: `research/audit.md` (stato dei nostri dati), `research/survey.md` (modelli esistenti), `research/spike.md` (11 casi difficili nel modello scelto). Decisione di modello: `docs/adr/0011-rules-data-on-foundry-dnd5e-shape.md`, che sostituisce la parte «Grant come formato salvato» di ADR-0010. Dove i file di `research/` danno numeri diversi (per esempio 14 voci contro 18 mattoni, 95% contro 97%), vale questo design.
+Fonti: `research/audit.md` (stato dei nostri dati), `research/survey.md` (modelli esistenti), `research/spike.md` e i suoi casi in `research/spike-cases/` (11 casi difficili nel modello scelto, mappati a mano). Decisione di modello: `docs/adr/0011-rules-data-on-foundry-dnd5e-shape.md`, che sostituisce la parte «Grant come formato salvato» di ADR-0010. Dove i file di `research/` danno numeri diversi (per esempio 14 voci contro 18 mattoni, 95% contro 97%), vale questo design.
 
 Termine usato qui: **R1** è la decisione del proprietario del 2026-12-17 sui contenuti 2014: un contenuto 2014 entra solo se manca la versione 2024, mostra «Legacy», usa le meccaniche 2024 ed è nascosto quando esiste la versione 2024.
+
+La revisione indipendente del 2026-12-17 ha chiesto un contratto del vocabolario prima della conversione, una fetta verticale eseguibile prima dei tipi di dato e un oracolo fissato. Questo design li contiene (punti 4, 5, 10 e 12).
 
 ## Goals / Non-Goals
 
 **Goals:**
 
 - Un solo formato dei dati delle regole, validato, con fonte e testo breve su ogni elemento e su ogni regola di calcolo.
-- Una base delle regole perfetta: numeri SRD verificati contro due riferimenti indipendenti ed esempi d'oro scritti dal testo SRD.
-- Un motore piccolo e generico, con un limite di righe misurabile e una definizione di «fatto».
+- Una base delle regole perfetta: il testo ufficiale SRD 5.2.1 è l'autorità; esempi d'oro scritti da quel testo; due implementazioni SRD come controllo secondario.
+- Un contratto del vocabolario eseguibile, provato sui casi difficili prima di convertire il catalogo.
+- Un motore piccolo e generico, con limiti di righe usati come segnali e una definizione di «fatto».
 - Personaggi salvati identici, tranne le correzioni elencate.
 
 **Non-Goals:**
@@ -46,14 +49,14 @@ rules-data/                     (pubblico, solo SRD 5.2.1)
 content-pack/rules-data/        (privato, stesso albero, stesso schema)
 ```
 
-Un record d'esempio per tipo (ID e campi illustrativi; i nomi esatti li fissa il compito 3.1). Ogni record ha anche `source` e `ruleText`, mostrati per intero solo nel primo:
+Un record d'esempio per tipo (ID e campi illustrativi; i nomi esatti li fissano i compiti 4.1 e 6.1). Ogni record ha anche `source` e `ruleText`, mostrati per intero solo nel primo:
 
 ```yaml
 # rules/armor-class.yaml: regola di calcolo
 id: armor-class
 type: rule
 formula: "10 + @abilities.dex.mod"
-source: { book: Regole base 2024, section: Classe Armatura, page: null, rules: "2024", license: CC-BY-4.0 (SRD 5.2.1) }
+source: { kind: official, book: Regole base 2024, section: Classe Armatura, page: null, rules: "2024", license: CC-BY-4.0 (SRD 5.2.1) }
 ruleText: armor-class            # chiave nei cataloghi i18n/it e i18n/en
 
 # conditions/prone.yaml
@@ -118,16 +121,20 @@ activities: [{ type: attack, damage: { formula: "1d6 + 2", type: slashing } }]
 statuses: [prone]                # collegamento a conditions/prone.yaml
 ```
 
-Un test di integrità controlla ogni collegamento (`class`, `items`, `mastery`, `statuses`, le chiavi `ruleText`): nessun ID può puntare al vuoto.
+Un test di integrità controlla ogni collegamento (`class`, `items`, `mastery`, `statuses`, le chiavi `ruleText`): nessun ID può puntare al vuoto, e ogni collegamento ha il tipo giusto (punto 4.8).
 
-### 2. Fonte e testo della regola, ovunque
+### 2. Fonte e testo della regola: tre tipi di fonte
 
-Ogni elemento porta `source {book, section, page, rules: "2014"|"2024", license}` e `ruleText`, la chiave del testo breve della regola nei cataloghi `i18n/it` e `i18n/en` (stesso ID dell'elemento). Lo stesso vale per **ogni regola di calcolo del motore**: formula della CA, Difesa senza armatura, bonus di competenza, CD degli incantesimi, tiri contro la morte, riposi, condizioni. Queste regole di calcolo sono anch'esse record di dati (tipo `rule`), non costanti nel codice, così ogni parte di un valore derivato punta a un record con fonte. Il testo delle regole del pacchetto privato resta nel pacchetto; i dati pubblici citano un libro privato solo per nome.
+Ogni elemento e **ogni regola di calcolo del motore** (formula della CA, Difesa senza armatura, bonus di competenza, CD degli incantesimi, tiri contro la morte, riposi, condizioni) porta una fonte. Le regole di calcolo sono record di dati (tipo `rule`), non costanti nel codice, così ogni parte di un valore derivato punta a un record con fonte. La fonte è un'unione con tre forme (`source.kind`):
+
+- `official`: `book`, `section`, `page`, `rules: "2014"|"2024"`, `license` e `ruleText`, la chiave del testo breve nei cataloghi `i18n/it` e `i18n/en`. Il testo del pacchetto privato resta nel pacchetto; i dati pubblici citano un libro privato solo per nome.
+- `homebrew`: autore, revisione e testo salvato con l'homebrew nella lingua in cui l'autore l'ha scritto. I moduli semplici dell'homebrew producono record dello stesso schema con questa fonte.
+- `override`: una correzione a mano o una regola della casa, con chi e quando.
 
 ### 3. I 18 mattoni (lista canonica)
 
 1. `activity`, di dieci tipi: attack, save, check, damage, heal (con PF temporanei), utility, cast, summon, transform, enchant.
-2. `change {key, type, value, phase}`: tipi add, override, upgrade, downgrade, multiply e regole di tiro; chiavi da una lista chiusa (compito 3.2).
+2. `change {key, type, value, phase}`: tipi add, override, upgrade, downgrade, multiply e regole di tiro; chiavi da una lista chiusa e tipizzata (punto 4, compito 4.1).
 3. `conditions`: il filtro `{k, v, o}` di dnd5e, più `roll.advantage`, `target.*` e interruttori del giocatore.
 4. `advancement`: HitPoints, ItemGrant, ItemChoice, ScaleValue, Trait, ASI, Subclass.
 5. `uses` e `consumption`, con periodi di ricarica: turno, round, riposo breve, riposo lungo, alba, salita di livello.
@@ -136,27 +143,55 @@ Ogni elemento porta `source {book, section, page, rules: "2014"|"2024", license}
 8. `statuses`: applica o toglie condizioni.
 9. `choice`: N scelte da un insieme filtrato, all'avanzamento o all'uso, con periodo per cambiare scelta.
 10. `restore`: ricarica una risorsa entro un budget, con scelta.
-11. `formula`: la grammatica chiusa qui sotto.
+11. `formula`: la grammatica chiusa del punto 5.
 12. `snapshot`: valore fissato al momento dell'applicazione (`replacement: origin` di dnd5e).
 13. operazione `effect`;
 14. operazione `roll`;
 15. operazione `reroll`;
 16. operazione `disable`;
 17. operazione `swap`;
-18. `narrative: true`, per gli effetti decisi dal DM.
+18. `narrative`, con una ragione rivista (punto 14).
 
-La spike contava le cinque operazioni come una voce sola (14 voci); qui ciascuna è un mattone. Ogni mattone nuovo richiede una modifica a questo design; la guardia del compito 11.4 lo impone.
+La spike contava le cinque operazioni come una voce sola (14 voci); qui ciascuna è un mattone. Ogni mattone nuovo richiede una modifica a questo design; la guardia del compito 14.4 lo impone.
 
 **Quota «solo dati»: 157 dei 161 tipi di regola di oggi (97%)**, contata a mano per tipo; si riconta per elemento dopo il primo tipo migrato (`research/spike.md`).
 
-### 4. Grammatica chiusa delle formule
+### 4. Contratto del vocabolario
+
+I 18 mattoni sono un contratto solo quando ogni campo ha un tipo, ogni operazione ha ingressi e uscite e ogni regola di rifiuto è scritta. Il contratto si scrive come schemi Zod versionati e discriminati (`schemaVersion` su ogni record), esportati come JSON Schema, prima di convertire il catalogo (compito 4.1).
+
+**4.1 Operandi tipizzati.** Ogni chiave di `change.key` sta in una lista chiusa, registrata come artefatto, che per ogni chiave dice: il tipo del valore (numero, formula `Numero`, booleano, ID di un tipo dato, tipo di danno), i modi permessi (add, override, upgrade, downgrade, multiply), la fase e i contesti in cui vale (personaggio, oggetto, mostro, evocazione, tiro). Ogni percorso `@…` delle formule ha la stessa lista: ciò che oggi è `FIELD` diventa un elenco chiuso per percorso. Una chiave, un modo o un contesto fuori lista rifiuta il record con un errore che lo nomina.
+
+**4.2 Fasi e precedenza.** `derive` applica i cambi per fase: base → caratteristiche → valori derivati (competenza, tiri salvezza, abilità, CA, iniziativa, velocità) → finale. Dentro una fase l'ordine è quello di Foundry dnd5e: multiply, add, downgrade, upgrade, override; poi la `priority` dichiarata; a parità, l'ID del record. Ogni divisione e moltiplicazione arrotonda per difetto, salvo una regola che dica di arrotondare per eccesso (SRD 5.2.1, «Round Down»).
+
+**4.3 Identità di cumulo.** Ogni effetto ha una chiave di cumulo, di base l'ID della sua fonte. Effetti con la stessa chiave non si sommano: vale il più forte e, a parità, il più recente (SRD 5.2.1, «Combining Spell Effects»). Restano regole fisse: un solo calcolo della CA base (il più alto, il giocatore può sceglierne un altro); la competenza si aggiunge una sola volta a un tiro; Maestria raddoppia la competenza solo se un altro privilegio non la raddoppia già; la resistenza vale una volta per danno; la copertura più protettiva vale da sola; vantaggio e svantaggio contano una volta.
+
+**4.4 Cicli.** I valori derivati formano un grafo di dipendenze. Un ciclo (per esempio un bonus alla CA che dipende dalla CA) rifiuta i record coinvolti alla validazione, con i loro ID; `derive` non itera mai.
+
+**4.5 Formule: calcoli e richieste di dadi.** Una formula ha uno di due tipi. `Numero`: interi, percorsi, aritmetica e funzioni; il motore la calcola. `Dadi`: termini di dadi più una parte `Numero`; il motore non la tira mai, semplifica la parte fissa e mostra cosa tirare («2d6+3»); il risultato arriva da fuori, scritto dal giocatore. Ogni campo dichiara quale tipo accetta; dadi in un campo `Numero` sono rifiutati (grammatica al punto 5).
+
+**4.6 Eventi: ordine, causa e limiti.** Ogni evento ha un ID, la sua causa (l'azione del giocatore o l'evento che l'ha prodotto) e un numero d'ordine per personaggio. Le azioni del giocatore si applicano in ordine; gli eventi che scattano da un'azione si applicano in ampiezza, nell'ordine dei trigger per ID del record. Una catena si ferma a profondità 8: l'evento in più non si applica, va nel diario degli errori e la scheda mostra «regola non completata». Un evento consegnato due volte si applica una volta sola (stesso ID). Un'attività che aspetta un risultato esterno (un d20, un danno) è salvata come richiesta in attesa e riprende dopo un ricaricamento. Spendere le risorse di un'attività e applicarne il primo effetto è un solo evento: o tutto o niente. Annullare segue `overrides-and-undo`: l'evento esce dal calcolo e i successivi si rigiocano.
+
+**4.7 Identità della cache.** `derive` è memorizzato per: revisione del personaggio, hash del catalogo pubblico, revisione del pacchetto privato caricato, revisioni dell'homebrew usato e contesto della campagna (regole della casa, ora del giorno, fatti dello scontro). Cambiare uno di questi ricalcola la scheda, anche senza modifiche al personaggio.
+
+**4.8 Collegamenti tipizzati.** Ogni campo che collega un altro record dichiara il tipo atteso (`subclass.class` → classe, un incantesimo dato → incantesimo, `statuses` → condizione, `ruleText` → chiave dei cataloghi). Il controllo di integrità verifica, uno per uno: il record esiste; ha il tipo atteso; nessun ciclo, salvo quelli elencati nello schema (oggi nessuno); un record pubblico non punta mai a un record privato (il privato può puntare al pubblico); un collegamento a un contenuto non disponibile (pacchetto non caricato, homebrew non condiviso) si mostra come «contenuto non disponibile» con il solo nome del libro.
+
+**4.9 Modifiche con ambito.** Un privilegio che dà un incantesimo collega l'incantesimo canonico e aggiunge un blocco `modify` valido solo per quel dono: caratteristica da usare, usi e ricarica, lancio senza slot, livello fisso. L'incantesimo non si copia mai. Esempio SRD: Iniziato alla magia dà un incantesimo di 1° livello da lanciare una volta per riposo lungo senza slot, con la caratteristica scelta; lo stesso incantesimo resta nell'elenco della classe con i suoi numeri.
+
+**4.10 Testo con parametri.** Il testo breve di una regola nei cataloghi usa segnaposto legati ai campi del record (`{damage}`, `{range}`, `{dc}`): i numeri si mostrano dai dati e non si ripetono nel testo. Una guardia segnala un numero scritto nel testo che ripete un campo del record.
+
+**4.11 Prova prima della conversione.** Il contratto è accettato solo quando esegue i casi della spike (`research/spike-cases/`, i casi del pacchetto nei test del pacchetto) e i loro esempi d'oro, scritti dal testo SRD, passano (compito 4.3). Un caso che il contratto non esprime ferma la conversione finché il design non cambia.
+
+### 5. Grammatica e tipi delle formule
 
 ```
 formula := term (("+" | "-") term)*
-term    := factor (("*" | "/") factor)*
+term    := unary (("*" | "/") unary)*
+unary   := "-" unary | factor
 factor  := int | dice | path | call | "(" formula ")"
-dice    := [int] "d" int
-call    := ("floor" | "ceil" | "min" | "max") "(" formula ("," formula)* ")"
+dice    := [count] "d" faces          (count: int o "(" formula ")"; faces: 4, 6, 8, 10, 12, 20, 100)
+call    := ("floor" | "ceil") "(" formula ")"
+         | ("min" | "max") "(" formula ("," formula)+ ")"
          | "step" "(" formula ";" int ":" formula (";" int ":" formula)* ")"
 path    := "@prof" | "@mod" | "@abilities." ABILITY ".mod" | "@classes." ID ".levels"
          | "@scale." ID "." ID | "@scaling" | "@cast.level" | "@item." FIELD
@@ -164,25 +199,25 @@ path    := "@prof" | "@mod" | "@abilities." ABILITY ".mod" | "@classes." ID ".le
          | "@consumed." FIELD | "@slot." FIELD
 ```
 
-`step(x; s1:v1; s2:v2…)` dà il valore della soglia più alta non superiore a `x`. Nient'altro è una formula valida: il parser rifiuta il resto con un errore che nomina il record. Un solo linguaggio sostituisce `tracker-formula`, `scalar` e `integer-expression`.
+Regole: `/` divide e arrotonda per difetto; `floor` e `ceil` hanno un argomento, `min` e `max` almeno due. `step(x; s1:v1; s2:v2…)` dà il valore della soglia più alta non superiore a `x`; le soglie crescono e la prima deve coprire il valore minimo di `x`, altrimenti il record è rifiutato. Il numero di dadi vale 0 o più (0 dadi = nessun dado). Ogni `FIELD` viene dalla lista chiusa del punto 4.1; un percorso sconosciuto è un errore di validazione che nomina il record. A runtime, un percorso senza valore nel contesto (per esempio `@target` senza bersaglio) o una divisione per zero non inventano un numero: il valore risulta «non calcolabile», l'errore va nel diario degli errori e il giocatore può scriverlo a mano. Una formula con dadi è di tipo `Dadi` (punto 4.5). Un solo linguaggio sostituisce `tracker-formula`, `scalar` e `integer-expression`.
 
-### 5. Architettura del motore (obiettivo)
+### 6. Architettura del motore (obiettivo)
 
-Sei moduli con un compito ciascuno e un limite di righe (codice, test esclusi):
+Sette moduli con un compito ciascuno e un limite di righe (codice, test esclusi). I limiti sono segnali da guardare, non la prova della semplicità: la prova sono i test di estensione e di tracciabilità del punto 8.
 
 | Modulo            | Compito                                                                                                                 | Limite |
 | ----------------- | ----------------------------------------------------------------------------------------------------------------------- | ------ |
-| `schema`          | lo schema Zod dei 18 mattoni, l'export JSON Schema                                                                      | 2.000  |
-| `catalogue`       | indice per ID, pacchetto privato caricato a richiesta, validazione                                                      | 800    |
-| `formula`         | la grammatica del punto 4                                                                                               | 600    |
-| `derive`          | `derive(personaggio, catalogo) → scheda` a fasi, ogni valore con le sue parti e la fonte di ognuna                      | 2.500  |
+| `schema`          | lo schema Zod dei 18 mattoni e del contratto, l'export JSON Schema                                                      | 2.000  |
+| `catalogue`       | indice per ID, pacchetto privato caricato a richiesta, validazione, integrità dei collegamenti                          | 800    |
+| `formula`         | la grammatica e i tipi del punto 5                                                                                      | 600    |
+| `derive`          | `derive(personaggio, catalogo, contesto) → scheda` a fasi, ogni valore con le sue parti e la fonte di ognuna            | 2.500  |
 | `activity-runner` | esegue un'attività, spende risorse, scrive eventi nel diario                                                            | 1.500  |
-| `triggers`        | eventi, durate e scadenze sopra il diario delle azioni                                                                  | 1.000  |
+| `triggers`        | eventi, durate e scadenze sopra il diario delle azioni, con l'ordine del punto 4.6                                      | 1.000  |
 | `engine-hooks/`   | solo i 5 casi con codice: trasformazione, oggetti creati, reazioni ai tiri altrui, pipeline del danno, scambio d'azione | 1.200  |
 
-Fasi di `derive`: base → avanzamento → effetti per fase → valori derivati → attività; memorizzato per versione del personaggio. Nessun file del motore supera 600 righe. Il diagramma `archify` si aggiunge in `docs/` con il compito 2.3.
+Fasi e cache di `derive`: punti 4.2 e 4.7. Nessun file del motore supera 600 righe. Il diagramma `archify` si aggiunge in `docs/` con il compito 2.3.
 
-### 6. Codice da cancellare
+### 7. Codice da cancellare
 
 | Codice                                    | Righe       |
 | ----------------------------------------- | ----------- |
@@ -198,36 +233,68 @@ Fasi di `derive`: base → avanzamento → effetti per fase → valori derivati 
 
 «~» = stima dai totali dell'audit.
 
-### 7. Definizione di «motore semplificato»
+### 8. Definizione di «motore semplificato»
 
-Il motore è semplificato quando: 0 dati delle regole nel codice TypeScript (guardia); 0 fatti duplicati (guardia dove si può); 0 collegamenti rotti (test di integrità); tutto il codice della tabella 6 è cancellato; restano 0 tipi Grant; 0 rami per ID di entità in `src/lib` (guardia); nessun file del motore sopra 600 righe; il motore sta sotto 10.000 righe, schema e dati esclusi; il bundle di folio-core senza il catalogo inglese sta sotto 150 KB gzip; il corpus di 304 casi è verde; `derived-digest` mostra solo le differenze elencate; un incantesimo SRD nuovo non richiede codice, provato da un test che ne aggiunge uno; ogni valore derivato ha una fonte (guardia).
+Il motore è semplificato quando: 0 dati delle regole nel codice TypeScript (guardia); 0 fatti duplicati (guardia dove si può); 0 collegamenti rotti o del tipo sbagliato (test di integrità); tutto il codice della tabella 7 è cancellato; restano 0 tipi Grant; 0 rami per ID di entità in `src/lib` (guardia); il corpus di 304 casi è verde; `derived-digest` mostra solo le differenze elencate; ogni valore derivato ha una fonte (guardia di tracciabilità). **Test di estensione**: un incantesimo SRD nuovo, un talento con un trigger e un oggetto homebrew dai moduli semplici si aggiungono senza codice, ciascuno provato da un test. **Prestazioni**: `derive` di un personaggio di 20° livello e la ripetizione di una sessione di diario si misurano in un browser vero su un telefono di fascia media, con il limite scritto nel test alla prima misura. **Segnali**: nessun file del motore sopra 600 righe, motore sotto 10.000 righe (schema e dati esclusi), bundle di folio-core senza il catalogo inglese sotto 150 KB gzip.
 
-### 8. Edizione e ID
+### 9. Edizione, ID e Legacy
 
-Gli ID attuali non cambiano mai (i personaggi salvati li usano); una guardia confronta gli ID con la mappa registrata. Un ID nuovo prende il suffisso `-legacy` solo quando un nome 2014 e uno 2024 coincidono. Secondo R1, il 2014 usa le meccaniche 2024, quindi il motore non ramifica per edizione. `reprintedAs` serve ai record 2014 tenuti solo perché un personaggio salvato li usa: punta alla versione 2024 e il record resta nascosto nella consultazione.
+Gli ID attuali non cambiano mai (i personaggi salvati li usano); una guardia confronta gli ID con la mappa registrata. Un ID nuovo prende il suffisso `-legacy` solo quando un nome 2014 e uno 2024 coincidono. Secondo R1 il 2014 usa le meccaniche 2024, quindi il motore non ramifica per edizione. Regole di adattamento (coordinatore, da R1):
 
-### 9. Base di partenza e oracolo
+- una sottoclasse 2014 si sceglie al livello di sottoclasse della classe 2024; i suoi privilegi elencati a livelli più bassi arrivano a quel livello;
+- un riferimento di un record 2014 a una regola o condizione 2014 si risolve sulla regola 2024 con lo stesso ID;
+- un record 2014 con una versione 2024 ha `reprintedAs`, che punta alla versione 2024: resta nascosto nella consultazione e nelle scelte nuove, ma un personaggio salvato che lo usa lo tiene e funziona.
 
-I nostri dati sono la base (italiano, pacchetto privato, ID). Foundry e 5e-bits sono un riferimento fissato a una versione, con attribuzione, mai scaricato in CI, con una tabella di corrispondenza degli ID e un elenco esplicito di «nessun equivalente». Nessun dato da 5etools. Il testo in prosa italiano non ripete i numeri: i numeri si mostrano dai dati.
+### 10. Autorità e oracolo
 
-### 10. Esempi d'oro senza circolarità
+L'autorità è il testo ufficiale **SRD 5.2.1** (Wizards of the Coast, CC-BY-4.0). Gli esempi d'oro si scrivono da quel testo. Due implementazioni SRD sono un controllo secondario, mai la prova: quando contraddicono il testo ufficiale, vince il testo. Riferimenti fissati, con attribuzione, estratti senza prosa in `scripts/srd-crosscheck/references/` (PR #1706), mai scaricati in CI:
 
-Un esempio d'oro copiato dall'oracolo non prova nulla. Per l'SRD gli esempi d'oro si scrivono dal testo SRD 5.2.1, e il confronto con Foundry e 5e-bits è un secondo controllo indipendente. Per il pacchetto privato non c'è oracolo: esempi d'oro mirati, controllati a mano sui libri del proprietario, in un compito successivo fatto con lui.
+| Riferimento                            | Revisione fissata                                                  | Licenze                              |
+| -------------------------------------- | ------------------------------------------------------------------ | ------------------------------------ |
+| Foundry VTT dnd5e, `packs/_source/*24` | `release-6.1.2`, commit `75750bf1b8bd79f8448af40495c8bb5c99f49551` | codice MIT, dati SRD 5.2.1 CC-BY-4.0 |
+| 5e-bits 5e-srd-api, `src/2024/en`      | commit `ed73ede71b4466780fc608ef93e1a610b66ec811`                  | codice MIT, dati SRD 5.2.1 CC-BY-4.0 |
 
-### 11. Ordine e rilascio
+Con i riferimenti si tengono: una tabella di corrispondenza degli ID; l'elenco esplicito di «nessun equivalente»; un rapporto di copertura (quanti nostri record SRD hanno un corrispondente in ciascun riferimento); l'elenco delle eccezioni accettate, ognuna con la sua ragione e chi l'ha rivista. Nessun dato da 5etools. I nostri dati restano la base (italiano, pacchetto privato, ID).
 
-L'ordine segue le dipendenze, non i tipi più visibili: prima si cancella il kernel `mechanics-*` (già deciso da ADR-0003 e ADR-0010, usato da 2 soli file), poi uno scheletro completo (schema, caricatore, `derive`, condizioni ed equipaggiamento, che provano effetti, condizioni e CA), poi classi e avanzamento, specie, background e talenti, incantesimi, oggetti, mostri, pacchetto privato. Ogni tipo va in produzione appena verificato (proprietario, 2026-12-17), come correzione: personaggi identici tranne le correzioni elencate.
+### 11. Esempi d'oro senza circolarità
+
+Un esempio d'oro copiato dall'oracolo non prova nulla. Per l'SRD gli esempi d'oro si scrivono dal testo SRD 5.2.1, e il confronto con i riferimenti è un secondo controllo indipendente. Per il pacchetto privato non c'è oracolo: esempi d'oro mirati, controllati a mano sui libri del proprietario, in un compito fatto con lui.
+
+### 12. Ordine e rilascio
+
+L'ordine segue le dipendenze:
+
+1. i controlli di `cancelli-spec` attivi, prima di qualsiasi codice;
+2. il confronto con l'oracolo;
+3. la base fissata: le uscite del corpus e di `derived-digest` registrate e immutabili, e l'harness riscritto provato sul codice di oggi, senza toccare il motore;
+4. solo dopo, la cancellazione del kernel `mechanics-*`, confrontata con quella base;
+5. il contratto del vocabolario, eseguito sui casi della spike;
+6. una **fetta verticale** eseguibile: attività → risultato esterno → danno tipizzato → resistenze e immunità → PF → concentrazione e morte → diario → annullamento;
+7. il resto dello scheletro (schema completo, caricatore, `derive`, condizioni ed equipaggiamento), poi classi, specie, background e talenti, incantesimi, oggetti, mostri, pacchetto privato, homebrew salvato.
+
+Ogni tipo va in produzione appena verificato (proprietario, 2026-12-17), come correzione: personaggi identici tranne le correzioni elencate.
 
 **Ponte verso il vecchio codice.** Finché un vecchio lettore esiste, legge i dati nuovi attraverso un ponte che produce le forme vecchie; ogni passo cancella i lettori che non servono più e la parte di ponte corrispondente. Il ponte ha un limite di righe e sparisce con l'ultimo tipo. Non esiste mai un secondo motore completo.
 
-### 12. Homebrew salvato
+### 13. Homebrew salvato e recinto delle versioni
 
-Oggi un privilegio homebrew salva le sue regole come `Grant[]` dentro il personaggio (`CustomFeature.grants`). Questi dati cambiano forma: passano dalla scala `live-data-migration` (copia, prova a secco, sì del proprietario, applicazione ripetibile, verifica), con lo stesso schema Zod che valida l'homebrew a runtime.
+Oggi un privilegio homebrew salva le sue regole come `Grant[]` dentro il personaggio (`CustomFeature.grants`). Questi dati cambiano forma con la disciplina di ADR-0010, che ADR-0011 conserva:
+
+- **Versione dei dati**: ogni documento salvato porta la versione del suo schema.
+- **Un rilascio, ricaricamento forzato**: il cambio di forma esce in un solo rilascio che obbliga ogni scheda aperta a ricaricarsi.
+- **Recinto di scrittura**: una scrittura nella forma vecchia (una scheda rimasta aperta, una coda fuori linea) è rifiutata e l'app chiede di ricaricare; dopo il ricaricamento il cambio del giocatore si riapplica sulla forma nuova, e nessun cambio va perso.
+- **Scala `live-data-migration`**: copia, prova a secco, sì del proprietario, applicazione ripetibile, verifica.
+- **Recupero**: la migrazione è idempotente per record, quindi una migrazione interrotta si riprende rilanciandola. Un record che lo schema nuovo non sa esprimere resta nella forma vecchia, segnato «da rivedere», non entra nei calcoli e la spiegazione lo dice; il resto del personaggio si apre normalmente. La prova a secco elenca questi record prima del sì del proprietario.
+
+### 14. `narrative` con una ragione rivista
+
+`narrative` non è un modo per rinviare l'automazione. Ogni parte `narrative` porta una ragione da una lista chiusa e chi l'ha rivista: `dm-adjudication` (l'esito lo decide davvero il DM: forma, posizione, scelte di racconto) o `unsupported` (una meccanica che il motore non sa ancora fare). Un effetto misto automatizza la parte deterministica (danni, tiri salvezza, condizioni) e lascia `narrative` solo il resto. Per l'SRD, `unsupported` deve arrivare a 0 prima che il tipo vada in produzione; il rapporto in CI conta le parti per ragione e per tipo.
 
 ## Risks / Trade-offs
 
-- La quota del 97% è contata per tipo, a mano → si riconta per elemento dopo il primo tipo.
-- Le formule Foundry usano percorsi `@...` → si mappano sulla grammatica chiusa del punto 4.
-- Il corpus di 304 casi chiama l'API del motore di oggi → si riscrive il suo harness, non solo le attese.
+- La quota del 97% è contata per tipo, a mano → il contratto si prova sui casi della spike prima della conversione, e la quota si riconta per elemento dopo il primo tipo.
+- Le formule Foundry usano percorsi `@...` → si mappano sulla grammatica chiusa del punto 5.
+- Il corpus di 304 casi chiama l'API del motore di oggi → si riscrive il suo harness e lo si prova sul codice di oggi, prima di cancellare il kernel.
 - Ogni tipo rilasciato cambia numeri visibili prima della nuova interfaccia → solo correzioni elencate, ognuna con la sua regola citata.
 - Il codemod da TypeScript a YAML (circa 78.000 righe, 48.000 pubbliche e 30.000 del pacchetto) è generato, mai scritto a mano, e verificato dal `derived-digest`.
+- Rigiocare gli eventi dopo un annullamento costa calcolo → misurato nel test di prestazioni del punto 8.

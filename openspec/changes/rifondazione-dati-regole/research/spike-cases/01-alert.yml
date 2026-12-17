@@ -7,17 +7,25 @@
 # Engine needs: phase derived (@prof); trigger; choice of one willing ally; state filter on both creatures' statuses.
 id: feat.alert.2024
 type: feat
-source: { book: SRD 5.2.1, rules: '2024', license: CC-BY-4.0 }
+source: { book: SRD 5.2.1, rules: "2024", license: CC-BY-4.0 }
 system: { type: { value: feat, subtype: origin } }
 effects:
   - id: alert-initiative
     transfer: true
     changes:
-      - { key: attributes.init.bonus, type: add, value: '@prof', phase: derived }
+      - { key: attributes.init.bonus, type: add, value: "@prof", phase: derived }
 activities:
   - id: initiative-swap
     type: utility
     activation: { type: trigger, on: initiative.rolled }
     target: { affects: { type: ally, count: 1, willing: true } }
-    conditions: { o: NOR, v: [ { k: self.statuses, o: has, v: incapacitated }, { k: target.statuses, o: has, v: incapacitated } ] }
-    apply: [ { op: swap, a: self.initiative, b: target.initiative } ]
+    conditions:
+      {
+        o: NOR,
+        v:
+          [
+            { k: self.statuses, o: has, v: incapacitated },
+            { k: target.statuses, o: has, v: incapacitated },
+          ],
+      }
+    apply: [{ op: swap, a: self.initiative, b: target.initiative }]

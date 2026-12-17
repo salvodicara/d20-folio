@@ -7,7 +7,7 @@
 #   to concentration and 1 minute.
 id: spell.spiritual-weapon.2024
 type: spell
-source: { book: SRD 5.2.1, rules: '2024', license: CC-BY-4.0 }
+source: { book: SRD 5.2.1, rules: "2024", license: CC-BY-4.0 }
 system:
   level: 2
   school: evo
@@ -17,9 +17,9 @@ activities:
   - id: summon
     type: summon
     activation: { type: bonus }
-    profiles: [ { uuid: statblock.spiritual-weapon.2024 } ]
+    profiles: [{ uuid: statblock.spiritual-weapon.2024 }]
     match: { proficiency: true, attacks: true }
-statblock:                                     # separate document in practice
+statblock: # separate document in practice
   id: statblock.spiritual-weapon.2024
   activities:
     - id: move-and-attack
@@ -28,4 +28,10 @@ statblock:                                     # separate document in practice
       attack: { type: { value: melee, classification: spell }, flat: true }
       range: { value: 5, units: ft }
       damage:
-        parts: [ { custom: { enabled: true, formula: '(@summon.level - 1)d8 + @summon.mod' }, types: [force] } ]
+        parts:
+          [
+            {
+              custom: { enabled: true, formula: "(@summon.level - 1)d8 + @summon.mod" },
+              types: [force],
+            },
+          ]

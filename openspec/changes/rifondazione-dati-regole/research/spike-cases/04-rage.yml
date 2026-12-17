@@ -9,18 +9,22 @@
 # Engine needs: rounds duration with renewal events and a 10-minute cap; end events; two recovery rules.
 id: feature.barbarian.rage.2024
 type: feat
-source: { book: SRD 5.2.1, rules: '2024', license: CC-BY-4.0 }
+source: { book: SRD 5.2.1, rules: "2024", license: CC-BY-4.0 }
 system:
   uses:
-    max: '@scale.barbarian.rages'
-    recovery: [ { period: lr, type: recoverAll }, { period: sr, type: formula, formula: '1' } ]
+    max: "@scale.barbarian.rages"
+    recovery:
+      [{ period: lr, type: recoverAll }, { period: sr, type: formula, formula: "1" }]
 activities:
   - id: enter-rage
     type: utility
     activation: { type: bonus }
-    conditions: { o: NOT, v: { k: attributes.ac.equippedArmor.system.type.value, v: heavy } }   # native filter
-    consumption: { targets: [ { type: itemUses, value: 1 } ] }
-    effects: [ rage ]
+    conditions: {
+        o: NOT,
+        v: { k: attributes.ac.equippedArmor.system.type.value, v: heavy },
+      } # native filter
+    consumption: { targets: [{ type: itemUses, value: 1 }] }
+    effects: [rage]
   - id: extend-rage
     type: utility
     activation: { type: bonus }
@@ -29,16 +33,36 @@ effects:
   - id: rage
     duration:
       rounds: 1
-      renewOn: [ attack.roll.vsEnemy, save.forced.enemy, activity.extend-rage ]   # NEW
+      renewOn: [attack.roll.vsEnemy, save.forced.enemy, activity.extend-rage] # NEW
       max: { value: 10, units: minute }
-      endsOn: [ status.incapacitated, armor.heavy.donned ]                     # NEW
+      endsOn: [status.incapacitated, armor.heavy.donned] # NEW
     changes:
-      - { key: system.traits.dr.value, type: add, value: [bludgeoning, piercing, slashing], phase: initial }
-      - { key: check, type: dnd5e.advantage, value: 1, conditions: { k: roll.ability, v: str } }
-      - { key: save, type: dnd5e.advantage, value: 1, conditions: { k: roll.ability, v: str } }
-      - { key: system.attributes.concentration.limit, type: override, value: 0, phase: initial }
-      - { key: spellcasting.blocked, type: override, value: true, phase: initial }        # NEW closed key
+      - {
+          key: system.traits.dr.value,
+          type: add,
+          value: [bludgeoning, piercing, slashing],
+          phase: initial,
+        }
+      - {
+          key: check,
+          type: dnd5e.advantage,
+          value: 1,
+          conditions: { k: roll.ability, v: str },
+        }
+      - {
+          key: save,
+          type: dnd5e.advantage,
+          value: 1,
+          conditions: { k: roll.ability, v: str },
+        }
+      - {
+          key: system.attributes.concentration.limit,
+          type: override,
+          value: 0,
+          phase: initial,
+        }
+      - { key: spellcasting.blocked, type: override, value: true, phase: initial } # NEW closed key
       - key: damage
         type: dnd5e.bonus
-        value: '@scale.barbarian.rage-damage'                                   # {1:2, 9:3, 16:4}
-        conditions: [ { k: roll.ability, v: str }, { k: roll.type, v: attack } ]
+        value: "@scale.barbarian.rage-damage" # {1:2, 9:3, 16:4}
+        conditions: [{ k: roll.ability, v: str }, { k: roll.type, v: attack }]

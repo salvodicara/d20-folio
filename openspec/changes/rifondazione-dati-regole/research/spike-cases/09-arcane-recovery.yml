@@ -8,18 +8,18 @@
 #   and a per-item cap; resource restore of spell slots; 1/long-rest use.
 id: feature.wizard.arcane-recovery.2024
 type: feat
-source: { book: SRD 5.2.1, rules: '2024', license: CC-BY-4.0 }
+source: { book: SRD 5.2.1, rules: "2024", license: CC-BY-4.0 }
 system:
-  uses: { max: 1, recovery: [ { period: rest.long, type: recoverAll } ] }
+  uses: { max: 1, recovery: [{ period: rest.long, type: recoverAll }] }
 activities:
   - id: recover
     type: utility
     activation: { type: trigger, on: rest.short.finished }
-    consumption: [ { type: itemUses, value: 1 } ]
+    consumption: [{ type: itemUses, value: 1 }]
     apply:
       - op: restore
         resource: spellSlots
         choose:
-          budget: 'ceil(@classes.wizard.levels / 2)'   # sum of slot levels
-          cost: '@slot.level'
-          filter: [ { k: slot.level, o: lte, v: 5 }, { k: slot.expended, o: gt, v: 0 } ]
+          budget: "ceil(@classes.wizard.levels / 2)" # sum of slot levels
+          cost: "@slot.level"
+          filter: [{ k: slot.level, o: lte, v: 5 }, { k: slot.expended, o: gt, v: 0 }]
