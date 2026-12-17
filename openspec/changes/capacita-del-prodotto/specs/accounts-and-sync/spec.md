@@ -69,6 +69,20 @@ Senza connessione, un'azione che tocca un altro personaggio o lo scontro condivi
 - **WHEN** il giocatore senza connessione segna 4 danni al proprio personaggio durante uno scontro
 - **THEN** la sua scheda mostra subito i 4 danni, e al ritorno della connessione il danno entra nel diario dello scontro dopo gli eventi che il tavolo ha già
 
+### Requirement: Azione condivisa in verifica
+
+Se la connessione cade dopo l'invio di un'azione condivisa, prima della risposta del server, l'azione SHALL restare «in verifica» finché l'app non sa se il server l'ha accettata, anche dopo una chiusura dell'app. Nel frattempo l'app MUST NOT rimandarla da sola, e quel dispositivo MUST NOT avviare altre azioni condivise. Se il server non l'ha accettata, il giocatore sceglie se rimandarla.
+
+#### Scenario: Conferma persa di un'azione condivisa
+
+- **WHEN** il DM tocca «Passa il turno», il server accetta il cambio ma la conferma si perde perché la connessione cade, e il DM chiude e riapre l'app
+- **THEN** finché manca la connessione l'azione è «in verifica» e il DM non può passare di nuovo il turno; al ritorno della connessione l'app trova il cambio accettato e il turno risulta passato una volta sola, senza chiedere nulla
+
+#### Scenario: Azione condivisa non arrivata
+
+- **WHEN** il DM tocca «Passa il turno» e la connessione cade prima che il cambio arrivi al server
+- **THEN** l'azione è «in verifica»; al ritorno della connessione l'app la mostra come non salvata, con «Riprova» e «Scarta», e «Riprova» passa il turno una volta sola
+
 ### Requirement: Un'azione resta intera nell'ordine
 
 Le righe di una stessa azione (per esempio un incantesimo ad area su più bersagli) SHALL stare insieme nel diario, nell'ordine dei loro passi, anche quando un'altra azione arriva nello stesso istante.
@@ -110,6 +124,15 @@ Un cambio in coda che il server rifiuta (per esempio perché nel frattempo l'acc
 
 - **WHEN** un cambio arriva al server ma la conferma si perde perché la connessione cade, e poi l'app si riapre
 - **THEN** il cambio compare una volta sola nel diario e non come non salvato
+
+### Requirement: Giocatore tolto dal DM
+
+Quando il DM toglie un giocatore dalla campagna, la rimozione SHALL valere subito per tutti i personaggi di quel giocatore, anche per quelli in uno scontro aperto: da quel momento i compagni MUST NOT vederli né cambiarli, e lo scontro non li elenca più. Il giocatore SHALL tenere i suoi personaggi con tutta la loro storia, e i cambi che aveva in coda SHALL salvarsi.
+
+#### Scenario: Giocatore tolto durante lo scontro
+
+- **WHEN** un giocatore ha tre personaggi nella campagna, uno in uno scontro aperto, ed è senza connessione con due cambi in coda quando il DM lo toglie dalla campagna
+- **THEN** subito dopo nessun compagno vede o cambia i tre personaggi e lo scontro non elenca più il suo; al ritorno della connessione i due cambi si salvano nei diari dei suoi personaggi, e il giocatore vede ancora tutta la loro storia
 
 ### Requirement: Account bloccato
 
