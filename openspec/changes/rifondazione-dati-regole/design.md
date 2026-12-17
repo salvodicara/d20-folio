@@ -53,7 +53,7 @@ Un record d'esempio per tipo (ID e campi illustrativi; i nomi esatti li fissa il
 id: armor-class
 type: rule
 formula: "10 + @abilities.dex.mod"
-source: { book: SRD 5.2.1, section: "Regole · Classe Armatura", page: null, rules: "2024", license: CC-BY-4.0 }
+source: { book: Regole base 2024, section: Classe Armatura, page: null, rules: "2024", license: CC-BY-4.0 (SRD 5.2.1) }
 ruleText: armor-class            # chiave nei cataloghi i18n/it e i18n/en
 
 # conditions/prone.yaml
@@ -65,7 +65,7 @@ effects: [{ changes: [{ key: movement.crawl, type: override, value: true }] }]
 id: wizard
 type: class
 hitDie: d6
-advancement: [{ type: ItemGrant, level: 2, items: [wizard-arcane-recovery] }]
+advancement: [{ type: ItemGrant, level: 1, items: [wizard-arcane-recovery] }]
 
 # subclasses/wizard-evoker.yaml
 id: wizard-evoker
@@ -78,7 +78,17 @@ type: feature
 uses: { max: 1, recovery: long-rest }
 activities: [{ type: utility, restore: { resource: spell-slots, budget: "ceil(@classes.wizard.levels / 2)", maxLevel: 5 } }]
 
-# species/dwarf.yaml, backgrounds/acolyte.yaml, feats/alert.yaml
+# species/dwarf.yaml
+id: dwarf
+type: species
+effects: [{ changes: [{ key: traits.dr, type: add, value: poison }] }]
+
+# backgrounds/acolyte.yaml
+id: acolyte
+type: background
+advancement: [{ type: ItemGrant, level: 0, items: [magic-initiate-cleric] }]   # collegamento al talento
+
+# feats/alert.yaml
 id: alert
 type: feat
 effects: [{ changes: [{ key: initiative.bonus, type: add, value: "@prof" }] }]
@@ -95,6 +105,12 @@ type: weapon
 damage: { formula: "1d8", type: slashing, versatile: "1d10" }
 mastery: sap                     # collegamento a rules/weapon-mastery-sap.yaml
 
+# items/magic-items/cloak-of-protection.yaml
+id: cloak-of-protection
+type: magic-item
+attunement: true
+effects: [{ changes: [{ key: attributes.ac.bonus, type: add, value: 1 }, { key: saves.all.bonus, type: add, value: 1 }] }]
+
 # monsters/goblin-warrior.yaml
 id: goblin-warrior
 type: monster
@@ -106,7 +122,7 @@ Un test di integrità controlla ogni collegamento (`class`, `items`, `mastery`, 
 
 ### 2. Fonte e testo della regola, ovunque
 
-Ogni elemento porta `source {book, section, page, rules: "2014"|"2024", license}` e `ruleText {it, en}`, un testo breve della regola. Lo stesso vale per **ogni regola di calcolo del motore**: formula della CA, Difesa senza armatura, bonus di competenza, CD degli incantesimi, tiri contro la morte, riposi, condizioni. Queste regole di calcolo sono anch'esse record di dati (tipo `rule`), non costanti nel codice, così ogni parte di un valore derivato punta a un record con fonte. Il testo delle regole del pacchetto privato resta nel pacchetto; i dati pubblici citano un libro privato solo per nome.
+Ogni elemento porta `source {book, section, page, rules: "2014"|"2024", license}` e `ruleText`, la chiave del testo breve della regola nei cataloghi `i18n/it` e `i18n/en` (stesso ID dell'elemento). Lo stesso vale per **ogni regola di calcolo del motore**: formula della CA, Difesa senza armatura, bonus di competenza, CD degli incantesimi, tiri contro la morte, riposi, condizioni. Queste regole di calcolo sono anch'esse record di dati (tipo `rule`), non costanti nel codice, così ogni parte di un valore derivato punta a un record con fonte. Il testo delle regole del pacchetto privato resta nel pacchetto; i dati pubblici citano un libro privato solo per nome.
 
 ### 3. I 18 mattoni (lista canonica)
 

@@ -15,7 +15,7 @@ Ogni compito nomina il test che lo prova. Ogni gruppo si chiude con test verdi, 
 
 ## 3. Scheletro completo: schema, caricatore, derive
 
-- [ ] 3.1 Schema Zod dei 18 mattoni con `source {book, section, page, rules, license}` e `ruleText {it, en}` obbligatori, esportato come JSON Schema. Test: un record senza fonte o senza testo è rifiutato con un errore che nomina il record.
+- [ ] 3.1 Schema Zod dei 18 mattoni con `source {book, section, page, rules, license}` e la chiave `ruleText` obbligatori, con il testo presente in `i18n/it` e `i18n/en`, esportato come JSON Schema. Test: un record senza fonte o senza testo è rifiutato con un errore che nomina il record.
 - [ ] 3.2 Lista chiusa delle chiavi di `change.key`, ricavata dai dati di oggi e scritta come artefatto controllato. Test: una chiave fuori lista fa fallire la validazione.
 - [ ] 3.3 Parser della grammatica delle formule (design, punto 4). Test: ogni formula del corpus si analizza; una formula fuori grammatica è rifiutata.
 - [ ] 3.4 Codemod generato da letterali TypeScript a YAML, un file per elemento, nell'albero per tipo del design (punto 1b); build in JSON con hash registrato. Test: il JSON generato è identico ai dati di oggi, campo per campo.

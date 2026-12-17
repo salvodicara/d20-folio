@@ -1,3 +1,5 @@
+# Tasks
+
 ## 1. Documenti del repository
 
 - [ ] 1.1 Per ogni documento da accorciare, elencare le decisioni ancora valide e aprire una modifica OpenSpec per la specifica della sua area (`hit-points`, `actions-and-turn`, `session-log`, e nuove aree come `campaign` e `character-creation`)
