@@ -90,6 +90,8 @@ Parte solo dopo 5.5.
 - [ ] 12.1 Pacchetto privato nello stesso formato, con la sua licenza, il testo delle regole solo dentro il pacchetto. Test: validazione dello schema su tutto il pacchetto; la guardia `srd-boundary` non trova testo privato nel repository.
 - [ ] 12.2 Esempi d'oro del pacchetto controllati a mano sui libri del proprietario, insieme a lui. Test: un esempio d'oro per ogni classe e sottoclasse del pacchetto.
 
+- [ ] 12.3 Manifesto di copertura privato del pacchetto (design, punto 14), tenuto nel pacchetto privato: per ogni record (incantesimi, privilegi, talenti, oggetti, mostri) ogni effetto meccanico è legato a un test di comportamento oppure segnato `dm-adjudication` con una ragione rivista; `unsupported` è 0 prima che un tipo del pacchetto vada in produzione. Test, nei test del pacchetto: un record con un effetto meccanico senza test né ragione fa fallire il controllo; un record con `unsupported` blocca il rilascio del suo tipo; la guardia `srd-boundary` non trova nel repository pubblico né il manifesto né le sue prove.
+
 ## 13. Homebrew salvato
 
 - [ ] 13.1 Lo stesso schema Zod valida l'homebrew a runtime. Test: scenari `rules-data` «Homebrew nuovo non valido», «Record salvato già corrotto», «Homebrew che non si converte ancora».
@@ -101,4 +103,4 @@ Parte solo dopo 5.5.
 - [ ] 14.2 Il confronto SRD (1.1) gira in CI a ogni modifica, sui riferimenti fissati e mai scaricati. Test: un numero SRD sbagliato fa fallire la CI.
 - [ ] 14.3 Test di estensione e guardie della definizione di «fatto» (design, punto 8): un incantesimo SRD nuovo, un talento con un trigger e un oggetto homebrew si aggiungono senza codice; nessun mattone fuori dai 18; 0 rami per ID di entità; tracciabilità di ogni valore derivato; segnali di righe. Test: ogni test di estensione passa; ogni guardia fallisce se violata apposta.
 - [ ] 14.4 Prestazioni misurate in Chrome con la CPU rallentata di 4 volte (design, punto 8). Test: `derive` di un personaggio di 20° livello sotto 16 ms a cache calda e sotto 100 ms a freddo; l'elenco delle azioni sotto 50 ms; il rigioco di diari di 200 e di 2.000 eventi, il secondo sotto 500 ms.
-- [ ] 14.5 Rapporto delle parti `narrative`, per ragione e per tipo. Test: il rapporto è generato in CI; il numero non sale senza una modifica a questo design e `unsupported` resta 0 nell'SRD.
+- [ ] 14.5 Rapporto delle parti `narrative`, per ragione e per tipo. Test: il rapporto è generato in CI; il numero non sale senza una modifica a questo design e `unsupported` resta 0 nell'SRD; il controllo del manifesto privato (12.3) gira nei test del pacchetto e alla CI pubblica arriva solo il suo esito.

@@ -317,7 +317,7 @@ Oggi un privilegio homebrew salva le sue regole come `Grant[]` dentro il persona
 
 ### 14. `narrative` con una ragione rivista
 
-`narrative` non è un modo per rinviare l'automazione. Ogni parte `narrative` porta una ragione da una lista chiusa e chi l'ha rivista: `dm-adjudication` (l'esito lo decide davvero il DM: forma, posizione, scelte di racconto) o `unsupported` (una meccanica che il motore non sa ancora fare). Un effetto misto automatizza la parte deterministica (danni, tiri salvezza, condizioni) e lascia `narrative` solo il resto. Per l'SRD, `unsupported` deve arrivare a 0 prima che il tipo vada in produzione; il rapporto in CI conta le parti per ragione e per tipo.
+`narrative` non è un modo per rinviare l'automazione. Ogni parte `narrative` porta una ragione da una lista chiusa e chi l'ha rivista: `dm-adjudication` (l'esito lo decide davvero il DM: forma, posizione, scelte di racconto) o `unsupported` (una meccanica che il motore non sa ancora fare). Un effetto misto automatizza la parte deterministica (danni, tiri salvezza, condizioni) e lascia `narrative` solo il resto. Per l'SRD e per il pacchetto privato, `unsupported` deve arrivare a 0 prima che il tipo vada in produzione. Il rapporto pubblico in CI conta le parti SRD per ragione e per tipo. Il pacchetto ha un manifesto di copertura privato: per ogni record, ogni effetto meccanico con il test di comportamento che lo prova, o con la ragione `dm-adjudication` rivista. Il manifesto, i test e le prove restano nel pacchetto privato; il repository pubblico vede solo l'esito del controllo, senza nomi né testo.
 
 ## Risks / Trade-offs
 
