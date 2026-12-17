@@ -13,7 +13,7 @@ La regola di lavoro del proprietario (2026-12-11) chiede che specifiche, test e 
 ## What Changes
 
 - **Scenario con il suo test**: ogni scenario ha un identificatore qualificato `capacità/scenario`, unico nella sua capacità. Una mappa rivista collega ogni identificatore ai test che lo provano. La CI fallisce se uno scenario di `openspec/specs/` resta senza test, se lo resta lo scenario di una modifica attiva il cui compito è segnato fatto, se un test cita uno scenario che non esiste o se la mappa non è stata rivista. Il nome prova l'associazione, non il comportamento: per questo la mappa si rivede quando cambia.
-- **Commit con la sua modifica**: un commit che tocca codice eseguibile nomina la modifica OpenSpec che implementa, attiva, approvata e con compiti aperti; il controllo prima del commit e la CI lo rifiutano altrimenti. Un lavoro archiviato si corregge con una piccola modifica nuova. Codice eseguibile è ogni radice che gira: `src/`, `packages/`, `functions/`, `scripts/`, `content-pack/`, le regole di Firestore e Storage, i file di configurazione del build e dei test, `.github/workflows/` e `.githooks/`.
+- **Commit con la sua modifica**: un commit che tocca codice eseguibile nomina la modifica OpenSpec che implementa, attiva, approvata e con compiti aperti; il controllo prima del commit e la CI lo rifiutano altrimenti. Un lavoro archiviato si corregge con una piccola modifica nuova. Codice eseguibile è ogni radice che gira (elenco nel compito 2.1).
 
 Esempio: un agente cancella il test di `death-saves` «Venti naturale»; la CI dice quale scenario ha perso il test e si ferma.
 
