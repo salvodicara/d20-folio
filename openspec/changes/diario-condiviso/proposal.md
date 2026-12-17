@@ -1,26 +1,26 @@
 ## In breve (per il proprietario)
 
 Ogni cosa che succede in gioco diventa una riga numerata nel diario del personaggio o dello scontro.
-Il numero lo dà il database stesso quando accetta il cambio: niente funzione del server, niente costi in più.
+Il numero lo dà il database stesso quando accetta il cambio, senza costi in più. Solo un incantesimo ad area su più di 5 personaggi passa da una piccola funzione del server.
 Senza rete funzionano solo i cambi al tuo personaggio, come hai deciso: aspettano sul telefono e prendono il numero quando la rete torna.
 
-Esempio: hai 18 PF su 20 e perdi la rete; segni 8 danni e il telefono mostra 10. Intanto il DM ti cura di 5: per lui eri a 18, quindi la cura conta solo 2. Quando la rete torna, il danno arriva dopo la cura e tutti vedono 12 PF, con la spiegazione.
+Esempio: hai 18 PF su 20, perdi la rete e segni 8 danni. Intanto il DM ti cura di 5, ma conta solo 2. Quando la rete torna, il danno arriva dopo la cura e tutti vedono 12 PF, con la spiegazione.
 
-Cosa cambia per chi gioca rispetto alla proposta di prima: gli altri vedono un cambio già al suo posto definitivo (prima poteva apparire «provvisorio» per qualche secondo); sparisce «Ordine in attesa del server»; resta «In attesa della connessione» sul telefono di chi ha fatto il cambio; se il DM ti toglie dalla campagna mentre sei senza rete, i cambi al tuo personaggio si salvano (prima restavano «non salvati»).
+Cosa cambia per chi gioca: gli altri vedono un cambio già al suo posto definitivo; se la rete cade mentre il DM passa il turno, l'azione resta «in verifica» finché l'app sa se è arrivata, così il turno non passa due volte; se il DM ti toglie dalla campagna, vale subito per tutti i tuoi personaggi e i tuoi cambi in coda si salvano.
 
 **Stato:** da approvare dal coordinatore; i comportamenti visibili sono requisiti di `capacita-del-prodotto` (`accounts-and-sync`), da approvare dal proprietario.
 
 ## Why
 
-`architettura-dell-app` ordinava il diario con una funzione del server. La seconda revisione indipendente ha trovato sei problemi gravi in quella funzione; correggerli avrebbe aggiunto altro codice con privilegi. Il motivo della funzione era la coda senza rete delle azioni condivise, che il proprietario ha escluso.
+`architettura-dell-app` ordinava il diario con una funzione del server. La seconda revisione ha trovato sei problemi gravi in quella funzione. Il suo motivo era la coda senza rete delle azioni condivise, che il proprietario ha escluso.
 
 ## What Changes
 
-- **Una transazione di Firestore numera ogni cambio**; le regole di sicurezza controllano che il numero sia il successivo. Nessuna Cloud Function.
-- **Un solo diario per personaggio e per scontro**: la storia di un personaggio sta in un posto solo.
+- **Una transazione di Firestore numera ogni cambio**; le regole di sicurezza controllano che il numero sia il successivo. Una funzione chiamata solo per i commit oltre il limite delle regole (8 personaggi più lo scontro devono riuscire).
+- **Un solo diario per personaggio e per scontro**.
 - **Coda d'invio sul dispositivo** per i cambi al proprio personaggio fatti senza rete, numerati al ritorno dalla stessa transazione.
 - Corregge il punto 4.6 di `rifondazione-dati-regole` e riscrive ADR-0013.
-- **Un prototipo sull'emulatore fa da cancello**: ogni punto delle due revisioni ha un test con nome.
+- **Un prototipo sull'emulatore fa da cancello**: ogni punto delle revisioni ha un test con nome.
 
 Fuori ambito: il resto di `architettura-dell-app`, il formato degli eventi.
 

@@ -1,6 +1,6 @@
 # ADR-0013: Stay on Firestore; one event journal per subject, numbered by rules-checked transactions
 
-**Date**: 2026-12-17 (revised twice the same day after two independent reviews)
+**Date**: 2026-12-17 (revised three times the same day after independent reviews)
 **Status**: proposed (OpenSpec change `diario-condiviso`). Keeps point 4.6 of `rifondazione-dati-regole` (a
 transaction increments a counter) and narrows it to one journal per subject; supersedes ADR-0002 when accepted;
 completes ADR-0005.
@@ -22,7 +22,8 @@ own character work offline. The sequencer existed mainly so that any write could
 
 ## Decision
 
-- **Keep Firestore.** No new platform, no Cloud Function on the play path.
+- **Keep Firestore.** No new platform, no ordering function. One callable function only for commits over the rules
+  budget (below).
 - **One journal per subject** (a character or an encounter) at `journals/{subject}`, outside every user's subtree: a
   head (`next`, `lastCommit`, owner, `campaignId`, and for a character `encounterId`) and one entry per commit at
   `entries/{commitId}`. A character's whole history is one collection.
@@ -37,12 +38,26 @@ commitId`; a head update needs `next + 1` and `getAfter(entry lastCommit).n == o
   campaign. Entries are create-only.
 - **Order of acceptance.** A subject's order is the order in which the server accepts the transactions that touch it.
   Offline own-character commits wait in the outbox and are accepted, in local order, when the network returns.
-  Shared commits are never queued: offline, the button says the network is needed.
+  Shared commits are never queued: offline, the button says the network is needed. Every commit is stored on the
+  device before it is sent. A commit whose acknowledgement is lost stays "in verifica" (unknown outcome): never
+  resent automatically, and the device starts no other shared action until a server read of the same commit id says
+  accepted or not accepted; then the user retries with the same id or discards.
 - **Encounter.** While a character's head names an open encounter, every commit that touches it also writes an
-  encounter entry (rules enforce it). The encounter journal is the single gapless order of the fight; a participant's
+  encounter entry (rules enforce it). The rules check the reference before and after the commit, so entering,
+  leaving and moving between encounters write an entry in every encounter involved; every referenced head must be an
+  encounter of the character's campaign. Encounter rules check the author once (campaign and user documents) for the
+  whole commit. The encounter journal is the single gapless order of the fight; a participant's
   state is always its character sheet.
 - **Snapshots are a device cache** in IndexedDB, keyed by subject, `n`, engine version and an input hash; invalidated
   by an undo at or below `n`; never stored in Firestore, never authority.
+- **Removal from a campaign** is one fixed-size DM transaction on the campaign document (and one entry per open
+  encounter where the player has characters). Revocation is immediate because every rule reads membership there; the
+  owner's devices clear the stale `campaignId` and `encounterId` on each character's next send.
+- **Rules budget.** Rules allow 20 document accesses per transaction and 10 per single-document request, with no
+  guaranteed cache. Counted without cache, the client transaction covers up to 5 characters plus the encounter,
+  undo included. A commit over 20 accesses (an area action on 6 to 8 characters, the functional maximum) goes to one
+  callable function that runs the same transaction with the Admin SDK and its own authorization checks, read live
+  from the same documents; one table of negative tests runs against both writers.
 - **Shared entries are self-sufficient**: mechanical results for replay; a private-pack record only as an opaque
   reference and an authorised presentation.
 
@@ -69,7 +84,8 @@ commitId`; a head update needs `next + 1` and `getAfter(entry lastCommit).n == o
 
 ### Alternative 5: A callable function that writes the event
 
-- **Why not**: a function on every tap, cold starts and cost; nothing gained over a transaction.
+- **Why not** on every tap: cold starts and cost; nothing gained over a transaction. Kept only for commits over the
+  rules budget (see Decision).
 
 ### Alternative 6: Zero, ElectricSQL, PowerSync, Replicache, CRDTs
 
@@ -90,16 +106,19 @@ commitId`; a head update needs `next + 1` and `getAfter(entry lastCommit).n == o
 
 ### Positive
 
-- Zero privileged code; every write carries its author's identity and passes the rules.
-- Final, gapless order the moment a commit is accepted; previews on the Spark test project run the real journal.
-- Everything is testable on the Firestore emulator.
+- No privileged code on the normal play path; every client write carries its author's identity and passes the
+  rules.
+- Final, gapless order the moment a commit is accepted; previews on the Spark test project run the real journal,
+  except the rare over-budget commits.
+- Everything is testable on the Firestore and Functions emulators.
 
 ### Negative
 
 - Our own outbox (about 150 lines over the state ledger every option needed) instead of the SDK write queue.
-- Rules count document reads per write and sum them (10 per write, 20 per transaction); without the cache the docs
-  only say "may" apply, a commit is guaranteed for the encounter plus 3 characters. The prototype measures the real
-  bound; the fallback copies writers into each head (`diario-condiviso`, design point 3).
+- A small privileged function (about 150 lines, no game rules) repeats the rules' authorization checks for commits
+  over the rules budget; Spark previews cannot run it; its cold start is mitigated by a warm-up call when an
+  encounter opens and measured against 1 s. If it fails, the fallback is one encounter entry per area action
+  (`diario-condiviso`, design point 3b).
 
 ### Risks
 
