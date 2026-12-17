@@ -127,7 +127,7 @@ Un cambio in coda che il server rifiuta (per esempio perché nel frattempo l'acc
 
 ### Requirement: Giocatore tolto dal DM
 
-Quando il DM toglie un giocatore dalla campagna, la rimozione SHALL valere subito per tutti i personaggi di quel giocatore, anche per quelli in uno scontro aperto: da quel momento i compagni MUST NOT vederli né cambiarli, e lo scontro non li elenca più. Il giocatore SHALL tenere i suoi personaggi con tutta la loro storia, e i cambi che aveva in coda SHALL salvarsi.
+Quando il DM toglie un giocatore dalla campagna, la rimozione SHALL valere subito per tutti i personaggi di quel giocatore, anche per quelli in uno scontro aperto: da quel momento i compagni MUST NOT vedere la loro scheda e la loro storia né cambiarli, e lo scontro aperto non li elenca più (gli scontri già giocati: requisito sotto). Il giocatore SHALL tenere i suoi personaggi con tutta la loro storia, e i cambi che aveva in coda SHALL salvarsi.
 
 #### Scenario: Giocatore tolto durante lo scontro
 
