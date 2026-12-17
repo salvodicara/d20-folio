@@ -76,5 +76,8 @@ activities:
       apply: [{ op: end-transform }],
     }
 # Polymorph (spell 4): same `transform`, target a creature (Wis save), keep: [alignment, personality, creatureType,
-#   hp, hitDice], tempHp: '@target.attributes.hp.max'
-#   pool filter: beast, cr <= max(target.cr, target.level); concentration 1 hour; ends at 0 temp HP.
+#   hp, hitDice], tempHp: '@form.attributes.hp.max' (the chosen Beast form's HP, not the target's)
+#   pool filter: beast, cr <= (target.cr if the target has a CR, else target.level); concentration 1 hour;
+#   ends when the granted temp HP reach 0.
+#   Goldens: target HP 40 vs Beast HP 30 -> 30 temp HP; a target with both a CR and class levels uses its CR;
+#   losing all the granted temp HP ends the transformation.

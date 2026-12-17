@@ -5,7 +5,7 @@
 #   "finesse or ranged" - but NOT the roll's final advantage state (advantage is an OUTPUT of the same rules) nor
 #   anything about allies near the target.
 # Ours: FITS WITH THE PREDICATE EXTENSION - only two context keys are new: `roll.advantage` (resolved mode) and
-#   `target.alliesWithin5` (from a map, or a player-asserted toggle). Everything else is dnd5e filter syntax.
+#   `target.attackerAlliesWithin5` (from a map, or a player-asserted toggle). Everything else is dnd5e filter syntax.
 # Engine needs: resolved-advantage stage before damage; target surroundings or a toggle; `turn` recovery; scale.
 id: feature.rogue.sneak-attack.2024
 type: feat
@@ -21,13 +21,23 @@ activities:
       - { k: roll.type, v: attack }
       - {
           o: OR,
-          v: [{ k: item.properties, o: has, v: fin }, { k: roll.attack.type, v: ranged }],
+          # weapon eligibility, not attack range: a Finesse weapon or a Ranged weapon (a thrown melee
+          # weapon without Finesse does not qualify; a ranged spell attack has no weapon and does not qualify)
+          v:
+            [
+              { k: item.properties, o: has, v: fin },
+              { k: item.weaponType, o: in, v: [simpleR, martialR] },
+            ],
         }
       - o: OR
         v:
           - { k: roll.advantage, v: 1 } # NEW key
           - [
-              { k: target.alliesWithin5.notIncapacitated, o: gte, v: 1 }, # NEW key
+              # 2024 text: "at least one of your allies is within 5 feet of the target, the ally doesn't have
+              # the Incapacitated condition" (Foundry classes24 sneak-attack.yml @ 75750bf). Allies of the
+              # attacker, not "another enemy of the target" (that is the 2014 wording, still in our EN text:
+              # a data error for task 1.3).
+              { k: target.attackerAlliesWithin5.notIncapacitated, o: gte, v: 1 }, # NEW key
               { o: NOT, v: { k: roll.advantage, v: -1 } },
             ]
     damage:
@@ -39,3 +49,6 @@ activities:
           },
         ]
       critical: { allow: true }
+# Goldens: a ranged spell attack never qualifies; a thrown Handaxe (no Finesse) does not qualify; a Dagger (Finesse)
+#   thrown qualifies; an ally within 5 ft of the target qualifies without Advantage; an Incapacitated ally does not;
+#   the ally exception fails while the attacker has Disadvantage.
