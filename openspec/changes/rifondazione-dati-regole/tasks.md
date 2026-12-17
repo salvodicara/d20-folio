@@ -83,7 +83,7 @@ Costruisce solo lo schema, la grammatica e l'esecutore che servono a questa fett
 ## 13. Homebrew salvato
 
 - [ ] 13.1 Lo stesso schema Zod valida l'homebrew a runtime. Test: scenario `rules-data` «Homebrew malformato».
-- [ ] 13.2 Migrare `CustomFeature.grants` (e ogni meccanica di oggetti salvata nei personaggi) con la scala `live-data-migration`: copia, prova a secco, sì del proprietario, applicazione ripetibile, verifica. Test: la prova a secco sulle copie dà schede identiche prima e dopo ed elenca i record «da rivedere»; una migrazione interrotta a metà si completa rilanciandola; un record che lo schema non esprime resta com'era, segnato, e il personaggio si apre (scenario `rules-data` «Privilegio homebrew salvato»).
+- [ ] 13.2 Migrare `CustomFeature.grants` (e ogni meccanica di oggetti salvata nei personaggi) con la scala `live-data-migration`: copia, prova a secco, sì del proprietario, applicazione ripetibile, verifica. Un personaggio si migra solo con `derived-digest` identico (design, punto 13); quello che non si converte resta intero nella forma di oggi, segnato, con il valutatore vecchio. Test: la prova a secco sulle copie dà digest identici prima e dopo ed elenca i personaggi non convertibili; una migrazione interrotta a metà si completa rilanciandola; un personaggio con un record non esprimibile non si migra, i suoi valori restano identici e le sue scritture nella forma vecchia sono accettate (scenari `rules-data` «Privilegio homebrew salvato», «Homebrew che non si converte ancora»).
 
 ## 14. Motore e guardie permanenti
 

@@ -106,6 +106,11 @@ Ogni personaggio salvato SHALL aprirsi dopo ogni passo della rifondazione con gl
 - **WHEN** un personaggio ha un privilegio homebrew che dà +1 alla CA
 - **THEN** dopo l'aggiornamento la CA ha ancora il +1, con il nome del privilegio nella spiegazione
 
+#### Scenario: Homebrew che non si converte ancora
+
+- **WHEN** un personaggio ha un privilegio homebrew che il formato nuovo non sa ancora esprimere
+- **THEN** il personaggio non viene convertito: si apre e si gioca con gli stessi valori di prima, e resta nell'elenco da rivedere finché la conversione non è possibile
+
 #### Scenario: Homebrew malformato
 
 - **WHEN** un personaggio ha un privilegio homebrew che il formato nuovo non sa esprimere

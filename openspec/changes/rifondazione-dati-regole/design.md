@@ -235,7 +235,7 @@ Fasi e cache di `derive`: punti 4.2 e 4.7. Nessun file del motore supera 600 rig
 
 ### 8. Definizione di «motore semplificato»
 
-Il motore è semplificato quando: 0 dati delle regole nel codice TypeScript (guardia); 0 fatti duplicati (guardia dove si può); 0 collegamenti rotti o del tipo sbagliato (test di integrità); tutto il codice della tabella 7 è cancellato; restano 0 tipi Grant; 0 rami per ID di entità in `src/lib` (guardia); il corpus di 304 casi è verde; `derived-digest` mostra solo le differenze elencate; ogni valore derivato ha una fonte (guardia di tracciabilità). **Test di estensione**: un incantesimo SRD nuovo, un talento con un trigger e un oggetto homebrew dai moduli semplici si aggiungono senza codice, ciascuno provato da un test. **Prestazioni**: `derive` di un personaggio di 20° livello e la ripetizione di una sessione di diario si misurano in un browser vero su un telefono di fascia media, con il limite scritto nel test alla prima misura. **Segnali**: nessun file del motore sopra 600 righe, motore sotto 10.000 righe (schema e dati esclusi), bundle di folio-core senza il catalogo inglese sotto 150 KB gzip.
+Il motore è semplificato quando: 0 dati delle regole nel codice TypeScript (guardia); 0 fatti duplicati (guardia dove si può); 0 collegamenti rotti o del tipo sbagliato (test di integrità); tutto il codice della tabella 7 è cancellato e restano 0 tipi Grant, tranne il valutatore vecchio del punto 13 finché esiste un personaggio non convertibile (contato nel rapporto in CI); 0 rami per ID di entità in `src/lib` (guardia); il corpus di 304 casi è verde; `derived-digest` mostra solo le differenze elencate; ogni valore derivato ha una fonte (guardia di tracciabilità). **Test di estensione**: un incantesimo SRD nuovo, un talento con un trigger e un oggetto homebrew dai moduli semplici si aggiungono senza codice, ciascuno provato da un test. **Prestazioni**: `derive` di un personaggio di 20° livello e la ripetizione di una sessione di diario si misurano in un browser vero su un telefono di fascia media, con il limite scritto nel test alla prima misura. **Segnali**: nessun file del motore sopra 600 righe, motore sotto 10.000 righe (schema e dati esclusi), bundle di folio-core senza il catalogo inglese sotto 150 KB gzip.
 
 ### 9. Edizione, ID e Legacy
 
@@ -274,7 +274,7 @@ L'ordine segue le dipendenze:
 
 Ogni tipo va in produzione appena verificato (proprietario, 2026-12-17), come correzione: personaggi identici tranne le correzioni elencate.
 
-**Ponte verso il vecchio codice.** Finché un vecchio lettore esiste, legge i dati nuovi attraverso un ponte che produce le forme vecchie; ogni passo cancella i lettori che non servono più e la parte di ponte corrispondente. Il ponte ha un limite di righe e sparisce con l'ultimo tipo. Non esiste mai un secondo motore completo.
+**Ponte verso il vecchio codice.** Finché un vecchio lettore esiste, legge i dati nuovi attraverso un ponte che produce le forme vecchie; ogni passo cancella i lettori che non servono più e la parte di ponte corrispondente. Il ponte ha un limite di righe e sparisce con l'ultimo tipo. Non esiste mai un secondo motore completo: l'unica eccezione è il valutatore vecchio delle regole homebrew salvate, limitato ai personaggi non convertibili (punto 13).
 
 ### 13. Homebrew salvato e recinto delle versioni
 
@@ -284,7 +284,9 @@ Oggi un privilegio homebrew salva le sue regole come `Grant[]` dentro il persona
 - **Un rilascio, ricaricamento forzato**: il cambio di forma esce in un solo rilascio che obbliga ogni scheda aperta a ricaricarsi.
 - **Recinto di scrittura**: una scrittura nella forma vecchia (una scheda rimasta aperta, una coda fuori linea) è rifiutata e l'app chiede di ricaricare; dopo il ricaricamento il cambio del giocatore si riapplica sulla forma nuova, e nessun cambio va perso.
 - **Scala `live-data-migration`**: copia, prova a secco, sì del proprietario, applicazione ripetibile, verifica.
-- **Recupero**: la migrazione è idempotente per record, quindi una migrazione interrotta si riprende rilanciandola. Un record che lo schema nuovo non sa esprimere resta nella forma vecchia, segnato «da rivedere», non entra nei calcoli e la spiegazione lo dice; il resto del personaggio si apre normalmente. La prova a secco elenca questi record prima del sì del proprietario.
+- **Recupero**: la migrazione è idempotente per personaggio, quindi una migrazione interrotta si riprende rilanciandola.
+- **Equivalenza meccanica**: un personaggio si migra solo se il suo `derived-digest` dopo la conversione è identico a quello di prima, tranne le correzioni elencate. Aprirsi senza errori non basta.
+- **Personaggio non convertibile**: se anche un solo record del personaggio non si converte (lo schema nuovo non lo esprime, o il digest cambia), il personaggio intero **non si migra**. Resta nella sua forma di oggi, segnato «da rivedere», e continua a funzionare identico con il valutatore vecchio di quella forma. Il recinto di scrittura vale per versione del documento: un documento rimasto nella forma vecchia accetta scritture nella forma vecchia. Il valutatore vecchio resta, con un limite di righe, finché l'ultimo personaggio di quella forma non si converte; poi si cancella. La prova a secco elenca questi personaggi prima del sì del proprietario.
 
 ### 14. `narrative` con una ragione rivista
 
