@@ -1,6 +1,6 @@
 # Owner questions
 
-Both questions are decided (2026-12-17); the text below keeps the original question for the record.
+Both questions are decided (a third one, about an always-on instance for the sequencer Function, went away with the sequencer: `diario-condiviso`) (2026-12-17); the text below keeps the original question for the record.
 Only decisions that change cost, licensing or privacy, something hard to undo, or what players see.
 Everything else in `design.md` is decided by the coordinator. Each question is written in Italian for
 the owner; the recommendation comes first.
@@ -30,7 +30,3 @@ Perché A: al tavolo la rete torna in pochi secondi, e un turno rimescolato conf
 - **B: accenderlo all'apertura**, come scritto nella visione.
 
 Costo: zero in entrambi i casi.
-
-## 3. Possibile in futuro: un'istanza sempre accesa per la funzione d'ordine
-
-Non si chiede ora. Si chiede solo se la misura del compito 1.2 trova che, al tavolo, l'ordine definitivo arriva dopo più di 1 secondo per l'avvio a freddo della funzione. Un'istanza sempre accesa costa qualche euro al mese: è una scelta di costo, quindi del proprietario. Senza di essa nulla si perde: l'evento si vede subito, segnato come «provvisorio» per qualche secondo.
