@@ -4,7 +4,9 @@ Le specifiche di oggi coprono solo la scheda in sessione; qui fissiamo le altre 
 Ognuna avrà poi una sua modifica, con le tue domande, prima di qualsiasi codice; qui stanno già le regole decise: annullare, spiegazioni, gioco condiviso, contenuti privati.
 Ordine se il tempo non basta: prima la scheda del giocatore, poi lo scontro condiviso, poi il DM.
 
-**Stato:** da approvare dal proprietario (cambia ciò che il giocatore vede). Le regole su annullare, eccezioni del tavolo e gioco condiviso sono decisioni del coordinatore del 2026-12-17, dalla regola guida.
+**Stato:** da approvare dal proprietario (cambia ciò che il giocatore vede). Le regole su annullare, eccezioni del tavolo e gioco condiviso sono decisioni del coordinatore del 2026-12-17, dalla regola guida. La finestra d'annullamento («Fino a fine scontro»: dentro lo scontro aperto, fuori fino a fine sessione, poi «Correggi») è approvata dal proprietario il 2026-12-17. Da confermare dal proprietario: «Riduzioni registrate dopo un annullamento» (se l'azione annullata aveva dato una Resistenza usata dopo, quel danno resta come registrato, segnato «da rivedere», e il DM lo sistema con «Correggi»).
+
+**Approvato dal proprietario (2026-12-17):** `accounts-and-sync` «Scontri giocati dopo una rimozione», con la risposta «Sì, solo gli scontri»: dopo che il DM toglie un giocatore, i compagni vedono ancora i risultati dei suoi personaggi negli scontri già giocati, ma non la loro scheda né la loro storia.
 
 ## Why
 
@@ -17,7 +19,7 @@ La visione (`openspec/vision.md`) chiede giocatore, tavolo e DM per la prossima 
 - **Tavolo**: `campaign-and-table` (chi cambia quale personaggio), `shared-combat`, `session-recap`.
 - **DM**: `dm-tools`, `homebrew` (dell'autore, con revisioni, moduli semplici).
 
-Esempio: il giocatore annulla una cura di ieri; rigiocando, un colpo successivo ora lo porta a 0 PF, e l'app lo dice e lo scrive nel diario.
+Esempio: il giocatore annulla una cura di un'ora fa, nella stessa sessione e fuori dagli scontri; rigiocando, un colpo successivo ora lo porta a 0 PF, e l'app lo dice e lo scrive nel diario. Una cura di ieri, o di uno scontro già chiuso, non si annulla più: si usa «Correggi», una correzione registrata come azione nuova (decisione del proprietario del 2026-12-17, «Fino a fine scontro»).
 
 Fuori ambito: le regole della scheda in sessione (`sessione-prossima-campagna`); i dati delle regole (`rifondazione-dati-regole`); lo stile; la mappa; l'IA; i dadi nell'app. Unire o rinominare le capacità di oggi si decide più avanti.
 

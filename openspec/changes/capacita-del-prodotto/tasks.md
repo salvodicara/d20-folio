@@ -8,7 +8,7 @@ Questa modifica contiene solo specifiche. Ogni compito qui scrive la modifica Op
 
 ## 1. Scheda del giocatore
 
-- [ ] 1.1 Modifica `overrides-and-undo`, prima di tutte: serve a `sessione-prossima-campagna` (gruppi 4 e 8) e va approvata prima di rifo 4 (la fetta verticale), che ne usa gli scenari. Domande: nessuna; la regola è decisa (scenari «Annullare il giorno dopo», «Senza la cura il colpo porta a 0»).
+- [ ] 1.1 Modifica `overrides-and-undo`, prima di tutte: serve a `sessione-prossima-campagna` (gruppi 4 e 8) e va approvata prima di rifo 4 (la fetta verticale), che ne usa gli scenari. Domande: nessuna; la regola è decisa (scenari «Annullare più tardi nella stessa sessione», «Senza la cura il colpo porta a 0»; la finestra d'annullamento e «Correggi» sono approvate dal proprietario il 2026-12-17).
 - [ ] 1.2 Modifica `rule-explanations`. Prima: rifo 6. Domande: quali valori mostrano la spiegazione già aperta su telefono e su computer.
 - [ ] 1.3 Modifica `character-creation`. Domande: metodi per le caratteristiche (serie standard, acquisto a punti, tiri al tavolo); aumenti dal background; scelte rinviabili; personaggi oltre il 1° livello.
 - [ ] 1.4 Modifica `level-up`. Domande: PF fissi o tirati al tavolo; prerequisiti dei talenti e del multiclasse; scelta degli incantesimi preparati; scambi di scelte a ogni livello.

@@ -49,3 +49,17 @@ Per il contenuto del pacchetto privato, la spiegazione SHALL mostrare il testo d
 
 - **WHEN** una persona senza accesso al pacchetto apre una spiegazione
 - **THEN** vede solo fonti e testi SRD o homebrew
+
+### Requirement: Ogni valore dice quando si usa
+
+La spiegazione di ogni valore della scheda SHALL dire anche, in una riga, quando quel valore si usa nel gioco, con parole semplici e senza spiegare i meccanismi dell'app.
+
+#### Scenario: Quando si usa la Percezione
+
+- **WHEN** il giocatore apre la spiegazione di «Percezione +4»
+- **THEN** legge, oltre al calcolo e alla regola, una riga come «La usi quando il DM chiede se noti qualcosa»
+
+#### Scenario: Quando si usa la CA
+
+- **WHEN** il giocatore apre la spiegazione della CA
+- **THEN** legge una riga come «Chi ti attacca deve ottenere almeno questo valore per colpirti»

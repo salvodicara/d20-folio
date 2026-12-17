@@ -97,7 +97,7 @@ Il giocatore SHALL poter ridurre il massimo dei PF; i PF attuali scendono per st
 
 ### Requirement: Annullare un cambio di PF
 
-Ogni danno, cura o cambio di PF temporanei o del massimo SHALL potersi annullare subito e anche più tardi, dal diario, pure dopo aver ricaricato la pagina, con il comportamento stabilito da `overrides-and-undo`: il risultato è la scheda come se il cambio non fosse mai avvenuto.
+Ogni danno, cura o cambio di PF temporanei o del massimo SHALL potersi annullare subito e anche più tardi, dal diario, pure dopo aver ricaricato la pagina, dentro la finestra d'annullamento e con il comportamento stabilito da `overrides-and-undo`: il risultato è la scheda come se il cambio non fosse mai avvenuto.
 
 #### Scenario: Annullare un colpo che manda a 0
 
