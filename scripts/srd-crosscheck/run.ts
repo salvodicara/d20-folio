@@ -32,7 +32,7 @@ const references = [readSnapshot("foundry"), readSnapshot("5e-bits")];
 const result = crosscheck(ourRecords(), references, OUR_SCHEMA, ALIASES);
 writeFileSync(
   path.join(outDir, "srd-crosscheck.md"),
-  markdownReport(result, references, 40)
+  markdownReport(result, references, 30)
 );
 writeFileSync(path.join(outDir, "srd-crosscheck.json"), jsonReport(result, references));
 const wrong = result.differences.filter((d) => d.verdict === "ours-wrong").length;

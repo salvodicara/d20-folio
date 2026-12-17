@@ -34,7 +34,9 @@ function kindTable(result: CrosscheckResult): string[] {
 function fieldTable(result: CrosscheckResult): string[] {
   const keys = new Map<string, Difference[]>();
   for (const difference of result.differences) {
-    const key = `${difference.kind}.${difference.field}`;
+    // Per-action monster fields ("tentacle.toHit") are counted together ("*.toHit").
+    const field = difference.field.replace(/^[^.]+\./, "*.");
+    const key = `${difference.kind}.${field}`;
     keys.set(key, [...(keys.get(key) ?? []), difference]);
   }
   const rows = [...keys.entries()]
@@ -49,23 +51,36 @@ function fieldTable(result: CrosscheckResult): string[] {
   ];
 }
 
-function wrongList(result: CrosscheckResult, limit: number): string[] {
-  const wrong = result.differences.filter(
-    (difference) => difference.verdict === "ours-wrong"
+/** Data-backed first, then prose-read numbers, then prose-read condition lists (the
+ *  least certain reading). */
+function evidenceRank(difference: Difference): number {
+  if (!difference.fromText) return 0;
+  return difference.field.startsWith("conditions") ? 2 : 1;
+}
+
+function byEvidence(a: Difference, b: Difference): number {
+  return evidenceRank(a) - evidenceRank(b);
+}
+
+function wrongList(result: CrosscheckResult, perKind: number): string[] {
+  const wrong = result.differences.filter((d) => d.verdict === "ours-wrong");
+  const kinds = [...new Set(wrong.map((d) => d.kind))];
+  const shown = kinds.flatMap((kind) =>
+    wrong
+      .filter((d) => d.kind === kind)
+      .sort(byEvidence)
+      .slice(0, perKind)
   );
-  const rows = wrong
-    .slice(0, limit)
-    .map(
-      (d) =>
-        `| ${d.kind} | ${d.slug} | ${d.field} | ${show(d.ours)} | ${show(d.foundry)} |${d.fromText ? " (text)" : ""}`
-    );
-  const more =
-    wrong.length > limit ? [`\n…and ${wrong.length - limit} more in the JSON.`] : [];
+  const rows = shown.map(
+    (d) =>
+      `| ${d.kind} | ${d.slug} | ${d.field} | ${show(d.ours)} | ${show(d.foundry)}${d.fromText ? " (text)" : ""} |`
+  );
+  const hidden = wrong.length - shown.length;
   return [
     "| Kind | Record | Field | Ours | Both references |",
     "|---|---|---|---|---|",
     ...rows,
-    ...more,
+    ...(hidden > 0 ? ["", `…and ${hidden} more in \`srd-crosscheck.json\`.`] : []),
   ];
 }
 
@@ -87,8 +102,15 @@ export function markdownReport(
     "",
     "Verdicts: **ours wrong** = both references agree and we differ or lack the value;",
     "**disputed** = the references disagree; **unconfirmed** = only one reference has the",
-    "field and we differ; **not modeled** = our data has no such field, or the record is",
-    "text-only. A value marked (text) was read from the references' SRD prose.",
+    "field and we differ or lack it; **not modeled** = our data has no such field, or the",
+    "record is text-only. A value marked (text) was read from the references' SRD prose",
+    "by a few fixed sentence patterns, not from their structured data.",
+    "",
+    "Limits: our spells have no range or area-size fields yet (always not modeled).",
+    "Foundry stores monster weapon attacks without their to-hit and damage bonus; the",
+    "check derives them from ability scores and Proficiency Bonus, as Foundry does at roll",
+    "time. 5e-bits has no structured bonuses for magic items, feats or class features.",
+    "Records one side lacks are listed in full in `srd-crosscheck.json` (`kinds`).",
     "",
     "## By kind",
     "",
@@ -111,5 +133,13 @@ export function jsonReport(
   references: ReadonlyArray<ReferenceSnapshot>
 ): string {
   const pins = Object.fromEntries(references.map((r) => [r.id, r.commit]));
-  return `${JSON.stringify({ references: pins, ...result }, null, 1)}\n`;
+  const differences = result.differences.map((d) => `  ${JSON.stringify(d)}`);
+  return [
+    "{",
+    `"references": ${JSON.stringify(pins)},`,
+    `"kinds": ${JSON.stringify(result.kinds)},`,
+    `"differences": [\n${differences.join(",\n")}\n]`,
+    "}",
+    "",
+  ].join("\n");
 }

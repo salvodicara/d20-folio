@@ -47,16 +47,21 @@ function yamlFiles(dir: string): string[] {
   });
 }
 
+/** Actor folders that hold summons, player premades and vehicles, not SRD monsters. */
+const NOT_MONSTERS =
+  /actors24\/(?:summons|conjurations|premades|companions|magic-items|vehicles)\//;
+
 /** Every SRD 5.2 (2024, CC-BY-4.0) document of the `*24` packs. */
 function foundryDocs(root: string): FoundryDoc[] {
   const packs = path.join(root, "packs", "_source");
   return readdirSync(packs)
     .filter((pack) => pack.endsWith("24"))
     .flatMap((pack) => yamlFiles(path.join(packs, pack)))
-    .map((file) => parse(readFileSync(file, "utf8")) as FoundryDoc)
+    .filter((file) => !NOT_MONSTERS.test(file))
+    .map((file) => parse(readFileSync(file, "utf8")) as Partial<FoundryDoc>)
     .filter(
-      (doc) =>
-        doc.system.source?.rules === "2024" && doc.system.source.license === "CC-BY-4.0"
+      (doc): doc is FoundryDoc =>
+        doc.system?.source?.rules === "2024" && doc.system.source.license === "CC-BY-4.0"
     );
 }
 

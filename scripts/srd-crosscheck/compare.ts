@@ -47,7 +47,10 @@ export interface CrosscheckResult {
   differences: Difference[];
 }
 
-/** How our side is read: which fields we can ever carry, which count as mechanics. */
+/**
+ * How our side is read: which fields we can ever carry (a name, or "*.suffix" for a
+ * per-action field such as "*.toHit"), and which count as mechanics.
+ */
 export interface OurSchema {
   fields: Partial<Record<Kind, ReadonlyArray<string>>>;
   /** A record with none of these is text-only: its missing mechanics are not-modeled. */
@@ -75,6 +78,12 @@ function verdictFor(
   return second !== undefined ? "ours-wrong" : "unconfirmed";
 }
 
+function modeled(patterns: ReadonlyArray<string>, field: string): boolean {
+  return patterns.some((pattern) =>
+    pattern.startsWith("*.") ? field.endsWith(pattern.slice(1)) : pattern === field
+  );
+}
+
 function recordDifferences(
   kind: Kind,
   slug: string,
@@ -93,7 +102,7 @@ function recordDifferences(
     const values = withValue.map((id) => sides.refs[id]?.fields[field] as FieldValue);
     const ours = sides.ours.fields[field];
     const notModeled =
-      !(schema.fields[kind] ?? []).includes(field) ||
+      !modeled(schema.fields[kind] ?? [], field) ||
       (textOnly && mechanics.includes(field));
     const verdict = verdictFor(ours, values, notModeled);
     if (!verdict) continue;

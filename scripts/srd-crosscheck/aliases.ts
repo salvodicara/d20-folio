@@ -5,6 +5,26 @@
 import type { AliasTable } from "./compare.ts";
 
 export const ALIASES: AliasTable = {
+  feat: {
+    "magic-initiate-cleric": "magic-initiate",
+    "magic-initiate-druid": "magic-initiate",
+    "magic-initiate-wizard": "magic-initiate",
+  },
+  "magic-item": {
+    "armor-plus-1": "armor-1",
+    "armor-plus-2": "armor-2",
+    "armor-plus-3": "armor-3",
+    "shield-plus-1": "shield-1",
+    "shield-plus-2": "shield-2",
+    "shield-plus-3": "shield-3",
+    "weapon-plus-1": "weapon-1",
+    "weapon-plus-2": "weapon-2",
+    "weapon-plus-3": "weapon-3",
+    "wand-of-the-war-mage-1-2-or-3": "wand-of-the-war-mage-1",
+    "wand-of-the-war-mage-plus-2": "wand-of-the-war-mage-2",
+    "wand-of-the-war-mage-plus-3": "wand-of-the-war-mage-3",
+    "deck-of-many-things": "mysterious-deck",
+  },
   spell: {
     "bigbys-hand": "arcane-hand",
     "drawmijs-instant-summons": "instant-summons",
