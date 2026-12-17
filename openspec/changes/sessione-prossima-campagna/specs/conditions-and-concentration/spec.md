@@ -2,7 +2,7 @@
 
 ### Requirement: Aggiungere e togliere condizioni
 
-Il giocatore SHALL poter aggiungere una condizione da un elenco e toglierla; aggiungere e togliere si possono entrambi annullare. Una condizione che deriva da un'altra (Prono e Incapacitato da Privo di Sensi) indica la sua fonte. Quando la fonte finisce, si tolgono le condizioni che esistono solo per essa (Incapacitato); una condizione che descrive uno stato che resta (Prono) resta finché il personaggio non lo cambia. Una condizione a cui il personaggio è immune non si applica.
+Il giocatore SHALL poter aggiungere una condizione da un elenco e toglierla; aggiungere e togliere si possono entrambi annullare. Una condizione che deriva da un'altra (Prono e Incapacitato da Privo di Sensi) indica la sua fonte. Quando la fonte finisce, si tolgono le condizioni che esistono solo per essa (Incapacitato); una condizione che descrive uno stato che resta (Prono) resta finché il personaggio non lo cambia.
 
 #### Scenario: Privo di Sensi
 
@@ -62,6 +62,20 @@ Ogni tiro salvezza ripetuto SHALL seguire l'effetto che lo crea: quando scatta (
 - **THEN** la richiesta è ancora lì
 
 ## ADDED Requirements
+
+### Requirement: Immunità alle condizioni
+
+Una condizione a cui il personaggio è immune SHALL NOT applicarsi nel gioco normale: la scheda dice da dove viene l'immunità e offre un'eccezione del tavolo registrata («applica comunque»).
+
+#### Scenario: Immunità rispettata
+
+- **WHEN** un paladino di 10° livello, immune a Spaventato grazie alla sua Aura di Coraggio, subisce un effetto che lo spaventerebbe
+- **THEN** la condizione non si applica e la scheda dice «Immune a Spaventato: Aura di Coraggio»
+
+#### Scenario: Eccezione del tavolo sull'immunità
+
+- **WHEN** il DM decide che quella paura ignora l'immunità e il giocatore sceglie «applica comunque»
+- **THEN** Spaventato si applica come eccezione registrata nel diario, si annulla come ogni evento e, rigiocando, resta un'eccezione senza nuove domande
 
 ### Requirement: Durate legate al turno di un altro
 

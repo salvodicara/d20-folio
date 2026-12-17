@@ -51,7 +51,7 @@ Prima: rifo 4 (fetta verticale e recinto delle versioni, 4.5), la modifica di `o
 
 Prima: rifo 6 (condizioni migrate). Approva: il coordinatore.
 
-- [ ] 5.1 Condizioni derivate e aggiunta annullabile (difetto: aggiungere non si poteva annullare). Test: `conditions-and-concentration` «Privo di Sensi», «Risveglio», «Condizione aggiunta».
+- [ ] 5.1 Condizioni derivate e aggiunta annullabile (difetto: aggiungere non si poteva annullare). Test: `conditions-and-concentration` «Privo di Sensi», «Risveglio», «Condizione aggiunta», «Immunità rispettata», «Eccezione del tavolo sull'immunità».
 - [ ] 5.2 Effetti spiegati, «Fai comunque», Indebolimento su ogni d20. Test: `conditions-and-concentration` «Avvelenato», «Indebolimento 2».
 - [ ] 5.3 Tiri ripetuti e durate secondo l'effetto, salvati (difetto: si perdevano ricaricando). Test: `conditions-and-concentration` «Spaventato con tiro ripetuto», «Tiro ripetuto quando prende danni», «Tiro a inizio turno», «Pagina ricaricata», «Durata nel turno di chi l'ha creata».
 

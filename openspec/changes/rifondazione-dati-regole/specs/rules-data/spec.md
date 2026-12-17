@@ -111,7 +111,12 @@ Ogni personaggio salvato SHALL aprirsi dopo ogni passo della rifondazione con gl
 - **WHEN** un personaggio ha un privilegio homebrew che il formato nuovo non sa ancora esprimere
 - **THEN** il personaggio non viene convertito: si apre e si gioca con gli stessi valori di prima, e resta nell'elenco da rivedere finché la conversione non è possibile
 
-#### Scenario: Homebrew malformato
+#### Scenario: Homebrew nuovo non valido
 
-- **WHEN** un personaggio ha un privilegio homebrew che il formato nuovo non sa esprimere
-- **THEN** il personaggio si apre con tutto il resto, e il privilegio è segnato «da rivedere» e non cambia nessun numero
+- **WHEN** un autore salva un contenuto homebrew nuovo che non rispetta lo schema
+- **THEN** il salvataggio è rifiutato con la spiegazione del campo sbagliato, e nulla di non valido entra nei dati
+
+#### Scenario: Record salvato già corrotto
+
+- **WHEN** un personaggio contiene un record homebrew salvato in passato che nemmeno il valutatore vecchio sa leggere
+- **THEN** il personaggio si apre con tutto il resto, il record resta salvato intatto e segnato «da rivedere», e la scheda dice che quel record oggi non ha effetto, come prima della rifondazione
