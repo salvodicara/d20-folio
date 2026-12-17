@@ -9,6 +9,7 @@ import { describe, expect, it } from "vitest";
 
 import { getMonster } from "@/data/monsters";
 import type { MonsterStatBlock } from "@/data/types";
+import { defaultCombatAttackTableFacts } from "@/lib/combat-test-context";
 import {
   deriveAttackOutcome,
   deriveSaveOutcome,
@@ -28,6 +29,7 @@ const target = (armorClass: number | null, monster: MonsterStatBlock | null = nu
 const attack = (face: number, bonus: number, armorClass: number | null, extra = {}) =>
   deriveAttackOutcome({
     attackerId: "pc",
+    attackMode: "melee",
     target: target(armorClass),
     faces: [face],
     attackBonus: bonus,
@@ -76,6 +78,7 @@ describe("an attack against a target whose AC the app knows", () => {
     const roll = (faces: number[], mode: "advantage" | "disadvantage") =>
       deriveAttackOutcome({
         attackerId: "pc",
+        attackMode: "melee",
         target: target(15),
         faces,
         attackBonus: 5,
@@ -105,6 +108,101 @@ describe("an attack against a target whose AC the app knows", () => {
   it("a face that is not a d20 face leaves the hand pick", () => {
     expect(attack(21, 3, 12)).toEqual({ kind: "pick" });
     expect(attack(0, 3, 12)).toEqual({ kind: "pick" });
+  });
+});
+
+describe("an attack reads the table: cover, conditions, reach", () => {
+  const melee = defaultCombatAttackTableFacts("melee");
+  const ranged = {
+    ...defaultCombatAttackTableFacts("ranged"),
+    targetWithinFiveFeet: false,
+  };
+
+  // Both conditions give Advantage too, so the player types two dice.
+  const onHelpless = (condition: string, extra = {}) =>
+    deriveAttackOutcome({
+      attackerId: "pc",
+      attackMode: "melee",
+      target: target(15),
+      faces: [3, 10],
+      attackBonus: 5,
+      targetConditions: [condition],
+      ...extra,
+    });
+
+  it("a melee hit on a Paralyzed or Unconscious target within 5 feet is a critical", () => {
+    for (const condition of ["paralyzed", "unconscious"]) {
+      expect(onHelpless(condition)).toEqual({
+        kind: "derived",
+        attack: "hit",
+        critical: true,
+      });
+    }
+  });
+
+  it("from beyond 5 feet the same hit is not a critical", () => {
+    expect(onHelpless("paralyzed", { attackMode: "ranged", table: ranged })).toEqual({
+      kind: "derived",
+      attack: "hit",
+      critical: false,
+    });
+  });
+
+  it("half cover adds 2 to the AC, three-quarters cover adds 5", () => {
+    const covered = (face: number, cover: "half" | "three-quarters") =>
+      attack(face, 5, 15, { table: { ...melee, cover } });
+    expect(covered(10, "half")).toMatchObject({ attack: "miss" });
+    expect(covered(12, "half")).toMatchObject({ attack: "hit" });
+    expect(covered(14, "three-quarters")).toMatchObject({ attack: "miss" });
+    expect(covered(15, "three-quarters")).toMatchObject({ attack: "hit" });
+  });
+
+  it("a source that ignores cover leaves the base AC", () => {
+    expect(
+      attack(10, 5, 15, {
+        table: {
+          ...melee,
+          cover: "half",
+          coverIgnoredBySourceId: "a-cover-ignoring-feature",
+        },
+      })
+    ).toMatchObject({ attack: "hit" });
+  });
+
+  it("total cover, or an Incapacitated attacker, cannot attack at all", () => {
+    expect(attack(20, 5, 15, { table: { ...melee, cover: "total" } })).toEqual({
+      kind: "ineligible",
+      sourceId: "table:cover:total",
+    });
+    expect(attack(20, 5, 15, { attackerConditions: ["stunned"] })).toEqual({
+      kind: "ineligible",
+      sourceId: "condition:actor:stunned:cannot-attack",
+    });
+  });
+
+  it("the attacker's and the target's conditions set the roll mode", () => {
+    // Poisoned attacker: Disadvantage, the lower die counts.
+    expect(
+      deriveAttackOutcome({
+        attackerId: "pc",
+        attackMode: "melee",
+        target: target(15),
+        faces: [4, 12],
+        attackBonus: 5,
+        attackerConditions: ["poisoned"],
+      })
+    ).toMatchObject({ attack: "miss" });
+    // Restrained target: Advantage, the higher die counts.
+    expect(
+      deriveAttackOutcome({
+        attackerId: "pc",
+        attackMode: "melee",
+        target: target(15),
+        faces: [4, 12],
+        attackBonus: 5,
+        targetConditions: ["restrained"],
+      })
+    ).toMatchObject({ attack: "hit" });
   });
 });
 
