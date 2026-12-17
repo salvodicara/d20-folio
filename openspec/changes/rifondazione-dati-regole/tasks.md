@@ -9,7 +9,7 @@ Ogni compito nomina il test che lo prova. Ogni gruppo dal 6 in poi si chiude con
 
 ## 1. Misurare prima di toccare
 
-- [ ] 1.1 Controllo automatico: confronta tutti i numeri SRD (incantesimi, privilegi, talenti, oggetti, mostri) con i riferimenti fissati del design (punto 10: Foundry `75750bf`, 5e-bits `ed73ede`) e produce l'elenco delle differenze. Test: il controllo trova gli errori noti (Guarigione, Rigenerazione, Arma Spirituale).
+- [x] 1.1 Controllo automatico: confronta tutti i numeri SRD (incantesimi, privilegi, talenti, oggetti, mostri) con i riferimenti fissati del design (punto 10: Foundry `75750bf`, 5e-bits `ed73ede`) e produce l'elenco delle differenze. Test: il controllo trova gli errori noti (Guarigione, Rigenerazione, Arma Spirituale).
 - [ ] 1.2 Tabella di corrispondenza degli ID, elenco «nessun equivalente» e rapporto di copertura per ciascun riferimento. Test: il rapporto è generato e ogni nostro record SRD compare in una corrispondenza o nell'elenco.
 - [ ] 1.3 Rivedere l'elenco contro il testo ufficiale SRD 5.2.1: errori nostri da correggere, differenze di lettura decise sul testo, eccezioni accettate con ragione e revisore. Il controllo copre anche i testi delle regole, non solo i numeri: per esempio il testo inglese di Attacco Furtivo usa ancora la formula 2014 («another enemy of the target») invece di quella 2024 («one of your allies»). Decide il coordinatore; al proprietario solo le scelte di gusto. Test: ogni differenza ha uno stato (corretta, eccezione con ragione); scenari `rules-data` «Differenza non spiegata», «Riferimento in errore».
 
