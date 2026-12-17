@@ -51,6 +51,15 @@ Le richieste che esistevano solo per l'azione annullata (un tiro salvezza su con
 - **WHEN** il personaggio concentrato prende 14 danni, scrive il tiro salvezza su concentrazione e fallisce, e poi il giocatore annulla il danno
 - **THEN** la concentrazione torna attiva, il tiro salvezza resta nel diario barrato e la scheda lo mostra tra ciò che è cambiato
 
+### Requirement: Nuovi tiri chiesti dal rigioco
+
+Quando rigiocare le azioni dopo quella annullata crea un tiro che prima non serviva (un tiro su concentrazione, un tiro contro la morte, un danno da tirare), la scheda SHALL fermarsi in quel punto del diario e chiedere il risultato lì; le azioni dopo restano segnate «provvisoria» finché il giocatore non lo scrive, e poi si ricalcolano.
+
+#### Scenario: Senza i PF temporanei serve un tiro contro la morte
+
+- **WHEN** il personaggio con 6 PF e 10 PF temporanei prende 12 danni (resta a 4 PF), poi nel suo turno successivo lancia un incantesimo, e il giocatore annulla i PF temporanei
+- **THEN** rigiocando, i 12 danni lo portano a 0 PF; all'inizio di quel turno la scheda chiede un tiro contro la morte, e il lancio dopo resta segnato «provvisorio» finché il giocatore non scrive il tiro
+
 ### Requirement: Annullare un'azione che ha cambiato più personaggi
 
 Annullare un'azione che ha cambiato più personaggi (per esempio un danno ad area applicato dal DM a tre personaggi) SHALL toglierne l'effetto da ciascuno, rigiocando le azioni successive di ognuno.

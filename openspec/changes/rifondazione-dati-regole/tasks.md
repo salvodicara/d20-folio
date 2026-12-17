@@ -27,10 +27,11 @@ Ogni compito nomina il test che lo prova. Ogni gruppo dal 6 in poi si chiude con
 Costruisce solo lo schema, la grammatica e l'esecutore che servono a questa fetta; il resto arriva nel gruppo 5.
 
 - [ ] 4.1 Un attacco con arma e un incantesimo con tiro salvezza, su un personaggio di prova, dall'inizio alla fine: attività → risultato scritto dal giocatore → danno tipizzato → resistenze e immunità → PF temporanei e PF → tiro su concentrazione e tiri contro la morte → diario → annullamento con nuova esecuzione. Test: scenari `hit-points` «Danni assorbiti in parte dai temporanei», `death-saves` «Colpo critico a terra», `overrides-and-undo` «Senza la cura il colpo porta a 0».
-- [ ] 4.2 Sicurezza degli eventi (design, punto 4.6). Test: ricaricare durante un'attività in attesa la riprende; un evento consegnato due volte si applica una volta; una catena di trigger oltre la profondità 8 si ferma con «regola non completata»; una spesa di risorse a metà non resta applicata.
+- [ ] 4.2 Sicurezza degli eventi (design, punti 4.4 e 4.6). Test: ricaricare durante un'attività in attesa la riprende; un evento consegnato due volte si applica una volta; un ciclo di trigger è rifiutato alla validazione con gli ID della catena; una risoluzione che supera il budget di eventi si annulla tutta: la risorsa spesa torna libera, dopo un ricaricamento la scheda è quella di prima e «Riprova» rifà la risoluzione; due effetti simultanei il cui ordine cambia l'esito chiedono l'ordine a chi ha il turno; Scudo dopo un colpo si risolve prima del danno; rinominare l'ID di un record non cambia nessun esito.
 - [ ] 4.3 Identità della cache (design, punto 4.7). Test: correggere un numero del catalogo, senza toccare il personaggio, cambia la scheda.
-- [ ] 4.4 Traccia degli eventi (design, punto 4.6). Test: scenario `rule-explanations` «Regola corretta dopo l'evento»; annullare un evento rigioca i successivi con i risultati e le revisioni salvati.
+- [ ] 4.4 Traccia degli eventi e rigioco (design, punto 4.6). Test: scenario `rule-explanations` «Regola corretta dopo l'evento»; annullare un evento rigioca i successivi con i risultati e le revisioni salvati; scenario `overrides-and-undo` «Senza i PF temporanei serve un tiro contro la morte».
 - [ ] 4.5 Versione dei dati salvati, ricaricamento forzato e recinto di scrittura (design, punto 13), prima di qualsiasi cambio di forma dei dati salvati. Test: una scheda rimasta aperta con la versione vecchia non sovrascrive la forma nuova; un cambio in coda fuori linea è rifiutato e si riapplica dopo il ricaricamento, senza perdite (scenario `data-safety` «Scheda rimasta aperta»).
+- [ ] 4.6 Ordine del server e cambi fuori linea (design, punto 4.6). Test: scenari `accounts-and-sync` «Cura e danno al massimo», «PF temporanei sostituiti», «Ultimo uso da due dispositivi», «Partita senza rete».
 
 ## 5. Fase A: contratto del vocabolario e prototipo limitato
 
@@ -59,6 +60,7 @@ Parte solo dopo 5.5.
 - [ ] 6.9 Integrità dei collegamenti tipizzati (design, punto 4.8). Test, uno per caso: un ID che non esiste; un ID del tipo sbagliato; un ciclo; un record pubblico che punta a un record privato; un collegamento a contenuto non disponibile mostrato come tale; scenario `rules-data` «Privilegio che dà un incantesimo».
 - [ ] 6.10 Guardie dei dati: nessun dato delle regole nel codice TypeScript fuori dallo schema; nessun fatto duplicato dove un controllo lo può vedere (stessa tabella in due record, etichette tradotte dentro i dati, numeri ripetuti nel testo di una regola). Test: ogni guardia fallisce su un esempio violato apposta.
 - [ ] 6.11 Modifiche con ambito (design, punto 4.9). Test: scenario `rules-data` «Incantesimo dato in due modi».
+- [ ] 6.12 Cumulo per gruppo (design, punto 4.3). Test: due Benedizioni sullo stesso bersaglio danno un solo d4; di due istanze dello stesso effetto vale la più potente per intero, mai le parti migliori di entrambe; con potenza non confrontabile vale la più recente e il giocatore può passare all'altra; l'istanza sospesa torna attiva quando l'altra finisce, se non è scaduta.
 
 ## 7. Classi e avanzamento
 
