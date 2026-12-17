@@ -162,7 +162,7 @@ I 18 mattoni sono un contratto solo quando ogni campo ha un tipo, ogni operazion
 
 **4.1 Operandi tipizzati.** Ogni chiave di `change.key` sta in una lista chiusa, registrata come artefatto, che per ogni chiave dice: il tipo del valore (numero, formula `Numero`, booleano, ID di un tipo dato, tipo di danno), i modi permessi (add, override, upgrade, downgrade, multiply), la fase e i contesti in cui vale (personaggio, oggetto, mostro, evocazione, tiro). Ogni percorso `@…` delle formule ha la stessa lista: ciò che oggi è `FIELD` diventa un elenco chiuso per percorso. Una chiave, un modo o un contesto fuori lista rifiuta il record con un errore che lo nomina.
 
-**4.2 Fasi e precedenza.** `derive` applica i cambi per fase: base → caratteristiche → valori derivati (competenza, tiri salvezza, abilità, CA, iniziativa, velocità) → finale. Dentro una fase l'ordine è: multiply, add, downgrade, upgrade, override; poi la `priority` dichiarata; a parità, l'ID del record. Ogni divisione e moltiplicazione arrotonda per difetto, salvo una regola che dica di arrotondare per eccesso (SRD 5.2.1, «Round Down»).
+**4.2 Fasi e precedenza.** `derive` applica i cambi per fase: base → caratteristiche → valori derivati (competenza, tiri salvezza, abilità, CA, iniziativa, velocità) → finale. Dentro una fase l'ordine è: multiply, add, downgrade, upgrade, override; poi la `priority` dichiarata; a parità, l'ID del record. Gli arrotondamenti seguono il punto 5: i calcoli intermedi sono esatti e si arrotonda solo dove la regola lo dice.
 
 **4.3 Identità di cumulo.** Ogni effetto ha una chiave di cumulo, di base l'ID della sua fonte. Effetti con la stessa chiave non si sommano: vale il più forte e, a parità, il più recente (SRD 5.2.1, «Combining Spell Effects»). Restano regole fisse: un solo calcolo della CA base (il più alto, il giocatore può sceglierne un altro); la competenza si aggiunge una sola volta a un tiro; Maestria raddoppia la competenza solo se un altro privilegio non la raddoppia già; la resistenza vale una volta per danno; la copertura più protettiva vale da sola; vantaggio e svantaggio contano una volta.
 
@@ -190,7 +190,7 @@ term    := unary (("*" | "/") unary)*
 unary   := "-" unary | factor
 factor  := int | dice | path | call | "(" formula ")"
 dice    := [count] "d" faces          (count: int o "(" formula ")"; faces: 4, 6, 8, 10, 12, 20, 100)
-call    := ("floor" | "ceil") "(" formula ")"
+call    := ("floor" | "ceil" | "round") "(" formula ")"
          | ("min" | "max") "(" formula ("," formula)+ ")"
          | "step" "(" formula ";" int ":" formula (";" int ":" formula)* ")"
 path    := "@prof" | "@mod" | "@abilities." ABILITY ".mod" | "@classes." ID ".levels"
@@ -199,7 +199,7 @@ path    := "@prof" | "@mod" | "@abilities." ABILITY ".mod" | "@classes." ID ".le
          | "@consumed." FIELD | "@slot." FIELD
 ```
 
-Regole: `/` divide e arrotonda per difetto; `floor` e `ceil` hanno un argomento, `min` e `max` almeno due. `step(x; s1:v1; s2:v2…)` dà il valore della soglia più alta non superiore a `x`; le soglie crescono e la prima deve coprire il valore minimo di `x`, altrimenti il record è rifiutato. Il numero di dadi vale 0 o più (0 dadi = nessun dado). Ogni `FIELD` viene dalla lista chiusa del punto 4.1; un percorso sconosciuto è un errore di validazione che nomina il record. A runtime, un percorso senza valore nel contesto (per esempio `@target` senza bersaglio) o una divisione per zero non inventano un numero: il valore risulta «non calcolabile», l'errore va nel diario degli errori e il giocatore può scriverlo a mano. Una formula con dadi è di tipo `Dadi` (punto 4.5). Un solo linguaggio sostituisce `tracker-formula`, `scalar` e `integer-expression`.
+Regole: i calcoli intermedi sono razionali esatti: `/` e `*` non arrotondano mai a metà. Si arrotonda solo in due punti. Primo, dove la regola lo dice, con `floor` (per difetto), `ceil` (per eccesso) o `round` (all'intero più vicino, la metà per eccesso). Secondo, alla fine di una derivazione, cioè quando la formula dà il valore di un campo: lì vale per difetto, come dice l'SRD 5.2.1 («Round Down»: «round down if you end up with a fraction»). «Per difetto» va sempre verso il basso, anche sotto zero: (9 − 10) / 2 = −0,5 dà −1, come la tabella dei modificatori (8–9 → −1). Esempi: `ceil(@classes.wizard.levels / 2)` dà 2 per un mago di 3° livello e 3 per uno di 5°; `@classes.wizard.levels / 2` senza funzione dà 1 per il 3° livello. `floor`, `ceil` e `round` hanno un argomento, `min` e `max` almeno due. `step(x; s1:v1; s2:v2…)` dà il valore della soglia più alta non superiore a `x`; le soglie crescono e la prima deve coprire il valore minimo di `x`, altrimenti il record è rifiutato. Il numero di dadi vale 0 o più (0 dadi = nessun dado). Ogni `FIELD` viene dalla lista chiusa del punto 4.1; un percorso sconosciuto è un errore di validazione che nomina il record. A runtime, un percorso senza valore nel contesto (per esempio `@target` senza bersaglio) o una divisione per zero non inventano un numero: il valore risulta «non calcolabile», l'errore va nel diario degli errori e il giocatore può scriverlo a mano. Una formula con dadi è di tipo `Dadi` (punto 4.5). Un solo linguaggio sostituisce `tracker-formula`, `scalar` e `integer-expression`.
 
 ### 6. Architettura del motore (obiettivo)
 
