@@ -33,6 +33,7 @@
     "typecheck:srd-only": "tsc -p tsconfig.srd-only.json",
     "core:build": "VITE_CONTENT_PACK=0 vite build -c packages/folio-core/vite.config.ts && tsc -p packages/folio-core/tsconfig.json && node scripts/core-dts-paths.mjs && tsc -p packages/folio-core/smoke/tsconfig.json && node scripts/core-smoke.mjs && node scripts/check-core-pack.mjs",
     "core:boundary": "node --import ./scripts/alias-loader.mjs scripts/check-core-boundary.ts",
+    "srd:crosscheck": "VITE_CONTENT_PACK=0 node --import ./scripts/alias-loader.mjs scripts/srd-crosscheck/run.ts",
     "srd:catalogue": "VITE_CONTENT_PACK=0 node --import ./scripts/alias-loader.mjs scripts/export-srd-catalogue.ts dist/srd/v1",
     "build:srd-only": "pnpm typecheck:srd-only && VITE_CONTENT_PACK=0 vite build",
     "test:e2e": "playwright test --project=chromium",
@@ -108,7 +109,8 @@
     "typescript-eslint": "^8.59.2",
     "vite": "~8.1.6",
     "vite-plugin-pwa": "^1.3.0",
-    "vitest": "^4.1.12"
+    "vitest": "^4.1.12",
+    "yaml": "2.9.1"
   },
   "lint-staged": {
     "*.{ts,tsx}": [
