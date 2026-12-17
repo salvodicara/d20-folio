@@ -1,7 +1,6 @@
 {
   "CHANGELOG.md": 62,
   "DESIGN.md": 3,
-  "docs/ARCHITECTURE_MAP.md": 3,
   "docs/CHARACTER_SCHEMA.md": 3,
   "docs/IT_NAME_REGISTRY.md": 3,
   "docs/MECHANICS.md": 8,
@@ -25,6 +24,8 @@
   "docs/release/v0.26.2-draft.md": 23,
   "scripts/i18n/leak-detectors.ts": 1,
   "scripts/private-text.ts": 11,
+  "scripts/srd-crosscheck/references/5e-bits.json": 3,
+  "scripts/srd-crosscheck/references/foundry.json": 2,
   "scripts/survey-magical-discoveries.ts": 1,
   "src/components/shared/ActionRiders.tsx": 1,
   "src/components/shared/CompanionStatBlockCard.tsx": 9,
