@@ -1,6 +1,7 @@
 # ADR-0013: Stay on Firestore; one event journal per subject, numbered by rules-checked transactions
 
-**Date**: 2026-12-17 (revised four times the same day after independent reviews)
+**Date**: 2026-12-17 (revised five times the same day after independent reviews; the fifth replaced correction rows
+with resolved inputs and undo tombstones)
 **Status**: proposed (OpenSpec change `diario-condiviso`). Keeps point 4.6 of `rifondazione-dati-regole` (a
 transaction increments a counter) and narrows it to one journal per subject; supersedes ADR-0002 when accepted;
 completes ADR-0005.
@@ -52,11 +53,21 @@ commitId`; a head update needs `next + 1` and `getAfter(entry lastCommit).n == o
   encounter entry (rules enforce it). The rules check the reference before and after the commit, so entering,
   leaving and moving between encounters write an entry in every encounter involved; every referenced head must be an
   encounter of the character's campaign; a reference to a closed encounter needs no entry and is cleared by the next write. Encounter rules check the author once (campaign and user documents) for the
-  whole commit. The encounter journal is the single gapless order of the fight. Each encounter entry
-  carries the mechanical results its replay needs (each touched participant's values after the commit; the join entry
-  carries the entering values), a create-only copy written in the same transaction. A character's state folds only
-  from its own journal. The encounter is complete when its own journal is complete; it never needs a participant's
-  journal, and detail that is no longer readable shows as "detail not available".
+  whole commit. The encounter journal is the single gapless order of the fight. Each entry carries
+  **resolved inputs**: what happened to each target, with every die and per-target mitigation already applied, before
+  clamps ("8 fire damage to X after resistance", "heal 5 to X", "Prone on X", "turn advanced"); the join entry carries
+  the entering values. A small pure **encounter reducer** (HP, temp HP, conditions, concentration, death saves, turn,
+  pending requests) rebuilds the encounter from its entries alone, with no character journal and no private pack. A
+  character's journal carries the same resolved inputs and folds its encounter-scoped part with the same reducer; the
+  rest of its state folds with the engine, only from its own journal. The encounter is complete when its own journal is
+  complete; detail that is no longer readable shows as "detail not available".
+- **Undo is a tombstone.** Undoing writes an immutable "entry N undone" entry in every journal the undone entry
+  touched; restoring writes "entry N restored"; the latest of the two wins. Every device replays without the undone
+  entry, so clamps, concentration requests and death saves recompute. Only the entry's author or the DM may undo, only
+  inside the undo window (the open encounter, or the current session outside encounters). Later entries keep their
+  recorded mitigation: when an undo changes an entry that a later entry cites as the source of its mitigation, the
+  later entry is flagged "da rivedere" and fixed by hand with "Correggi"; nothing is rewritten. Every document stays
+  small: one entry per action, refused before writing over 256 KiB.
 - **Snapshots are a device cache** in IndexedDB, keyed by subject, `n`, engine version and an input hash; invalidated
   by an undo at or below `n`; never stored in Firestore, never authority.
 - **Removal from a campaign** is one DM transaction that writes only the campaign document, whatever the number of
@@ -122,6 +133,7 @@ commitId`; a head update needs `next + 1` and `getAfter(entry lastCommit).n == o
 - Final, gapless order the moment a commit is accepted; previews on the Spark test project run the real journal,
   except the rare over-budget commits.
 - Everything is testable on the Firestore and Functions emulators.
+- Undo needs no correction rows, chunks, manifest or expiry cleanup: a tombstone plus replay, with bounded documents.
 
 ### Negative
 
@@ -133,5 +145,7 @@ commitId`; a head update needs `next + 1` and `getAfter(entry lastCommit).n == o
 
 ### Risks
 
+- An undo does not recompute mitigation recorded in later entries → those entries are flagged "da rivedere" with
+  the reason and fixed with "Correggi" (table-flexibility rule).
 - Contention on a busy encounter head → about 0.07 commits a second; the SDK retries; a 7-device test proves it.
 - A long-offline device reshuffles its own character's shown results → replay shows what changed.
