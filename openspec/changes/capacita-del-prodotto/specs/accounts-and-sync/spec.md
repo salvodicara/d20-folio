@@ -134,6 +134,15 @@ Quando il DM toglie un giocatore dalla campagna, la rimozione SHALL valere subit
 - **WHEN** un giocatore ha tre personaggi nella campagna, uno in uno scontro aperto, ed è senza connessione con due cambi in coda quando il DM lo toglie dalla campagna
 - **THEN** subito dopo nessun compagno vede o cambia i tre personaggi e lo scontro non elenca più il suo; al ritorno della connessione i due cambi si salvano nei diari dei suoi personaggi, e il giocatore vede ancora tutta la loro storia
 
+### Requirement: Scontri giocati dopo una rimozione
+
+Uno scontro già giocato SHALL restare intero per il tavolo anche dopo che il DM ha tolto un giocatore: mostra i risultati dei suoi personaggi turno per turno, e «dettaglio non disponibile» al posto della loro scheda e della loro storia.
+
+#### Scenario: Scontro chiuso con un giocatore tolto
+
+- **WHEN** il DM apre da un telefono nuovo uno scontro chiuso a cui partecipava il personaggio di un giocatore poi tolto dalla campagna
+- **THEN** lo scontro si mostra subito intero, con i PF e le condizioni di quel personaggio a ogni turno come erano in gioco, e «dettaglio non disponibile» al posto della sua scheda e della sua storia
+
 ### Requirement: Account bloccato
 
 Un account bloccato dall'amministratore SHALL vedersi rifiutare ogni scrittura, ogni lettura e ogni nuovo ascolto dalla sua richiesta successiva al server, anche con una sessione già aperta e senza un nuovo accesso; gli aggiornamenti in tempo reale già aperti SHALL fermarsi al più tardi quando l'app riceve il blocco.

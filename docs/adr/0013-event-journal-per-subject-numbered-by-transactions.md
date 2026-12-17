@@ -52,8 +52,11 @@ commitId`; a head update needs `next + 1` and `getAfter(entry lastCommit).n == o
   encounter entry (rules enforce it). The rules check the reference before and after the commit, so entering,
   leaving and moving between encounters write an entry in every encounter involved; every referenced head must be an
   encounter of the character's campaign; a reference to a closed encounter needs no entry and is cleared by the next write. Encounter rules check the author once (campaign and user documents) for the
-  whole commit. The encounter journal is the single gapless order of the fight; a participant's
-  state is always its character sheet.
+  whole commit. The encounter journal is the single gapless order of the fight. Each encounter entry
+  carries the mechanical results its replay needs (each touched participant's values after the commit; the join entry
+  carries the entering values), a create-only copy written in the same transaction. A character's state folds only
+  from its own journal. The encounter is complete when its own journal is complete; it never needs a participant's
+  journal, and detail that is no longer readable shows as "detail not available".
 - **Snapshots are a device cache** in IndexedDB, keyed by subject, `n`, engine version and an input hash; invalidated
   by an undo at or below `n`; never stored in Firestore, never authority.
 - **Removal from a campaign** is one DM transaction that writes only the campaign document, whatever the number of
