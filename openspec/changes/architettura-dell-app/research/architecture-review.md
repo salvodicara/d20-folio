@@ -111,21 +111,24 @@ engine at under 150 KB gzip without the English catalogue
 
 ### 2.1 Sync engines against our constraints
 
+Revised after the independent review: arrival-time order was replaced by a sequencer Function (ADR-0013); the
+backend comparison asked by the owner is in `backend-options.md`.
+
 Constraints: (a) no always-on server or Postgres to pay for or run; (b) no re-homing of live
 characters out of Firestore; (c) security rules and the `pack` claim keep working; (d) offline
 writes; (e) server-ordered events per character and per encounter.
 
-| Option                                                                  | What it needs                                                      | a       | b   | c   | d                                 | e                                | Verdict                        |
-| ----------------------------------------------------------------------- | ------------------------------------------------------------------ | ------- | --- | --- | --------------------------------- | -------------------------------- | ------------------------------ |
-| **Firestore + event journal** (plain writes, server arrival-time order) | nothing new                                                        | yes     | yes | yes | yes (offline queue)               | yes (`serverAt == request.time`) | **Chosen**                     |
-| Firestore + transaction counter (rifo §4.6 as written)                  | nothing new                                                        | yes     | yes | yes | **no**: transactions fail offline | yes                              | Amend                          |
-| Zero (Rocicorp) 1.0                                                     | Postgres + `zero-cache` service                                    | no      | no  | no  | partial                           | yes                              | Reject                         |
-| Replicache                                                              | own push/pull backend                                              | no      | no  | no  | yes                               | yes                              | Reject (Zero is its successor) |
-| ElectricSQL                                                             | Postgres + Electric service; writes via own API                    | no      | no  | no  | read path only                    | via API                          | Reject                         |
-| PowerSync                                                               | Postgres/Mongo/MySQL + service; free tier pauses after 1 week idle | no      | no  | no  | yes                               | via API                          | Reject                         |
-| Triplit                                                                 | team joined Supabase (2025); no product roadmap                    | —       | no  | no  | yes                               | yes                              | Reject                         |
-| Jazz                                                                    | CRDT CoValues, Jazz Cloud or self-host                             | partial | no  | no  | yes                               | **no** (CRDT merge)              | Reject                         |
-| Automerge / Yjs                                                         | CRDT library + relay                                               | partial | no  | no  | yes                               | **no**                           | Reject                         |
+| Option                                                           | What it needs                                                      | a       | b   | c   | d                                 | e                               | Verdict                         |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------ | ------- | --- | --- | --------------------------------- | ------------------------------- | ------------------------------- |
+| **Firestore + event journal** (plain writes, sequencer Function) | one small Function (Blaze, already in use)                         | yes     | yes | yes | yes (offline queue)               | yes (gapless `seq` per subject) | **Chosen** (revised 2026-12-17) |
+| Firestore + transaction counter (rifo §4.6 as written)           | nothing new                                                        | yes     | yes | yes | **no**: transactions fail offline | yes                             | Amend                           |
+| Zero (Rocicorp) 1.0                                              | Postgres + `zero-cache` service                                    | no      | no  | no  | partial                           | yes                             | Reject                          |
+| Replicache                                                       | own push/pull backend                                              | no      | no  | no  | yes                               | yes                             | Reject (Zero is its successor)  |
+| ElectricSQL                                                      | Postgres + Electric service; writes via own API                    | no      | no  | no  | read path only                    | via API                         | Reject                          |
+| PowerSync                                                        | Postgres/Mongo/MySQL + service; free tier pauses after 1 week idle | no      | no  | no  | yes                               | via API                         | Reject                          |
+| Triplit                                                          | team joined Supabase (2025); no product roadmap                    | —       | no  | no  | yes                               | yes                             | Reject                          |
+| Jazz                                                             | CRDT CoValues, Jazz Cloud or self-host                             | partial | no  | no  | yes                               | **no** (CRDT merge)             | Reject                          |
+| Automerge / Yjs                                                  | CRDT library + relay                                               | partial | no  | no  | yes                               | **no**                          | Reject                          |
 
 Sources:
 
