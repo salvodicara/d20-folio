@@ -2,6 +2,8 @@
 
 ## Purpose
 
+**Stato:** app classica com'è in produzione oggi, difetti compresi; la sostituisce la modifica `sessione-prossima-campagna`. Non costruire su questa versione.
+
 La scheda tiene le condizioni del personaggio (Prono, Avvelenato…), l'Indebolimento e la concentrazione, e mostra che effetto hanno sui tiri. Chiede i tiri salvezza quando servono.
 
 ## Requirements

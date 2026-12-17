@@ -2,6 +2,8 @@
 
 ## Purpose
 
+**Stato:** app classica com'è in produzione oggi, difetti compresi; la sostituisce la modifica `sessione-prossima-campagna`. Non costruire su questa versione.
+
 Il giocatore lancia incantesimi dalla scheda «Incantesimi» o da «Combattimento». La scheda sceglie o chiede lo slot da spendere, controlla gli incantesimi preparati e tiene il conto degli slot.
 
 ## Requirements

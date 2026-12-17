@@ -2,6 +2,8 @@
 
 ## Purpose
 
+**Stato:** app classica com'è in produzione oggi, difetti compresi; la sostituisce la modifica `sessione-prossima-campagna`. Non costruire su questa versione.
+
 La scheda «Combattimento» raccoglie tutto quello che il personaggio può fare nel suo turno e tiene il conto di azione, azione bonus, reazione e movimento. Il giocatore registra quello che succede al tavolo; la scheda tiene i conti.
 
 ## Requirements

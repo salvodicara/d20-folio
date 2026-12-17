@@ -6,11 +6,15 @@ schema: spec-driven
 context: |
   Product: d20 Folio, a digital character sheet and session companion for the
   owner's two D&D 2024 groups (at the table or on Owlbear). Built to product
-  quality, with monetization intended later (owner, 2026-12-11; see
-  specs/product). Target: ready for the groups' next campaign.
+  quality, with monetization intended later (owner, 2026-12-11). The product
+  vision lives in openspec/vision.md (not a spec): read it before proposing.
+  Target: ready for the groups' next campaign, which starts when the app is
+  ready (no fixed date).
   Language: Italian. All artifacts must be written in Italian, in plain words
   the owner (not a developer) understands at first read. Keep OpenSpec
   structural headings and SHALL/MUST keywords in English. Code stays English.
+  Exception: files under a change's research/ folder are research evidence
+  and may stay in English.
   The repository is PUBLIC: never name private-pack content (non-SRD classes,
   subclasses, spells, items, monsters) or real people; describe them generically.
   Guiding rule (owner, 2026-12-11): follow the rules, with flexibility for the
@@ -21,7 +25,10 @@ context: |
   Owner principles: essentials at a glance, details on request; ask the player
   the minimum and derive the rest; the app supports and never constrains
   (every computed value can be overridden by hand); every user-visible string
-  ships in Italian and English.
+  ships in Italian and English; every value opens on request into its
+  breakdown and the official rule it comes from (owner, 2026-12-17); the app
+  never rolls dice: it says what to roll and asks for a result only when it
+  needs it (owner, 2026-12-17).
 
 rules:
   proposal:

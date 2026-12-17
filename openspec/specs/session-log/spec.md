@@ -2,6 +2,8 @@
 
 ## Purpose
 
+**Stato:** app classica com'è in produzione oggi, difetti compresi; la sostituisce la modifica `sessione-prossima-campagna`. Non costruire su questa versione.
+
 In fondo alla scheda «Combattimento» il «Registro Azioni» elenca quello che il personaggio ha fatto: incantesimi, usi, condizioni, colpi, tiri salvezza. Serve a ricordare e a correggere.
 
 ## Requirements

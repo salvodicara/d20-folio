@@ -2,6 +2,8 @@
 
 ## Purpose
 
+**Stato:** app classica com'è in produzione oggi, difetti compresi; la sostituisce la modifica `sessione-prossima-campagna`. Non costruire su questa versione.
+
 La scheda calcola e mostra i numeri che servono al tavolo: classe armatura (CA), iniziativa, velocità, caratteristiche, tiri salvezza, abilità e valori passivi. Il giocatore vede da dove viene ogni numero e può sempre scriverne uno a mano.
 
 ## Requirements

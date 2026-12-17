@@ -2,6 +2,8 @@
 
 ## Purpose
 
+**Stato:** app classica com'è in produzione oggi, difetti compresi; la sostituisce la modifica `sessione-prossima-campagna`. Non costruire su questa versione.
+
 Quando il personaggio scende a 0 PF la scheda lo segue fino a quando si stabilizza, si risveglia o muore. Il giocatore tira il dado vero e scrive il risultato; la scheda applica le regole.
 
 ## Requirements

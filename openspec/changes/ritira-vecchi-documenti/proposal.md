@@ -16,7 +16,7 @@ Documenti del repository:
 
 - **Si ritirano** (già coperti o superati): `docs/strategy/2026-10-16-refoundation-plan.md`, `docs/strategy/2026-12-attack-plan.md`.
 - **Si accorciano, poi si ritirano**: `docs/strategy/2026-10-16-product-brief.md`, `2026-10-23-direction.md`, `2026-12-10-reset-plan.md`, `2026-12-product-goal.md`, `2026-12-requirements.md`, `docs/VISION.md`. Ogni decisione ancora valida diventa un requisito della sua area, con una modifica OpenSpec.
-- `docs/GOLDEN_RULES.md`: le regole di gusto sono già in `specs/product`; le regole sui selettori, la modifica sul posto e i testi mai troncati vanno in `DESIGN.md`; il modo di lavorare e i minimi di qualità (accessibilità AA, uso offline, piano gratuito, test delle regole del database) in `CLAUDE.md`. Poi si ritira.
+- `docs/GOLDEN_RULES.md`: le regole di gusto sono già in `openspec/vision.md`; le regole sui selettori, la modifica sul posto e i testi mai troncati vanno in `DESIGN.md`; il modo di lavorare e i minimi di qualità (accessibilità AA, uso offline, piano gratuito, test delle regole del database) in `CLAUDE.md`. Poi si ritira.
 - **Si riscrivono dalla specifica**: `PRODUCT.md` (resta come brief di `impeccable`, senza la personalità ispirata a BG3 e senza «non tira mai i dadi») e il paragrafo «Purpose» di `README.md`.
 - **Restano**: `DESIGN.md` (l'identità visiva si riscrive nella fase stile), `GLOSSARY.md`, `openspec/config.yaml`.
 

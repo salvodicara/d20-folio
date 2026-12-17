@@ -2,6 +2,8 @@
 
 ## Purpose
 
+**Stato:** app classica com'è in produzione oggi, difetti compresi; la sostituisce la modifica `sessione-prossima-campagna`. Non costruire su questa versione.
+
 Le risorse con usi limitati (usi dei privilegi di classe, Imposizione delle mani, punti stregoneria, cariche degli oggetti…) stanno nel pannello delle risorse, insieme ai privilegi che si accendono e spengono e all'Ispirazione Eroica. Il giocatore le spende con un tocco e la scheda le ricarica con i riposi.
 
 ## Requirements

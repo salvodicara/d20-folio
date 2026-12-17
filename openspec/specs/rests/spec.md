@@ -2,6 +2,8 @@
 
 ## Purpose
 
+**Stato:** app classica com'è in produzione oggi, difetti compresi; la sostituisce la modifica `sessione-prossima-campagna`. Non costruire su questa versione.
+
 Con il pulsante luna in testata il giocatore fa un riposo breve o lungo. La scheda mostra cosa recupererà, applica tutto in un colpo e alla fine mostra un riepilogo.
 
 ## Requirements

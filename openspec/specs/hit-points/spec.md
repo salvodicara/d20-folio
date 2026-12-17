@@ -2,6 +2,8 @@
 
 ## Purpose
 
+**Stato:** app classica com'è in produzione oggi, difetti compresi; la sostituisce la modifica `sessione-prossima-campagna`. Non costruire su questa versione.
+
 Durante la sessione il giocatore tiene aggiornati i punti ferita (PF) del personaggio: danni, cure, PF temporanei e riduzioni del massimo. La scheda fa i conti al posto suo e permette di annullare ogni passo.
 
 ## Requirements

@@ -2,6 +2,8 @@
 
 ## Purpose
 
+**Stato:** app classica com'è in produzione oggi, difetti compresi; la sostituisce la modifica `sessione-prossima-campagna`. Non costruire su questa versione.
+
 Il gruppo tira dadi veri al tavolo. La scheda non tira mai al posto del giocatore: chiede la faccia del dado, aggiunge i bonus e giudica il risultato.
 
 ## Requirements
