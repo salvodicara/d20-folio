@@ -78,12 +78,17 @@ Fuori dagli scontri, la sessione in corso SHALL finire solo dopo 12 ore senza az
 
 ### Requirement: Chiudere uno scontro con un tiro in sospeso
 
-Lo scontro SHALL chiudersi solo quando nessun tiro chiesto da un annullamento è in sospeso, così nessun valore resta provvisorio in uno scontro chiuso. Derivazione del coordinatore, da confermare dal proprietario.
+Lo scontro SHALL chiudersi solo quando nessun tiro chiesto da un annullamento è in sospeso e nessuna azione è a metà (in attesa di un tiro o di una scelta), così nessun valore resta provvisorio. Il DM può annullare l'azione a metà di chiunque; l'app MUST dire «azione annullata» solo quando l'annullamento è salvato, e mostrare un errore se è rifiutato. Derivazione del coordinatore, da confermare dal proprietario.
 
 #### Scenario: Chiudere uno scontro con un tiro chiesto dal rigioco
 
 - **WHEN** un annullamento nello scontro ha chiesto un nuovo tiro su concentrazione, ancora senza risultato, e il DM prova a chiudere lo scontro
 - **THEN** l'app non chiude e mostra il tiro in sospeso da risolvere prima della chiusura
+
+#### Scenario: Chiudere uno scontro con un'azione a metà
+
+- **WHEN** il mago ha lanciato Palla di fuoco, ha già colpito il primo goblin e aspetta il tiro dei danni per il secondo, e il DM prova a chiudere lo scontro
+- **THEN** l'app non chiude e mostra l'azione del mago con «Completa o annulla prima di chiudere»; se il DM la annulla, il danno al primo goblin sparisce, lo slot del mago torna libero, l'app dice «azione annullata» e lo scontro si chiude
 
 ### Requirement: «Correggi»
 
@@ -120,7 +125,7 @@ Quando rigiocare le azioni dopo quella annullata cambia l'esito di una di esse, 
 
 ### Requirement: Riduzioni registrate dopo un annullamento
 
-Una riduzione già registrata in un'azione dopo quella annullata (per esempio un danno dimezzato da una Resistenza data dall'azione annullata) MUST NOT cambiare da sola: quell'azione resta come registrata, segnata «da rivedere» con la spiegazione, e il DM o chi l'aveva registrata la sistemano con «Correggi». Derivazione del coordinatore, da confermare dal proprietario.
+Un annullamento o un ripristino MUST NOT cambiare da solo una riduzione o un tiro registrati dopo. Quando cambia di una creatura qualcosa oltre ai PF e ai PF temporanei (effetto, condizione, modificatore, resistenza, concentrazione), ogni azione dopo che la tocca SHALL restare com'era, segnata «da rivedere», e il DM o l'autore la sistemano con «Correggi»; il segno torna se un annullamento dopo cambia di nuovo la creatura o se la correzione si annulla. Da confermare dal proprietario.
 
 #### Scenario: Resistenza annullata: il danno dopo è da rivedere
 
