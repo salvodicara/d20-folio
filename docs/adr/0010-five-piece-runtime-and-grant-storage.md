@@ -1,7 +1,7 @@
 # ADR-0010: Five-piece rules runtime, Grant as the one stored format, engine on the client
 
 **Date**: 2026-11-25
-**Status**: accepted
+**Status**: accepted; the "Grant is the single compiled storage format" part is superseded by [ADR-0011](0011-rules-data-on-foundry-dnd5e-shape.md) (2026-12-17). The five runtime pieces, the client placement and the migration discipline stand.
 **Deciders**: owner (grilling, #1272), data-model research (#1267)
 
 ## Context
@@ -18,7 +18,7 @@ A homebrew feature stores its rules as `Grant[]` inside the character document (
 - **Runtime model.** The engine converges on five pieces that already exist in the code: **Rule** (a passive
   fact), **Activity** (anything usable), **Status** (something applied to a creature for a while), **Resource** (a
   counter that is spent and recovered) and **Choice/Progression** (what a level or a feature lets the player pick).
-- **Grant is the single compiled storage format.** SRD, private pack and homebrew author mechanics as `Grant`, a
+- **Grant is the single compiled storage format.** _(Superseded by ADR-0011: rules data becomes per-record YAML on the Foundry dnd5e shape; stored homebrew `CustomFeature.grants` migrate through the live-data ladder.)_ SRD, private pack and homebrew author mechanics as `Grant`, a
   versioned format with **one** compiler to the five pieces. Where ADR-0006 proposed a separate `Program` format for active mechanics, active mechanics run as
   Activities compiled from Grant and catalogue data instead; no second authoring dialect is built. The dead kernel
   code goes, as ADR-0003 decided.
