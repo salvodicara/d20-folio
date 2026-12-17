@@ -39,12 +39,17 @@ Per una persona dei gruppi con accesso, il pacchetto privato SHALL scaricarsi da
 
 ### Requirement: Accesso mancante
 
-Una persona dei gruppi senza accesso al pacchetto SHALL vedere un messaggio chiaro e un pulsante «Richiedi accesso»; la richiesta SHALL arrivare al proprietario.
+Un membro di una campagna il cui DM ha accesso al pacchetto, se non ha accesso, SHALL vedere un messaggio chiaro e un pulsante «Richiedi accesso»; la richiesta SHALL arrivare al proprietario. Chi non è membro di una campagna così non vede nulla del pacchetto.
 
 #### Scenario: Richiesta di accesso
 
-- **WHEN** un amico entra con un account che non ha l'accesso e tocca «Richiedi accesso»
+- **WHEN** un amico, membro di una campagna il cui DM ha l'accesso, entra con un account che non ha l'accesso e tocca «Richiedi accesso»
 - **THEN** l'app gli dice che la richiesta è partita, e il proprietario la vede con il nome dell'account
+
+#### Scenario: Persona esterna senza richiesta
+
+- **WHEN** una persona che non è membro di nessuna campagna con il pacchetto entra nell'app
+- **THEN** non vede né il messaggio né «Richiedi accesso»
 
 ### Requirement: Ricerca senza contenuto privato
 

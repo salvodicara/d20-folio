@@ -19,10 +19,11 @@ an upper bound. The order must be final, complete and checkable. Evidence:
 ## Decision
 
 - **Keep Firestore** (persistent cache, offline write queue, listeners, rules). No new platform.
-- **One document per event**, the event id as the document id, create-only in rules. Clients never write `seq`.
+- **One document per event**, the event id as the document id, create-only in rules. Clients write `ordered: false`
+  (Firestore cannot query a missing field) and never write `seq`.
 - **A sequencer Cloud Function** (`onDocumentCreated` on every event collection, europe-west1) assigns the order. A
-  trigger is only a wake-up: in one transaction it reads the stream's unsequenced events and their dependencies and
-  numbers all of them. It is idempotent (an event that already has a number is skipped), so retries and duplicate
+  trigger is only a wake-up: in one transaction it reads the stream's events with `ordered == false` and their
+  dependencies and numbers all of them. It is idempotent (an event that already has a number is skipped), so retries and duplicate
   deliveries are harmless; a scheduled sweep every minute catches anything a failed trigger left behind.
 - **Order per subject.** Every event names its subjects (each character it changes, and the encounter when it is
   written in an encounter journal). The sequencer keeps one gapless counter per subject and stamps
@@ -33,6 +34,9 @@ an upper bound. The order must be final, complete and checkable. Evidence:
 index)`. Causality is kept by links, not by time: each commit names the device's previous commit and its cause
   event, and the sequencer numbers those first. A commit group (one batched write, `commitId = deviceId:counter`,
   with its size) always gets contiguous numbers for each subject.
+- **Nothing blocks the stream.** A missing dependency (a rejected or never-written previous commit) is ignored. A
+  group with fewer documents than its `commitSize` waits 5 minutes, then the sweep marks it `orphan`: no number,
+  ignored by the fold, counted by diagnostics, shown to its author as an unsaved change.
 - **One batch per action segment.** An action that pauses for a die or a damage value is several commits, each one
   batched write with `actionId`, cause, reservations, pending request and compensations (rifondazione §4.6,
   "Atomicità").

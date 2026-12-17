@@ -108,7 +108,7 @@ Un cambio in coda che il server rifiuta (per esempio dopo che l'accesso alla cam
 
 ### Requirement: Account bloccato
 
-Un account bloccato dall'amministratore SHALL perdere ogni lettura e scrittura dalla sua richiesta successiva al server, anche con una sessione già aperta e senza un nuovo accesso.
+Un account bloccato dall'amministratore SHALL vedersi rifiutare ogni scrittura, ogni lettura e ogni nuovo ascolto dalla sua richiesta successiva al server, anche con una sessione già aperta e senza un nuovo accesso; gli aggiornamenti in tempo reale già aperti SHALL fermarsi al più tardi quando l'app riceve il blocco.
 
 #### Scenario: Blocco con l'app aperta
 

@@ -58,3 +58,5 @@ Storage and caches it for offline use. Today a deploy uses it only when asked (`
 ### Risks
 
 - A stale cached pack after revocation while offline → purged at the next connection, as the spec requires.
+- Pack portraits are served by download tokens, which rules do not check: a revoked account that kept their URLs can
+  open them until the next pack version rotates the tokens.
