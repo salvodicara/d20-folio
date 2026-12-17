@@ -1,0 +1,36 @@
+## In breve (per il proprietario)
+
+Fissiamo nelle specifiche il tuo scopo del 17 dicembre: chi non ha mai giocato apre Folio e trova tutto, senza chiedere a nessuno «dove lo trovo?» o «perché vale così?».
+Aggiungiamo tre capacità che mancavano: trovare ogni valore in pochi tocchi, il tuo pannello con statistiche chiare e le email rifatte.
+Prima di qualsiasi schermata nuova vedrai un flusso di immagini in stile Figma da approvare.
+
+**Stato:** da approvare dal proprietario (cambia ciò che il giocatore vede e tocca la privacy delle statistiche). Tre domande aperte in `research/owner-questions.md`.
+
+## Why
+
+I giocatori chiedevano spesso al proprietario dove trovare un valore e da quale regola venisse: è lì che l'app di oggi ha fallito. La visione ora si apre con lo scopo (`openspec/vision.md`, «Scopo»). Le spiegazioni con la regola ufficiale esistono già in `rule-explanations`; mancano le regole per **trovare** le cose nel contesto, il pannello del proprietario e le email.
+
+## What Changes
+
+- **`findable-values`**: il valore che il DM chiede si trova in al massimo 2 tocchi dalla scheda; una ricerca dalla scheda porta al valore del personaggio; ogni valore dice anche quando si usa; gli incantesimi già lanciati e gli slot rimasti si vedono senza tocchi; toccare il nome di una cosa ne mostra il testo breve sul posto.
+- **`owner-dashboard`**: statistiche d'uso in parole semplici, solo conteggi aggregati, nessuno strumento di tracciamento di terzi.
+- **`owner-emails`**: ogni email che l'app manda è leggibile, con il marchio, in italiano o in inglese, con un riassunto in cima e un modo per non riceverla più.
+- **Compiti**: una ricerca su come altri prodotti rendono i valori trovabili, criteri misurabili per chi gioca la prima volta, il flusso di schermate da approvare.
+
+Esempio: il DM chiede «Che Saggezza (Percezione) hai?». Il giocatore la vede sulla scheda; se tocca «+4» legge «Saggezza +2, competenza +2» e «la usi quando il DM chiede se noti qualcosa».
+
+Fuori ambito: costruire le schermate, il pannello e le email (modifiche successive); la gestione degli account nel pannello di oggi, che resta com'è; lo stile visivo; mandare resoconti di sessione per email ai giocatori (domanda aperta).
+
+## Capabilities
+
+### New Capabilities
+
+- `findable-values`, `owner-dashboard`, `owner-emails`
+
+### Modified Capabilities
+
+Nessuna. Le spiegazioni restano in `rule-explanations` (`capacita-del-prodotto`); `design.md` dice cosa si aggiunge e dove.
+
+## Impact
+
+Solo specifiche e visione: nessun codice, nessun dato salvato.
