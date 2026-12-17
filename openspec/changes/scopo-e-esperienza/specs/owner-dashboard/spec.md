@@ -103,7 +103,7 @@ Google Analytics MUST NOT caricarsi finché non c'è una scelta valida: nessuna 
 
 ### Requirement: Dove vale la scelta sulle statistiche
 
-La scelta SHALL valere per l'account quando la persona ha fatto l'accesso, e per il dispositivo quando non l'ha fatto. Ogni scelta SHALL essere salvata con la scelta stessa, la versione dell'avviso e la data. Una versione editoriale dell'avviso (correzione del testo, traduzione, nuova impaginazione) SHALL conservare la scelta già fatta, accettazione o rifiuto. Solo un cambiamento sostanziale di scopo, di destinatari o del trattamento SHALL chiedere di nuovo; finché la persona non risponde, Google Analytics resta spento.
+La scelta SHALL valere per l'account quando la persona ha fatto l'accesso, e per il dispositivo quando non l'ha fatto. Ogni scelta SHALL essere salvata con la scelta stessa, la versione dell'avviso e la data.
 
 #### Scenario: Altro dispositivo
 
@@ -114,6 +114,10 @@ La scelta SHALL valere per l'account quando la persona ha fatto l'accesso, e per
 
 - **WHEN** sul tablet di famiglia Anna, che aveva accettato, esce e Marco, che aveva rifiutato, entra con il suo account
 - **THEN** per Marco Google Analytics resta spento; dopo l'uscita di Marco vale di nuovo la scelta del dispositivo
+
+### Requirement: Quando l'avviso chiede di nuovo
+
+Una versione editoriale dell'avviso (correzione del testo, traduzione, nuova impaginazione) SHALL conservare la scelta già fatta, accettazione o rifiuto. Solo un cambiamento sostanziale di scopo, di destinatari o del trattamento SHALL chiedere di nuovo; finché la persona non risponde, Google Analytics resta spento.
 
 #### Scenario: Avviso con uno scopo nuovo
 
@@ -127,7 +131,7 @@ La scelta SHALL valere per l'account quando la persona ha fatto l'accesso, e per
 
 ### Requirement: La scelta si verifica prima di partire
 
-A ogni apertura dell'app e a ogni cambio di account Google Analytics SHALL restare spento finché l'app non ha verificato la scelta che vale in quel momento (quella dell'account, o quella del dispositivo senza accesso); una scelta vecchia conservata sul dispositivo non basta per farlo partire. Se la verifica non riesce o non esiste una scelta, Google Analytics SHALL restare spento e l'avviso SHALL comparire al massimo una volta per sessione. Un dispositivo già aperto quando la scelta viene ritirata altrove SHALL fermare la raccolta appena riceve il cambio; finché non lo riceve non SHALL far ripartire Google Analytics senza una nuova verifica, che avviene a ogni apertura.
+A ogni apertura dell'app e a ogni cambio di account Google Analytics SHALL restare spento finché l'app non ha verificato la scelta che vale in quel momento (dell'account, o del dispositivo senza accesso); una scelta vecchia conservata sul dispositivo non basta. Se la verifica non riesce o non esiste una scelta, Google Analytics SHALL restare spento e l'avviso SHALL comparire al massimo una volta per sessione.
 
 #### Scenario: La verifica non riesce
 
@@ -143,6 +147,10 @@ A ogni apertura dell'app e a ogni cambio di account Google Analytics SHALL resta
 
 - **WHEN** sul tablet di famiglia Anna, che aveva accettato, esce e Marco entra con il suo account
 - **THEN** Google Analytics resta spento dal momento del cambio finché l'app non ha letto la scelta di Marco, e non manda dati con la scelta di Anna
+
+### Requirement: Una revoca altrove ferma la raccolta
+
+Un dispositivo già aperto quando la scelta viene ritirata da un altro dispositivo SHALL fermare la raccolta appena riceve il cambio. Finché non lo riceve, non SHALL far ripartire Google Analytics senza la verifica che avviene a ogni apertura.
 
 #### Scenario: Revoca mentre un altro dispositivo è aperto
 
