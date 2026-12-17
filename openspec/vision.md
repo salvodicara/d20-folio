@@ -26,13 +26,15 @@ Le domande del tavolo che Folio deve risolvere senza aiuto, a ogni livello di es
 
 ## Principi dell'esperienza
 
+(proprietario, 2026-12-11 e 2026-12-17)
+
 **Mai perso, mai «dove lo trovo?».** Ogni cosa si trova nel contesto in cui serve: il valore che il DM chiede è sulla scheda o a pochi tocchi, l'attacco porta con sé i suoi modificatori, l'incantesimo i suoi slot. Una sola ricerca, raggiungibile da ogni schermata, trova tutto.
 
 **L'essenziale a colpo d'occhio, il resto a richiesta.** Sullo schermo poche cose, semplici, senza sovraccarico. Il resto si apre toccando, nel contesto: toccare un numero apre la sua spiegazione; toccare un incantesimo, un'arma, un oggetto, un mostro, un privilegio o una regola apre il dettaglio (prima in breve, poi il testo intero).
 
-**Ogni valore spiegato, con la regola ufficiale.** Ogni valore che l'app mostra o cambia (CA, bonus per colpire, CD, un cambio di PF, una risorsa spesa, una condizione, vantaggio, critici, effetti di un riposo) si apre a richiesta in una spiegazione con: le parti del calcolo, ciascuna con il suo nome; la regola ufficiale da cui viene, con fonte e sezione o pagina (per esempio «Regole base 2024 · Classe Armatura») e il suo testo breve leggibile sul posto; ogni correzione a mano o regola della casa, segnata come tale. Per farlo, ogni dato delle regole porta la sua fonte e un testo breve in italiano e in inglese, e la base di conoscenza delle regole deve essere perfetta. Il testo del pacchetto privato resta nel pacchetto; il testo pubblico cita quei libri solo per nome.
+**Ogni valore spiegato, con la regola ufficiale.** Ogni valore che l'app mostra o cambia (CA, bonus per colpire, CD, un cambio di PF, una risorsa spesa, una condizione, vantaggio, critici, effetti di un riposo) si apre a richiesta in una spiegazione con: le parti del calcolo, ciascuna con il suo nome; la regola ufficiale da cui viene, con fonte e sezione o pagina (per esempio «Regole base 2024 · Classe Armatura») e il suo testo breve leggibile sul posto; ogni correzione a mano o regola della casa, segnata come tale. L'essenziale si vede, il resto si apre a richiesta, ma nulla resta senza spiegazione. Per farlo, ogni dato delle regole porta la sua fonte e un testo breve in italiano e in inglese, e la base di conoscenza delle regole deve essere perfetta. Il testo del pacchetto privato resta nel pacchetto; il testo pubblico cita quei libri solo per nome.
 
-**Automazione massima, calcolo sempre in vista.** Folio chiede al giocatore solo ciò che non può sapere: cosa vuole fare, il risultato di un dado quando serve, un numero detto dal DM. Spese di slot e risorse, effetti con durata, condizioni e ripristini avvengono da soli, e ognuno si dice nel minor numero di parole chiare, per esempio «Concentrazione persa: 0 PF». Folio spiega la regola e il risultato, mai come funziona l'app (niente «tocca qui»).
+**Automazione massima, calcolo sempre in vista.** Folio chiede al giocatore solo ciò che non può sapere: cosa vuole fare, il risultato di un dado quando serve, un numero detto dal DM. Spese di slot e risorse, effetti con durata, condizioni e ripristini avvengono da soli; usare un privilegio che dura (come Ira) lo accende da solo. Ognuno si dice nel minor numero di parole chiare, per esempio «Concentrazione persa: 0 PF». Folio spiega la regola e il risultato, mai come funziona l'app (niente «tocca qui»).
 
 **Regole fedeli, il tavolo decide.** Folio segue le regole 2024 come sono scritte e lascia al tavolo l'ultima parola: ogni valore calcolato si corregge a mano, nulla è obbligatorio, ogni azione si annulla fino alla fine dello scontro o della sessione e dopo si corregge con «Correggi», e l'homebrew usa gli stessi meccanismi del contenuto ufficiale. Quando la regola limiterebbe una scelta, l'app avvisa e lascia fare («lancia comunque»), e lo scrive nel diario.
 
@@ -104,7 +106,7 @@ Folio ha la qualità di un prodotto pubblico, chiaro anche a chi non conosce D&D
 
 ## Costruzione pulita, pronta a crescere
 
-(proprietario, 2026-12-17) L'implementazione è la migliore possibile, semplice, con le pratiche migliori. Le decisioni e le iterazioni passate non vincolano: si tiene ciò che si può salvare, si semplifica, si riordina, si pulisce, senza mai perdere i personaggi salvati e senza riprendere la riscrittura archiviata. Il risultato è facile da estendere e da gestire. Aprire Folio ad altre persone deve voler dire solo cambiare il piano Firebase, non riscrivere l'app.
+(proprietario, 2026-12-17) L'implementazione è la migliore possibile, semplice, con le pratiche migliori. Le decisioni e le iterazioni passate non vincolano: si tiene ciò che si può salvare, si semplifica, si riordina, si pulisce, senza mai perdere i personaggi salvati e senza riprendere la riscrittura archiviata. Il risultato è facile da estendere e da gestire. Aprire Folio ad altre persone deve richiedere, come passo tecnico, solo il cambio del piano Firebase, non una riscrittura; restano le condizioni di licenza della sezione seguente (consegna protetta del pacchetto privato prima di qualsiasi apertura).
 
 ## Guadagnare un giorno, entro i limiti di licenza
 
