@@ -4,7 +4,7 @@ Questa modifica raccoglie le tue risposte dell'11 dicembre sulla scheda in sessi
 Dadi nell'app o veri, monete del turno spese dagli incantesimi, riposi 2024, critici automatici, «Stabilizzato» e diario per sessione.
 Corregge anche tutti i difetti segnati con «Nota» nelle specifiche di oggi.
 
-**Stato: approvata dal proprietario il 2026-12-11** (sono le sue risposte alle domande sulla scheda).
+**Stato:** le scelte D1–D9 sono risposte del proprietario (2026-12-11). Le correzioni dei difetti ⚠ (per esempio «Reimposta» su un personaggio morto chiede conferma) le ha decise il coordinatore applicando la regola guida.
 
 ## Why
 
