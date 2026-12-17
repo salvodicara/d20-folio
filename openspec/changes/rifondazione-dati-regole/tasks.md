@@ -18,13 +18,15 @@ Ogni compito nomina il test che lo prova. Ogni gruppo si chiude con test verdi, 
 - [ ] 3.1 Schema Zod dei 18 mattoni con `source {book, section, page, rules, license}` e `ruleText {it, en}` obbligatori, esportato come JSON Schema. Test: un record senza fonte o senza testo è rifiutato con un errore che nomina il record.
 - [ ] 3.2 Lista chiusa delle chiavi di `change.key`, ricavata dai dati di oggi e scritta come artefatto controllato. Test: una chiave fuori lista fa fallire la validazione.
 - [ ] 3.3 Parser della grammatica delle formule (design, punto 4). Test: ogni formula del corpus si analizza; una formula fuori grammatica è rifiutata.
-- [ ] 3.4 Codemod generato da letterali TypeScript a YAML, un file per elemento; build in JSON con hash registrato. Test: il JSON generato è identico ai dati di oggi, campo per campo.
+- [ ] 3.4 Codemod generato da letterali TypeScript a YAML, un file per elemento, nell'albero per tipo del design (punto 1b); build in JSON con hash registrato. Test: il JSON generato è identico ai dati di oggi, campo per campo.
 - [ ] 3.5 Caricatore che valida a runtime anche il pacchetto privato (oggi viene solo convertito di tipo). Test: un pacchetto con un record malformato è rifiutato con un errore leggibile.
 - [ ] 3.6 Mappa degli ID registrata e guardia: nessun ID esistente cambia; un ID nuovo prende `-legacy` solo in caso di nome uguale. Test: rinominare un ID fa fallire la guardia.
 - [ ] 3.7 Regole di calcolo come record con fonte e testo: formula della CA, Difesa senza armatura, competenza, CD degli incantesimi, tiri contro la morte, riposi. Test: ognuna ha fonte e testo in italiano e inglese.
 - [ ] 3.8 `derive` puro a fasi e memorizzato; ogni valore derivato ha le sue parti e ogni parte punta a un record con fonte. Test: la CA di un personaggio di prova si spiega come «cotta di maglia 16 + scudo 2», con «Regole base 2024 · Classe Armatura»; una guardia fallisce se un valore derivato non ha fonte.
 - [ ] 3.9 Condizioni ed equipaggiamento (armature e armi) migrati sullo scheletro, dalla scheda vera all'interfaccia di oggi. Test: esempi d'oro scritti dal testo SRD per ogni condizione e per la CA con ogni armatura; `derived-digest` senza differenze impreviste.
 - [ ] 3.10 Ponte verso i vecchi lettori, con limite di righe. Test: le schede di oggi si aprono identiche leggendo i dati nuovi attraverso il ponte.
+- [ ] 3.11 Integrità dei collegamenti: ogni ID citato da un record (classe di una sottoclasse, incantesimo dato da un privilegio, condizione di un mostro, chiave di traduzione) esiste. Test: un collegamento rotto messo apposta fa fallire il test.
+- [ ] 3.12 Guardie dei dati: nessun dato delle regole nel codice TypeScript fuori dallo schema; nessun fatto duplicato dove un controllo lo può vedere (stessa tabella in due record, etichette tradotte dentro i dati). Test: ogni guardia fallisce su un esempio violato apposta.
 
 ## 4. Classi e avanzamento
 

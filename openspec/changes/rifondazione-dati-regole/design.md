@@ -27,6 +27,83 @@ Termine usato qui: **R1** è la decisione del proprietario del 2026-12-17 sui co
 
 Documenti in stile Foundry dnd5e (codice MIT, dati SRD 5.2 CC-BY-4.0): `type`, `source`, `activities`, `advancement`, `effects[].changes {key, type, value, phase}`, `uses`/`consumption`, `duration`. Un file YAML per elemento, come le fonti di Foundry e pf2e. Lo schema si scrive una volta in Zod (sostituisce `grant-schema.ts`, riprende le idee di `exact-schema.ts`), si esporta come JSON Schema per gli editor e valida a runtime il pacchetto privato e l'homebrew. Il YAML si compila in JSON al build, con un hash registrato nel repository. Non importiamo codice Foundry. Il motore resta in TypeScript (`research/survey.md` §6).
 
+### 1b. Disposizione dei dati: i dati sono il centro
+
+I dati delle regole vivono in **file di dati, mai nel codice**: un file YAML per elemento, in un albero di cartelle per tipo, come le fonti di Foundry e pf2e. Il motore e l'app sono lettori sottili di questi dati. Ogni fatto ha **una sola fonte**: gli elementi si **collegano per ID stabili**, non si copiano. Le traduzioni restano cataloghi per lingua con chiave lo stesso ID.
+
+```
+rules-data/                     (pubblico, solo SRD 5.2.1)
+  rules/        armor-class.yaml, proficiency-bonus.yaml, death-saves.yaml, …   (regole di calcolo)
+  conditions/   prone.yaml, unconscious.yaml, …
+  classes/      wizard.yaml
+  subclasses/   wizard-evoker.yaml
+  features/     wizard-arcane-recovery.yaml, …
+  species/  backgrounds/  feats/
+  spells/       fireball.yaml, …
+  items/        weapons/longsword.yaml  armor/  gear/  magic-items/
+  monsters/     goblin-warrior.yaml, …
+  i18n/         it/<tipo>.yaml, en/<tipo>.yaml   (nomi e testi, chiave = ID)
+content-pack/rules-data/        (privato, stesso albero, stesso schema)
+```
+
+Un record d'esempio per tipo (ID e campi illustrativi; i nomi esatti li fissa il compito 3.1). Ogni record ha anche `source` e `ruleText`, mostrati per intero solo nel primo:
+
+```yaml
+# rules/armor-class.yaml: regola di calcolo
+id: armor-class
+type: rule
+formula: "10 + @abilities.dex.mod"
+source: { book: SRD 5.2.1, section: "Regole · Classe Armatura", page: null, rules: "2024", license: CC-BY-4.0 }
+ruleText: armor-class            # chiave nei cataloghi i18n/it e i18n/en
+
+# conditions/prone.yaml
+id: prone
+type: condition
+effects: [{ changes: [{ key: movement.crawl, type: override, value: true }] }]
+
+# classes/wizard.yaml
+id: wizard
+type: class
+hitDie: d6
+advancement: [{ type: ItemGrant, level: 2, items: [wizard-arcane-recovery] }]
+
+# subclasses/wizard-evoker.yaml
+id: wizard-evoker
+type: subclass
+class: wizard                    # collegamento, non copia
+
+# features/wizard-arcane-recovery.yaml
+id: wizard-arcane-recovery
+type: feature
+uses: { max: 1, recovery: long-rest }
+activities: [{ type: utility, restore: { resource: spell-slots, budget: "ceil(@classes.wizard.levels / 2)", maxLevel: 5 } }]
+
+# species/dwarf.yaml, backgrounds/acolyte.yaml, feats/alert.yaml
+id: alert
+type: feat
+effects: [{ changes: [{ key: initiative.bonus, type: add, value: "@prof" }] }]
+
+# spells/fireball.yaml
+id: fireball
+type: spell
+level: 3
+activities: [{ type: save, ability: dex, damage: { formula: "8d6", type: fire, scaling: "1d6" }, onSave: half }]
+
+# items/weapons/longsword.yaml
+id: longsword
+type: weapon
+damage: { formula: "1d8", type: slashing, versatile: "1d10" }
+mastery: sap                     # collegamento a rules/weapon-mastery-sap.yaml
+
+# monsters/goblin-warrior.yaml
+id: goblin-warrior
+type: monster
+activities: [{ type: attack, damage: { formula: "1d6 + 2", type: slashing } }]
+statuses: [prone]                # collegamento a conditions/prone.yaml
+```
+
+Un test di integrità controlla ogni collegamento (`class`, `items`, `mastery`, `statuses`, le chiavi `ruleText`): nessun ID può puntare al vuoto.
+
 ### 2. Fonte e testo della regola, ovunque
 
 Ogni elemento porta `source {book, section, page, rules: "2014"|"2024", license}` e `ruleText {it, en}`, un testo breve della regola. Lo stesso vale per **ogni regola di calcolo del motore**: formula della CA, Difesa senza armatura, bonus di competenza, CD degli incantesimi, tiri contro la morte, riposi, condizioni. Queste regole di calcolo sono anch'esse record di dati (tipo `rule`), non costanti nel codice, così ogni parte di un valore derivato punta a un record con fonte. Il testo delle regole del pacchetto privato resta nel pacchetto; i dati pubblici citano un libro privato solo per nome.
@@ -107,7 +184,7 @@ Fasi di `derive`: base → avanzamento → effetti per fase → valori derivati 
 
 ### 7. Definizione di «motore semplificato»
 
-Il motore è semplificato quando: tutto il codice della tabella 6 è cancellato; restano 0 tipi Grant; 0 rami per ID di entità in `src/lib` (guardia); nessun file del motore sopra 600 righe; il motore sta sotto 10.000 righe, schema e dati esclusi; il bundle di folio-core senza il catalogo inglese sta sotto 150 KB gzip; il corpus di 304 casi è verde; `derived-digest` mostra solo le differenze elencate; un incantesimo SRD nuovo non richiede codice, provato da un test che ne aggiunge uno; ogni valore derivato ha una fonte (guardia).
+Il motore è semplificato quando: 0 dati delle regole nel codice TypeScript (guardia); 0 fatti duplicati (guardia dove si può); 0 collegamenti rotti (test di integrità); tutto il codice della tabella 6 è cancellato; restano 0 tipi Grant; 0 rami per ID di entità in `src/lib` (guardia); nessun file del motore sopra 600 righe; il motore sta sotto 10.000 righe, schema e dati esclusi; il bundle di folio-core senza il catalogo inglese sta sotto 150 KB gzip; il corpus di 304 casi è verde; `derived-digest` mostra solo le differenze elencate; un incantesimo SRD nuovo non richiede codice, provato da un test che ne aggiunge uno; ogni valore derivato ha una fonte (guardia).
 
 ### 8. Edizione e ID
 

@@ -32,6 +32,15 @@ Ogni elemento delle regole (incantesimo, privilegio, talento, specie, background
 - **WHEN** il giocatore apre la fonte della CA senza armatura
 - **THEN** legge «Regole base 2024 · Classe Armatura» e il testo breve: 10 più il modificatore di Destrezza
 
+### Requirement: Elementi collegati, mai copiati
+
+Ogni fatto delle regole SHALL avere una sola fonte: un elemento che dipende da un altro (una sottoclasse dalla sua classe, un privilegio dall'incantesimo che dà, un mostro dalle condizioni che infligge) SHALL collegarlo, e il collegamento SHALL portare sempre a un elemento esistente.
+
+#### Scenario: Privilegio che dà un incantesimo
+
+- **WHEN** il giocatore apre l'incantesimo dato da un privilegio
+- **THEN** vede lo stesso incantesimo, con gli stessi numeri e la stessa fonte, che trova nell'elenco degli incantesimi
+
 ### Requirement: Nessuna regola solo testo
 
 Ogni incantesimo, privilegio, talento, specie, background, oggetto e mostro, SRD e del pacchetto privato, SHALL avere effetti che l'app applica da sola, oppure SHALL essere marcato come deciso dal DM, così il giocatore sa che lì l'app non calcola.

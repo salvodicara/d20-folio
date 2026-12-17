@@ -32,6 +32,10 @@ Folio accompagna il gioco al tavolo vero e accanto a qualsiasi tavolo virtuale, 
 
 Non tutto è sullo schermo insieme: l'essenziale si vede, il resto si apre a richiesta, ma nulla resta senza spiegazione. Come le app ufficiali e i videogiochi che ti dicono il perché. Toccare un numero o il suo nome apre la sua spiegazione. Per farlo, ogni dato delle regole e ogni regola di calcolo porta la sua fonte e un testo breve in italiano e in inglese. La base di conoscenza delle regole deve essere perfetta. Il testo delle regole del pacchetto privato resta nel pacchetto; il testo pubblico cita quei libri solo per nome.
 
+## I dati sono il centro del prodotto
+
+(proprietario, 2026-12-17) Le regole vivono in **file di dati, mai nel codice**: un file per elemento, ordinati in cartelle per tipo, come fanno le app migliori. Ogni fatto ha una sola fonte. Gli elementi si collegano per identificatori stabili invece di copiarsi: una sottoclasse punta alla sua classe, un privilegio all'incantesimo che dà, un mostro alle condizioni che infligge. Un controllo automatico verifica che nessun collegamento porti al vuoto. Le traduzioni usano gli stessi identificatori. Il motore e l'app sono lettori sottili di questi dati.
+
 ## Telefono e computer, entrambi completi
 
 Ogni schermata è completa e curata sia su telefono sia su computer, con composizioni pensate per ciascuno. Durante il gioco il telefono è il caso principale, perché il computer spesso tiene chat e mappa; creazione, preparazione e lettura calma favoriscono il computer.
