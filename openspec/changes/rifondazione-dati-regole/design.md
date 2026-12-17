@@ -13,6 +13,8 @@ Fonti: `research/audit.md` (stato dei nostri dati), `research/survey.md` (modell
 7. **Motore**: una funzione pura `derive(personaggio, catalogo) → scheda` a fasi fisse (base → avanzamento → effetti per fase → valori derivati → attività), memorizzata per versione del personaggio; indice per ID; pacchetto privato caricato a richiesta; catalogo inglese fuori dal bundle del motore.
 8. **Migrazione a tipi, mai un motore parallelo**: un tipo di elemento alla volta (incantesimi, poi privilegi, talenti, oggetti, mostri), ognuno protetto da: il corpus di 304 casi, i fixture d'oro, e il confronto `derived-digest` sulle schede vere con una lista esplicita di differenze attese (gli errori corretti). Il vecchio lettore di quel tipo si cancella nello stesso passo. La riscrittura `v2` archiviata è il precedente da non ripetere.
 
+9. **Standard dell'industria, oltre Foundry**: i dati diventano file di dati (YAML, un file per elemento, come le fonti di Foundry e pf2e) invece di oggetti TypeScript; lo schema si scrive una volta (Zod) e si esporta come JSON Schema, così editor e strumenti esterni validano e completano i file; ogni elemento ha un test d'oro generato dal confronto SRD; gli ID sono stabili e leggibili; le traduzioni restano cataloghi separati per lingua.
+
 ## Rischi
 
 - Il 97% è contato per tipi di regola, a mano; si riverifica per elementi dopo il primo tipo migrato.

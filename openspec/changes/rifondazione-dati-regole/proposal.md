@@ -29,4 +29,4 @@ La nuova interfaccia e lo stile; le regole nuove della scheda (proposta `session
 
 ## Stato
 
-Da approvare dal proprietario (è un lavoro grande e cambia alcuni numeri visibili).
+Approvata dal proprietario il 2026-12-17: «copia da formati già esistenti… e fai anche di meglio»; obiettivo facile da mantenere, debuggare ed espandere, secondo gli standard dell'industria.

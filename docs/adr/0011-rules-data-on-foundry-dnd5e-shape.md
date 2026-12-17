@@ -1,7 +1,7 @@
 # ADR-0011: Rules data on the Foundry dnd5e document shape
 
 **Date**: 2026-12-17
-**Status**: proposed (OpenSpec change `rifondazione-dati-regole`)
+**Status**: accepted 2026-12-17 (OpenSpec change `rifondazione-dati-regole`)
 **Deciders**: owner (direction: "data first, a small generic engine"), coordinator (model choice)
 
 ## Context

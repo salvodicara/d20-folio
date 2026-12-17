@@ -9,7 +9,7 @@ Ogni compito si chiude con test verdi, `derived-digest` sulle schede vere senza 
 
 ## 2. Schema e vocabolario
 
-- [ ] 2.1 ADR-0011 accettato; schema TypeScript dei 18 mattoni con validazione a runtime su tutto il corpus (SRD + pacchetto).
+- [ ] 2.1 ADR-0011 accettato; dati in file YAML per elemento, schema Zod esportato come JSON Schema; schema TypeScript dei 18 mattoni con validazione a runtime su tutto il corpus (SRD + pacchetto).
 - [ ] 2.2 Campi `source` (libro, pagina, edizione, licenza) e `reprintedAs` su ogni elemento; etichetta «Legacy» nell'interfaccia attuale.
 
 ## 3. Migrazione per tipi
