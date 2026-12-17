@@ -56,9 +56,12 @@ commitId`; a head update needs `next + 1` and `getAfter(entry lastCommit).n == o
   state is always its character sheet.
 - **Snapshots are a device cache** in IndexedDB, keyed by subject, `n`, engine version and an input hash; invalidated
   by an undo at or below `n`; never stored in Firestore, never authority.
-- **Removal from a campaign** is one fixed-size DM transaction on the campaign document (and one entry per open
-  encounter where the player has characters). Revocation is immediate because every rule reads membership there; the
-  owner's devices clear the stale `campaignId` and `encounterId` on each character's next send.
+- **Removal from a campaign** is one DM transaction that writes only the campaign document, whatever the number of
+  characters or open encounters. Revocation is immediate because every rule reads membership there, and encounter
+  rules already reject entries that touch an owner who is no longer a member. Encounter views hide such participants
+  at once; each open encounter drops them lazily, with a "participants removed" entry in the DM's next write to it or
+  when the DM opens it. The owner's devices clear the stale `campaignId` and `encounterId` on each character's next
+  send.
 - **Rules budget.** Rules allow 20 document accesses per transaction and 10 per single-document request, with no
   guaranteed cache, and do not say whether a transaction's reads share the 20. Counted without cache and with the reads, the client transaction covers up to 2 characters plus the encounter, undo included. A commit over 20 accesses (for example an area action on 3 to 8 characters; 8 is the functional maximum) goes to one
   callable function that runs the same transaction with the Admin SDK and its own authorization checks, read live
