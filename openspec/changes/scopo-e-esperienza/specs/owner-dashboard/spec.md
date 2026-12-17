@@ -7,40 +7,132 @@ Il pannello del proprietario SHALL mostrare le statistiche d'uso come poche cifr
 #### Scenario: Riassunto della settimana
 
 - **WHEN** il proprietario apre il pannello
-- **THEN** in cima legge una frase come «Questa settimana hanno giocato 9 persone in 2 campagne (una settimana fa: 7)», e sotto le cifre con la loro etichetta
+- **THEN** in cima legge una frase come «Questa settimana: 9 persone attive, 2 sessioni giocate (la settimana scorsa: 7 persone, 2 sessioni)», e sotto le cifre con la loro etichetta
 
-#### Scenario: Nessun dato nel periodo
+### Requirement: Periodi delle statistiche
 
-- **WHEN** nel periodo scelto nessuno ha usato l'app
-- **THEN** il pannello dice «Nessuna attività in questo periodo» invece di mostrare grafici vuoti o zeri senza spiegazione
+Ogni cifra SHALL riferirsi a un periodo: la settimana da lunedì a domenica o il mese di calendario, nel fuso orario Europe/Rome.
 
-### Requirement: Solo conteggi aggregati
+#### Scenario: Sessione a cavallo della mezzanotte di domenica
 
-Le statistiche SHALL essere solo conteggi aggregati (per esempio persone attive, personaggi creati, sessioni giocate, errori). Le statistiche MUST NOT mostrare chi ha fatto cosa né il contenuto dei personaggi. La gestione degli account del pannello di oggi resta com'è e non fa parte delle statistiche.
+- **WHEN** una sessione ha righe dalle 21 di domenica all'1 di lunedì, ora italiana
+- **THEN** conta come sessione giocata sia nella settimana che finisce sia in quella che comincia
+
+### Requirement: Persone attive
+
+Le persone attive di un periodo SHALL essere gli account distinti che nel periodo hanno salvato almeno un cambio a un personaggio, a una campagna o al diario. Aprire l'app senza cambiare nulla MUST NOT contare.
+
+#### Scenario: Un account che apre e basta
+
+- **WHEN** nella settimana un giocatore apre la sua scheda senza cambiare nulla e un altro toglie 3 PF al suo personaggio
+- **THEN** le persone attive della settimana sono 1
+
+### Requirement: Sessioni giocate
+
+Le sessioni giocate di un periodo SHALL essere le sessioni del diario (`session-log`, «Diario per sessione») con almeno una riga nel periodo; ogni sessione conta una volta per periodo.
+
+#### Scenario: Due giocatori nella stessa sessione
+
+- **WHEN** nella stessa sessione di campagna sei giocatori scrivono righe nel diario
+- **THEN** le sessioni giocate aumentano di 1, non di 6
+
+### Requirement: Personaggi creati
+
+I personaggi creati di un periodo SHALL essere i personaggi salvati per la prima volta nel periodo, anche se eliminati dopo.
+
+#### Scenario: Personaggio creato ed eliminato
+
+- **WHEN** un giocatore crea un personaggio lunedì e lo elimina mercoledì
+- **THEN** i personaggi creati della settimana lo contano
+
+### Requirement: Nessuna attività o dati non disponibili
+
+Il pannello SHALL distinguere un periodo senza attività da un periodo in cui i dati non si possono leggere. Senza attività mostra «Nessuna attività in questo periodo»; senza dati mostra «Dati non disponibili» e il motivo in parole semplici, mai uno zero.
+
+#### Scenario: Nessuna attività
+
+- **WHEN** nel periodo scelto nessuno ha salvato cambi
+- **THEN** il pannello dice «Nessuna attività in questo periodo» invece di grafici vuoti o zeri senza spiegazione
+
+#### Scenario: Dati non leggibili
+
+- **WHEN** il pannello non riesce a leggere i conteggi del periodo
+- **THEN** dice «Dati non disponibili» con il motivo, e non mostra «0 persone attive»
+
+### Requirement: Solo conteggi aggregati, mai una persona
+
+Le statistiche SHALL essere solo conteggi aggregati (per esempio persone attive, personaggi creati, sessioni giocate, errori). Con due gruppi piccoli un aggregato non è anonimo: per questo le statistiche MUST NOT mostrare chi ha fatto cosa né il contenuto dei personaggi, e nessuna cifra sotto 3 persone SHALL essere divisa ulteriormente. La gestione degli account del pannello di oggi resta com'è e non fa parte delle statistiche.
 
 #### Scenario: Una cifra non porta a una persona
 
-- **WHEN** il proprietario tocca la cifra «12 personaggi creati questo mese»
+- **WHEN** il proprietario apre il dettaglio di «12 personaggi creati questo mese»
 - **THEN** vede come si divide nel tempo, ma non i nomi delle persone né dei personaggi
 
-### Requirement: Google Analytics solo con consenso
+#### Scenario: Meno di 3 persone
 
-L'app SHALL usare Google Analytics 4 (gratuito, tramite Firebase) solo dopo il consenso della persona, chiesto con un banner discreto in basso che non copre la scheda; senza consenso MUST NOT caricarlo. Per chi ha un account la scelta SHALL restare salvata nell'account e il banner MUST NOT ricomparire su altri dispositivi. Le cifre principali del pannello SHALL venire dai conteggi dell'app, esatti anche quando un blocco pubblicità ferma Google Analytics.
+- **WHEN** in un giorno le persone attive sono 2 e il proprietario apre il dettaglio di quel giorno
+- **THEN** il pannello mostra «meno di 3» senza dividere il numero per campagna o per ora
+
+### Requirement: Avviso prima della scelta sulle statistiche
+
+Prima di caricare Google Analytics 4 l'app SHALL mostrare un avviso breve e discreto in basso, che non copre la scheda, con lo scopo (capire come si usa l'app per migliorarla), il destinatario (Google), per quanto tempo si tengono i dati e un collegamento alla pagina sulla privacy. «Accetta» e «No grazie» SHALL avere lo stesso peso. L'interruttore nelle impostazioni si chiama «Statistiche d'uso facoltative».
 
 #### Scenario: Primo accesso
 
-- **WHEN** un giocatore apre l'app per la prima volta
-- **THEN** vede in basso «Statistiche anonime per migliorare l'app? Accetta / No grazie», può usare la scheda senza rispondere, e Google Analytics parte solo se tocca «Accetta»
+- **WHEN** una persona apre l'app per la prima volta
+- **THEN** vede in basso «Statistiche d'uso facoltative», con scopo, destinatario, conservazione e il collegamento alla privacy, e i pulsanti «Accetta» e «No grazie»; può usare la scheda senza rispondere, e Google Analytics parte solo se sceglie «Accetta»
+
+### Requirement: Google Analytics spento senza consenso
+
+Google Analytics MUST NOT caricarsi finché non c'è una scelta valida: nessuna risposta vale come no. Google Analytics MUST NOT usare funzioni pubblicitarie. Spegnere le statistiche SHALL fermare subito la raccolta successiva su quel dispositivo.
+
+#### Scenario: Rifiuto
+
+- **WHEN** la persona sceglie «No grazie»
+- **THEN** Google Analytics non si carica e l'avviso non si ripresenta finché non cambia versione
+
+#### Scenario: Nessuna risposta
+
+- **WHEN** la persona usa l'app per un'ora senza rispondere all'avviso
+- **THEN** Google Analytics resta spento per tutto quel tempo
+
+#### Scenario: Revoca
+
+- **WHEN** il giocatore che aveva accettato spegne «Statistiche d'uso facoltative» nelle impostazioni
+- **THEN** da quel momento il dispositivo non manda più dati a Google Analytics
+
+### Requirement: Dove vale la scelta sulle statistiche
+
+La scelta SHALL valere per l'account quando la persona ha fatto l'accesso, e per il dispositivo quando non l'ha fatto. Ogni scelta SHALL essere salvata con la scelta stessa, la versione dell'avviso e la data. Un avviso con una versione nuova o uno scopo nuovo SHALL chiedere di nuovo; finché la persona non risponde, Google Analytics resta spento. Un cambio fatto da un dispositivo SHALL valere sugli altri appena ricevono la scelta aggiornata, al più tardi alla loro prossima apertura.
 
 #### Scenario: Altro dispositivo
 
-- **WHEN** lo stesso giocatore, che aveva già risposto, entra con il suo account dal tablet
-- **THEN** il banner non compare e vale la scelta salvata
+- **WHEN** un giocatore che ha già risposto entra con il suo account dal tablet
+- **THEN** l'avviso non compare e vale la scelta salvata nell'account
 
-#### Scenario: Cambiare idea
+#### Scenario: Cambio di account su un dispositivo condiviso
 
-- **WHEN** il giocatore apre le impostazioni
-- **THEN** trova «Statistiche anonime» e può accenderle o spegnerle con un tocco
+- **WHEN** sul tablet di famiglia Anna, che aveva accettato, esce e Marco, che aveva rifiutato, entra con il suo account
+- **THEN** per Marco Google Analytics resta spento; dopo l'uscita di Marco vale di nuovo la scelta del dispositivo
+
+#### Scenario: Revoca da un altro dispositivo
+
+- **WHEN** il giocatore spegne le statistiche dal telefono mentre il computer è chiuso
+- **THEN** il computer, appena riceve la scelta aggiornata e al più tardi alla prossima apertura, non manda più dati a Google Analytics
+
+#### Scenario: Avviso aggiornato
+
+- **WHEN** l'avviso cambia versione perché le statistiche hanno uno scopo nuovo
+- **THEN** chi aveva accettato la versione precedente rivede l'avviso, e Google Analytics resta spento finché non risponde
+
+### Requirement: Le cifre del pannello vengono dall'app
+
+Le cifre principali del pannello SHALL venire dai conteggi dell'app, non da Google Analytics, così restano esatte anche quando una persona rifiuta le statistiche o un blocco pubblicità ferma Google Analytics.
+
+#### Scenario: Blocco pubblicità
+
+- **WHEN** un giocatore attivo ha rifiutato le statistiche o usa un blocco pubblicità
+- **THEN** il pannello lo conta comunque tra le persone attive
 
 ### Requirement: A prova di errore e solo per il proprietario
 
