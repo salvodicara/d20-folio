@@ -15,7 +15,7 @@ Questa modifica contiene solo specifiche. Ogni compito qui scrive la modifica Op
 - [ ] 1.5 Modifica `inventory-and-equipment`. Domande: quantità e munizioni; sintonia (limite e avviso); peso e ingombro; monete.
 - [ ] 1.6 Modifica `companions-and-forms`. Domande: cosa tiene il personaggio in una forma (PF, caratteristiche, privilegi); più creature evocate insieme; chi le controlla in campagna.
 - [ ] 1.7 Modifica `catalogue-browser`. Domande: filtri principali; cosa si apre in breve e cosa per intero.
-- [ ] 1.8 Modifiche `localization`, `accounts-and-sync`, `data-safety`, `content-licensing`. Prima: le regole già decise qui (cambi che si sommano, fuori linea, conflitti, versione vecchia, accesso tolto). Domande: cosa resta leggibile senza connessione; per quanto.
+- [ ] 1.8 Modifiche `localization`, `accounts-and-sync`, `data-safety`, `content-licensing`. La parte di `accounts-and-sync` sull'ordine dei cambi e i cambi fuori linea va approvata prima di rifo 4.6, che ne usa gli scenari. Prima: le regole già decise qui (cambi che si sommano, fuori linea, conflitti, versione vecchia, accesso tolto). Domande: cosa resta leggibile senza connessione; per quanto.
 
 ## 2. Tavolo
 

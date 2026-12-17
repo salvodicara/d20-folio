@@ -66,7 +66,7 @@ second is all 25 spell fields used by 2 spells or fewer.
 - **Rare spell fields:** 8 native, 11 gen, 3 pred, 3 ENGINE: `consumableItem`, `counter` (an observer hook) and
   `suppressesMagic`.
 - **All 161 kinds:** the other 114 kinds already compile to passive rules, which are native changes plus
-  conditions. That gives about 157 of 161 kinds, or 97%, as data.
+  conditions. That gives about 157 of 161 kinds, or 97%, as data. This is an unvalidated classification estimate until the executed cases report (design, task 5.4) publishes the denominator, the mapping and each outcome.
 - **Limits:** this counts kinds, not catalogue entries. It is a hand mapping, not executed code. It does not cover
   the roughly 90 SRD spells and 54 SRD features that have no mechanics today.
 
