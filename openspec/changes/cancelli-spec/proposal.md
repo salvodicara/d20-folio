@@ -1,7 +1,7 @@
 ## In breve (per il proprietario)
 
 Due controlli automatici che oggi mancano tengono allineati specifiche, test e codice, e si accendono prima di scrivere codice nuovo.
-Il primo blocca una specifica il cui scenario ha perso il suo test; il secondo blocca un commit di codice che non nomina la sua modifica OpenSpec.
+Il primo blocca una specifica il cui scenario ha perso il suo test; il secondo blocca un commit di codice che non nomina il compito OpenSpec che implementa.
 Per te e per i giocatori non cambia nulla nell'app.
 
 **Stato:** approvata dal coordinatore (non cambia ciò che il giocatore vede, i costi o la privacy). Si costruisce per prima: è il compito 0.1 di `rifondazione-dati-regole` e lo 0.2 di `sessione-prossima-campagna`, prima di qualsiasi codice di quelle modifiche.
@@ -13,7 +13,7 @@ La regola di lavoro del proprietario (2026-12-11) chiede che specifiche, test e 
 ## What Changes
 
 - **Scenario con il suo test**: ogni scenario ha un identificatore qualificato `capacità/scenario`, unico nella sua capacità. Una mappa rivista collega ogni identificatore ai test che lo provano. La CI fallisce se uno scenario di `openspec/specs/` resta senza test, se lo resta lo scenario di una modifica attiva il cui compito è segnato fatto, se un test cita uno scenario che non esiste o se la mappa non è stata rivista. Il nome prova l'associazione, non il comportamento: per questo la mappa si rivede quando cambia.
-- **Commit con la sua modifica**: un commit che tocca codice eseguibile nomina la modifica OpenSpec che implementa, attiva, approvata e con compiti aperti; il controllo prima del commit e la CI lo rifiutano altrimenti. Un lavoro archiviato si corregge con una piccola modifica nuova. Codice eseguibile è ogni radice che gira (elenco nel compito 2.1).
+- **Commit con il suo compito**: un commit che tocca codice eseguibile (radici nel compito 2.1) porta la riga `Change: <modifica>#<compito>`; il controllo prima del commit e la CI verificano che la modifica sia attiva e approvata e che il compito esista e sia aperto. La revisione ne giudica la pertinenza. Il commit che chiude o archivia usa `#archive`, solo con tutti i compiti fatti.
 
 Esempio: un agente cancella il test di `death-saves` «Venti naturale»; la CI dice quale scenario ha perso il test e si ferma.
 
@@ -31,4 +31,4 @@ Nessuna: la modifica riguarda gli strumenti di lavoro, non il comportamento dell
 
 ## Impact
 
-La CI (`.github/workflows/ci.yml`), il controllo del messaggio di commit (`.githooks/commit-msg`), il modo di nominare i test e una mappa scenario-test registrata nel repository.
+La CI (`.github/workflows/ci.yml`), il controllo del messaggio di commit (`.githooks/commit-msg`), il modello delle pull request, il modo di nominare i test e una mappa scenario-test registrata nel repository.
