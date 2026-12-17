@@ -40,7 +40,7 @@ Prima: rifo 4 (fetta verticale e recinto delle versioni, 4.5), la modifica di `o
 
 - [ ] 4.1 Cambio di PF con Invio e PF sempre visibili (difetto: Invio non faceva nulla). Test: `hit-points` «Invio applica il danno», «Personaggio ferito», «Danni assorbiti in parte dai temporanei».
 - [ ] 4.2 PF temporanei a scelta. Test: `hit-points` «Nuovi PF temporanei più bassi», «Sostituire con un valore più basso».
-- [ ] 4.3 Reazioni solo se usabili, Scudo prima del danno e mai contro un 20 naturale (difetto: proposte a ogni danno). Test: `hit-points` «Scudo prima del danno», «Scudo contro un 20 naturale», «Schivata prodigiosa», «Danno da tiro salvezza», «Reazione già spesa».
+- [ ] 4.3 Reazioni solo se usabili, Scudo prima del danno e mai contro un 20 naturale (difetto: proposte a ogni danno). Test: `hit-points` «Scudo prima del danno», «Scudo contro un 20 naturale», «Schivata prodigiosa», «Danno da tiro salvezza», «Reazione già spesa», «Reazione tornata nello stesso round».
 - [ ] 4.4 Riduzione del massimo con le eccezioni dell'effetto. Test: `hit-points` «Massimo ridotto», «Riduzione che resta dopo il riposo».
 - [ ] 4.5 Annullare un cambio di PF come se non fosse avvenuto. Test: `hit-points` «Annullare un colpo che manda a 0», «Annullare dopo aver ricaricato», «Annullare una cura fermata dal massimo».
 - [ ] 4.6 Caduta a 0 PF e danni a 0 PF: i successi restano, danno enorme, critico entro 1,5 m (difetto: il danno azzerava i successi). Test: `death-saves` «Colpo che manda a 0», «Colpo critico a terra», «I successi restano», «Danno enorme a 0 PF», «Colpo da stabile».
@@ -60,8 +60,8 @@ Prima: rifo 6 (condizioni migrate). Approva: il coordinatore.
 Prima: rifo 7 (classi e risorse). Approva: il coordinatore.
 
 - [ ] 6.1 Riposo breve un dado alla volta. Test: `rests` «Due Dadi Vita», «Minimo di 1 PF per dado», «Dadi Vita di taglie diverse».
-- [ ] 6.2 Riposo lungo e ricarica secondo la descrizione (difetto: il riposo lungo contava sempre come alba). Test: `rests` «Dopo una giornata dura», «Condizione senza fine nota», «Concentrazione e sonno», «Riposo in trance», «Recupero arcano nel riposo», «Ira nel riposo breve»; `class-resources` «Arriva l'alba», «Alba sconosciuta».
-- [ ] 6.3 Inizio, interruzione e annullamento del riposo. Test: `rests` «Riposo da stabile», «Riposo lungo troppo presto», «Riposo breve interrotto», «Riposo lungo interrotto dopo tre ore», «Riposo lungo ripreso», «Riposo annullato».
+- [ ] 6.2 Riposo lungo e ricarica secondo la descrizione (difetto: il riposo lungo contava sempre come alba). Test: `rests` «Dopo una giornata dura», «Condizione senza fine nota», «Sonno insufficiente», «Attività leggera troppo lunga», «Riposo lungo in trance», «Concentrazione e sonno», «Riposo in trance», «Recupero arcano nel riposo», «Ira nel riposo breve»; `class-resources` «Arriva l'alba», «Alba sconosciuta».
+- [ ] 6.3 Inizio, interruzione, tempo condiviso e annullamento del riposo. Test: `rests` «Riposo da stabile», «Riposo lungo troppo presto», «Riposo breve interrotto», «Riposo lungo interrotto dopo tre ore», «Riposo lungo ripreso», «Riposo di un giocatore in campagna», «Riposi di durata diversa», «Riposo da solo», «Riposo annullato».
 - [ ] 6.4 Usi, riserve e Ispirazione nel diario. Test: `class-resources` «Risorsa con 3 usi», «Imposizione delle mani», «Punti stregoneria in slot», «Spendere l'ispirazione».
 - [ ] 6.5 Recupero arcano nel riposo breve (difetto: si usava in qualsiasi momento). Test: `class-resources` «Mago di 6° livello», «Fuori dal riposo».
 - [ ] 6.6 Ira e simili si accendono quando si usano. Test: `class-resources` «Ira accesa», «Ira spenta a mano».

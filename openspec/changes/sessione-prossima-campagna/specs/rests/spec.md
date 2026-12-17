@@ -54,6 +54,25 @@ Per iniziare un riposo SHALL servire almeno 1 PF; un riposo lungo SHALL iniziare
 
 ## ADDED Requirements
 
+### Requirement: Durata e sonno del riposo lungo
+
+Un riposo lungo SHALL durare almeno 8 ore, con almeno 6 ore di sonno e non più di 2 ore di attività leggera (leggere, parlare, mangiare, fare la guardia). La durata viene dalle regole del personaggio: chi ha un privilegio che lo accorcia (come Trance: 4 ore di meditazione, senza sonno) usa quella. Di base la scheda considera il riposo regolare; il giocatore può dire che il sonno è stato più corto o l'attività leggera più lunga. In quel caso la scheda dice la regola e offre «Riposa comunque» oppure di segnarlo come riposo breve.
+
+#### Scenario: Sonno insufficiente
+
+- **WHEN** il giocatore segna un riposo lungo di 8 ore con solo 5 ore di sonno
+- **THEN** la scheda spiega che servono almeno 6 ore di sonno e offre «Riposa comunque» o un riposo breve
+
+#### Scenario: Attività leggera troppo lunga
+
+- **WHEN** il giocatore segna un riposo lungo con 3 ore di guardia
+- **THEN** la scheda spiega che l'attività leggera può durare al massimo 2 ore e offre «Riposa comunque» o un riposo breve
+
+#### Scenario: Riposo lungo in trance
+
+- **WHEN** un elfo fa un riposo lungo in trance
+- **THEN** il riposo dura 4 ore, dà tutti i benefici del riposo lungo e la spiegazione cita Trance
+
 ### Requirement: Sonno e concentrazione nel riposo lungo
 
 Quando il personaggio dorme durante il riposo lungo SHALL avere la condizione Privo di Sensi, quindi la concentrazione finisce. Chi riposa senza dormire (come con Trance) non perde la concentrazione per il sonno.
@@ -105,11 +124,30 @@ Dopo un'interruzione il giocatore SHALL poter riprendere subito il riposo lungo;
 - **WHEN** il giocatore segna un'interruzione e riprende subito il riposo lungo
 - **THEN** il riposo richiede un'ora in più e alla fine dà tutti i benefici del riposo lungo
 
-### Requirement: Riposo, orologio e annullamento
+### Requirement: Riposo personale e tempo condiviso
 
-Un riposo SHALL chiudere il combattimento in corso, far avanzare l'orologio della campagna della sua durata (1 ora, 8 ore, più le ore aggiunte dalle interruzioni) e potersi annullare.
+Un riposo segnato da un giocatore SHALL cambiare solo il suo personaggio. Chiudere lo scontro condiviso e far avanzare l'orologio della campagna SHALL spettare a chi guida la campagna: il DM, o chi guida lo scontro condiviso. Un giocatore da solo, fuori da una campagna, guida sé stesso: il suo riposo chiude il suo combattimento e fa avanzare il suo orologio della durata del riposo (1 ora per il breve; per il lungo la durata del personaggio, più le ore aggiunte dalle interruzioni).
+
+#### Scenario: Riposo di un giocatore in campagna
+
+- **WHEN** in una campagna con il DM un giocatore segna un riposo breve
+- **THEN** il suo personaggio riceve i benefici, l'ora della campagna e gli altri personaggi non cambiano, e il DM vede il riposo nel diario
+
+#### Scenario: Riposi di durata diversa
+
+- **WHEN** l'elfo segna un riposo lungo in trance di 4 ore, l'umano uno di 8 ore, e poi il DM fa avanzare l'orologio
+- **THEN** ognuno ha il suo riposo con la sua durata, la scheda del DM propone di avanzare di 8 ore, il riposo più lungo, e l'orologio avanza una volta sola
+
+#### Scenario: Riposo da solo
+
+- **WHEN** un giocatore fuori da una campagna finisce un riposo lungo di 8 ore
+- **THEN** il suo combattimento aperto si chiude e il suo orologio avanza di 8 ore
+
+### Requirement: Annullare un riposo
+
+Un riposo SHALL potersi annullare come ogni azione registrata (`overrides-and-undo`).
 
 #### Scenario: Riposo annullato
 
-- **WHEN** il giocatore finisce un riposo lungo e lo annulla
-- **THEN** PF, slot, risorse, condizioni e ora della campagna tornano com'erano prima
+- **WHEN** il giocatore da solo finisce un riposo lungo e lo annulla
+- **THEN** PF, slot, risorse, condizioni e ora del suo orologio tornano com'erano prima

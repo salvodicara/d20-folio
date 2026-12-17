@@ -111,5 +111,10 @@ La scheda SHALL proporre solo le reazioni davvero usabili in quel momento, e sol
 
 #### Scenario: Reazione già spesa
 
-- **WHEN** il personaggio ha già usato la Reazione in questo round e prende un colpo
+- **WHEN** il personaggio ha usato la Reazione dopo l'inizio del suo ultimo turno e prende un colpo
 - **THEN** non compare nessuna proposta di reazione
+
+#### Scenario: Reazione tornata nello stesso round
+
+- **WHEN** nel round 3 il personaggio usa Scudo nel turno di un nemico che agisce prima di lui, poi inizia il suo turno e, ancora nel round 3, un nemico che agisce dopo lo colpisce
+- **THEN** la Reazione è di nuovo libera e la scheda propone Scudo

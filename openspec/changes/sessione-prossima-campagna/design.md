@@ -21,7 +21,7 @@ Questa modifica porta le dieci specifiche della scheda in sessione dall'app clas
 
 ### 1. Regole verificate sul testo ufficiale
 
-L'autorità è l'SRD 5.2.1. Le regole toccate qui (Reazione, round, PF temporanei, Dadi Vita, riposi, copertura, Nascondersi, critici, 1 e 20 naturali, tiri contro la morte, Scudo, Paralizzato, Privo di Sensi, un solo slot per turno) sono state lette nel testo SRD riportato da Foundry dnd5e (`packs/_source/content24`, `spells24`, commit `75750bf`). Il confronto con il PDF ufficiale SRD 5.2.1 si ripete quando si scrivono gli esempi d'oro (`rifondazione-dati-regole`).
+L'autorità è l'SRD 5.2.1. Le regole toccate qui (Reazione, round, PF temporanei, Dadi Vita, riposi (durata, sonno, attività leggera, interruzioni, Trance), copertura, Nascondersi, critici, 1 e 20 naturali, tiri contro la morte, Scudo, Paralizzato, Privo di Sensi, un solo slot per turno) sono state lette nel testo SRD riportato da Foundry dnd5e (`packs/_source/content24`, `spells24`, commit `75750bf`). Il confronto con il PDF ufficiale SRD 5.2.1 si ripete quando si scrivono gli esempi d'oro (`rifondazione-dati-regole`).
 
 ### 2. Annullare: una regola sola
 
