@@ -9,6 +9,20 @@ Ogni limite di azioni di questa capacità SHALL contarsi dalla prima schermata d
 - **WHEN** il giocatore apre la ricerca, scrive «Percezione» e sceglie il primo risultato
 - **THEN** il conteggio è 2 azioni, e lo scorrimento fatto prima sulla scheda non si conta
 
+### Requirement: Ogni valore si trova in pochi secondi
+
+Il conteggio delle azioni misura solo le attivazioni; lo affianca una prova di trovabilità. Un campione di 20 valori del personaggio, almeno uno per ogni parte della scheda, SHALL essere trovato da un giocatore alla prima campagna entro 10 secondi ciascuno. La prova parte dalla scheda appena aperta, in cima, senza niente aperto sopra, e si fa con il tocco su un telefono e con la sola tastiera su un computer.
+
+#### Scenario: Un valore in fondo alla pagina
+
+- **WHEN** nel campione c'è il peso trasportato e un giocatore nuovo, sul telefono, dalla scheda appena aperta in cima, lo cerca
+- **THEN** lo trova entro 10 secondi, con la ricerca o con un passaggio diretto, senza dover scorrere tutta la scheda
+
+#### Scenario: Lo stesso campione con la tastiera
+
+- **WHEN** lo stesso giocatore cerca la CD degli incantesimi con la sola tastiera su un computer, dalla scheda appena aperta
+- **THEN** la trova entro 10 secondi
+
 ### Requirement: Lo stesso limite con la tastiera
 
 Ogni limite di azioni SHALL valere uguale con il tocco, con il mouse e con la sola tastiera; spostare il focus con Tab o con le frecce non conta come azione.
