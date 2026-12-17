@@ -56,7 +56,16 @@ Per iniziare un riposo SHALL servire almeno 1 PF; un riposo lungo SHALL iniziare
 
 ### Requirement: Durata e sonno del riposo lungo
 
-Un riposo lungo SHALL durare almeno 8 ore, con almeno 6 ore di sonno e non più di 2 ore di attività leggera (leggere, parlare, mangiare, fare la guardia). La durata viene dalle regole del personaggio: chi ha un privilegio che lo accorcia (come Trance: 4 ore di meditazione, senza sonno) usa quella. Di base la scheda considera il riposo regolare; il giocatore può dire che il sonno è stato più corto o l'attività leggera più lunga. In quel caso la scheda dice la regola e offre «Riposa comunque» oppure di segnarlo come riposo breve.
+Un riposo lungo SHALL durare almeno 8 ore, con almeno 6 ore di sonno e non più di 2 ore di attività leggera (leggere, parlare, mangiare, fare la guardia), salvo un privilegio del personaggio che lo accorci: con Trance dura 4 ore di meditazione, senza sonno.
+
+#### Scenario: Riposo lungo in trance
+
+- **WHEN** un elfo fa un riposo lungo in trance
+- **THEN** il riposo dura 4 ore, dà tutti i benefici del riposo lungo e la spiegazione cita Trance
+
+### Requirement: Riposo lungo irregolare
+
+Di base la scheda SHALL considerare il riposo lungo regolare; il giocatore può dire che il sonno è stato più corto o l'attività leggera più lunga. In quel caso la scheda dice la regola e offre «Riposa comunque» oppure di segnarlo come riposo breve.
 
 #### Scenario: Sonno insufficiente
 
@@ -67,11 +76,6 @@ Un riposo lungo SHALL durare almeno 8 ore, con almeno 6 ore di sonno e non più 
 
 - **WHEN** il giocatore segna un riposo lungo con 3 ore di guardia
 - **THEN** la scheda spiega che l'attività leggera può durare al massimo 2 ore e offre «Riposa comunque» o un riposo breve
-
-#### Scenario: Riposo lungo in trance
-
-- **WHEN** un elfo fa un riposo lungo in trance
-- **THEN** il riposo dura 4 ore, dà tutti i benefici del riposo lungo e la spiegazione cita Trance
 
 ### Requirement: Sonno e concentrazione nel riposo lungo
 
