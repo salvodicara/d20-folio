@@ -65,8 +65,11 @@ commitId`; a head update needs `next + 1` and `getAfter(entry lastCommit).n == o
   touched; restoring writes "entry N restored"; the latest of the two wins. Every device replays without the undone
   entry, so clamps, concentration requests and death saves recompute. Only the entry's author or the DM may undo, only
   inside the undo window (the open encounter, or the current session outside encounters). Later entries keep their
-  recorded mitigation: when an undo changes an entry that a later entry cites as the source of its mitigation, the
-  later entry is flagged "da rivedere" and fixed by hand with "Correggi"; nothing is rewritten. Every document stays
+  recorded mitigation and rolls: when an undo or restore changes any non-HP state of a creature (an effect, condition,
+  modifier, resistance, concentration), every later entry that touches that creature is conservatively flagged "da
+  rivedere" and fixed by hand with "Correggi", tied to the creature's state version; nothing is rewritten. An action
+  left incomplete blocks closing the encounter and any change of the undo window until it is completed or compensated
+  in one commit. Every document stays
   small: one entry per action, refused before writing over 256 KiB.
 - **Snapshots are a device cache** in IndexedDB, keyed by subject, `n`, engine version and an input hash; invalidated
   by an undo at or below `n`; never stored in Firestore, never authority.
@@ -145,7 +148,8 @@ commitId`; a head update needs `next + 1` and `getAfter(entry lastCommit).n == o
 
 ### Risks
 
-- An undo does not recompute mitigation recorded in later entries → those entries are flagged "da rivedere" with
-  the reason and fixed with "Correggi" (table-flexibility rule).
+- An undo does not recompute mitigation or rolls recorded in later entries → every later entry touching a creature
+  whose non-HP state changed is flagged "da rivedere" with the reason and fixed with "Correggi" (table-flexibility
+  rule); over-flagging is accepted so no entry has to declare its dependencies.
 - Contention on a busy encounter head → about 0.07 commits a second; the SDK retries; a 7-device test proves it.
 - A long-offline device reshuffles its own character's shown results → replay shows what changed.
