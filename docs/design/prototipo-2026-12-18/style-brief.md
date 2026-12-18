@@ -191,17 +191,17 @@ as a silhouette at 40 px.
 **Phone at 390×844, in combat on your turn** (content width 358 with 16 px margins; measured in
 the prototype after the art pass of §9, with one status row):
 
-| Band             | H                    | Content and widths                                                                                                                                                                                                                                                                                                                                            |
-| ---------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Status bar       | 34                   | The phone's own clock and battery (frame only)                                                                                                                                                                                                                                                                                                                |
-| Top bar          | 88 (art pass)        | Framed identity block: ‹ back 36 · emblem 68 (64 art on an 86 px engraved sigil, level badge) · «Mirel Vesk» Spectral SC 25/30 over «Mago 5 · Invocatore» 14 · search and menu stacked, 44 wide                                                                                                                                                               |
-| Vitals           | 82 (art pass)        | HP gauge (PF «24/37» 34 px, 9 px bar, «9 temporanei» label under it) · CA 86 · Iniz. 56 · Vel. 66, each a 44 px-high target                                                                                                                                                                                                                                   |
-| Controls         | 56                   | **«Danni/Cure» 130×44** · slots «⬢ 1°: 3/4 · 2°: 2/3 · 3°: 2/2» 220×44 (opens slots and «Lanciati»; scrolls horizontally if a level is added)                                                                                                                                                                                                                 |
-| Status band      | 50, only when needed | Named chips: «Sanguinante», each condition by name, «Concentrazione: Invisibilità», «Ispirazione Eroica», then «+» for the conditions sheet. A «+n» counter after two conditions. When the row overflows it scrolls, with a fade at the right edge                                                                                                            |
-| Initiative strip | 48, combat only      | «17 Mirel · 12 Ogre 68/68 · 9 Brenna Invisibile»; the current creature has the 3 px `ink` bar                                                                                                                                                                                                                                                                 |
-| Turn             | 114, combat only     | `amber` 3 px on the top edge. Row 1: the visible text «Il tuo turno · Round 1» (on another creature's turn «Turno di Ogre · Round 1», without amber) and «Fine turno» at the right, a secondary 44 px pill (`bg-3`, `ink`, never amber, never pulsing). Row 2: three tokens 74×56 (Azione, Bonus, Reazione; spent = hollow slashed shape + «Spesa») and «9 m» |
-| Content          | 292                  | The active tab in combat with one status row. The first row is always visible                                                                                                                                                                                                                                                                                 |
-| Bottom tabs      | 64                   | Principale · Azioni · Incantesimi · Inventario · Privilegi: icon 24 + label 13                                                                                                                                                                                                                                                                                |
+| Band             | H                    | Content and widths                                                                                                                                                                                                                                                                                                                                                                                                      |
+| ---------------- | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Status bar       | 34                   | The phone's own clock and battery (frame only)                                                                                                                                                                                                                                                                                                                                                                          |
+| Top bar          | 88 (round 3)         | Identity scene, no frame: ‹ back 36 · emblem 62 with level badge · a 190 px wizard sigil cropped by the bar, in a concentrated blue class light · «Mirel Vesk» Spectral SC 25/30 ivory over «Mago 5 · Invocatore» 14 · search and menu stacked                                                                                                                                                                          |
+| Vitals           | 82 (art pass)        | HP gauge (PF «24/37» 34 px; an 11 px bar over the 37 maximum with a visible empty track, then a separate azure segment after a 4 px gap, labelled «9 temporanei») · CA 86 · Iniz. 56 · Vel. 66, each a 44 px-high target                                                                                                                                                                                                |
+| Controls         | 56                   | **«Danni/Cure» 130×44** · slots «⬢ 1°: 3/4 · 2°: 2/3 · 3°: 2/2» 220×44 (opens slots and «Lanciati»; scrolls horizontally if a level is added)                                                                                                                                                                                                                                                                           |
+| Status band      | 50, only when needed | Named chips: «Sanguinante», each condition by name, «Concentrazione: Invisibilità», «Ispirazione Eroica», then «+» for the conditions sheet. A «+n» counter after two conditions. When the row overflows it scrolls, with a fade at the right edge                                                                                                                                                                      |
+| Initiative strip | 48, combat only      | «17 Mirel · 12 Ogre 68/68 · 9 Brenna Invisibile»; the current creature has the 3 px `ink` bar                                                                                                                                                                                                                                                                                                                           |
+| Turn             | 129, combat only     | First item of the content, sticky: once the list scrolls it collapses to a 48 px strip («Il tuo turno», three small shapes, «9 m», «Fine turno»). Amber on the top edge, the title and the active character in the order. Row 1: «Il tuo turno» over «Round 1», «Fine turno» 44 px command with an amber edge. Row 2: four equal indicators (Azione, Bonus, Reazione, movement), each word over «disponibile» / «usata» |
+| Content          | 422 incl. the turn   | The active tab in combat with one status row; the turn band is its first item, so it never covers a row                                                                                                                                                                                                                                                                                                                 |
+| Bottom tabs      | 64                   | Principale · Azioni · Incantesimi · Inventario · Privilegi: icon 24 + label 13                                                                                                                                                                                                                                                                                                                                          |
 
 «Fine turno» moved from a separate 56 px dock into the turn band's first row, away from the
 tokens: it is still separate from them, and the move pays for the new turn text and the status
@@ -249,8 +249,8 @@ in the top bar, and the full form on the presentation sheet.
 - **Action and spell rows.** A 40 px art tile, or the glyph by the admission rule. Then the name
   (wraps), one rules line with a bold keyword, and at the right the value plus the cost shape.
   Tapping opens the card with «Usa» or «Lancia», which is the screen's one amber button.
-- **Turn tokens.** Available: the filled shape in its colour. Spent: the hollow slashed shape
-  plus «Spesa». The Reaction explanation says it returns at the start of your turn.
+- **Turn tokens.** Available: the filled shape in its colour plus «disponibile». Used: the same
+  shape dimmed plus «usata» (a slash read as "forbidden", round 3). The Reaction explanation says it returns at the start of your turn.
 - **What to roll.** A pill with the d20 glyph and «Tira 1d20+5 · contro CA 15». The d20 field
   (56 px, numpad) is optional for attacks and required for the pending rolls (P10). The outcome
   «18 · Colpito» replaces the field.
@@ -360,6 +360,29 @@ pass builds the world around the same structure; it overrides earlier sections w
 - **Fixes:** cover «Totale» reads «non bersagliabile direttamente», not an AC bonus; «Azione spesa»
   appears only during your turn; turn-economy shapes carry their word wherever they appear;
   secondary text is brighter (`#BDB3A5` / `#DDD5C8`) and one step larger.
+
+## 10. Round 3 (2026-12-18, after the second art-director review)
+
+The review asked for composition, materials and scale, not more gold frames.
+
+- **Header as a scene.** No plate and no frame. A large wizard sigil (rune ring, eight-pointed
+  arcane star, sparks), cropped by the bar's edges, sits in a concentrated blue class light. The
+  class reads with the text covered. Desktop identity block 430 px, emblem 84 px; phone 62 px.
+- **Surfaces by luminance and temperature.** Warm charcoal ground `#141312` with a fine texture;
+  cooler slate panels and sheets `#1E2023`–`#2A2D32`; controls clearly lighter `#303338`–`#3A3D42`
+  with a 1 px top reflection. Brown saturation removed. No texture behind small text.
+- **Action rows.** Open rows, no box. Hover and selection slide a soft light across the row; a
+  3 px metal mark at the left shows focus and selection. Sockets 44 px on desktop (38 phone),
+  dark inner border and a local top gloss. Name 16 px, rules line 14 px.
+- **Turn band in the flow** (see the band table). The phone regression where it overlaid the
+  list is gone.
+- **HP bar:** see Vitals. **Damage sheet:** the title is the event («18 danni subiti» with the
+  damage icon), then a three-line breakdown, then concentration as its own block with the CD and
+  a large result («7 Fallito»). **Diary:** «Resoconto» sits in the title row.
+- **Contrast:** ivory `#F4EFE6` for what you read to play, warm grey `#D6D0C6` for secondary,
+  `#827D76` only for undone or used. Every dotted underline opens an explanation (audited).
+- **Primary button** moved from saturated orange to metal-amber `#F2CD86 → #E7B25A → #C79142`
+  with dark ink. Level-up reads «Incantesimi preparati: 10».
 
 ## Sources read tonight
 

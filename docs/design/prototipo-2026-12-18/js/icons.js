@@ -82,7 +82,8 @@ export function gi(id, size = 22) {
   return `<svg class="ico gi" width="${size}" height="${size}" aria-hidden="true"><use href="${SPRITE}#${id}"/></svg>`;
 }
 
-// Turn-economy shapes. Available = filled in the token colour; spent = hollow and slashed.
+// Turn-economy shapes. Available = filled in the token colour; used = the same shape, dimmed.
+// (A slash read as "forbidden"; a dimmed shape reads as "already used".)
 const SHAPES = {
   action: '<circle cx="12" cy="12" r="8.5"/>',
   bonus: '<path d="M12 2.8 21.2 12 12 21.2 2.8 12Z"/>',
@@ -91,9 +92,7 @@ const SHAPES = {
 };
 
 export function shape(kind, { spent = false, size = 22, label = "" } = {}) {
-  const slash = spent ? '<path d="M4 20 20 4" stroke-width="2"/>' : "";
-  const fill = spent ? "none" : "currentColor";
-  return `<svg class="shape shape-${kind}${spent ? " is-spent" : ""}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="${fill}" stroke="currentColor" stroke-width="${spent ? 1.8 : 0}" aria-hidden="true"${label ? ` data-label="${label}"` : ""}>${SHAPES[kind]}${slash}</svg>`;
+  return `<svg class="shape shape-${kind}${spent ? " is-spent" : ""}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="currentColor" fill-opacity="${spent ? 0.22 : 1}" stroke="currentColor" stroke-opacity="${spent ? 0.55 : 0}" stroke-width="1.4" aria-hidden="true"${label ? ` data-label="${label}"` : ""}>${SHAPES[kind]}</svg>`;
 }
 
 /** The d20 glyph used in «Tira …» pills: a drawn icosahedron outline. */
@@ -107,28 +106,38 @@ export function d6(size = 20) {
 }
 
 /**
- * The engraved sigil behind the class emblem: concentric rings with compass ticks, drawn twice
- * (a dark cut and a lit edge one pixel apart) so it reads as metal engraving, not a flat line.
+ * The wizard's class sigil: a rune ring, an eight-pointed arcane star and small sparks, drawn as
+ * a dark cut plus a lit metal edge so it reads as engraving. It sits large behind the emblem and
+ * is cropped by the header, so the class reads at a glance even with the text covered.
  */
 export function sigil(size = 112) {
   const c = 50;
-  const ticks = Array.from({ length: 24 }, (_, i) => {
-    const a = (i * Math.PI) / 12;
-    const r1 = i % 6 === 0 ? 34 : i % 2 === 0 ? 40 : 42;
-    const x1 = (c + Math.cos(a) * r1).toFixed(2), y1 = (c + Math.sin(a) * r1).toFixed(2);
-    const x2 = (c + Math.cos(a) * 46).toFixed(2), y2 = (c + Math.sin(a) * 46).toFixed(2);
+  const pt = (r, a) => [(c + Math.cos(a) * r).toFixed(2), (c + Math.sin(a) * r).toFixed(2)];
+  const ticks = Array.from({ length: 48 }, (_, i) => {
+    const a = (i * Math.PI) / 24;
+    const [x1, y1] = pt(i % 4 === 0 ? 43 : 45, a);
+    const [x2, y2] = pt(47, a);
     return `M${x1} ${y1}L${x2} ${y2}`;
   }).join("");
-  const nibs = [0, 1, 2, 3].map((i) => {
-    const a = (i * Math.PI) / 2 + Math.PI / 4;
-    const x = c + Math.cos(a) * 46, y = c + Math.sin(a) * 46;
-    return `M${(x - 2.6).toFixed(2)} ${y.toFixed(2)}L${x.toFixed(2)} ${(y - 2.6).toFixed(2)}L${(x + 2.6).toFixed(2)} ${y.toFixed(2)}L${x.toFixed(2)} ${(y + 2.6).toFixed(2)}Z`;
+  // Rune marks between the two outer rings: short angled strokes, eight groups.
+  const runes = Array.from({ length: 8 }, (_, i) => {
+    const a = (i * Math.PI) / 4 + Math.PI / 8;
+    const [x1, y1] = pt(37.5, a - 0.05), [x2, y2] = pt(41.5, a + 0.04), [x3, y3] = pt(37.5, a + 0.1);
+    return `M${x1} ${y1}L${x2} ${y2}L${x3} ${y3}`;
   }).join("");
-  const art = `<circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="38.5"/><circle cx="50" cy="50" r="31" stroke-dasharray="1.5 3.2"/><path d="${ticks}"/><path d="${nibs}"/>`;
+  const star = (rot) => {
+    const p = Array.from({ length: 4 }, (_, i) => pt(34, rot + (i * Math.PI) / 2));
+    return `M${p.map((q) => q.join(" ")).join("L")}Z`;
+  };
+  const sparks = Array.from({ length: 8 }, (_, i) => {
+    const [x, y] = pt(25, (i * Math.PI) / 4);
+    return `M${x} ${(+y - 1.6).toFixed(2)}V${(+y + 1.6).toFixed(2)}M${(+x - 1.6).toFixed(2)} ${y}H${(+x + 1.6).toFixed(2)}`;
+  }).join("");
+  const art = `<circle cx="50" cy="50" r="47"/><circle cx="50" cy="50" r="43"/><circle cx="50" cy="50" r="35.5"/><path d="${ticks}"/><path d="${runes}"/><path d="${star(0)}"/><path d="${star(Math.PI / 4)}"/><circle cx="50" cy="50" r="22" stroke-dasharray="1.2 2.6"/><path d="${sparks}"/>`;
   return `<svg class="sigil" width="${size}" height="${size}" viewBox="0 0 100 100" fill="none" aria-hidden="true">
-    <g stroke="rgba(0,0,0,0.75)" stroke-width="1.1" transform="translate(0.6 0.8)">${art}</g>
-    <g stroke="url(#sigil-metal)" stroke-width="0.9">${art}</g>
-    <defs><linearGradient id="sigil-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9c29a"/><stop offset="0.5" stop-color="#8f7655"/><stop offset="1" stop-color="#5e4c37"/></linearGradient></defs></svg>`;
+    <g stroke="rgba(0,0,0,0.7)" stroke-width="0.9" transform="translate(0.45 0.6)">${art}</g>
+    <g stroke="url(#sigil-metal)" stroke-width="0.7">${art}</g>
+    <defs><linearGradient id="sigil-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6d6b8"/><stop offset="0.5" stop-color="#a8937a"/><stop offset="1" stop-color="#6b5d4c"/></linearGradient></defs></svg>`;
 }
 
 /** The thin ornamental divider under a sheet title: a burnished line with a centre lozenge. */

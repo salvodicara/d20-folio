@@ -217,7 +217,12 @@ function canPay(lvl) {
 /* ------------------------------------------------------------------ shell pieces */
 
 function emblem() {
-  return `<span class="emblem" data-k="emblem"><span class="class-light" aria-hidden="true"></span>${sigil()}<img src="${CHAR.emblem}" alt="" width="64" height="64"><span class="lvl">${state.level}</span></span>`;
+  return `<span class="emblem" data-k="emblem"><img src="${CHAR.emblem}" alt="" width="64" height="64"><span class="lvl">${state.level}</span></span>`;
+}
+
+/** The scene behind the identity: concentrated class light and the large class sigil, cropped. */
+function scene() {
+  return `<span class="scene-light" aria-hidden="true"></span><span class="scene-sigil" aria-hidden="true">${sigil()}</span>`;
 }
 
 function hpBlock({ ctx = "" } = {}) {
@@ -231,15 +236,13 @@ function hpBlock({ ctx = "" } = {}) {
   }
   const low = state.hp <= state.hpMax * 0.25;
   const fill = Math.max(0, state.hp / state.hpMax);
-  const tmp = Math.min(state.temp / state.hpMax, 1 - fill);
   return `<div class="hp">
     <div class="hp-top">
       ${xv("hp", `<span class="lbl">PF</span><span class="u num hp-val">${state.hp}</span><small>/${state.hpMax}</small>`, `Punti ferita ${state.hp} su ${state.hpMax}`, { cls: "hp-num", ctx })}
     </div>
     <div class="hpbar" aria-hidden="true">
-      <span class="ghost" style="transform:scaleX(${fill})"></span>
-      <span class="fill${low ? " low" : ""}" style="transform:scaleX(${fill})"></span>
-      <span class="tmp" style="transform:translateX(${fill * 100}%) scaleX(${tmp})"></span>
+      <span class="track" style="flex:${state.hpMax}"><span class="ghost" style="transform:scaleX(${fill})"></span><span class="fill${low ? " low" : ""}" style="transform:scaleX(${fill})"></span></span>
+      ${state.temp ? `<span class="tseg" style="flex:${state.temp}"></span>` : ""}
     </div>
     ${state.temp ? xv("temp", `<span class="tdot" aria-hidden="true"></span><span class="u">${state.temp} temporanei</span>`, `PF temporanei ${state.temp}`, { cls: "temp-btn", ctx }) : ""}
   </div>`;
@@ -293,7 +296,7 @@ function stripInner() {
   }
   return c.order
     .map((o) => {
-      const now = c.current === o.n ? " now" : "";
+      const now = c.current === o.n ? (o.n === "Mirel" ? " now mine" : " now") : "";
       const extra = o.n === "Ogre" ? `<span class="hpmini">${c.ogre.hp}/${c.ogre.max}</span>` : o.n === "Brenna" && state.brennaInvisible ? `<span class="hpmini">Invisibile</span>` : "";
       return `<span class="ord${now}" data-k="ord-${o.n}"><span class="num">${o.i}</span><span class="on">${o.n}</span>${extra}</span>`;
     })
@@ -306,13 +309,13 @@ function turnBand() {
   const mine = c.current === "Mirel";
   const tok = (kind, label) => {
     const spent = !c.turn[kind];
-    return `<button class="token press" data-act="explain" data-x="t-${kind}" data-k="tok-${kind}" aria-label="${COST_NAME[kind]}${spent ? ", spesa" : ", disponibile"}">${shape(kind, { spent, size: 24 })}<span>${label}</span>${spent ? '<span class="sp">Spesa</span>' : ""}</button>`;
+    return `<button class="token press${spent ? " used" : ""}" data-act="explain" data-x="t-${kind}" data-k="tok-${kind}" aria-label="${COST_NAME[kind]} ${spent ? "usata" : "disponibile"}">${shape(kind, { spent, size: 22 })}<span class="tl">${label}</span><span class="sp">${spent ? "usata" : "disponibile"}</span></button>`;
   };
   return `<section class="turn frame${mine ? "" : " not-mine"}" aria-label="${mine ? "Il tuo turno" : `Turno di ${c.current}`} · Round ${c.round}" data-k="turnband">
     ${mine ? '<span class="turn-edge" aria-hidden="true"></span>' : ""}<div class="turn-head">${mine ? `<img class="turn-emblem" src="${CHAR.emblem}" alt="" width="30" height="30">` : ""}<span class="turn-title"><span class="tt">${mine ? "Il tuo turno" : `Turno di ${c.current}`}</span><span class="tr">Round ${c.round}</span></span>
-    ${mine ? `<button class="end-turn press" data-act="end-turn" data-k="end-turn">Fine turno</button>` : ""}</div>
+    ${mine ? `<span class="turn-mini" aria-hidden="true">${["action", "bonus", "reaction"].map((k) => shape(k, { spent: !c.turn[k], size: 14 })).join("")}<span class="num">${c.move} m</span></span><button class="end-turn press" data-act="end-turn" data-k="end-turn">${lu("hourglass", 18)}Fine turno</button>` : ""}</div>
     <div class="tokens">${tok("action", "Azione")}${tok("bonus", "Bonus")}${tok("reaction", "Reazione")}
-      <span class="token move" aria-label="Movimento rimasto ${c.move} metri">${lu("footprints", 18)}<span class="num">${c.move} m</span></span></div>
+      <span class="token move" aria-label="Movimento rimasto ${c.move} metri">${lu("footprints", 22)}<span class="tl num">${c.move} m</span><span class="sp">movimento</span></span></div>
   </section>`;
 }
 
@@ -459,22 +462,31 @@ function hpFlowHTML() {
     const req = f.conc;
     let reqHTML = "";
     if (req) {
-      reqHTML = `<div class="card-inline" data-k="conc-card"><h4>Concentrazione su ${req.spell}</h4>
-        <p>TS Costituzione ${xv("conc-dc", `<span class="u">CD ${req.dc}</span>`, `CD ${req.dc}`)}</p>`;
+      reqHTML = `<section class="ev-block" data-k="conc-card"><h3 class="sub-h">${gi("g-concentration", 18)}Concentrazione su ${req.spell}</h3>
+        <p class="ev-line">Tiro salvezza su Costituzione, ${xv("conc-dc", `<span class="u">CD ${req.dc}</span>`, `CD ${req.dc}`)}</p>`;
       if (req.total == null) {
         reqHTML += `<form data-form="conc-d20" class="d20row"><span class="roll-pill">${d20()} Tira 1d20+3</span><div class="field"><label for="f-conc">Il tuo d20</label><input id="f-conc" data-k="f-conc" inputmode="numeric" autocomplete="off" maxlength="2"></div></form>`;
       } else {
         const ok = req.total >= req.dc;
-        reqHTML += `<div class="outcome"><span class="num">${req.total}</span><span class="${ok ? "ok" : "ko"}">${ok ? "Riuscito" : "Fallito"}</span></div>`;
+        reqHTML += `<div class="outcome big"><span class="num">${req.total}</span><span class="${ok ? "ok" : "ko"}">${ok ? "Riuscito" : "Fallito"}</span></div>`;
         if (!ok && !req.decided) {
           reqHTML += state.insp
             ? `<div class="btn-col"><button class="btn press" data-act="conc-reroll" data-k="conc-reroll">${gi("g-inspiration", 18)}Ispirazione Eroica: ritira il d20</button><button class="btn press" data-act="conc-accept" data-k="conc-accept">Non usare</button></div>`
             : `<button class="btn btn-wide press" data-act="conc-accept" data-k="conc-accept">Va bene</button>`;
         }
       }
-      reqHTML += "</div>";
+      reqHTML += "</section>";
     }
-    return `<p class="result-line">${xv("dmg-split", `<span class="u">${esc(f.resultText)}</span>`, f.resultText)}</p>${reqHTML}
+    const r = f.result;
+    const breakdown = r
+      ? `<dl class="breakdown">
+          <div><dt>Dai PF temporanei</dt><dd class="num">${r.fromTemp}</dd></div>
+          <div><dt>Dai PF</dt><dd class="num">${r.fromHp}</dd></div>
+          <div><dt>PF ora</dt><dd class="num">${r.after}/${state.hpMax}${r.bloodied ? ` <span class="bl">${lu("droplet", 14)}Sanguinante</span>` : ""}</dd></div>
+        </dl>
+        <p class="ev-why">${xv("dmg-split", `<span class="u">Perché si divide così</span>`, "Perché i danni si dividono così")}</p>`
+      : `<p class="result-line">${esc(f.resultText)}</p>`;
+    return `${breakdown}${reqHTML}
       ${!req || req.decided ? `<button class="btn btn-wide press" data-act="hp-close" data-k="hp-close" style="margin-top:8px">Fatto</button>` : ""}`;
   }
   return "";
@@ -500,6 +512,7 @@ export function mount(el, layout) {
   device.addEventListener("click", onClick);
   device.addEventListener("submit", onSubmit);
   device.addEventListener("input", onInput);
+  device.addEventListener("scroll", (e) => { if (e.target.classList?.contains("content")) syncTurnCompact(); }, true);
   document.addEventListener("keydown", onKey);
   document.addEventListener("pointerdown", onOutside, true);
   render();
@@ -533,7 +546,7 @@ function phoneHTML() {
   const tabs = TABS.map(([id, label, g]) => `<button class="tab press" role="tab" aria-selected="${ui.tab === id}" data-act="tab" data-tab="${id}" data-k="tab-${id}"><span class="tab-ico">${gi(g, 22)}</span>${label}</button>`).join("");
   const strip = stripInner();
   return `<div class="light-pool"></div>${statusBar()}
-    <header class="top idb frame"><button class="icon-btn back press" data-act="home" data-k="back" aria-label="Indietro">${lu("back")}</button>${emblem()}
+    <header class="top idb scene">${scene()}<button class="icon-btn back press" data-act="home" data-k="back" aria-label="Indietro">${lu("back")}</button>${emblem()}
       <div class="name-block"><div class="t-name">${CHAR.name}</div><div class="sub">${CHAR.cls} ${state.level} · ${CHAR.sub}</div></div>
       <div class="top-tools"><button class="icon-btn press" data-act="open" data-kind="search" data-k="search" aria-label="Cerca">${lu("search")}</button>
       <button class="icon-btn press" data-act="open" data-kind="menu" data-k="menu" aria-label="Menu">${lu("menu")}</button></div></header>
@@ -541,8 +554,7 @@ function phoneHTML() {
     <section class="controls">${controlsInner()}</section>
     <section class="statusband" aria-label="Stato">${statusChips()}</section>
     ${strip ? `<section class="strip" aria-label="Ordine di iniziativa">${strip}</section>` : ""}
-    ${c ? turnBand() : ""}
-    <main class="content scroll" data-scroll="content" id="content"><div class="content-inner" role="tabpanel">${TAB_RENDER[ui.tab]()}</div></main>
+    <main class="content scroll" data-scroll="content" id="content">${c ? turnBand() : ""}<div class="content-inner" role="tabpanel">${TAB_RENDER[ui.tab]()}</div></main>
     <nav class="tabs" role="tablist" aria-label="Sezioni della scheda">${tabs}</nav>`;
 }
 
@@ -552,7 +564,7 @@ function desktopHTML() {
   const c = state.combat;
   return `<div class="light-pool"></div>
     <header class="d-top">
-      <div class="d-plate frame">${emblem()}<div class="d-id"><div class="t-name">${CHAR.name}</div><div class="sub">${CHAR.cls} ${state.level} (${CHAR.sub}) · ${CHAR.species} · ${CHAR.background}</div></div></div>
+      <div class="d-plate scene">${scene()}${emblem()}<div class="d-id"><div class="t-name">${CHAR.name}</div><div class="sub">${CHAR.cls} ${state.level} (${CHAR.sub}) · ${CHAR.species} · ${CHAR.background}</div></div></div>
       <div class="d-side">
         <div class="d-row1"><div class="d-vitals">${vitalsInner({ wide: true })}</div>
           <button class="d-search press" data-act="open" data-kind="search" data-k="search">${lu("search", 18)}Cerca<kbd>/</kbd></button>
@@ -572,7 +584,14 @@ function desktopHTML() {
     </div>`;
 }
 
+function syncTurnCompact() {
+  const sc = appRoot?.querySelector(".phone .content, .content");
+  const band = sc?.querySelector(".turn");
+  if (band) band.classList.toggle("compact", sc.scrollTop > 48);
+}
+
 function afterRender() {
+  syncTurnCompact();
   appRoot.querySelectorAll(".statusband, .strip").forEach((b) => b.classList.toggle("overflow", b.scrollWidth > b.clientWidth + 2));
   playFx();
   if (ui.wipe) {
@@ -617,7 +636,7 @@ function playFx() {
     appRoot.querySelectorAll(".hp-num").forEach((el) => el.animate([{ color: cur.hp < prev.hp ? "var(--dmg)" : "var(--heal)" }, { color: "var(--ink)" }], { duration: RM ? 120 : 900, easing: ease }));
   }
   if (prev.temp !== cur.temp && !RM) {
-    appRoot.querySelectorAll(".hpbar .tmp, .temp-btn").forEach((el) => el.animate([{ opacity: cur.temp > prev.temp ? 0 : 1 }, { opacity: 1 }], { duration: 500, easing: ease }));
+    appRoot.querySelectorAll(".hpbar .tseg, .temp-btn").forEach((el) => el.animate([{ opacity: cur.temp > prev.temp ? 0 : 1 }, { opacity: 1 }], { duration: 500, easing: ease }));
   }
   cur.slots.forEach((left, i) => {
     const was = prev.slots[i];
@@ -821,7 +840,7 @@ function positionPop() {
 /** Sheet title: a game-card head (socketed art, title, meta) when the frame has art, then the ornament. */
 function titleHTML(f, top) {
   if (f.title == null) return "";
-  const h = `<h2 class="s-title${top.kind === "explain" ? " ex-h" : ""}" id="surf-title" tabindex="-1">${f.title}</h2>`;
+  const h = `<h2 class="s-title${top.kind === "explain" ? " ex-h" : ""}${f.titleClass ? ` ${f.titleClass}` : ""}" id="surf-title" tabindex="-1">${f.title}</h2>`;
   if (f.card) {
     return `<header class="card-head">${f.card.art}<div class="card-id">${h}${f.card.meta ? `<p class="card-meta">${f.card.meta}</p>` : ""}</div></header>${ornament()}`;
   }
@@ -954,7 +973,7 @@ FRAMES.slotpick = (p) => {
 
 /* ---- P9 on phone */
 FRAMES.hp = () => ({
-  title: ui.hp?.step === "reaction" ? "Una reazione prima del colpo?" : ui.hp?.step === "result" ? "Risultato" : "Danni e cure",
+  title: ui.hp?.step === "reaction" ? "Una reazione prima del colpo?" : ui.hp?.step === "result" && ui.hp.result ? `<span class="ev-title">${gi("g-hp-damage", 26)}${ui.hp.result.n} danni subiti</span>` : "Danni e cure",
   label: "Danni e cure",
   focus: ui.hp?.step === "attack" ? "#f-atk" : ui.hp?.step === "entry" ? "#f-amt" : ui.hp?.conc && ui.hp.conc.total == null ? "#f-conc" : null,
   body: hpFlowHTML(),
@@ -987,9 +1006,10 @@ FRAMES.menu = () => ({
 });
 
 FRAMES.diary = () => ({
-  title: "Diario",
+  title: `<span>Diario</span><button class="btn btn-small press" data-act="push-recap" data-k="recap">${lu("diary", 18)}Resoconto</button>`,
+  titleClass: "row-title",
   label: "Diario",
-  body: `<div class="ex-actions" style="margin:0 0 10px"><button class="btn press" data-act="push-recap" data-k="recap">${lu("diary", 18)}Resoconto</button></div><h3 class="sec-h" style="margin-top:4px">Sessione di oggi, 18/12</h3>${diaryHTML()}`,
+  body: `<h3 class="sec-h" style="margin-top:0">Sessione di oggi, 18/12</h3>${diaryHTML()}`,
 });
 
 function recapText() {
@@ -1065,7 +1085,7 @@ FRAMES.levelup = () => {
   const l = ui.lvl || (ui.lvl = { step: "hp" });
   const news = l.step === "news" ? `<p class="result-line" style="margin-top:12px">${xv("hp", `<span class="u">PF massimi 44</span>`, "PF massimi 44", { ctx: "lvl" })}</p>
       <h3 class="sec-h">Novità</h3><ul class="novita" data-k="novita">
-      <li>${lu("award", 20)}Plasmare Incantesimi</li><li>${shape("slot", { size: 20 })}Slot di 3°: 3</li><li>${gi("g-gem", 20)}Preparati: 10</li></ul>
+      <li>${lu("award", 20)}Plasmare Incantesimi</li><li>${shape("slot", { size: 20 })}Slot di 3°: 3</li><li>${gi("g-gem", 20)}Incantesimi preparati: 10</li></ul>
       <button class="btn btn-primary btn-wide press" data-act="lvl-confirm" data-k="lvl-confirm">Conferma il 6° livello</button>` : "";
   return {
     title: "Sali al 6° livello",
@@ -1328,6 +1348,7 @@ function applyHp() {
     );
     f.row = row.id;
     f.resultText = `${n} danni: ${fromTemp} dai PF temporanei, ${fromHp} dai PF · ${after}/${state.hpMax}${bloodied ? " · Sanguinante" : ""}`;
+    f.result = { n, type: f.type, fromTemp, fromHp, after, bloodied };
     f.step = "result";
     if (state.conc && after > 0) f.conc = { spell: state.conc, dc: Math.max(10, Math.floor(n / 2)), total: null };
     hpRefresh(f.conc ? "#f-conc" : null);
