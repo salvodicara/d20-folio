@@ -49,17 +49,17 @@ tactile: they press in, and they lift on hover. There is no realism, no texture 
 **Today vs new: the same combat screen** (today = our own capture of the combat screen, kept outside the repo; new = phone
 §5 and desktop three columns). Every row also holds with no portrait.
 
-| Element            | Today (rejected)                                    | New                                                                                                                                                                                                                    |
-| ------------------ | --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Base               | Brown-black #0c0a07 with gold-framed panels         | Neutral charcoal #131211, frameless panels                                                                                                                                                                             |
-| Identity           | A round portrait medallion with a green HP ring     | Class emblem (painted) with a level badge, in a class-tinted light pool                                                                                                                                                |
-| Accent             | Gold everywhere: frames, headings, tabs, hex badges | Amber only on the current turn band and one primary button                                                                                                                                                             |
-| Type               | Alegreya serif for all text, Cinzel caps headings   | Archivo for everything; names in Archivo Expanded 800                                                                                                                                                                  |
-| AC / initiative    | Gold hexagon and shield badges                      | Inline glyph, value and label, no frame                                                                                                                                                                                |
-| Panels             | Coloured header bars (purple, gold, red)            | No header bars; small sentence-case labels                                                                                                                                                                             |
-| Turn               | 114, combat only                                    | Bevelled framed band, amber light on the top edge, 280 ms entrance. Row 1: class emblem 30, «Il tuo turno» over «Round 1», «Fine turno» on the right. Row 2: Azione, Bonus, Reazione tokens with their words, movement |
-| Ornament           | Corner studs, hairlines, carved frames              | None; only grain-free flat surfaces with a pressed state                                                                                                                                                               |
-| Without a portrait | The medallion is empty or generic                   | The emblem plus the class light carry the identity unchanged                                                                                                                                                           |
+| Element            | Today (rejected)                                    | New                                                                                                                                                                                                                            |
+| ------------------ | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Base               | Brown-black #0c0a07 with gold-framed panels         | Neutral charcoal #131211, frameless panels                                                                                                                                                                                     |
+| Identity           | A round portrait medallion with a green HP ring     | Class emblem (painted) with a level badge, in a class-tinted light pool                                                                                                                                                        |
+| Accent             | Gold everywhere: frames, headings, tabs, hex badges | Amber only on the current turn band and one primary button                                                                                                                                                                     |
+| Type               | Alegreya serif for all text, Cinzel caps headings   | Archivo for everything; names in Archivo Expanded 800                                                                                                                                                                          |
+| AC / initiative    | Gold hexagon and shield badges                      | Inline glyph, value and label, no frame                                                                                                                                                                                        |
+| Panels             | Coloured header bars (purple, gold, red)            | No header bars; small sentence-case labels                                                                                                                                                                                     |
+| Turn               | 129, combat only                                    | First item of the content (129), sticky 48 px strip once scrolled away; amber top edge, title and active marker. Row 1: «Il tuo turno» over «Round 1», «Fine turno». Row 2: four equal indicators with «disponibile» / «usata» |
+| Ornament           | Corner studs, hairlines, carved frames              | None; only grain-free flat surfaces with a pressed state                                                                                                                                                                       |
+| Without a portrait | The medallion is empty or generic                   | The emblem plus the class light carry the identity unchanged                                                                                                                                                                   |
 
 **Display face decision: Marcellus is dropped.** It is a Trajan-style capital serif from the
 same family as Cinzel, which the rejected app uses, so it would read as the old app. Names and
@@ -81,9 +81,9 @@ the art, not from a period typeface.
 | `reaction`                        | #C1A3FF, triangle ▲                   | Reaction                                                                    | 7.5                            |
 | `arcane`                          | #79B8FF, hexagon ⬢                    | Slots, spell DC and attack, concentration                                   | 7.6                            |
 | `heal` / `dmg` / `temp`           | #63DE9C / #FF6F61 / #AFC8EA, striped  | HP fill and healing / damage, HP at or below 25 % / temp HP                 | 9.4 / 5.8 / 9.3                |
-| `spent-ink`                       | #A39D94                               | Spent token outline and «Spesa»                                             | 5.9                            |
+| `spent-ink`                       | #A39D94                               | Used token word «usata» (round 3: `ink-3`)                                  | 5.9                            |
 
-- **Spent and unavailable:** a hollow, slashed shape in `spent-ink` plus «Spesa». A slot is a
+- **Spent and unavailable:** the same shape dimmed plus «usata» (round 3; the slash read as "forbidden"). A slot is a
   hollow hexagon. A spell you cannot pay for keeps full-colour text, a greyscale art tile and
   «Nessuno slot». It stays tappable. There is never opacity on a whole component.
 - **Class light pools:** a radial gradient at 12 % alpha behind the top bar and vitals, or the
@@ -198,14 +198,14 @@ the prototype after the art pass of §9, with one status row):
 | Vitals           | 82 (art pass)        | HP gauge (PF «24/37» 34 px; an 11 px bar over the 37 maximum with a visible empty track, then a separate azure segment after a 4 px gap, labelled «9 temporanei») · CA 86 · Iniz. 56 · Vel. 66, each a 44 px-high target                                                                                                                                                                                                |
 | Controls         | 56                   | **«Danni/Cure» 130×44** · slots «⬢ 1°: 3/4 · 2°: 2/3 · 3°: 2/2» 220×44 (opens slots and «Lanciati»; scrolls horizontally if a level is added)                                                                                                                                                                                                                                                                           |
 | Status band      | 50, only when needed | Named chips: «Sanguinante», each condition by name, «Concentrazione: Invisibilità», «Ispirazione Eroica», then «+» for the conditions sheet. A «+n» counter after two conditions. When the row overflows it scrolls, with a fade at the right edge                                                                                                                                                                      |
-| Initiative strip | 48, combat only      | «17 Mirel · 12 Ogre 68/68 · 9 Brenna Invisibile»; the current creature has the 3 px `ink` bar                                                                                                                                                                                                                                                                                                                           |
+| Initiative strip | 48, combat only      | «17 Mirel · 12 Ogre 68/68 · 9 Brenna Invisibile»; the current creature has a metal outline; on your turn the outline is amber (round 3)                                                                                                                                                                                                                                                                                 |
 | Turn             | 129, combat only     | First item of the content, sticky: once the list scrolls it collapses to a 48 px strip («Il tuo turno», three small shapes, «9 m», «Fine turno»). Amber on the top edge, the title and the active character in the order. Row 1: «Il tuo turno» over «Round 1», «Fine turno» 44 px command with an amber edge. Row 2: four equal indicators (Azione, Bonus, Reazione, movement), each word over «disponibile» / «usata» |
 | Content          | 422 incl. the turn   | The active tab in combat with one status row; the turn band is its first item, so it never covers a row                                                                                                                                                                                                                                                                                                                 |
 | Bottom tabs      | 64                   | Principale · Azioni · Incantesimi · Inventario · Privilegi: icon 24 + label 13                                                                                                                                                                                                                                                                                                                                          |
 
 «Fine turno» moved from a separate 56 px dock into the turn band's first row, away from the
 tokens: it is still separate from them, and the move pays for the new turn text and the status
-band. Out of combat the strip and the Turn band disappear, and the content grows to 460 px. The art-pass identity block costs 32 px of content in exchange for character presence (§9).
+band. Out of combat the strip and the Turn band disappear, and the content grows to 470 px. The art-pass identity block costs 32 px of content in exchange for character presence (§9).
 
 At **200 % text zoom**:
 
@@ -246,7 +246,7 @@ in the top bar, and the full form on the presentation sheet.
   pre-selected.
 - **Principale tab.** Abilities in a 3×2 grid: the label at 13 px, the modifier at 24 px, the
   score and save in `ink-2`. Skills as a list with a proficiency mark, the name and the value.
-- **Action and spell rows.** A 40 px art tile, or the glyph by the admission rule. Then the name
+- **Action and spell rows.** A 38 px (phone) / 44 px (desktop) art socket, or the glyph by the admission rule. Then the name
   (wraps), one rules line with a bold keyword, and at the right the value plus the cost shape.
   Tapping opens the card with «Usa» or «Lancia», which is the screen's one amber button.
 - **Turn tokens.** Available: the filled shape in its colour plus «disponibile». Used: the same
@@ -328,6 +328,7 @@ No owner verdict on the arena or lobby prototypes was found.
 
 The first build organised the sheet but read as a dark productivity tool with fantasy icons. This
 pass builds the world around the same structure; it overrides earlier sections where they differ.
+§10 (round 3) overrides this section for the identity (no frame, a scene), materials and the turn band.
 
 - **Character presence.** Desktop header is a 140 px band with a framed identity plate; the phone
   has an 88 px identity block before the values. The class emblem is 64–72 px, set on an engraved
@@ -357,7 +358,7 @@ pass builds the world around the same structure; it overrides earlier sections w
   elements back. On phone these wait until the sheet closes. No continuous particles.
 - **Undo** is an explicit diary event («Danni annullati») with the restored values listed under
   it; the original rows stay, marked «annullata».
-- **Fixes:** cover «Totale» reads «non bersagliabile direttamente», not an AC bonus; «Azione spesa»
+- **Fixes:** cover «Totale» reads «non bersagliabile direttamente», not an AC bonus; «Azione usata»
   appears only during your turn; turn-economy shapes carry their word wherever they appear;
   secondary text is brighter (`#BDB3A5` / `#DDD5C8`) and one step larger.
 
@@ -368,7 +369,7 @@ The review asked for composition, materials and scale, not more gold frames.
 - **Header as a scene.** No plate and no frame. A large wizard sigil (rune ring, eight-pointed
   arcane star, sparks), cropped by the bar's edges, sits in a concentrated blue class light. The
   class reads with the text covered. Desktop identity block 430 px, emblem 84 px; phone 62 px.
-- **Surfaces by luminance and temperature.** Warm charcoal ground `#141312` with a fine texture;
+- **Surfaces by luminance and temperature.** Warm charcoal ground `#141312`; the fine texture sits only in the header scene;
   cooler slate panels and sheets `#1E2023`–`#2A2D32`; controls clearly lighter `#303338`–`#3A3D42`
   with a 1 px top reflection. Brown saturation removed. No texture behind small text.
 - **Action rows.** Open rows, no box. Hover and selection slide a soft light across the row; a
@@ -380,7 +381,7 @@ The review asked for composition, materials and scale, not more gold frames.
   damage icon), then a three-line breakdown, then concentration as its own block with the CD and
   a large result («7 Fallito»). **Diary:** «Resoconto» sits in the title row.
 - **Contrast:** ivory `#F4EFE6` for what you read to play, warm grey `#D6D0C6` for secondary,
-  `#827D76` only for undone or used. Every dotted underline opens an explanation (audited).
+  `#827D76` only for undone or used. Every dotted underline opens an explanation: a script clicked all 77 on the phone tabs in combat and each opened one.
 - **Primary button** moved from saturated orange to metal-amber `#F2CD86 → #E7B25A → #C79142`
   with dark ink. Level-up reads «Incantesimi preparati: 10».
 

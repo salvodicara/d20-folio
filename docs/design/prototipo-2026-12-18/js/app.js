@@ -309,14 +309,28 @@ function turnBand() {
   const mine = c.current === "Mirel";
   const tok = (kind, label) => {
     const spent = !c.turn[kind];
-    return `<button class="token press${spent ? " used" : ""}" data-act="explain" data-x="t-${kind}" data-k="tok-${kind}" aria-label="${COST_NAME[kind]} ${spent ? "usata" : "disponibile"}">${shape(kind, { spent, size: 22 })}<span class="tl">${label}</span><span class="sp">${spent ? "usata" : "disponibile"}</span></button>`;
+    // «Bonus» is read as a masculine noun on its own, so its state agrees with it.
+    const usedWord = kind === "bonus" ? "usato" : "usata";
+    return `<button class="token press${spent ? " used" : ""}" data-act="explain" data-x="t-${kind}" data-k="tok-${kind}" aria-label="${COST_NAME[kind]} ${spent ? "usata" : "disponibile"}">${shape(kind, { spent, size: 22 })}<span class="tl">${label}</span><span class="sp">${spent ? usedWord : "disponibile"}</span></button>`;
   };
   return `<section class="turn frame${mine ? "" : " not-mine"}" aria-label="${mine ? "Il tuo turno" : `Turno di ${c.current}`} · Round ${c.round}" data-k="turnband">
     ${mine ? '<span class="turn-edge" aria-hidden="true"></span>' : ""}<div class="turn-head">${mine ? `<img class="turn-emblem" src="${CHAR.emblem}" alt="" width="30" height="30">` : ""}<span class="turn-title"><span class="tt">${mine ? "Il tuo turno" : `Turno di ${c.current}`}</span><span class="tr">Round ${c.round}</span></span>
-    ${mine ? `<span class="turn-mini" aria-hidden="true">${["action", "bonus", "reaction"].map((k) => shape(k, { spent: !c.turn[k], size: 14 })).join("")}<span class="num">${c.move} m</span></span><button class="end-turn press" data-act="end-turn" data-k="end-turn">${lu("hourglass", 18)}Fine turno</button>` : ""}</div>
+    ${mine ? `<button class="end-turn press" data-act="end-turn" data-k="end-turn">${lu("hourglass", 18)}Fine turno</button>` : ""}</div>
     <div class="tokens">${tok("action", "Azione")}${tok("bonus", "Bonus")}${tok("reaction", "Reazione")}
       <span class="token move" aria-label="Movimento rimasto ${c.move} metri">${lu("footprints", 22)}<span class="tl num">${c.move} m</span><span class="sp">movimento</span></span></div>
   </section>`;
+}
+
+/**
+ * The compact turn strip (phone): a sticky 48 px line that appears once the full band has
+ * scrolled away. It takes no layout space (negative margin), so showing it never moves the list.
+ */
+function turnStrip() {
+  const c = state.combat;
+  if (!c) return "";
+  const mine = c.current === "Mirel";
+  const mini = ["action", "bonus", "reaction"].map((k) => shape(k, { spent: !c.turn[k], size: 14 })).join("");
+  return `<div class="turn-strip${mine ? "" : " not-mine"}" data-k="turnstrip"><span class="tt">${mine ? "Il tuo turno" : `Turno di ${c.current}`}</span>${mine ? `<span class="turn-mini" aria-hidden="true">${mini}<span class="num">${c.move} m</span></span><button class="end-turn press" data-act="end-turn" data-k="end-turn@strip">Fine turno</button>` : ""}</div>`;
 }
 
 /* ------------------------------------------------------------------ tab content */
@@ -512,7 +526,7 @@ export function mount(el, layout) {
   device.addEventListener("click", onClick);
   device.addEventListener("submit", onSubmit);
   device.addEventListener("input", onInput);
-  device.addEventListener("scroll", (e) => { if (e.target.classList?.contains("content")) syncTurnCompact(); }, true);
+  device.addEventListener("scroll", (e) => { if (e.target.classList?.contains("content")) syncTurnStrip(); }, true);
   document.addEventListener("keydown", onKey);
   document.addEventListener("pointerdown", onOutside, true);
   render();
@@ -554,7 +568,7 @@ function phoneHTML() {
     <section class="controls">${controlsInner()}</section>
     <section class="statusband" aria-label="Stato">${statusChips()}</section>
     ${strip ? `<section class="strip" aria-label="Ordine di iniziativa">${strip}</section>` : ""}
-    <main class="content scroll" data-scroll="content" id="content">${c ? turnBand() : ""}<div class="content-inner" role="tabpanel">${TAB_RENDER[ui.tab]()}</div></main>
+    <main class="content scroll" data-scroll="content" id="content">${c ? turnStrip() + turnBand() : ""}<div class="content-inner" role="tabpanel">${TAB_RENDER[ui.tab]()}</div></main>
     <nav class="tabs" role="tablist" aria-label="Sezioni della scheda">${tabs}</nav>`;
 }
 
@@ -584,14 +598,15 @@ function desktopHTML() {
     </div>`;
 }
 
-function syncTurnCompact() {
-  const sc = appRoot?.querySelector(".phone .content, .content");
+function syncTurnStrip() {
+  const sc = appRoot?.querySelector(".content");
   const band = sc?.querySelector(".turn");
-  if (band) band.classList.toggle("compact", sc.scrollTop > 48);
+  const strip = sc?.querySelector(".turn-strip");
+  if (band && strip) strip.classList.toggle("show", sc.scrollTop > band.offsetTop + band.offsetHeight - 40);
 }
 
 function afterRender() {
-  syncTurnCompact();
+  syncTurnStrip();
   appRoot.querySelectorAll(".statusband, .strip").forEach((b) => b.classList.toggle("overflow", b.scrollWidth > b.clientWidth + 2));
   playFx();
   if (ui.wipe) {
@@ -1237,7 +1252,7 @@ export function cast(id, { force = false, lvl = null } = {}) {
 
 function doCast(sp, lvl, exception) {
   const costN = COST_NAME[sp.cost];
-  const toast = lvl ? `Slot di ${lvl}° usato · ${costN} spesa` : `${costN} spesa`;
+  const toast = lvl ? `Slot di ${lvl}° usato · ${costN} usata` : `${costN} usata`;
   const row = commit(
     {
       text: `${sp.name}${lvl ? ` (${lvl}°)` : ""}`,
@@ -1267,7 +1282,7 @@ function doCast(sp, lvl, exception) {
 
 function use(id) {
   const a = findAction(id);
-  const row = commit({ text: a.name, detail: `Tira 1d20${a.value}`, toast: state.combat && state.combat.current === "Mirel" ? `${COST_NAME[a.cost]} spesa` : null }, (s) => spend(s, a.cost));
+  const row = commit({ text: a.name, detail: `Tira 1d20${a.value}`, toast: state.combat && state.combat.current === "Mirel" ? `${COST_NAME[a.cost]} usata` : null }, (s) => spend(s, a.cost));
   ui.useFlow = { id, row: row.id };
   renderOverlay();
   setTimeout(() => surfEl?.querySelector("#f-use")?.focus(), 0);
@@ -1462,12 +1477,12 @@ function onClick(e) {
     case "hp-continue": ui.hp.step = "entry"; hpRefresh("#f-amt"); break;
     case "use-shield": {
       const total = ui.hp.attackTotal;
-      commit({ text: "Scudo (1°)", detail: `CA ${acValue()} → ${acValue() + 5}`, toast: "Slot di 1° usato · Reazione spesa" }, (s) => { s.slots[1].left -= 1; spend(s, "reaction"); });
+      commit({ text: "Scudo (1°)", detail: `CA ${acValue()} → ${acValue() + 5}`, toast: "Slot di 1° usato · Reazione usata" }, (s) => { s.slots[1].left -= 1; spend(s, "reaction"); });
       if (total < acValue() + 5) { ui.hp = null; closeAll(); render(); } else { ui.hp.step = "entry"; hpRefresh("#f-amt"); }
       break;
     }
     case "hp-close": ui.hp = null; closeAll(); render(); break;
-    case "conc-reroll": state.insp = false; ui.hp.conc.total = null; commit({ text: "Ispirazione Eroica spesa", detail: "Ritira il d20" }, () => {}); hpRefresh("#f-conc"); break;
+    case "conc-reroll": state.insp = false; ui.hp.conc.total = null; commit({ text: "Ispirazione Eroica usata", detail: "Ritira il d20" }, () => {}); hpRefresh("#f-conc"); break;
     case "conc-accept": concAccept(); break;
     case "open": {
       const kind = t.dataset.kind;
