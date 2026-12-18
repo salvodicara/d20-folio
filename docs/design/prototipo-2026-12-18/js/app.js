@@ -352,7 +352,7 @@ function adviceLine() {
 function actionRow(it, ctx) {
   const tile = it.kind === "spell" ? spellArt(it.id) : art(it.art);
   const val = it.value ? (it.xv ? xv(it.xv, `<span class="u">${it.value}</span>`, `${it.name} ${it.value}`, { ctx }) : `<span class="num">${it.value}</span>`) : "";
-  return `<div class="arow${ui.stack[0]?.kind === "detail" && ui.stack[0].p.id === it.id ? " sel" : ""}"><button class="main press" data-act="detail" data-id="${it.id}" data-k="row-${it.id}@${ctx}">${tile}<span class="txt"><span class="nm">${it.name}</span><br><span class="ln">${rich(it.line, false)}</span></span></button>
+  return `<div class="arow"><button class="main press" data-act="detail" data-id="${it.id}" data-k="row-${it.id}@${ctx}">${tile}<span class="txt"><span class="nm">${it.name}</span><br><span class="ln">${rich(it.line, false)}</span></span></button>
     <span class="side">${val}${costShape(it.cost)}</span></div>`;
 }
 
@@ -716,8 +716,15 @@ export function closeAll() {
   if (ui.castFlow) ui.castFlow = null;
   if (ui.layout === "phone" && ui.hp) ui.hp = null;
   renderOverlay({ dir: "close" });
+  markSelected(null);
   setTimeout(playFx, 120);
   if (opener) setTimeout(() => device.querySelector(`[data-k="${opener}"]`)?.focus({ preventScroll: true }), 0);
+}
+
+/** The row whose card is open lights its name and socket (cleared when the sheet closes). */
+function markSelected(btn) {
+  appRoot?.querySelectorAll(".arow.sel").forEach((r) => r.classList.remove("sel"));
+  btn?.closest(".arow")?.classList.add("sel");
 }
 
 function surfaceKind() {
@@ -1240,7 +1247,7 @@ function doCast(sp, lvl, exception) {
 
 function use(id) {
   const a = findAction(id);
-  const row = commit({ text: a.name, detail: `Tira 1d20${a.value}`, toast: state.combat ? `${COST_NAME[a.cost]} spesa` : null }, (s) => spend(s, a.cost));
+  const row = commit({ text: a.name, detail: `Tira 1d20${a.value}`, toast: state.combat && state.combat.current === "Mirel" ? `${COST_NAME[a.cost]} spesa` : null }, (s) => spend(s, a.cost));
   ui.useFlow = { id, row: row.id };
   renderOverlay();
   setTimeout(() => surfEl?.querySelector("#f-use")?.focus(), 0);
@@ -1412,7 +1419,11 @@ function onClick(e) {
     case "dtab": ui.dtab = t.dataset.tab; render(); fadeTab(); break;
     case "home": closeAll(); ui.screen = "home"; render(); break;
     case "open-sheet": ui.screen = "sheet"; render(); break;
-    case "detail": ui.castFlow = null; ui.useFlow = null; openFrame("detail", { id: t.dataset.id }, k); break;
+    case "detail":
+      ui.castFlow = null; ui.useFlow = null;
+      markSelected(t);
+      openFrame("detail", { id: t.dataset.id }, k);
+      break;
     case "cast": cast(t.dataset.id); break;
     case "cast-anyway": ui.stack.pop(); cast(t.dataset.id, { force: true }); break;
     case "pay": {
