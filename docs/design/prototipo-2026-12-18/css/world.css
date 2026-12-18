@@ -255,7 +255,31 @@
   height: 140px;
   padding: 0 28px 0 0;
   border-bottom: 1px solid rgba(230, 214, 184, 0.12);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(0, 0, 0, 0));
+  /* A very faint class light runs behind the band and fades out before the HP numbers. */
+  background:
+    radial-gradient(
+      ellipse 560px 200px at 180px 50%,
+      color-mix(in srgb, var(--class-light) 13%, transparent),
+      transparent 100%
+    ),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(0, 0, 0, 0));
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+/* On desktop the band itself crops the scene, so the light has no hard edge inside it. */
+.d-top .d-plate.scene {
+  overflow: visible;
+  isolation: auto;
+}
+.d-top .d-plate .scene-light,
+.d-top .d-plate .scene-sigil {
+  z-index: 0;
+}
+.d-top .d-plate .emblem,
+.d-top .d-plate .d-id {
+  position: relative;
+  z-index: 1;
 }
 .d-plate {
   display: flex;
@@ -265,7 +289,6 @@
   height: 140px;
   padding: 0 0 0 34px;
   flex: none;
-  border-right: 1px solid rgba(230, 214, 184, 0.1);
 }
 .d-plate .emblem {
   width: 88px;
@@ -288,10 +311,11 @@
   height: 260px;
 }
 .d-plate .scene-sigil {
-  width: 300px;
-  height: 300px;
-  left: -72px;
-  top: -80px;
+  width: 380px;
+  height: 380px;
+  left: -96px;
+  top: -120px;
+  opacity: 0.6;
 }
 .d-id .t-name {
   font-size: 36px;
@@ -395,9 +419,9 @@
   margin: 1px 0 -4px;
   padding: 0;
   gap: 6px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
-  color: var(--temp);
+  color: #9fd2fa;
 }
 .temp-btn .tdot {
   width: 10px;
@@ -424,9 +448,7 @@
   border-radius: 5px;
   corner-shape: bevel;
 }
-.ctrl,
-.chip,
-.ord,
+/* Commands keep relief: a lit top edge and a small shadow. */
 .d-search,
 .btn {
   background: linear-gradient(180deg, var(--control-top), var(--control));
@@ -435,12 +457,36 @@
     var(--reflection),
     0 1px 2px rgba(0, 0, 0, 0.45);
 }
+/* Resources and states are flat: a quiet fill and a hairline, no relief. */
+.ctrl,
+.chip,
+.ord {
+  background: rgba(214, 208, 198, 0.05);
+  border: 0;
+  box-shadow: inset 0 0 0 1px rgba(214, 208, 198, 0.14);
+}
 @media (hover: hover) {
-  .btn:hover,
-  .ctrl:hover,
-  .chip:hover {
+  .btn:hover {
     background: linear-gradient(180deg, #45484e, #393c42);
   }
+  .ctrl:hover,
+  .chip:hover,
+  .ord.press:hover {
+    background: rgba(214, 208, 198, 0.1);
+  }
+}
+/* Concentration blue means an active state. */
+.chip.conc {
+  color: #cfe5ff;
+  background: rgba(121, 184, 255, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(121, 184, 255, 0.55);
+}
+.chip.insp {
+  box-shadow: inset 0 0 0 1px rgba(230, 214, 184, 0.3);
+}
+.chip.bloodied {
+  background: rgba(255, 111, 97, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(255, 111, 97, 0.4);
 }
 .btn-quiet,
 .toast .btn {
@@ -501,10 +547,12 @@
   height: 40px;
   border-radius: 6px;
   corner-shape: bevel;
-  background: #0b0b0c;
+  border: 1px solid transparent;
+  background:
+    #0b0b0c padding-box,
+    linear-gradient(180deg, #e6d6b8, #8a7a64 45%, #4a4036) border-box;
   box-shadow:
     inset 0 0 0 1px rgba(0, 0, 0, 0.9),
-    inset 0 0 0 2px rgba(230, 214, 184, 0.22),
     inset 0 3px 6px rgba(0, 0, 0, 0.8);
   display: grid;
   place-items: center;
@@ -586,34 +634,41 @@
   background: transparent;
   isolation: isolate;
 }
-/* The light sweep: a soft band that slides in across the row. */
+/* Selection and hover: a wash of the icon's own colour, blurred from its art, sliding in from the left. */
 .arow::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: linear-gradient(
+  border-radius: 8px;
+  background: var(--art, none) left center / 60% 300% no-repeat;
+  filter: blur(22px) saturate(1.4);
+  -webkit-mask-image: linear-gradient(
     90deg,
-    rgba(230, 214, 184, 0.13) 0%,
-    rgba(230, 214, 184, 0.06) 55%,
-    transparent 100%
+    #000 0%,
+    rgba(0, 0, 0, 0.5) 45%,
+    transparent 85%
   );
+  mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.5) 45%, transparent 85%);
   opacity: 0;
-  transform: translateX(-24%);
+  transform: translateX(-12%);
   transition:
     opacity 260ms ease,
     transform 480ms var(--ease-out);
 }
 @media (hover: hover) {
   .arow:hover::after {
-    opacity: 1;
+    opacity: 0.22;
     transform: none;
   }
 }
 .arow.sel::after {
-  opacity: 1;
+  opacity: 0.38;
   transform: none;
+}
+.desktop .sec-h {
+  margin-top: 22px;
 }
 .arow::before {
   content: "";
@@ -621,8 +676,8 @@
   left: 0;
   top: 50%;
   width: 3px;
-  height: 20px;
-  margin-top: -10px;
+  height: 16px;
+  margin-top: -8px;
   border-radius: 2px;
   background: var(--metal-hi);
   opacity: 0;
@@ -849,6 +904,10 @@
   background: rgba(0, 0, 0, 0.22);
   box-shadow: inset 0 0 0 1px rgba(214, 208, 198, 0.1);
 }
+.token .tl,
+.token .sp {
+  color: var(--ink);
+}
 .token .tl {
   font-size: 14px;
   line-height: 16px;
@@ -873,17 +932,33 @@
 .token.used .sp {
   color: var(--ink-3);
 }
-.token .shape.is-spent {
-  color: inherit;
+/* State marks: a filled disc in the resource colour when available, a dimmed check when used. */
+.smark {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px color-mix(in srgb, currentColor 45%, transparent);
 }
-.token .shape-action.is-spent {
+.smark.used {
+  background: none;
+  box-shadow: none;
+  color: var(--ink-off);
+}
+.tk-action {
   color: var(--action);
 }
-.token .shape-bonus.is-spent {
+.tk-bonus {
   color: var(--bonus);
 }
-.token .shape-reaction.is-spent {
+.tk-reaction {
   color: var(--reaction);
+}
+.tokens.three {
+  grid-template-columns: repeat(3, 1fr);
 }
 /* Compact strip (phone): sticky, takes no layout space, appears once the band has scrolled away. */
 .turn-strip {
@@ -945,14 +1020,8 @@
   font-size: 14px;
   font-weight: 700;
 }
-.turn-mini .shape-action {
-  color: var(--action);
-}
-.turn-mini .shape-bonus {
-  color: var(--bonus);
-}
-.turn-mini .shape-reaction {
-  color: var(--reaction);
+.turn-mini > span {
+  display: inline-flex;
 }
 .turn-strip .end-turn {
   min-height: 40px;
@@ -985,15 +1054,12 @@
 
 /* Initiative order: the active character carries the turn's amber marker on your turn. */
 .ord.now {
-  background: linear-gradient(180deg, #45484e, #393c42);
-  box-shadow:
-    inset 0 0 0 1px var(--metal-hi),
-    var(--reflection);
+  background: rgba(214, 208, 198, 0.1);
+  box-shadow: inset 0 0 0 1px var(--metal-hi);
 }
 .ord.now.mine {
-  box-shadow:
-    inset 0 0 0 1px var(--amber),
-    var(--reflection);
+  background: rgba(231, 178, 90, 0.1);
+  box-shadow: inset 0 0 0 1px var(--amber);
 }
 .ord.now.mine .num {
   color: var(--amber-hi);
@@ -1304,4 +1370,18 @@
 }
 .arow .main:focus-visible .nm {
   color: #fffaf0;
+}
+
+/* Undo confirmation: a green mark and edge so the restored state reads at a glance. */
+.toast.restored-toast {
+  gap: 10px;
+  justify-content: flex-start;
+  box-shadow:
+    inset 3px 0 0 var(--heal),
+    var(--reflection),
+    0 12px 32px rgba(0, 0, 0, 0.6);
+}
+.toast.restored-toast .ico {
+  color: var(--heal);
+  flex: none;
 }

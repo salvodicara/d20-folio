@@ -385,6 +385,22 @@ The review asked for composition, materials and scale, not more gold frames.
 - **Primary button** moved from saturated orange to metal-amber `#F2CD86 → #E7B25A → #C79142`
   with dark ink. Level-up reads «Incantesimi preparati: 10».
 
+## 11. Round 4 (2026-12-18, final polish after the third review)
+
+- **Undo shows what came back.** After «Annulla» a confirmation toast with a green mark reads
+  «Danni annullati · PF 24 · 9 temporanei · Concentrazione attiva». The concentration chip
+  returns at full colour with a short blue glow (never from grey); temporary HP brighten.
+- **Turn states at phone scale:** a filled disc in the resource colour when available, a dimmed
+  check when used, always with the word. Movement shows only on your own turn.
+- **Flat resources and states.** Danni/Cure, slots, chips and the initiative order are flat (a
+  quiet fill and a hairline). Relief, lit edge and reflection stay on real commands (primary
+  button, «Fine turno», sheet buttons). Concentration is tinted blue as the active state; amber
+  stays on the turn.
+- **Action rows.** Sockets have a thin burnished edge and a local gloss; desktop groups have more
+  space above their headings. Selection is a wash of the icon's own colour plus a short side mark.
+- **Desktop class presence.** A very faint class light runs behind the whole top band and fades
+  before the HP numbers; the engraved sigil is larger (380 px) and cropped by the band's edge.
+
 ## Sources read tonight
 
 - Riot, "Clarity in League".

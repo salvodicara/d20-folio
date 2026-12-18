@@ -133,6 +133,13 @@ export function undoRow(id, { fromToast = false } = {}) {
   ui.banner = null;
   ui.toast = null;
   ui.diaryOpen = null;
+  // A visible confirmation of what came back, e.g. «Danni annullati · PF 24 · 9 temporanei · Concentrazione attiva».
+  const restored = Object.fromEntries(changes.map(([k, , b]) => [k, b]));
+  const back = [];
+  if ("hp" in restored) back.push(`PF ${restored.hp}`);
+  if (restored.temp) back.push(`${restored.temp} temporanei`);
+  if (restored.conc) back.push("Concentrazione attiva");
+  showToast([undoTitle(row), ...back].join(" · "), null, { restored: true });
   render();
 }
 
@@ -311,13 +318,13 @@ function turnBand() {
     const spent = !c.turn[kind];
     // «Bonus» is read as a masculine noun on its own, so its state agrees with it.
     const usedWord = kind === "bonus" ? "usato" : "usata";
-    return `<button class="token press${spent ? " used" : ""}" data-act="explain" data-x="t-${kind}" data-k="tok-${kind}" aria-label="${COST_NAME[kind]} ${spent ? "usata" : "disponibile"}">${shape(kind, { spent, size: 22 })}<span class="tl">${label}</span><span class="sp">${spent ? usedWord : "disponibile"}</span></button>`;
+    return `<button class="token press tk-${kind}${spent ? " used" : ""}" data-act="explain" data-x="t-${kind}" data-k="tok-${kind}" aria-label="${COST_NAME[kind]} ${spent ? "usata" : "disponibile"}">${stateMark(spent)}<span class="tl">${label}</span><span class="sp">${spent ? usedWord : "disponibile"}</span></button>`;
   };
   return `<section class="turn frame${mine ? "" : " not-mine"}" aria-label="${mine ? "Il tuo turno" : `Turno di ${c.current}`} · Round ${c.round}" data-k="turnband">
     ${mine ? '<span class="turn-edge" aria-hidden="true"></span>' : ""}<div class="turn-head">${mine ? `<img class="turn-emblem" src="${CHAR.emblem}" alt="" width="30" height="30">` : ""}<span class="turn-title"><span class="tt">${mine ? "Il tuo turno" : `Turno di ${c.current}`}</span><span class="tr">Round ${c.round}</span></span>
     ${mine ? `<button class="end-turn press" data-act="end-turn" data-k="end-turn">${lu("hourglass", 18)}Fine turno</button>` : ""}</div>
-    <div class="tokens">${tok("action", "Azione")}${tok("bonus", "Bonus")}${tok("reaction", "Reazione")}
-      <span class="token move" aria-label="Movimento rimasto ${c.move} metri">${lu("footprints", 22)}<span class="tl num">${c.move} m</span><span class="sp">movimento</span></span></div>
+    <div class="tokens${mine ? "" : " three"}">${tok("action", "Azione")}${tok("bonus", "Bonus")}${tok("reaction", "Reazione")}
+      ${mine ? `<span class="token move" aria-label="Il tuo movimento rimasto: ${c.move} metri">${lu("footprints", 22)}<span class="tl num">${c.move} m</span><span class="sp">movimento</span></span>` : ""}</div>
   </section>`;
 }
 
@@ -325,11 +332,18 @@ function turnBand() {
  * The compact turn strip (phone): a sticky 48 px line that appears once the full band has
  * scrolled away. It takes no layout space (negative margin), so showing it never moves the list.
  */
+/** Turn-resource state at phone scale: a filled disc when available, a dimmed check when used. */
+function stateMark(used, size = 20) {
+  return used
+    ? `<span class="smark used" aria-hidden="true">${lu("check", size - 4)}</span>`
+    : `<span class="smark" aria-hidden="true" style="width:${size}px;height:${size}px"></span>`;
+}
+
 function turnStrip() {
   const c = state.combat;
   if (!c) return "";
   const mine = c.current === "Mirel";
-  const mini = ["action", "bonus", "reaction"].map((k) => shape(k, { spent: !c.turn[k], size: 14 })).join("");
+  const mini = ["action", "bonus", "reaction"].map((k) => `<span class="tk-${k}${c.turn[k] ? "" : " used"}">${stateMark(!c.turn[k], 16)}</span>`).join("");
   return `<div class="turn-strip${mine ? "" : " not-mine"}" data-k="turnstrip"><span class="tt">${mine ? "Il tuo turno" : `Turno di ${c.current}`}</span>${mine ? `<span class="turn-mini" aria-hidden="true">${mini}<span class="num">${c.move} m</span></span><button class="end-turn press" data-act="end-turn" data-k="end-turn@strip">Fine turno</button>` : ""}</div>`;
 }
 
@@ -607,6 +621,10 @@ function syncTurnStrip() {
 
 function afterRender() {
   syncTurnStrip();
+  appRoot.querySelectorAll(".arow").forEach((r) => {
+    const art = r.querySelector(".socket")?.style.getPropertyValue("--art");
+    if (art) r.style.setProperty("--art", art);
+  });
   appRoot.querySelectorAll(".statusband, .strip").forEach((b) => b.classList.toggle("overflow", b.scrollWidth > b.clientWidth + 2));
   playFx();
   if (ui.wipe) {
@@ -651,7 +669,7 @@ function playFx() {
     appRoot.querySelectorAll(".hp-num").forEach((el) => el.animate([{ color: cur.hp < prev.hp ? "var(--dmg)" : "var(--heal)" }, { color: "var(--ink)" }], { duration: RM ? 120 : 900, easing: ease }));
   }
   if (prev.temp !== cur.temp && !RM) {
-    appRoot.querySelectorAll(".hpbar .tseg, .temp-btn").forEach((el) => el.animate([{ opacity: cur.temp > prev.temp ? 0 : 1 }, { opacity: 1 }], { duration: 500, easing: ease }));
+    appRoot.querySelectorAll(".hpbar .tseg, .temp-btn").forEach((el) => el.animate([{ filter: cur.temp > prev.temp ? "brightness(1.8)" : "brightness(0.6)" }, { filter: "none" }], { duration: 900, easing: ease }));
   }
   cur.slots.forEach((left, i) => {
     const was = prev.slots[i];
@@ -666,7 +684,8 @@ function playFx() {
   });
   if (prev.conc && !cur.conc) extinguishConc(prev.conc);
   if (!prev.conc && cur.conc) {
-    appRoot.querySelectorAll('[data-k="chip-conc"]').forEach((el) => el.animate([{ opacity: 0.2, filter: "grayscale(1) brightness(0.6)" }, { opacity: 1, filter: "none" }], { duration: RM ? 120 : 700, easing: ease }));
+    // Restored: the chip appears at full colour at once and glows, so it never reads as inactive.
+    appRoot.querySelectorAll('[data-k="chip-conc"]').forEach((el) => el.animate([{ boxShadow: "0 0 0 2px rgba(121,184,255,0.9), 0 0 18px rgba(121,184,255,0.7)" }, { boxShadow: "0 0 0 1px rgba(121,184,255,0.55), 0 0 0 rgba(121,184,255,0)" }], { duration: RM ? 120 : 1400, easing: ease }));
   }
   if (prev.turn && cur.turn && prev.turn !== cur.turn) {
     const p = JSON.parse(prev.turn);
@@ -693,8 +712,8 @@ function extinguishConc(name) {
 /* ------------------------------------------------------------------ toast */
 
 let toastTimer;
-export function showToast(text, rowId = null) {
-  ui.toast = { text, rowId, id: Date.now() };
+export function showToast(text, rowId = null, { restored = false } = {}) {
+  ui.toast = { text, rowId, restored, id: Date.now() };
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => { ui.toast = null; renderToast(); }, params.has("demo") ? 3600 : 6000);
 }
@@ -707,7 +726,7 @@ function renderToast() {
   if (t.id === lastToastId) return;
   lastToastId = t.id;
   toastRoot.classList.toggle("top", ui.layout === "phone" && ui.stack.length > 0);
-  toastRoot.innerHTML = `<div class="toast" role="status"><span>${esc(t.text)}</span>${t.rowId ? `<button class="btn press" data-act="toast-undo" data-id="${t.rowId}" data-k="toast-undo">Annulla</button>` : ""}</div>`;
+  toastRoot.innerHTML = `<div class="toast${t.restored ? " restored-toast" : ""}" role="status">${t.restored ? lu("undo", 18) : ""}<span>${esc(t.text)}</span>${t.rowId ? `<button class="btn press" data-act="toast-undo" data-id="${t.rowId}" data-k="toast-undo">Annulla</button>` : ""}</div>`;
   enter(toastRoot.firstElementChild, { y: 12, dur: 220 });
 }
 
