@@ -82,10 +82,13 @@ from general knowledge only: no capture of it exists yet, so each function sourc
 
 ## What is thin or missing
 
-Clickable but thin: P19 conditions (three conditions and the exhaustion counter), P21 campaign,
-the long rest, the rolled level-up HP, «Testo intero». Not built: P0 first access, P18 the 0 HP
-state, P22 the DM view, P23 homebrew, P24 summoned creatures, P25 account and devices, the tablet
-layout, and the English strings (the prototype is Italian only).
+Clickable but thin: P18 the 0 HP state (deal 37+ damage with «Danni/Cure»: death saves, «Segna
+stabilizzato», «Riporta in vita»), P19 conditions (from the menu on phone, from «+» on desktop),
+P20 cover (inside the CA explanation; not in the combat bar), P21 campaign, P25 account (one menu
+sheet, no sync states), the long rest, the rolled level-up HP, «Testo intero». Not built: P0 first
+access, P22 the DM view (the side panel only simulates the DM), P23 homebrew, P24 summoned
+creatures, the hover preview, «Ridai» and «Correggi», the tablet layout, 200 % zoom, and the
+English strings (the prototype is Italian only).
 
 ## Credits and licences
 

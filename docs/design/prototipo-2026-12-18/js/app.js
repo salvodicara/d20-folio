@@ -26,6 +26,8 @@ function initialState() {
     hitDice: 5,
     arcaneRecovery: 1,
     acOverride: null,
+    cover: 0,
+    dying: null,
     combat: null,
     brennaInvisible: true,
     cast: [
@@ -66,9 +68,9 @@ function clock() { const m = minute++; return `21:${String(m).padStart(2, "0")}`
 
 function seedDiary() {
   diary = [
-    { id: ++seq, time: "20:41", text: "Invisibilità su Brenna (2°)", detail: "Concentrazione · durata fino a 1 ora", patch: {}, children: [], struck: false },
-    { id: ++seq, time: "20:40", text: "Vita Falsata (1°)", detail: "2d4 = 5, + 4 → 9 PF temporanei", patch: {}, children: [], struck: false },
-    { id: ++seq, time: "20:38", text: "Armatura Magica", detail: "Gratis con Iniziato alla Magia · CA 14", patch: {}, children: [], struck: false },
+    { id: ++seq, time: "20:41", text: "Invisibilità su Brenna (2°)", detail: "Concentrazione · durata fino a 1 ora", patch: [], children: [], struck: false },
+    { id: ++seq, time: "20:40", text: "Vita Falsata (1°)", detail: "2d4 = 5, + 4 → 9 PF temporanei", patch: [], children: [], struck: false },
+    { id: ++seq, time: "20:38", text: "Armatura Magica", detail: "Gratis con Iniziato alla Magia · CA 14", patch: [], children: [], struck: false },
   ];
 }
 seedDiary();
@@ -78,16 +80,28 @@ export function commit({ text, detail = "", tag = null, toast = null, parent = n
   const before = clone(state);
   mutate(state);
   const after = clone(state);
-  const patch = {};
-  for (const k of Object.keys(after)) {
-    if (JSON.stringify(before[k]) !== JSON.stringify(after[k])) patch[k] = [before[k], after[k]];
-  }
+  // Leaf-level patch, so undoing an older row leaves later, unrelated changes in place.
+  const patch = diffPaths(before, after);
   const row = { id: ++seq, time: clock(), text, detail, tag, patch, children: [], struck: false, inCombat, kind };
   if (parent) parent.children.push(row.id);
   diary.unshift(row);
   if (toast) showToast(toast, row.id);
   render();
   return row;
+}
+
+function isObj(v) { return v && typeof v === "object" && !Array.isArray(v); }
+function diffPaths(a, b, prefix = "", out = []) {
+  if (isObj(a) && isObj(b)) {
+    for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) diffPaths(a[k], b[k], prefix ? `${prefix}.${k}` : k, out);
+  } else if (JSON.stringify(a) !== JSON.stringify(b)) out.push([prefix, a, b]);
+  return out;
+}
+function setPath(obj, path, val) {
+  const keys = path.split(".");
+  let o = obj;
+  for (const k of keys.slice(0, -1)) { if (!isObj(o[k])) return; o = o[k]; }
+  o[keys.at(-1)] = val === undefined ? undefined : clone(val);
 }
 
 function findRow(id) { return diary.find((r) => r.id === id); }
@@ -104,9 +118,9 @@ export function undoRow(id, { fromToast = false } = {}) {
   const changes = [];
   const undoOne = (r) => {
     for (const childId of r.children) undoOne(findRow(childId));
-    for (const [k, [b, a]] of Object.entries(r.patch)) {
+    for (const [k, b, a] of r.patch) {
       changes.push([k, a, b]);
-      state[k] = clone(b);
+      setPath(state, k, b);
     }
     r.struck = true;
   };
@@ -120,7 +134,7 @@ export function restoreRow(id) {
   const row = findRow(id);
   if (!row || !row.struck) return;
   const redo = (r) => {
-    for (const [k, [, a]] of Object.entries(r.patch)) state[k] = clone(a);
+    for (const [k, , a] of r.patch) setPath(state, k, a);
     r.struck = false;
     for (const c of r.children) redo(findRow(c));
   };
@@ -139,7 +153,7 @@ function describeChanges(changes, row) {
   if (firstLast.hp) out.push(`PF ${firstLast.hp[0]} → ${firstLast.hp[1]}`);
   if (firstLast.temp) out.push(`PF temporanei ${firstLast.temp[0]} → ${firstLast.temp[1]}`);
   if (firstLast.conc && firstLast.conc[1]) out.push(`Concentrazione su ${firstLast.conc[1]} di nuovo attiva`);
-  if (firstLast.slots) out.push("Slot come prima");
+  if (Object.keys(firstLast).some((k) => k.startsWith("slots."))) out.push("Slot come prima");
   if (firstLast.acOverride) out.push("CA di nuovo calcolata");
   for (const cid of row.children) {
     const c = findRow(cid);
@@ -160,7 +174,9 @@ function rich(text, terms = true) {
     .replace(/\[\[(.+?)\|(.+?)\]\]/g, (_, l, id) => (terms ? `<button class="term" data-act="push" data-x="${id}" data-k="t-${id}">${l}</button>` : l));
 }
 
-const acValue = () => (state.acOverride ? state.acOverride.value : 14);
+const COVER = { 0: "Nessuna", 2: "Mezza +2", 5: "Tre quarti +5", 9: "Totale" };
+const acBase = () => (state.acOverride ? state.acOverride.value : 14);
+const acValue = () => acBase() + (state.cover === 9 ? 0 : state.cover);
 
 /** An explainable value: a button with the dotted underline and an accessible name. */
 function xv(id, inner, aria, { cls = "", ctx = "" } = {}) {
@@ -169,7 +185,7 @@ function xv(id, inner, aria, { cls = "", ctx = "" } = {}) {
 }
 
 function art(path, { gray = false } = {}) {
-  return `<img class="art${gray ? " gray" : ""}" src="${ART}/${path}.webp" alt="" loading="lazy" decoding="async">`;
+  return `<img class="art${gray ? " gray" : ""}" src="${ART}/${path}.webp" alt="" width="40" height="40" loading="lazy" decoding="async">`;
 }
 
 function spellArt(id, gray) { return art(`spell/${id}`, { gray }); }
@@ -196,10 +212,18 @@ function canPay(lvl) {
 /* ------------------------------------------------------------------ shell pieces */
 
 function emblem({ big = false } = {}) {
-  return `<span class="emblem" data-k="emblem"><img src="${CHAR.emblem}" alt=""><span class="lvl">${state.level}</span></span>`;
+  return `<span class="emblem" data-k="emblem"><img src="${CHAR.emblem}" alt="" width="40" height="40"><span class="lvl">${state.level}</span></span>`;
 }
 
 function hpBlock({ ctx = "" } = {}) {
+  if (state.dying) {
+    const d = state.dying;
+    const label = d.dead ? "Morto" : d.s >= 3 ? "Stabile" : "Morente";
+    return `<div class="hp">
+      <div class="hp-top">${xv("hp", `<span class="lbl">PF</span><span class="u num">0</span><small>/${state.hpMax}</small>`, `Punti ferita 0, ${label}`, { cls: "hp-num", ctx })}
+</div>
+      <button class="dying-btn press" data-act="open" data-kind="death" data-k="death${ctx}" aria-label="${label}: ${d.s} successi, ${d.f} fallimenti">${label}<span class="mini-pips" aria-hidden="true">${[0, 1, 2].map((i) => `<i class="${i < d.s ? "ok" : ""}"></i>`).join("")}<b></b>${[0, 1, 2].map((i) => `<i class="${i < d.f ? "ko" : ""}"></i>`).join("")}</span></button></div>`;
+  }
   const low = state.hp <= state.hpMax * 0.25;
   const fill = Math.max(0, state.hp / state.hpMax);
   const tmp = Math.min(state.temp / state.hpMax, 1 - fill);
@@ -243,8 +267,8 @@ function statusChips() {
   for (const c of shown) chips.push(`<button class="chip press cond" data-act="explain" data-x="${COND[c].term}" data-k="chip-${c}">${gi("g-condition", 18)}${COND[c].name}</button>`);
   if (conds.length > 2) chips.push(`<button class="chip press" data-act="open" data-kind="conditions" data-k="chip-more">+${conds.length - 2}</button>`);
   if (state.conc) chips.push(`<button class="chip press" data-act="explain" data-x="conc" data-k="chip-conc">${gi("g-concentration", 18)}Concentrazione: ${state.conc}</button>`);
-  if (state.insp) chips.push(`<button class="chip press insp" data-act="explain" data-x="insp" data-k="chip-insp">${gi("g-inspiration", 18)}Ispirazione Eroica</button>`);
-  chips.push(`<button class="chip chip-add press" data-act="open" data-kind="conditions" data-k="chip-add" aria-label="Condizioni e Indebolimento">${lu("plus", 18)}</button>`);
+  if (state.insp) chips.push(`<button class="chip press insp" data-act="explain" data-x="insp" data-k="chip-insp" aria-label="Ispirazione Eroica, spiegazione disponibile">${gi("g-inspiration", 18)}${ui.layout === "phone" ? "Ispirazione" : "Ispirazione Eroica"}</button>`);
+  if (ui.layout === "desktop") chips.push(`<button class="chip chip-add press" data-act="open" data-kind="conditions" data-k="chip-add" aria-label="Condizioni e Indebolimento">${lu("plus", 18)}</button>`);
   return chips.join("");
 }
 
@@ -386,7 +410,7 @@ function diaryHTML() {
   const rows = diary.map((r) => {
     const open = ui.diaryOpen === r.id;
     const actions = open
-      ? `<div class="ex-actions">${r.struck ? `<button class="btn press" data-act="restore" data-id="${r.id}" data-k="restore-${r.id}">${lu("undo", 18)}Ripristina</button>` : Object.keys(r.patch).length ? `<button class="btn press" data-act="undo-row" data-id="${r.id}" data-k="undo-${r.id}">${lu("undo", 18)}Annulla</button>` : ""}</div>`
+      ? `<div class="ex-actions">${r.struck ? `<button class="btn press" data-act="restore" data-id="${r.id}" data-k="restore-${r.id}">${lu("undo", 18)}Ripristina</button>` : r.patch.length ? `<button class="btn press" data-act="undo-row" data-id="${r.id}" data-k="undo-${r.id}">${lu("undo", 18)}Annulla</button>` : ""}</div>`
       : "";
     return `<button class="drow press${r.struck ? " struck" : ""}${open ? " open" : ""}" data-act="diary-row" data-id="${r.id}" data-k="drow-${r.id}" data-rk="${r.kind || ""}" aria-expanded="${open}">
       <span class="when-t">${r.time}</span><div class="dt">${esc(r.text)}</div>${r.detail ? `<div class="dd">${esc(r.detail)}</div>` : ""}${r.tag ? `<span class="tagx">${r.tag}</span>` : ""}</button>${actions}`;
@@ -422,7 +446,7 @@ function hpFlowHTML() {
       <form data-form="hp-amount"><div class="field"><label for="f-amt">${label}</label><input id="f-amt" data-k="f-amt" inputmode="numeric" autocomplete="off" value="${esc(f.amount)}"></div>
       ${m === "dmg" ? `<div class="typechips" role="group" aria-label="Tipo di danno">${["contundenti", "perforanti", "taglienti", "fuoco", "freddo", "veleno"].map((t) => `<button type="button" aria-pressed="${f.type === t}" data-act="hp-type" data-type="${t}" data-k="type-${t}">${t}</button>`).join("")}</div>` : ""}
       <button class="btn btn-primary btn-wide press" type="submit" data-k="hp-apply">Applica</button></form>
-      ${m === "dmg" && !f.attackTotal ? `<button class="optrow press" style="margin-top:10px" data-act="hp-attack" data-k="hp-attack">Colpito da un attacco<span class="r">chiede il totale</span></button>` : ""}`;
+      ${m === "dmg" && !f.attackTotal ? `<button class="optrow press" style="margin-top:10px" data-act="hp-attack" data-k="hp-attack">Colpito da un attacco</button>` : ""}`;
   }
   if (f.step === "result") {
     const req = f.conc;
@@ -449,7 +473,7 @@ function hpFlowHTML() {
   return "";
 }
 
-function spellArtInline(id) { return `<img src="${ART}/spell/${id}.webp" alt="" style="width:28px;height:28px;border-radius:6px;vertical-align:-8px;margin-right:10px">`; }
+function spellArtInline(id) { return `<img src="${ART}/spell/${id}.webp" alt="" width="28" height="28" style="width:28px;height:28px;border-radius:6px;vertical-align:-8px;margin-right:10px">`; }
 
 /* ------------------------------------------------------------------ shell render */
 
@@ -489,7 +513,7 @@ export function render() {
 function homeHTML() {
   return `<div class="light-pool"></div>${ui.layout === "phone" ? statusBar() : ""}
     <div class="home"><h1 class="t-name">I miei personaggi</h1>
-    <button class="pc press" data-act="open-sheet" data-k="pc-mirel"><img src="${CHAR.emblem}" alt=""><span><span class="t-name">Mirel Vesk</span><br><span class="sub">Mago 5 · La Torre Spezzata</span></span><span class="hpm num">24/37<small>PF</small></span></button>
+    <button class="pc press" data-act="open-sheet" data-k="pc-mirel"><img src="${CHAR.emblem}" alt="" width="40" height="40"><span><span class="t-name">Mirel Vesk</span><br><span class="sub">Mago 5 · La Torre Spezzata</span></span><span class="hpm num">24/37<small>PF</small></span></button>
     <button class="pc press" data-act="noop" data-k="pc-new" style="grid-template-columns:56px 1fr"><span class="glyph-tile" style="width:56px;height:56px;border-radius:50%">${lu("plus", 22)}</span><span class="t-name" style="font-size:16px">Nuovo personaggio</span></button></div>`;
 }
 
@@ -740,10 +764,13 @@ FRAMES.explain = (p) => {
   }
   let edit = "";
   if (p.edit) {
-    edit = `<form data-form="override" class="card-inline"><div class="field"><label for="f-ov">Nuovo valore</label><input id="f-ov" data-k="f-ov" inputmode="numeric" value="${acValue()}"></div>
+    edit = `<form data-form="override" class="card-inline"><div class="field"><label for="f-ov">Nuovo valore</label><input id="f-ov" data-k="f-ov" inputmode="numeric" autocomplete="off" value="${acValue()}"></div>
       <div class="field"><label for="f-why">Perché</label><input id="f-why" class="text" data-k="f-why" autocomplete="off"></div>
       <div class="btn-row"><button type="button" class="btn press" data-act="ov-cancel" data-k="ov-cancel">Annulla</button><button class="btn btn-primary press" type="submit" data-k="ov-save">Salva</button></div></form>`;
   }
+  const cover = p.id === "ac"
+    ? `<h3 class="sec-h">Copertura</h3><div class="seg seg4" role="group" aria-label="Copertura">${Object.entries(COVER).map(([v, l]) => `<button type="button" aria-pressed="${state.cover === Number(v)}" data-act="cover" data-v="${v}" data-k="cover-${v}">${l}</button>`).join("")}</div>${state.cover ? `<p class="rule" style="margin-top:8px">Vale solo contro chi attacca dall'altro lato dell'ostacolo.${state.cover === 9 ? " Con copertura totale non puoi essere bersaglio diretto." : ""}</p>` : ""}`
+    : "";
   const actions = [];
   if (e.overridable && !p.edit) {
     actions.push(e.manual ? `<button class="btn press" data-act="ov-reset" data-k="ov-reset">Torna al calcolato</button>` : `<button class="btn press" data-act="ov-edit" data-k="ov-edit">${lu("pen", 16)}Correggi a mano</button>`);
@@ -759,7 +786,7 @@ FRAMES.explain = (p) => {
     title: hasTotal ? `<span>${esc(e.label || e.title)}</span><span class="num ex-big" aria-label=" ${esc(e.total)}">${esc(e.total)}</span>` : esc(e.title),
     label: e.label || e.title,
     focus: p.edit ? "#f-ov" : initForm ? "#f-init" : null,
-    body: `${initForm}${parts ? `<ul class="parts">${parts}</ul>` : ""}${e.note ? `<p class="ex-note">${rich(e.note)}</p>` : ""}${manual}${edit}
+    body: `${initForm}${parts ? `<ul class="parts">${parts}</ul>` : ""}${e.note ? `<p class="ex-note">${rich(e.note)}</p>` : ""}${manual}${edit}${cover}
       <p class="src${e.tableRule ? " table" : ""}">${gi("g-journal", 16)}${esc(e.src || "")}</p>
       ${e.rule ? `<p class="rule">${rich(e.rule)}</p>` : ""}
       ${e.when ? `<p class="when"><b>Quando si usa:</b> ${rich(e.when)}</p>` : ""}
@@ -788,6 +815,10 @@ FRAMES.detail = (p) => {
       tail = `<div class="card-inline" data-k="cast-card"><p>I bersagli tirano <b>TS Destrezza</b>, ${xv("spell-dc", `<span class="u">CD 15</span>`, "CD 15", { ctx: "cast" })}. Tu tira <b>8d6</b> fuoco.</p>
         <form data-form="fb-dmg" class="d20row"><span class="roll-pill">${d20()} Tira 8d6</span><div class="field" style="width:140px"><label for="f-fbd">Danni (facoltativo)</label><input id="f-fbd" data-k="f-fbd" inputmode="numeric" autocomplete="off" value="${esc(flow.dmg ?? "")}"></div></form>
         ${flow.dmgDone ? `<p class="result-line" style="margin-top:8px">${flow.dmg} danni da fuoco annotati</p>` : ""}</div>`;
+    } else if (flow && flow.done && sp.value === "+7") {
+      const ac = state.combat ? 11 : null;
+      tail = `<div class="card-inline" data-k="cast-card"><form data-form="cast-d20" class="d20row"><span class="roll-pill">${d20()} Tira 1d20+7${ac ? `<span class="vs"> · contro CA ${ac}</span>` : ""}</span><div class="field"><label for="f-cast">d20 (facoltativo)</label><input id="f-cast" data-k="f-cast" inputmode="numeric" maxlength="2" autocomplete="off"></div></form>
+        ${flow.out ? `<div class="outcome"><span class="num">${flow.out.total}</span><span class="${flow.out.hit ? "ok" : "ko"}">${flow.out.hit ? "Colpito · tira 2d10 fuoco" : "Mancato · metà danni (Trucchetto Potente)"}</span></div>` : ""}</div>`;
     } else if (flow && flow.done) {
       tail = `<p class="result-line">${sp.name} lanciato.</p>`;
     } else {
@@ -864,8 +895,10 @@ FRAMES.menu = () => ({
   body: `<div class="list" style="padding-top:4px">
     <button class="menu-item press" data-act="open" data-kind="diary" data-k="m-diary">${lu("diary")}Diario<span class="r">${diary.filter((r) => !r.struck).length} righe</span></button>
     <button class="menu-item press" data-act="open" data-kind="rest" data-k="m-rest">${lu("moon")}Riposo</button>
+    <button class="menu-item press" data-act="open" data-kind="conditions" data-k="m-cond">${gi("g-condition", 22)}Condizioni<span class="r">${state.conditions.length ? state.conditions.map((c) => COND[c].name).join(", ") : "nessuna"}</span></button>
     <button class="menu-item press" data-act="open" data-kind="levelup" data-k="m-level">${lu("award")}Sali al ${state.level + 1}° livello</button>
     <button class="menu-item press" data-act="open" data-kind="campaign" data-k="m-camp">${lu("users")}Campagna<span class="r">La Torre Spezzata</span></button>
+    <button class="menu-item press" data-act="open" data-kind="account" data-k="m-account">${lu("users")}Account<span class="r">Salvato</span></button>
     <button class="menu-item press" data-act="lang" data-k="m-lang">${lu("languages")}Lingua<span class="r">Italiano</span></button>
     <button class="menu-item press" data-act="advice" data-k="m-advice" aria-pressed="${ui.advice}">${lu("bulb")}Consiglio<span class="r">${ui.advice ? "Attivo" : "Spento"}</span></button>
     <button class="menu-item press" data-act="open" data-kind="credits" data-k="m-credits">${lu("info")}Crediti</button>
@@ -891,7 +924,7 @@ function recapText() {
 FRAMES.recap = () => ({
   title: "Resoconto",
   label: "Resoconto",
-  body: `<p class="s-meta">Sessione di oggi · righe annullate escluse</p><div class="card-inline"><p style="color:var(--ink);font-size:16px;line-height:24px;margin:0" data-k="recap-text">${esc(recapText())}</p></div>
+  body: `<p class="s-meta">Sessione di oggi, 18/12</p><div class="card-inline"><p style="color:var(--ink);font-size:16px;line-height:24px;margin:0" data-k="recap-text">${esc(recapText())}</p></div>
     <button class="btn btn-primary btn-wide press" data-act="copy-recap" data-k="copy">${lu("copy", 18)}Copia</button>`,
 });
 
@@ -956,10 +989,10 @@ FRAMES.levelup = () => {
   return {
     title: "Sali al 6° livello",
     label: "Livello",
-    body: `<div class="detail-head"><span class="emblem" style="width:72px;height:72px" data-k="lvl-emblem"><img src="${CHAR.emblem}" alt="" style="width:68px;height:68px"><span class="lvl" style="min-width:26px;height:26px;font-size:14px;line-height:23px">${l.step === "news" ? 6 : 5}</span></span><p class="s-meta" style="margin:0">Mago ${l.step === "news" ? 6 : 5} · Invocatore</p></div>
+    body: `<div class="detail-head"><span class="emblem" style="width:72px;height:72px" data-k="lvl-emblem"><img src="${CHAR.emblem}" alt="" width="68" height="68" style="width:68px;height:68px"><span class="lvl" style="min-width:26px;height:26px;font-size:14px;line-height:23px">${l.step === "news" ? 6 : 5}</span></span><p class="s-meta" style="margin:0">Mago ${l.step === "news" ? 6 : 5} · Invocatore</p></div>
       <h3 class="sec-h">Punti ferita</h3>
       <div class="list"><button class="optrow press" data-act="lvl-fixed" data-k="lvl-fixed" aria-pressed="${l.step === "news"}">+7 fissi<span class="r">4 + Costituzione 3</span></button>
-      <button class="optrow press" data-act="noop" data-k="lvl-roll">Tira 1d6+3<span class="r">poi scrivi il risultato</span></button></div>${news}`,
+      <button class="optrow press" data-act="noop" data-k="lvl-roll">Tira 1d6+3<span class="r"></span></button></div>${news}`,
     after: (el) => {
       if (l.animate) {
         l.animate = false;
@@ -1044,6 +1077,33 @@ FRAMES.campaign = () => ({
     <button class="btn btn-wide press" data-act="noop" data-k="invite" style="margin-top:12px">${lu("users", 18)}Invita al tavolo</button>`,
 });
 
+FRAMES.death = () => {
+  const d = state.dying || { s: 0, f: 0 };
+  const pips = (n, cls) => Array.from({ length: 3 }, (_, i) => `<span class="pip ${i < n ? cls : ""}"></span>`).join("");
+  const state3 = d.dead ? "Morto" : d.s >= 3 ? "Stabile" : "Morente";
+  return {
+    title: `0 PF · ${state3}`,
+    label: "Tiri contro la morte",
+    focus: d.dead || d.s >= 3 ? null : "#f-death",
+    body: `<div class="rows"><div class="vrow"><span class="nm">Successi</span><span class="pips">${pips(d.s, "ok")}</span></div><div class="vrow"><span class="nm">Fallimenti</span><span class="pips">${pips(d.f, "ko")}</span></div></div>
+      ${d.dead ? `<button class="btn btn-wide press" data-act="revive" data-k="revive" style="margin-top:12px">Riporta in vita</button>`
+        : d.s >= 3 ? `<p class="rule">Stabile: non tiri più. Torni a 1 PF dopo 1d4 ore, o prima se qualcuno ti cura.</p>`
+        : `<form data-form="death-d20" class="card-inline d20row"><span class="roll-pill">${d20()} Tira 1d20 · CD 10</span><div class="field"><label for="f-death">Il tuo d20</label><input id="f-death" data-k="f-death" inputmode="numeric" maxlength="2" autocomplete="off"></div></form>
+          <button class="btn btn-wide press" data-act="stabilize" data-k="stabilize">Segna stabilizzato</button>`}
+      <p class="src">${gi("g-journal", 16)}SRD 5.2.1 · Glossario delle regole · Tiri contro la morte</p>
+      <p class="rule">All'inizio del tuo turno tira 1d20: 10 o più è un successo. Un 20 ti riporta a 1 PF, un 1 vale due fallimenti. Tre successi: stabile; tre fallimenti: morto.</p>`,
+  };
+};
+
+FRAMES.account = () => ({
+  title: "Account e dispositivi",
+  label: "Account",
+  body: `<div class="list"><div class="optrow">Collegato come Mirel<span class="r">giocatore</span></div>
+    <div class="optrow">Ultimo salvataggio<span class="r">Salvato · 21:10</span></div>
+    <div class="optrow">Questo telefono<span class="r">In linea</span></div>
+    <div class="optrow">Contenuti oltre l'SRD<span class="r">Accesso da chiedere al DM</span></div></div>`,
+});
+
 FRAMES.credits = () => ({
   title: "Crediti",
   label: "Crediti",
@@ -1094,11 +1154,11 @@ function doCast(sp, lvl, exception) {
     }
   );
   ui.castFlow = { id: sp.id, done: true, row: row.id };
-  if (sp.id === "fireball") {
+  if (sp.id === "fireball" || sp.value === "+7") {
     ui.stack = [ui.stack[0]];
     ui.stack[0].fresh = false;
     renderOverlay();
-    setTimeout(() => surfEl?.querySelector("#f-fbd")?.focus({ preventScroll: true }), 0);
+    setTimeout(() => surfEl?.querySelector("#f-fbd, #f-cast")?.focus({ preventScroll: true }), 0);
   } else {
     closeAll();
   }
@@ -1153,7 +1213,7 @@ export function endTurn() {
 }
 
 export function dmCloseEncounter() {
-  diary.unshift({ id: ++seq, kind: "close", time: clock(), text: "Scontro chiuso dal DM", detail: `L'Ogre fugge nel bosco (${state.combat?.ogre.hp ?? 39}/68)`, patch: {}, children: [], struck: false });
+  diary.unshift({ id: ++seq, kind: "close", time: clock(), text: "Scontro chiuso dal DM", detail: `L'Ogre fugge nel bosco (${state.combat?.ogre.hp ?? 39}/68)`, patch: [], children: [], struck: false });
   state.combat = null;
   ui.encounterClosed = true;
   ui.encounterPending = false;
@@ -1183,16 +1243,16 @@ function applyHp() {
     const bloodied = after <= state.hpMax / 2;
     const row = commit(
       { text: f.attackTotal ? `Colpito: totale ${f.attackTotal} · ${n} ${f.type}` : `Danni: ${n} ${f.type}`, detail: `${fromTemp} dai PF temporanei, ${fromHp} dai PF`, kind: "hit" },
-      (s) => { s.temp -= fromTemp; s.hp = after; }
+      (s) => { s.temp -= fromTemp; s.hp = after; if (after === 0) { s.dying = { s: 0, f: 0 }; s.conc = null; s.brennaInvisible = false; } }
     );
     f.row = row.id;
     f.resultText = `${n} danni: ${fromTemp} dai PF temporanei, ${fromHp} dai PF · ${after}/${state.hpMax}${bloodied ? " · Sanguinante" : ""}`;
     f.step = "result";
-    if (state.conc) f.conc = { spell: state.conc, dc: Math.max(10, Math.floor(n / 2)), total: null };
+    if (state.conc && after > 0) f.conc = { spell: state.conc, dc: Math.max(10, Math.floor(n / 2)), total: null };
     hpRefresh(f.conc ? "#f-conc" : null);
   } else if (f.mode === "heal") {
     const after = Math.min(state.hpMax, state.hp + n);
-    commit({ text: `Cura: ${n}`, detail: `PF ${state.hp} → ${after}`, toast: `+${after - state.hp} PF` }, (s) => { s.hp = after; });
+    commit({ text: `Cura: ${n}`, detail: `PF ${state.hp} → ${after}`, toast: `+${after - state.hp} PF` }, (s) => { s.hp = after; s.dying = null; });
     ui.hp = null;
     closeAll();
     render();
@@ -1358,6 +1418,14 @@ function onClick(e) {
     }
     case "exh": { const d = Number(t.dataset.d); commit({ text: `Indebolimento ${Math.max(0, Math.min(6, state.exhaustion + d))}` }, (s) => { s.exhaustion = Math.max(0, Math.min(6, s.exhaustion + d)); }); renderOverlay(); break; }
     case "advice": ui.advice = !ui.advice; render(); break;
+    case "stabilize": commit({ text: "Stabilizzato" }, (s) => { s.dying.s = 3; }); renderOverlay(); break;
+    case "revive": commit({ text: "Riportato in vita", detail: "1 PF", toast: "Mirel torna a 1 PF" }, (s) => { s.dying = null; s.hp = 1; }); closeAll(); break;
+    case "cover": {
+      const v = Number(t.dataset.v);
+      commit({ text: `Copertura: ${COVER[v]}`, toast: `Copertura: ${COVER[v]}` }, (s) => { s.cover = v; });
+      renderOverlay();
+      break;
+    }
     default: break;
   }
 }
@@ -1431,6 +1499,14 @@ function onSubmit(e) {
       render();
       break;
     }
+    case "cast-d20": {
+      const d = parseInt(val("#f-cast"), 10);
+      if (!(d >= 1 && d <= 20)) return;
+      const total = d + 7;
+      ui.castFlow.out = { total, hit: state.combat ? total >= 11 : true };
+      renderOverlay();
+      break;
+    }
     case "use-d20": {
       const d = parseInt(val("#f-use"), 10);
       if (!(d >= 1 && d <= 20)) return;
@@ -1447,6 +1523,17 @@ function onSubmit(e) {
       ui.stack.at(-1).p.edit = false;
       commit({ text: `CA scritta a mano: ${v}`, detail: why, toast: "CA scritta a mano" }, (s) => { s.acOverride = { value: v, reason: why, by: "Mirel", date: "18/12" }; });
       setTimeout(() => surfEl?.querySelector(".s-title")?.focus(), 0);
+      break;
+    }
+    case "death-d20": {
+      const d = parseInt(val("#f-death"), 10);
+      if (!(d >= 1 && d <= 20)) return;
+      commit({ text: `Tiro contro la morte: ${d}`, detail: d === 20 ? "20: torni a 1 PF" : d >= 10 ? "Successo" : d === 1 ? "1: due fallimenti" : "Fallimento" }, (s) => {
+        if (d === 20) { s.dying = null; s.hp = 1; return; }
+        if (d >= 10) s.dying.s += 1; else s.dying.f += d === 1 ? 2 : 1;
+        if (s.dying.f >= 3) s.dying.dead = true;
+      });
+      if (!state.dying) closeAll(); else { ui.stack.at(-1).fresh = true; renderOverlay(); }
       break;
     }
     case "hd-d6": { const d = parseInt(val("#f-hd"), 10); if (d >= 1 && d <= 6) restAddHd(d); break; }

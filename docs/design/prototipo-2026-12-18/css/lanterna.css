@@ -67,7 +67,7 @@ button {
   -webkit-tap-highlight-color: transparent;
 }
 input {
-  caret-color: var(--amber);
+  caret-color: var(--ink);
 }
 .ico {
   flex: none;
@@ -719,7 +719,7 @@ body.fit-desktop .device.desktop {
   color: var(--arcane);
 }
 .chip.insp .gi {
-  color: var(--amber);
+  color: var(--ink-2);
 }
 .chip.cond .gi {
   color: var(--dmg);
@@ -1152,7 +1152,7 @@ body.fit-desktop .device.desktop {
   margin: 8px 0 4px;
 }
 .advice .ico {
-  color: var(--amber);
+  color: var(--ink-3);
 }
 
 /* ---------- Overlays ---------- */
@@ -2126,4 +2126,94 @@ body.demo-pointer #device :focus-visible {
 }
 .vital .val .ico {
   color: var(--ink-2);
+}
+
+.phone .statusband {
+  flex-wrap: wrap;
+  row-gap: 6px;
+  overflow: visible;
+}
+.phone .statusband.overflow {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.emblem .lvl {
+  min-width: 20px;
+  height: 20px;
+  font-size: 13px;
+  line-height: 17px;
+  right: -6px;
+  bottom: -5px;
+}
+.banner {
+  box-shadow: none;
+}
+.seg4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+.seg4 button {
+  font-size: 13px;
+  padding: 0 2px;
+}
+.pips {
+  display: flex;
+  gap: 8px;
+}
+.pip {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink-3);
+}
+.pip.ok {
+  background: var(--heal);
+  border-color: var(--heal);
+}
+.pip.ko {
+  background: var(--dmg);
+  border-color: var(--dmg);
+}
+.dying-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin: -8px 0 -10px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--dmg);
+  font: 700 13px/1 var(--font);
+  cursor: pointer;
+}
+.mini-pips {
+  display: inline-flex;
+  gap: 3px;
+  align-items: center;
+}
+.mini-pips i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1px solid var(--ink-3);
+}
+.mini-pips i.ok {
+  background: var(--heal);
+  border-color: var(--heal);
+}
+.mini-pips i.ko {
+  background: var(--dmg);
+  border-color: var(--dmg);
+}
+.mini-pips b {
+  width: 4px;
+}
+button,
+a,
+input {
+  touch-action: manipulation;
+}
+.surf-body,
+.palette {
+  overscroll-behavior: contain;
 }

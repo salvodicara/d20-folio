@@ -310,14 +310,16 @@ function acExplain(s) {
     when: "Chi ti attacca deve ottenere almeno 14 per colpirti.",
     overridable: true,
   };
-  if (s.acOverride) {
-    return {
-      ...base,
-      title: `Classe armatura ${s.acOverride.value}`,
-      total: String(s.acOverride.value),
-      manual: s.acOverride,
-      when: `Chi ti attacca deve ottenere almeno ${s.acOverride.value} per colpirti.`,
-    };
-  }
-  return { ...base, title: "Classe armatura 14", total: "14" };
+  const cov = s.cover === 9 ? 0 : s.cover || 0;
+  const covLabel = { 2: "copertura mezza", 5: "copertura tre quarti" }[cov];
+  if (covLabel) base.parts = [...base.parts, { l: covLabel, v: `+${cov}` }];
+  const baseVal = s.acOverride ? s.acOverride.value : 14;
+  const total = baseVal + cov;
+  return {
+    ...base,
+    title: `Classe armatura ${total}`,
+    total: String(total),
+    manual: s.acOverride || undefined,
+    when: `Chi ti attacca deve ottenere almeno ${total} per colpirti.`,
+  };
 }

@@ -331,7 +331,8 @@ async function desktop() {
   await sleep(500);
   await tap('[data-k="x-init"]', 600);
   await type("#f-init", "13");
-  await sleep(1400);
+  await sleep(1100);
+  await tap('[data-k="end-turn@rail"], [data-act="end-turn"]', 900);
   caption("Danni e Annulla", "Danni nella colonna del tavolo; dal diario, Annulla rimette tutto com'era.");
   say("L'ogre ti colpisce: 18 contundenti.");
   await tap('[data-k="hp-open@rail"]', 500);

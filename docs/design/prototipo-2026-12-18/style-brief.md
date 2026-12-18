@@ -1,8 +1,8 @@
 # d20 Folio style brief: "Lanterna" v3 (final, 2026-12-18)
 
 The prototype builder follows this brief tonight. There is no image generation and no production
-code. v3 answers two independent design reviews; earlier versions are kept in
-`style-brief-v1.md` and `style-brief-v2.md`. The screen structure follows `screen-map.md`, except
+code. v3 answers two independent design reviews; the two earlier drafts are not kept in the repo.
+The screen structure follows `screen-map.md`, except
 that the diary moves into the menu (§5). Reference captures are kept outside the repo, for our eyes only.
 
 Evidence tags: **[seen]** means a capture we looked at tonight. **[prior]** means the earlier
