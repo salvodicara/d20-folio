@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>d20 Folio · prototipo «Lanterna»</title>
+  <meta name="theme-color" content="#131211">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+  <link rel="stylesheet" href="css/lanterna.css">
+</head>
+<body>
+  <div id="stage">
+    <div id="device" class="device"></div>
+    <aside class="caption" id="caption" aria-hidden="true">
+      <div class="moment" id="cap-moment"><i></i><span></span></div>
+      <p class="say" id="cap-say"></p>
+      <div class="line" id="cap-line"></div>
+    </aside>
+    <aside class="proto-panel" id="proto-panel" aria-label="Controlli del prototipo">
+      <h2>Prototipo «Lanterna»</h2>
+      <p>Fuori dall'app: simula ciò che fa il DM e cambia vista.</p>
+      <button class="btn" data-proto="view">Vista: telefono / desktop</button>
+      <button class="btn" data-proto="open">DM: apre lo scontro con l'Ogre</button>
+      <button class="btn" data-proto="ogre">DM: Palla di Fuoco, l'Ogre prende 29</button>
+      <button class="btn" data-proto="close">DM: chiude lo scontro</button>
+      <button class="btn" data-proto="reset">Ricomincia da capo</button>
+      <p>Demo registrata: <a href="?demo=phone" style="color:var(--ink-2)">telefono</a> · <a href="?demo=desktop" style="color:var(--ink-2)">desktop</a></p>
+    </aside>
+  </div>
+  <div id="pointer" aria-hidden="true"></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
