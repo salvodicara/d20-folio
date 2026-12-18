@@ -50,3 +50,4 @@ rules:
     - Describe behaviour the player sees, never implementation details
   tasks:
     - Behaviour changes are test-first; each task names the test that proves it
+    - No code task starts before the proposal's «Pronta» section is all true (openspec/roadmap.md)
