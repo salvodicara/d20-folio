@@ -79,8 +79,10 @@ la latenza al tavolo è misurata sul progetto di prova Spark entro la soglia del
 stima di spazio e costo (rifo 0.2) ha il sì del proprietario; nell'anteprima di una PR una riga del diario
 si scrive e riceve il suo numero (`architettura-dell-app` 2.6, seconda parte).
 
-**T3 · Design approvato.** Parte con T0 chiuso, in parallelo a T1 e T2, perché riguarda le
-schermate. `scopo-e-esperienza` 1–2, poi una modifica `mappa-e-stile` (mappa delle schermate,
+**T3 · Design approvato.** Ricerca, criteri e prototipi da buttare possono partire subito, prima
+che T0 sia chiuso (proprietario, 2026-12-18): non sono codice del prodotto. L'approvazione del
+design e ogni codice dell'interfaccia aspettano T0 chiuso; T3 procede in parallelo a T1 e T2,
+perché riguarda le schermate. `scopo-e-esperienza` 1–2, poi una modifica `mappa-e-stile` (mappa delle schermate,
 momenti chiave d'uso, stile). Finito quando i prototipi cliccabili superano il protocollo di
 `scopo-e-esperienza` 2.1 (20 valori, ciascuno trovato in 10 secondi, con tocco e tastiera) con
 3–5 amici, le verifiche WCAG 2.2 AA di 2.3 passano sui prototipi, e il proprietario ha detto sì
