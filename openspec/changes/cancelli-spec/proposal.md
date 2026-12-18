@@ -13,7 +13,7 @@ La regola di lavoro del proprietario (2026-12-11) chiede che specifiche, test e 
 ## What Changes
 
 - **Scenario con il suo test**: ogni scenario ha un identificatore qualificato `capacità/scenario`, unico nella sua capacità. Una mappa rivista collega ogni identificatore ai test che lo provano. La CI fallisce se uno scenario di `openspec/specs/` resta senza test, se lo resta lo scenario di una modifica attiva il cui compito è segnato fatto, se un test cita uno scenario che non esiste o se la mappa non è stata rivista. Il nome prova l'associazione, non il comportamento: per questo la mappa si rivede quando cambia.
-- **Commit con il suo compito**: un commit che tocca codice eseguibile (radici nel compito 2.1) porta la riga `Change: <modifica>#<compito>`; il controllo prima del commit e la CI verificano che la modifica sia attiva e approvata e che il compito esista e sia aperto. La revisione ne giudica la pertinenza. Il commit che chiude o archivia usa `#archive`, solo con tutti i compiti fatti.
+- **Commit con il suo compito**: un commit che tocca codice eseguibile (radici nel compito 2.1) porta la riga `Change: <modifica>#<compito>`; il controllo prima del commit e la CI verificano che la modifica sia attiva e approvata e che il compito esista e sia aperto. La revisione ne giudica la pertinenza. Il commit che archivia usa `#archive`, solo con tutti i compiti già fatti e senza codice.
 
 Esempio: un agente cancella il test di `death-saves` «Venti naturale»; la CI dice quale scenario ha perso il test e si ferma.
 

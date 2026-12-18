@@ -8,6 +8,9 @@ with real characters. Read before product work:
 
 - [openspec/vision.md](openspec/vision.md) — where the product goes: who it is for, the promise,
   dice at the table, every value explained with its official rule, data first, licensing and money.
+- [openspec/roadmap.md](openspec/roadmap.md) — the milestones in order, each with its "done when", and
+  how work is done: nothing is coded before its change is ready (approved, no open questions,
+  reviewed, every task with a check).
 - `openspec/specs/` — what the app does today (the classic app, marked as such), and
   `openspec/changes/` — the agreed changes that take it toward the vision. These are the only
   truth about behaviour; the older strategy docs (`docs/strategy/`, `docs/VISION.md`,
