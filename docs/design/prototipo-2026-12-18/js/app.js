@@ -343,8 +343,13 @@ function turnStrip() {
   const c = state.combat;
   if (!c) return "";
   const mine = c.current === "Mirel";
-  const mini = ["action", "bonus", "reaction"].map((k) => `<span class="tk-${k}${c.turn[k] ? "" : " used"}">${stateMark(!c.turn[k], 16)}</span>`).join("");
-  return `<div class="turn-strip${mine ? "" : " not-mine"}" data-k="turnstrip"><span class="tt">${mine ? "Il tuo turno" : `Turno di ${c.current}`}</span>${mine ? `<span class="turn-mini" aria-hidden="true">${mini}<span class="num">${c.move} m</span></span><button class="end-turn press" data-act="end-turn" data-k="end-turn@strip">Fine turno</button>` : ""}</div>`;
+  // On your turn the strip spends its width on the three resources, each a mark plus its word;
+  // the amber edge and «Fine turno» already say whose turn it is.
+  const words = { action: "Azione", bonus: "Bonus", reaction: "Reazione" };
+  const mini = ["action", "bonus", "reaction"].map((k) => `<span class="mi tk-${k}${c.turn[k] ? "" : " used"}">${stateMark(!c.turn[k], 14)}<span>${words[k]}</span></span>`).join("");
+  return mine
+    ? `<div class="turn-strip" data-k="turnstrip" role="group" aria-label="Il tuo turno"><span class="turn-mini">${mini}</span><button class="end-turn press" data-act="end-turn" data-k="end-turn@strip">Fine turno</button></div>`
+    : `<div class="turn-strip not-mine" data-k="turnstrip"><span class="tt">Turno di ${c.current}</span></div>`;
 }
 
 /* ------------------------------------------------------------------ tab content */
