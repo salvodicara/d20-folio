@@ -3,7 +3,7 @@
 // the same components for the phone (bands + bottom tabs) and the desktop (three columns).
 // Design evidence only: nothing here is product code.
 
-import { lu, gi, shape, d20, d6 } from "./icons.js";
+import { lu, gi, shape, d20, d6, sigil, ornament } from "./icons.js";
 import { CHAR, ABILITIES, SKILLS, CANTRIPS, SPELLS, SPELL_DETAIL, ACTIONS, INVENTORY, FEATURES, TERMS, PASSIVES, ART, sign } from "./data.js";
 import { explain } from "./explain.js";
 
@@ -68,9 +68,9 @@ function clock() { const m = minute++; return `21:${String(m).padStart(2, "0")}`
 
 function seedDiary() {
   diary = [
-    { id: ++seq, time: "20:41", text: "Invisibilità su Brenna (2°)", detail: "Concentrazione · durata fino a 1 ora", patch: [], children: [], struck: false },
-    { id: ++seq, time: "20:40", text: "Vita Falsata (1°)", detail: "2d4 = 5, + 4 → 9 PF temporanei", patch: [], children: [], struck: false },
-    { id: ++seq, time: "20:38", text: "Armatura Magica", detail: "Gratis con Iniziato alla Magia · CA 14", patch: [], children: [], struck: false },
+    { id: ++seq, time: "20:41", text: "Invisibilità su Brenna (2°)", detail: "Concentrazione · durata fino a 1 ora", patch: [], children: [], undone: false },
+    { id: ++seq, time: "20:40", text: "Vita Falsata (1°)", detail: "2d4 = 5, + 4 → 9 PF temporanei", patch: [], children: [], undone: false },
+    { id: ++seq, time: "20:38", text: "Armatura Magica", detail: "Gratis con Iniziato alla Magia · CA 14", patch: [], children: [], undone: false },
   ];
 }
 seedDiary();
@@ -82,7 +82,7 @@ export function commit({ text, detail = "", tag = null, toast = null, parent = n
   const after = clone(state);
   // Leaf-level patch, so undoing an older row leaves later, unrelated changes in place.
   const patch = diffPaths(before, after);
-  const row = { id: ++seq, time: clock(), text, detail, tag, patch, children: [], struck: false, inCombat, kind };
+  const row = { id: ++seq, time: clock(), text, detail, tag, patch, children: [], undone: false, inCombat, kind };
   if (parent) parent.children.push(row.id);
   diary.unshift(row);
   if (toast) showToast(toast, row.id);
@@ -106,13 +106,17 @@ function setPath(obj, path, val) {
 
 function findRow(id) { return diary.find((r) => r.id === id); }
 
-/** Undo a diary row and the rows born from it, as if they never happened. */
+/**
+ * Undo a diary row and the rows born from it. The undo is itself a new diary event
+ * («Danni annullati») with the restored values listed under it; the original rows stay,
+ * marked «annullata», so the history reads forward instead of being struck through.
+ */
 export function undoRow(id, { fromToast = false } = {}) {
   const row = findRow(id);
-  if (!row || row.struck) return;
+  if (!row || row.undone) return;
   if (row.inCombat && ui.encounterClosed && !fromToast) {
     ui.banner = { title: "Lo scontro è chiuso", lines: ["Questa riga si corregge con «Correggi»."] };
-    renderAll();
+    render();
     return;
   }
   const changes = [];
@@ -122,28 +126,25 @@ export function undoRow(id, { fromToast = false } = {}) {
       changes.push([k, a, b]);
       setPath(state, k, b);
     }
-    r.struck = true;
+    r.undone = true;
   };
   undoOne(row);
-  ui.banner = { title: "Cosa è cambiato", lines: describeChanges(changes, row) };
-  ui.toast = null;
-  render();
-}
-
-export function restoreRow(id) {
-  const row = findRow(id);
-  if (!row || !row.struck) return;
-  const redo = (r) => {
-    for (const [k, , a] of r.patch) setPath(state, k, a);
-    r.struck = false;
-    for (const c of r.children) redo(findRow(c));
-  };
-  redo(row);
+  diary.unshift({ id: ++seq, time: clock(), text: undoTitle(row), lines: describeChanges(changes), patch: changes, children: [], undone: false, inCombat: row.inCombat, kind: "undo" });
   ui.banner = null;
+  ui.toast = null;
+  ui.diaryOpen = null;
   render();
 }
 
-function describeChanges(changes, row) {
+function undoTitle(row) {
+  if (row.kind === "undo") return `Ripristinato: ${row.text.replace(/ annullat[aio]$/, "")}`;
+  if (row.kind === "hit") return "Danni annullati";
+  if (row.kind === "fireball") return "Palla di Fuoco annullata";
+  if (row.kind === "misty") return "Passo Velato annullato";
+  return `Annullato: ${row.text}`;
+}
+
+function describeChanges(changes) {
   const out = [];
   const firstLast = {};
   for (const [k, a, b] of changes) {
@@ -153,13 +154,13 @@ function describeChanges(changes, row) {
   if (firstLast.hp) out.push(`PF ${firstLast.hp[0]} → ${firstLast.hp[1]}`);
   if (firstLast.temp) out.push(`PF temporanei ${firstLast.temp[0]} → ${firstLast.temp[1]}`);
   if (firstLast.conc && firstLast.conc[1]) out.push(`Concentrazione su ${firstLast.conc[1]} di nuovo attiva`);
-  if (Object.keys(firstLast).some((k) => k.startsWith("slots."))) out.push("Slot come prima");
-  if (firstLast.acOverride) out.push("CA di nuovo calcolata");
-  for (const cid of row.children) {
-    const c = findRow(cid);
-    if (c) out.push(`${c.short || c.text} annullato`);
+  if (firstLast.conc && !firstLast.conc[1]) out.push(`Concentrazione su ${firstLast.conc[0]} terminata`);
+  for (const [k, [a, b]] of Object.entries(firstLast)) {
+    const m = k.match(/^slots\.(\d)\.left$/);
+    if (m) out.push(`Slot di ${m[1]}°: ${a} → ${b}`);
   }
-  return out.length ? out : ["La riga non cambiava valori della scheda."];
+  if ("acOverride" in firstLast) out.push(firstLast.acOverride[1] ? "CA scritta a mano di nuovo" : "CA di nuovo calcolata");
+  return out.length ? out : ["Nessun valore della scheda cambiato."];
 }
 
 /* ------------------------------------------------------------------ helpers */
@@ -175,6 +176,7 @@ function rich(text, terms = true) {
 }
 
 const COVER = { 0: "Nessuna", 2: "Mezza +2", 5: "Tre quarti +5", 9: "Totale" };
+const COVER_TOAST = { 0: "Copertura: nessuna", 2: "Copertura mezza: CA +2", 5: "Copertura tre quarti: CA +5", 9: "Copertura totale: non bersagliabile direttamente" };
 const acBase = () => (state.acOverride ? state.acOverride.value : 14);
 const acValue = () => acBase() + (state.cover === 9 ? 0 : state.cover);
 
@@ -184,8 +186,11 @@ function xv(id, inner, aria, { cls = "", ctx = "" } = {}) {
   return `<button class="xv press ${cls}" data-act="explain" data-x="${id}" data-k="${k}" aria-label="${esc(aria)}, spiegazione disponibile">${inner}</button>`;
 }
 
-function art(path, { gray = false } = {}) {
-  return `<img class="art${gray ? " gray" : ""}" src="${ART}/${path}.webp" alt="" width="40" height="40" loading="lazy" decoding="async">`;
+/** A painted icon set in a socket: dark ground, inner border, and a halo blurred from the art itself.
+    The halo URL is absolute because a url() inside a custom property resolves against the stylesheet. */
+function art(path, { gray = false, size = "" } = {}) {
+  const src = `${ART}/${path}.webp`;
+  return `<span class="socket${gray ? " gray" : ""}${size ? ` ${size}` : ""}" style="--art:url('${new URL(src, document.baseURI).href}')"><img class="art" src="${src}" alt="" width="40" height="40" loading="lazy" decoding="async"></span>`;
 }
 
 function spellArt(id, gray) { return art(`spell/${id}`, { gray }); }
@@ -195,7 +200,7 @@ const COST_NAME = { action: "Azione", bonus: "Azione bonus", reaction: "Reazione
 function slotsLine({ withShape = true } = {}) {
   const txt = [1, 2, 3]
     .filter((n) => state.slots[n])
-    .map((n) => `<span class="lv">${n}°:</span>&nbsp;<span class="num">${state.slots[n].left}/${state.slots[n].max}</span>`)
+    .map((n) => `<span class="lvgrp" data-lv="${n}"><span class="lv">${n}°:</span>&nbsp;<span class="num">${state.slots[n].left}/${state.slots[n].max}</span></span>`)
     .join('<span class="sep"> · </span>');
   return (withShape ? shape("slot", { size: 18 }) : "") + `<span class="slots-txt">${txt}</span>`;
 }
@@ -211,8 +216,8 @@ function canPay(lvl) {
 
 /* ------------------------------------------------------------------ shell pieces */
 
-function emblem({ big = false } = {}) {
-  return `<span class="emblem" data-k="emblem"><img src="${CHAR.emblem}" alt="" width="40" height="40"><span class="lvl">${state.level}</span></span>`;
+function emblem() {
+  return `<span class="emblem" data-k="emblem"><span class="class-light" aria-hidden="true"></span>${sigil()}<img src="${CHAR.emblem}" alt="" width="64" height="64"><span class="lvl">${state.level}</span></span>`;
 }
 
 function hpBlock({ ctx = "" } = {}) {
@@ -229,14 +234,14 @@ function hpBlock({ ctx = "" } = {}) {
   const tmp = Math.min(state.temp / state.hpMax, 1 - fill);
   return `<div class="hp">
     <div class="hp-top">
-      ${xv("hp", `<span class="lbl">PF</span><span class="u num">${state.hp}</span><small>/${state.hpMax}</small>`, `Punti ferita ${state.hp} su ${state.hpMax}`, { cls: "hp-num", ctx })}
-      ${state.temp ? xv("temp", `<span class="u">+${state.temp}</span>`, `PF temporanei ${state.temp}`, { cls: "temp-btn", ctx }) : ""}
+      ${xv("hp", `<span class="lbl">PF</span><span class="u num hp-val">${state.hp}</span><small>/${state.hpMax}</small>`, `Punti ferita ${state.hp} su ${state.hpMax}`, { cls: "hp-num", ctx })}
     </div>
     <div class="hpbar" aria-hidden="true">
       <span class="ghost" style="transform:scaleX(${fill})"></span>
       <span class="fill${low ? " low" : ""}" style="transform:scaleX(${fill})"></span>
       <span class="tmp" style="transform:translateX(${fill * 100}%) scaleX(${tmp})"></span>
     </div>
+    ${state.temp ? xv("temp", `<span class="tdot" aria-hidden="true"></span><span class="u">${state.temp} temporanei</span>`, `PF temporanei ${state.temp}`, { cls: "temp-btn", ctx }) : ""}
   </div>`;
 }
 
@@ -261,12 +266,12 @@ function controlsInner() {
 
 function statusChips() {
   const chips = [];
-  if (state.hp <= state.hpMax / 2 && state.hp > 0) chips.push(`<button class="chip press bloodied" data-act="explain" data-x="t-bloodied" data-k="chip-bloodied">Sanguinante</button>`);
+  if (state.hp <= state.hpMax / 2 && state.hp > 0) chips.push(`<button class="chip press bloodied" data-act="explain" data-x="t-bloodied" data-k="chip-bloodied">${lu("droplet", 16)}Sanguinante</button>`);
   const conds = state.conditions;
   const shown = conds.slice(0, 2);
   for (const c of shown) chips.push(`<button class="chip press cond" data-act="explain" data-x="${COND[c].term}" data-k="chip-${c}">${gi("g-condition", 18)}${COND[c].name}</button>`);
   if (conds.length > 2) chips.push(`<button class="chip press" data-act="open" data-kind="conditions" data-k="chip-more">+${conds.length - 2}</button>`);
-  if (state.conc) chips.push(`<button class="chip press" data-act="explain" data-x="conc" data-k="chip-conc">${gi("g-concentration", 18)}Concentrazione: ${state.conc}</button>`);
+  if (state.conc) chips.push(`<button class="chip press conc" data-act="explain" data-x="conc" data-k="chip-conc">${gi("g-concentration", 18)}Concentrazione: ${state.conc}</button>`);
   if (state.insp) chips.push(`<button class="chip press insp" data-act="explain" data-x="insp" data-k="chip-insp" aria-label="Ispirazione Eroica, spiegazione disponibile">${gi("g-inspiration", 18)}${ui.layout === "phone" ? "Ispirazione" : "Ispirazione Eroica"}</button>`);
   if (ui.layout === "desktop") chips.push(`<button class="chip chip-add press" data-act="open" data-kind="conditions" data-k="chip-add" aria-label="Condizioni e Indebolimento">${lu("plus", 18)}</button>`);
   return chips.join("");
@@ -303,8 +308,8 @@ function turnBand() {
     const spent = !c.turn[kind];
     return `<button class="token press" data-act="explain" data-x="t-${kind}" data-k="tok-${kind}" aria-label="${COST_NAME[kind]}${spent ? ", spesa" : ", disponibile"}">${shape(kind, { spent, size: 24 })}<span>${label}</span>${spent ? '<span class="sp">Spesa</span>' : ""}</button>`;
   };
-  return `<section class="turn${mine ? "" : " not-mine"}" aria-label="${mine ? "Il tuo turno" : `Turno di ${c.current}`} · Round ${c.round}" data-k="turnband">
-    <div class="turn-head"><span class="turn-title">${mine ? "Il tuo turno" : `Turno di ${c.current}`} · Round ${c.round}</span>
+  return `<section class="turn frame${mine ? "" : " not-mine"}" aria-label="${mine ? "Il tuo turno" : `Turno di ${c.current}`} · Round ${c.round}" data-k="turnband">
+    ${mine ? '<span class="turn-edge" aria-hidden="true"></span>' : ""}<div class="turn-head">${mine ? `<img class="turn-emblem" src="${CHAR.emblem}" alt="" width="30" height="30">` : ""}<span class="turn-title"><span class="tt">${mine ? "Il tuo turno" : `Turno di ${c.current}`}</span><span class="tr">Round ${c.round}</span></span>
     ${mine ? `<button class="end-turn press" data-act="end-turn" data-k="end-turn">Fine turno</button>` : ""}</div>
     <div class="tokens">${tok("action", "Azione")}${tok("bonus", "Bonus")}${tok("reaction", "Reazione")}
       <span class="token move" aria-label="Movimento rimasto ${c.move} metri">${lu("footprints", 18)}<span class="num">${c.move} m</span></span></div>
@@ -335,7 +340,8 @@ function principale({ desk = false } = {}) {
     </div>`;
 }
 
-function costShape(kind) { return `<span class="cost" title="${COST_NAME[kind]}">${shape(kind, { size: 18 })}</span>`; }
+const COST_SHORT = { action: "Azione", bonus: "Bonus", reaction: "Reazione" };
+function costShape(kind) { return `<span class="cost cost-${kind}">${shape(kind, { size: 14 })}<span class="cw">${COST_SHORT[kind]}</span></span>`; }
 
 function adviceLine() {
   const c = state.combat;
@@ -346,7 +352,7 @@ function adviceLine() {
 function actionRow(it, ctx) {
   const tile = it.kind === "spell" ? spellArt(it.id) : art(it.art);
   const val = it.value ? (it.xv ? xv(it.xv, `<span class="u">${it.value}</span>`, `${it.name} ${it.value}`, { ctx }) : `<span class="num">${it.value}</span>`) : "";
-  return `<div class="arow"><button class="main press" data-act="detail" data-id="${it.id}" data-k="row-${it.id}@${ctx}">${tile}<span class="txt"><span class="nm">${it.name}</span><br><span class="ln">${rich(it.line, false)}</span></span></button>
+  return `<div class="arow${ui.stack[0]?.kind === "detail" && ui.stack[0].p.id === it.id ? " sel" : ""}"><button class="main press" data-act="detail" data-id="${it.id}" data-k="row-${it.id}@${ctx}">${tile}<span class="txt"><span class="nm">${it.name}</span><br><span class="ln">${rich(it.line, false)}</span></span></button>
     <span class="side">${val}${costShape(it.cost)}</span></div>`;
 }
 
@@ -370,7 +376,7 @@ function incantesimi() {
   const levelHead = (n) => {
     const s = state.slots[n];
     const gems = Array.from({ length: s.max }, (_, i) => shape("slot", { spent: i >= s.left, size: 16 })).join("");
-    return `<h2 class="sec-h"><span>${n}° livello</span>${xv(`slot-${n}`, `<span class="slot-line">${gems}</span><span class="u num">${s.left}/${s.max}</span>`, `Slot di ${n}° livello: ${s.left} su ${s.max}`, { ctx: "sp" })}</h2>`;
+    return `<h2 class="sec-h"><span>${n}° livello</span>${xv(`slot-${n}`, `<span class="slot-line" data-lv="${n}">${gems}</span><span class="u num">${s.left}/${s.max}</span>`, `Slot di ${n}° livello: ${s.left} su ${s.max}`, { ctx: "sp" })}</h2>`;
   };
   let html = adviceLine() + head + `<h2 class="sec-h">Trucchetti</h2>` + CANTRIPS.map((c) => spellRow(c, 0)).join("");
   for (const n of [1, 2, 3]) html += levelHead(n) + SPELLS.filter((s) => s.lvl === n).map((s) => spellRow(s, n)).join("");
@@ -409,11 +415,12 @@ function diaryHTML() {
   const banner = ui.banner ? `<div class="banner" role="status"><b>${ui.banner.title}</b>${ui.banner.lines.join(" · ")}</div>` : "";
   const rows = diary.map((r) => {
     const open = ui.diaryOpen === r.id;
-    const actions = open
-      ? `<div class="ex-actions">${r.struck ? `<button class="btn press" data-act="restore" data-id="${r.id}" data-k="restore-${r.id}">${lu("undo", 18)}Ripristina</button>` : r.patch.length ? `<button class="btn press" data-act="undo-row" data-id="${r.id}" data-k="undo-${r.id}">${lu("undo", 18)}Annulla</button>` : ""}</div>`
+    const actions = open && !r.undone && r.patch.length
+      ? `<div class="ex-actions"><button class="btn press" data-act="undo-row" data-id="${r.id}" data-k="undo-${r.id}">${lu("undo", 18)}Annulla</button></div>`
       : "";
-    return `<button class="drow press${r.struck ? " struck" : ""}${open ? " open" : ""}" data-act="diary-row" data-id="${r.id}" data-k="drow-${r.id}" data-rk="${r.kind || ""}" aria-expanded="${open}">
-      <span class="when-t">${r.time}</span><div class="dt">${esc(r.text)}</div>${r.detail ? `<div class="dd">${esc(r.detail)}</div>` : ""}${r.tag ? `<span class="tagx">${r.tag}</span>` : ""}</button>${actions}`;
+    const lines = r.lines ? `<ul class="restored">${r.lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>` : "";
+    return `<button class="drow press${r.undone ? " undone" : ""}${r.kind === "undo" ? " undo-ev" : ""}${open ? " open" : ""}" data-act="diary-row" data-id="${r.id}" data-k="drow-${r.id}" data-rk="${r.kind || ""}" aria-expanded="${open}">
+      <span class="when-t">${r.time}${r.undone ? ' · <span class="was">annullata</span>' : ""}</span><div class="dt">${r.kind === "undo" ? lu("undo", 16) : ""}${esc(r.text)}</div>${r.detail ? `<div class="dd">${esc(r.detail)}</div>` : ""}${lines}${r.tag ? `<span class="tagx">${r.tag}</span>` : ""}</button>${actions}`;
   });
   return `${banner}<div class="list" data-k="diary-list">${rows.join("")}</div>
     <p class="t-label" style="margin:16px 0 0">Sessioni precedenti: 11/12, 4/12</p>`;
@@ -473,7 +480,7 @@ function hpFlowHTML() {
   return "";
 }
 
-function spellArtInline(id) { return `<img src="${ART}/spell/${id}.webp" alt="" width="28" height="28" style="width:28px;height:28px;border-radius:6px;vertical-align:-8px;margin-right:10px">`; }
+function spellArtInline(id) { return art(`spell/${id}`, { size: "s-28" }); }
 
 /* ------------------------------------------------------------------ shell render */
 
@@ -526,10 +533,10 @@ function phoneHTML() {
   const tabs = TABS.map(([id, label, g]) => `<button class="tab press" role="tab" aria-selected="${ui.tab === id}" data-act="tab" data-tab="${id}" data-k="tab-${id}"><span class="tab-ico">${gi(g, 22)}</span>${label}</button>`).join("");
   const strip = stripInner();
   return `<div class="light-pool"></div>${statusBar()}
-    <header class="top"><button class="icon-btn press" data-act="home" data-k="back" aria-label="Indietro">${lu("back")}</button>${emblem()}
-      <div class="name-block"><div class="t-name">${CHAR.name}</div><div class="sub">${CHAR.cls} ${state.level}</div></div>
-      <button class="icon-btn press" data-act="open" data-kind="search" data-k="search" aria-label="Cerca">${lu("search")}</button>
-      <button class="icon-btn press" data-act="open" data-kind="menu" data-k="menu" aria-label="Menu">${lu("menu")}</button></header>
+    <header class="top idb frame"><button class="icon-btn back press" data-act="home" data-k="back" aria-label="Indietro">${lu("back")}</button>${emblem()}
+      <div class="name-block"><div class="t-name">${CHAR.name}</div><div class="sub">${CHAR.cls} ${state.level} · ${CHAR.sub}</div></div>
+      <div class="top-tools"><button class="icon-btn press" data-act="open" data-kind="search" data-k="search" aria-label="Cerca">${lu("search")}</button>
+      <button class="icon-btn press" data-act="open" data-kind="menu" data-k="menu" aria-label="Menu">${lu("menu")}</button></div></header>
     <section class="vitals" aria-label="Valori principali">${vitalsInner()}</section>
     <section class="controls">${controlsInner()}</section>
     <section class="statusband" aria-label="Stato">${statusChips()}</section>
@@ -545,11 +552,13 @@ function desktopHTML() {
   const c = state.combat;
   return `<div class="light-pool"></div>
     <header class="d-top">
-      <div class="d-row1">${emblem()}<div class="d-id"><div class="t-name">${CHAR.name}</div><div class="sub">${CHAR.cls} ${state.level} (${CHAR.sub}) · ${CHAR.species} · ${CHAR.background}</div></div>
-        <div class="d-vitals">${vitalsInner({ wide: true })}</div>
-        <button class="d-search press" data-act="open" data-kind="search" data-k="search">${lu("search", 18)}Cerca<kbd>/</kbd></button>
-        <button class="icon-btn press" data-act="open" data-kind="menu" data-k="menu" aria-label="Menu">${lu("menu")}</button></div>
-      <div class="d-row2">${controlsInner()}${statusChips()}</div>
+      <div class="d-plate frame">${emblem()}<div class="d-id"><div class="t-name">${CHAR.name}</div><div class="sub">${CHAR.cls} ${state.level} (${CHAR.sub}) · ${CHAR.species} · ${CHAR.background}</div></div></div>
+      <div class="d-side">
+        <div class="d-row1"><div class="d-vitals">${vitalsInner({ wide: true })}</div>
+          <button class="d-search press" data-act="open" data-kind="search" data-k="search">${lu("search", 18)}Cerca<kbd>/</kbd></button>
+          <button class="icon-btn press" data-act="open" data-kind="menu" data-k="menu" aria-label="Menu">${lu("menu")}</button></div>
+        <div class="d-row2">${controlsInner()}${statusChips()}</div>
+      </div>
     </header>
     <div class="d-cols">
       <aside class="d-col d-left" data-scroll="left" aria-label="Principale">${principale({ desk: true })}</aside>
@@ -565,34 +574,87 @@ function desktopHTML() {
 
 function afterRender() {
   appRoot.querySelectorAll(".statusband, .strip").forEach((b) => b.classList.toggle("overflow", b.scrollWidth > b.clientWidth + 2));
-  // HP bar: the value changes at once; on damage a ghost drains in 400 ms.
-  const prev = ui.prevHp;
-  if (prev != null && prev > state.hp) {
-    appRoot.querySelectorAll(".hpbar .ghost").forEach((g) => {
-      if (RM) return;
-      g.animate([{ transform: `scaleX(${prev / state.hpMax})` }, { transform: `scaleX(${prev / state.hpMax})`, offset: 0.25 }, { transform: `scaleX(${state.hp / state.hpMax})` }], { duration: 520, easing: "cubic-bezier(0.16,1,0.3,1)" });
-    });
-  }
-  ui.prevHp = state.hp;
-  // Spent tokens and slots cross-fade in 140 ms.
-  const cur = state.combat ? JSON.stringify(state.combat.turn) : null;
-  if (ui.prevTurn && cur && ui.prevTurn !== cur) {
-    const p = JSON.parse(ui.prevTurn);
-    for (const k of ["action", "bonus", "reaction"]) {
-      if (p[k] !== state.combat.turn[k]) appRoot.querySelectorAll(`[data-k="tok-${k}"] .shape`).forEach((s) => s.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 140 }));
-    }
-  }
-  ui.prevTurn = cur;
+  playFx();
   if (ui.wipe) {
     ui.wipe = false;
     appRoot.querySelectorAll(".turn").forEach((t) => {
       if (RM) t.animate([{ opacity: 0.4 }, { opacity: 1 }], { duration: 120 });
-      else t.animate([{ "--wipe": 0 }, { "--wipe": 1 }], { duration: 250, easing: "cubic-bezier(0.16,1,0.3,1)" });
+      else {
+        t.animate([{ clipPath: "inset(0 100% 0 0)", opacity: 0.6 }, { clipPath: "inset(0 0 0 0)", opacity: 1 }], { duration: 280, easing: "cubic-bezier(0.16,1,0.3,1)" });
+        t.querySelector(".turn-edge")?.animate([{ opacity: 0 }, { opacity: 1, offset: 0.5 }, { opacity: 1 }], { duration: 280 });
+      }
     });
   }
 }
 
 CSS.registerProperty?.({ name: "--wipe", syntax: "<number>", inherits: false, initialValue: "1" });
+
+/* ------------------------------------------------------------------ motion that says what happened
+   Each change animates the element that changed, and an undo plays the same element back:
+   HP bar and number, the slot gem, the concentration chip, the turn tokens. On phone a sheet
+   covers the header, so the effects wait and play when the sheet closes. */
+
+function fxSnapshot() {
+  return { hp: state.hp, temp: state.temp, conc: state.conc, slots: [1, 2, 3].map((n) => state.slots[n]?.left), turn: state.combat ? JSON.stringify(state.combat.turn) : null };
+}
+
+function playFx() {
+  const prev = ui.fx;
+  const cur = fxSnapshot();
+  if (!prev) { ui.fx = cur; return; }
+  if (ui.layout === "phone" && ui.stack.length) return;
+  ui.fx = cur;
+  const ease = "cubic-bezier(0.16,1,0.3,1)";
+  if (prev.hp !== cur.hp) {
+    const from = prev.hp / state.hpMax, to = cur.hp / state.hpMax;
+    appRoot.querySelectorAll(".hpbar").forEach((bar) => {
+      if (RM) return;
+      if (cur.hp < prev.hp) bar.querySelector(".ghost")?.animate([{ transform: `scaleX(${from})` }, { transform: `scaleX(${from})`, offset: 0.3 }, { transform: `scaleX(${to})` }], { duration: 700, easing: ease });
+      else bar.querySelector(".fill")?.animate([{ transform: `scaleX(${from})` }, { transform: `scaleX(${to})` }], { duration: 600, easing: ease });
+    });
+    // The number swaps in place (no count-up: the brief drops count-ups); the colour says which way.
+    appRoot.querySelectorAll(".hp-val").forEach((el) => !RM && el.animate([{ opacity: 0, transform: `translateY(${cur.hp < prev.hp ? -8 : 8}px)` }, { opacity: 1, transform: "none" }], { duration: 260, easing: ease }));
+    appRoot.querySelectorAll(".hp-num").forEach((el) => el.animate([{ color: cur.hp < prev.hp ? "var(--dmg)" : "var(--heal)" }, { color: "var(--ink)" }], { duration: RM ? 120 : 900, easing: ease }));
+  }
+  if (prev.temp !== cur.temp && !RM) {
+    appRoot.querySelectorAll(".hpbar .tmp, .temp-btn").forEach((el) => el.animate([{ opacity: cur.temp > prev.temp ? 0 : 1 }, { opacity: 1 }], { duration: 500, easing: ease }));
+  }
+  cur.slots.forEach((left, i) => {
+    const was = prev.slots[i];
+    if (was == null || was === left) return;
+    const n = i + 1;
+    const spent = left < was;
+    appRoot.querySelectorAll(`.lvgrp[data-lv="${n}"]`).forEach((el) => el.animate(spent ? [{ color: "var(--arcane)", opacity: 1 }, { opacity: 0.35, offset: 0.4 }, { color: "var(--ink)", opacity: 1 }] : [{ opacity: 0.35 }, { color: "var(--arcane)", opacity: 1, offset: 0.5 }, { color: "var(--ink)" }], { duration: RM ? 120 : 900, easing: ease }));
+    appRoot.querySelectorAll(`.slot-line[data-lv="${n}"] .shape`).forEach((g, gi) => {
+      if (gi !== (spent ? left : left - 1)) return;
+      g.animate(spent ? [{ opacity: 1, transform: "scale(1.25)", fill: "currentColor" }, { opacity: 1 }] : [{ opacity: 0.2, transform: "scale(0.7)" }, { opacity: 1, transform: "none" }], { duration: RM ? 120 : 700, easing: ease });
+    });
+  });
+  if (prev.conc && !cur.conc) extinguishConc(prev.conc);
+  if (!prev.conc && cur.conc) {
+    appRoot.querySelectorAll('[data-k="chip-conc"]').forEach((el) => el.animate([{ opacity: 0.2, filter: "grayscale(1) brightness(0.6)" }, { opacity: 1, filter: "none" }], { duration: RM ? 120 : 700, easing: ease }));
+  }
+  if (prev.turn && cur.turn && prev.turn !== cur.turn) {
+    const p = JSON.parse(prev.turn);
+    for (const k of ["action", "bonus", "reaction"]) {
+      if (p[k] !== state.combat.turn[k]) appRoot.querySelectorAll(`[data-k="tok-${k}"] .shape`).forEach((sh) => sh.animate([{ opacity: 0.2, transform: "scale(0.8)" }, { opacity: 1, transform: "none" }], { duration: RM ? 120 : 320, easing: ease }));
+    }
+  }
+}
+
+/** The concentration chip stays for a moment, loses its colour and goes out. */
+function extinguishConc(name) {
+  appRoot.querySelectorAll(".statusband, .d-row2").forEach((band) => {
+    const ghost = document.createElement("span");
+    ghost.className = "chip conc out";
+    ghost.setAttribute("aria-hidden", "true");
+    ghost.innerHTML = `${gi("g-concentration", 18)}Concentrazione: ${esc(name)}`;
+    const anchor = band.querySelector('[data-k="chip-insp"], .chip-add');
+    band.insertBefore(ghost, anchor || null);
+    const a = ghost.animate([{ opacity: 1, filter: "none" }, { opacity: 1, filter: "grayscale(1) brightness(0.7)", offset: 0.45 }, { opacity: 0, filter: "grayscale(1) brightness(0.4)" }], { duration: RM ? 120 : 1100, easing: "ease-out" });
+    a.onfinish = () => ghost.remove();
+  });
+}
 
 /* ------------------------------------------------------------------ toast */
 
@@ -654,6 +716,7 @@ export function closeAll() {
   if (ui.castFlow) ui.castFlow = null;
   if (ui.layout === "phone" && ui.hp) ui.hp = null;
   renderOverlay({ dir: "close" });
+  setTimeout(playFx, 120);
   if (opener) setTimeout(() => device.querySelector(`[data-k="${opener}"]`)?.focus({ preventScroll: true }), 0);
 }
 
@@ -691,7 +754,7 @@ export function renderOverlay({ dir = "" } = {}) {
   if (!surfEl || !surfEl.isConnected || !surfEl.classList.contains(kind)) {
     ovlRoot.innerHTML = modal ? `<div class="scrim" data-act="close"></div>` : "";
     surfEl = document.createElement("div");
-    surfEl.className = kind;
+    surfEl.className = `${kind} frame`;
     surfEl.setAttribute("role", "dialog");
     if (modal) surfEl.setAttribute("aria-modal", "true");
     ovlRoot.appendChild(surfEl);
@@ -706,7 +769,7 @@ export function renderOverlay({ dir = "" } = {}) {
   surfEl.setAttribute("aria-labelledby", "surf-title");
   surfEl.innerHTML = `${ui.layout === "phone" ? '<div class="grab" aria-hidden="true"></div>' : ""}
     <div class="surf-head">${back}<button class="icon-btn press" data-act="close" data-k="close-btn" aria-label="Chiudi">${lu("close", 20)}</button></div>
-    <div class="surf-body scroll" data-k="surf-body">${f.title != null ? `<h2 class="s-title${top.kind === "explain" ? " ex-h" : ""}" id="surf-title" tabindex="-1">${f.title}</h2>` : ""}${f.body}</div>`;
+    <div class="surf-body scroll" data-k="surf-body">${titleHTML(f, top)}${f.body}</div>`;
   if (kind === "pop") positionPop();
   const body = surfEl.querySelector(".surf-body");
   if (dir === "push") enter(body, { x: 16, y: 0, dur: 220 });
@@ -748,6 +811,16 @@ function positionPop() {
 }
 
 /* ---- E1 explanation */
+/** Sheet title: a game-card head (socketed art, title, meta) when the frame has art, then the ornament. */
+function titleHTML(f, top) {
+  if (f.title == null) return "";
+  const h = `<h2 class="s-title${top.kind === "explain" ? " ex-h" : ""}" id="surf-title" tabindex="-1">${f.title}</h2>`;
+  if (f.card) {
+    return `<header class="card-head">${f.card.art}<div class="card-id">${h}${f.card.meta ? `<p class="card-meta">${f.card.meta}</p>` : ""}</div></header>${ornament()}`;
+  }
+  return `${h}${ornament()}`;
+}
+
 FRAMES.explain = (p) => {
   const e = explain(p.id, state);
   const parts = (e.parts || [])
@@ -769,7 +842,7 @@ FRAMES.explain = (p) => {
       <div class="btn-row"><button type="button" class="btn press" data-act="ov-cancel" data-k="ov-cancel">Annulla</button><button class="btn btn-primary press" type="submit" data-k="ov-save">Salva</button></div></form>`;
   }
   const cover = p.id === "ac"
-    ? `<h3 class="sec-h">Copertura</h3><div class="seg seg4" role="group" aria-label="Copertura">${Object.entries(COVER).map(([v, l]) => `<button type="button" aria-pressed="${state.cover === Number(v)}" data-act="cover" data-v="${v}" data-k="cover-${v}">${l}</button>`).join("")}</div>${state.cover ? `<p class="rule" style="margin-top:8px">Vale solo contro chi attacca dall'altro lato dell'ostacolo.${state.cover === 9 ? " Con copertura totale non puoi essere bersaglio diretto." : ""}</p>` : ""}`
+    ? `<h3 class="sec-h">Copertura</h3><div class="seg seg4" role="group" aria-label="Copertura">${Object.entries(COVER).map(([v, l]) => `<button type="button" aria-pressed="${state.cover === Number(v)}" data-act="cover" data-v="${v}" data-k="cover-${v}">${v === "9" ? `${l}<small>nessun bonus</small>` : l}</button>`).join("")}</div>${state.cover === 9 ? `<p class="cover-total">${lu("info", 18)}<span><b>Non bersagliabile direttamente</b> da chi è dall'altro lato dell'ostacolo. La CA non cambia: semplicemente non possono sceglierti come bersaglio.</span></p>` : state.cover ? `<p class="rule" style="margin-top:8px">Vale solo contro chi attacca dall'altro lato dell'ostacolo.</p>` : ""}`
     : "";
   const actions = [];
   if (e.overridable && !p.edit) {
@@ -801,7 +874,7 @@ function findAction(id) { for (const g of ACTIONS) for (const it of g.items) if 
 FRAMES.detail = (p) => {
   if (p.id.startsWith("item-")) {
     const it = INVENTORY.find((i) => `item-${i.id}` === p.id);
-    return { title: esc(it.name), label: it.name, body: `<div class="detail-head">${art(it.art)}<p class="s-meta" style="margin:0">${rich(it.line, false)} · ${it.w}</p></div><p class="src">${gi("g-journal", 16)}SRD 5.2.1 · Equipaggiamento</p>` };
+    return { title: esc(it.name), label: it.name, card: { art: art(it.art, { size: "s-56" }), meta: `${rich(it.line, false)} · ${it.w}` }, body: `<p class="src">${gi("g-journal", 16)}SRD 5.2.1 · Equipaggiamento</p>` };
   }
   const sp = findSpell(p.id);
   const act = findAction(p.id);
@@ -812,25 +885,26 @@ FRAMES.detail = (p) => {
     const flow = ui.castFlow && ui.castFlow.id === sp.id ? ui.castFlow : null;
     let tail = "";
     if (flow && flow.done && sp.id === "fireball") {
-      tail = `<div class="card-inline" data-k="cast-card"><p>I bersagli tirano <b>TS Destrezza</b>, ${xv("spell-dc", `<span class="u">CD 15</span>`, "CD 15", { ctx: "cast" })}. Tu tira <b>8d6</b> fuoco.</p>
+      tail = `<section class="at-table" data-k="cast-card"><h3 class="sub-h">Al tavolo</h3><p>I bersagli tirano <b>TS Destrezza</b>, ${xv("spell-dc", `<span class="u">CD 15</span>`, "CD 15", { ctx: "cast" })}. Tu tira <b>8d6</b> fuoco.</p>
         <form data-form="fb-dmg" class="d20row"><span class="roll-pill">${d20()} Tira 8d6</span><div class="field" style="width:140px"><label for="f-fbd">Danni (facoltativo)</label><input id="f-fbd" data-k="f-fbd" inputmode="numeric" autocomplete="off" value="${esc(flow.dmg ?? "")}"></div></form>
-        ${flow.dmgDone ? `<p class="result-line" style="margin-top:8px">${flow.dmg} danni da fuoco annotati</p>` : ""}</div>`;
+        ${flow.dmgDone ? `<p class="result-line" style="margin-top:8px">${flow.dmg} danni da fuoco annotati</p>` : ""}</section>`;
     } else if (flow && flow.done && sp.value === "+7") {
       const ac = state.combat ? 11 : null;
-      tail = `<div class="card-inline" data-k="cast-card"><form data-form="cast-d20" class="d20row"><span class="roll-pill">${d20()} Tira 1d20+7${ac ? `<span class="vs"> · contro CA ${ac}</span>` : ""}</span><div class="field"><label for="f-cast">d20 (facoltativo)</label><input id="f-cast" data-k="f-cast" inputmode="numeric" maxlength="2" autocomplete="off"></div></form>
-        ${flow.out ? `<div class="outcome"><span class="num">${flow.out.total}</span><span class="${flow.out.hit ? "ok" : "ko"}">${flow.out.hit ? "Colpito · tira 2d10 fuoco" : "Mancato · metà danni (Trucchetto Potente)"}</span></div>` : ""}</div>`;
+      tail = `<section class="at-table" data-k="cast-card"><h3 class="sub-h">Al tavolo</h3><form data-form="cast-d20" class="d20row"><span class="roll-pill">${d20()} Tira 1d20+7${ac ? `<span class="vs"> · contro CA ${ac}</span>` : ""}</span><div class="field"><label for="f-cast">d20 (facoltativo)</label><input id="f-cast" data-k="f-cast" inputmode="numeric" maxlength="2" autocomplete="off"></div></form>
+        ${flow.out ? `<div class="outcome"><span class="num">${flow.out.total}</span><span class="${flow.out.hit ? "ok" : "ko"}">${flow.out.hit ? "Colpito · tira 2d10 fuoco" : "Mancato · metà danni (Trucchetto Potente)"}</span></div>` : ""}</section>`;
     } else if (flow && flow.done) {
       tail = `<p class="result-line">${sp.name} lanciato.</p>`;
     } else {
       const label = lvl === 0 ? "Lancia" : "Lancia";
-      tail = `<button class="btn btn-primary btn-wide press" data-act="cast" data-id="${sp.id}" data-k="cast-${sp.id}" style="margin-top:12px">${label}</button>`;
+      const table = sp.value === "CD 15" ? `I bersagli tirano un tiro salvezza contro CD 15.` : sp.value === "+7" ? `Tiri 1d20+7 per colpire.` : `Nessun tiro: l'effetto avviene e basta.`;
+      tail = `<section class="at-table"><h3 class="sub-h">Al tavolo</h3><p>${table}</p></section><button class="btn btn-primary btn-wide press" data-act="cast" data-id="${sp.id}" data-k="cast-${sp.id}" style="margin-top:14px">${label}</button>`;
       if (!pay) tail = `<p class="s-meta">Nessuno slot di ${lvl}° livello o superiore.</p>` + tail;
     }
     return {
       title: esc(sp.name),
       label: sp.name,
-      body: `<div class="detail-head">${spellArt(sp.id, !pay)}<p class="s-meta" style="margin:0">${esc(d.meta)}</p></div>
-        <p class="rule" style="color:var(--ink)">${rich(d.text, false)}</p>
+      card: { art: art(`spell/${sp.id}`, { gray: !pay, size: "s-56" }), meta: esc(d.meta) },
+      body: `<p class="rule effect">${rich(d.text, false)}</p>
         <p class="src">${gi("g-journal", 16)}${esc(d.src)}</p>${tail}`,
     };
   }
@@ -839,14 +913,14 @@ FRAMES.detail = (p) => {
     const ac = state.combat ? 11 : null;
     let tail = `<button class="btn btn-primary btn-wide press" data-act="use" data-id="${act.id}" data-k="use-${act.id}" style="margin-top:12px">Usa</button>`;
     if (flow) {
-      tail = `<div class="card-inline"><form data-form="use-d20" class="d20row"><span class="roll-pill">${d20()} Tira 1d20${act.value}${ac ? `<span class="vs"> · contro CA ${ac}</span>` : ""}</span><div class="field"><label for="f-use">d20 (facoltativo)</label><input id="f-use" data-k="f-use" inputmode="numeric" maxlength="2" autocomplete="off"></div></form>
-        ${flow.out ? `<div class="outcome"><span class="num">${flow.out.total}</span><span class="${flow.out.hit ? "ok" : "ko"}">${flow.out.hit ? "Colpito" : "Mancato"}</span></div>` : ""}</div>`;
+      tail = `<section class="at-table"><h3 class="sub-h">Al tavolo</h3><form data-form="use-d20" class="d20row"><span class="roll-pill">${d20()} Tira 1d20${act.value}${ac ? `<span class="vs"> · contro CA ${ac}</span>` : ""}</span><div class="field"><label for="f-use">d20 (facoltativo)</label><input id="f-use" data-k="f-use" inputmode="numeric" maxlength="2" autocomplete="off"></div></form>
+        ${flow.out ? `<div class="outcome"><span class="num">${flow.out.total}</span><span class="${flow.out.hit ? "ok" : "ko"}">${flow.out.hit ? "Colpito" : "Mancato"}</span></div>` : ""}</section>`;
     }
     return {
       title: esc(act.name),
       label: act.name,
-      body: `<div class="detail-head">${art(act.art)}<p class="s-meta" style="margin:0">${COST_NAME[act.cost]}${act.value ? ` · ${act.value}` : ""}</p></div>
-        <p class="rule" style="color:var(--ink)">${rich(act.line, false)}</p><p class="src">${gi("g-journal", 16)}${act.kind === "weapon" ? "SRD 5.2.1 · Equipaggiamento · Armi" : "SRD 5.2.1 · Giocare · Azioni"}</p>${tail}`,
+      card: { art: art(act.art, { size: "s-56" }), meta: `${COST_NAME[act.cost]}${act.value ? ` · ${act.value}` : ""}` },
+      body: `<p class="rule effect">${rich(act.line, false)}</p><p class="src">${gi("g-journal", 16)}${act.kind === "weapon" ? "SRD 5.2.1 · Equipaggiamento · Armi" : "SRD 5.2.1 · Giocare · Azioni"}</p>${tail}`,
     };
   }
   return { title: "", body: "" };
@@ -893,7 +967,7 @@ FRAMES.menu = () => ({
   title: null,
   label: "Menu",
   body: `<div class="list" style="padding-top:4px">
-    <button class="menu-item press" data-act="open" data-kind="diary" data-k="m-diary">${lu("diary")}Diario<span class="r">${diary.filter((r) => !r.struck).length} righe</span></button>
+    <button class="menu-item press" data-act="open" data-kind="diary" data-k="m-diary">${lu("diary")}Diario<span class="r">${diary.filter((r) => !r.undone && r.kind !== "undo").length} righe</span></button>
     <button class="menu-item press" data-act="open" data-kind="rest" data-k="m-rest">${lu("moon")}Riposo</button>
     <button class="menu-item press" data-act="open" data-kind="conditions" data-k="m-cond">${gi("g-condition", 22)}Condizioni<span class="r">${state.conditions.length ? state.conditions.map((c) => COND[c].name).join(", ") : "nessuna"}</span></button>
     <button class="menu-item press" data-act="open" data-kind="levelup" data-k="m-level">${lu("award")}Sali al ${state.level + 1}° livello</button>
@@ -912,8 +986,8 @@ FRAMES.diary = () => ({
 });
 
 function recapText() {
-  const ex = diary.find((r) => r.kind === "misty" && !r.struck);
-  const fb = diary.find((r) => r.kind === "fireball" && !r.struck);
+  const ex = diary.find((r) => r.kind === "misty" && !r.undone && r.kind !== "undo");
+  const fb = diary.find((r) => r.kind === "fireball" && !r.undone && r.kind !== "undo");
   const parts = ["Scontro con l'Ogre · Round 1:"];
   if (fb) parts.push(`Mirel lancia Palla di Fuoco (3°), l'Ogre fallisce il TS Destrezza e prende ${fb.dmg || 29} danni da fuoco.`);
   if (ex) parts.push("Mirel lancia Passo Velato (eccezione alla regola: secondo slot nel turno).");
@@ -1142,7 +1216,7 @@ function doCast(sp, lvl, exception) {
       text: `${sp.name}${lvl ? ` (${lvl}°)` : ""}`,
       detail: sp.id === "fireball" ? "TS Destrezza CD 15" : sp.id === "misty-step" ? "Teletrasporto fino a 9 m" : "",
       tag: exception ? "Eccezione alla regola" : null,
-      toast: state.combat ? toast : lvl ? `Slot di ${lvl}° usato` : null,
+      toast: state.combat && state.combat.current === "Mirel" ? toast : lvl ? `Slot di ${lvl}° usato` : null,
       kind: sp.id === "fireball" ? "fireball" : sp.id === "misty-step" ? "misty" : "",
     },
     (s) => {
@@ -1213,7 +1287,7 @@ export function endTurn() {
 }
 
 export function dmCloseEncounter() {
-  diary.unshift({ id: ++seq, kind: "close", time: clock(), text: "Scontro chiuso dal DM", detail: `L'Ogre fugge nel bosco (${state.combat?.ogre.hp ?? 39}/68)`, patch: [], children: [], struck: false });
+  diary.unshift({ id: ++seq, kind: "close", time: clock(), text: "Scontro chiuso dal DM", detail: `L'Ogre fugge nel bosco (${state.combat?.ogre.hp ?? 39}/68)`, patch: [], children: [], undone: false });
   state.combat = null;
   ui.encounterClosed = true;
   ui.encounterPending = false;
@@ -1377,7 +1451,6 @@ function onClick(e) {
     case "copy-recap": navigator.clipboard?.writeText(recapText()).catch(() => {}); showToast("Resoconto copiato"); renderToast(); break;
     case "diary-row": ui.diaryOpen = ui.diaryOpen === Number(t.dataset.id) ? null : Number(t.dataset.id); refreshDiary(k); break;
     case "undo-row": undoRow(Number(t.dataset.id)); refreshDiary(k); break;
-    case "restore": restoreRow(Number(t.dataset.id)); refreshDiary(k); break;
     case "toast-undo": undoRow(Number(t.dataset.id), { fromToast: true }); ui.banner = null; break;
     case "ov-edit": ui.stack.at(-1).p.edit = true; ui.stack.at(-1).fresh = true; renderOverlay(); break;
     case "ov-cancel": ui.stack.at(-1).p.edit = false; renderOverlay(); break;
@@ -1422,7 +1495,7 @@ function onClick(e) {
     case "revive": commit({ text: "Riportato in vita", detail: "1 PF", toast: "Mirel torna a 1 PF" }, (s) => { s.dying = null; s.hp = 1; }); closeAll(); break;
     case "cover": {
       const v = Number(t.dataset.v);
-      commit({ text: `Copertura: ${COVER[v]}`, toast: `Copertura: ${COVER[v]}` }, (s) => { s.cover = v; });
+      commit({ text: COVER_TOAST[v], toast: COVER_TOAST[v] }, (s) => { s.cover = v; });
       renderOverlay();
       break;
     }

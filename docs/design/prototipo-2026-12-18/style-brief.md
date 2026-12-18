@@ -324,6 +324,43 @@ No owner verdict on the arena or lobby prototypes was found.
 - the portraits;
 - every in-app dice roll.
 
+## 9. Art-direction pass (2026-12-18, after the art-director review)
+
+The first build organised the sheet but read as a dark productivity tool with fantasy icons. This
+pass builds the world around the same structure; it overrides earlier sections where they differ.
+
+- **Character presence.** Desktop header is a 140 px band with a framed identity plate; the phone
+  has an 88 px identity block before the values. The class emblem is 64–72 px, set on an engraved
+  sigil (concentric rings and compass ticks, drawn as a dark cut plus a lit edge) and a soft
+  class-tinted light. No glow under numbers.
+- **Frame grammar.** Bevelled 6 px corners, a 1 px burnished-metal hairline and two small lozenge
+  terminals on the top edge. Only the identity, the turn band and sheets wear the full frame;
+  controls get bevelled corners and a hairline; lists stay open.
+- **Materials.** Three levels in warm slate: ground `#0F0D0B`, panel `#26211C → #1C1915` with a
+  lit top edge, control `#36302A → #2B2621`; a near-invisible grain on ground and panels.
+- **Type.** Names and sheet titles in **Spectral SC** 600/700 (Production Type, OFL): carved
+  small capitals that stay legible at 20 px, with full Italian accents; not Cinzel or Marcellus,
+  which belong to the rejected app. Interface and rules stay in Archivo with tabular numerals.
+- **Painted icons** sit in 36–44 px sockets: dark ground, inner border, and a halo blurred from
+  the icon's own art. A selected row lights its name and socket.
+- **The turn** is the loudest moment: a bevelled band with the class emblem, «Il tuo turno» over
+  «Round N», an amber light on the top edge and a 280 ms entrance, then still. «Turno di Ogre» is
+  the same band without amber, emblem or light.
+- **HP** is the main gauge: a 34–40 px number, a 9 px bar, jade for life, azure for temporary HP
+  with its own label («9 temporanei»), and «Sanguinante» as a drop symbol plus text.
+- **Amber rule:** the primary action of a sheet and the current turn, nothing else. The primary
+  button is amber with a lit edge, slight relief and a 2 px press; everything else is secondary.
+- **Detail sheets** read as game cards: socketed art, title, meta line, a thin ornament, then
+  effect → «Al tavolo» → action, with no box inside the sheet.
+- **Motion tells what happened:** the spent slot's gem dims, the HP bar drains and the number
+  swaps in place, the concentration chip loses its colour and goes out; an undo plays the same
+  elements back. On phone these wait until the sheet closes. No continuous particles.
+- **Undo** is an explicit diary event («Danni annullati») with the restored values listed under
+  it; the original rows stay, marked «annullata».
+- **Fixes:** cover «Totale» reads «non bersagliabile direttamente», not an AC bonus; «Azione spesa»
+  appears only during your turn; turn-economy shapes carry their word wherever they appear;
+  secondary text is brighter (`#BDB3A5` / `#DDD5C8`) and one step larger.
+
 ## Sources read tonight
 
 - Riot, "Clarity in League".

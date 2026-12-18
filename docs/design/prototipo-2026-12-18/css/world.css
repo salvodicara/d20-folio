@@ -1,0 +1,903 @@
+/* «Lanterna» world layer: the art-direction pass on top of lanterna.css.
+   lanterna.css holds structure, states and layout; this file gives the sheet its world:
+   warm slate materials in three levels, a frame grammar (bevelled corners, burnished hairline,
+   two terminals) reserved for identity, turn band and sheets, an inscription display face,
+   painted icons set in sockets, the turn as the loudest moment, and HP as the main gauge.
+   Amber rule: amber marks only the primary action and the current turn, nothing else. */
+
+:root {
+  /* Three surface levels: ground, panel, control. Warm slate, not neutral grey. */
+  --ground: #0f0d0b;
+  --panel-top: #26211c;
+  --panel: #1c1915;
+  --control-top: #36302a;
+  --control: #2b2621;
+  --bg-0: var(--ground);
+  --bg-1: #1e1a16;
+  --bg-2: #241f1a;
+  --bg-3: #352f29;
+
+  /* Brighter secondary ink: ranges, formulas, sources and diary details read at real size. */
+  --ink: #f4eee4;
+  --ink-2: #ddd5c8;
+  --ink-3: #bdb3a5;
+
+  /* Burnished metal for hairlines, terminals, the sigil and the ornament. */
+  --metal-hi: #dcc49c;
+  --metal: #a88d68;
+  --metal-lo: #5f4d38;
+  --hairline: linear-gradient(
+    180deg,
+    rgba(220, 196, 156, 0.75),
+    rgba(168, 141, 104, 0.45) 40%,
+    rgba(95, 77, 56, 0.55)
+  );
+
+  /* Life is jade, temporary life is azure. */
+  --heal: #4fd3a0;
+  --temp: #6cb6f2;
+
+  --display: "Spectral SC", "Iowan Old Style", Georgia, serif;
+
+  /* Near-invisible grain, so panels read as a material instead of flat plastic. */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.92 0 0 0 0 0.8 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  --terminal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0 10 5 5 10 0 5Z' fill='%23dcc49c'/%3E%3Cpath d='M5 2.6 7.4 5 5 7.4 2.6 5Z' fill='%235f4d38'/%3E%3C/svg%3E");
+  --panel-fill: var(--grain), linear-gradient(180deg, var(--panel-top), var(--panel) 70%);
+}
+
+/* ---------- Ground ---------- */
+.device {
+  background:
+    var(--grain),
+    radial-gradient(ellipse 120% 60% at 50% -10%, #221d18 0%, var(--ground) 70%);
+}
+.desktop .d-cols {
+  background: transparent;
+}
+
+/* ---------- Frame grammar ----------
+   Bevelled 6 px corners, a 1 px burnished hairline, a faint lit top edge, and two terminals
+   on the top edge. Only identity, the turn band and sheets wear it; lists stay open. */
+.frame {
+  position: relative;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  corner-shape: bevel;
+  background:
+    var(--panel-fill) padding-box,
+    var(--hairline) border-box;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 228, 186, 0.09),
+    0 10px 24px rgba(0, 0, 0, 0.45);
+}
+.frame::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 14px;
+  right: 14px;
+  height: 9px;
+  pointer-events: none;
+  background:
+    var(--terminal) left top / 9px 9px no-repeat,
+    var(--terminal) right top / 9px 9px no-repeat;
+}
+
+/* ---------- Display type: inscription face for names and titles ---------- */
+.t-name,
+.s-title,
+.turn-title .tt,
+.home h1 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-stretch: 100%;
+  letter-spacing: 0.01em;
+}
+.s-title {
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 600;
+}
+.ex-h .ex-big {
+  font-family: var(--font);
+}
+
+/* ---------- Identity: emblem with sigil and class light ---------- */
+.emblem {
+  width: 68px;
+  height: 68px;
+  isolation: isolate;
+}
+.emblem img {
+  position: relative;
+  z-index: 2;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow:
+    0 0 0 1px rgba(220, 196, 156, 0.7),
+    0 0 0 3px #15120f,
+    0 0 0 4px rgba(168, 141, 104, 0.45);
+}
+.emblem .sigil {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 50%;
+  width: 104px;
+  height: 104px;
+  transform: translate(-50%, -50%);
+  opacity: 0.55;
+  pointer-events: none;
+}
+.emblem .class-light {
+  position: absolute;
+  z-index: 0;
+  inset: -40px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--class-light) 26%, transparent) 0%,
+    transparent 62%
+  );
+  pointer-events: none;
+}
+.emblem .lvl {
+  z-index: 3;
+  right: -2px;
+  bottom: -2px;
+  min-width: 22px;
+  height: 22px;
+  line-height: 19px;
+  font-size: 13px;
+  background: #15120f;
+  border: 1.5px solid var(--metal);
+  border-radius: 4px;
+  corner-shape: bevel;
+}
+
+/* Phone: identity block 88 px, framed, before the values. */
+.top.idb {
+  height: 88px;
+  margin: 4px 8px 6px;
+  padding: 0 4px 0 2px;
+  gap: 2px;
+  overflow: visible;
+}
+.top.idb .emblem {
+  margin: 0 6px 0 0;
+}
+.top.idb .icon-btn.back {
+  width: 36px;
+}
+.top.idb .name-block {
+  padding-left: 6px;
+}
+.top.idb .name-block .t-name {
+  font-size: 25px;
+  line-height: 30px;
+  white-space: nowrap;
+}
+.top.idb .name-block .sub {
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--ink-2);
+  margin-top: 2px;
+}
+.top-tools {
+  display: flex;
+  flex-direction: column;
+  align-self: center;
+}
+.top-tools .icon-btn {
+  height: 40px;
+}
+.phone .light-pool {
+  display: none;
+}
+
+/* Desktop: a 140 px band; the identity plate on the left, values and controls stacked beside it. */
+.d-top {
+  flex-direction: row;
+  align-items: center;
+  gap: 22px;
+  height: 140px;
+  padding: 10px 28px 10px 24px;
+  border-bottom: 1px solid rgba(220, 196, 156, 0.14);
+  background: linear-gradient(180deg, rgba(38, 33, 28, 0.85), rgba(15, 13, 11, 0));
+}
+.d-plate {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 116px;
+  padding: 0 26px 0 22px;
+  flex: none;
+}
+.d-side {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.d-row1 {
+  gap: 18px;
+}
+.d-row1 .emblem {
+  width: 72px;
+  height: 72px;
+}
+.d-row1 .emblem img {
+  width: 64px;
+  height: 64px;
+}
+.d-row1 .emblem .sigil {
+  width: 118px;
+  height: 118px;
+}
+.d-row1 .emblem .lvl {
+  min-width: 24px;
+  height: 24px;
+  line-height: 21px;
+}
+.d-id .t-name {
+  font-size: 34px;
+  line-height: 40px;
+}
+.d-id .sub {
+  color: var(--ink-2);
+  font-size: 15px;
+}
+.d-row2 {
+  padding-left: 0;
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+.d-vitals .hp-num {
+  font-size: 40px;
+  line-height: 44px;
+}
+.desktop .light-pool {
+  display: none;
+}
+
+/* ---------- HP as the primary gauge ---------- */
+.vitals {
+  height: 82px;
+  align-items: start;
+  padding-top: 4px;
+}
+.hp-val {
+  display: inline-block;
+}
+.hp-num {
+  font-size: 34px;
+  line-height: 38px;
+  min-height: 40px;
+}
+.hp-num small {
+  font-size: 17px;
+}
+.hpbar {
+  height: 9px;
+  max-width: 168px;
+  border-radius: 2px;
+  background: #0b0a08;
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(168, 141, 104, 0.35);
+}
+.hpbar .fill {
+  background: linear-gradient(180deg, #7ff0c2, var(--heal) 55%, #2f9e76);
+}
+.hpbar .fill.low {
+  background: linear-gradient(180deg, #ff9a8e, var(--dmg) 55%, #b4443a);
+}
+.hpbar .ghost {
+  background: #b06a3a;
+}
+.hpbar .tmp {
+  background: linear-gradient(180deg, #a9d8ff, var(--temp) 55%, #3b7fbf);
+  box-shadow: inset 1px 0 0 #0b0a08;
+}
+.temp-btn {
+  min-height: 28px;
+  margin: 1px 0 -4px;
+  padding: 0;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--temp);
+}
+.temp-btn .tdot {
+  width: 10px;
+  height: 6px;
+  border-radius: 1px;
+  background: var(--temp);
+}
+.d-vitals .hp {
+  width: 220px;
+}
+.d-vitals .hpbar {
+  max-width: 220px;
+}
+.d-vitals .vital .val {
+  font-size: 26px;
+}
+
+/* ---------- Controls, chips and pills: bevelled controls instead of generic pills ---------- */
+.ctrl,
+.chip,
+.ord,
+.end-turn,
+.roll-pill,
+.d-search,
+.btn,
+.toast,
+.seg,
+.seg button,
+.typechips button,
+.tagx,
+.hdchip {
+  border-radius: 5px;
+  corner-shape: bevel;
+}
+.ctrl,
+.chip,
+.ord,
+.d-search {
+  background: linear-gradient(180deg, var(--control-top), var(--control));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 228, 186, 0.08),
+    0 0 0 1px rgba(168, 141, 104, 0.18);
+}
+.chip.bloodied {
+  color: #ff8f84;
+  gap: 6px;
+}
+.chip.conc .gi {
+  color: var(--arcane);
+}
+.chip.out {
+  pointer-events: none;
+}
+
+/* Secondary command: bevelled control with a hairline. */
+.btn {
+  background:
+    linear-gradient(180deg, var(--control-top), var(--control)) padding-box,
+    var(--hairline) border-box;
+  border: 1px solid transparent;
+  box-shadow: inset 0 1px 0 rgba(255, 228, 186, 0.08);
+}
+@media (hover: hover) {
+  .btn:hover {
+    background:
+      linear-gradient(180deg, #403830, #322c26) padding-box,
+      var(--hairline) border-box;
+  }
+}
+.btn-quiet {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+.toast .btn {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* The one dominant command: amber surface, lit edge, slight relief, press response. */
+.btn-primary {
+  border: 1px solid #ffd08a;
+  background: linear-gradient(180deg, #ffbf62 0%, var(--amber) 45%, #dc8b24 100%);
+  color: var(--amber-ink);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 246, 220, 0.85),
+    inset 0 -2px 0 rgba(110, 56, 0, 0.35),
+    0 3px 0 #8a5212,
+    0 8px 18px rgba(0, 0, 0, 0.45);
+  transition:
+    transform 120ms var(--ease-out),
+    box-shadow 120ms var(--ease-out);
+}
+@media (hover: hover) {
+  .btn-primary:hover {
+    background: linear-gradient(180deg, #ffca78 0%, #ffb24c 45%, #e3952e 100%);
+  }
+}
+.btn-primary:active {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 246, 220, 0.6),
+    inset 0 2px 4px rgba(110, 56, 0, 0.35),
+    0 1px 0 #8a5212,
+    0 3px 8px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- Painted icons as world objects: sockets with a halo from the art ---------- */
+.socket {
+  position: relative;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  corner-shape: bevel;
+  background: #0a0907;
+  box-shadow:
+    inset 0 0 0 1px rgba(220, 196, 156, 0.28),
+    inset 0 2px 6px rgba(0, 0, 0, 0.9);
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+.socket::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  z-index: -1;
+  background: var(--art) center / cover;
+  filter: blur(10px) saturate(1.4);
+  opacity: 0.32;
+  border-radius: 50%;
+}
+.socket .art {
+  width: 34px;
+  height: 34px;
+  border-radius: 4px;
+  background: transparent;
+}
+.socket.gray::before {
+  opacity: 0;
+}
+.socket.gray .art {
+  filter: grayscale(1) brightness(0.75);
+}
+.socket.s-28 {
+  width: 30px;
+  height: 30px;
+  display: inline-grid;
+  vertical-align: -9px;
+  margin-right: 10px;
+}
+.socket.s-28 .art {
+  width: 24px;
+  height: 24px;
+}
+.socket.s-56 {
+  width: 60px;
+  height: 60px;
+}
+.socket.s-56 .art {
+  width: 52px;
+  height: 52px;
+}
+.socket.s-56::before {
+  inset: -10px;
+  opacity: 0.4;
+  filter: blur(14px) saturate(1.4);
+}
+.desktop .socket {
+  width: 44px;
+  height: 44px;
+}
+.desktop .socket .art {
+  width: 38px;
+  height: 38px;
+}
+.desktop .socket.s-56 {
+  width: 60px;
+  height: 60px;
+}
+.desktop .socket.s-56 .art {
+  width: 52px;
+  height: 52px;
+}
+.phone .arow .socket {
+  width: 38px;
+  height: 38px;
+}
+.arow .nm {
+  transition: color var(--t-fast) ease;
+}
+.arow.sel .nm,
+.arow .main:hover .nm,
+.arow .main:focus-visible .nm {
+  color: #fff6e6;
+}
+.arow.sel .socket,
+.arow .main:hover .socket {
+  box-shadow:
+    inset 0 0 0 1px rgba(220, 196, 156, 0.7),
+    inset 0 2px 6px rgba(0, 0, 0, 0.9);
+}
+.arow.sel .socket::before,
+.arow .main:hover .socket::before {
+  opacity: 0.55;
+}
+.arow.sel {
+  background: linear-gradient(90deg, rgba(220, 196, 156, 0.08), transparent 70%);
+}
+
+/* Cost shapes carry their word. */
+.arow .side .cost {
+  width: auto;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  min-width: 52px;
+}
+.arow .side .cost .cw {
+  font-size: 12px;
+  line-height: 14px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+.cost-action .shape {
+  color: var(--action);
+}
+.cost-bonus .shape {
+  color: var(--bonus);
+}
+.cost-reaction .shape {
+  color: var(--reaction);
+}
+
+/* Secondary text: brighter and a step larger. */
+.arow .ln {
+  font-size: 14.5px;
+  line-height: 20px;
+  color: var(--ink-2);
+}
+.src {
+  font-size: 14px;
+  line-height: 20px;
+}
+.src.table {
+  color: var(--ink-2);
+}
+.rule {
+  font-size: 16px;
+  line-height: 24px;
+}
+.drow .dd {
+  font-size: 15px;
+  line-height: 21px;
+  color: var(--ink-2);
+}
+.drow .when-t {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.sec-h {
+  color: var(--ink-2);
+  font-size: 14px;
+  letter-spacing: 0.02em;
+}
+.t-label {
+  color: var(--ink-3);
+}
+
+/* ---------- The turn: the loudest moment on the screen ---------- */
+.turn.frame {
+  margin: 2px 8px 4px;
+  padding: 6px 14px 6px;
+  border-radius: 14px;
+  corner-shape: bevel;
+  background:
+    linear-gradient(180deg, rgba(245, 168, 60, 0.13), rgba(245, 168, 60, 0) 46%)
+      padding-box,
+    var(--panel-fill) padding-box,
+    linear-gradient(180deg, #f5a83c, rgba(168, 141, 104, 0.5) 45%, rgba(95, 77, 56, 0.6))
+      border-box;
+}
+.turn.frame::before {
+  display: none;
+}
+.turn-edge {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  top: -1px;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ffc469 20%,
+    #ffd99a 50%,
+    #ffc469 80%,
+    transparent
+  );
+  box-shadow: 0 2px 10px rgba(245, 168, 60, 0.55);
+  pointer-events: none;
+}
+.turn-head {
+  gap: 10px;
+  justify-content: flex-start;
+}
+.turn-emblem {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1px #f5a83c,
+    0 0 0 3px #15120f;
+  flex: none;
+}
+.turn-title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  flex: 1;
+  min-width: 0;
+}
+.turn-title .tt {
+  font-size: 20px;
+  line-height: 26px;
+  color: #ffd28c;
+  white-space: nowrap;
+}
+.turn-title .tr {
+  white-space: nowrap;
+  line-height: 15px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-2);
+  letter-spacing: 0.04em;
+}
+.end-turn {
+  background:
+    linear-gradient(180deg, var(--control-top), var(--control)) padding-box,
+    var(--hairline) border-box;
+  border: 1px solid transparent;
+  min-height: 40px;
+  font-size: 14px;
+}
+.turn.frame.not-mine {
+  background:
+    var(--panel-fill) padding-box,
+    linear-gradient(180deg, rgba(168, 141, 104, 0.35), rgba(95, 77, 56, 0.35)) border-box;
+  box-shadow: none;
+}
+.turn.frame.not-mine::after {
+  opacity: 0.35;
+}
+.turn.not-mine .turn-title .tt {
+  color: var(--ink-2);
+  font-size: 18px;
+}
+.token {
+  border-radius: 5px;
+  corner-shape: bevel;
+}
+.rail-sec .turn.frame {
+  margin: 0;
+  border-radius: 14px;
+  overflow: visible;
+}
+
+/* Initiative strip: the current creature lit in metal, not amber. */
+.ord.now {
+  box-shadow:
+    inset 0 0 0 1px var(--metal-hi),
+    inset 0 1px 0 rgba(255, 228, 186, 0.12);
+  background: linear-gradient(180deg, #423930, #2e2822);
+}
+
+/* ---------- Sheets as game cards ---------- */
+.sheet.frame,
+.pop.frame,
+.dialog.frame,
+.palette.frame {
+  border-radius: 16px 16px 0 0;
+  corner-shape: bevel;
+  background:
+    var(--grain) padding-box,
+    linear-gradient(180deg, #2a241e, #1f1b17 120px, #1c1915) padding-box,
+    var(--hairline) border-box;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 228, 186, 0.1),
+    0 -14px 36px rgba(0, 0, 0, 0.65);
+}
+.sheet.frame::after {
+  top: -4px;
+}
+.pop.frame,
+.dialog.frame,
+.palette.frame {
+  border-radius: 10px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 228, 186, 0.1),
+    0 18px 40px rgba(0, 0, 0, 0.7);
+}
+.sheet .grab {
+  background: rgba(220, 196, 156, 0.35);
+}
+.orn {
+  display: block;
+  width: 100%;
+  height: 10px;
+  margin: 6px 0 14px;
+}
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.card-id {
+  min-width: 0;
+}
+.card-head .s-title {
+  margin: 0;
+}
+.card-meta {
+  margin: 2px 0 0;
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--ink-2);
+}
+.rule.effect {
+  color: var(--ink);
+  font-size: 16.5px;
+  line-height: 25px;
+}
+.at-table {
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid rgba(220, 196, 156, 0.16);
+}
+.sub-h {
+  margin: 0 0 6px;
+  font-family: var(--display);
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--metal-hi);
+  letter-spacing: 0.04em;
+}
+.at-table p {
+  margin: 0 0 10px;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--ink);
+}
+.card-inline {
+  background: rgba(10, 9, 7, 0.45);
+  box-shadow: inset 0 0 0 1px rgba(220, 196, 156, 0.12);
+  border-radius: 6px;
+  corner-shape: bevel;
+}
+.roll-pill {
+  background: #0d0b09;
+  box-shadow: inset 0 0 0 1px rgba(220, 196, 156, 0.35);
+}
+.roll-pill .d20 {
+  color: var(--metal-hi);
+}
+.field input {
+  border-radius: 5px;
+  corner-shape: bevel;
+  background: #0d0b09;
+}
+
+/* Cover «Totale»: a different kind of protection, not another AC bonus. */
+.seg4 button small {
+  display: block;
+  font-size: 11px;
+  line-height: 12px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+.seg4 button {
+  flex-direction: column;
+  line-height: 16px;
+}
+.cover-total {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 10px 0 4px;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--ink-2);
+}
+.cover-total .ico {
+  color: var(--arcane);
+  margin-top: 2px;
+}
+
+/* ---------- Diary: undo is an explicit event with the restored values under it ---------- */
+.drow.undone .dt,
+.drow.undone .dd {
+  color: var(--ink-3);
+}
+.drow .was {
+  color: var(--ink-3);
+  font-style: italic;
+}
+.drow.undo-ev {
+  background: linear-gradient(90deg, rgba(79, 211, 160, 0.1), transparent 80%);
+}
+.drow.undo-ev .dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+}
+.drow.undo-ev .dt .ico {
+  color: var(--heal);
+}
+.restored {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0 0 0 24px;
+}
+.restored li {
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Toast and tabs in the same material ---------- */
+.toast {
+  background: linear-gradient(180deg, #3e362e, #2e2822);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 228, 186, 0.12),
+    0 0 0 1px rgba(168, 141, 104, 0.35),
+    0 12px 32px rgba(0, 0, 0, 0.6);
+}
+.tabs {
+  background: linear-gradient(180deg, #1b1814, #12100d);
+  border-top: 1px solid rgba(220, 196, 156, 0.16);
+}
+.tab[aria-selected="true"] {
+  background: linear-gradient(180deg, rgba(220, 196, 156, 0.1), transparent);
+}
+.tab[aria-selected="true"]::after {
+  background: var(--metal-hi);
+}
+.d-tabs {
+  background: var(--ground);
+  border-bottom-color: rgba(220, 196, 156, 0.14);
+}
+.d-tab[aria-selected="true"] {
+  background: linear-gradient(180deg, rgba(220, 196, 156, 0.1), transparent);
+}
+.d-tab[aria-selected="true"]::after {
+  background: var(--metal-hi);
+}
+.d-right {
+  background: linear-gradient(180deg, rgba(36, 31, 26, 0.7), rgba(20, 17, 14, 0.7));
+  border-left: 1px solid rgba(220, 196, 156, 0.12);
+}
+.d-mid {
+  border-color: rgba(220, 196, 156, 0.1);
+}
+.rail-panel {
+  background: rgba(10, 9, 7, 0.35);
+  box-shadow: inset 0 0 0 1px rgba(220, 196, 156, 0.1);
+  border-radius: 6px;
+  corner-shape: bevel;
+}
+
+/* Focus stays visible on bevelled shapes. */
+.btn:focus-visible,
+.ctrl:focus-visible,
+.chip:focus-visible {
+  border-radius: 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary,
+  .arow .nm {
+    transition: none;
+  }
+}

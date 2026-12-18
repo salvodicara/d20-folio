@@ -230,14 +230,14 @@ async function phone() {
   await tap('[data-k="conc-accept"]', 1800);
 
   mark("M6");
-  caption("6 · Annullare", "Errore del DM? Annulla: la scheda torna come se il colpo non fosse mai successo.");
+  caption("6 · Annullare", "Errore del DM? Annulla: il diario scrive «Danni annullati» e PF e concentrazione tornano al loro posto.");
   say("Scusa, ho letto il dado sbagliato: il totale era 12. Ti ha mancato.");
   await sleep(900);
   await tap('[data-k="menu"]', 600);
   await tap('[data-k="m-diary"]', 900);
   await tap('[data-rk="hit"]', 700);
-  await tap(() => document.querySelector('[data-rk="hit"]')?.nextElementSibling?.querySelector('[data-act="undo-row"]'), 2600);
-  await tap('[data-k="close-btn"]', 600);
+  await tap(() => document.querySelector('[data-rk="hit"]')?.nextElementSibling?.querySelector('[data-act="undo-row"]'), 2400);
+  await tap('[data-k="close-btn"]', 1800);
   say("L'ogre scappa nel bosco. Fine dello scontro.");
   dmCloseEncounter();
   await sleep(1600);
@@ -333,7 +333,7 @@ async function desktop() {
   await type("#f-init", "13");
   await sleep(1100);
   await tap('[data-k="end-turn@rail"], [data-act="end-turn"]', 900);
-  caption("Danni e Annulla", "Danni nella colonna del tavolo; dal diario, Annulla rimette tutto com'era.");
+  caption("Danni e Annulla", "Danni nella colonna del tavolo; dal diario, Annulla rimette tutto com'era e lo scrive.");
   say("L'ogre ti colpisce: 18 contundenti.");
   await tap('[data-k="hp-open@rail"]', 500);
   await type("#f-amt", "18");

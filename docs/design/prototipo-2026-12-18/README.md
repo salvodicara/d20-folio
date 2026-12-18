@@ -27,8 +27,10 @@ Then open `http://127.0.0.1:8765/docs/design/prototipo-2026-12-18/`.
 - `?demo=phone` and `?demo=desktop` play the recorded storyboard: a pointer drives the real
   controls; captions and the DM's lines sit in a layer outside the app.
 - `?rm` forces the reduced-motion behaviour (the OS setting does the same).
-- Web font: Archivo, loaded from Google Fonts with a `<link>` (SIL Open Font License). Offline,
-  the page falls back to the system sans.
+- Web fonts: Archivo (interface and rules) and Spectral SC (names and titles), loaded from Google
+  Fonts with a `<link>` (SIL Open Font License). Offline, the page falls back to system faces.
+- Bevelled corners use CSS `corner-shape: bevel` (Chromium 139+). Other browsers show plain
+  rounded corners; nothing else changes.
 
 ## Record the video
 
@@ -50,6 +52,7 @@ and compress with ffmpeg (H.264, CRF 28, 30 fps). Videos, frames and captures st
 | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `index.html`       | The stage: the device, the caption layer, the prototype panel, the demo pointer                                                                                                                     |
 | `css/lanterna.css` | Tokens, type, states and motion of the brief; phone bands and desktop columns                                                                                                                       |
+| `css/world.css`    | The world layer: materials, frame grammar, display type, icon sockets, the turn moment, HP gauge                                                                                                    |
 | `js/data.js`       | Mirel Vesk's numbers, spells, actions, items, features and short SRD rule texts                                                                                                                     |
 | `js/explain.js`    | The explanation of every value: total, named parts, source, rule, «Quando si usa»                                                                                                                   |
 | `js/app.js`        | One state store seeded from the ledger, the diary with undo patches, the renderer for both layouts, the overlay stack and the flows (cast, damage, concentration, rest, level-up, search, override) |
@@ -98,6 +101,7 @@ English strings (the prototype is Italian only).
   by path, not copied. Emblem only; no portraits.
 - Game glyphs: game-icons.net via the repo sprite `public/assets/ui-icons.svg` (CC BY 3.0, mostly
   by Lorc and Delapouite). UI icons: Lucide path data (ISC), copied into `js/icons.js`.
-- Font: Archivo by Omnibus-Type (SIL Open Font License), served by Google Fonts.
+- Fonts: Archivo by Omnibus-Type and Spectral SC by Production Type (both SIL Open Font License),
+  served by Google Fonts.
 - Names: Mirel Vesk, Brenna, Orlen and «La Torre Spezzata» are invented for this prototype; the
   Ogre is the SRD monster.

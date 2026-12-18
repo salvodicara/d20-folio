@@ -57,6 +57,13 @@ const LUCIDE = {
     ["circle", { cx: "12", cy: "8", r: "6" }],
   ],
   info: [["circle", { cx: "12", cy: "12", r: "10" }], ["path", { d: "M12 16v-4" }], ["path", { d: "M12 8h.01" }]],
+  footprints: [
+    ["path", { d: "M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z" }],
+    ["path", { d: "M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z" }],
+    ["path", { d: "M16 17h4" }],
+    ["path", { d: "M4 13h4" }],
+  ],
+  droplet: [["path", { d: "M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z" }]],
 };
 
 /** A Lucide chrome icon, 24 px grid, 2 px stroke. */
@@ -97,4 +104,34 @@ export function d20(size = 18) {
 /** A d6 glyph for Hit Dice: a drawn cube face with pips. */
 export function d6(size = 20) {
   return `<svg class="ico d6" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor" stroke="none"/></svg>`;
+}
+
+/**
+ * The engraved sigil behind the class emblem: concentric rings with compass ticks, drawn twice
+ * (a dark cut and a lit edge one pixel apart) so it reads as metal engraving, not a flat line.
+ */
+export function sigil(size = 112) {
+  const c = 50;
+  const ticks = Array.from({ length: 24 }, (_, i) => {
+    const a = (i * Math.PI) / 12;
+    const r1 = i % 6 === 0 ? 34 : i % 2 === 0 ? 40 : 42;
+    const x1 = (c + Math.cos(a) * r1).toFixed(2), y1 = (c + Math.sin(a) * r1).toFixed(2);
+    const x2 = (c + Math.cos(a) * 46).toFixed(2), y2 = (c + Math.sin(a) * 46).toFixed(2);
+    return `M${x1} ${y1}L${x2} ${y2}`;
+  }).join("");
+  const nibs = [0, 1, 2, 3].map((i) => {
+    const a = (i * Math.PI) / 2 + Math.PI / 4;
+    const x = c + Math.cos(a) * 46, y = c + Math.sin(a) * 46;
+    return `M${(x - 2.6).toFixed(2)} ${y.toFixed(2)}L${x.toFixed(2)} ${(y - 2.6).toFixed(2)}L${(x + 2.6).toFixed(2)} ${y.toFixed(2)}L${x.toFixed(2)} ${(y + 2.6).toFixed(2)}Z`;
+  }).join("");
+  const art = `<circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="38.5"/><circle cx="50" cy="50" r="31" stroke-dasharray="1.5 3.2"/><path d="${ticks}"/><path d="${nibs}"/>`;
+  return `<svg class="sigil" width="${size}" height="${size}" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+    <g stroke="rgba(0,0,0,0.75)" stroke-width="1.1" transform="translate(0.6 0.8)">${art}</g>
+    <g stroke="url(#sigil-metal)" stroke-width="0.9">${art}</g>
+    <defs><linearGradient id="sigil-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9c29a"/><stop offset="0.5" stop-color="#8f7655"/><stop offset="1" stop-color="#5e4c37"/></linearGradient></defs></svg>`;
+}
+
+/** The thin ornamental divider under a sheet title: a burnished line with a centre lozenge. */
+export function ornament() {
+  return `<svg class="orn" viewBox="0 0 240 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 5H108M132 5H240" stroke="url(#orn-g)" stroke-width="1"/><path d="M120 1 125 5 120 9 115 5Z" fill="#b39773"/><path d="M110 5 112 3 114 5 112 7ZM126 5 128 3 130 5 128 7Z" fill="#7d6851"/><defs><linearGradient id="orn-g"><stop offset="0" stop-color="#b39773" stop-opacity="0"/><stop offset=".45" stop-color="#b39773"/><stop offset=".55" stop-color="#b39773"/><stop offset="1" stop-color="#b39773" stop-opacity="0"/></linearGradient></defs></svg>`;
 }

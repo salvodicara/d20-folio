@@ -313,6 +313,7 @@ function acExplain(s) {
   const cov = s.cover === 9 ? 0 : s.cover || 0;
   const covLabel = { 2: "copertura mezza", 5: "copertura tre quarti" }[cov];
   if (covLabel) base.parts = [...base.parts, { l: covLabel, v: `+${cov}` }];
+  if (s.cover === 9) base.parts = [...base.parts, { l: "copertura totale", v: "non bersagliabile" }];
   const baseVal = s.acOverride ? s.acOverride.value : 14;
   const total = baseVal + cov;
   return {
