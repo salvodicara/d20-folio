@@ -102,7 +102,7 @@
     "gist": "Prepare new spells from the Bard, Cleric, Druid and Wizard lists"
   },
   "bard-spellcasting": {
-    "gist": "Cast Bard spells with Charisma; prepare Cha mod + Bard level spells"
+    "gist": "Cast Bard spells with Charisma; Bard table sets how many; swap one per level"
   },
   "bard-superior-inspiration": {
     "gist": "On Initiative, regain Bardic Inspiration up to two uses"
@@ -150,7 +150,7 @@
     "gist": "Turn Undead also deals Wis mod d8 Radiant damage to undead that fail the save"
   },
   "cleric-spellcasting": {
-    "gist": "Cast Cleric spells with Wisdom; prepare from the full list after a Long Rest"
+    "gist": "Cast Cleric spells with Wisdom; Cleric table sets how many; change them on a Long Rest"
   },
   "cleric-turn-undead": {
     "gist": "Action: undead within 30 ft make a Wisdom save or are turned for 1 minute"
@@ -192,7 +192,7 @@
     "gist": "Magician: extra cantrip, Wisdom to Arcana/Nature; Warden: Martial weapons, Medium armor"
   },
   "druid-spellcasting": {
-    "gist": "Cast Druid spells with Wisdom; change your prepared spells after each Long Rest"
+    "gist": "Cast Druid spells with Wisdom; Druid table sets how many; change them on a Long Rest"
   },
   "druid-wild-companion": {
     "gist": "Spend a Wild Shape use to cast Find Familiar; the familiar is a Fey"
@@ -396,7 +396,7 @@
     "gist": "Lay on Hands can also end Blinded, Charmed, Deafened, Frightened, Paralyzed or Stunned"
   },
   "paladin-spellcasting": {
-    "gist": "Cast Paladin spells with Charisma; change prepared spells after a Long Rest"
+    "gist": "Cast Paladin spells with Charisma; Paladin table sets how many; swap one per Long Rest"
   },
   "paladin-weapon-mastery": {
     "gist": "Use the mastery properties of 2 weapon kinds; swap them on a Long Rest"
@@ -453,7 +453,7 @@
     "gist": "+10 ft Speed without Heavy Armor; Climb and Swim Speed equal to your Speed"
   },
   "ranger-spellcasting": {
-    "gist": "Cast Ranger spells with Wisdom; change prepared spells after a Long Rest"
+    "gist": "Cast Ranger spells with Wisdom; Ranger table sets how many; swap one per Long Rest"
   },
   "ranger-tireless": {
     "gist": "Magic action: 1d8 + Wis Temporary Hit Points; Short Rest removes 1 Exhaustion level"
@@ -564,7 +564,7 @@
     "gist": "Activate Innate Sorcery for 2 Sorcery Points; while active, two Metamagic options a spell"
   },
   "sorcerer-spellcasting": {
-    "gist": "Cast Sorcerer spells with Charisma using spell slots; learn more spells as you level"
+    "gist": "Cast Sorcerer spells with Charisma; Sorcerer table sets how many; swap one per level"
   },
   "warlock-asi": {
     "gist": "+2 to one ability score or +1 to two (max 20), or a feat"
@@ -654,6 +654,6 @@
     "gist": "Cast a chosen level 1 and level 2 spell at will, no slot; swap them with 8 hours' study"
   },
   "wizard-spellcasting": {
-    "gist": "Wizard spells with Intelligence; prepare Intelligence mod + Wizard level from your book"
+    "gist": "Cast Wizard spells with Intelligence; Wizard table sets how many; change on a Long Rest"
   }
 }
