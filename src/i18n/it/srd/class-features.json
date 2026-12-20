@@ -245,9 +245,9 @@
     "gist": "Prepari nuovi incantesimi dalle liste di Bardo, Chierico, Druido e Mago"
   },
   "bard-spellcasting": {
-    "description": "Hai imparato a lanciare incantesimi attraverso la musica e l'oratoria. Carisma è la tua caratteristica da incantatore. Prepari un numero di incantesimi da bardo pari al tuo modificatore di Carisma + il tuo livello da bardo. Puoi usare uno strumento musicale come focus da incantatore.",
+    "description": "Hai imparato a lanciare incantesimi attraverso la musica e l'oratoria. Carisma è la tua caratteristica da incantatore e puoi usare uno strumento musicale come focus da incantatore. Il numero di incantesimi che prepari è indicato nella colonna Incantesimi Preparati della tabella del Bardo. Ogni volta che sali di livello in questa classe, puoi sostituire un incantesimo della tua lista con un altro incantesimo da Bardo per cui hai slot incantesimo.",
     "name": "Incantesimi",
-    "gist": "Lanci incantesimi da bardo con Carisma; ne prepari mod. Carisma + livello da bardo"
+    "gist": "Incantesimi da Bardo con Carisma; quanti dalla tabella; ne cambi uno per livello"
   },
   "bard-superior-inspiration": {
     "description": "Quando tiri l'Iniziativa, recuperi gli usi spesi di Ispirazione Bardica finché non ne hai due (se ne hai meno). Questo assicura che tu entri nella maggior parte dei combattimenti con almeno due dadi di ispirazione pronti.",
@@ -364,9 +364,9 @@
     "summary": "I non morti scacciati subiscono SAG d8 Radiosi"
   },
   "cleric-spellcasting": {
-    "description": "Hai imparato ad attingere alla magia divina attraverso meditazione e preghiera. Puoi lanciare incantesimi da chierico usando Saggezza come caratteristica da incantatore. Prepari incantesimi dall'intera lista del chierico dopo un riposo lungo.",
+    "description": "Hai imparato ad attingere alla magia divina attraverso meditazione e preghiera. Lanci incantesimi da Chierico usando Saggezza come caratteristica da incantatore. Il numero di incantesimi che prepari è indicato nella colonna Incantesimi Preparati della tabella del Chierico. Ogni volta che termini un Riposo Lungo, puoi cambiare la tua lista di incantesimi preparati scegliendo dalla lista del Chierico.",
     "name": "Incantesimi",
-    "gist": "Lanci incantesimi da chierico con Saggezza; prepari dall'intera lista dopo un Riposo Lungo"
+    "gist": "Incantesimi da Chierico con Saggezza; quanti dalla tabella; li cambi a ogni Riposo Lungo"
   },
   "cleric-turn-undead": {
     "description": "Come azione, presenti il tuo simbolo sacro e pronunci una preghiera che censura i non morti. Ogni non morto entro 9 metri che può vederti o sentirti deve effettuare un tiro salvezza su Saggezza. In caso di fallimento, la creatura è scacciata per 1 minuto o finché non subisce danni.",
@@ -494,9 +494,9 @@
     "label": "Guardiano"
   },
   "druid-spellcasting": {
-    "description": "Attingendo all'essenza divina della natura, puoi lanciare incantesimi per plasmare quell'essenza secondo la tua volontà. Usi Saggezza come caratteristica da incantatore e prepari incantesimi dalla lista del druido dopo ogni riposo lungo.",
+    "description": "Attingendo all'essenza divina della natura, puoi lanciare incantesimi per plasmare quell'essenza secondo la tua volontà. Usi Saggezza come caratteristica da incantatore. Il numero di incantesimi che prepari è indicato nella colonna Incantesimi Preparati della tabella del Druido. Ogni volta che termini un Riposo Lungo, puoi cambiare la tua lista di incantesimi preparati scegliendo dalla lista del Druido.",
     "name": "Incantesimi",
-    "gist": "Lanci incantesimi da Druido con Saggezza; cambi quelli preparati dopo ogni Riposo Lungo"
+    "gist": "Incantesimi da Druido con Saggezza; quanti dalla tabella; li cambi a ogni Riposo Lungo"
   },
   "druid-wild-companion": {
     "description": "Puoi spendere un uso di Forma Selvatica per lanciare Trovare Famiglio senza componenti materiali. Il famiglio è un Folletto invece del suo tipo di creatura normale e scompare quando termini un Riposo Lungo.",
@@ -1033,9 +1033,9 @@
     "gist": "Imposizione delle Mani termina anche Accecato, Affascinato, Spaventato, Stordito e altre"
   },
   "paladin-spellcasting": {
-    "description": "Hai imparato ad attingere alla magia divina attraverso meditazione e preghiera. Usi Carisma come caratteristica da incantatore e prepari incantesimi dalla lista del paladino dopo ogni riposo lungo.",
+    "description": "Hai imparato ad attingere alla magia divina attraverso meditazione e preghiera. Usi Carisma come caratteristica da incantatore. Il numero di incantesimi che prepari è indicato nella colonna Incantesimi Preparati della tabella del Paladino. Ogni volta che termini un Riposo Lungo, puoi sostituire un incantesimo della tua lista con un altro incantesimo da Paladino per cui hai slot incantesimo.",
     "name": "Incantesimi",
-    "gist": "Lanci incantesimi da paladino con Carisma; cambi i preparati dopo un Riposo Lungo"
+    "gist": "Incantesimi da Paladino con Carisma; quanti dalla tabella; uno cambia per Riposo Lungo"
   },
   "paladin-weapon-mastery": {
     "description": "Il tuo addestramento con le armi ti permette di usare le proprietà di padronanza di due tipi di armi di tua scelta con cui hai competenza. Ogni volta che completi un Riposo Lungo, puoi cambiare i tipi di arma scelti.",
@@ -1176,9 +1176,9 @@
     "gist": "+3 m di Velocità senza Armatura Pesante; velocità di Scalata e Nuoto pari alla Velocità"
   },
   "ranger-spellcasting": {
-    "description": "Hai imparato a usare l'essenza magica della natura per lanciare incantesimi. Usi Saggezza come caratteristica da incantatore. Nelle regole 2024, i ranger sono incantatori che preparano dalla lista del ranger dopo ogni riposo lungo.",
+    "description": "Hai imparato a usare l'essenza magica della natura per lanciare incantesimi. Usi Saggezza come caratteristica da incantatore. Il numero di incantesimi che prepari è indicato nella colonna Incantesimi Preparati della tabella del Ranger. Ogni volta che termini un Riposo Lungo, puoi sostituire un incantesimo della tua lista con un altro incantesimo da Ranger per cui hai slot incantesimo.",
     "name": "Incantesimi",
-    "gist": "Lanci incantesimi da ranger con Saggezza; cambi i preparati dopo un Riposo Lungo"
+    "gist": "Incantesimi da Ranger con Saggezza; quanti dalla tabella; uno cambia per Riposo Lungo"
   },
   "ranger-tireless": {
     "description": "Con un'azione Magica, puoi darti punti ferita temporanei pari a 1d8 + il tuo modificatore di Saggezza (minimo 1). Puoi usare questo un numero di volte pari al tuo modificatore di Saggezza (minimo una volta), recuperando dopo un Riposo Lungo. Ogni volta che completi un Riposo Breve, il tuo livello di Indebolimento, se presente, diminuisce di 1.",
@@ -1468,9 +1468,9 @@
     "label": "Stregoneria Incarnata"
   },
   "sorcerer-spellcasting": {
-    "description": "Puoi lanciare incantesimi da stregone usando Carisma come caratteristica da incantatore. Conosci un numero limitato di incantesimi e puoi lanciarli usando slot incantesimo. Impari incantesimi aggiuntivi salendo di livello.",
+    "description": "Puoi lanciare incantesimi da Stregone usando Carisma come caratteristica da incantatore. Il numero di incantesimi che prepari è indicato nella colonna Incantesimi Preparati della tabella del Stregone. Ogni volta che sali di livello in questa classe, puoi sostituire un incantesimo della tua lista con un altro incantesimo da Stregone per cui hai slot incantesimo.",
     "name": "Incantesimi",
-    "gist": "Lanci incantesimi da stregone con Carisma usando slot incantesimo; ne impari altri salendo"
+    "gist": "Incantesimi da Stregone con Carisma; quanti dalla tabella; ne cambi uno per livello"
   },
   "warlock-asi": {
     "description": "Puoi aumentare un punteggio di caratteristica di 2, o due punteggi di caratteristica di 1 ciascuno. In alternativa, puoi scegliere un talento. Non puoi aumentare un punteggio oltre 20 con questo privilegio.",
@@ -1554,9 +1554,9 @@
     "gist": "Scegli un incantesimo da warlock di 9° livello da lanciare senza slot 1/Riposo Lungo"
   },
   "warlock-pact-magic": {
-    "description": "Le tue ricerche arcane e la magia conferita dal tuo patrono ti permettono di lanciare incantesimi da warlock. Carisma è la tua caratteristica da incantatore. I tuoi slot di magia del patto si recuperano con un riposo breve o lungo, a differenza degli altri incantatori.",
+    "description": "Le tue ricerche arcane e la magia conferita dal tuo patrono ti permettono di lanciare incantesimi da Warlock. Carisma è la tua caratteristica da incantatore. Il numero di incantesimi che prepari è indicato nella colonna Incantesimi Preparati della tabella del Warlock. Ogni volta che sali di livello in questa classe, puoi sostituire un incantesimo della tua lista con un altro incantesimo da Warlock di un livello che puoi lanciare. Recuperi tutti gli slot di Magia del Patto spesi quando termini un Riposo Breve o Lungo.",
     "name": "Magia del Patto",
-    "gist": "Incantesimi da warlock con Carisma; slot di Magia del Patto recuperati con Riposo Breve"
+    "gist": "Incantesimi da Warlock con Carisma; slot di Magia del Patto recuperati con Riposo Breve"
   },
   "wizard-arcane-recovery": {
     "description": "Una volta per Riposo Lungo, quando completi un Riposo Breve, puoi scegliere quali slot incantesimo spesi desideri recuperare. Gli slot incantesimo possono avere un livello totale pari o inferiore alla metà del livello da mago (arrotondato per eccesso) e nessuno slot può essere di livello pari o superiore al 6º. Per esempio, se sei un mago di 4º livello, puoi recuperare un massimo di due livelli di slot incantesimo, ripristinando uno slot di 2º livello o due slot di 1º livello.",
@@ -1634,9 +1634,9 @@
     "gist": "Lanci a volontà un incantesimo di 1° e uno di 2° livello; li cambi con 8 ore di studio"
   },
   "wizard-spellcasting": {
-    "description": "Hai imparato a lanciare incantesimi arcani attraverso lo studio e la memorizzazione. Intelligenza è la tua caratteristica da incantatore. Prepari incantesimi dal tuo libro ogni giorno, scegliendone un numero pari al tuo modificatore di Intelligenza + il tuo livello da mago (minimo 1). Necessiti di un libro degli incantesimi e un focus arcano o borsa dei componenti.",
+    "description": "Hai imparato a lanciare incantesimi arcani attraverso lo studio e la memorizzazione. Intelligenza è la tua caratteristica da incantatore e puoi usare un focus arcano come focus da incantatore. Il numero di incantesimi che prepari è indicato nella colonna Incantesimi Preparati della tabella del Mago. Ogni volta che termini un Riposo Lungo, puoi cambiare la tua lista di incantesimi preparati scegliendo tra gli incantesimi del tuo libro.",
     "name": "Incantesimi",
-    "gist": "Incantesimi da mago con Intelligenza; ne prepari Intelligenza + livello dal tuo libro"
+    "gist": "Incantesimi da Mago con Intelligenza; quanti dalla tabella; li cambi a ogni Riposo Lungo"
   },
   "monk-slow-fall.mechanics.actions.0": {
     "description": "Caduta Lenta — riduci il danno da caduta che subisci di 5 × il tuo livello da Monaco"

@@ -211,7 +211,7 @@
     "name": "Magical Secrets"
   },
   "bard-spellcasting": {
-    "description": "You have learned to cast spells through music and oration. Charisma is your spellcasting ability. You prepare a number of bard spells equal to your Charisma modifier + your bard level. You can use a musical instrument as a spellcasting focus.",
+    "description": "You have learned to cast spells through music and oration. Charisma is your spellcasting ability, and you can use a musical instrument as a spellcasting focus. The number of spells you prepare is shown in the Prepared Spells column of the Bard table. Whenever you gain a level in this class, you can replace one spell on your list with another Bard spell for which you have spell slots.",
     "name": "Spellcasting"
   },
   "bard-superior-inspiration": {
@@ -314,7 +314,7 @@
     "summary": "Turned undead also take WIS-many d8 Radiant"
   },
   "cleric-spellcasting": {
-    "description": "You have learned to draw on divine magic through meditation and prayer. You can cast cleric spells using Wisdom as your spellcasting ability. You prepare spells from the full cleric spell list each day after a long rest.",
+    "description": "You have learned to draw on divine magic through meditation and prayer. You cast Cleric spells using Wisdom as your spellcasting ability. The number of spells you prepare is shown in the Prepared Spells column of the Cleric table. Whenever you finish a Long Rest, you can change your list of prepared spells, choosing from the Cleric spell list.",
     "name": "Spellcasting"
   },
   "cleric-turn-undead": {
@@ -430,7 +430,7 @@
     "label": "Warden"
   },
   "druid-spellcasting": {
-    "description": "Drawing on the divine essence of nature, you can cast spells to shape that essence to your will. You use Wisdom as your spellcasting ability and prepare spells from the druid spell list after each long rest.",
+    "description": "Drawing on the divine essence of nature, you can cast spells to shape that essence to your will. You use Wisdom as your spellcasting ability. The number of spells you prepare is shown in the Prepared Spells column of the Druid table. Whenever you finish a Long Rest, you can change your list of prepared spells, choosing from the Druid spell list.",
     "name": "Spellcasting"
   },
   "druid-wild-companion": {
@@ -901,7 +901,7 @@
     "name": "Restoring Touch"
   },
   "paladin-spellcasting": {
-    "description": "You have learned to draw on divine magic through meditation and prayer. You use Charisma as your spellcasting ability and prepare spells from the paladin spell list after each long rest.",
+    "description": "You have learned to draw on divine magic through meditation and prayer. You use Charisma as your spellcasting ability. The number of spells you prepare is shown in the Prepared Spells column of the Paladin table. Whenever you finish a Long Rest, you can replace one spell on your list with another Paladin spell for which you have spell slots.",
     "name": "Spellcasting"
   },
   "paladin-weapon-mastery": {
@@ -1025,7 +1025,7 @@
     "name": "Roving"
   },
   "ranger-spellcasting": {
-    "description": "You have learned to use the magical essence of nature to cast spells. You use Wisdom as your spellcasting ability. In the 2024 rules, rangers are prepared casters who choose from the ranger spell list after each long rest.",
+    "description": "You have learned to use the magical essence of nature to cast spells. You use Wisdom as your spellcasting ability. The number of spells you prepare is shown in the Prepared Spells column of the Ranger table. Whenever you finish a Long Rest, you can replace one spell on your list with another Ranger spell for which you have spell slots.",
     "name": "Spellcasting"
   },
   "ranger-tireless": {
@@ -1280,7 +1280,7 @@
     "label": "Sorcery Incarnate"
   },
   "sorcerer-spellcasting": {
-    "description": "You can cast sorcerer spells using Charisma as your spellcasting ability. You know a limited number of spells and can cast them using spell slots. You learn additional spells as you gain levels.",
+    "description": "You can cast Sorcerer spells using Charisma as your spellcasting ability. The number of spells you prepare is shown in the Prepared Spells column of the Sorcerer table. Whenever you gain a level in this class, you can replace one spell on your list with another Sorcerer spell for which you have spell slots.",
     "name": "Spellcasting"
   },
   "warlock-asi": {
@@ -1350,7 +1350,7 @@
     "name": "Mystic Arcanum (9th level)"
   },
   "warlock-pact-magic": {
-    "description": "Your arcane research and the magic bestowed on you by your patron allow you to cast warlock spells. Charisma is your spellcasting ability. Your pact magic spell slots recover on a short or long rest, unlike other casters.",
+    "description": "Your arcane research and the magic bestowed on you by your patron allow you to cast Warlock spells. Charisma is your spellcasting ability. The number of spells you prepare is shown in the Prepared Spells column of the Warlock table. Whenever you gain a level in this class, you can replace one spell on your list with another Warlock spell of a level you can cast. You regain all expended Pact Magic spell slots when you finish a Short or Long Rest.",
     "name": "Pact Magic"
   },
   "wizard-arcane-recovery": {
@@ -1416,7 +1416,7 @@
     "name": "Spell Mastery"
   },
   "wizard-spellcasting": {
-    "description": "You have learned to cast arcane spells through study and memorization. Intelligence is your spellcasting ability. You prepare spells from your spellbook each day, choosing a number equal to your Intelligence modifier + your wizard level (minimum 1). You need a spellbook and an arcane focus or component pouch to cast.",
+    "description": "You have learned to cast arcane spells through study and memorization. Intelligence is your spellcasting ability, and you can use an arcane focus as a spellcasting focus. The number of spells you prepare is shown in the Prepared Spells column of the Wizard table. Whenever you finish a Long Rest, you can change your list of prepared spells, choosing from the spells in your spellbook.",
     "name": "Spellcasting"
   },
   "monk-slow-fall.mechanics.actions.0": {
